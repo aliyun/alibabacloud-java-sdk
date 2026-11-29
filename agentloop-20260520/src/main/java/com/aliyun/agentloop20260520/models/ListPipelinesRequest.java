@@ -23,12 +23,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The type of the pipeline. Valid values:</p>
-     * <ul>
-     * <li>PROCESSING: Data processing.</li>
-     * <li>ORCHESTRATION: Orchestration task.
-     * Default value: PROCESSING.</li>
-     * </ul>
+     * <p>The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.</p>
      * 
      * <strong>example:</strong>
      * <p>ORCHESTRATION</p>
@@ -37,7 +32,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String pipelineKind;
 
     /**
-     * <p>The name of the pipeline for exact match filtering. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>
@@ -46,14 +41,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String pipelineName;
 
     /**
-     * <p>The schedule status of the pipeline. Valid values:</p>
-     * <ul>
-     * <li>None: No schedule.</li>
-     * <li>Active: Active.</li>
-     * <li>Paused: Paused.</li>
-     * <li>Terminated: Terminated.
-     * If you do not specify this parameter, no filtering is applied.</li>
-     * </ul>
+     * <p>The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -62,13 +50,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String scheduleStatus;
 
     /**
-     * <p>The schedule type of the pipeline. Valid values:</p>
-     * <ul>
-     * <li>RunOnce: Single execution.</li>
-     * <li>Scheduled: Periodic scheduling.</li>
-     * <li>Continuous: Continuous execution driven by trace source signals.
-     * If you do not specify this parameter, no filtering is applied.</li>
-     * </ul>
+     * <p>The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.</p>
      * 
      * <strong>example:</strong>
      * <p>RunOnce</p>
@@ -77,7 +59,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String scheduleType;
 
     /**
-     * <p>The name of the output dataset for exact match filtering. This matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.</p>
      * 
      * <strong>example:</strong>
      * <p>my-dataset</p>

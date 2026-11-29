@@ -41,7 +41,7 @@ public class ListPipelineRunsRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>Filters runs by status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>Filters by run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>

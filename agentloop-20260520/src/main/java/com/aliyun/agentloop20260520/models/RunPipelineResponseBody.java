@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunPipelineResponseBody extends TeaModel {
     /**
-     * <p>The name of the AgentSpace.</p>
+     * <p>The name of the AgentSpace where the pipeline is located.</p>
      * 
      * <strong>example:</strong>
      * <p>my-agent-space</p>

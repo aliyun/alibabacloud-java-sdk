@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunPipelineRequest extends TeaModel {
     /**
-     * <p>The start time of the data processing window in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.</p>
+     * <p>The start time of the data processing window, in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660800</p>
@@ -14,13 +14,13 @@ public class RunPipelineRequest extends TeaModel {
     public Long fromTime;
 
     /**
-     * <p>The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configurations and must keep the default values.</p>
+     * <p>The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configuration and must retain the default values.</p>
      */
     @NameInMap("output")
     public RunPipelineRequestOutput output;
 
     /**
-     * <p>The end time of the data processing window in UNIX seconds. It must be provided together with fromTime and must be greater than fromTime. This parameter can be omitted for checkpoint-based WorkItem sources.</p>
+     * <p>The end time of the data processing window, in UNIX seconds. When a time window is applicable, this parameter must be provided together with fromTime and must be greater than fromTime. It can be omitted for checkpoint-based WorkItem sources.</p>
      * 
      * <strong>example:</strong>
      * <p>1735747200</p>

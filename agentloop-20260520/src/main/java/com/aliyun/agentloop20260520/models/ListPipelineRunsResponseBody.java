@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPipelineRunsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries per page specified in the request. This value is echoed in the response.</p>
+     * <p>The maximum number of entries per page specified in the request. This is an echoed value.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -38,7 +38,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
     public java.util.List<ListPipelineRunsResponseBodyRuns> runs;
 
     /**
-     * <p>The total number of pipeline runs that meet the filtering conditions.</p>
+     * <p>The total number of pipeline runs that meet the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -93,7 +93,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
 
     public static class ListPipelineRunsResponseBodyRuns extends TeaModel {
         /**
-         * <p>The name of the AgentSpace to which the run belongs.</p>
+         * <p>The name of the AgentSpace where the run is located.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -120,7 +120,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed to evaluate filter expression in node &quot;node-1&quot;: column &quot;score&quot; does not exist.</p>
@@ -167,7 +167,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String nextRetryTime;
 
         /**
-         * <p>The pipeline name.</p>
+         * <p>The name of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pipeline</p>
@@ -195,7 +195,8 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).</p>
+         * <p>The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).</p>
+         * <p>For OSS import row-level billing, <code>work_total</code> (billed), <code>work_success</code> (successful), <code>work_failed</code> (failed), and <code>work_skipped</code> (skipped) are used. Package-level failures are billed separately. <code>work_failed</code> can be <code>0</code> only when there are package-level failures.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;processedRows&quot;:1000,&quot;elapsedMs&quot;:2500}</p>

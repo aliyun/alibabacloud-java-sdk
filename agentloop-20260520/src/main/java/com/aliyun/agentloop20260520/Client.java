@@ -30,6 +30,71 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</li>
+     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</li>
+     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</li>
+     * <li>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</li>
+     * <li>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</li>
+     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Adds an audit transformation object to the list.</p>
+     * 
+     * @param request AddAuditConversionSourceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddAuditConversionSourceResponse
+     */
+    public AddAuditConversionSourceResponse addAuditConversionSourceWithOptions(String agentSpace, String type, String instanceID, AddAuditConversionSourceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddAuditConversionSource"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/audit/sources/" + com.aliyun.openapiutil.Client.getEncodeParam(type) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceID) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddAuditConversionSourceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</li>
+     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</li>
+     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</li>
+     * <li>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</li>
+     * <li>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</li>
+     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Adds an audit transformation object to the list.</p>
+     * 
+     * @param request AddAuditConversionSourceRequest
+     * @return AddAuditConversionSourceResponse
+     */
+    public AddAuditConversionSourceResponse addAuditConversionSource(String agentSpace, String type, String instanceID, AddAuditConversionSourceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.addAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Appends structured data rows to a specified dataset without requiring the client to construct SQL statements.</p>
      * 
@@ -1077,6 +1142,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>OSS import</h2>
+     * <ul>
+     * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
+     * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
+     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission has been accepted. Call <code>ListPipelineRuns</code> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</li>
+     * </ul>
+     * <h3>Sample OSS creation request</h3>
+     * <pre><code class="language-json">{
+     *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+     *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+     *   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+     *   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+     *   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+     * }
+     * </code></pre>
+     * 
      * <b>summary</b> : 
      * <p>Creates a pipeline.</p>
      * 
@@ -1141,6 +1224,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>OSS import</h2>
+     * <ul>
+     * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
+     * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
+     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission has been accepted. Call <code>ListPipelineRuns</code> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</li>
+     * </ul>
+     * <h3>Sample OSS creation request</h3>
+     * <pre><code class="language-json">{
+     *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
+     *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
+     *   &quot;source&quot;: {&quot;type&quot;: &quot;oss&quot;, &quot;oss&quot;: {&quot;format&quot;: &quot;lerobot&quot;, &quot;region&quot;: &quot;cn-beijing&quot;, &quot;roleArn&quot;: &quot;acs:ram::1234567890123456:role/oss-reader&quot;, &quot;uri&quot;: &quot;oss://example-bucket/robot-datasets/&quot;}},
+     *   &quot;sink&quot;: {&quot;type&quot;: &quot;dataset&quot;, &quot;dataset&quot;: {&quot;agentSpace&quot;: &quot;my-agent-space&quot;, &quot;dataset&quot;: &quot;robot-import-target&quot;}},
+     *   &quot;executePolicy&quot;: {&quot;mode&quot;: &quot;RunOnce&quot;}
+     * }
+     * </code></pre>
+     * 
      * <b>summary</b> : 
      * <p>Creates a pipeline.</p>
      * 
@@ -1924,6 +2025,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</li>
+     * <li>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</li>
+     * <li>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</li>
+     * <li>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</li>
+     * <li>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries whether an audit transformation object is selected.</p>
+     * 
+     * @param request GetAuditConversionSourceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAuditConversionSourceResponse
+     */
+    public GetAuditConversionSourceResponse getAuditConversionSourceWithOptions(String agentSpace, String type, String instanceID, GetAuditConversionSourceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAuditConversionSource"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/audit/sources/" + com.aliyun.openapiutil.Client.getEncodeParam(type) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceID) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAuditConversionSourceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</li>
+     * <li>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</li>
+     * <li>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</li>
+     * <li>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</li>
+     * <li>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries whether an audit transformation object is selected.</p>
+     * 
+     * @param request GetAuditConversionSourceRequest
+     * @return GetAuditConversionSourceResponse
+     */
+    public GetAuditConversionSourceResponse getAuditConversionSource(String agentSpace, String type, String instanceID, GetAuditConversionSourceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the context store.</p>
      * 
@@ -2455,10 +2617,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</p>
+     * <p>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</p>
+     * <ul>
+     * <li>For OSS imports, use <code>status</code> to query the run status, and use <code>work_total</code>, <code>work_success</code>, <code>work_failed</code>, and <code>work_skipped</code> under <code>stats</code> to view the processed row counts and results.</li>
+     * <li>If an import fails, check <code>errorCode</code> and <code>errorMessage</code>. The <code>errorMessage</code> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <code>work_failed</code> may still be 0.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</p>
+     * <p>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</p>
      * 
      * @param request GetPipelineRunRequest
      * @param headers map
@@ -2486,10 +2652,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</p>
+     * <p>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</p>
+     * <ul>
+     * <li>For OSS imports, use <code>status</code> to query the run status, and use <code>work_total</code>, <code>work_success</code>, <code>work_failed</code>, and <code>work_skipped</code> under <code>stats</code> to view the processed row counts and results.</li>
+     * <li>If an import fails, check <code>errorCode</code> and <code>errorMessage</code>. The <code>errorMessage</code> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <code>work_failed</code> may still be 0.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and the error message for the fault.</p>
+     * <p>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</p>
      * 
      * @param request GetPipelineRunRequest
      * @return GetPipelineRunResponse
@@ -2683,7 +2853,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of context stores.</p>
+     * <p>Queries a list of context stores.</p>
      * 
      * @param request ListContextStoresRequest
      * @param headers map
@@ -2733,7 +2903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of context stores.</p>
+     * <p>Queries a list of context stores.</p>
      * 
      * @param request ListContextStoresRequest
      * @return ListContextStoresResponse
@@ -3401,7 +3571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</p>
+     * <p>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</p>
      * 
      * @param request ListPipelineRunsRequest
      * @param headers map
@@ -3458,7 +3628,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</p>
+     * <p>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</p>
      * 
      * @param request ListPipelineRunsRequest
      * @return ListPipelineRunsResponse
@@ -3470,8 +3640,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</p>
+     * <p>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</p>
      * 
      * @param request ListPipelinesRequest
      * @param headers map
@@ -3528,8 +3701,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</p>
+     * <p>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</p>
      * 
      * @param request ListPipelinesRequest
      * @return ListPipelinesResponse
@@ -3660,11 +3836,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>agentSpace</strong> must be an existing AgentSpace instance under the current account.</li>
-     * <li><strong>source.type</strong> currently supports only the <code>logstore</code> type. The <code>logstore.project</code> and <code>logstore.logstore</code> must be authorized within the AgentSpace and reside in the same region.</li>
-     * <li><strong>pipeline.nodes</strong> must contain at least one <code>Source</code> node and cannot be empty.</li>
-     * <li><strong>fromTime</strong> and <strong>toTime</strong> are UNIX timestamps in seconds. <strong>fromTime</strong> must be earlier than <strong>toTime</strong>.</li>
-     * <li>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</li>
+     * <li>agentSpace must be an AgentSpace created under the current account.</li>
+     * <li>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</li>
+     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3716,11 +3892,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>agentSpace</strong> must be an existing AgentSpace instance under the current account.</li>
-     * <li><strong>source.type</strong> currently supports only the <code>logstore</code> type. The <code>logstore.project</code> and <code>logstore.logstore</code> must be authorized within the AgentSpace and reside in the same region.</li>
-     * <li><strong>pipeline.nodes</strong> must contain at least one <code>Source</code> node and cannot be empty.</li>
-     * <li><strong>fromTime</strong> and <strong>toTime</strong> are UNIX timestamps in seconds. <strong>fromTime</strong> must be earlier than <strong>toTime</strong>.</li>
-     * <li>A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.</li>
+     * <li>agentSpace must be an AgentSpace created under the current account.</li>
+     * <li>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</li>
+     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3733,6 +3909,69 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.previewPipelineWithOptions(agentSpace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</li>
+     * <li>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</li>
+     * <li>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
+     * <li>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes an audit transformation object from the list.</p>
+     * 
+     * @param request RemoveAuditConversionSourceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveAuditConversionSourceResponse
+     */
+    public RemoveAuditConversionSourceResponse removeAuditConversionSourceWithOptions(String agentSpace, String type, String instanceID, RemoveAuditConversionSourceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveAuditConversionSource"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/audit/sources/" + com.aliyun.openapiutil.Client.getEncodeParam(type) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceID) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveAuditConversionSourceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</li>
+     * <li>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</li>
+     * <li>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
+     * <li>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes an audit transformation object from the list.</p>
+     * 
+     * @param request RemoveAuditConversionSourceRequest
+     * @return RemoveAuditConversionSourceResponse
+     */
+    public RemoveAuditConversionSourceResponse removeAuditConversionSource(String agentSpace, String type, String instanceID, RemoveAuditConversionSourceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.removeAuditConversionSourceWithOptions(agentSpace, type, instanceID, request, headers, runtime);
     }
 
     /**

@@ -29,7 +29,7 @@ public class GetContextStoreResponseBody extends TeaModel {
     public String contextStoreName;
 
     /**
-     * <p>The type of the context store, such as experience (experience store) or memory (memory store).</p>
+     * <p>The type of the context store, such as experience for experience store and memory for memory store.</p>
      * 
      * <strong>example:</strong>
      * <p>experience</p>
@@ -75,7 +75,7 @@ public class GetContextStoreResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the context store. Valid values: ACTIVE, INITIALIZING, and FAILED.</p>
+     * <p>The status of the context store, such as ACTIVE, INITIALIZING, or FAILED.</p>
      * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
@@ -180,7 +180,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigAudit extends TeaModel {
         /**
-         * <p>Specifies whether to write item events for dropped candidates during recall. Default value: false.</p>
+         * <p>Specifies whether to write item events for candidates dropped during recall. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -189,7 +189,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Boolean droppedCandidates;
 
         /**
-         * <p>The query recording mode for recall. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</p>
+         * <p>The recording method for recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.</p>
          * 
          * <strong>example:</strong>
          * <p>raw</p>
@@ -248,7 +248,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The name of the SLS project where the audit logs of the experience store are stored.</p>
+         * <p>The name of the SLS project where the audit logs for the experience store are stored.</p>
          * 
          * <strong>example:</strong>
          * <p>agentloop-xxx</p>
@@ -306,7 +306,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy extends TeaModel {
         /**
-         * <p>The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.</p>
+         * <p>The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ADD&quot;,&quot;UPDATE&quot;,&quot;MERGE&quot;,&quot;DELETE&quot;]</p>
@@ -360,7 +360,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Double similarityThreshold;
 
         /**
-         * <p>The number of days before a memory expires. A value of 0 indicates that the memory does not expire.</p>
+         * <p>The number of days before memories expire. A value of 0 indicates that memories do not expire.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -442,7 +442,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public java.util.List<String> categories;
 
         /**
-         * <p>The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.</p>
+         * <p>The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Extract only user product preferences</p>
@@ -460,10 +460,10 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The list of exclusion rules. Content that matches these rules is not extracted.</p>
+         * <p>The list of exclusion rules. Content that matches the rules is not extracted.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;Password&quot;, &quot;ID number&quot;]</p>
+         * <p>[&quot;密码&quot;,&quot;证件号&quot;]</p>
          */
         @NameInMap("excludeRules")
         public java.util.List<String> excludeRules;
@@ -493,13 +493,13 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String preset;
 
         /**
-         * <p>The independent storage rules for this policy. If this parameter is omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.</p>
+         * <p>The independent storage rules for this policy. If omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.</p>
          */
         @NameInMap("storagePolicy")
         public GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy storagePolicy;
 
         /**
-         * <p>The stable ID of the extraction policy. It must start with a letter and can contain only letters, digits, underscores, and hyphens. The maximum length is 64 characters. The ID must be unique within the same context library and remains unchanged when the name or instructions are modified.</p>
+         * <p>The stable ID of the extraction policy. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. The ID is unique within the same context library and remains unchanged when the name or instructions are modified.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -623,7 +623,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public java.util.List<String> categories;
 
         /**
-         * <p>The custom extraction instructions. This parameter is required when preset is set to custom. Length: 1 to 8000 characters.</p>
+         * <p>The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Extract only user product preferences</p>
@@ -632,10 +632,10 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String customInstructions;
 
         /**
-         * <p>The list of exclusion rules. Content that matches these rules is not extracted.</p>
+         * <p>The list of exclusion rules. Content that matches the rules is not extracted.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;Password&quot;, &quot;ID number&quot;]</p>
+         * <p>[&quot;密码&quot;,&quot;证件号&quot;]</p>
          */
         @NameInMap("excludeRules")
         public java.util.List<String> excludeRules;
@@ -881,7 +881,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigScopePolicy extends TeaModel {
         /**
-         * <p>The scope fields that require at least one non-empty value. Valid values: userId, agentId, appId, and runId.</p>
+         * <p>Specifies that at least one of the scope fields must be non-empty. Valid values for the elements: userId, agentId, appId, and runId.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;userId&quot;]</p>
@@ -906,7 +906,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigSourceDatasetCustomFields extends TeaModel {
         /**
-         * <p>The description of the field. This parameter is required when usage is set to extraction-input and is appended to the extraction prompt.</p>
+         * <p>The description of the field. This parameter is required when usage is set to extraction-input. The description is appended to the extraction prompt.</p>
          * 
          * <strong>example:</strong>
          * <p>Customer tier</p>
@@ -915,7 +915,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether the field is a sensitive field.</p>
+         * <p>Specifies whether the field is sensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -933,7 +933,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String sourceField;
 
         /**
-         * <p>The target write path, such as metadata.customerTier.</p>
+         * <p>The target path for writing, such as metadata.customerTier.</p>
          * 
          * <strong>example:</strong>
          * <p>metadata.customerTier</p>
@@ -1042,7 +1042,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Long startSeq;
 
         /**
-         * <p>The dataset version specified for the fixed mode.</p>
+         * <p>The Dataset version specified for the fixed mode.</p>
          * 
          * <strong>example:</strong>
          * <p>v3</p>
@@ -1089,7 +1089,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public java.util.List<GetContextStoreResponseBodyConfigSourceDatasetCustomFields> customFields;
 
         /**
-         * <p>The name of the dataset in the same AgentSpace. This parameter cannot be modified after creation.</p>
+         * <p>The name of the Dataset in the same AgentSpace. The name cannot be changed after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>trajectory-with-crm-profile</p>
@@ -1098,7 +1098,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String datasetName;
 
         /**
-         * <p>The row filter conditions.</p>
+         * <p>The row filter condition.</p>
          */
         @NameInMap("filter")
         public GetContextStoreResponseBodyConfigSourceDatasetFilter filter;
@@ -1113,7 +1113,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Integer pollIntervalSeconds;
 
         /**
-         * <p>The row schema contract of the dataset. The value is fixed to MemorySourceV1 in the current phase.</p>
+         * <p>The row schema contract of the Dataset. The value is fixed to MemorySourceV1 in the current phase.</p>
          * 
          * <strong>example:</strong>
          * <p>MemorySourceV1</p>
@@ -1122,7 +1122,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String schemaContract;
 
         /**
-         * <p>The version consumption policy of the dataset.</p>
+         * <p>The version consumption policy of the Dataset.</p>
          */
         @NameInMap("versionPolicy")
         public GetContextStoreResponseBodyConfigSourceDatasetVersionPolicy versionPolicy;
@@ -1193,7 +1193,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public java.util.List<String> agentNames;
 
         /**
-         * <p>Specifies whether to exclude degraded trajectories. Default value: false, which means degraded trajectories are included.</p>
+         * <p>Specifies whether to exclude degraded trajectories. Default value: false, which indicates that degraded trajectories are included.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1277,7 +1277,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping extends TeaModel {
         /**
-         * <p>The JSONPath for agentId. Default value: $.agent_name.</p>
+         * <p>The JSONPath of agentId. Default value: $.agent_name.</p>
          * 
          * <strong>example:</strong>
          * <p>$.agent_name</p>
@@ -1286,7 +1286,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The JSONPath for appId. Default value: $.service_names[0].</p>
+         * <p>The JSONPath of appId. Default value: $.service_names[0].</p>
          * 
          * <strong>example:</strong>
          * <p>$.service_names[0]</p>
@@ -1295,7 +1295,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The JSONPath for runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.</p>
+         * <p>The JSONPath of runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.</p>
          * 
          * <strong>example:</strong>
          * <p>$.trajectory_id</p>
@@ -1304,7 +1304,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String runId;
 
         /**
-         * <p>The JSONPath for userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.</p>
+         * <p>The JSONPath of userId. By default, version 1 does not map this field, and version 2 sequentially retrieves user.id and enduser.id from agent attributes.</p>
          * 
          * <strong>example:</strong>
          * <p>$.trajectory_extensions.user_id</p>
@@ -1377,13 +1377,13 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Integer pollIntervalSeconds;
 
         /**
-         * <p>The scope field mapping. Dot paths, array indices, and quoted property keys are supported. An empty string indicates no mapping.</p>
+         * <p>The scope field mapping. Dot paths, array subscripts, and quoted property keys are supported. An empty string indicates no mapping.</p>
          */
         @NameInMap("scopeMapping")
         public GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping scopeMapping;
 
         /**
-         * <p>The default mapping version for trajectory identity. Valid values: 1: Retains legacy rules. 2: Reads user.id or enduser.id from agent attributes. The version is frozen upon creation.</p>
+         * <p>The default mapping version for trajectory identity. A value of 1 retains legacy rules, and a value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1392,7 +1392,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Integer scopeMappingVersion;
 
         /**
-         * <p>The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the default is the creation time.</p>
+         * <p>The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the creation time is used by default.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -1467,7 +1467,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The initial consumed append sequence number, which is a decimal string of a non-negative int64. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.</p>
+         * <p>The initial consumed append sequence number, which is a decimal string of a non-negative int64 value. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1500,7 +1500,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigSource extends TeaModel {
         /**
-         * <p>The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belongs upon creation.</p>
+         * <p>The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged upon creation.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -1542,7 +1542,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String format;
 
         /**
-         * <p>The maximum number of records read in a single dataset operation. Valid values: 1 to 1000.</p>
+         * <p>The maximum number of records read in a single dataset read operation. Valid values: 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1567,7 +1567,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public GetContextStoreResponseBodyConfigSourceTrajectory trajectory;
 
         /**
-         * <p>The source type, which can be trajectory or dataset. For the experience type, if this parameter is not passed, trajectory is used. For Dataset, the datasetName, format, and binding at this level are used. The default is manual, and versionPolicy.mode=follow continuously processes and automatically applies to the experience store. For the memory type, if this parameter is not passed, it indicates manual (only AddContexts writes). Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.</p>
+         * <p>The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If dataset is used, the datasetName, format, and binding at this level are used. The default is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, manual is used, meaning only AddContexts writes are allowed. Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset</p>
@@ -1576,7 +1576,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes by append sequence number. This parameter cannot be changed after creation.</p>
+         * <p>The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This parameter cannot be changed after creation.</p>
          */
         @NameInMap("versionPolicy")
         public GetContextStoreResponseBodyConfigSourceVersionPolicy versionPolicy;
@@ -1670,13 +1670,13 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigSourceStatus extends TeaModel {
         /**
-         * <p>The processing progress. For memory trajectory, the value is {processTimeNs, watermarkMs}. For dataset, the value is {seq}. For manual, the value is {}. For experience dataset follow, the seq uses an exact int64 decimal string.</p>
+         * <p>The processing progress. For memory trajectory, the format is {processTimeNs, watermarkMs}. For dataset, the format is {seq}. For manual, the format is {}. The seq for experience dataset follow uses an exact int64 decimal string.</p>
          */
         @NameInMap("checkpoint")
         public java.util.Map<String, ?> checkpoint;
 
         /**
-         * <p>The current reserved sequence window {after,until,runId} for experience dataset follow. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.</p>
+         * <p>The current reserved sequence window for experience dataset follow, formatted as {after, until, runId}. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.</p>
          */
         @NameInMap("currentWindow")
         public java.util.Map<String, String> currentWindow;
@@ -1691,7 +1691,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String lastError;
 
         /**
-         * <p>The run ID of the last successful automatic application to the native experience library. This is for audit purposes only.</p>
+         * <p>The run ID of the last successful automatic application to the native experience library. This field is for audit purposes only.</p>
          * 
          * <strong>example:</strong>
          * <p>opr-example</p>
@@ -1791,7 +1791,7 @@ public class GetContextStoreResponseBody extends TeaModel {
 
     public static class GetContextStoreResponseBodyConfigStoragePolicy extends TeaModel {
         /**
-         * <p>The allowed storage actions. By default, all actions are allowed, including ADD, UPDATE, MERGE, and DELETE.</p>
+         * <p>The allowed storage actions. Default value: all actions, including ADD, UPDATE, MERGE, and DELETE.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ADD&quot;,&quot;UPDATE&quot;,&quot;MERGE&quot;,&quot;DELETE&quot;]</p>
@@ -1845,7 +1845,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public Double similarityThreshold;
 
         /**
-         * <p>The number of days before a memory expires. A value of 0 indicates that the memory does not expire.</p>
+         * <p>The number of days before memories expire. A value of 0 indicates that memories do not expire.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1930,7 +1930,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public GetContextStoreResponseBodyConfigAuditLogStore auditLogStore;
 
         /**
-         * <p>The extraction policies. A total of 1 to 10 policies can be configured. The strategyVersion field indicates the snapshot version of the global configuration.</p>
+         * <p>The extraction policies. You can configure 1 to 10 policies. The strategyVersion indicates the snapshot version of the global configuration.</p>
          */
         @NameInMap("extractionPolicies")
         public java.util.List<GetContextStoreResponseBodyConfigExtractionPolicies> extractionPolicies;
@@ -1942,13 +1942,13 @@ public class GetContextStoreResponseBody extends TeaModel {
         public GetContextStoreResponseBodyConfigExtractionPolicy extractionPolicy;
 
         /**
-         * <p>The system-assigned coordinates of the event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.</p>
+         * <p>The coordinates of the system-assigned event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.</p>
          */
         @NameInMap("innerSource")
         public GetContextStoreResponseBodyConfigInnerSource innerSource;
 
         /**
-         * <p>The metadata field mapping. The key is the business field and the value is the storage field.</p>
+         * <p>The metadata field mapping. The key is the business field, and the value is the storage field.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;userId&quot;:&quot;user_id&quot;,&quot;sessionId&quot;:&quot;session_id&quot;}</p>
@@ -1966,7 +1966,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public String miningInterval;
 
         /**
-         * <p>The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This value is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.</p>
+         * <p>The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This name is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.</p>
          * 
          * <strong>example:</strong>
          * <p>experience-review-library</p>
@@ -2008,7 +2008,7 @@ public class GetContextStoreResponseBody extends TeaModel {
         public GetContextStoreResponseBodyConfigScopePolicy scopePolicy;
 
         /**
-         * <p>The list of service names, which works with source.agentSpace to locate the trace data source. This parameter cannot be modified in the current phase.</p>
+         * <p>The list of service names, which are used together with source.agentSpace to locate the trace data source. The list cannot be changed in the current phase.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;order-service&quot;,&quot;payment-service&quot;]</p>
@@ -2017,13 +2017,13 @@ public class GetContextStoreResponseBody extends TeaModel {
         public java.util.List<String> serviceNames;
 
         /**
-         * <p>The datasource config passed by the user, which serves only as the root identity of the data source.</p>
+         * <p>The datasource config provided by the user, which serves only as the root identity of the data source.</p>
          */
         @NameInMap("source")
         public GetContextStoreResponseBodyConfigSource source;
 
         /**
-         * <p>The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. The checkpoint is retained when the process is paused or restarted.</p>
+         * <p>The running status of the data source for the memory type and experience dataset follow. The experience library submits a checkpoint only after it is published and automatically applied. Pausing and restarting retain the checkpoint.</p>
          */
         @NameInMap("sourceStatus")
         public GetContextStoreResponseBodyConfigSourceStatus sourceStatus;

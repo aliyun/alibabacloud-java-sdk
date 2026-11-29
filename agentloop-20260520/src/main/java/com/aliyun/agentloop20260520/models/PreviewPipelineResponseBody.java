@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class PreviewPipelineResponseBody extends TeaModel {
     /**
-     * <p>The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.</p>
+     * <p>data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;type&quot;: &quot;saturation&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;load&quot;, &quot;value&quot;: 0}, {&quot;type&quot;: &quot;latency&quot;, &quot;value&quot;: 1}, {&quot;type&quot;: &quot;error&quot;, &quot;value&quot;: 0}]</p>
+     * <p>[{&quot;status&quot;:&quot;200&quot;,&quot;method&quot;:&quot;POST&quot;}]</p>
      */
     @NameInMap("data")
     public java.util.List<java.util.Map<String, String>> data;
@@ -59,7 +59,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
 
     public static class PreviewPipelineResponseBodyMeta extends TeaModel {
         /**
-         * <p>The SPL statement for aggregation analysis.</p>
+         * <p>The Search Processing Language (SPL) statement for aggregation analysis.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -70,7 +70,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public String aggQuery;
 
         /**
-         * <p>The mapping from column names to data types, such as string, long, double, or json.</p>
+         * <p>meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;long&quot;,&quot;string&quot;]</p>
@@ -115,7 +115,16 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public Long elapsedMillisecond;
 
         /**
-         * <p>Indicates whether an SQL query is used.</p>
+         * <p>The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("failedRows")
+        public Long failedRows;
+
+        /**
+         * <p>Specifies whether an SQL query is used.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -124,7 +133,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public Boolean hasSQL;
 
         /**
-         * <p>Indicates whether nanosecond-level ordering is enabled.</p>
+         * <p>Specifies whether nanosecond-level ordering is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -142,7 +151,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public java.util.List<String> keys;
 
         /**
-         * <p>The maximum number of returned rows.</p>
+         * <p>The maximum number of returned result rows.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -160,7 +169,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public Integer mode;
 
         /**
-         * <p>The number of processed data bytes.</p>
+         * <p>The number of bytes of processed data.</p>
          * 
          * <strong>example:</strong>
          * <p>524288</p>
@@ -178,7 +187,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public Long processedRows;
 
         /**
-         * <p>The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.</p>
+         * <p>The SLS query progress. A value of Complete indicates that the query is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>Complete</p>
@@ -187,7 +196,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The number of scanned raw data bytes.</p>
+         * <p>The number of bytes of scanned raw data.</p>
          * 
          * <strong>example:</strong>
          * <p>1048576</p>
@@ -196,13 +205,22 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public Long scanBytes;
 
         /**
-         * <p>The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.</p>
+         * <p>The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;status&quot;:{&quot;type&quot;:&quot;long&quot;}}</p>
          */
         @NameInMap("schema")
         public java.util.Map<String, MetaSchemaValue> schema;
+
+        /**
+         * <p>The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("skippedRows")
+        public Long skippedRows;
 
         /**
          * <p>The column types and aggregation information.</p>
@@ -214,7 +232,7 @@ public class PreviewPipelineResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> terms;
 
         /**
-         * <p>The SPL statement for the filter condition.</p>
+         * <p>The SPL statement for filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>status: 200</p>
@@ -273,6 +291,14 @@ public class PreviewPipelineResponseBody extends TeaModel {
         }
         public Long getElapsedMillisecond() {
             return this.elapsedMillisecond;
+        }
+
+        public PreviewPipelineResponseBodyMeta setFailedRows(Long failedRows) {
+            this.failedRows = failedRows;
+            return this;
+        }
+        public Long getFailedRows() {
+            return this.failedRows;
         }
 
         public PreviewPipelineResponseBodyMeta setHasSQL(Boolean hasSQL) {
@@ -353,6 +379,14 @@ public class PreviewPipelineResponseBody extends TeaModel {
         }
         public java.util.Map<String, MetaSchemaValue> getSchema() {
             return this.schema;
+        }
+
+        public PreviewPipelineResponseBodyMeta setSkippedRows(Long skippedRows) {
+            this.skippedRows = skippedRows;
+            return this;
+        }
+        public Long getSkippedRows() {
+            return this.skippedRows;
         }
 
         public PreviewPipelineResponseBodyMeta setTerms(java.util.List<java.util.Map<String, ?>> terms) {

@@ -47,7 +47,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The end time in ISO 8601 UTC format.</p>
+     * <p>The finish time in ISO 8601 UTC format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ</p>
      * 
      * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The inline run results. This parameter is returned only when output.inline is set to true during triggering.</p>
+     * <p>The inline run results. This field is returned only when output.inline is set to true during triggering.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;outputRows&quot;: 100, &quot;summary&quot;: &quot;processed 100 rows, 92 matched&quot;, &quot;passed&quot;: true}</p>
@@ -161,7 +161,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The frozen task version.</p>
+     * <p>The frozen task version number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -487,7 +487,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         public Long outputTokens;
 
         /**
-         * <p>The total number of records in the stage.</p>
+         * <p>The total number of stage records.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -496,7 +496,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         public Long recordCount;
 
         /**
-         * <p>Indicates whether the node has been routed to the downstream stage.</p>
+         * <p>Specifies whether the node is routed to the downstream stage.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -532,7 +532,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The task version.</p>
+         * <p>The task version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1090,7 +1090,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The task version.</p>
+         * <p>The task version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -14,28 +14,25 @@ public class UpdatePipelineRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The scheduling policy. If this parameter is specified, the existing policy is completely overwritten.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;mode&quot;:&quot;RunOnce&quot;,&quot;runOnce&quot;:{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}}</p>
+     * <p>The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.</p>
      */
     @NameInMap("executePolicy")
     public UpdatePipelineRequestExecutePolicy executePolicy;
 
     /**
-     * <p>The pipeline configuration, which defines node orchestration. If this parameter is specified, the existing configuration is completely overwritten.</p>
+     * <p>The pipeline configuration for node orchestration. If provided, it overwrites the entire existing configuration.</p>
      */
     @NameInMap("pipeline")
     public UpdatePipelineRequestPipeline pipeline;
 
     /**
-     * <p>The pipeline sink (data write destination). Passing this parameter overwrites the entire configuration.</p>
+     * <p>The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.</p>
      */
     @NameInMap("sink")
     public UpdatePipelineRequestSink sink;
 
     /**
-     * <p>The pipeline data source. Passing this parameter overwrites the entire configuration.</p>
+     * <p>The data source of the pipeline. The OSS source is fixed after creation and can be omitted when updating an OSS pipeline. If provided, it must match the saved source. To change the source or processing chain, create a new OSS import.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;logstore&quot;,&quot;logstore&quot;:{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;},&quot;inputFields&quot;:[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]}</p>
@@ -107,7 +104,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestExecutePolicyContinuous extends TeaModel {
         /**
-         * <p>The bootstrap start time, specified as a UNIX timestamp in seconds. The precision is the same as that of runOnce or scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted to seconds. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, the cursor starts from the current time and processes only incremental data.</p>
+         * <p>The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800</p>
@@ -132,19 +129,19 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestExecutePolicyRunOnce extends TeaModel {
         /**
-         * <p>The start time of the data processing window, specified as a UNIX timestamp in seconds. The value must be less than the value of toTime.</p>
+         * <p>The start time of data processing. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1735660800</p>
+         * <p>1735660800000</p>
          */
         @NameInMap("fromTime")
         public Long fromTime;
 
         /**
-         * <p>The end time of the data processing window, specified as a UNIX timestamp in seconds. The value must be greater than the value of fromTime.</p>
+         * <p>The end time of data processing. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1735747200</p>
+         * <p>1735747200000</p>
          */
         @NameInMap("toTime")
         public Long toTime;
@@ -174,16 +171,16 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestExecutePolicyScheduled extends TeaModel {
         /**
-         * <p>The scheduling start time, specified as a UNIX timestamp in seconds. The precision is the same as that of runOnce.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted to seconds.</p>
+         * <p>The start time of scheduling. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1735660800</p>
+         * <p>1735660800000</p>
          */
         @NameInMap("fromTime")
         public Long fromTime;
 
         /**
-         * <p>The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.</p>
+         * <p>The scheduling interval, such as 1h.</p>
          * 
          * <strong>example:</strong>
          * <p>1h</p>
@@ -216,7 +213,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestExecutePolicy extends TeaModel {
         /**
-         * <p>The continuous execution configuration. This parameter is used when the type is trace. The processing frequency is a fixed value managed by the server.</p>
+         * <p>The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fromTime&quot;:1735660800}</p>
@@ -225,7 +222,8 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestExecutePolicyContinuous continuous;
 
         /**
-         * <p>The scheduling mode. Valid values: RunOnce (single execution), Scheduled (periodic execution), and Continuous (continuous execution, applicable only to trace data sources). For Continuous mode, the processing frequency is a fixed value managed by the server, and data is automatically processed at minute intervals after the trace is completed.</p>
+         * <p>The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.</p>
+         * <p>The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>Scheduled</p>
@@ -234,7 +232,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The single execution configuration. This parameter is required only when the mode is set to RunOnce.</p>
+         * <p>The configuration for one-time execution.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}</p>
@@ -243,7 +241,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestExecutePolicyRunOnce runOnce;
 
         /**
-         * <p>The periodic scheduling configuration. This parameter is required only when the mode is set to Scheduled.</p>
+         * <p>The timed scheduling configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;interval&quot;:&quot;1h&quot;,&quot;fromTime&quot;:1735660800}</p>
@@ -301,7 +299,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The parameters of the node. The parameters use a key-value structure and vary based on the node type.</p>
+         * <p>The parameters of the node. This is a key-value structure that varies based on the node type.</p>
          */
         @NameInMap("parameters")
         public java.util.Map<String, ?> parameters;
@@ -496,7 +494,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestSinkConditionRoutesSink extends TeaModel {
         /**
-         * <p>The destination dataset for the route.</p>
+         * <p>The route destination dataset.</p>
          */
         @NameInMap("dataset")
         public UpdatePipelineRequestSinkConditionRoutesSinkDataset dataset;
@@ -555,7 +553,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The sink for the route.</p>
+         * <p>The write destination of the route.</p>
          */
         @NameInMap("sink")
         public UpdatePipelineRequestSinkConditionRoutesSink sink;
@@ -593,7 +591,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestSinkCondition extends TeaModel {
         /**
-         * <p>The default sink used when no conditional route is matched.</p>
+         * <p>The default write destination used when no conditional route is matched.</p>
          */
         @NameInMap("defaultSink")
         public UpdatePipelineRequestSinkConditionDefaultSink defaultSink;
@@ -694,16 +692,16 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestSinkCondition condition;
 
         /**
-         * <p>The destination dataset configuration for the dataset sink. This parameter is used only when sink.type is set to dataset.</p>
+         * <p>The destination dataset configuration.</p>
          */
         @NameInMap("dataset")
         public UpdatePipelineRequestSinkDataset dataset;
 
         /**
-         * <p>The destination type. Valid values: dataset and condition.</p>
+         * <p>The destination type, such as Dataset.</p>
          * 
          * <strong>example:</strong>
-         * <p>condition</p>
+         * <p>Dataset</p>
          */
         @NameInMap("type")
         public String type;
@@ -750,7 +748,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public String dataset;
 
         /**
-         * <p>The data filter condition for the dataset.</p>
+         * <p>The data filtering conditions for the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>status = &quot;pending&quot;</p>
@@ -843,7 +841,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>The filtered query statement in SLS query and analysis syntax.</p>
+         * <p>The filtered query statement (SLS query and analysis syntax).</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -886,7 +884,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestSourceTrajectoryEnrich extends TeaModel {
         /**
-         * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.</p>
+         * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</p>
@@ -928,7 +926,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestSourceTrajectory extends TeaModel {
         /**
-         * <p>The trajectory enrichment. It mounts trajectory data into the scrubbing result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
+         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -953,7 +951,7 @@ public class UpdatePipelineRequest extends TeaModel {
 
     public static class UpdatePipelineRequestSource extends TeaModel {
         /**
-         * <p>The dataset datasource config in the current AgentSpace.</p>
+         * <p>The Dataset datasource config under the current AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</p>
@@ -962,7 +960,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestSourceDataset dataset;
 
         /**
-         * <p>The input fields and their types. This parameter applies to all data source types.</p>
+         * <p>The input fields and their types. For OSS sources, fields are inferred from the file structure. Omit this field for OSS sources.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]</p>
@@ -971,7 +969,7 @@ public class UpdatePipelineRequest extends TeaModel {
         public java.util.List<UpdatePipelineRequestSourceInputFields> inputFields;
 
         /**
-         * <p>The Simple Log Service (SLS) Logstore datasource config.</p>
+         * <p>The SLS Logstore datasource config.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</p>
@@ -980,7 +978,16 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestSourceLogstore logstore;
 
         /**
-         * <p>The trajectory data configuration. This parameter is optional and takes effect only when type is set to trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it by feature.</p>
+         * <p>The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When <code>source.type</code> is <code>oss</code>, the <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> fields in <code>source.oss</code> are required. <code>formatOptions</code> can be omitted or passed as an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</p>
+         */
+        @NameInMap("oss")
+        public PipelineOssSource oss;
+
+        /**
+         * <p>The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</p>
@@ -989,10 +996,10 @@ public class UpdatePipelineRequest extends TeaModel {
         public UpdatePipelineRequestSourceTrajectory trajectory;
 
         /**
-         * <p>The data source type. Valid values: logstore, dataset, and trace. The trace value indicates a trajectory signal-driven processing mode. The validity of the enum values is verified by the server.</p>
+         * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.</p>
          * 
          * <strong>example:</strong>
-         * <p>dataset</p>
+         * <p>logstore</p>
          */
         @NameInMap("type")
         public String type;
@@ -1024,6 +1031,14 @@ public class UpdatePipelineRequest extends TeaModel {
         }
         public UpdatePipelineRequestSourceLogstore getLogstore() {
             return this.logstore;
+        }
+
+        public UpdatePipelineRequestSource setOss(PipelineOssSource oss) {
+            this.oss = oss;
+            return this;
+        }
+        public PipelineOssSource getOss() {
+            return this.oss;
         }
 
         public UpdatePipelineRequestSource setTrajectory(UpdatePipelineRequestSourceTrajectory trajectory) {
