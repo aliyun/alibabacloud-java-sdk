@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLatestThirdAppAccessTokenResponseBody extends TeaModel {
     /**
-     * <p>The current valid static access token for the specified user and single cloud desktop. The original saved token is returned, and the query does not renew the token. This is a sensitive credential. Do not log or expose the full value.</p>
+     * <p>The current valid static access token for the specified user and single cloud desktop. The original saved token is returned, and the query does not renew it. This is a sensitive credential. Do not log or expose the full value.</p>
      * 
      * <strong>example:</strong>
      * <p>taatv1.v2****</p>
@@ -14,7 +14,7 @@ public class GetLatestThirdAppAccessTokenResponseBody extends TeaModel {
     public String accessToken;
 
     /**
-     * <p>The absolute expiration time of the token, represented as a Unix timestamp in milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time and does not renew the token.</p>
+     * <p>The absolute expiration time of the token, in UNIX milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time and does not renew the token.</p>
      * 
      * <strong>example:</strong>
      * <p>1795450500000</p>
@@ -23,7 +23,7 @@ public class GetLatestThirdAppAccessTokenResponseBody extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>The unique identifier of the request, which can be used to locate and troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use it to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6DAB2D15-7345-4C33-9D77-48A1A756B9E1</p>
