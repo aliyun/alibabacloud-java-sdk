@@ -4,6 +4,12 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class Catalog extends TeaModel {
+    /**
+     * <p>The catalog extension configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;value&quot;}</p>
+     */
     @NameInMap("extensionConf")
     public java.util.Map<String, String> extensionConf;
 
@@ -20,6 +26,9 @@ public class Catalog extends TeaModel {
     /**
      * <p>The catalog configuration parameters.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;value&quot;}</p>
      */
     @NameInMap("properties")
     public java.util.Map<String, ?> properties;

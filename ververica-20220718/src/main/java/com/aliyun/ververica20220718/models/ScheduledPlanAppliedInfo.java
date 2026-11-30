@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ScheduledPlanAppliedInfo extends TeaModel {
     /**
+     * <p>The job ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000001</p>
      */
@@ -12,6 +14,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String deploymentId;
 
     /**
+     * <p>The expected state.</p>
+     * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
      */
@@ -19,6 +23,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String expectedState;
 
     /**
+     * <p>The modification time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723197248</p>
      */
@@ -26,6 +32,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String modifiedAt;
 
     /**
+     * <p>The modifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -33,6 +41,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String modifier;
 
     /**
+     * <p>The modifier name.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -40,6 +50,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String modifierName;
 
     /**
+     * <p>The project namespace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
@@ -47,6 +59,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String namespace;
 
     /**
+     * <p>The scheduled plan ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>f3b4ec1e-85dc-4b1d-9726-1d7f4c37****</p>
      */
@@ -54,6 +68,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String scheduledPlanId;
 
     /**
+     * <p>The scheduled plan name.</p>
+     * 
      * <strong>example:</strong>
      * <p>test-scheduled-plan</p>
      */
@@ -61,6 +77,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String scheduledPlanName;
 
     /**
+     * <p>The actual state.</p>
+     * 
      * <strong>example:</strong>
      * <p>WAITING</p>
      */
@@ -68,6 +86,8 @@ public class ScheduledPlanAppliedInfo extends TeaModel {
     public String statusState;
 
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

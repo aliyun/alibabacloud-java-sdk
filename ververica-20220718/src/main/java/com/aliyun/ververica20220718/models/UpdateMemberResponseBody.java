@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class UpdateMemberResponseBody extends TeaModel {
     /**
-     * <p>If the value of success was true, the member that was created was returned. If the value of success was false, a null value was returned.</p>
+     * <p>If success is true, the created member is returned. If success is false, a null value is returned.</p>
      */
     @NameInMap("data")
     public Member data;
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, a business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class UpdateMemberResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, a business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class UpdateMemberResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code, which is always 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class UpdateMemberResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

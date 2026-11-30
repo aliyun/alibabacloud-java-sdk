@@ -14,16 +14,16 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The diagnostics result.</p>
+     * <p>The diagnosis result.</p>
      * 
      * <strong>example:</strong>
-     * <p>As shown in the response example.</p>
+     * <p>As shown in the response example</p>
      */
     @NameInMap("data")
     public JobDiagnosis data;
 
     /**
-     * <p>The error code. This parameter is not empty when success is false, indicating a business error code. This parameter is empty when success is true.</p>
+     * <p>The business error code. This parameter is returned when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -32,7 +32,7 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is not empty when success is false, indicating a business error message. This parameter is empty when success is true.</p>
+     * <p>The business error message. This parameter is returned when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -41,7 +41,7 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -59,7 +59,7 @@ public class GetJobDiagnosisResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

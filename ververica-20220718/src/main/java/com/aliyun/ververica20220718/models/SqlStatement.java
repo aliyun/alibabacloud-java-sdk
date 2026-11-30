@@ -4,18 +4,48 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SqlStatement extends TeaModel {
+    /**
+     * <p>The statement index.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("index")
     public Integer index;
 
+    /**
+     * <p>The error or status information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SQL execution failed</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>The single SQL script.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SELECT * FROM orders;</p>
+     */
     @NameInMap("sqlScript")
     public String sqlScript;
 
+    /**
+     * <p>The statement status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FINISHED</p>
+     */
     @NameInMap("statusState")
     public String statusState;
 
+    /**
+     * <p>The statement type (DQL / DML_OR_DDL).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DQL</p>
+     */
     @NameInMap("type")
     public String type;
 

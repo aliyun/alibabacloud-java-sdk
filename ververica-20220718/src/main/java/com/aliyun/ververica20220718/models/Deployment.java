@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class Deployment extends TeaModel {
     /**
-     * <p>The data structure required to start the deployed job.</p>
+     * <p>The data structure that is required for a user to start a deployed job.</p>
      */
     @NameInMap("artifact")
     public Artifact artifact;
 
     /**
-     * <p>Resource settings for a batch job.</p>
+     * <p>The batch job resource settings.</p>
      */
     @NameInMap("batchResourceSetting")
     public BatchResourceSetting batchResourceSetting;
 
     /**
-     * <p>Creation time.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714058507</p>
@@ -26,7 +26,7 @@ public class Deployment extends TeaModel {
     public String createdAt;
 
     /**
-     * <p>Creator.</p>
+     * <p>The creator.</p>
      * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
@@ -35,7 +35,7 @@ public class Deployment extends TeaModel {
     public String creator;
 
     /**
-     * <p>Name of the creator.</p>
+     * <p>The name of the creator.</p>
      * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
@@ -44,7 +44,7 @@ public class Deployment extends TeaModel {
     public String creatorName;
 
     /**
-     * <p>Indicates whether the deployed job has been modified after it was started.</p>
+     * <p>The flag that indicates whether the deployed job has been modified after it was started.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -53,7 +53,7 @@ public class Deployment extends TeaModel {
     public Boolean deploymentHasChanged;
 
     /**
-     * <p>Deployed job ID.</p>
+     * <p>The ID of the deployed job.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-0000012312****</p>
@@ -62,13 +62,13 @@ public class Deployment extends TeaModel {
     public String deploymentId;
 
     /**
-     * <p>Deployment target.</p>
+     * <p>The deployment target.</p>
      */
     @NameInMap("deploymentTarget")
     public BriefDeploymentTarget deploymentTarget;
 
     /**
-     * <p>Description.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>this is a deployment description</p>
@@ -77,7 +77,7 @@ public class Deployment extends TeaModel {
     public String description;
 
     /**
-     * <p>Engine version.</p>
+     * <p>The DPI engine version.</p>
      * 
      * <strong>example:</strong>
      * <p>vvr-6.0.0-flink-1.15</p>
@@ -86,12 +86,10 @@ public class Deployment extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>Execution mode.</p>
+     * <p>The execution mode. Valid values:</p>
      * <ul>
-     * <li><p>STREAMING: stream mode.</p>
-     * </li>
-     * <li><p>BATCH: batch mode.</p>
-     * </li>
+     * <li>STREAMING: streaming mode</li>
+     * <li>BATCH: batch mode</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,7 +99,7 @@ public class Deployment extends TeaModel {
     public String executionMode;
 
     /**
-     * <p>Flink configuration.</p>
+     * <p>The Flink configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;taskmanager.numberOfTaskSlots&quot;:&quot;1&quot;}</p>
@@ -110,31 +108,34 @@ public class Deployment extends TeaModel {
     public java.util.Map<String, ?> flinkConf;
 
     /**
-     * <p>A summary of information about the job instances under the deployed job.</p>
+     * <p>The summary of job instance information for the deployed job.</p>
      */
     @NameInMap("jobSummary")
     public JobSummary jobSummary;
 
     /**
-     * <p>Job labels.</p>
+     * <p>The job labels.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
      */
     @NameInMap("labels")
     public java.util.Map<String, ?> labels;
 
     /**
-     * <p>Job variables.</p>
+     * <p>The job variables.</p>
      */
     @NameInMap("localVariables")
     public java.util.List<LocalVariable> localVariables;
 
     /**
-     * <p>Log configuration.</p>
+     * <p>The log configuration.</p>
      */
     @NameInMap("logging")
     public Logging logging;
 
     /**
-     * <p>Modification time.</p>
+     * <p>The modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714058843</p>
@@ -143,7 +144,7 @@ public class Deployment extends TeaModel {
     public String modifiedAt;
 
     /**
-     * <p>Modifier.</p>
+     * <p>The modifier.</p>
      * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
@@ -152,7 +153,7 @@ public class Deployment extends TeaModel {
     public String modifier;
 
     /**
-     * <p>Name of the modifier.</p>
+     * <p>The name of the modifier.</p>
      * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
@@ -161,7 +162,7 @@ public class Deployment extends TeaModel {
     public String modifierName;
 
     /**
-     * <p>Deployed job name.</p>
+     * <p>The name of the deployed job.</p>
      * 
      * <strong>example:</strong>
      * <p>deploymentName</p>
@@ -170,7 +171,7 @@ public class Deployment extends TeaModel {
     public String name;
 
     /**
-     * <p>The name of the namespace.</p>
+     * <p>The name of the project space.</p>
      * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
@@ -179,7 +180,7 @@ public class Deployment extends TeaModel {
     public String namespace;
 
     /**
-     * <p>Associated job draft ID.</p>
+     * <p>The ID of the associated job draft.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000003</p>
@@ -188,13 +189,13 @@ public class Deployment extends TeaModel {
     public String referencedDeploymentDraftId;
 
     /**
-     * <p>Resource settings for a stream job.</p>
+     * <p>The streaming job resource settings.</p>
      */
     @NameInMap("streamingResourceSetting")
     public StreamingResourceSetting streamingResourceSetting;
 
     /**
-     * <p>Workspace.</p>
+     * <p>The workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>

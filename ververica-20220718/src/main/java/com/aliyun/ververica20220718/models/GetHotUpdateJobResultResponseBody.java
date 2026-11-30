@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetHotUpdateJobResultResponseBody extends TeaModel {
     /**
-     * <p>The result of the dynamic update.</p>
+     * <p>The dynamic update result.</p>
      */
     @NameInMap("data")
     public HotUpdateJobResult data;
 
     /**
      * <ul>
-     * <li><p>If the success parameter is false, an error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the success parameter is true, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetHotUpdateJobResultResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the success parameter is false, an error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the success parameter is true, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetHotUpdateJobResultResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. The success parameter indicates whether the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetHotUpdateJobResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -4,12 +4,24 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class DraftValidationDetail extends TeaModel {
+    /**
+     * <p>The list of fault details for the data validation of the job draft metadata.</p>
+     */
     @NameInMap("draftMetaInfoErrorDetails")
     public java.util.List<DraftMetaInfoErrorDetail> draftMetaInfoErrorDetails;
 
+    /**
+     * <p>The error details of the SQL check.</p>
+     */
     @NameInMap("sqlErrorDetail")
     public ValidationErrorDetails sqlErrorDetail;
 
+    /**
+     * <p>The SQL check result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>VALIDATION_RESULT_VALID_INSERT_QUERY</p>
+     */
     @NameInMap("sqlValidationResult")
     public String sqlValidationResult;
 

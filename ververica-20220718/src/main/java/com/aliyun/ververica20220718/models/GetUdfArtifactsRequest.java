@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUdfArtifactsRequest extends TeaModel {
     /**
-     * <p>The name of the JAR or Python file that corresponds to the UDF.</p>
+     * <p>The name of the JAR or Python file corresponding to the UDF.</p>
      * 
      * <strong>example:</strong>
      * <p>test-udf</p>

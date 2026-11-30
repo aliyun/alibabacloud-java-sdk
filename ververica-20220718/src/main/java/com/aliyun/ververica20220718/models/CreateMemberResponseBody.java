@@ -5,10 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateMemberResponseBody extends TeaModel {
     /**
+     * <p>The member data.</p>
      * <ul>
-     * <li><p>If the value of success was false, a null value was returned.</p>
+     * <li><p>If success is false, an empty value is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, the authorization information was returned.</p>
+     * <li><p>If success is true, the authorization information is returned.</p>
      * </li>
      * </ul>
      */
@@ -16,10 +17,11 @@ public class CreateMemberResponseBody extends TeaModel {
     public Member data;
 
     /**
+     * <p>The business error code.</p>
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, a business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -30,10 +32,11 @@ public class CreateMemberResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The business error message.</p>
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, a business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +47,7 @@ public class CreateMemberResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code. The value is always 200. Use the success parameter to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -62,7 +65,7 @@ public class CreateMemberResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

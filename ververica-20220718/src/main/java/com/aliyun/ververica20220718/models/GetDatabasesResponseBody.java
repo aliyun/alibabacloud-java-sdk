@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetDatabasesResponseBody extends TeaModel {
     /**
-     * <p>The list of databases that meet the specified conditions when success is true. This value is empty when success is false.</p>
+     * <p>If success is true, a list of databases that meet the conditions is returned. If success is false, an empty value is returned.</p>
      */
     @NameInMap("data")
     public java.util.List<Database> data;
 
     /**
      * <ul>
-     * <li><p>If success is false, a business error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
      * <li><p>If success is true, an empty value is returned.</p>
      * </li>
@@ -26,7 +26,7 @@ public class GetDatabasesResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If success is false, a business error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
      * <li><p>If success is true, an empty value is returned.</p>
      * </li>
@@ -39,7 +39,7 @@ public class GetDatabasesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.</p>
+     * <p>The business status code, which is always 200. The success parameter indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetDatabasesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

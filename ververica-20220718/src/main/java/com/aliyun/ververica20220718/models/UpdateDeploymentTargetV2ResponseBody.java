@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class UpdateDeploymentTargetV2ResponseBody extends TeaModel {
     /**
-     * <p>The details of the deployment target.</p>
+     * <p>The deployment target details.</p>
      * 
      * <strong>example:</strong>
-     * <p>As shown in the response example.</p>
+     * <p>As shown in the response example</p>
      */
     @NameInMap("data")
     public DeploymentTarget data;
 
     /**
-     * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class UpdateDeploymentTargetV2ResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -32,7 +32,7 @@ public class UpdateDeploymentTargetV2ResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class UpdateDeploymentTargetV2ResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

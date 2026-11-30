@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemberRequest extends TeaModel {
     /**
-     * <p>The permission information about the member.</p>
+     * <p>The details of the member authorization information.</p>
      */
     @NameInMap("body")
     public Member body;

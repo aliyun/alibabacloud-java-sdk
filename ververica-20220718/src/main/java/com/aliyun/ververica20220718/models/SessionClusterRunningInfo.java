@@ -4,12 +4,27 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SessionClusterRunningInfo extends TeaModel {
+    /**
+     * <p>The update time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1794225660</p>
+     */
     @NameInMap("lastUpdateTime")
     public Long lastUpdateTime;
 
+    /**
+     * <p>The IDs of the deployment jobs running on the session cluster.</p>
+     */
     @NameInMap("referenceDeploymentIds")
     public java.util.List<String> referenceDeploymentIds;
 
+    /**
+     * <p>The start time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1794225600</p>
+     */
     @NameInMap("startedAt")
     public Long startedAt;
 

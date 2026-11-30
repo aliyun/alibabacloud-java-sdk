@@ -4,12 +4,21 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class ResourceQuota extends TeaModel {
+    /**
+     * <p>The allocated resources.</p>
+     */
     @NameInMap("limit")
     public ResourceSpec limit;
 
+    /**
+     * <p>The guaranteed resources.</p>
+     */
     @NameInMap("request")
     public ResourceSpec request;
 
+    /**
+     * <p>The used resources.</p>
+     */
     @NameInMap("used")
     public ResourceSpec used;
 

@@ -8,16 +8,22 @@ public class Table extends TeaModel {
      * <p>The comment.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试订单表</p>
+     * <p>Test order table</p>
      */
     @NameInMap("comment")
     public String comment;
 
+    /**
+     * <p>The table metadata.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;value&quot;}</p>
+     */
     @NameInMap("metadata")
     public java.util.Map<String, String> metadata;
 
     /**
-     * <p>The name of the table.</p>
+     * <p>The table name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,25 +33,34 @@ public class Table extends TeaModel {
     public String name;
 
     /**
-     * <p>The partition key column.</p>
+     * <p>The partition keys.</p>
      */
     @NameInMap("partitionKeys")
     public java.util.List<String> partitionKeys;
 
     /**
-     * <p>The parameter configurations of the table.</p>
+     * <p>The table parameter settings.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;value&quot;}</p>
      */
     @NameInMap("properties")
     public java.util.Map<String, ?> properties;
 
     /**
-     * <p>The schema information about the table.</p>
+     * <p>The table schema information.</p>
      */
     @NameInMap("schema")
     public Schema schema;
 
     /**
+     * <p>TABLE;
+     *   MATERIALIZED_TABLE;
+     *   VIEW;</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>TABLE</p>
      */
     @NameInMap("tableType")
     public String tableType;

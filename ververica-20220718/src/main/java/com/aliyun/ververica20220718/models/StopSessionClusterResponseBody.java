@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StopSessionClusterResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error code. This field is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -14,7 +14,7 @@ public class StopSessionClusterResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error message. This field is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class StopSessionClusterResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is fixed to 200. Use the success field to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class StopSessionClusterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

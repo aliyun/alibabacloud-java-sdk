@@ -6,18 +6,27 @@ import com.aliyun.tea.*;
 public class StartSqlExecutionBody extends TeaModel {
     /**
      * <p>The execution description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order data query</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The ID of the associated query script. This is a required parameter. It provides the execution environment configuration (Session Cluster, Flink configuration, etc.) and also serves as the parentResourceId for deduplication.</p>
+     * <p>The ID of the associated query script. This is a required parameter that provides execution environment configurations, such as Session Cluster and Flink configurations, and serves as the parentResourceId for deduplication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sql-f-abc123xyz</p>
      */
     @NameInMap("sqlFileId")
     public String sqlFileId;
 
     /**
-     * <p>The SQL script content to execute.</p>
+     * <p>The content of the SQL script to execute.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SELECT * FROM orders;</p>
      */
     @NameInMap("sqlScript")
     public String sqlScript;

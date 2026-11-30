@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ChatAiAgentRequest extends TeaModel {
     /**
-     * <p>The list of Human-in-the-Loop (HITL) approval decisions, used to resume a session interrupted by a hitlPending event.</p>
+     * <p>The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.</p>
      */
     @NameInMap("hitlDecisions")
     public java.util.List<ChatAiAgentRequestHitlDecisions> hitlDecisions;
 
     /**
-     * <p>The resource references, including jobs and skill lists.</p>
+     * <p>The resource references, including the list of jobs and skills.</p>
      */
     @NameInMap("refs")
     public ChatAiAgentRequestRefs refs;
 
     /**
-     * <p>The session ID. If not specified, the server generates one. For multi-turn conversations, pass the same value across requests.</p>
+     * <p>The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019F8CC7-EAD3-5E06-B0BF-3A2A0638B3DD-deliverData-20260723102220-VM8X0A5VZQ</p>
@@ -26,7 +26,7 @@ public class ChatAiAgentRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The user natural language input. The value must be 1 to 64,000 characters in length.</p>
+     * <p>The natural language input from the user (1 to 64,000 characters).</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -73,7 +73,7 @@ public class ChatAiAgentRequest extends TeaModel {
 
     public static class ChatAiAgentRequestHitlDecisions extends TeaModel {
         /**
-         * <p>The approval decision. Valid values: approve and deny.</p>
+         * <p>The approval decision.</p>
          * 
          * <strong>example:</strong>
          * <p>approve</p>
@@ -82,12 +82,10 @@ public class ChatAiAgentRequest extends TeaModel {
         public String decision;
 
         /**
-         * <p>The approval item ID corresponding to the hitlPending event.</p>
+         * <p>The ID of the approval item in the corresponding hitlPending event.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>hitl-20261109-0001</p>
          */
         @NameInMap("hitlId")
         public String hitlId;
@@ -117,7 +115,7 @@ public class ChatAiAgentRequest extends TeaModel {
 
     public static class ChatAiAgentRequestRefsJobs extends TeaModel {
         /**
-         * <p>Deployment ID</p>
+         * <p>The deployment job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2a63abb7-7ae7-4902-9970-fe5cff4bd7c1</p>
@@ -126,7 +124,7 @@ public class ChatAiAgentRequest extends TeaModel {
         public String deploymentId;
 
         /**
-         * <p>Job ID</p>
+         * <p>The job instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ccb853c3-1d5a-438d-bf98-346815ad875a</p>

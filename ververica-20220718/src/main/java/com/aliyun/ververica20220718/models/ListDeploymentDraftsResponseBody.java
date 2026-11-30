@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListDeploymentDraftsResponseBody extends TeaModel {
     /**
-     * <p>A list of job drafts that match the query. This parameter is returned if the request is successful. If the request fails, this parameter is empty.</p>
+     * <p>The list of job drafts that meet the query conditions. If success is false, this value is empty.</p>
      */
     @NameInMap("data")
     public java.util.List<DeploymentDraft> data;
 
     /**
      * <ul>
-     * <li><p>If the request fails, the error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the request fails, the error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. If this parameter is not empty and its value is not 200, the request failed.</p>
+     * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -48,7 +48,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -57,7 +57,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries on the returned page.</p>
+     * <p>The number of elements on the requested page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -75,7 +75,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -84,7 +84,7 @@ public class ListDeploymentDraftsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of elements that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>69</p>

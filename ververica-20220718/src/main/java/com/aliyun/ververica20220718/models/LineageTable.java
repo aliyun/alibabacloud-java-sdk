@@ -21,6 +21,9 @@ public class LineageTable extends TeaModel {
 
     /**
      * <p>The information about the table. The information includes the user who creates the table, the user who modifies the table, and the creation time and modification time of the table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;createdAt&quot;:&quot;1794225600000&quot;,&quot;modifiedAt&quot;:&quot;1794225660000&quot;,&quot;creator&quot;:&quot;data-team&quot;,&quot;modifier&quot;:&quot;data-team&quot;}</p>
      */
     @NameInMap("properties")
     public java.util.Map<String, ?> properties;
@@ -36,6 +39,9 @@ public class LineageTable extends TeaModel {
 
     /**
      * <p>The parameters of the table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;connector&quot;:&quot;kafka&quot;}</p>
      */
     @NameInMap("with")
     public java.util.Map<String, ?> with;

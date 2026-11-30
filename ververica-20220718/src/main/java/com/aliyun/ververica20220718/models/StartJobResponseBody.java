@@ -5,16 +5,19 @@ import com.aliyun.tea.*;
 
 public class StartJobResponseBody extends TeaModel {
     /**
-     * <p>The detailed information about the access denial.</p>
+     * <p>The details of the access denial. This is returned only when the user does not have the required permissions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
      * <ul>
-     * <li><p>When \<code>success\\</code> is \<code>true\\</code>, the created instance information is returned.</p>
+     * <li><p>If success is true, the created instance information is returned.</p>
      * </li>
-     * <li><p>Returns an empty value if \<code>success\\</code> is false.</p>
+     * <li><p>If success is false, a null value is returned.</p>
      * </li>
      * </ul>
      */
@@ -23,9 +26,9 @@ public class StartJobResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>When success is true, an empty value is returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -37,9 +40,9 @@ public class StartJobResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If success is false, a business error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>When \<code>success\\</code> is true, an empty value is returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -50,7 +53,7 @@ public class StartJobResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>Fixed value: 200.</p>
+     * <p>The fixed value 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -59,7 +62,7 @@ public class StartJobResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
@@ -68,7 +71,7 @@ public class StartJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the service request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

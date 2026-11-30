@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     /**
-     * <p>The list of jobs that meet the filter criteria. This parameter is returned only when the request is successful.</p>
+     * <p>The list of jobs that meet the conditions. This field is returned when success is true, and is empty when success is false.</p>
      */
     @NameInMap("data")
     public java.util.List<ScheduledPlanExecutedInfo> data;
 
     /**
-     * <p>The error code that is returned if the request fails.</p>
+     * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request fails.</p>
+     * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. The value is always 200. Use the \<code>success\\</code> parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success field to determine whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries on the returned page.</p>
+     * <p>The number of entries per page for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -65,7 +65,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -74,7 +74,7 @@ public class ListScheduledPlanExecutedHistoryResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that meet the filter criteria.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>

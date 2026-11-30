@@ -15,10 +15,10 @@ public class CreateSavepointRequest extends TeaModel {
     public String deploymentId;
 
     /**
-     * <p>The description of the savepoint.</p>
+     * <p>The description of the job snapshot.</p>
      * 
      * <strong>example:</strong>
-     * <p>Job snapshot description</p>
+     * <p>Retained for version upgrade</p>
      */
     @NameInMap("description")
     public String description;
@@ -26,9 +26,9 @@ public class CreateSavepointRequest extends TeaModel {
     /**
      * <p>Specifies whether to use the native format mode. Valid values:</p>
      * <ul>
-     * <li><p>true: The native format mode is used.</p>
+     * <li><p>true: Use.</p>
      * </li>
-     * <li><p>false: The native format mode is not used.</p>
+     * <li><p>false: Do not use.</p>
      * </li>
      * </ul>
      * 

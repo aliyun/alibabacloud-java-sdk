@@ -8,7 +8,7 @@ public class GetFolderHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>The workspace ID. You can view the ID by clicking <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute console, or call the ListEditableNamespace operation to query project workspaces where you have edit permissions. The returned parameter is WorkspaceId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

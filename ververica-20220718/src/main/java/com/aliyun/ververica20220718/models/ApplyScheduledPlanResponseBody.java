@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ApplyScheduledPlanResponseBody extends TeaModel {
     /**
-     * <p>The data structure of the applied scheduled plan.</p>
+     * <p>The data structure that represents the applied scheduled plan.</p>
      */
     @NameInMap("data")
     public ScheduledPlanAppliedInfo data;
 
     /**
-     * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The business error code. This field is returned only when success is false.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ApplyScheduledPlanResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error message. This field is returned only when success is false.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ApplyScheduledPlanResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is returned. Use the \<code>success\\</code> parameter to determine if the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success field to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class ApplyScheduledPlanResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
@@ -47,7 +47,7 @@ public class ApplyScheduledPlanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

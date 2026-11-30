@@ -12,9 +12,9 @@ public class GetDeployDeploymentDraftResultResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>The error code. This parameter is returned when the request fails.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetDeployDeploymentDraftResultResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>The error message. This parameter is returned when the request fails.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetDeployDeploymentDraftResultResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value other than 200 indicates that the request failed.</p>
+     * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetDeployDeploymentDraftResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

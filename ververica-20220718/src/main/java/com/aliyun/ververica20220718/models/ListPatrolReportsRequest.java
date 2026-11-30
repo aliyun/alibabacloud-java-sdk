@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPatrolReportsRequest extends TeaModel {
     /**
-     * <p>The end time of the query. Unit: milliseconds (UNIX timestamp).</p>
+     * <p>The end time for the query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1718086400000</p>
@@ -23,12 +23,7 @@ public class ListPatrolReportsRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>Filters reports by inspection scope type. Valid values:</p>
-     * <ul>
-     * <li>ALL</li>
-     * <li>TAGS</li>
-     * <li>DEPLOYMENTS</li>
-     * </ul>
+     * <p>The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.</p>
      * 
      * <strong>example:</strong>
      * <p>ALL</p>
@@ -46,7 +41,7 @@ public class ListPatrolReportsRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The start time of the query. Unit: milliseconds (UNIX timestamp).</p>
+     * <p>The start time for the query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1718000000000</p>
@@ -55,13 +50,7 @@ public class ListPatrolReportsRequest extends TeaModel {
     public Long startDate;
 
     /**
-     * <p>Filters reports by status. Valid values:</p>
-     * <ul>
-     * <li>PENDING</li>
-     * <li>IN_PROGRESS</li>
-     * <li>COMPLETED</li>
-     * <li>FAILED</li>
-     * </ul>
+     * <p>The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.</p>
      * 
      * <strong>example:</strong>
      * <p>PENDING</p>
@@ -70,12 +59,7 @@ public class ListPatrolReportsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>Filters reports by trigger type. Valid values:</p>
-     * <ul>
-     * <li>CRON</li>
-     * <li>MANUAL</li>
-     * <li>INNER_API</li>
-     * </ul>
+     * <p>The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.</p>
      * 
      * <strong>example:</strong>
      * <p>CRON</p>

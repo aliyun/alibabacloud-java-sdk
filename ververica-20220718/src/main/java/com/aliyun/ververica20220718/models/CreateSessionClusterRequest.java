@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSessionClusterRequest extends TeaModel {
     /**
-     * <p>The data structure of the session cluster to create.</p>
+     * <p>The data structure that represents the session cluster to be created.</p>
      */
     @NameInMap("body")
     public SessionCluster body;

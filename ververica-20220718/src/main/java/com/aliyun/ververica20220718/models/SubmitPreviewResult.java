@@ -4,12 +4,27 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SubmitPreviewResult extends TeaModel {
+    /**
+     * <p>The query ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>query-1</p>
+     */
     @NameInMap("queryId")
     public String queryId;
 
+    /**
+     * <p>session id</p>
+     * 
+     * <strong>example:</strong>
+     * <p>session-1</p>
+     */
     @NameInMap("sessionId")
     public String sessionId;
 
+    /**
+     * <p>The list of result table schemas returned by the SQL query preview.</p>
+     */
     @NameInMap("tableSchemas")
     public java.util.List<TableSchema> tableSchemas;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class JobStartParameters extends TeaModel {
     /**
-     * <p>Job ID</p>
+     * <p>The job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>737d0921-c5ac-47fc-9ba9-07a1e0b4****</p>
@@ -14,19 +14,22 @@ public class JobStartParameters extends TeaModel {
     public String deploymentId;
 
     /**
-     * <p>Job instance ID</p>
+     * <p>The job instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>00000000-0000-0000-0000-000000005043</p>
      */
     @NameInMap("jobId")
     public String jobId;
 
     /**
-     * <p>Job variables</p>
+     * <p>The job variables.</p>
      */
     @NameInMap("localVariables")
     public java.util.List<LocalVariable> localVariables;
 
     /**
-     * <p>Resource queue for job execution</p>
+     * <p>The resource queue for job execution.</p>
      * 
      * <strong>example:</strong>
      * <p>default-queue</p>
@@ -35,7 +38,7 @@ public class JobStartParameters extends TeaModel {
     public String resourceQueueName;
 
     /**
-     * <p>Job start offset settings</p>
+     * <p>The job startup position settings.</p>
      */
     @NameInMap("restoreStrategy")
     public DeploymentRestoreStrategy restoreStrategy;

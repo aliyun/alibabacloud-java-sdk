@@ -4,21 +4,57 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class NodeExecutionStatusDTO extends TeaModel {
+    /**
+     * <p>The ID of the execution instance for the workflow node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>00112233-4455-4677-8899-aabbccddeeff</p>
+     */
     @NameInMap("executionId")
     public String executionId;
 
+    /**
+     * <p>The name of the project workspace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-flink-bigdata-default</p>
+     */
     @NameInMap("namespace")
     public String namespace;
 
+    /**
+     * <p>The ID of the resource associated with the workflow node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5a27a3aa-c5b9-4dc1-8c86-be57d2d6****</p>
+     */
     @NameInMap("resourceId")
     public String resourceId;
 
+    /**
+     * <p>The execution status of the workflow node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SUCCESS</p>
+     */
     @NameInMap("status")
     public String status;
 
+    /**
+     * <p>The type of the workflow node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>MATERIALIZED_TABLE</p>
+     */
     @NameInMap("type")
     public String type;
 
+    /**
+     * <p>The workspace ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>710d6a64d8****</p>
+     */
     @NameInMap("workspace")
     public String workspace;
 

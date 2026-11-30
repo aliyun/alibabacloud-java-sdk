@@ -4,6 +4,12 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class Cell extends TeaModel {
+    /**
+     * <p>The string value of the cell.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Alice</p>
+     */
     @NameInMap("value")
     public String value;
 

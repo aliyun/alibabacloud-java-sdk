@@ -4,6 +4,9 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class Row extends TeaModel {
+    /**
+     * <p>The list of cells corresponding to each column in the row.</p>
+     */
     @NameInMap("cells")
     public java.util.List<Cell> cells;
 

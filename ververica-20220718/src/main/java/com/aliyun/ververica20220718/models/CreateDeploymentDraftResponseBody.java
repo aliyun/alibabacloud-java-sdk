@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateDeploymentDraftResponseBody extends TeaModel {
     /**
-     * <p>The data structure of the job draft.</p>
+     * <p>The data structure for the job draft.</p>
      */
     @NameInMap("data")
     public DeploymentDraft data;
 
     /**
      * <ul>
-     * <li><p>If \<code>success\\</code> is \<code>false\\</code>, an error code is returned.</p>
+     * <li><p>When success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If \<code>success\\</code> is \<code>true\\</code>, this parameter is empty.</p>
+     * <li><p>When success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If \<code>success\\</code> is \<code>false\\</code>, an error message is returned.</p>
+     * <li><p>When success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If \<code>success\\</code> is \<code>true\\</code>, this parameter is empty.</p>
+     * <li><p>When success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>Indicates whether the request was successful. A value other than 200 indicates that the request failed.</p>
+     * <p>The business status code, which is uniformly 200. If the value is not empty and not 200, the request failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class CreateDeploymentDraftResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

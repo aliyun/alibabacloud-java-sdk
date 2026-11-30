@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDeploymentsRequest extends TeaModel {
     /**
-     * <p>Creator UID.</p>
+     * <p>The UID of the creator.</p>
      * 
      * <strong>example:</strong>
      * <p>183899668*******</p>
@@ -14,7 +14,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String creator;
 
     /**
-     * <p>Deployment execution mode.</p>
+     * <p>The execution mode of the deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>STREAMING</p>
@@ -23,7 +23,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String executionMode;
 
     /**
-     * <p>Label name.</p>
+     * <p>The label name.</p>
      * 
      * <strong>example:</strong>
      * <p>key</p>
@@ -32,7 +32,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String labelKey;
 
     /**
-     * <p>Tag values. Multiple values are separated by semicolons.</p>
+     * <p>The label values. Separate multiple values with semicolons.</p>
      * 
      * <strong>example:</strong>
      * <p>value1,value2</p>
@@ -41,7 +41,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String labelValueArray;
 
     /**
-     * <p>Modifier UID.</p>
+     * <p>The UID of the modifier.</p>
      * 
      * <strong>example:</strong>
      * <p>183899668*******</p>
@@ -50,7 +50,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String modifier;
 
     /**
-     * <p>Deployment name.</p>
+     * <p>The deployment name.</p>
      * 
      * <strong>example:</strong>
      * <p>vvp_ds_0522</p>
@@ -59,7 +59,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.</p>
+     * <p>The index of the requested page. Minimum value: 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.</p>
+     * <p>The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -77,7 +77,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Sorting method. Supports returning data in descending order by creation time or updated time.</p>
+     * <p>The sorting method. Data can be returned in descending order of creation time or modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>gmt_create</p>
@@ -86,7 +86,7 @@ public class ListDeploymentsRequest extends TeaModel {
     public String sortName;
 
     /**
-     * <p>The status of the latest job for the deployment.</p>
+     * <p>The latest job status of the deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

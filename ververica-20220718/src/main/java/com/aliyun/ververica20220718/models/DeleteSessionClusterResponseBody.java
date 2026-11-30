@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteSessionClusterResponseBody extends TeaModel {
     /**
-     * <p>The data structure of the deleted session cluster.</p>
+     * <p>The data structure that represents the deleted session cluster.</p>
      */
     @NameInMap("data")
     public SessionCluster data;
 
     /**
-     * <p>This parameter is not empty and indicates the error code if \<code>success\\</code> is \<code>false\\</code>. This parameter is empty if \<code>success\\</code> is \<code>true\\</code>.</p>
+     * <p>The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>This parameter is not empty and indicates the error message if \<code>success\\</code> is \<code>false\\</code>. This parameter is empty if \<code>success\\</code> is \<code>true\\</code>.</p>
+     * <p>The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is returned. The \<code>success\\</code> parameter indicates whether the request was successful.</p>
+     * <p>The business status code. The value is fixed to 200. Use the success parameter to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class DeleteSessionClusterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

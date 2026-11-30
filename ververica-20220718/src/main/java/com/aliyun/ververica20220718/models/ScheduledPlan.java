@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ScheduledPlan extends TeaModel {
     /**
+     * <p>The creation time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723197248</p>
      */
@@ -12,6 +14,8 @@ public class ScheduledPlan extends TeaModel {
     public String createdAt;
 
     /**
+     * <p>The creator.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -19,6 +23,8 @@ public class ScheduledPlan extends TeaModel {
     public String creator;
 
     /**
+     * <p>The creator name.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -26,6 +32,8 @@ public class ScheduledPlan extends TeaModel {
     public String creatorName;
 
     /**
+     * <p>The job instance ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000001</p>
      */
@@ -33,6 +41,8 @@ public class ScheduledPlan extends TeaModel {
     public String deploymentId;
 
     /**
+     * <p>The modification time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723197248</p>
      */
@@ -40,6 +50,8 @@ public class ScheduledPlan extends TeaModel {
     public String modifiedAt;
 
     /**
+     * <p>The modifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -47,6 +59,8 @@ public class ScheduledPlan extends TeaModel {
     public String modifier;
 
     /**
+     * <p>The modifier name.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -54,6 +68,8 @@ public class ScheduledPlan extends TeaModel {
     public String modifierName;
 
     /**
+     * <p>The scheduled plan name.</p>
+     * 
      * <strong>example:</strong>
      * <p>test-scheduled-plan</p>
      */
@@ -61,6 +77,8 @@ public class ScheduledPlan extends TeaModel {
     public String name;
 
     /**
+     * <p>The namespace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
@@ -68,16 +86,23 @@ public class ScheduledPlan extends TeaModel {
     public String namespace;
 
     /**
+     * <p>The scheduled plan source.</p>
+     * 
      * <strong>example:</strong>
      * <p>USER_DEFINED</p>
      */
     @NameInMap("origin")
     public String origin;
 
+    /**
+     * <p>The periodic scheduling policies.</p>
+     */
     @NameInMap("periodicSchedulingPolicies")
     public java.util.List<PeriodicSchedulingPolicy> periodicSchedulingPolicies;
 
     /**
+     * <p>The scheduled plan ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>f3b4ec1e-85dc-4b1d-9726-1d7f4c37****</p>
      */
@@ -85,6 +110,8 @@ public class ScheduledPlan extends TeaModel {
     public String scheduledPlanId;
 
     /**
+     * <p>The scheduled plan status.</p>
+     * 
      * <strong>example:</strong>
      * <p>FINISHED</p>
      */
@@ -92,6 +119,8 @@ public class ScheduledPlan extends TeaModel {
     public String status;
 
     /**
+     * <p>Indicates whether the scheduled plan is updated by a user.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -99,6 +128,8 @@ public class ScheduledPlan extends TeaModel {
     public Boolean updatedByUser;
 
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

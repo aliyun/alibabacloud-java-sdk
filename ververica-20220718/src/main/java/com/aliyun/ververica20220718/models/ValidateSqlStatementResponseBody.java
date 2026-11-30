@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ValidateSqlStatementResponseBody extends TeaModel {
     /**
-     * <p>The returned data, which represents the details of SQL validation results.</p>
+     * <p>The details of the SQL validation result.</p>
      */
     @NameInMap("data")
     public SqlStatementValidationResult data;
 
     /**
-     * <p>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</p>
+     * <p>The business error code. This parameter is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ValidateSqlStatementResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</p>
+     * <p>The business error message. This parameter is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ValidateSqlStatementResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200.</p>
+     * <p>The business status code, which is always 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class ValidateSqlStatementResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchResourceSetting extends TeaModel {
     /**
-     * <p>The resource parameters in basic mode.</p>
+     * <p>The basic mode resource settings.</p>
      */
     @NameInMap("basicResourceSetting")
     public BasicResourceSetting basicResourceSetting;

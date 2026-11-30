@@ -11,7 +11,7 @@ public class ValidateDeploymentDraftAsyncResponseBody extends TeaModel {
     public ValidateDeploymentDraftAsyncResponseBodyData data;
 
     /**
-     * <p>The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ValidateDeploymentDraftAsyncResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ValidateDeploymentDraftAsyncResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code. This is always 200. Use the success parameter to determine if the request was successful.</p>
+     * <p>The business status code, which is always 200. The success field indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class ValidateDeploymentDraftAsyncResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,7 +110,7 @@ public class ValidateDeploymentDraftAsyncResponseBody extends TeaModel {
 
     public static class ValidateDeploymentDraftAsyncResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.</p>
+         * <p>The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.</p>
          * 
          * <strong>example:</strong>
          * <p>b3dcdb25-bf36-457d-92ba-a36077e8****</p>

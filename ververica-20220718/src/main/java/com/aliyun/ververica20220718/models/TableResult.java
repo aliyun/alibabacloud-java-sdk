@@ -5,16 +5,25 @@ import com.aliyun.tea.*;
 
 public class TableResult extends TeaModel {
     /**
-     * <p>The ID of the collect sink operator.</p>
+     * <p>The ID of the collect sink operator corresponding to the result table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7b9d2965-0716-46d3-b0c2-673e245943a2</p>
      */
     @NameInMap("collectSinkOperatorId")
     public String collectSinkOperatorId;
 
+    /**
+     * <p>The change information for each row in the result table.</p>
+     */
     @NameInMap("rowUpdates")
     public java.util.List<RowUpdate> rowUpdates;
 
     /**
-     * <p>The name of the table.</p>
+     * <p>The name of the result table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>orders</p>
      */
     @NameInMap("tableName")
     public String tableName;

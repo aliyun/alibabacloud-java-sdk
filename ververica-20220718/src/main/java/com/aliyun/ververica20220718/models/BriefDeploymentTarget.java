@@ -14,10 +14,14 @@ public class BriefDeploymentTarget extends TeaModel {
     public String mode;
 
     /**
-     * <p>The name of the queue used for the deployment.</p>
+     * <p>The name.</p>
+     * <ul>
+     * <li>perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.</li>
+     * <li>session type: Use the session cluster name.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
-     * <p>vvp-workload</p>
+     * <p>default-queue</p>
      */
     @NameInMap("name")
     public String name;

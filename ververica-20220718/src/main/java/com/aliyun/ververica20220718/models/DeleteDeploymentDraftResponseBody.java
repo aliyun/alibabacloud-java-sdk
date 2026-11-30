@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class DeleteDeploymentDraftResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If \<code>success\\</code> is \<code>false\\</code>, an error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If \<code>success\\</code> is \<code>true\\</code>, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -20,9 +20,9 @@ public class DeleteDeploymentDraftResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If \<code>success\\</code> is \<code>false\\</code>, an error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If \<code>success\\</code> is \<code>true\\</code>, this parameter is empty.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -33,7 +33,7 @@ public class DeleteDeploymentDraftResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value other than 200 indicates that the request failed.</p>
+     * <p>Indicates whether the business request is successful. If this value is not empty and is not 200, the business processing fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -42,7 +42,7 @@ public class DeleteDeploymentDraftResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
@@ -51,7 +51,7 @@ public class DeleteDeploymentDraftResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

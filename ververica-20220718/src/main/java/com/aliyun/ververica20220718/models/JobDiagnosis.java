@@ -22,11 +22,17 @@ public class JobDiagnosis extends TeaModel {
     @NameInMap("diagnoseTime")
     public Long diagnoseTime;
 
+    /**
+     * <p>The health score. Valid values: 0 to 100 when not null.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("healthScore")
     public Integer healthScore;
 
     /**
-     * <p>The namespace.</p>
+     * <p>The project namespace.</p>
      * 
      * <strong>example:</strong>
      * <p>default-namespace-*****</p>

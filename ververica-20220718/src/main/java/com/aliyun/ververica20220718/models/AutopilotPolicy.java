@@ -91,6 +91,9 @@ public class AutopilotPolicy extends TeaModel {
 
         /**
          * <p>The advanced rule parameters. An empty map indicates that internal default parameters are used. You can override specific internal parameters by using key-value pairs. The entire map is replaced.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;memory-utilization-based.memory-usage.target-utilization&quot;:&quot;0.6&quot;}</p>
          */
         @NameInMap("parameters")
         public java.util.Map<String, String> parameters;

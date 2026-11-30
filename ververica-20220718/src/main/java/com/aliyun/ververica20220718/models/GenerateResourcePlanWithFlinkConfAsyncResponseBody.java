@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If the value of success was true, the asynchronous generation result was returned.</p>
+     * <li><p>If success is true, the asynchronous operation result information is returned.</p>
      * </li>
-     * <li><p>If the value of success was false, a null value was returned.</p>
+     * <li><p>If success is false, a null value is returned.</p>
      * </li>
      * </ul>
      */
@@ -17,9 +17,9 @@ public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -31,9 +31,9 @@ public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel
     public String errorMessage;
 
     /**
-     * <p>The value was fixed to 200.</p>
+     * <p>The fixed value 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -62,7 +62,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -125,7 +125,7 @@ public class GenerateResourcePlanWithFlinkConfAsyncResponseBody extends TeaModel
 
     public static class GenerateResourcePlanWithFlinkConfAsyncResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the ticket for you to query the asynchronous generation result.</p>
+         * <p>The ticket ID used to query the asynchronous operation result.</p>
          * 
          * <strong>example:</strong>
          * <p>b3dcdb25-bf36-457d-92ba-a36077e8****</p>

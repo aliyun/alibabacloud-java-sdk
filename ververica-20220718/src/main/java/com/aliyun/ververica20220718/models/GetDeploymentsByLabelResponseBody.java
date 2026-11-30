@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentsByLabelResponseBody extends TeaModel {
     /**
-     * <p>The details of the deployed jobs.</p>
+     * <p>The data structure that describes a complete deployed job.</p>
      */
     @NameInMap("data")
     public java.util.List<Deployment> data;
 
     /**
-     * <p>The error code. This parameter is returned only if the request fails.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetDeploymentsByLabelResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned only if the request fails.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetDeploymentsByLabelResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is returned for a successful request. To determine whether an API call is successful, check the \<code>success\\</code> parameter.</p>
+     * <p>The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class GetDeploymentsByLabelResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

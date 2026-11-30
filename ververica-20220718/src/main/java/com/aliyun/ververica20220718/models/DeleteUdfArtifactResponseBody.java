@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class DeleteUdfArtifactResponseBody extends TeaModel {
     /**
-     * <p>The result of deleting the user-defined function file.</p>
+     * <p>The result of deleting the custom function file.</p>
      */
     @NameInMap("data")
     public DeleteUdfArtifactResult data;
 
     /**
      * <ul>
-     * <li><p>If success is false, an error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If success is true, this parameter is empty.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class DeleteUdfArtifactResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If success is false, an error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If success is true, this parameter is empty.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class DeleteUdfArtifactResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is returned. Use the success parameter to check if the request was successful.</p>
+     * <p>The business status code, which is always 200. The success field indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class DeleteUdfArtifactResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFolderRequest extends TeaModel {
     /**
-     * <p>The structure of data in the folder.</p>
+     * <p>The data structure of the folder.</p>
      */
     @NameInMap("body")
     public Folder body;

@@ -11,7 +11,7 @@ public class StopSqlExecutionResponseBody extends TeaModel {
     public StopSqlExecutionResponseBodyData data;
 
     /**
-     * <p>The business error code. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class StopSqlExecutionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The business error message. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class StopSqlExecutionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code, which is always 200. Use success to determine whether the business request was successful.</p>
+     * <p>The business status code, which is always 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class StopSqlExecutionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -119,7 +119,7 @@ public class StopSqlExecutionResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>Indicates whether the stop instruction was successfully initiated.</p>
+         * <p>Indicates whether the stop command is successfully initiated.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

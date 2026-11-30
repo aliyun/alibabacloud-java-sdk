@@ -4,12 +4,30 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SessionClusterFailureInfo extends TeaModel {
+    /**
+     * <p>The failure time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1660120062</p>
+     */
     @NameInMap("failedAt")
     public Long failedAt;
 
+    /**
+     * <p>The failure message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Session集群启动失败。</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>The failure cause.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>KubernetesDeploymentNotProgressing</p>
+     */
     @NameInMap("reason")
     public String reason;
 

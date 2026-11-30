@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetAppliedScheduledPlanResponseBody extends TeaModel {
     /**
-     * <p>The scheduled plan for the application.</p>
+     * <p>The data structure that represents the schedule of the application.</p>
      */
     @NameInMap("data")
     public ScheduledPlanAppliedInfo data;
 
     /**
-     * <p>The error code. This parameter is returned if the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetAppliedScheduledPlanResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned if the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetAppliedScheduledPlanResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class GetAppliedScheduledPlanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

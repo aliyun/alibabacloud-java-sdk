@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMemberRequest extends TeaModel {
     /**
-     * <p>The mappings between the ID and permissions of the member.</p>
+     * <p>The mapping between member accounts and permissions.</p>
      */
     @NameInMap("body")
     public Member body;

@@ -5,31 +5,59 @@ import com.aliyun.tea.*;
 
 public class Function extends TeaModel {
     /**
+     * <p>The name of the function implementation class.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>com.example.flink.MyFunction</p>
      */
     @NameInMap("className")
     public String className;
 
+    /**
+     * <p>The description of the function.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Custom function description</p>
+     */
     @NameInMap("description")
     public String description;
 
     /**
+     * <p>FUNCTION_LANGUAGE_INVALID: <code>FUNCTION_LANGUAGE_INVALID = 0;</code>, FUNCTION_LANGUAGE_JAVA: <code>FUNCTION_LANGUAGE_JAVA = 1;</code>, FUNCTION_LANGUAGE_SCALA: <code>FUNCTION_LANGUAGE_SCALA = 2;</code>, FUNCTION_LANGUAGE_PYTHON: <code>FUNCTION_LANGUAGE_PYTHON = 3;</code></p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FUNCTION_LANGUAGE_JAVA</p>
      */
     @NameInMap("functionLanguage")
     public String functionLanguage;
 
     /**
+     * <p>FUNCTION_TYPE_INVALID: <code>FUNCTION_TYPE_INVALID = 0;</code>, FUNCTION_TYPE_FLINK: <code>FUNCTION_TYPE_FLINK = 1;</code>, FUNCTION_TYPE_UNKNOWN_EXTERNAL: <code>FUNCTION_TYPE_UNKNOWN_EXTERNAL = 2;</code></p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FUNCTION_TYPE_FLINK</p>
      */
     @NameInMap("functionType")
     public String functionType;
 
+    /**
+     * <p>The timestamp of the last modification of the function.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1794225600000</p>
+     */
     @NameInMap("gmtModified")
     public Long gmtModified;
 
     /**
+     * <p>The name of the function.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>myFunction</p>
      */
     @NameInMap("name")
     public String name;

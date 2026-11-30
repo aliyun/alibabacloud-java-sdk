@@ -4,43 +4,82 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SqlFile extends TeaModel {
+    /**
+     * <p>Specifies whether to run the query script in batch mode.</p>
+     */
     @NameInMap("batchMode")
     @Deprecated
     public String batchMode;
 
+    /**
+     * <p>The description of the query script file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order data query script</p>
+     */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The query script name. This field is required when creating a SqlFile.</p>
+     * <p>The name of the query script. This field is required when you create a SqlFile.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>orders-query</p>
      */
     @NameInMap("name")
     public String name;
 
+    /**
+     * <p>The name of the project workspace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-flink-bigdata-default</p>
+     */
     @NameInMap("namespace")
     public String namespace;
 
     /**
-     * <p>The parent folder ID. This field is required when creating a SqlFile.</p>
+     * <p>The ID of the parent folder. This field is required when you create a SqlFile.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>95c0787c-408f-4e1f-88ba-ef0a84a2c2ee</p>
      */
     @NameInMap("parentId")
     public String parentId;
 
     /**
-     * <p>The session cluster for running the query script. This field is required when creating a SqlFile.</p>
+     * <p>The session cluster used to run the query script. This field is required when you create a SqlFile.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-session</p>
      */
     @NameInMap("sessionClusterName")
     public String sessionClusterName;
 
+    /**
+     * <p>The unique ID of the query script file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sql-f-abc123xyz</p>
+     */
     @NameInMap("sqlFileId")
     public String sqlFileId;
 
     /**
-     * <p>The SQL script. This field is required when creating a SqlFile.</p>
+     * <p>The SQL script. This field is required when you create a SqlFile.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SELECT * FROM orders;</p>
      */
     @NameInMap("sqlScript")
     public String sqlScript;
 
+    /**
+     * <p>The workspace ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>710d6a64d8****</p>
+     */
     @NameInMap("workspace")
     public String workspace;
 

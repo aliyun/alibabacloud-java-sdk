@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateSessionClusterResponseBody extends TeaModel {
     /**
-     * <p>The data structure of the created session cluster.</p>
+     * <p>The data structure that represents the session cluster to be created.</p>
      */
     @NameInMap("data")
     public SessionCluster data;
 
     /**
-     * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error code. This field is not empty and indicates the business error code when success is false. This field is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class CreateSessionClusterResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error message. This field is not empty and indicates the business error message when success is false. This field is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class CreateSessionClusterResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is returned. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success field to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class CreateSessionClusterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetFolderResponseBody extends TeaModel {
     /**
-     * <p>The folder information data structure.</p>
+     * <p>The data structure of the folder information.</p>
      */
     @NameInMap("data")
     public Folder data;
 
     /**
      * <ul>
-     * <li><p>When success is false, a business error code is returned.</p>
+     * <li><p>When success is false, the business error code is returned.</p>
      * </li>
      * <li><p>When success is true, an empty value is returned.</p>
      * </li>
@@ -26,7 +26,7 @@ public class GetFolderResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>When success is false, a business error message is returned.</p>
+     * <li><p>When success is false, the business error message is returned.</p>
      * </li>
      * <li><p>When success is true, an empty value is returned.</p>
      * </li>
@@ -39,7 +39,7 @@ public class GetFolderResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code. If this value is not empty and is not 200, the business request failed.</p>
+     * <p>The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful. If this parameter is not empty and its value is not 200, the business processing failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetFolderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

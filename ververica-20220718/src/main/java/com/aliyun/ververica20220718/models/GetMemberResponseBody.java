@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class GetMemberResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If the value of success was false, a null value was returned.</p>
+     * <li><p>If success is false, a null value is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, the authorization information was returned.</p>
+     * <li><p>If success is true, the authorization information is returned.</p>
      * </li>
      * </ul>
      */
@@ -17,9 +17,9 @@ public class GetMemberResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -31,9 +31,9 @@ public class GetMemberResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class GetMemberResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -62,7 +62,7 @@ public class GetMemberResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class HotUpdateJobFailureInfo extends TeaModel {
     /**
-     * <p>The error level.</p>
+     * <p>The error severity.</p>
      * 
      * <strong>example:</strong>
      * <p>LOW</p>

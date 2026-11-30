@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentDraftLockResponseBody extends TeaModel {
     /**
-     * <p>The details of the edit lock.</p>
+     * <p>The data structure of the edit lock.</p>
      */
     @NameInMap("data")
     public Lock data;
 
     /**
      * <ul>
-     * <li><p>An error code is returned if the request fails.</p>
+     * <li><p>If the value of the success parameter is false, an error code is returned.</p>
      * </li>
-     * <li><p>This parameter is empty if the request succeeds.</p>
+     * <li><p>If the value of the success parameter is true, null is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetDeploymentDraftLockResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>An error message is returned if the request fails.</p>
+     * <li><p>If the value of the success parameter is false, an error message is returned.</p>
      * </li>
-     * <li><p>This parameter is empty if the request succeeds.</p>
+     * <li><p>If the value of the success parameter is true, null is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetDeploymentDraftLockResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value other than 200 indicates that the request failed.</p>
+     * <p>The business status code. If the value is not empty and is not 200, the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -48,7 +48,7 @@ public class GetDeploymentDraftLockResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
@@ -57,7 +57,7 @@ public class GetDeploymentDraftLockResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

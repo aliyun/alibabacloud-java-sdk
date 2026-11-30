@@ -14,7 +14,7 @@ public class BasicResourceSettingSpec extends TeaModel {
     public Double cpu;
 
     /**
-     * <p>The capacity of the memory. Unit: GiB.</p>
+     * <p>The memory size, in GiB.</p>
      * 
      * <strong>example:</strong>
      * <p>4 GiB</p>

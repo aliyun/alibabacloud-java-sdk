@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetLineageInfoResponseBody extends TeaModel {
     /**
-     * <p>The lineage information.</p>
+     * <p>The details of the lineage information.</p>
      */
     @NameInMap("data")
     public LineageInfo data;
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>When success is false, returns the business error code.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>When success is true, returns an empty value.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetLineageInfoResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>When success is false, returns the business error message.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>When success is true, returns an empty value.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetLineageInfoResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code, which is always 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetLineageInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

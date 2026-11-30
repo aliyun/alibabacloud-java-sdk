@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ValidateDeploymentDraftAsyncRequest extends TeaModel {
     /**
-     * <p>The parameter object for the job draft.</p>
+     * <p>The job draft parameter object.</p>
      */
     @NameInMap("body")
     public DraftValidateParams body;

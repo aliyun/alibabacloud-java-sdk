@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePatrolConfigRequest extends TeaModel {
     /**
-     * <p>The cron expression that defines the inspection scheduling time.</p>
+     * <p>The Cron expression that defines the inspection schedule.</p>
      * 
      * <strong>example:</strong>
      * <p>0 2 * * *</p>
@@ -14,7 +14,7 @@ public class UpdatePatrolConfigRequest extends TeaModel {
     public String cron;
 
     /**
-     * <p>Specifies whether to enable the inspection.</p>
+     * <p>Specifies whether to enable inspection.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -100,6 +100,9 @@ public class UpdatePatrolConfigRequest extends TeaModel {
 
         /**
          * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, java.util.List<String>> tags;

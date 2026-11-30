@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLineageInfoRequest extends TeaModel {
     /**
-     * <p>The parameters about the lineage information.</p>
+     * <p>The parameter struct for lineage information.</p>
      */
     @NameInMap("body")
     public GetLineageInfoParams body;

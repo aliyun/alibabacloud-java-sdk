@@ -11,7 +11,7 @@ public class GetDeploymentsByIpResponseBody extends TeaModel {
     public java.util.List<Deployment> data;
 
     /**
-     * <p>The error code. This parameter is returned only when success is false. If success is true, this parameter is empty.</p>
+     * <p>The error code. This parameter is not empty and indicates the business error code when success is false. This parameter is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetDeploymentsByIpResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned only when success is false. If success is true, this parameter is empty.</p>
+     * <p>The error message. This parameter is not empty and indicates the business error message when success is false. This parameter is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetDeploymentsByIpResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 indicates that the request was successful. Use the success parameter to determine whether the business request was successful.</p>
+     * <p>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class GetDeploymentsByIpResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

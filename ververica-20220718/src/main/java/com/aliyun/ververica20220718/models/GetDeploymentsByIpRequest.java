@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentsByIpRequest extends TeaModel {
     /**
-     * <p>The destination IP address. This parameter is used to match the destination sink address of a job.</p>
+     * <p>The destination IP address, which is used to match the destination write address of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>10.100.2.200</p>
@@ -14,7 +14,7 @@ public class GetDeploymentsByIpRequest extends TeaModel {
     public String dstIp;
 
     /**
-     * <p>The destination port. Use this parameter with dstIp.</p>
+     * <p>The destination port, which is used together with dstIp.</p>
      * 
      * <strong>example:</strong>
      * <p>9092</p>
@@ -23,7 +23,7 @@ public class GetDeploymentsByIpRequest extends TeaModel {
     public String dstPort;
 
     /**
-     * <p>Specifies whether to exclude the job summary from the response. If you exclude the summary, only deployment information is returned. This improves performance.</p>
+     * <p>Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class GetDeploymentsByIpRequest extends TeaModel {
     public Boolean ignoreJobSummary;
 
     /**
-     * <p>Specifies whether to exclude resource configuration information. This reduces the size of the returned data.</p>
+     * <p>Specifies whether to ignore the resource configuration information to reduce the response size.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,7 +41,7 @@ public class GetDeploymentsByIpRequest extends TeaModel {
     public Boolean ignoreResourceSetting;
 
     /**
-     * <p>The source IP address. This parameter is used to match the input source address of a job.</p>
+     * <p>The source IP address, which is used to match the input source address of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.1.100</p>
@@ -50,7 +50,7 @@ public class GetDeploymentsByIpRequest extends TeaModel {
     public String srcIp;
 
     /**
-     * <p>The source port. Use this parameter with srcIp for an exact match of the connection.</p>
+     * <p>The source port, which is used together with srcIp for an exact match of the connection.</p>
      * 
      * <strong>example:</strong>
      * <p>54321</p>

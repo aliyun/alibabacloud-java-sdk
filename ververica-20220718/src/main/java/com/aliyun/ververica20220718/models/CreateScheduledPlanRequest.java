@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateScheduledPlanRequest extends TeaModel {
     /**
-     * <p>This data structure represents the scheduled plan to be created.</p>
+     * <p>The data structure that represents the scheduled plan to be created.</p>
      */
     @NameInMap("body")
     public ScheduledPlan body;

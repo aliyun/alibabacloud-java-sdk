@@ -66,6 +66,9 @@ public class DeploymentDraft extends TeaModel {
 
     /**
      * <p>Key-value pairs to apply as labels.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
      */
     @NameInMap("labels")
     public java.util.Map<String, ?> labels;

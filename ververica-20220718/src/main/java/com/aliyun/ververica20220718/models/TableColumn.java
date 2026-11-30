@@ -13,6 +13,12 @@ public class TableColumn extends TeaModel {
     @NameInMap("expression")
     public String expression;
 
+    /**
+     * <p>The logical data type of the column.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>VARCHAR(20)</p>
+     */
     @NameInMap("logicalType")
     public String logicalType;
 
@@ -33,7 +39,7 @@ public class TableColumn extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether the column can have a null value.</p>
+     * <p>Indicates whether the column is nullable.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -42,7 +48,7 @@ public class TableColumn extends TeaModel {
     public Boolean nullable;
 
     /**
-     * <p>The data type of the column.</p>
+     * <p>The field type.</p>
      * 
      * <strong>example:</strong>
      * <p>string</p>

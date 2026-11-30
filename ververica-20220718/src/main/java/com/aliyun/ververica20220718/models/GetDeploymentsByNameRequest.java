@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentsByNameRequest extends TeaModel {
     /**
-     * <p>Specifies whether to exclude job summary information, such as jobName and status, from the response. Set this to true to return only the JobId and improve performance.</p>
+     * <p>Specifies whether to ignore the job summary information, such as jobName and status, in the response and return only the JobId to improve performance.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class GetDeploymentsByNameRequest extends TeaModel {
     public Boolean ignoreJobSummary;
 
     /**
-     * <p>Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, to reduce the response size.</p>
+     * <p>Specifies whether to ignore the resource configuration information, such as parallelism and the number of CUs, to reduce the response data size.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

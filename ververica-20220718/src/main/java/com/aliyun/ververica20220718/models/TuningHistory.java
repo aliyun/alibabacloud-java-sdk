@@ -21,6 +21,9 @@ public class TuningHistory extends TeaModel {
 
     /**
      * <p>The additional annotations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;k&quot;:&quot;v&quot;}</p>
      */
     @NameInMap("annotations")
     public java.util.Map<String, String> annotations;

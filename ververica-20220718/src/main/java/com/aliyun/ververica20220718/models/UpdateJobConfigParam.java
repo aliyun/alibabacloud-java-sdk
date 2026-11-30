@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJobConfigParam extends TeaModel {
     /**
-     * <p>The job parameter configuration.</p>
+     * <p>The job parameter settings.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;table.exec.parallelism：4&quot;}</p>

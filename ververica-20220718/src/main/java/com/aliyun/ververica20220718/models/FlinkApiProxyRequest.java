@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FlinkApiProxyRequest extends TeaModel {
     /**
-     * <p>The path of the Flink UI.</p>
+     * <p>The path of the Flink REST API. For example, you can use /jobs/jobid/config to obtain the configuration information of the job corresponding to the job ID. For more information, see the <a href="https://nightlies.apache.org/flink/flink-docs-release-1.19/zh/docs/ops/rest_api/">Flink community REST API documentation</a>.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("flinkApiPath")
@@ -22,7 +22,7 @@ public class FlinkApiProxyRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The resource ID.</p>
+     * <p>The ID of the resource. If the resource type is jobs, use the job ID. If the resource type is sessionclusters, use the name of the session cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,11 +34,14 @@ public class FlinkApiProxyRequest extends TeaModel {
     /**
      * <p>The type of the resource. Valid values:</p>
      * <ul>
-     * <li><p>jobs</p>
+     * <li>
+     * jobs
      * </li>
-     * <li><p>sessionclusters</p>
+     * <li>
+     * sessionclusters
      * </li>
      * </ul>
+     * 
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

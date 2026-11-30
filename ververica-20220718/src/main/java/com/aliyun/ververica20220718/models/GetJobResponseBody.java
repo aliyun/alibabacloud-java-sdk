@@ -4,14 +4,20 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class GetJobResponseBody extends TeaModel {
+    /**
+     * <p>The access denial details. This parameter is returned only when the user does not have the permissions to perform the operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
+     */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
      * <ul>
-     * <li><p>The job instance information if <code>success</code> is <code>true</code>.</p>
+     * <li><p>If success is true, the queried instance information is returned.</p>
      * </li>
-     * <li><p>An empty object if <code>success</code> is <code>false</code>.</p>
+     * <li><p>If success is false, an empty value is returned.</p>
      * </li>
      * </ul>
      */
@@ -20,9 +26,9 @@ public class GetJobResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>An error code if <code>success</code> is <code>false</code>.</p>
+     * <li><p>If success is false, a business error code is returned.</p>
      * </li>
-     * <li><p>An empty string if <code>success</code> is <code>true</code>.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -34,9 +40,9 @@ public class GetJobResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>An error message if <code>success</code> is <code>false</code>.</p>
+     * <li><p>If success is false, a business error message is returned.</p>
      * </li>
-     * <li><p>An empty string if <code>success</code> is <code>true</code>.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -47,7 +53,7 @@ public class GetJobResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>A fixed value of 200.</p>
+     * <p>Fixed value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -65,7 +71,7 @@ public class GetJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -8,7 +8,7 @@ public class GetDeploymentsByIpHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The ID of the workspace.</p>
+     * <p>The workspace ID. You can view the ID by choosing More &gt; Workspace Details for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query project workspaces on which you have edit permissions. The returned parameter is WorkspaceId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

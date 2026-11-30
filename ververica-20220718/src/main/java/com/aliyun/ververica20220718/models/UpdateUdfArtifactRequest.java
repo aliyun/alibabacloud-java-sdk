@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateUdfArtifactRequest extends TeaModel {
     /**
-     * <p>The details of the JAR file of the UDF.</p>
+     * <p>The details of the custom function file.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

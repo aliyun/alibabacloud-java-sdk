@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSqlFileResponseBody extends TeaModel {
     /**
-     * <p>The variable configuration settings.</p>
+     * <p>The information about the variable configuration settings represented by this data structure.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint&quot;</p>
@@ -14,7 +14,7 @@ public class CreateSqlFileResponseBody extends TeaModel {
     public SqlFile data;
 
     /**
-     * <p>The business error code returned when success is false. This value is empty when success is true.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class CreateSqlFileResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The business error message returned when success is false. This value is empty when success is true.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -32,7 +32,7 @@ public class CreateSqlFileResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code, which is always 200. Use success to determine whether the request was successful.</p>
+     * <p>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class CreateSqlFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

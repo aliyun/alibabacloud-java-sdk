@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDeploymentDraftsRequest extends TeaModel {
     /**
-     * <p>The page number to return. The default value is 1.</p>
+     * <p>The page number to return. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListDeploymentDraftsRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries to return on each page. The default value is 10. The maximum value is 100.</p>
+     * <p>The number of elements on the requested page. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

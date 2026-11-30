@@ -4,9 +4,18 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class RowUpdate extends TeaModel {
+    /**
+     * <p>The changed row data.</p>
+     */
     @NameInMap("row")
     public Row row;
 
+    /**
+     * <p>The change type of the row data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ROW_KIND_INSERT</p>
+     */
     @NameInMap("rowKind")
     public String rowKind;
 

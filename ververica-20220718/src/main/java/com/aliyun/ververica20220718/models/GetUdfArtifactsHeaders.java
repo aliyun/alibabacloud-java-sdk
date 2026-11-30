@@ -8,7 +8,7 @@ public class GetUdfArtifactsHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>The workspace ID. You can view the ID by choosing <strong>More</strong> &gt; <strong>Workspace Details</strong> for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the project workspaces on which you have edit permissions (the returned WorkspaceId).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

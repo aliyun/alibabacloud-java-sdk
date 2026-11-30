@@ -4,13 +4,24 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SessionCluster extends TeaModel {
+    /**
+     * <p>The resource settings.</p>
+     */
     @NameInMap("basicResourceSetting")
     public BasicResourceSetting basicResourceSetting;
 
+    /**
+     * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1723537978</p>
+     */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
+     * <p>The creator.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -18,6 +29,8 @@ public class SessionCluster extends TeaModel {
     public String creator;
 
     /**
+     * <p>The name of the creator.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -25,6 +38,8 @@ public class SessionCluster extends TeaModel {
     public String creatorName;
 
     /**
+     * <p>The deployment target.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-queue</p>
      */
@@ -32,6 +47,8 @@ public class SessionCluster extends TeaModel {
     public String deploymentTargetName;
 
     /**
+     * <p>The DPI engine version.</p>
+     * 
      * <strong>example:</strong>
      * <p>vvr-6.0.7-flink-1.15</p>
      */
@@ -39,22 +56,41 @@ public class SessionCluster extends TeaModel {
     public String engineVersion;
 
     /**
+     * <p>The Flink configuration.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;taskmanager.numberOfTaskSlots&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("flinkConf")
     public java.util.Map<String, ?> flinkConf;
 
+    /**
+     * <p>The job labels.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;environment&quot;:&quot;production&quot;}</p>
+     */
     @NameInMap("labels")
     public java.util.Map<String, ?> labels;
 
+    /**
+     * <p>The log configuration.</p>
+     */
     @NameInMap("logging")
     public Logging logging;
 
+    /**
+     * <p>The modification time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1723537978</p>
+     */
     @NameInMap("modifiedAt")
     public Long modifiedAt;
 
     /**
+     * <p>The modifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -62,6 +98,8 @@ public class SessionCluster extends TeaModel {
     public String modifier;
 
     /**
+     * <p>The name of the modifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -69,6 +107,8 @@ public class SessionCluster extends TeaModel {
     public String modifierName;
 
     /**
+     * <p>The name of the session cluster.</p>
+     * 
      * <strong>example:</strong>
      * <p>test-sessionCluster</p>
      */
@@ -76,6 +116,8 @@ public class SessionCluster extends TeaModel {
     public String name;
 
     /**
+     * <p>The namespace.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
@@ -83,16 +125,23 @@ public class SessionCluster extends TeaModel {
     public String namespace;
 
     /**
+     * <p>The ID of the session cluster.</p>
+     * 
      * <strong>example:</strong>
      * <p>1f68a52c-1760-43c6-97fb-afe0674b****</p>
      */
     @NameInMap("sessionClusterId")
     public String sessionClusterId;
 
+    /**
+     * <p>The status information of the session cluster.</p>
+     */
     @NameInMap("status")
     public SessionClusterStatus status;
 
     /**
+     * <p>The workspace.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

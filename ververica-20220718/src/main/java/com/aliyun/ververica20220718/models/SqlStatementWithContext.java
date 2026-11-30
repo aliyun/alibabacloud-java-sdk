@@ -11,7 +11,7 @@ public class SqlStatementWithContext extends TeaModel {
     public java.util.List<String> additionalDependencies;
 
     /**
-     * <p>Specifies whether the deployment is a batch deployment.</p>
+     * <p>Specifies whether the job is a batch job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,13 +21,16 @@ public class SqlStatementWithContext extends TeaModel {
     public Boolean batchMode;
 
     /**
-     * <p>The Realtime Compute for Apache Flink configuration.</p>
+     * <p>The Flink configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;execution.checkpointing.interval&quot;:&quot;180s&quot;}</p>
      */
     @NameInMap("flinkConfiguration")
     public java.util.Map<String, ?> flinkConfiguration;
 
     /**
-     * <p>The code of the deployment.</p>
+     * <p>The code content.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,23 +38,14 @@ public class SqlStatementWithContext extends TeaModel {
      *     name VARCHAR,
      *     score BIGINT
      * ) WITH (
-     *    \&quot;connector\&quot; = \&quot;datagen\&quot;
-     * );
-     * CREATE TEMPORARY TABLE print_table (
-     *    name VARCHAR,
-     *    score BIGINT
-     * ) WITH (
-     *   \&quot;connector\&quot;=\&quot;print\&quot;,
-     *   \&quot;logger\&quot;=\&quot;true\&quot;
+     *    &quot;connector&quot; = &quot;datagen&quot;
      * );</p>
-     * <p>INSERT INTO print_table
-     * select * from datagen_source;</p>
      */
     @NameInMap("statement")
     public String statement;
 
     /**
-     * <p>The engine version.</p>
+     * <p>The DPI engine version.</p>
      * 
      * <strong>example:</strong>
      * <p>vvr-8.0.6-flink-1.17</p>

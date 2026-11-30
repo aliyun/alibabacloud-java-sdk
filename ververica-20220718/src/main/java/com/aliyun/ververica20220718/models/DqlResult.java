@@ -4,12 +4,24 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class DqlResult extends TeaModel {
+    /**
+     * <p>The index of the corresponding SQL statement.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("statementIndex")
     public Integer statementIndex;
 
+    /**
+     * <p>The preview submission result.</p>
+     */
     @NameInMap("submitPreviewResult")
     public SubmitPreviewResult submitPreviewResult;
 
+    /**
+     * <p>The list of table query results.</p>
+     */
     @NameInMap("tableResults")
     public java.util.List<TableResult> tableResults;
 

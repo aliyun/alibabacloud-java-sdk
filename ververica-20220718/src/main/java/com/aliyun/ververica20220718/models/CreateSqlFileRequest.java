@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSqlFileRequest extends TeaModel {
     /**
-     * <p>The request body, which contains the SQL file content and related metadata to be created.</p>
+     * <p>The request body, which contains the content and related metadata of the SQL file to be created.</p>
      */
     @NameInMap("body")
     public SqlFile body;

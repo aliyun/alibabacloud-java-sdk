@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetValidateDeploymentDraftResultResponseBody extends TeaModel {
     /**
-     * <p>The result object of the in-depth check for the job draft.</p>
+     * <p>The execution result object of the deep check for the stream draft.</p>
      */
     @NameInMap("data")
     public AsyncDraftValidateResult data;
 
     /**
-     * <p>If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.</p>
+     * <p>The business error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetValidateDeploymentDraftResultResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.</p>
+     * <p>The business error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetValidateDeploymentDraftResultResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code. This is always 200. The success parameter indicates whether the business request was successful.</p>
+     * <p>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class GetValidateDeploymentDraftResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

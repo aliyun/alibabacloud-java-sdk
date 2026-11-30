@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ValidateSqlStatementRequest extends TeaModel {
     /**
-     * <p>The content of the code that you want to verify.</p>
+     * <p>The SQL content to be validated.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

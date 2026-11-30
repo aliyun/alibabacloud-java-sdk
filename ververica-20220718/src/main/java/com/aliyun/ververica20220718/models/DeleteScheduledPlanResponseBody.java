@@ -29,7 +29,7 @@ public class DeleteScheduledPlanResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code. This is always 200. Use the \<code>success\\</code> parameter to check if the request was successful.</p>
+     * <p>The business status code. This is always 200. Use the `success` parameter to check if the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

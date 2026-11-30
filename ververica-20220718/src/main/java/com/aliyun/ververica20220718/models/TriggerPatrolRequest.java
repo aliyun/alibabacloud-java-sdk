@@ -50,6 +50,9 @@ public class TriggerPatrolRequest extends TeaModel {
 
         /**
          * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, java.util.List<String>> tags;

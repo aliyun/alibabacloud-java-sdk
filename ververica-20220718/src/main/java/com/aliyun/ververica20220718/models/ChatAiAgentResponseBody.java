@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChatAiAgentResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether this text segment is complete (the last segment of the message it belongs to).</p>
+     * <p>Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The error message when the tool call fails (only when success is false).</p>
+     * <p>The error message when the call fails. This parameter is returned only when success is false.</p>
      * 
      * <strong>example:</strong>
      * <p>TIMEOUT</p>
@@ -32,7 +32,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The error type when the tool call fails (only when success is false).</p>
+     * <p>The error type when the call fails. This parameter is returned only when success is false.</p>
      * 
      * <strong>example:</strong>
      * <p>TIMEOUT</p>
@@ -44,15 +44,13 @@ public class ChatAiAgentResponseBody extends TeaModel {
      * <p>The event type.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>hitlPending</p>
      */
     @NameInMap("event")
     public String event;
 
     /**
-     * <p>The tool input key-value pairs. The structure varies depending on the toolName.</p>
+     * <p>The key-value pairs of the tool input parameters. The structure varies based on the toolName.</p>
      * 
      * <strong>example:</strong>
      * <p>{ &quot;namespace&quot;: &quot;vvp-dev-team&quot;, &quot;jobId&quot;: &quot;aa91ec66-...&quot;, &quot;deploymentId&quot;: &quot;b78aae4c-...&quot; }</p>
@@ -61,13 +59,13 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public Object input;
 
     /**
-     * <p>The list of items pending approval.</p>
+     * <p>The list of pending approval items.</p>
      */
     @NameInMap("items")
     public java.util.List<ChatAiAgentResponseBodyItems> items;
 
     /**
-     * <p>The error message (for error events).</p>
+     * <p>The error message for an error event.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -76,7 +74,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The session ID for this conversation.</p>
+     * <p>The ID of the current session.</p>
      * 
      * <strong>example:</strong>
      * <p>462E2707-590E-51B6-9940-0AB33044828B-deliverData-202603020950-WCSN4MEC8T</p>
@@ -85,7 +83,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>Indicates whether the tool calling invoke is successful.</p>
+     * <p>Specifies whether the tool invoke is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -97,15 +95,13 @@ public class ChatAiAgentResponseBody extends TeaModel {
      * <p>The text output from the assistant.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>Confirm whether to perform this operation</p>
      */
     @NameInMap("text")
     public String text;
 
     /**
-     * <p>The tool calling ID, used to pair the invoke call and result.</p>
+     * <p>The tool invoke ID, which is used to pair the invoke and result.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;c1&quot;</p>
@@ -114,7 +110,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
     public String toolCallId;
 
     /**
-     * <p>The tool function name.</p>
+     * <p>The name of the tool function.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;get_job_events&quot;</p>
@@ -247,7 +243,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
 
     public static class ChatAiAgentResponseBodyItems extends TeaModel {
         /**
-         * <p>The original tool parameter key-value pairs.</p>
+         * <p>The original key-value pairs of the tool parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -265,7 +261,7 @@ public class ChatAiAgentResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The approval item ID, used when returning hitlDecisions.</p>
+         * <p>The ID of the approval item, which is used when passing back hitlDecisions.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>

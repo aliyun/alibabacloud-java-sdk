@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteDeploymentTargetResponseBody extends TeaModel {
     /**
-     * <p>This data structure represents the deleted deployment target.</p>
+     * <p>The data structure that represents the deleted deployment target.</p>
      */
     @NameInMap("data")
     public DeploymentTarget data;
 
     /**
-     * <p>The error code. This parameter is returned when success is false. If success is true, this parameter is empty.</p>
+     * <p>The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class DeleteDeploymentTargetResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned when success is false. If success is true, this parameter is empty.</p>
+     * <p>The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class DeleteDeploymentTargetResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code. The value is always 200. Use the success parameter to determine if the request was successful.</p>
+     * <p>The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class DeleteDeploymentTargetResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

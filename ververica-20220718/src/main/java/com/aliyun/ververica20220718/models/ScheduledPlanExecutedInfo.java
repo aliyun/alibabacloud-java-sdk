@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ScheduledPlanExecutedInfo extends TeaModel {
     /**
+     * <p>The creation time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723197248</p>
      */
@@ -12,6 +14,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String createdAt;
 
     /**
+     * <p>The creator.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -19,6 +23,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String creator;
 
     /**
+     * <p>The creator name.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -26,6 +32,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String creatorName;
 
     /**
+     * <p>The job ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000001</p>
      */
@@ -33,6 +41,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String deploymentId;
 
     /**
+     * <p>The execution ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>0e6d3bab-2277-4ed1-b573-9de6413d****</p>
      */
@@ -40,6 +50,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String jobResourceUpgradingId;
 
     /**
+     * <p>The modification time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723197248</p>
      */
@@ -47,6 +59,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String modifiedAt;
 
     /**
+     * <p>The modifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
      */
@@ -54,6 +68,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String modifier;
 
     /**
+     * <p>The modifier name.</p>
+     * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
      */
@@ -61,6 +77,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String modifierName;
 
     /**
+     * <p>The execution name.</p>
+     * 
      * <strong>example:</strong>
      * <p>test-scheduled-plan</p>
      */
@@ -68,6 +86,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String name;
 
     /**
+     * <p>The namespace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
@@ -75,6 +95,8 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String namespace;
 
     /**
+     * <p>The execution source.</p>
+     * 
      * <strong>example:</strong>
      * <p>SCHEDULED_PLAN</p>
      */
@@ -82,16 +104,23 @@ public class ScheduledPlanExecutedInfo extends TeaModel {
     public String origin;
 
     /**
+     * <p>The job instance ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>f8a2d5d9-9fc5-4273-bfcc-2a3cd354****</p>
      */
     @NameInMap("originJobId")
     public String originJobId;
 
+    /**
+     * <p>The job resource change status.</p>
+     */
     @NameInMap("status")
     public ScheduledPlanExecutedStatus status;
 
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

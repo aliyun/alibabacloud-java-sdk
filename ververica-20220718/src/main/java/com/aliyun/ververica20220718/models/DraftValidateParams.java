@@ -4,9 +4,21 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class DraftValidateParams extends TeaModel {
+    /**
+     * <p>The ID of the job draft to be validated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c84d73be-40ad-4627-8bdd-fa1eba51b234</p>
+     */
     @NameInMap("deploymentDraftId")
     public String deploymentDraftId;
 
+    /**
+     * <p>The name of the deployment target used for validation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-dt</p>
+     */
     @NameInMap("deploymentTargetName")
     public String deploymentTargetName;
 

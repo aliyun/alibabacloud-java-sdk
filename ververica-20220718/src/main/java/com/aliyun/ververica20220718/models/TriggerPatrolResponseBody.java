@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class TriggerPatrolResponseBody extends TeaModel {
     /**
-     * <p>The response data of the triggered inspection.</p>
+     * <p>The response data for the triggered inspection.</p>
      */
     @NameInMap("data")
     public TriggerPatrolResponseBodyData data;
 
     /**
-     * <p>When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class TriggerPatrolResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class TriggerPatrolResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code, which is uniformly 200. Use success to determine whether the business request is successful.</p>
+     * <p>The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -110,7 +110,7 @@ public class TriggerPatrolResponseBody extends TeaModel {
 
     public static class TriggerPatrolResponseBodyData extends TeaModel {
         /**
-         * <p>The generated report ID.</p>
+         * <p>The ID of the generated report.</p>
          * 
          * <strong>example:</strong>
          * <p>inspection-cf8f8843-64e4-4b45-9500-06790107130f</p>

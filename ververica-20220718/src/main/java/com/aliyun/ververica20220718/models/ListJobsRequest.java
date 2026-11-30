@@ -15,7 +15,7 @@ public class ListJobsRequest extends TeaModel {
     public String deploymentId;
 
     /**
-     * <p>The page number to return. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number. Minimum value: 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class ListJobsRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -33,7 +33,7 @@ public class ListJobsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The field to sort the results by.</p>
+     * <p>The sorting rule.</p>
      * 
      * <strong>example:</strong>
      * <p>gmt_create</p>
@@ -41,6 +41,12 @@ public class ListJobsRequest extends TeaModel {
     @NameInMap("sortName")
     public String sortName;
 
+    /**
+     * <p>The sort order. Valid values: asc (ascending) and desc (descending).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>desc</p>
+     */
     @NameInMap("sortOrder")
     public String sortOrder;
 

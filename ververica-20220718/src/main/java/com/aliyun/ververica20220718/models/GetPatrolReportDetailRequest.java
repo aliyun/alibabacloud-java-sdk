@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPatrolReportDetailRequest extends TeaModel {
     /**
-     * <p>The report date in ISO format such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId. This parameter is used to retrieve the latest report for the specified date.</p>
+     * <p>The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.</p>
      * 
      * <strong>example:</strong>
      * <p>20260416</p>
@@ -14,7 +14,7 @@ public class GetPatrolReportDetailRequest extends TeaModel {
     public String date;
 
     /**
-     * <p>The report ID. Specify either this parameter or date. The reportId parameter takes priority over the date parameter.</p>
+     * <p>The report ID. Specify either this parameter or date. The reportId parameter takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>d72edfd9f3ef475ca310456ecdb09fe8</p>
@@ -23,7 +23,7 @@ public class GetPatrolReportDetailRequest extends TeaModel {
     public String reportId;
 
     /**
-     * <p>The time zone. Used together with the date parameter. Default value: UTC.</p>
+     * <p>The time zone used in conjunction with the date parameter. Default value: UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>UTC</p>

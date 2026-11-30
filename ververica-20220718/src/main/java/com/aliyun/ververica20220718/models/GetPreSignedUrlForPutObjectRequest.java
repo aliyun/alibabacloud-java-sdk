@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPreSignedUrlForPutObjectRequest extends TeaModel {
     /**
+     * <p>The file name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

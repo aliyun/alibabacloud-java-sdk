@@ -4,9 +4,21 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class DraftMetaInfoErrorDetail extends TeaModel {
+    /**
+     * <p>The error message of the metadata validation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Job draft metadata validation failed</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>The reason for the metadata validation failure.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SQL语句引用的表不存在。</p>
+     */
     @NameInMap("reason")
     public String reason;
 

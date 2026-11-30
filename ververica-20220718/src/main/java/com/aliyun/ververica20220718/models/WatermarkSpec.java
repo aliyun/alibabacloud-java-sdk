@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class WatermarkSpec extends TeaModel {
     /**
-     * <p>The column of the event time attribute.</p>
+     * <p>The column for the event time property.</p>
      * 
      * <strong>example:</strong>
      * <p>time</p>
@@ -17,11 +17,17 @@ public class WatermarkSpec extends TeaModel {
      * <p>The watermark expression.</p>
      * 
      * <strong>example:</strong>
-     * <p>INTERVAL \&quot;5\&quot; SECOND</p>
+     * <p>INTERVAL &quot;5&quot; SECOND</p>
      */
     @NameInMap("watermarkExpression")
     public String watermarkExpression;
 
+    /**
+     * <p>The watermark type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PERIODIC</p>
+     */
     @NameInMap("watermarkType")
     public String watermarkType;
 

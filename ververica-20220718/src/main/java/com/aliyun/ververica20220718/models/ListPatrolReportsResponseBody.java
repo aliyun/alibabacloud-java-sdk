@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListPatrolReportsResponseBody extends TeaModel {
     /**
-     * <p>The paginated data of inspection reports.</p>
+     * <p>The paged data of inspection reports.</p>
      */
     @NameInMap("data")
     public ListPatrolReportsResponseBodyData data;
 
     /**
-     * <p>The business error code. This value is not empty when success is false. This value is empty when success is true.</p>
+     * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The business error message. This value is not empty when success is false. This value is empty when success is true.</p>
+     * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code, which is always 200. Use the success field to determine whether the business request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success field to determine whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -116,7 +116,10 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public java.util.List<String> deploymentIds;
 
         /**
-         * <p>The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * <p>The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, java.util.List<String>> tags;
@@ -156,7 +159,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public String completedAt;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +187,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public Integer inspectedJobs;
 
         /**
-         * <p>The namespace.</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>default-namespace</p>
@@ -193,7 +196,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The number of jobs with delay and backpressure.</p>
+         * <p>The number of jobs with latency and backpressure.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -229,7 +232,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public String reportId;
 
         /**
-         * <p>The number of jobs with a Critical risk level.</p>
+         * <p>The number of jobs with a critical risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -238,7 +241,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public Integer riskCriticalCount;
 
         /**
-         * <p>The number of jobs with an Info risk level.</p>
+         * <p>The number of jobs with an info risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -247,7 +250,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public Integer riskInfoCount;
 
         /**
-         * <p>The number of jobs with a Warning risk level.</p>
+         * <p>The number of jobs with a warning risk level.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -308,7 +311,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public String triggerType;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -510,7 +513,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public Integer page;
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -519,7 +522,7 @@ public class ListPatrolReportsResponseBody extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetCatalogsResponseBody extends TeaModel {
     /**
-     * <p>The list of catalogs that meet the conditions when success is true. This value is empty when success is false.</p>
+     * <p>If success is true, a list of catalogs that meet the conditions is returned. If success is false, a null value is returned.</p>
      */
     @NameInMap("data")
     public java.util.List<Catalog> data;
 
     /**
      * <ul>
-     * <li><p>If success is false, a business error code is returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If success is true, an empty value is returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetCatalogsResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If success is false, a business error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If success is true, an empty value is returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetCatalogsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.</p>
+     * <p>The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetCatalogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

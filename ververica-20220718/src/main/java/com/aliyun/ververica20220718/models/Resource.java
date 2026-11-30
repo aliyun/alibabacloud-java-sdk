@@ -4,10 +4,14 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class Resource extends TeaModel {
+    /**
+     * <p>The specification configuration of the elastic resource.</p>
+     */
     @NameInMap("elasticResource")
     public ResourceSpec elasticResource;
 
     /**
+     * <p>The fixed resource.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("fixedResource")

@@ -11,7 +11,7 @@ public class CreateDeploymentTargetResponseBody extends TeaModel {
     public DeploymentTarget data;
 
     /**
-     * <p>The error code. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error code. This value is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class CreateDeploymentTargetResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is returned only when the request fails. If the request is successful, this parameter is empty.</p>
+     * <p>The business error message. This value is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class CreateDeploymentTargetResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class CreateDeploymentTargetResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

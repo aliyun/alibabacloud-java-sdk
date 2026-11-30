@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class DeleteUdfFunctionResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>When success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>When success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -20,9 +20,9 @@ public class DeleteUdfFunctionResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>When success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>When success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -33,7 +33,7 @@ public class DeleteUdfFunctionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code, which is always 200. The success field indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -51,7 +51,7 @@ public class DeleteUdfFunctionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

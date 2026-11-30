@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SqlExecutionFetchResult extends TeaModel {
     /**
-     * <p>The result of the data query language (DQL) statement.</p>
+     * <p>The data results of the SQL query statement.</p>
      */
     @NameInMap("dqlResult")
     public DqlResult dqlResult;
 
     /**
-     * <p>The information about the SQL execution.</p>
+     * <p>The execution information of the SQL script.</p>
      */
     @NameInMap("sqlExecution")
     public SqlExecution sqlExecution;

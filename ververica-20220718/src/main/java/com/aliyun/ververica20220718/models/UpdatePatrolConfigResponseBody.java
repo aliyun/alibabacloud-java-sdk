@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdatePatrolConfigResponseBody extends TeaModel {
     /**
-     * <p>The inspection configuration response data.</p>
+     * <p>The response data for the inspection configuration.</p>
      */
     @NameInMap("data")
     public UpdatePatrolConfigResponseBodyData data;
 
     /**
-     * <p>The error code. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is not empty when success is false. This parameter is empty when success is true.</p>
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.</p>
+     * <p>The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -117,6 +117,9 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
 
         /**
          * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, java.util.List<String>> tags;
@@ -146,7 +149,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
 
     public static class UpdatePatrolConfigResponseBodyData extends TeaModel {
         /**
-         * <p>The configuration creation time, in milliseconds (UNIX timestamp).</p>
+         * <p>The time when the configuration was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1756200000000</p>
@@ -155,7 +158,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         public Long configCreatedAt;
 
         /**
-         * <p>The configuration update time, in milliseconds (UNIX timestamp).</p>
+         * <p>The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1756250000000</p>
@@ -164,7 +167,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         public Long configUpdatedAt;
 
         /**
-         * <p>The cron expression that defines the inspection scheduling time.</p>
+         * <p>The Cron expression that defines the inspection schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>0 2 * * *</p>
@@ -173,7 +176,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         public String cron;
 
         /**
-         * <p>Specifies whether to enable the inspection.</p>
+         * <p>Specifies whether to enable inspection.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -182,7 +185,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The namespace.</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>default-namespace</p>
@@ -191,7 +194,7 @@ public class UpdatePatrolConfigResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The next inspection time, in milliseconds (UNIX timestamp).</p>
+         * <p>The next inspection time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1756260000000</p>

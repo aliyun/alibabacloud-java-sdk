@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateResourcePlanWithFlinkConfAsyncRequest extends TeaModel {
     /**
-     * <p>The Flink configuration that is used to generate a resource plan.</p>
+     * <p>The Flink configuration required to generate the resource plan.</p>
      */
     @NameInMap("body")
     public java.util.Map<String, ?> body;

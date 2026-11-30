@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentsByLabelRequest extends TeaModel {
     /**
-     * <p>Specifies whether to exclude job summary information, such as jobName and status, from the response. If set to true, the response includes only the JobId. This improves performance.</p>
+     * <p>Specifies whether to ignore the job summary information (such as jobName and status) in the response and return only the JobId to improve performance.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class GetDeploymentsByLabelRequest extends TeaModel {
     public Boolean ignoreJobSummary;
 
     /**
-     * <p>Specifies whether to exclude resource configuration information, such as parallelism and the number of CUs, from the response. This reduces the size of the returned data.</p>
+     * <p>Specifies whether to ignore the resource configuration information (such as parallelism and the number of CUs) to reduce the response data size.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class GetDeploymentsByLabelRequest extends TeaModel {
     public Boolean ignoreResourceSetting;
 
     /**
-     * <p>The label key used for filtering.</p>
+     * <p>The label key used for label filtering.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class GetDeploymentsByLabelRequest extends TeaModel {
     public String labelKey;
 
     /**
-     * <p>The label value. You can specify multiple values separated by commas (,) to create an OR condition.</p>
+     * <p>The label value. Multiple values can be separated by commas (,) to indicate an OR relationship.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

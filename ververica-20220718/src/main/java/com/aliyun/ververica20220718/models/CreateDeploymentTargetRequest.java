@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateDeploymentTargetRequest extends TeaModel {
     /**
-     * <p>The data structure that represents the resources for the deployment target.</p>
+     * <p>The data structure that represents the resources of the deployment target.</p>
      */
     @NameInMap("body")
     public ResourceSpec body;
 
     /**
-     * <p>The name of the deployment target.</p>
+     * <p>The deployment target name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

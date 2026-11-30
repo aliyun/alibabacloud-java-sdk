@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class GetSavepointResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If the value of success was true, the savepoint information was returned.</p>
+     * <li><p>If success is true, the savepoint or system checkpoint information is returned.</p>
      * </li>
-     * <li><p>If the value of success was false, a null value was returned.</p>
+     * <li><p>If success is false, an empty value is returned.</p>
      * </li>
      * </ul>
      */
@@ -17,9 +17,9 @@ public class GetSavepointResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, a business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -31,9 +31,9 @@ public class GetSavepointResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, a business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class GetSavepointResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The value was fixed to 200.</p>
+     * <p>The fixed value 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -62,7 +62,7 @@ public class GetSavepointResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

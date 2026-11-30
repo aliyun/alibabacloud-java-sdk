@@ -4,10 +4,15 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class PeriodicSchedulingPolicy extends TeaModel {
+    /**
+     * <p>Indicates whether the one-time trigger is completed.</p>
+     */
     @NameInMap("isFinished")
     public Boolean isFinished;
 
     /**
+     * <p>The one-time trigger time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723195800000</p>
      */
@@ -15,6 +20,8 @@ public class PeriodicSchedulingPolicy extends TeaModel {
     public Long onlyOnceTriggerTime;
 
     /**
+     * <p>Indicates whether the one-time trigger has expired.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -22,22 +29,32 @@ public class PeriodicSchedulingPolicy extends TeaModel {
     public Boolean onlyOnceTriggerTimeIsExpired;
 
     /**
+     * <p>The trigger cycle.</p>
+     * 
      * <strong>example:</strong>
      * <p>DAY</p>
      */
     @NameInMap("periodicSchedulingLevel")
     public String periodicSchedulingLevel;
 
+    /**
+     * <p>The periodic trigger values.</p>
+     */
     @NameInMap("periodicSchedulingValues")
     public java.util.List<Integer> periodicSchedulingValues;
 
     /**
+     * <p>The periodic trigger time.</p>
+     * 
      * <strong>example:</strong>
      * <p>1723199340000</p>
      */
     @NameInMap("periodicTriggerTime")
     public Long periodicTriggerTime;
 
+    /**
+     * <p>The job resource settings.</p>
+     */
     @NameInMap("resourceSetting")
     public BriefResourceSetting resourceSetting;
 

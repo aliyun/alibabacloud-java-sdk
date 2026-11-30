@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetEventsResponseBody extends TeaModel {
     /**
-     * <p>A list of runtime events matching the filter criteria. Returned only when the request is successful (<code>success</code> is <code>true</code>).</p>
+     * <p>The list of jobs that meet the conditions. This parameter is returned only when the success parameter is set to true.</p>
      */
     @NameInMap("data")
     public java.util.List<Event> data;
 
     /**
-     * <p>The business error code. Returned only when the request fails (that is, <code>success</code> is <code>false</code>).</p>
+     * <p>The error code. This parameter is returned only when the success parameter is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetEventsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The business error message. Returned only when the request fails (that is, <code>success</code> is <code>false</code>).</p>
+     * <p>The error message. This parameter is returned only when the success parameter is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetEventsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code. This field always returns <code>200</code>. To confirm the request\&quot;s success, check the <code>success</code> parameter.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class GetEventsResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class GetEventsResponseBody extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries on this page.</p>
+     * <p>The number of elements on the requested page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -65,7 +65,7 @@ public class GetEventsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -74,7 +74,7 @@ public class GetEventsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of elements that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>

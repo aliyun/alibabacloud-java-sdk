@@ -4,18 +4,36 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class UpdateUdfArtifactResult extends TeaModel {
+    /**
+     * <p>The colliding classes.</p>
+     */
     @NameInMap("collidingClasses")
     public java.util.List<UdfClass> collidingClasses;
 
+    /**
+     * <p>The update message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>The UDF resource is updated successfully.</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>The missing classes.</p>
+     */
     @NameInMap("missingClasses")
     public java.util.List<UdfClass> missingClasses;
 
+    /**
+     * <p>The updated UDF artifact.</p>
+     */
     @NameInMap("udfArtifact")
     public UdfArtifact udfArtifact;
 
+    /**
+     * <p>Indicates whether the update was successful.</p>
+     */
     @NameInMap("updateSuccess")
     public Boolean updateSuccess;
 

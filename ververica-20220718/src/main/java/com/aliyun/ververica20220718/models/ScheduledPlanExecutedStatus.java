@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ScheduledPlanExecutedStatus extends TeaModel {
     /**
+     * <p>The restart type.</p>
+     * 
      * <strong>example:</strong>
      * <p>HOT_UPDATE</p>
      */
@@ -12,6 +14,8 @@ public class ScheduledPlanExecutedStatus extends TeaModel {
     public String restartType;
 
     /**
+     * <p>The current status.</p>
+     * 
      * <strong>example:</strong>
      * <p>UPGRADED</p>
      */

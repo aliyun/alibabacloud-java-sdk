@@ -11,7 +11,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
     public GetPatrolReportDetailResponseBodyData data;
 
     /**
-     * <p>The business error code. This value is not empty when success is false. This value is empty when success is true.</p>
+     * <p>The business error code. This value is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The business error message. This value is not empty when success is false. This value is empty when success is true.</p>
+     * <p>The business error message. This value is not empty when success is false, and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The business status code, which is always 200. Use success to determine whether the business request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the business request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -169,7 +169,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
 
     public static class GetPatrolReportDetailResponseBodyDataOverviewRiskSummary extends TeaModel {
         /**
-         * <p>The number of critical-level jobs.</p>
+         * <p>The number of jobs at the Critical level.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -178,7 +178,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
         public Integer critical;
 
         /**
-         * <p>The number of info-level jobs.</p>
+         * <p>The number of jobs at the Info level.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -187,7 +187,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
         public Integer info;
 
         /**
-         * <p>The number of warning-level jobs.</p>
+         * <p>The number of jobs at the Warning level.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -287,7 +287,10 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
         public java.util.List<String> deploymentIds;
 
         /**
-         * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.</p>
+         * <p>The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;environment&quot;:[&quot;production&quot;]}</p>
          */
         @NameInMap("tags")
         public java.util.Map<String, java.util.List<String>> tags;
@@ -468,7 +471,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
         public String completedAt;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -532,7 +535,7 @@ public class GetPatrolReportDetailResponseBody extends TeaModel {
         public java.util.List<GetPatrolReportDetailResponseBodyDataUnhealthyJobs> unhealthyJobs;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>

@@ -4,12 +4,27 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class FetchResult extends TeaModel {
+    /**
+     * <p>The message returned when retrieving the query result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>查询结果获取成功。</p>
+     */
     @NameInMap("resultMessage")
     public String resultMessage;
 
+    /**
+     * <p>The type of the query result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>RESULT_TYPE_FINISHED</p>
+     */
     @NameInMap("resultType")
     public String resultType;
 
+    /**
+     * <p>The list of result tables in the query result.</p>
+     */
     @NameInMap("tableResults")
     public java.util.List<TableResult> tableResults;
 

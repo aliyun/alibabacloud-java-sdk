@@ -4,44 +4,102 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class SqlExecution extends TeaModel {
+    /**
+     * <p>Specifies whether the batch mode is used.</p>
+     */
     @NameInMap("batchMode")
     public Boolean batchMode;
 
+    /**
+     * <p>The description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order data query</p>
+     */
     @NameInMap("description")
     public String description;
 
+    /**
+     * <p>The error or status message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SQL execution failed</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>The name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sql-query-1</p>
+     */
     @NameInMap("name")
     public String name;
 
     /**
+     * <p>The namespace.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
     @NameInMap("namespace")
     public String namespace;
 
+    /**
+     * <p>The session cluster name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-session</p>
+     */
     @NameInMap("sessionClusterName")
     public String sessionClusterName;
 
+    /**
+     * <p>The SQL execution ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>exec-sql-20250405abc</p>
+     */
     @NameInMap("sqlExecutionId")
     public String sqlExecutionId;
 
+    /**
+     * <p>The associated SQL file ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sql-f-abc123xyz</p>
+     */
     @NameInMap("sqlFileId")
     public String sqlFileId;
 
+    /**
+     * <p>The SQL script content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SELECT * FROM orders;</p>
+     */
     @NameInMap("sqlScript")
     public String sqlScript;
 
+    /**
+     * <p>The execution status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FINISHED</p>
+     */
     @NameInMap("state")
     public String state;
 
+    /**
+     * <p>The execution information of each statement in the SQL script.</p>
+     */
     @NameInMap("statements")
     public java.util.List<SqlStatement> statements;
 
     /**
+     * <p>The workspace.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

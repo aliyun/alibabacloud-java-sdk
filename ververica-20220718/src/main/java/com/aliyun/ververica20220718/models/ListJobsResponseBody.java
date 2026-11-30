@@ -4,14 +4,20 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class ListJobsResponseBody extends TeaModel {
+    /**
+     * <p>The details of the access denial. This parameter is returned only when the user does not have the required permissions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
+     */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
      * <ul>
-     * <li><p>An array of job instances for a successful request (when <code>success</code> is <code>true</code>).</p>
+     * <li><p>If success is true, the information of all instances that meet the conditions is returned.</p>
      * </li>
-     * <li><p>An empty array for a failed request (when <code>success</code> is <code>false</code>).</p>
+     * <li><p>If success is false, null is returned.</p>
      * </li>
      * </ul>
      */
@@ -20,9 +26,9 @@ public class ListJobsResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>The error code for a failed request (when <code>success</code> is <code>false</code>).</p>
+     * <li><p>If success is false, the error code is returned.</p>
      * </li>
-     * <li><p>An empty string if the request is successful (when <code>success</code> is <code>true</code>).</p>
+     * <li><p>If success is true, null is returned.</p>
      * </li>
      * </ul>
      * 
@@ -34,9 +40,9 @@ public class ListJobsResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>The error message for a failed request (when <code>success</code> is <code>false</code>).</p>
+     * <li><p>If success is false, the error message is returned.</p>
      * </li>
-     * <li><p>An empty string if the request is successful (when <code>success</code> is <code>true</code>).</p>
+     * <li><p>If success is true, null is returned.</p>
      * </li>
      * </ul>
      * 
@@ -47,7 +53,7 @@ public class ListJobsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>A fixed value of 200.</p>
+     * <p>The HTTP status code. Fixed value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -56,7 +62,7 @@ public class ListJobsResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The page number of the returned results.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -65,7 +71,7 @@ public class ListJobsResponseBody extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries returned on the current page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -74,7 +80,7 @@ public class ListJobsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
@@ -83,7 +89,7 @@ public class ListJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -92,7 +98,7 @@ public class ListJobsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

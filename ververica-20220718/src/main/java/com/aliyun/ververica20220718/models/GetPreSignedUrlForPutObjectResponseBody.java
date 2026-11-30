@@ -4,10 +4,15 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
+    /**
+     * <p>The file upload URL.</p>
+     */
     @NameInMap("data")
     public GetPreSignedUrlForObjectResult data;
 
     /**
+     * <p>The business error code. This parameter is not empty when success is false, and is empty when success is true.</p>
+     * 
      * <strong>example:</strong>
      * <p>990301</p>
      */
@@ -15,13 +20,17 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The business error message. This parameter is not empty when success is false, and is empty when success is true.</p>
+     * 
      * <strong>example:</strong>
-     * <p>文件不存在</p>
+     * <p>The file does not exist</p>
      */
     @NameInMap("errorMessage")
     public String errorMessage;
 
     /**
+     * <p>The business status code, which is always 200. The success parameter indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -29,12 +38,17 @@ public class GetPreSignedUrlForPutObjectResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>1234567890</p>
      */
     @NameInMap("requestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     */
     @NameInMap("success")
     public Boolean success;
 

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class RegisterUdfFunctionResponseBody extends TeaModel {
     /**
-     * <p>The information about the UDF.</p>
+     * <p>The user-defined function information.</p>
      */
     @NameInMap("data")
     public UdfFunction data;
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>The business error code is returned if success is false.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>This value is empty if success is true.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class RegisterUdfFunctionResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>The business error message is returned if success is false.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>This value is empty if success is true.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class RegisterUdfFunctionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class RegisterUdfFunctionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

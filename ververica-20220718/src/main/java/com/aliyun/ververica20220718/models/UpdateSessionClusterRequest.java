@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSessionClusterRequest extends TeaModel {
     /**
-     * <p>The data structure of the session cluster to be updated.</p>
+     * <p>The data structure representing the session cluster to be updated.</p>
      */
     @NameInMap("body")
     public SessionCluster body;

@@ -29,7 +29,7 @@ public class UpdateDeploymentTargetResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. Use the \<code>success\\</code> parameter to determine whether the request was successful.</p>
+     * <p>The HTTP status code. A value of 200 is always returned. Use the `success` parameter to determine whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

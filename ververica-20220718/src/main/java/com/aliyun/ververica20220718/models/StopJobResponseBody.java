@@ -4,26 +4,30 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class StopJobResponseBody extends TeaModel {
+    /**
+     * <p>The access denial details. This parameter is returned only when the user does not have the required permissions to perform the operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
+     */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
+     * <p>The instance data.</p>
      * <ul>
-     * <li><p>The details of the stopped job instance, returned if the request succeeds.</p>
-     * </li>
-     * <li><p>Empty if the request fails.</p>
-     * </li>
+     * <li>If success is true, the data of the stopped instance is returned.</li>
+     * <li>If success is false, an empty value is returned.</li>
      * </ul>
      */
     @NameInMap("data")
     public Job data;
 
     /**
+     * <p>The business error code.</p>
      * <ul>
-     * <li><p>The error code that is returned if the request fails.</p>
-     * </li>
-     * <li><p>Empty if the request succeeds.</p>
-     * </li>
+     * <li>If success is false, a business error code is returned.</li>
+     * <li>If success is true, an empty value is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,11 +37,10 @@ public class StopJobResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The business error message.</p>
      * <ul>
-     * <li><p>The error message that is returned if the request fails.</p>
-     * </li>
-     * <li><p>Empty if the request succeeds.</p>
-     * </li>
+     * <li>If success is false, a business error message is returned.</li>
+     * <li>If success is true, an empty value is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +50,7 @@ public class StopJobResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The value is fixed at 200.</p>
+     * <p>The business status code, which is fixed at 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -65,7 +68,7 @@ public class StopJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

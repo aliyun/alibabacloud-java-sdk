@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class JobStatus extends TeaModel {
     /**
-     * <p>The status of the current job. Valid values:</p>
+     * <p>The current status of the instance. Valid values:</p>
      * <ul>
-     * <li>STARTING</li>
-     * <li>RUNNING</li>
-     * <li>CANCELLING</li>
-     * <li>FAILED</li>
-     * <li>CANCELLED</li>
-     * <li>FINISHED</li>
+     * <li>STARTING: Starting.</li>
+     * <li>RUNNING: Running.</li>
+     * <li>CANCELLING: Stopping.</li>
+     * <li>FAILED: Failed.</li>
+     * <li>CANCELLED: Stopped.</li>
+     * <li>FINISHED: Completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,19 +22,31 @@ public class JobStatus extends TeaModel {
     public String currentJobStatus;
 
     /**
-     * <p>The information about the job failure. This parameter is valid when the value of the currentJobStatus parameter is FAILED.</p>
+     * <p>The instance failure information. This data structure has a value when the job status is FAILED.</p>
      */
     @NameInMap("failure")
     public JobFailure failure;
 
+    /**
+     * <p>The health score. The value ranges from 0 to 100 when it is not empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("healthScore")
     public Integer healthScore;
 
+    /**
+     * <p>The risk level.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>RISK_LEVEL_LOW</p>
+     */
     @NameInMap("riskLevel")
     public String riskLevel;
 
     /**
-     * <p>The details of the job. This parameter is valid when the value of the currentJobStatus parameter is RUNNING.</p>
+     * <p>The instance running information. This data structure has a value when the job status is RUNNING.</p>
      */
     @NameInMap("running")
     public JobStatusRunning running;

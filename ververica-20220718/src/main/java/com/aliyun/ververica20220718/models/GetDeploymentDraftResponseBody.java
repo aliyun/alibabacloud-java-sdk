@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentDraftResponseBody extends TeaModel {
     /**
-     * <p>The details of the job draft.</p>
+     * <p>The job draft information.</p>
      */
     @NameInMap("data")
     public DeploymentDraft data;
 
     /**
      * <ul>
-     * <li><p>The error code returned if the request fails.</p>
+     * <li><p>If the success parameter is false, a business error code is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If the success parameter is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class GetDeploymentDraftResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>The error message returned if the request fails.</p>
+     * <li><p>If the success parameter is false, a business error message is returned.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>If the success parameter is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class GetDeploymentDraftResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value other than 200 indicates that the request failed.</p>
+     * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class GetDeploymentDraftResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

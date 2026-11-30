@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateVariableResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This parameter is returned in scenarios where the account is not authorized to perform operations.</p>
+     * <p>The detailed information about access denial. This field is returned when the user does not have the required permissions to perform the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -14,13 +14,13 @@ public class UpdateVariableResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The variable structure after the update.</p>
+     * <p>The structure of the updated variable.</p>
      */
     @NameInMap("data")
     public Variable data;
 
     /**
-     * <p>If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.</p>
+     * <p>The business error code. This field is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class UpdateVariableResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.</p>
+     * <p>The business error message. This field is not empty when success is false and is empty when success is true.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -38,7 +38,7 @@ public class UpdateVariableResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.</p>
+     * <p>The business status code. The value is always 200. The success field indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

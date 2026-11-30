@@ -29,7 +29,7 @@ public class ListScheduledPlanResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. The value is always 200. Use the \<code>success\\</code> parameter to determine if the request was successful.</p>
+     * <p>The HTTP status code. The value is always 200. Use the `success` parameter to determine if the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

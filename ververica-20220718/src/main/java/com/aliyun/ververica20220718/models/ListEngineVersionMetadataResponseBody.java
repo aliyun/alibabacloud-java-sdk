@@ -6,22 +6,15 @@ import com.aliyun.tea.*;
 public class ListEngineVersionMetadataResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If the value of success was true, the engine versions that are supported by Realtime Compute for Apache Flink were returned.</p>
-     * </li>
-     * <li><p>If the value of success was false, a null value was returned.</p>
-     * </li>
+     * <li>If success is true, the overall information about the DPI engine versions supported by the system is returned.</li>
+     * <li>If success is false, a null value is returned.</li>
      * </ul>
      */
     @NameInMap("data")
     public EngineVersionMetadataIndex data;
 
     /**
-     * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
-     * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
-     * </li>
-     * </ul>
+     * <p>The business error code. If success is false, the business error code is returned. If success is true, a null value is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -30,12 +23,7 @@ public class ListEngineVersionMetadataResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
-     * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
-     * </li>
-     * </ul>
+     * <p>The business error message. If success is false, the business error message is returned. If success is true, a null value is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -44,7 +32,7 @@ public class ListEngineVersionMetadataResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The value was fixed to 200.</p>
+     * <p>The fixed value 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -62,7 +50,7 @@ public class ListEngineVersionMetadataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartJobWithParamsRequest extends TeaModel {
     /**
-     * <p>Parameters to start the job instance.</p>
+     * <p>The startup parameters for the job instance.</p>
      */
     @NameInMap("body")
     public JobStartParameters body;

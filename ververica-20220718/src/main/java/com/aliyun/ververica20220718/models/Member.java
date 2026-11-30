@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Member extends TeaModel {
     /**
-     * <p>The member ID.</p>
+     * <p>The member UID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,16 +15,10 @@ public class Member extends TeaModel {
     public String member;
 
     /**
-     * <p>The role of the member.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>EDITOR</li>
-     * <li>VIEWER</li>
-     * <li>ADMIN</li>
-     * </ul>
+     * <p>The member role.</p>
      * 
      * <strong>example:</strong>
-     * <p>VIEWER</p>
+     * <p>viewer</p>
      */
     @NameInMap("role")
     public String role;

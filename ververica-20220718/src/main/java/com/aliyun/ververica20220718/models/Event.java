@@ -4,10 +4,18 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class Event extends TeaModel {
+    /**
+     * <p>The creation time of the run event.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2024-08-13T10:00:00Z</p>
+     */
     @NameInMap("createdAt")
     public String createdAt;
 
     /**
+     * <p>The job ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000680003</p>
      */
@@ -15,6 +23,8 @@ public class Event extends TeaModel {
     public String deploymentId;
 
     /**
+     * <p>The run event ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000001</p>
      */
@@ -22,6 +32,8 @@ public class Event extends TeaModel {
     public String eventId;
 
     /**
+     * <p>The run event name.</p>
+     * 
      * <strong>example:</strong>
      * <p>STATE_TRANSITION_IS_COMPLETED</p>
      */
@@ -29,16 +41,26 @@ public class Event extends TeaModel {
     public String eventName;
 
     /**
+     * <p>The job instance ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000005043</p>
      */
     @NameInMap("jobId")
     public String jobId;
 
+    /**
+     * <p>The run event message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Job status transition completed</p>
+     */
     @NameInMap("message")
     public String message;
 
     /**
+     * <p>The project.</p>
+     * 
      * <strong>example:</strong>
      * <p>default-namespace</p>
      */
@@ -46,6 +68,8 @@ public class Event extends TeaModel {
     public String namespace;
 
     /**
+     * <p>The workspace.</p>
+     * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>
      */

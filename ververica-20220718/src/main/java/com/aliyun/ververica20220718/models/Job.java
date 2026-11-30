@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class Job extends TeaModel {
     /**
-     * <p>Job instance content template.</p>
+     * <p>The content template of the job instance.</p>
      */
     @NameInMap("artifact")
     public Artifact artifact;
 
     /**
-     * <p>Batch mode resource settings.</p>
+     * <p>The resource settings for batch mode.</p>
      */
     @NameInMap("batchResourceSetting")
     public BatchResourceSetting batchResourceSetting;
 
     /**
-     * <p>Creation time.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714058507</p>
@@ -26,7 +26,7 @@ public class Job extends TeaModel {
     public String createdAt;
 
     /**
-     * <p>Creator.</p>
+     * <p>The creator.</p>
      * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
@@ -35,7 +35,7 @@ public class Job extends TeaModel {
     public String creator;
 
     /**
-     * <p>Creator name.</p>
+     * <p>The name of the creator.</p>
      * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
@@ -44,7 +44,7 @@ public class Job extends TeaModel {
     public String creatorName;
 
     /**
-     * <p>Deployment ID.</p>
+     * <p>The ID of the deployed job.</p>
      * 
      * <strong>example:</strong>
      * <p>354dde66-a3ae-463e-967a-0b4107fd****</p>
@@ -53,7 +53,7 @@ public class Job extends TeaModel {
     public String deploymentId;
 
     /**
-     * <p>Deployment name.</p>
+     * <p>The name of the deployed job.</p>
      * 
      * <strong>example:</strong>
      * <p>flinktest</p>
@@ -62,7 +62,7 @@ public class Job extends TeaModel {
     public String deploymentName;
 
     /**
-     * <p>Job instance end time.</p>
+     * <p>The end time of the job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1660277235</p>
@@ -71,7 +71,7 @@ public class Job extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Job engine version.</p>
+     * <p>The DPI engine version of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>vvr-4.0.14-flink-1.13</p>
@@ -80,12 +80,10 @@ public class Job extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>Job instance execution mode.</p>
+     * <p>The execution mode of the job instance. Valid values:</p>
      * <ul>
-     * <li><p>STREAM: Stream mode.</p>
-     * </li>
-     * <li><p>BATCH: Batch mode.</p>
-     * </li>
+     * <li>STREAMING: streaming mode</li>
+     * <li>BATCH: batch mode</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -95,7 +93,7 @@ public class Job extends TeaModel {
     public String executionMode;
 
     /**
-     * <p>Full parameter settings for the job instance.</p>
+     * <p>The full parameter settings of the job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>{execution.checkpointing.unaligned: false}</p>
@@ -104,7 +102,7 @@ public class Job extends TeaModel {
     public java.util.Map<String, ?> flinkConf;
 
     /**
-     * <p>Job instance ID.</p>
+     * <p>The ID of the job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>354dde66-a3ae-463e-967a-0b4107fd****</p>
@@ -113,25 +111,25 @@ public class Job extends TeaModel {
     public String jobId;
 
     /**
-     * <p>Job variables.</p>
+     * <p>The job variables.</p>
      */
     @NameInMap("localVariables")
     public java.util.List<LocalVariable> localVariables;
 
     /**
-     * <p>Job instance log configuration.</p>
+     * <p>The log configuration of the job instance.</p>
      */
     @NameInMap("logging")
     public Logging logging;
 
     /**
-     * <p>Job instance resource information.</p>
+     * <p>The resource information of the job instance.</p>
      */
     @NameInMap("metric")
     public JobMetric metric;
 
     /**
-     * <p>Modification time.</p>
+     * <p>The modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714058800</p>
@@ -140,7 +138,7 @@ public class Job extends TeaModel {
     public String modifiedAt;
 
     /**
-     * <p>Modifier.</p>
+     * <p>The modifier.</p>
      * 
      * <strong>example:</strong>
      * <p>27846363877456****</p>
@@ -149,7 +147,7 @@ public class Job extends TeaModel {
     public String modifier;
 
     /**
-     * <p>Modifier name.</p>
+     * <p>The name of the modifier.</p>
      * 
      * <strong>example:</strong>
      * <p>****@streamcompute.onaliyun.com</p>
@@ -167,22 +165,22 @@ public class Job extends TeaModel {
     public String namespace;
 
     /**
-     * <p>Job instance startup policy.</p>
+     * <p>The startup strategy of the job instance.</p>
      */
     @NameInMap("restoreStrategy")
     public DeploymentRestoreStrategy restoreStrategy;
 
     /**
-     * <p>If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.</p>
+     * <p>The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.</p>
      * 
      * <strong>example:</strong>
-     * <p>preview</p>
+     * <p>null</p>
      */
     @NameInMap("sessionClusterName")
     public String sessionClusterName;
 
     /**
-     * <p>Job instance start time.</p>
+     * <p>The start time of the job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1660190835</p>
@@ -191,25 +189,25 @@ public class Job extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>Job instance status.</p>
+     * <p>The status of the job instance.</p>
      */
     @NameInMap("status")
     public JobStatus status;
 
     /**
-     * <p>Stream mode resource settings.</p>
+     * <p>The resource settings for streaming mode.</p>
      */
     @NameInMap("streamingResourceSetting")
     public StreamingResourceSetting streamingResourceSetting;
 
     /**
-     * <p>User job parameter settings.</p>
+     * <p>The parameter settings of the user job.</p>
      */
     @NameInMap("userFlinkConf")
     public java.util.Map<String, ?> userFlinkConf;
 
     /**
-     * <p>Workspace.</p>
+     * <p>The workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>edcef******b4f</p>

@@ -4,15 +4,33 @@ package com.aliyun.ververica20220718.models;
 import com.aliyun.tea.*;
 
 public class AsyncDraftValidateResult extends TeaModel {
+    /**
+     * <p>The detailed results of the deep check for the job draft.</p>
+     */
     @NameInMap("draftValidationDetail")
     public DraftValidationDetail draftValidationDetail;
 
+    /**
+     * <p>The result message of the deep check for the job draft.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Validation error: SQL validate failed</p>
+     */
     @NameInMap("message")
     public String message;
 
+    /**
+     * <p>Indicates whether the deep check for the job draft was successful.</p>
+     */
     @NameInMap("success")
     public Boolean success;
 
+    /**
+     * <p>The status of the asynchronous check task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FINISHED</p>
+     */
     @NameInMap("ticketStatus")
     public String ticketStatus;
 

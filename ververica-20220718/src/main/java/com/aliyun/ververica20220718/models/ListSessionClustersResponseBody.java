@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListSessionClustersResponseBody extends TeaModel {
     /**
-     * <p>The list of session clusters. This parameter is empty if the request fails.</p>
+     * <p>The data. If success is true, this parameter returns a list of jobs that meet the specified conditions. If success is false, this parameter is empty.</p>
      */
     @NameInMap("data")
     public java.util.List<SessionCluster> data;
 
     /**
-     * <p>The error code returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error code. If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -20,7 +20,7 @@ public class ListSessionClustersResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails. This parameter is empty if the request is successful.</p>
+     * <p>The error message. If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -29,7 +29,7 @@ public class ListSessionClustersResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. A value of 200 is always returned. Use the \<code>success\\</code> parameter to determine if the request was successful.</p>
+     * <p>The business status code, which is always 200. Use the success parameter to determine whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class ListSessionClustersResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CBC799F0-ABCD-1D30-8A4F-882ED4DD****</p>
@@ -47,7 +47,7 @@ public class ListSessionClustersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

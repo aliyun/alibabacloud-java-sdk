@@ -5,13 +5,28 @@ import com.aliyun.tea.*;
 
 public class CdcYamlArtifact extends TeaModel {
     /**
-     * <p>Full URL paths to the additional dependencies.</p>
+     * <p>The full URL paths of additional dependency files.</p>
      */
     @NameInMap("additionalDependencies")
     public java.util.List<String> additionalDependencies;
 
     /**
-     * <p>Code for the data ingestion job.</p>
+     * <p>The code for the data ingestion job.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>source:
+     *   type: mysql
+     *   name: MySQL Source
+     *   host: localhost
+     *   port: 3306
+     *   username: admin
+     *   password: <yourPassword>
+     *   tables: mydb.orders
+     * sink:
+     *   type: paimon
+     *   name: Paimon Sink
+     *   catalog.properties.metastore: filesystem
+     *   catalog.properties.warehouse: /path/warehouse</p>
      */
     @NameInMap("cdcYaml")
     public String cdcYaml;

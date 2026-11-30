@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateFolderResponseBody extends TeaModel {
     /**
-     * <p>The structure of data in the folder.</p>
+     * <p>The data structure of the folder.</p>
      */
     @NameInMap("data")
     public Folder data;
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error code was returned.</p>
+     * <li><p>If success is false, the business error code is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -26,9 +26,9 @@ public class CreateFolderResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the value of success was false, an error message was returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
-     * <li><p>If the value of success was true, a null value was returned.</p>
+     * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class CreateFolderResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The HTTP status code. If this parameter was not empty and the value of this parameter was not 200, the request failed.</p>
+     * <p>The business status code. If the value is not empty and is not 200, the business processing failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +57,7 @@ public class CreateFolderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the business request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
