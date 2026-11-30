@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。</p>
+     * <p>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</p>
      * 
      * @param request ChatRequest
      * @param headers ChatHeaders
@@ -40,6 +40,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      */
     public ChatResponse chatWithOptions(ChatRequest request, ChatHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.communication)) {
+            body.put("communication", request.communication);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.data)) {
+            body.put("data", request.data);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.params)) {
+            body.put("params", request.params);
+        }
+
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -78,7 +91,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", realHeaders)
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
             new TeaPair("action", "Chat"),
@@ -96,7 +110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。</p>
+     * <p>Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.</p>
      * 
      * @param request ChatRequest
      * @return ChatResponse
@@ -108,8 +122,294 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h1>Query and manage Internet agent entitlements</h1>
+     * <p>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Item</th>
+     * <th>Details</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>API</td>
+     * <td><code>QwenB2BChat.ManageAgentEntitlements</code></td>
+     * </tr>
+     * <tr>
+     * <td>Request</td>
+     * <td><code>POST /v1/api/agent/entitlements</code>, HTTPS, JSON body, no query parameters</td>
+     * </tr>
+     * <tr>
+     * <td>Zhenyuan permission</td>
+     * <td><code>qwenb2bchat:ManageAgentEntitlements</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Request parameters</h2>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Field</th>
+     * <th>Type</th>
+     * <th>Required</th>
+     * <th>Default value</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>action</code></td>
+     * <td>string</td>
+     * <td>Yes</td>
+     * <td>None</td>
+     * <td><code>QUERY</code> to query, <code>UPGRADE</code> to upgrade, or <code>DOWNGRADE</code> to downgrade.</td>
+     * </tr>
+     * <tr>
+     * <td><code>edition</code></td>
+     * <td>string</td>
+     * <td>Required for upgrades and downgrades</td>
+     * <td>None</td>
+     * <td>The target edition. The order is <code>BASIC</code> for Basic Edition, <code>FLAGSHIP</code> for Ultimate Edition, and <code>PROFESSIONAL</code> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+     * </tr>
+     * <tr>
+     * <td><code>operationId</code></td>
+     * <td>string</td>
+     * <td>Required for upgrades and downgrades</td>
+     * <td>None</td>
+     * <td>An idempotency key consisting of 1 to 64 letters, digits, or <code>._-</code>. Use the same value for retries of the same operation.</td>
+     * </tr>
+     * <tr>
+     * <td>Set the request header <code>Content-Type: application/json</code>. Set <code>X-GW-Access</code> to the tenant AccessKey ID, <code>X-GW-Timestamp</code> to the current UNIX timestamp in milliseconds, <code>X-GW-Nonce</code> to a random string for the current request, and <code>X-GW-Signature</code> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * <pre><code class="language-text">POST
+     * /v1/api/agent/entitlements
+     * &lt;SHA-256 lowercase hexadecimal digest of the raw bytes of the request body&gt;
+     * &lt;X-GW-Timestamp&gt;
+     * &lt;X-GW-Nonce&gt;
+     * </code></pre>
+     * <h2>Examples</h2>
+     * <p>Query: <code>{&quot;action&quot;:&quot;QUERY&quot;}</code>. If the Basic Edition is active, the response is <code>{&quot;status&quot;:&quot;ACTIVE&quot;,&quot;edition&quot;:&quot;BASIC&quot;,&quot;effective&quot;:true}</code>.
+     * Upgrade: <code>{&quot;action&quot;:&quot;UPGRADE&quot;,&quot;edition&quot;:&quot;PROFESSIONAL&quot;,&quot;operationId&quot;:&quot;upgrade-001&quot;}</code>. Downgrade: <code>{&quot;action&quot;:&quot;DOWNGRADE&quot;,&quot;edition&quot;:&quot;BASIC&quot;,&quot;operationId&quot;:&quot;downgrade-001&quot;}</code>. Upgrades and downgrades require an active SP instance. If the direction conflicts with the current edition, an HTTP 409 <code>CONFLICT</code> error is returned.</p>
+     * <h2>Response fields</h2>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Field</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>status</code></td>
+     * <td>string</td>
+     * <td>The current entitlement status, such as <code>OPENING</code>, <code>ACTIVE</code>, <code>INACTIVE</code>, or <code>CLOSED</code>.</td>
+     * </tr>
+     * <tr>
+     * <td><code>edition</code></td>
+     * <td>string</td>
+     * <td>The current entitlement edition. The value is <code>NONE</code> if no edition is granted or the service is suspended.</td>
+     * </tr>
+     * <tr>
+     * <td><code>effective</code></td>
+     * <td>boolean</td>
+     * <td>Indicates whether the current entitlement is available.</td>
+     * </tr>
+     * <tr>
+     * <td><code>error</code></td>
+     * <td>object</td>
+     * <td>The error object returned when an error occurs, including <code>code</code>, <code>message</code>, and <code>requestId</code>.</td>
+     * </tr>
+     * </tbody></table>
+     * 
      * <b>summary</b> : 
-     * <p>验证联网 Agent 开通接口，或为当前阿里云主账号申请首次开通。</p>
+     * <p>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</p>
+     * 
+     * @param request ManageAgentEntitlementsRequest
+     * @param headers ManageAgentEntitlementsHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ManageAgentEntitlementsResponse
+     */
+    public ManageAgentEntitlementsResponse manageAgentEntitlementsWithOptions(ManageAgentEntitlementsRequest request, ManageAgentEntitlementsHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.action)) {
+            body.put("action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.edition)) {
+            body.put("edition", request.edition);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operationId)) {
+            body.put("operationId", request.operationId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xGWAccess)) {
+            realHeaders.put("X-GW-Access", com.aliyun.teautil.Common.toJSONString(headers.xGWAccess));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xGWNonce)) {
+            realHeaders.put("X-GW-Nonce", com.aliyun.teautil.Common.toJSONString(headers.xGWNonce));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xGWSignature)) {
+            realHeaders.put("X-GW-Signature", com.aliyun.teautil.Common.toJSONString(headers.xGWSignature));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xGWTimestamp)) {
+            realHeaders.put("X-GW-Timestamp", com.aliyun.teautil.Common.toJSONString(headers.xGWTimestamp));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xRequestId)) {
+            realHeaders.put("X-Request-Id", com.aliyun.teautil.Common.toJSONString(headers.xRequestId));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ManageAgentEntitlements"),
+            new TeaPair("version", "2026-11-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/api/agent/entitlements"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ManageAgentEntitlementsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h1>Query and manage Internet agent entitlements</h1>
+     * <p>Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Item</th>
+     * <th>Details</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>API</td>
+     * <td><code>QwenB2BChat.ManageAgentEntitlements</code></td>
+     * </tr>
+     * <tr>
+     * <td>Request</td>
+     * <td><code>POST /v1/api/agent/entitlements</code>, HTTPS, JSON body, no query parameters</td>
+     * </tr>
+     * <tr>
+     * <td>Zhenyuan permission</td>
+     * <td><code>qwenb2bchat:ManageAgentEntitlements</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Request parameters</h2>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Field</th>
+     * <th>Type</th>
+     * <th>Required</th>
+     * <th>Default value</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>action</code></td>
+     * <td>string</td>
+     * <td>Yes</td>
+     * <td>None</td>
+     * <td><code>QUERY</code> to query, <code>UPGRADE</code> to upgrade, or <code>DOWNGRADE</code> to downgrade.</td>
+     * </tr>
+     * <tr>
+     * <td><code>edition</code></td>
+     * <td>string</td>
+     * <td>Required for upgrades and downgrades</td>
+     * <td>None</td>
+     * <td>The target edition. The order is <code>BASIC</code> for Basic Edition, <code>FLAGSHIP</code> for Ultimate Edition, and <code>PROFESSIONAL</code> for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction.</td>
+     * </tr>
+     * <tr>
+     * <td><code>operationId</code></td>
+     * <td>string</td>
+     * <td>Required for upgrades and downgrades</td>
+     * <td>None</td>
+     * <td>An idempotency key consisting of 1 to 64 letters, digits, or <code>._-</code>. Use the same value for retries of the same operation.</td>
+     * </tr>
+     * <tr>
+     * <td>Set the request header <code>Content-Type: application/json</code>. Set <code>X-GW-Access</code> to the tenant AccessKey ID, <code>X-GW-Timestamp</code> to the current UNIX timestamp in milliseconds, <code>X-GW-Nonce</code> to a random string for the current request, and <code>X-GW-Signature</code> to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * <pre><code class="language-text">POST
+     * /v1/api/agent/entitlements
+     * &lt;SHA-256 lowercase hexadecimal digest of the raw bytes of the request body&gt;
+     * &lt;X-GW-Timestamp&gt;
+     * &lt;X-GW-Nonce&gt;
+     * </code></pre>
+     * <h2>Examples</h2>
+     * <p>Query: <code>{&quot;action&quot;:&quot;QUERY&quot;}</code>. If the Basic Edition is active, the response is <code>{&quot;status&quot;:&quot;ACTIVE&quot;,&quot;edition&quot;:&quot;BASIC&quot;,&quot;effective&quot;:true}</code>.
+     * Upgrade: <code>{&quot;action&quot;:&quot;UPGRADE&quot;,&quot;edition&quot;:&quot;PROFESSIONAL&quot;,&quot;operationId&quot;:&quot;upgrade-001&quot;}</code>. Downgrade: <code>{&quot;action&quot;:&quot;DOWNGRADE&quot;,&quot;edition&quot;:&quot;BASIC&quot;,&quot;operationId&quot;:&quot;downgrade-001&quot;}</code>. Upgrades and downgrades require an active SP instance. If the direction conflicts with the current edition, an HTTP 409 <code>CONFLICT</code> error is returned.</p>
+     * <h2>Response fields</h2>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Field</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>status</code></td>
+     * <td>string</td>
+     * <td>The current entitlement status, such as <code>OPENING</code>, <code>ACTIVE</code>, <code>INACTIVE</code>, or <code>CLOSED</code>.</td>
+     * </tr>
+     * <tr>
+     * <td><code>edition</code></td>
+     * <td>string</td>
+     * <td>The current entitlement edition. The value is <code>NONE</code> if no edition is granted or the service is suspended.</td>
+     * </tr>
+     * <tr>
+     * <td><code>effective</code></td>
+     * <td>boolean</td>
+     * <td>Indicates whether the current entitlement is available.</td>
+     * </tr>
+     * <tr>
+     * <td><code>error</code></td>
+     * <td>object</td>
+     * <td>The error object returned when an error occurs, including <code>code</code>, <code>message</code>, and <code>requestId</code>.</td>
+     * </tr>
+     * </tbody></table>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries, upgrades, or downgrades the edition entitlements of the Internet agent.</p>
+     * 
+     * @param request ManageAgentEntitlementsRequest
+     * @return ManageAgentEntitlementsResponse
+     */
+    public ManageAgentEntitlementsResponse manageAgentEntitlements(ManageAgentEntitlementsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ManageAgentEntitlementsHeaders headers = new ManageAgentEntitlementsHeaders();
+        return this.manageAgentEntitlementsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</p>
      * 
      * @param request OpenServiceRequest
      * @param headers OpenServiceHeaders
@@ -168,7 +468,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证联网 Agent 开通接口，或为当前阿里云主账号申请首次开通。</p>
+     * <p>Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.</p>
      * 
      * @param request OpenServiceRequest
      * @return OpenServiceResponse
@@ -181,7 +481,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。</p>
+     * <p>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</p>
      * 
      * @param request StreamVoiceRequest
      * @param headers StreamVoiceHeaders
@@ -238,7 +538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。</p>
+     * <p>Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.</p>
      * 
      * @param request StreamVoiceRequest
      * @return StreamVoiceResponse
