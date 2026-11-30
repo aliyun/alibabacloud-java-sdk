@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。</p>
+     * <p>Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.</p>
      * 
      * @param request ChatRequest
      * @param headers ChatHeaders
@@ -40,6 +40,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      */
     public ChatResponse chatWithOptions(ChatRequest request, ChatHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.communication)) {
+            body.put("communication", request.communication);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.data)) {
+            body.put("data", request.data);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.params)) {
+            body.put("params", request.params);
+        }
+
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
             realHeaders = headers.commonHeaders;
@@ -78,7 +91,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", realHeaders)
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
             new TeaPair("action", "Chat"),
@@ -96,7 +110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。</p>
+     * <p>Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.</p>
      * 
      * @param request ChatRequest
      * @return ChatResponse
@@ -109,7 +123,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。</p>
+     * <p>Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.</p>
      * 
      * @param request OpenServiceRequest
      * @param headers OpenServiceHeaders
@@ -172,7 +186,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。</p>
+     * <p>Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.</p>
      * 
      * @param request OpenServiceRequest
      * @return OpenServiceResponse
@@ -185,7 +199,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。</p>
+     * <p>Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</p>
      * 
      * @param request StreamVoiceRequest
      * @param headers StreamVoiceHeaders
@@ -242,7 +256,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。</p>
+     * <p>Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.</p>
      * 
      * @param request StreamVoiceRequest
      * @return StreamVoiceResponse
