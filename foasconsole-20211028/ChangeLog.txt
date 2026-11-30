@@ -1,3 +1,10 @@
+2026-11-30 Version: 2.5.0
+- Support API CreateFlussInstance.
+- Support API DescribeFlussInstances.
+- Support API ModifyFlussInstanceSpec.
+- Support API TerminateHybridInstance.
+
+
 2026-11-27 Version: 2.4.0
 - Support API ChangeResourceGroup.
 - Update API QueryCreateInstancePrice: add response parameters Body.PriceInfo.ModulePrices.
