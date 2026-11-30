@@ -9,7 +9,7 @@ public class CreateVerifySettingRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>用户注册</p>
+     * <p>User registration</p>
      */
     @NameInMap("BizName")
     public String bizName;

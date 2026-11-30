@@ -6,11 +6,11 @@ import com.aliyun.tea.*;
 public class Mobile3MetaDetailVerifyRequest extends TeaModel {
     /**
      * <p>The ID card number.</p>
-     * <p>Note: Only second-generation resident identity cards and residence permits for Hong Kong, Macao, and Taiwan residents are supported.</p>
+     * <p>Note: Only the numbers of the second-generation resident identity card and the residence permit for Hong Kong, Macao, and Taiwan residents are supported.</p>
      * <ul>
-     * <li><p>If ParamType is set to normal: enter the plaintext ID card number.</p>
+     * <li><p>If ParamType is set to normal, enter the plaintext ID card number.</p>
      * </li>
-     * <li><p>If ParamType is set to md5: enter the ciphertext ID card number.</p>
+     * <li><p>If ParamType is set to md5, enter the ciphertext ID card number.</p>
      * </li>
      * </ul>
      * 
@@ -25,9 +25,9 @@ public class Mobile3MetaDetailVerifyRequest extends TeaModel {
     /**
      * <p>The mobile phone number.</p>
      * <ul>
-     * <li><p>If ParamType is set to normal: enter the plaintext mobile phone number.</p>
+     * <li><p>If ParamType is set to normal, enter the plaintext mobile phone number.</p>
      * </li>
-     * <li><p>If ParamType is set to md5: enter the ciphertext mobile phone number.</p>
+     * <li><p>If ParamType is set to md5, enter the ciphertext mobile phone number.</p>
      * </li>
      * </ul>
      * 
@@ -42,9 +42,11 @@ public class Mobile3MetaDetailVerifyRequest extends TeaModel {
     /**
      * <p>The encryption method. Valid values:</p>
      * <ul>
-     * <li><p>normal: plaintext without encryption</p>
+     * <li><p>normal: no encryption for plaintext</p>
      * </li>
      * <li><p>md5: MD5 encryption</p>
+     * </li>
+     * <li><p>sm2: SM2 encryption</p>
      * </li>
      * </ul>
      * 
@@ -57,9 +59,9 @@ public class Mobile3MetaDetailVerifyRequest extends TeaModel {
     /**
      * <p>The name.</p>
      * <ul>
-     * <li><p>If ParamType is set to normal: enter the plaintext name.</p>
+     * <li><p>If ParamType is set to normal, enter the plaintext name.</p>
      * </li>
-     * <li><p>If ParamType is set to md5: enter the ciphertext name.</p>
+     * <li><p>If ParamType is set to md5, enter the ciphertext name.</p>
      * </li>
      * </ul>
      * 

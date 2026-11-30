@@ -149,7 +149,7 @@ public class DescribeSmartStatisticsPageListResponseBody extends TeaModel {
          * <p>The scene name.</p>
          * 
          * <strong>example:</strong>
-         * <p>****实名认证</p>
+         * <p>****Real-name verification</p>
          */
         @NameInMap("SceneName")
         public String sceneName;

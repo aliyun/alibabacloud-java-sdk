@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates success. Other values indicate failure.</p>
+     * <p>The return code. A value of 200 indicates success, and other values indicate failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The result list.</p>
+     * <p>The list of results.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeInfoCheckExportRecordResponseBodyItems> items;
@@ -56,7 +56,7 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the response is successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -161,7 +161,7 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
 
     public static class DescribeInfoCheckExportRecordResponseBodyItems extends TeaModel {
         /**
-         * <p>The download time. The value is a UNIX timestamp in milliseconds (ms), for example, 1758250979000.</p>
+         * <p>The download time. The value is a UNIX timestamp in milliseconds. Example: 1758250979000.</p>
          * 
          * <strong>example:</strong>
          * <p>1758250979000</p>
@@ -193,7 +193,7 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
          * <p>The file name.</p>
          * 
          * <strong>example:</strong>
-         * <p>手机号二要素统计202509013975081.csv</p>
+         * <p>MobileNumberTwoElementStatistics202509013975081.csv</p>
          */
         @NameInMap("FileName")
         public String fileName;
@@ -208,26 +208,26 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
         public String fileType;
 
         /**
-         * <p>The product type name. Valid values:</p>
+         * <p>The product type. Valid values:</p>
          * <ul>
-         * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification.</li>
-         * <li><strong>ID_PERIOD</strong>: ID card validity period verification.</li>
-         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: Mobile number online duration.</li>
-         * <li><strong>MOBILE_ONLINE_STATUS</strong>: Mobile number online status.</li>
-         * <li><strong>MOBILE_3_META_SIMPLE</strong>: Mobile number three-element verification (simple edition).</li>
-         * <li><strong>MOBILE_3_META</strong>: Mobile number three-element verification (detailed edition).</li>
-         * <li><strong>MOBILE_2_META</strong>: Mobile number two-element verification.</li>
-         * <li><strong>BANK_CARD_N_META</strong>: Bank card verification (detailed edition).</li>
-         * <li><strong>MOBILE_DETECT</strong>: Number detection.</li>
-         * <li><strong>VEHICLE_N_META</strong>: Vehicle element verification (enhanced edition).</li>
-         * <li><strong>VEHICLE_PENTA_INFO</strong>: Vehicle five-element information recognition.</li>
-         * <li><strong>VEHICLE_LICENSE_INFO</strong>: Vehicle information recognition.</li>
-         * <li><strong>VEHICLE_INSURE_DATE</strong>: Vehicle insurance date query.</li>
-         * <li><strong>VEHICLE_CHECK</strong>: Vehicle element verification.</li>
+         * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification</li>
+         * <li><strong>ID_PERIOD</strong>: ID card validity period verification</li>
+         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: Mobile number active duration</li>
+         * <li><strong>MOBILE_ONLINE_STATUS</strong>: Mobile number active status</li>
+         * <li><strong>MOBILE_3_META_SIMPLE</strong>: Mobile number three-element verification (simple edition)</li>
+         * <li><strong>MOBILE_3_META</strong>: Mobile number three-element verification (detailed edition)</li>
+         * <li><strong>MOBILE_2_META</strong>: Mobile number two-element verification</li>
+         * <li><strong>BANK_CARD_N_META</strong>: Bank card verification (detailed edition)</li>
+         * <li><strong>MOBILE_DETECT</strong>: Mobile number detection</li>
+         * <li><strong>VEHICLE_N_META</strong>: Vehicle element verification (enhanced edition)</li>
+         * <li><strong>VEHICLE_PENTA_INFO</strong>: Vehicle five-element information recognition</li>
+         * <li><strong>VEHICLE_LICENSE_INFO</strong>: Vehicle information recognition</li>
+         * <li><strong>VEHICLE_INSURE_DATE</strong>: Vehicle insurance date query</li>
+         * <li><strong>VEHICLE_CHECK</strong>: Vehicle element verification</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ID_CARD_2_META</p>
+         * <p>ID card two-element verification</p>
          */
         @NameInMap("ProductType")
         public String productType;
@@ -235,9 +235,9 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: File is being generated.</li>
-         * <li><strong>2</strong>: File generation is complete.</li>
-         * <li><strong>3</strong>: File generation failed.</li>
+         * <li><strong>1</strong>: File generation in progress</li>
+         * <li><strong>2</strong>: File generation completed</li>
+         * <li><strong>3</strong>: File generation failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -247,7 +247,7 @@ public class DescribeInfoCheckExportRecordResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The task URL.</p>
+         * <p>The URL of the task.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://cn-shanghai-aliyun-cloudauth.oss-cn-shanghai.aliyuncs.com/console/xxxxxxxx.xlsx">https://cn-shanghai-aliyun-cloudauth.oss-cn-shanghai.aliyuncs.com/console/xxxxxxxx.xlsx</a></p>

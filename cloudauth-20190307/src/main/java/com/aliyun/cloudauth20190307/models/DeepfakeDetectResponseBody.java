@@ -79,7 +79,7 @@ public class DeepfakeDetectResponseBody extends TeaModel {
          * <p>The facial attribute output fields.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;age\&quot;:49,\&quot;env\&quot;:\&quot;other\&quot;,\&quot;expression\&quot;:0,\&quot;gender\&quot;:1,\&quot;glasses\&quot;:1,\&quot;hat\&quot;:0,\&quot;mask\&quot;:0,\&quot;others\&quot;:0,\&quot;smoking\&quot;:0,\&quot;tattoo\&quot;:0}</p>
+         * <p>{&quot;age&quot;:49,&quot;env&quot;:&quot;other&quot;,&quot;expression&quot;:0,&quot;gender&quot;:1,&quot;glasses&quot;:1,&quot;hat&quot;:0,&quot;mask&quot;:0,&quot;others&quot;:0,&quot;smoking&quot;:0,&quot;tattoo&quot;:0}</p>
          */
         @NameInMap("FaceAttributeInfo")
         public String faceAttributeInfo;

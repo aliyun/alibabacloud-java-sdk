@@ -101,7 +101,7 @@ public class LivenessFaceVerifyRequest extends TeaModel {
     public String ossObjectName;
 
     /**
-     * <p>The custom unique business identifier on the customer\&quot;s server, which is used for subsequent troubleshooting.
+     * <p>The custom unique business identifier on the customer&quot;s server, which is used for subsequent troubleshooting.
      * The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</p>
      * 
      * <strong>example:</strong>

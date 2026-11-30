@@ -80,7 +80,7 @@ public class VehicleQueryResponseBody extends TeaModel {
          * <blockquote>
          * <ul>
          * <li>1: Found (billable).</li>
-         * <li>3: No record found (not billable).</li>
+         * <li>3: No record found (non-billable).</li>
          * </ul>
          * </blockquote>
          * 

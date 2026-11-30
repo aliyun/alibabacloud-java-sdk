@@ -110,7 +110,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
 
     public static class DescribeMetaStatisticsPageListResponseBodyItems extends TeaModel {
         /**
-         * <p>Api。</p>
+         * <p>The API.</p>
          * 
          * <strong>example:</strong>
          * <p>ID_PERIOD</p>
@@ -119,32 +119,32 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public String api;
 
         /**
-         * <p>The name corresponding to the API. Valid values:</p>
+         * <p>The name of the API. Valid values:</p>
          * <ul>
-         * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification</li>
-         * <li><strong>ID_PERIOD</strong>: ID card validity period verification</li>
-         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: mobile number online duration</li>
-         * <li><strong>MOBILE_ONLINE_STATUS</strong>: mobile number online status</li>
-         * <li><strong>MOBILE_3_META_SIMPLE</strong>: mobile number three-element verification (simple edition)</li>
-         * <li><strong>MOBILE_3_META</strong>: mobile number three-element verification (detailed edition)</li>
-         * <li><strong>MOBILE_2_META</strong>: mobile number two-element verification</li>
-         * <li><strong>BANK_CARD_N_META</strong>: bank card verification (detailed edition)</li>
-         * <li><strong>MOBILE_DETECT</strong>: phone number detection</li>
-         * <li><strong>VEHICLE_N_META</strong>: vehicle element verification (enhanced edition)</li>
-         * <li><strong>VEHICLE_PENTA_INFO</strong>: vehicle five-element information recognition</li>
-         * <li><strong>VEHICLE_LICENSE_INFO</strong>: vehicle information recognition</li>
-         * <li><strong>VEHICLE_INSURE_DATE</strong>: vehicle insurance date query</li>
-         * <li><strong>VEHICLE_CHECK</strong>: vehicle element verification</li>
+         * <li><strong>ID_CARD_2_META</strong>: Two-element verification for ID cards.</li>
+         * <li><strong>ID_PERIOD</strong>: Validity period verification for ID cards.</li>
+         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: Mobile number in-network duration.</li>
+         * <li><strong>MOBILE_ONLINE_STATUS</strong>: Mobile number in-network status.</li>
+         * <li><strong>MOBILE_3_META_SIMPLE</strong>: Simplified three-element verification for mobile numbers.</li>
+         * <li><strong>MOBILE_3_META</strong>: Detailed three-element verification for mobile numbers.</li>
+         * <li><strong>MOBILE_2_META</strong>: Two-element verification for mobile numbers.</li>
+         * <li><strong>BANK_CARD_N_META</strong>: Detailed verification for bank cards.</li>
+         * <li><strong>MOBILE_DETECT</strong>: Mobile number detection.</li>
+         * <li><strong>VEHICLE_N_META</strong>: Enhanced element verification for vehicles.</li>
+         * <li><strong>VEHICLE_PENTA_INFO</strong>: Five-element information recognition for vehicles.</li>
+         * <li><strong>VEHICLE_LICENSE_INFO</strong>: Vehicle information recognition.</li>
+         * <li><strong>VEHICLE_INSURE_DATE</strong>: Vehicle insurance date query.</li>
+         * <li><strong>VEHICLE_CHECK</strong>: Element verification for vehicles.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>车辆要素核验增强版</p>
+         * <p>Enhanced element verification for vehicles</p>
          */
         @NameInMap("ApiName")
         public String apiName;
 
         /**
-         * <p>The number of successful queries (billable).</p>
+         * <p>The number of hits (billable).</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -153,7 +153,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public Long billCount;
 
         /**
-         * <p>The query hit rate (%).</p>
+         * <p>The hit rate (%).</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -162,7 +162,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public String billRate;
 
         /**
-         * <p>The number of successful phone number queries (exclusive to phone number detection).</p>
+         * <p>The number of successful mobile number queries (specific to mobile number detection).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -180,11 +180,11 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public String date;
 
         /**
-         * <p>The carrier name. Valid values:</p>
+         * <p>The name of the Internet service provider (ISP). Valid values:</p>
          * <ul>
-         * <li><strong>CMCC</strong>: China Mobile</li>
-         * <li><strong>CUCC</strong>: China Unicom</li>
-         * <li><strong>CTCC</strong>: China Telecom</li>
+         * <li><strong>CMCC</strong>: China Mobile.</li>
+         * <li><strong>CUCC</strong>: China Unicom.</li>
+         * <li><strong>CTCC</strong>: China Telecom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,7 +194,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public String ispName;
 
         /**
-         * <p>The number of calls with no education information found.</p>
+         * <p>The number of calls that return no educational background information.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -203,7 +203,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public Long noRecordCount;
 
         /**
-         * <p>The number of authentication-passed transactions.</p>
+         * <p>The number of successful authentications.</p>
          * 
          * <strong>example:</strong>
          * <p>21</p>
@@ -248,7 +248,7 @@ public class DescribeMetaStatisticsPageListResponseBody extends TeaModel {
         public Long totalCount;
 
         /**
-         * <p>The number of authentication-failed calls.</p>
+         * <p>The number of failed calls.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

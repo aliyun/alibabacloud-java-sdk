@@ -14,6 +14,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Cloudauth";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-beijing", "cloudauth.cn-beijing.aliyuncs.com")
@@ -206,19 +209,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).</p>
+     * <p>Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.</p>
      * <ul>
      * <li>Service endpoints:<ul>
-     * <li>China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
-     * <li>China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
+     * <li>Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
+     * <li>Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
      * </ul>
      * </li>
      * <li>Request methods: POST and GET.</li>
-     * <li>Transport protocol: HTTPS.</li>
+     * <li>Transmission protocol: HTTPS.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>The bank card element verification API, including two-element, three-element, and four-element verification.</p>
+     * <p>Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.</p>
      * 
      * @param request BankMetaVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -278,19 +281,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Bank card consistency verification, including two-element verification (name and bank card number), three-element verification (name, ID card number, and bank card number), and four-element verification (name, ID card number, mobile phone number, and bank card number).</p>
+     * <p>Verifies bank card information, including consistency verification for two-element (name and bank card number), three-element (name, ID card number, and bank card number), and four-element (name, ID card number, mobile phone number, and bank card number) bank card information.</p>
      * <ul>
      * <li>Service endpoints:<ul>
-     * <li>China (Beijing) region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
-     * <li>China (Shanghai) region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
+     * <li>Beijing region: cloudauth.cn-beijing.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-beijing.aliyuncs.com (IPv6).</li>
+     * <li>Shanghai region: cloudauth.cn-shanghai.aliyuncs.com (IPv4) or cloudauth-dualstack.cn-shanghai.aliyuncs.com (IPv6).</li>
      * </ul>
      * </li>
      * <li>Request methods: POST and GET.</li>
-     * <li>Transport protocol: HTTPS.</li>
+     * <li>Transmission protocol: HTTPS.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>The bank card element verification API, including two-element, three-element, and four-element verification.</p>
+     * <p>Provides the API operation for bank card element verification, including two-element, three-element, and four-element verification.</p>
      * 
      * @param request BankMetaVerifyRequest
      * @return BankMetaVerifyResponse
@@ -2656,12 +2659,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the verification status and verification materials after the China-based mobile client receives a callback.</p>
+     * <p>Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.</p>
      * 
      * @param request DescribeFaceVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2702,12 +2705,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the verification status and verification materials after the China-based mobile client receives a callback.</p>
+     * <p>Retrieves the authentication status and materials after the mobile client of the integrator receives a callback.</p>
      * 
      * @param request DescribeFaceVerifyRequest
      * @return DescribeFaceVerifyResponse
@@ -2719,10 +2722,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Request method: Supports sending requests by using HTTPS POST and GET methods.</p>
+     * <p>Request method: Supports HTTPS POST and GET methods.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries export tasks for information verification in a paged manner.</p>
+     * <p>Queries information verification export tasks by page.</p>
      * 
      * @param request DescribeInfoCheckExportRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2770,10 +2773,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Request method: Supports sending requests by using HTTPS POST and GET methods.</p>
+     * <p>Request method: Supports HTTPS POST and GET methods.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries export tasks for information verification in a paged manner.</p>
+     * <p>Queries information verification export tasks by page.</p>
      * 
      * @param request DescribeInfoCheckExportRecordRequest
      * @return DescribeInfoCheckExportRecordResponse
@@ -2910,12 +2913,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves facial recognition authentication records (legacy).</p>
+     * <p>Retrieves face verification records (legacy).</p>
      * 
      * @param request DescribeListFaceVerifyInfosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2972,12 +2975,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves facial recognition authentication records (legacy).</p>
+     * <p>Retrieves face verification records (legacy).</p>
      * 
      * @param request DescribeListFaceVerifyInfosRequest
      * @return DescribeListFaceVerifyInfosResponse
@@ -2990,12 +2993,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information verification details by paging.</p>
+     * <p>Queries information verification details by using paging.</p>
      * 
      * @param request DescribeMetaSearchPageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3080,12 +3083,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information verification details by paging.</p>
+     * <p>Queries information verification details by using paging.</p>
      * 
      * @param request DescribeMetaSearchPageListRequest
      * @return DescribeMetaSearchPageListResponse
@@ -3162,12 +3165,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request method: HTTPS POST and GET methods are supported.</li>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
+     * <li>Request method: Supports HTTPS POST and GET methods.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information verification data by paging.</p>
+     * <p>Queries information verification and authentication data by paging.</p>
      * 
      * @param request DescribeMetaStatisticsPageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3216,12 +3219,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request method: HTTPS POST and GET methods are supported.</li>
-     * <li>Service address: cloudauth.aliyuncs.com.</li>
+     * <li>Request method: Supports HTTPS POST and GET methods.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information verification data by paging.</p>
+     * <p>Queries information verification and authentication data by paging.</p>
      * 
      * @param request DescribeMetaStatisticsPageListRequest
      * @return DescribeMetaStatisticsPageListResponse
@@ -4132,11 +4135,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of authentication records with paging and conditional query.</p>
+     * <p>Queries the details of authentications by using paging and conditional query.</p>
      * 
      * @param request DescribeVerifySearchPageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4254,11 +4257,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Service endpoint: cloudauth.aliyuncs.com.</li>
-     * <li>Request method: HTTPS POST and GET.</li>
+     * <li>Request methods: HTTPS POST and GET.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of authentication records with paging and conditional query.</p>
+     * <p>Queries the details of authentications by using paging and conditional query.</p>
      * 
      * @param request DescribeVerifySearchPageListRequest
      * @return DescribeVerifySearchPageListResponse
@@ -5737,20 +5740,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Endpoint: cloudauth.aliyuncs.com</li>
      * <li>Request method: HTTPS POST and GET.</li>
-     * <li>This API operation uses different parameters for different product solutions. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
+     * <li>This API operation uses different parameters for different product solutions. For more information, see the <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
      * </ul>
      * <h4>Image format requirements</h4>
      * <p>When you perform ID Verification, make sure that the uploaded image meets all the following conditions:</p>
      * <ul>
-     * <li>The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.</li>
-     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.</li>
-     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.</li>
+     * <li>The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.</li>
+     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.</li>
+     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.</li>
      * <li>Image size: less than 1 MB.</li>
-     * <li>Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
+     * <li>Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a CertifyId before each authentication to link the API operations in an authentication request.</p>
+     * <p>Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.</p>
      * 
      * @param request InitFaceVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5879,12 +5882,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ReadImg", request.readImg);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.retryCount)) {
+            query.put("RetryCount", request.retryCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.retryMode)) {
+            query.put("RetryMode", request.retryMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.returnUrl)) {
             query.put("ReturnUrl", request.returnUrl);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
             query.put("SceneId", request.sceneId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.strictAnswerMatch)) {
+            query.put("StrictAnswerMatch", request.strictAnswerMatch);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.suitableType)) {
@@ -5905,6 +5920,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.videoEvidence)) {
             query.put("VideoEvidence", request.videoEvidence);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.voluntaryCustomizedAnswers)) {
+            query.put("VoluntaryCustomizedAnswers", request.voluntaryCustomizedAnswers);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.voluntaryCustomizedContent)) {
@@ -5951,20 +5970,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Endpoint: cloudauth.aliyuncs.com</li>
      * <li>Request method: HTTPS POST and GET.</li>
-     * <li>This API operation uses different parameters for different product solutions. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
+     * <li>This API operation uses different parameters for different product solutions. For more information, see the <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/product-overview/introduction/">official documentation</a>.</li>
      * </ul>
      * <h4>Image format requirements</h4>
      * <p>When you perform ID Verification, make sure that the uploaded image meets all the following conditions:</p>
      * <ul>
-     * <li>The photo is recent, the face is complete, clear, and unobstructed, the expression is natural, and the face is directly facing the camera.</li>
-     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or surrounded by halos. The angle does not have significant deviation.</li>
-     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the short side to 720 pixels and set the compression ratio to greater than 0.9.</li>
+     * <li>The photo is recent, with a complete, clear, and unobstructed face, a natural expression, and facing the camera directly.</li>
+     * <li>The photo is clear and properly exposed. The face is not too dark, too bright, or affected by halos. The angle does not deviate significantly.</li>
+     * <li>The resolution does not exceed 1920×1080 and is at least 640×480. We recommend that you scale the shorter side to 720 pixels and set the compression ratio to greater than 0.9.</li>
      * <li>Image size: less than 1 MB.</li>
-     * <li>Photos rotated by 90, 180, or 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
+     * <li>Photos rotated by 90, 180, and 270 degrees are supported. If multiple faces are detected, the largest face is selected.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a CertifyId before each authentication to link the API operations in an authentication request.</p>
+     * <p>Retrieves a CertifyId before each authentication session to link all API operations in the authentication request.</p>
      * 
      * @param request InitFaceVerifyRequest
      * @return InitFaceVerifyResponse
@@ -6265,13 +6284,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
-     * <li>HTTP method: POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
+     * <li>Request methods: POST and GET.</li>
      * <li>Transport protocol: HTTPS.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.</p>
+     * <p>Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.</p>
      * 
      * @param request Mobile3MetaDetailVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6316,13 +6335,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
-     * <li>HTTP method: POST and GET.</li>
+     * <li>Service endpoint: cloudauth.aliyuncs.com (IPv4) or cloudauth-dualstack.aliyuncs.com (IPv6).</li>
+     * <li>Request methods: POST and GET.</li>
      * <li>Transport protocol: HTTPS.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources, and returns the reason if they are inconsistent.</p>
+     * <p>Verifies the authenticity and consistency of a mobile phone number, name, and ID card number through authoritative data sources and returns the cause if the information is inconsistent.</p>
      * 
      * @param request Mobile3MetaDetailVerifyRequest
      * @return Mobile3MetaDetailVerifyResponse
@@ -6610,7 +6629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.</p>
+     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.</p>
      * 
      * <b>summary</b> : 
      * <p>Verifies whether a mobile phone number has been reassigned.</p>
@@ -6653,7 +6672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration time by using an authoritative data source.</p>
+     * <p>Verifies the authenticity and consistency of a mobile phone number and its registration date by using an authoritative data source.</p>
      * 
      * <b>summary</b> : 
      * <p>Verifies whether a mobile phone number has been reassigned.</p>
@@ -7704,10 +7723,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the basic vehicle information based on the license plate number and vehicle type.</p>
+     * <p>Queries the basic information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the five key vehicle information items.</p>
+     * <p>Identifies the five key items of vehicle information.</p>
      * 
      * @param request Vehicle5ItemQueryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7747,10 +7766,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the basic vehicle information based on the license plate number and vehicle type.</p>
+     * <p>Queries the basic information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the five key vehicle information items.</p>
+     * <p>Identifies the five key items of vehicle information.</p>
      * 
      * @param request Vehicle5ItemQueryRequest
      * @return Vehicle5ItemQueryResponse
@@ -7827,7 +7846,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Verifies the consistency of the name, ID card number, license plate number, and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies vehicle identity elements.</p>
+     * <p>Verifies vehicle elements.</p>
      * 
      * @param request VehicleMetaVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7882,7 +7901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Verifies the consistency of the name, ID card number, license plate number, and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies vehicle identity elements.</p>
+     * <p>Verifies vehicle elements.</p>
      * 
      * @param request VehicleMetaVerifyRequest
      * @return VehicleMetaVerifyResponse
@@ -7964,10 +7983,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the detailed information of a vehicle by license plate number and vehicle type.</p>
+     * <p>Queries the detailed information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves vehicle information.</p>
+     * <p>Queries vehicle information.</p>
      * 
      * @param request VehicleQueryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8007,10 +8026,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the detailed information of a vehicle by license plate number and vehicle type.</p>
+     * <p>Queries the detailed information of a vehicle based on the license plate number and vehicle type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves vehicle information.</p>
+     * <p>Queries vehicle information.</p>
      * 
      * @param request VehicleQueryRequest
      * @return VehicleQueryResponse

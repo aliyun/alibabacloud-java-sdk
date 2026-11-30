@@ -79,7 +79,7 @@ public class VehicleInsureQueryResponseBody extends TeaModel {
          * <p>The verification result code. Valid values:</p>
          * <blockquote>
          * <ul>
-         * <li>1: Found (billable).</li>
+         * <li>1: Record found (billable).</li>
          * <li>3: No record found (not billable).</li>
          * </ul>
          * </blockquote>

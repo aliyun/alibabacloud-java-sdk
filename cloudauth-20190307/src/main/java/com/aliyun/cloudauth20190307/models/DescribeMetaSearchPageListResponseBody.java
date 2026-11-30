@@ -20,7 +20,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
     public java.util.List<DescribeMetaSearchPageListResponseBodyItems> items;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,7 +29,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of this request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5176EB42-6EE7-510B-9388-35018DF3175B</p>
@@ -121,30 +121,30 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         /**
          * <p>The vehicle type. Valid values:</p>
          * <ul>
-         * <li><strong>01</strong>: large vehicle.  </li>
-         * <li><strong>02</strong>: small vehicle.  </li>
-         * <li><strong>03</strong>: embassy vehicle.  </li>
-         * <li><strong>04</strong>: consulate vehicle.  </li>
-         * <li><strong>05</strong>: overseas vehicle.  </li>
-         * <li><strong>06</strong>: foreign vehicle.  </li>
-         * <li><strong>07</strong>: standard motorcycle.  </li>
-         * <li><strong>08</strong>: light motorcycle.  </li>
-         * <li><strong>09</strong>: embassy motorcycle.  </li>
-         * <li><strong>10</strong>: consulate motorcycle.  </li>
-         * <li><strong>11</strong>: overseas motorcycle.  </li>
-         * <li><strong>12</strong>: foreign motorcycle.  </li>
-         * <li><strong>13</strong>: low-speed vehicle.  </li>
-         * <li><strong>14</strong>: tractor.  </li>
-         * <li><strong>15</strong>: trailer.  </li>
-         * <li><strong>16</strong>: training vehicle.  </li>
-         * <li><strong>17</strong>: training motorcycle.  </li>
-         * <li><strong>20</strong>: temporary entry vehicle.  </li>
-         * <li><strong>21</strong>: temporary entry motorcycle.  </li>
-         * <li><strong>22</strong>: temporary driving vehicle.  </li>
-         * <li><strong>23</strong>: police vehicle.  </li>
-         * <li><strong>24</strong>: police motorcycle.  </li>
-         * <li><strong>51</strong>: new energy large vehicle.  </li>
-         * <li><strong>52</strong>: new energy small vehicle.</li>
+         * <li><strong>01</strong>: large vehicle  </li>
+         * <li><strong>02</strong>: small vehicle  </li>
+         * <li><strong>03</strong>: embassy vehicle  </li>
+         * <li><strong>04</strong>: consulate vehicle  </li>
+         * <li><strong>05</strong>: overseas vehicle  </li>
+         * <li><strong>06</strong>: foreign vehicle  </li>
+         * <li><strong>07</strong>: standard motorcycle  </li>
+         * <li><strong>08</strong>: light motorcycle  </li>
+         * <li><strong>09</strong>: embassy motorcycle  </li>
+         * <li><strong>10</strong>: consulate motorcycle  </li>
+         * <li><strong>11</strong>: overseas motorcycle  </li>
+         * <li><strong>12</strong>: foreign motorcycle  </li>
+         * <li><strong>13</strong>: low-speed vehicle  </li>
+         * <li><strong>14</strong>: tractor  </li>
+         * <li><strong>15</strong>: trailer  </li>
+         * <li><strong>16</strong>: training vehicle  </li>
+         * <li><strong>17</strong>: training motorcycle  </li>
+         * <li><strong>20</strong>: temporary entry vehicle  </li>
+         * <li><strong>21</strong>: temporary entry motorcycle  </li>
+         * <li><strong>22</strong>: temporary driving vehicle  </li>
+         * <li><strong>23</strong>: police vehicle  </li>
+         * <li><strong>24</strong>: police motorcycle  </li>
+         * <li><strong>51</strong>: new energy large vehicle  </li>
+         * <li><strong>52</strong>: new energy small vehicle</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -222,7 +222,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String axleCount;
 
         /**
-         * <p>The rear wheel track.</p>
+         * <p>The rear track.</p>
          * 
          * <strong>example:</strong>
          * <p>1630</p>
@@ -240,10 +240,10 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String bankCard;
 
         /**
-         * <p>The authentication status. Valid values:</p>
+         * <p>The verification status. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Authentication passed.</li>
-         * <li><strong>2</strong>: Authentication failed.</li>
+         * <li><strong>1</strong>: Verification passed.</li>
+         * <li><strong>2</strong>: Verification failed.</li>
          * <li><strong>3</strong>: No record found.</li>
          * </ul>
          * 
@@ -263,7 +263,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String brand;
 
         /**
-         * <p>The vehicle body color.</p>
+         * <p>The body color.</p>
          * 
          * <strong>example:</strong>
          * <p>White</p>
@@ -299,7 +299,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String engineType;
 
         /**
-         * <p>The front wheel track.</p>
+         * <p>The front track.</p>
          * 
          * <strong>example:</strong>
          * <p>1630</p>
@@ -311,13 +311,13 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
          * <p>The fuel type.</p>
          * 
          * <strong>example:</strong>
-         * <p>Electric</p>
+         * <p>Electricity</p>
          */
         @NameInMap("FuelType")
         public String fuelType;
 
         /**
-         * <p>The inspection validity expiration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2026-07-31 00:00:00.</p>
+         * <p>The inspection expiration date. Format: YYYY-MM-DD HH:mm:ss, such as 2026-07-31 00:00:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-31 00:00:00</p>
@@ -326,7 +326,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String inspectionDate;
 
         /**
-         * <p>The vehicle model number.</p>
+         * <p>The vehicle model.</p>
          * 
          * <strong>example:</strong>
          * <p>HQ7002BEV67</p>
@@ -344,7 +344,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String power;
 
         /**
-         * <p>The initial registration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2015-08-24 00:00:00.</p>
+         * <p>The initial registration date. Format: YYYY-MM-DD HH:mm:ss, such as 2015-08-24 00:00:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2015-08-24 00:00:00</p>
@@ -353,7 +353,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String registrationDate;
 
         /**
-         * <p>The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, for example, 2022-08-13 00:00:00.</p>
+         * <p>The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, such as 2022-08-13 00:00:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-13 00:00:00</p>
@@ -362,7 +362,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String releaseDate;
 
         /**
-         * <p>The mandatory retirement date. Format: YYYY-MM-DD HH:mm:ss, for example, 2099-12-31 00:00:00.</p>
+         * <p>The mandatory scrapping date. Format: YYYY-MM-DD HH:mm:ss, such as 2099-12-31 00:00:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2099-12-31 00:00:00</p>
@@ -389,7 +389,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The curb weight.</p>
+         * <p>The unladen mass.</p>
          * 
          * <strong>example:</strong>
          * <p>1900</p>
@@ -416,7 +416,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String vehicleState;
 
         /**
-         * <p>The vehicle identification number (VIN).</p>
+         * <p>The vehicle identification number.</p>
          * 
          * <strong>example:</strong>
          * <p>LDC643T44G3667219</p>
@@ -650,7 +650,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
 
     public static class DescribeMetaSearchPageListResponseBodyItemsResponse extends TeaModel {
         /**
-         * <p>The HTTP return code.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -710,18 +710,18 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
          * <ul>
          * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification.</li>
          * <li><strong>ID_PERIOD</strong>: ID card validity period verification.</li>
-         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: mobile number online duration.</li>
-         * <li><strong>MOBILE_ONLINE_STATUS</strong>: mobile number online status.</li>
-         * <li><strong>MOBILE_3_META_SIMPLE</strong>: mobile number three-element verification (simple edition).</li>
-         * <li><strong>MOBILE_3_META</strong>: mobile number three-element verification (detailed edition).</li>
-         * <li><strong>MOBILE_2_META</strong>: mobile number two-element verification.</li>
-         * <li><strong>BANK_CARD_N_META</strong>: bank card verification (detailed edition).</li>
-         * <li><strong>MOBILE_DETECT</strong>: phone number detection. </li>
-         * <li><strong>VEHICLE_N_META</strong>: vehicle element verification (enhanced edition).</li>
-         * <li><strong>VEHICLE_PENTA_INFO</strong>: vehicle five-element information recognition.</li>
-         * <li><strong>VEHICLE_LICENSE_INFO</strong>: vehicle information recognition.</li>
-         * <li><strong>VEHICLE_INSURE_DATE</strong>: vehicle insurance date query.</li>
-         * <li><strong>VEHICLE_CHECK</strong>: vehicle element verification.</li>
+         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: Mobile number in-network duration.</li>
+         * <li><strong>MOBILE_ONLINE_STATUS</strong>: Mobile number in-network status.</li>
+         * <li><strong>MOBILE_3_META_SIMPLE</strong>: Mobile number three-element verification (simple version).</li>
+         * <li><strong>MOBILE_3_META</strong>: Mobile number three-element verification (detailed version).</li>
+         * <li><strong>MOBILE_2_META</strong>: Mobile number two-element verification.</li>
+         * <li><strong>BANK_CARD_N_META</strong>: Bank card verification (detailed version).</li>
+         * <li><strong>MOBILE_DETECT</strong>: Mobile number detection. </li>
+         * <li><strong>VEHICLE_N_META</strong>: Vehicle element verification (enhanced version).</li>
+         * <li><strong>VEHICLE_PENTA_INFO</strong>: Vehicle five-element information recognition.</li>
+         * <li><strong>VEHICLE_LICENSE_INFO</strong>: Vehicle information recognition.</li>
+         * <li><strong>VEHICLE_INSURE_DATE</strong>: Vehicle insurance date query.</li>
+         * <li><strong>VEHICLE_CHECK</strong>: Vehicle element verification.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -731,22 +731,22 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String api;
 
         /**
-         * <p>The name corresponding to the API. Valid values:</p>
+         * <p>The name of the API. Valid values:</p>
          * <ul>
-         * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification.</li>
-         * <li><strong>ID_PERIOD</strong>: ID card validity period verification.</li>
-         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: Mobile number online duration.</li>
-         * <li><strong>MOBILE_ONLINE_STATUS</strong>: Mobile number online status.</li>
-         * <li><strong>MOBILE_3_META_SIMPLE</strong>: Mobile number three-element verification (simple edition).</li>
-         * <li><strong>MOBILE_3_META</strong>: Mobile number three-element verification (detailed edition).</li>
-         * <li><strong>MOBILE_2_META</strong>: Mobile number two-element verification.</li>
-         * <li><strong>BANK_CARD_N_META</strong>: Bank card verification (detailed edition).</li>
-         * <li><strong>MOBILE_DETECT</strong>: Number detection. </li>
-         * <li><strong>VEHICLE_N_META</strong>: Vehicle element verification (enhanced edition).</li>
-         * <li><strong>VEHICLE_PENTA_INFO</strong>: Vehicle five-element information recognition.</li>
-         * <li><strong>VEHICLE_LICENSE_INFO</strong>: Vehicle information recognition.</li>
-         * <li><strong>VEHICLE_INSURE_DATE</strong>: Vehicle insurance date query.</li>
-         * <li><strong>VEHICLE_CHECK</strong>: Vehicle element verification.</li>
+         * <li><strong>ID_CARD_2_META</strong>: ID card two-element verification</li>
+         * <li><strong>ID_PERIOD</strong>: ID card validity period verification</li>
+         * <li><strong>MOBILE_ONLINE_LENGTH</strong>: mobile phone online duration</li>
+         * <li><strong>MOBILE_ONLINE_STATUS</strong>: mobile phone online status</li>
+         * <li><strong>MOBILE_3_META_SIMPLE</strong>: mobile phone three-element verification (simple version)</li>
+         * <li><strong>MOBILE_3_META</strong>: mobile phone three-element verification (detailed version)</li>
+         * <li><strong>MOBILE_2_META</strong>: mobile phone two-element verification</li>
+         * <li><strong>BANK_CARD_N_META</strong>: bank card verification (detailed version)</li>
+         * <li><strong>MOBILE_DETECT</strong>: phone number detection </li>
+         * <li><strong>VEHICLE_N_META</strong>: vehicle element verification (enhanced version)</li>
+         * <li><strong>VEHICLE_PENTA_INFO</strong>: vehicle five-item information recognition</li>
+         * <li><strong>VEHICLE_LICENSE_INFO</strong>: vehicle information recognition</li>
+         * <li><strong>VEHICLE_INSURE_DATE</strong>: vehicle insurance date query</li>
+         * <li><strong>VEHICLE_CHECK</strong>: vehicle element verification</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -765,10 +765,10 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String bankCard;
 
         /**
-         * <p>The authentication status. Valid values:</p>
+         * <p>The verification status. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Authentication passed.</li>
-         * <li><strong>2</strong>: Authentication failed.</li>
+         * <li><strong>1</strong>: Verification passed.</li>
+         * <li><strong>2</strong>: Verification failed.</li>
          * <li><strong>3</strong>: No record found.</li>
          * </ul>
          * 
@@ -779,7 +779,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String bizCode;
 
         /**
-         * <p>The authentication date. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-17 10:00:11.</p>
+         * <p>The authentication date. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-17 10:00:11.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-10-17 10:00:11</p>
@@ -797,7 +797,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
         public String identifyNum;
 
         /**
-         * <p>The telecommunications service provider name. Valid values:</p>
+         * <p>The name of the Internet service provider (ISP). Valid values:</p>
          * <ul>
          * <li><strong>CMCC</strong>: China Mobile.</li>
          * <li><strong>CUCC</strong>: China Unicom.</li>
@@ -838,7 +838,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
          * <p>The HTTP request parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;productCode\&quot;:\&quot;cloudauth_infoverify_public_cn\&quot;,\&quot;identifyNum\&quot;:\&quot;4****************X\&quot;,\&quot;userName\&quot;:\&quot;**豪\&quot;,\&quot;userId\&quot;:\&quot;12600512516xxxxx\&quot;}</p>
+         * <p>{&quot;productCode&quot;:&quot;cloudauth_infoverify_public_cn&quot;,&quot;identifyNum&quot;:&quot;4****************X&quot;,&quot;userName&quot;:&quot;**Hao&quot;,&quot;userId&quot;:&quot;12600512516xxxxx&quot;}</p>
          */
         @NameInMap("RequestJson")
         public String requestJson;
@@ -853,13 +853,13 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
          * <p>The response content.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;code\&quot;:\&quot;200\&quot;,\&quot;data\&quot;:{\&quot;bizCode\&quot;:\&quot;1\&quot;,\&quot;ispName\&quot;:\&quot;CMCC\&quot;,\&quot;subCode\&quot;:\&quot;101\&quot;},\&quot;message\&quot;:\&quot;Call successful\&quot;}</p>
+         * <p>{&quot;code&quot;:&quot;200&quot;,&quot;data&quot;:{&quot;bizCode&quot;:&quot;1&quot;,&quot;ispName&quot;:&quot;CMCC&quot;,&quot;subCode&quot;:&quot;101&quot;},&quot;message&quot;:&quot;Call successful&quot;}</p>
          */
         @NameInMap("ResponseJson")
         public String responseJson;
 
         /**
-         * <p>The result code. For more information, refer to the <a href="https://www.alibabacloud.com/help/en/id-verification/information-verification/">official documentation</a>.</p>
+         * <p>The result code. For more information, see <a href="https://www.alibabacloud.com/help/en/id-verification/information-verification/">official documentation</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>207</p>
@@ -871,7 +871,7 @@ public class DescribeMetaSearchPageListResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>**豪</p>
+         * <p>**Hao</p>
          */
         @NameInMap("UserName")
         public String userName;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFaceVerifyResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates success. Other values indicate failure.</p>
+     * <p>The return code. A value of 200 indicates success, and other values indicate failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result information.</p>
+     * <p>The returned result information.</p>
      */
     @NameInMap("ResultObject")
     public DescribeFaceVerifyResponseBodyResultObject resultObject;
@@ -76,16 +76,16 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
 
     public static class DescribeFaceVerifyResponseBodyResultObject extends TeaModel {
         /**
-         * <p>The result of degraded verification.</p>
+         * <p>The result of degraded authentication.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;certifyId\&quot;:\&quot;ab110b7bbfea6631b37bc472797ac923\&quot;,\&quot;degradeType\&quot;:\&quot;ALIPAY\&quot;,\&quot;passed\&quot;:\&quot;T\&quot;}</p>
+         * <p>{&quot;certifyId&quot;:&quot;ab110b7bbfea6631b37bc472797ac923&quot;,&quot;degradeType&quot;:&quot;ALIPAY&quot;,&quot;passed&quot;:&quot;T&quot;}</p>
          */
         @NameInMap("DegradeInfo")
         public String degradeInfo;
 
         /**
-         * <p>The device risk label.</p>
+         * <p>The device risk tag.</p>
          * 
          * <strong>example:</strong>
          * <p>ROOT,VPN,HOOK</p>
@@ -103,7 +103,7 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
         public String deviceToken;
 
         /**
-         * <p>The identity information of the verification subject. This field is empty for common verification scenarios.</p>
+         * <p>The subject information of the authentication. This parameter is empty in common authentication scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -112,7 +112,7 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
         public String identityInfo;
 
         /**
-         * <p>The supplementary material information of the verification subject, primarily image-based materials. The value is in JSON format. See the example below.</p>
+         * <p>The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format. For more information, see the following example.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;faceAttack&quot;: &quot;F&quot;,&quot;facialPictureFront&quot;: {&quot;qualityScore&quot;: 88.3615493774414,&quot;pictureUrl&quot;: &quot;<a href="https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg%22,%22ossBucketName">https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg&quot;,&quot;ossBucketName</a>&quot;: &quot;cn-shanghai-aliyun-cloudauth-1260051251634779&quot;,&quot;ossObjectName&quot;: &quot;verify/1260051251634779/6ba7bcfccf33f56cdb44ed086f36ce3e0.jpeg&quot;}}</p>
@@ -121,7 +121,11 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
         public String materialInfo;
 
         /**
-         * <p>Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.</p>
+         * <p>Specifies whether the authentication is passed. Valid values:</p>
+         * <ul>
+         * <li>T: Passed.</li>
+         * <li>F: Not passed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>T</p>
@@ -130,7 +134,7 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
         public String passed;
 
         /**
-         * <p>The verification result description. For more information, see the SubCode description below.</p>
+         * <p>The description of the authentication result. For more information, see the SubCode description below.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -148,21 +152,21 @@ public class DescribeFaceVerifyResponseBody extends TeaModel {
         public String success;
 
         /**
-         * <p>Records the identity information and corresponding encoding entered by the user in rare character mode. The return data is a JSON-formatted string. An empty string is returned if the name does not contain rare characters.</p>
+         * <p>The identity information entered by the user and the corresponding encoding recorded in the rare character mode. The returned data is a JSON-formatted string. If the name does not contain rare characters, an empty string is returned.</p>
          * <ul>
-         * <li><p>name: the name entered by the user.</p>
+         * <li><p>name: The name entered by the user.</p>
          * </li>
-         * <li><p>verifyName: the final name encoding that passed verification. For example, if a rare character is verified through transcoding: &quot;Wang Xiansheng&quot;, the actual verified name is &quot;Wang Xiansheng&quot; (with a different character).</p>
+         * <li><p>verifyName: The final name encoding that passes the verification. For example, if a rare character is verified through transcoding, the user enters &quot;Wang Xiansheng&quot; but the actual verified name is &quot;Wang Xiansheng&quot;.</p>
          * </li>
-         * <li><p>number: the ID card number entered by the user.</p>
+         * <li><p>number: The ID card number entered by the user.</p>
          * </li>
          * </ul>
          * 
          * <strong>example:</strong>
          * <p>{
          *   &quot;number&quot;: &quot;610***********1110&quot;,
-         *   &quot;name&quot;: &quot;王先生&quot;,
-         *   &quot;verifyName&quot;: &quot;王先&quot;
+         *   &quot;name&quot;: &quot;Mr. Wang&quot;,
+         *   &quot;verifyName&quot;: &quot;Mr. W&quot;
          * }</p>
          */
         @NameInMap("UserInfo")

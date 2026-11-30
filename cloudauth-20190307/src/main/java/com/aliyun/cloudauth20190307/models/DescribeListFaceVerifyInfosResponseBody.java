@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
     /**
-     * <p>The list of facial recognition authentication records.</p>
+     * <p>The list of face verification records.</p>
      */
     @NameInMap("FaceVerifyInfos")
     public java.util.List<DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos> faceVerifyInfos;
 
     /**
-     * <p>The specified page number returned.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
     public Integer itemsPerPage;
 
     /**
-     * <p>The current page number for pagination.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1CC27D8E-24BF-5056-B14E-9F26719C9A8D</p>
@@ -38,7 +38,7 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of authentication records.</p>
+     * <p>The total number of verification records.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -122,13 +122,13 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>赵四</p>
+         * <p>Zhao Si</p>
          */
         @NameInMap("CertName")
         public String certName;
 
         /**
-         * <p>The certificate number.</p>
+         * <p>The ID number.</p>
          * 
          * <strong>example:</strong>
          * <p>500382199805086199</p>
@@ -137,7 +137,7 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
         public String certNo;
 
         /**
-         * <p>The certificate ID.</p>
+         * <p>The verification ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sha8ff58e964152c4c4d21005fb98ecb</p>
@@ -146,7 +146,7 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
         public String certifyId;
 
         /**
-         * <p>The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.</p>
+         * <p>The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.</p>
          * 
          * <strong>example:</strong>
          * <p>1740389697000</p>
@@ -164,10 +164,10 @@ public class DescribeListFaceVerifyInfosResponseBody extends TeaModel {
         public Long sceneId;
 
         /**
-         * <p>The authentication status. Valid values:</p>
+         * <p>The verification status. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Authentication passed.</li>
-         * <li><strong>2</strong>: Authentication failed.</li>
+         * <li><strong>1</strong>: Passed.</li>
+         * <li><strong>2</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

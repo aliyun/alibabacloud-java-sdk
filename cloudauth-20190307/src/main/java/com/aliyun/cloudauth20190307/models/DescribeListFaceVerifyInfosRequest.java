@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     /**
-     * <p>The authentication ID.</p>
+     * <p>The verification ID.</p>
      * 
      * <strong>example:</strong>
      * <p>shs414a8b392a3a338abe0504c75c056</p>
@@ -14,7 +14,7 @@ public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     public String certifyId;
 
     /**
-     * <p>The end time of the authentication query.</p>
+     * <p>The end time for the verification query.</p>
      * 
      * <strong>example:</strong>
      * <p>1760716800000</p>
@@ -23,7 +23,7 @@ public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     public Long gmtEnd;
 
     /**
-     * <p>The start time of the authentication query.</p>
+     * <p>The start time for the verification query.</p>
      * 
      * <strong>example:</strong>
      * <p>1760112000000</p>
@@ -32,7 +32,7 @@ public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     public Long gmtStart;
 
     /**
-     * <p>The current page number for pagination.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: 100. Default value: 10.</p>
+     * <p>The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -59,10 +59,10 @@ public class DescribeListFaceVerifyInfosRequest extends TeaModel {
     public Long sceneId;
 
     /**
-     * <p>The authentication status. Valid values:</p>
+     * <p>The verification status. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Authentication passed.</li>
-     * <li><strong>2</strong>: Authentication failed.</li>
+     * <li><strong>1</strong>: Passed.</li>
+     * <li><strong>2</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

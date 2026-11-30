@@ -17,7 +17,7 @@ public class ModifyBlackListStrategyResponseBody extends TeaModel {
      * <p>The response data.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;StatusCode\&quot;: -1}</p>
+     * <p>{&quot;StatusCode&quot;: -1}</p>
      */
     @NameInMap("Data")
     public Integer data;

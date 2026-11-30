@@ -208,7 +208,7 @@ public class DescribeListAntCloudAuthScenesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>Specifies whether to deliver files generated during authentication to the customer\&quot;s OSS. Valid values:</p>
+         * <p>Specifies whether to deliver files generated during authentication to the customer&quot;s OSS. Valid values:</p>
          * <ul>
          * <li><strong>Y</strong>: Enabled.</li>
          * <li><strong>N</strong>: Disabled.</li>

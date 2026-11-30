@@ -45,7 +45,7 @@ public class QuerySceneConfigsResponseBody extends TeaModel {
          * <p>The specific configuration content, which is a JSON string.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;faceCompareMode\&quot;:\&quot;CUSTOM\&quot;,\&quot;certConfigs\&quot;:[{\&quot;index\&quot;:0,\&quot;openVoiceCompare\&quot;:false,\&quot;openCustomizedContent\&quot;:true,\&quot;model\&quot;:\&quot;QA\&quot;}],\&quot;screenEvidence\&quot;:true}</p>
+         * <p>{&quot;faceCompareMode&quot;:&quot;CUSTOM&quot;,&quot;certConfigs&quot;:[{&quot;index&quot;:0,&quot;openVoiceCompare&quot;:false,&quot;openCustomizedContent&quot;:true,&quot;model&quot;:&quot;QA&quot;}],&quot;screenEvidence&quot;:true}</p>
          */
         @NameInMap("config")
         public String config;

@@ -78,8 +78,8 @@ public class Vehicle5ItemQueryResponseBody extends TeaModel {
         /**
          * <p>The verification result code. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: found (billed)</li>
-         * <li><strong>3</strong>: no record found (not billed)</li>
+         * <li><strong>1</strong>: Found (billable).</li>
+         * <li><strong>3</strong>: No record found (not billable).</li>
          * </ul>
          * 
          * <strong>example:</strong>

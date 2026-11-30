@@ -76,7 +76,7 @@ public class InitFaceVerifyResponseBody extends TeaModel {
 
     public static class InitFaceVerifyResponseBodyResultObject extends TeaModel {
         /**
-         * <p>The unique identifier of ID Verification.</p>
+         * <p>The unique identifier for ID Verification.</p>
          * 
          * <strong>example:</strong>
          * <p>91707dc296d469ad38e4c5efa6a0f24b</p>
@@ -92,9 +92,9 @@ public class InitFaceVerifyResponseBody extends TeaModel {
          * <ul>
          * <li><p>The CertifyUrl returned by the initialization API operation is <strong>valid for 30 minutes and can be used to submit authentication only once</strong>. Use it within the validity period to avoid repeated use.</p>
          * </li>
-         * <li><p>This parameter requires the correct input of the <strong>MetaInfo</strong> parameter to return a CertifyUrl that matches the client. If you cannot obtain it, check whether <strong>MetaInfo</strong> and other input parameters are correct.</p>
+         * <li><p>This parameter requires the <strong>MetaInfo</strong> parameter to be correctly passed in the request to return a CertifyUrl that matches the client. If it cannot be obtained, check whether <strong>MetaInfo</strong> and other parameters are correct.</p>
          * </li>
-         * <li><p>The domain name of this URL may change with service updates. To ensure normal service availability, we recommend that you do not configure access control for this domain name.</p>
+         * <li><p>The domain name of this URL may change with service updates. To ensure service availability, we recommend that you do not configure access control for this domain name.</p>
          * </li>
          * <li><p>When the browser redirects, try not to use incognito mode or change the URL. Otherwise, a <strong>signature exception</strong> error may occur.</p>
          * </li>

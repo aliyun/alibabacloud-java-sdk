@@ -122,7 +122,7 @@ public class DescribeProductCodeResponseBody extends TeaModel {
          * <p>The name corresponding to the product code.</p>
          * 
          * <strong>example:</strong>
-         * <p>APP认证</p>
+         * <p>APP authentication</p>
          */
         @NameInMap("ProductName")
         public String productName;

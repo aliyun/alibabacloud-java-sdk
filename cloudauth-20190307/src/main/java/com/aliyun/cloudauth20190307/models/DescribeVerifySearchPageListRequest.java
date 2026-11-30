@@ -33,7 +33,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String currentPage;
 
     /**
-     * <p>The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.</p>
+     * <p>The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-10-16 23:59:59</p>
@@ -42,7 +42,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.</p>
+     * <p>Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -79,10 +79,10 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>Indicates whether the authentication is passed. Valid values:</p>
+     * <p>Specifies whether the authentication is passed. Valid values:</p>
      * <ul>
      * <li><strong>T</strong>: Passed.</li>
-     * <li><strong>F</strong>: Not passed.</li>
+     * <li><strong>F</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
      * <p>The business scenario risk. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risk.</li>
-     * <li><strong>1</strong>: Risk exists.</li>
+     * <li><strong>1</strong>: Risk detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
      * <p>The device risk. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risk.</li>
-     * <li><strong>1</strong>: Risk exists.</li>
+     * <li><strong>1</strong>: Risk detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
      * <p>The DeviceToken risk. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risk.</li>
-     * <li><strong>1</strong>: Risk exists.</li>
+     * <li><strong>1</strong>: Risk detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -140,10 +140,10 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public Integer riskDeviceToken;
 
     /**
-     * <p>The generic risk. Valid values:</p>
+     * <p>The general risk. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risk.</li>
-     * <li><strong>1</strong>: Risk exists.</li>
+     * <li><strong>1</strong>: Risk detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -153,10 +153,10 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public Integer riskGeneric;
 
     /**
-     * <p>The large model mining risk. Valid values:</p>
+     * <p>The risk mined by large models. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risk.</li>
-     * <li><strong>1</strong>: Risk exists.</li>
+     * <li><strong>1</strong>: Risk detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public Integer riskModelMining;
 
     /**
-     * <p>Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.</p>
+     * <p>Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -184,7 +184,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String sceneId;
 
     /**
-     * <p>Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.</p>
+     * <p>Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -193,7 +193,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public Integer simulator;
 
     /**
-     * <p>The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.</p>
+     * <p>The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-10-10 00:00:00</p>
@@ -202,7 +202,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The result code. For more information about valid values, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</p>
+     * <p>The result code. For details, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>201</p>
@@ -211,7 +211,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String subCode;
 
     /**
-     * <p>Comma-separated result codes. For more information about valid values, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</p>
+     * <p>The comma-separated result codes. For details, see <a href="https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg">SubCode description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>201,202</p>
@@ -220,7 +220,7 @@ public class DescribeVerifySearchPageListRequest extends TeaModel {
     public String subCodes;
 
     /**
-     * <p>Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.</p>
+     * <p>Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

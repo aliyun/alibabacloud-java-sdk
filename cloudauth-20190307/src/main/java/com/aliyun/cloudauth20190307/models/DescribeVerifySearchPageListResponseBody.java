@@ -29,7 +29,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>47D87BC1-D956-573A-8A15-A9007A76F56C</p>
@@ -113,13 +113,13 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
          * <p>The masked name.</p>
          * 
          * <strong>example:</strong>
-         * <p>何*</p>
+         * <p>He*</p>
          */
         @NameInMap("CertName")
         public String certName;
 
         /**
-         * <p>The face guard label.</p>
+         * <p>The FaceGuard tag.</p>
          * 
          * <strong>example:</strong>
          * <p>HOOK,ROOT</p>
@@ -128,7 +128,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String deviceRisk;
 
         /**
-         * <p>Indicates whether a face attack is detected. Valid values:</p>
+         * <p>Specifies whether a face attack is detected. Valid values:</p>
          * <ul>
          * <li><strong>T</strong>: Yes.</li>
          * <li><strong>F</strong>: No.</li>
@@ -141,7 +141,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String faceAttack;
 
         /**
-         * <p>The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher likelihood of an attack.</p>
+         * <p>The face attack score. Valid values: 0 to 1. A value closer to 1 indicates a higher probability of a face attack.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0000445161</p>
@@ -150,7 +150,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Float faceAttackScore;
 
         /**
-         * <p>Indicates whether the face is occluded. T indicates occluded. F indicates not occluded.</p>
+         * <p>Specifies whether the face is occluded. A value of T indicates yes, and a value of F indicates no.</p>
          * 
          * <strong>example:</strong>
          * <p>T</p>
@@ -159,7 +159,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String faceOcclusion;
 
         /**
-         * <p>The face-to-ID-card comparison score.</p>
+         * <p>The face-to-ID card comparison score.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9</p>
@@ -168,7 +168,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Float idCardVerifyScore;
 
         /**
-         * <p>The OSS bucket for photos.</p>
+         * <p>The OSS bucket name for the photo.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai-aliyun-cloudauth-XXX</p>
@@ -177,7 +177,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String ossBucketName;
 
         /**
-         * <p>The OSS file name of the OCR ID card face image.</p>
+         * <p>The OSS file name for the face side of the ID card.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -188,7 +188,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String ossIdFaceObjectName;
 
         /**
-         * <p>The OSS file name of the OCR ID card national emblem image.</p>
+         * <p>The OSS file name for the national emblem side of the ID card.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -199,7 +199,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String ossIdNationalEmblemObjectName;
 
         /**
-         * <p>The storage object name.</p>
+         * <p>The name of the storage object.</p>
          * 
          * <strong>example:</strong>
          * <p>verify/XXXXX1251634779/sha6a0a0cab01288c7aa8ac3f45220eb_0_normal.jpeg</p>
@@ -208,7 +208,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String ossObjectName;
 
         /**
-         * <p>The face quality score from liveness detection.</p>
+         * <p>The face quality score for liveness detection.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -226,13 +226,13 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Float verifyScore;
 
         /**
-         * <p>The list of ASR texts.</p>
+         * <p>The list of automatic speech recognition (ASR) texts.</p>
          */
         @NameInMap("asrTexts")
         public java.util.List<String> asrTexts;
 
         /**
-         * <p>The list of screen recording file OSS object names.</p>
+         * <p>The list of OSS file names for screen recording files.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -243,7 +243,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public java.util.List<String> screenVideoObjectNames;
 
         /**
-         * <p>The list of audio file OSS object names.</p>
+         * <p>The list of OSS file names for audio files.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -406,7 +406,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public DescribeVerifySearchPageListResponseBodyItemsExtInfo extInfo;
 
         /**
-         * <p>The verification time of the authentication record.</p>
+         * <p>The verification time of the authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-10-14 15:40:13</p>
@@ -415,7 +415,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String gmtVerify;
 
         /**
-         * <p>The liveness detection scheme.</p>
+         * <p>The liveness detection model.</p>
          * 
          * <strong>example:</strong>
          * <p>MULTI_ACTION</p>
@@ -433,10 +433,10 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String outerOrderNo;
 
         /**
-         * <p>Indicates whether the authentication is passed. Valid values:</p>
+         * <p>Specifies whether the authentication is passed. Valid values:</p>
          * <ul>
          * <li><strong>T</strong>: Passed.</li>
-         * <li><strong>F</strong>: Not passed.</li>
+         * <li><strong>F</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -458,7 +458,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
          * <p>The business scenario risk. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
-         * <li><strong>1</strong>: Risk exists.</li>
+         * <li><strong>1</strong>: Risk detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -471,7 +471,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
          * <p>The device risk. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
-         * <li><strong>1</strong>: Risk exists.</li>
+         * <li><strong>1</strong>: Risk detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -484,7 +484,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
          * <p>The DeviceToken risk. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
-         * <li><strong>1</strong>: Risk exists.</li>
+         * <li><strong>1</strong>: Risk detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -494,10 +494,10 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Integer riskDeviceToken;
 
         /**
-         * <p>The generic risk. Valid values:</p>
+         * <p>The general risk. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
-         * <li><strong>1</strong>: Risk exists.</li>
+         * <li><strong>1</strong>: Risk detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -507,10 +507,10 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Integer riskGeneric;
 
         /**
-         * <p>The large model mining risk. Valid values:</p>
+         * <p>The risk mined by large models. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
-         * <li><strong>1</strong>: Risk exists.</li>
+         * <li><strong>1</strong>: Risk detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -520,7 +520,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Integer riskModelMining;
 
         /**
-         * <p>Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.</p>
+         * <p>Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -538,7 +538,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public Long sceneId;
 
         /**
-         * <p>Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.</p>
+         * <p>Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -565,7 +565,7 @@ public class DescribeVerifySearchPageListResponseBody extends TeaModel {
         public String userId;
 
         /**
-         * <p>Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.</p>
+         * <p>Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -21,8 +21,8 @@ public class VehicleQueryRequest extends TeaModel {
      * <p>The license plate number.</p>
      * <blockquote>
      * <ul>
-     * <li>If paramType is set to normal, enter the plaintext.</li>
-     * <li>If paramType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the MD5 hash of the last two characters (32-character lowercase MD5).</li>
+     * <li>If ParamType is set to normal, enter the plaintext.</li>
+     * <li>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the MD5 hash (32-bit lowercase MD5) of the last two characters.</li>
      * </ul>
      * </blockquote>
      * 

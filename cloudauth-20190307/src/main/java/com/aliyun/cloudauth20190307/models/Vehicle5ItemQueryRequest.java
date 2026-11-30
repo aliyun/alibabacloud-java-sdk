@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class Vehicle5ItemQueryRequest extends TeaModel {
     /**
-     * <p>The parameter type. Valid values:</p>
+     * <p>The parameter type.</p>
      * <ul>
-     * <li><strong>normal</strong>: no encryption</li>
-     * <li><strong>md5</strong>: MD5 encryption</li>
+     * <li><strong>normal</strong>: Unencrypted.</li>
+     * <li><strong>md5</strong>: MD5-encrypted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,10 +19,12 @@ public class Vehicle5ItemQueryRequest extends TeaModel {
 
     /**
      * <p>The license plate number.</p>
+     * <blockquote>
      * <ul>
-     * <li>When paramType is set to normal, enter the plaintext.</li>
-     * <li>When paramType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.</li>
+     * <li>If ParamType is set to normal, enter the plaintext.</li>
+     * <li>If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>陕A9****</p>
@@ -31,11 +33,13 @@ public class Vehicle5ItemQueryRequest extends TeaModel {
     public String vehicleNum;
 
     /**
-     * <p>The vehicle type. Valid values:</p>
+     * <p>The vehicle type.</p>
+     * <blockquote>
      * <ul>
-     * <li>02: regular small passenger vehicle</li>
-     * <li>52: new energy small passenger vehicle</li>
+     * <li>02: Regular small passenger vehicle</li>
+     * <li>52: New energy small passenger vehicle</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>02</p>

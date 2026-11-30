@@ -8,7 +8,7 @@ public class MobileRecycledMetaVerifyResponseBody extends TeaModel {
      * <p>The return code. A value of 200 indicates success, and other values indicate failure.
      * Important</p>
      * <ul>
-     * <li>This parameter indicates whether the API operation was called successfully. For detailed return code descriptions, see Error codes.</li>
+     * <li>This parameter indicates whether the API operation is called successfully. For more information about return codes, see Error codes.</li>
      * <li>To view the business verification result, check the fields in ResultObject.</li>
      * </ul>
      * 
@@ -83,8 +83,8 @@ public class MobileRecycledMetaVerifyResponseBody extends TeaModel {
         /**
          * <p>The query result. Valid values:</p>
          * <ul>
-         * <li>1: A query result is returned.</li>
-         * <li>3: No query result is returned.</li>
+         * <li>1: A query result is found.</li>
+         * <li>3: No query result is found.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -94,7 +94,7 @@ public class MobileRecycledMetaVerifyResponseBody extends TeaModel {
         public String bizCode;
 
         /**
-         * <p>The ISP name. Valid values: China Mobile - CMCC, China Unicom - CUCC, and China Telecom - CTCC.</p>
+         * <p>The ISP name. China Mobile - CMCC; China Unicom - CUCC; China Telecom - CTCC.</p>
          * 
          * <strong>example:</strong>
          * <p>CMCC</p>
@@ -105,10 +105,10 @@ public class MobileRecycledMetaVerifyResponseBody extends TeaModel {
         /**
          * <p>The detailed verification result. Valid values:</p>
          * <ul>
-         * <li>101: The registration time is later than or equal to the activation time of the mobile phone number.</li>
-         * <li>102: The registration time is earlier than the activation time of the mobile phone number.</li>
-         * <li>103: The newly activated user is not synchronized.</li>
-         * <li>301: Data exception or disconnected user.</li>
+         * <li>101: The registration date is later than or equal to the activation date of the mobile phone number.</li>
+         * <li>102: The registration date is earlier than the activation date of the mobile phone number.</li>
+         * <li>103: The newly activated user is not yet synchronized.</li>
+         * <li>301: Data exception or deactivated user.</li>
          * </ul>
          * 
          * <strong>example:</strong>

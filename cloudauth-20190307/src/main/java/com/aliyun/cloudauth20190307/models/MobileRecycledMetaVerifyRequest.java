@@ -7,8 +7,8 @@ public class MobileRecycledMetaVerifyRequest extends TeaModel {
     /**
      * <p>The mobile phone number.</p>
      * <ul>
-     * <li>If ParamType is set to normal, enter the mobile phone number in plaintext.</li>
-     * <li>If ParamType is set to md5, enter the mobile phone number in ciphertext.</li>
+     * <li>If paramType is set to normal, specify the mobile phone number in plaintext.</li>
+     * <li>If paramType is set to md5, specify the mobile phone number in ciphertext.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +23,7 @@ public class MobileRecycledMetaVerifyRequest extends TeaModel {
     /**
      * <p>The encryption method. Valid values:</p>
      * <ul>
-     * <li>normal: No encryption. The value is in plaintext.</li>
+     * <li>normal: Plaintext without encryption.</li>
      * <li>md5: MD5 encryption.</li>
      * </ul>
      * <p>This parameter is required.</p>

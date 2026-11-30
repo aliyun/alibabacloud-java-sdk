@@ -183,7 +183,7 @@ public class ContrastFaceVerifyAdvanceRequest extends TeaModel {
     public Long sceneId;
 
     /**
-     * <p>The custom user ID in the customer\&quot;s business system.</p>
+     * <p>The custom user ID in the customer&quot;s business system.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>

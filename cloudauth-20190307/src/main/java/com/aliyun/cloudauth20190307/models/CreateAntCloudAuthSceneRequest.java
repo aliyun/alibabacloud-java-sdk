@@ -127,7 +127,7 @@ public class CreateAntCloudAuthSceneRequest extends TeaModel {
     public String sceneName;
 
     /**
-     * <p>Specifies whether to deliver files generated during verification to the customer\&quot;s OSS. Valid values:</p>
+     * <p>Specifies whether to deliver files generated during verification to the customer&quot;s OSS. Valid values:</p>
      * <ul>
      * <li><strong>Y</strong>: Yes.</li>
      * <li><strong>N</strong>: No.</li>
