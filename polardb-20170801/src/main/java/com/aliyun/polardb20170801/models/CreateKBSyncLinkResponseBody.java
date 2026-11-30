@@ -14,7 +14,8 @@ public class CreateKBSyncLinkResponseBody extends TeaModel {
     public String clientId;
 
     /**
-     * <p>The creation time. The time follows the ISO 8601 standard and uses the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+     * <p>The creation time.</p>
+     * <p>The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-14T05:58:42Z</p>
@@ -68,7 +69,7 @@ public class CreateKBSyncLinkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.</p>
+     * <p>Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECTED</p>
@@ -77,7 +78,7 @@ public class CreateKBSyncLinkResponseBody extends TeaModel {
     public String selectionMode;
 
     /**
-     * <p>The current configuration. This does not indicate that synchronization is complete. This parameter may not be returned if it is not set.</p>
+     * <p>Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.</p>
      */
     @NameInMap("SelectionRules")
     public String selectionRules;

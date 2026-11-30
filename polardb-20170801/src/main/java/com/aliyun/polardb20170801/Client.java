@@ -2805,6 +2805,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DBName", request.DBName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.nodeType)) {
             query.put("NodeType", request.nodeType);
         }
@@ -3808,6 +3812,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -5538,10 +5546,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that the following requirements are met:</p>
+     * <p>The cluster must meet the following conditions. Otherwise, the creation fails:</p>
      * <ul>
      * <li>The cluster is in the Running state.</li>
-     * <li>The cluster is unlocked.</li>
+     * <li>The lock mode of the cluster is Normal.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5566,6 +5574,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("CharacterSetName", request.characterSetName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.collate)) {
             query.put("Collate", request.collate);
         }
@@ -5584,6 +5596,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBName)) {
             query.put("DBName", request.DBName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -5621,10 +5637,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that the following requirements are met:</p>
+     * <p>The cluster must meet the following conditions. Otherwise, the creation fails:</p>
      * <ul>
      * <li>The cluster is in the Running state.</li>
-     * <li>The cluster is unlocked.</li>
+     * <li>The lock mode of the cluster is Normal.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6310,7 +6326,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a knowledge base synchronization link.</p>
+     * <p>Creates a synchronization link for a knowledge base.</p>
      * 
      * @param request CreateKBSyncLinkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6371,6 +6387,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("SheetMcpEndpoint", request.sheetMcpEndpoint);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceConfig)) {
+            query.put("SourceConfig", request.sourceConfig);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceDeleteSyncEnabled)) {
             query.put("SourceDeleteSyncEnabled", request.sourceDeleteSyncEnabled);
         }
@@ -6422,7 +6442,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a knowledge base synchronization link.</p>
+     * <p>Creates a synchronization link for a knowledge base.</p>
      * 
      * @param request CreateKBSyncLinkRequest
      * @return CreateKBSyncLinkResponse
@@ -9383,12 +9403,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("BackupRetentionPolicyOnClusterDeletion", request.backupRetentionPolicyOnClusterDeletion);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.cloudProvider)) {
             query.put("CloudProvider", request.cloudProvider);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -9860,8 +9888,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</li>
-     * <li>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</li>
+     * <li>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</li>
+     * <li>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</li>
      * </ul>
      * </blockquote>
      * 
@@ -9875,12 +9903,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteDatabaseResponse deleteDatabaseWithOptions(DeleteDatabaseRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBName)) {
             query.put("DBName", request.DBName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -9920,8 +9956,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The cluster must be in the Running state and unlocked. Otherwise, the specified database cannot be deleted.</li>
-     * <li>The delete operation is performed in an asynchronous manner. A long period of time may be required to delete a large database. A success response for this operation only indicates that the request to delete the database is sent. You must query the database to check whether the database is deleted.</li>
+     * <li>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</li>
+     * <li>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</li>
      * </ul>
      * </blockquote>
      * 
@@ -21237,10 +21273,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</p>
+     * <p>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the synchronization links of a knowledge base.</p>
+     * <p>Queries the knowledge base synchronization list.</p>
      * 
      * @param request DescribeKBSyncLinksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21289,10 +21325,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>This section describes the complete dependency chain for obtaining the KnowledgeBaseId: you must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId), and the KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Include links to the documentation of each dependent API.</p>
+     * <p>This Prerequisites section describes the complete dependency chain for obtaining the KnowledgeBaseId. You must first create a knowledge base by calling CreateKnowledgeBase (which requires a KnowledgeSpaceId). The KnowledgeSpaceId must be created by calling CreateKnowledgeSpace (which requires cross-product resources such as VpcId, VSwitchId, SecurityGroupId, and OSSBucket). Refer to the documentation for each dependent API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the synchronization links of a knowledge base.</p>
+     * <p>Queries the knowledge base synchronization list.</p>
      * 
      * @param request DescribeKBSyncLinksRequest
      * @return DescribeKBSyncLinksResponse
@@ -25388,6 +25424,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</p>
+     * <ul>
+     * <li>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</li>
+     * <li>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</li>
+     * <li>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</p>
+     * 
+     * @param request DescribeSearchServerlessConfRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSearchServerlessConfResponse
+     */
+    public DescribeSearchServerlessConfResponse describeSearchServerlessConfWithOptions(DescribeSearchServerlessConfRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSearchServerlessConf"),
+            new TeaPair("version", "2017-08-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSearchServerlessConfResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the settings, enabling status, or orders of the database. Clusters that do not contain Search nodes cannot invoke this operation to manage Search Serverless.</p>
+     * <ul>
+     * <li>Switchs=1: Enabled. ScaleMin and ScaleMax indicate the current saved lower and upper limits of elastic PCUs for Search. The current sensitivity and CPU scale-up and scale-down thresholds are also returned.</li>
+     * <li>Switchs=0: Disabled. ScaleMin returns 0. ScaleMax returns the maximum allowed elastic PCUs for the instance, which serves as a configuration reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Advanced configuration fields may not be returned.</li>
+     * <li>TraditionalScaleMaxThreshold: The maximum allowed additional elastic PCUs for the current instance. This value is returned regardless of whether the feature is enabled or disabled, and can be used for validation when you set or modify ScaleMax. The value is determined by global configurations, customer UID policies, and instance configurations. Instance configurations take precedence over UID policies, and UID policies take precedence over global configurations.
+     * The enabling status must be based solely on Switchs. ScaleMin, ScaleMax, and TraditionalScaleMaxThreshold do not represent the real-time PCUs in use, nor do they include defined specifications. The query results do not indicate the execution progress of background tasks.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the Serverless enabling status, current settings, or default upper and lower limits when disabled, and the maximum allowed elastic PCUs of the associated Search cluster.</p>
+     * 
+     * @param request DescribeSearchServerlessConfRequest
+     * @return DescribeSearchServerlessConfResponse
+     */
+    public DescribeSearchServerlessConfResponse describeSearchServerlessConf(DescribeSearchServerlessConfRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeSearchServerlessConfWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the list of shared backup sets.</p>
      * 
@@ -26795,6 +26893,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+     * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Disables the Serverless capability of the associated Search cluster.</p>
+     * 
+     * @param request DisableSearchServerlessRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DisableSearchServerlessResponse
+     */
+    public DisableSearchServerlessResponse disableSearchServerlessWithOptions(DisableSearchServerlessRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DisableSearchServerless"),
+            new TeaPair("version", "2017-08-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DisableSearchServerlessResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configuration, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * The disable operation reclaims the additional elastic resources of Search nodes, while the defined specifications remain unchanged. Perform this operation during off-peak hours. A successful response does not indicate that the resources of all nodes have been immediately reclaimed.
+     * This operation disables only Search Serverless and does not disable DB Serverless. If the console provides an entry to disable both the database and Search, you must call the disable operations for the database and Search separately. You can query the enabling status of Search Serverless by using the Switchs parameter in DescribeSearchServerlessConf.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Disables the Serverless capability of the associated Search cluster.</p>
+     * 
+     * @param request DisableSearchServerlessRequest
+     * @return DisableSearchServerlessResponse
+     */
+    public DisableSearchServerlessResponse disableSearchServerless(DisableSearchServerlessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.disableSearchServerlessWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</p>
      * 
      * <b>summary</b> : 
@@ -27456,6 +27608,90 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</p>
+     * <ul>
+     * <li>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</li>
+     * <li>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</li>
+     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
+     * 
+     * @param request EnableSearchServerlessRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EnableSearchServerlessResponse
+     */
+    public EnableSearchServerlessResponse enableSearchServerlessWithOptions(EnableSearchServerlessRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scaleMax)) {
+            query.put("ScaleMax", request.scaleMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scaleMin)) {
+            query.put("ScaleMin", request.scaleMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleCpuEnlargeThreshold)) {
+            query.put("ServerlessRuleCpuEnlargeThreshold", request.serverlessRuleCpuEnlargeThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleCpuShrinkThreshold)) {
+            query.put("ServerlessRuleCpuShrinkThreshold", request.serverlessRuleCpuShrinkThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleMode)) {
+            query.put("ServerlessRuleMode", request.serverlessRuleMode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EnableSearchServerless"),
+            new TeaPair("version", "2017-08-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EnableSearchServerlessResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</p>
+     * <ul>
+     * <li>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</li>
+     * <li>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</li>
+     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
+     * 
+     * @param request EnableSearchServerlessRequest
+     * @return EnableSearchServerlessResponse
+     */
+    public EnableSearchServerlessResponse enableSearchServerless(EnableSearchServerlessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.enableSearchServerlessWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Evaluates resource availability.</p>
      * 
@@ -28077,21 +28313,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li><p>An account can be authorized to access one or more databases.</p>
-     * </li>
-     * <li><p>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</p>
-     * </li>
-     * <li><p>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</p>
-     * </li>
-     * <li><p>This operation is supported only for PolarDB for MySQL clusters.</p>
-     * </li>
-     * <li><p>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</p>
-     * </li>
+     * <li>An account can be associated with one or more databases.</li>
+     * <li>If the target account already has access permissions to the specified database, the operation directly returns a success response.</li>
+     * <li>The cluster must be in the running state. Otherwise, the operation fails.</li>
+     * <li>Only PolarDB for MySQL is supported.</li>
+     * <li>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</p>
+     * <p>Grants a standard account access to a specified database in a PolarDB cluster.</p>
      * 
      * @param request GrantAccountPrivilegeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28108,12 +28339,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AccountPrivilege", request.accountPrivilege);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBName)) {
             query.put("DBName", request.DBName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -28153,21 +28392,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li><p>An account can be authorized to access one or more databases.</p>
-     * </li>
-     * <li><p>If the specified account already has the access permissions on the specified databases, the operation returns a successful response.</p>
-     * </li>
-     * <li><p>Before you call this operation, make sure that the cluster is in the Running state. Otherwise, the operation fails.</p>
-     * </li>
-     * <li><p>This operation is supported only for PolarDB for MySQL clusters.</p>
-     * </li>
-     * <li><p>By default, a privileged account for a cluster has all the permissions on the databases in the cluster.</p>
-     * </li>
+     * <li>An account can be associated with one or more databases.</li>
+     * <li>If the target account already has access permissions to the specified database, the operation directly returns a success response.</li>
+     * <li>The cluster must be in the running state. Otherwise, the operation fails.</li>
+     * <li>Only PolarDB for MySQL is supported.</li>
+     * <li>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Grants a standard account the permissions to access one or more databases in a specified PolarDB cluster.</p>
+     * <p>Grants a standard account access to a specified database in a PolarDB cluster.</p>
      * 
      * @param request GrantAccountPrivilegeRequest
      * @return GrantAccountPrivilegeResponse
@@ -29311,7 +29545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the password of a database account for a specified PolarDB cluster.</p>
+     * <p>Modifies the password of a PolarDB database account.</p>
      * 
      * @param request ModifyAccountPasswordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -29324,8 +29558,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AccountName", request.accountName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.newAccountPassword)) {
@@ -29371,7 +29613,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the password of a database account for a specified PolarDB cluster.</p>
+     * <p>Modifies the password of a PolarDB database account.</p>
      * 
      * @param request ModifyAccountPasswordRequest
      * @return ModifyAccountPasswordResponse
@@ -30287,6 +30529,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("BackupRetentionPolicyOnClusterDeletion", request.backupRetentionPolicyOnClusterDeletion);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
@@ -30321,6 +30567,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.dataLevel2BackupRetentionPeriod)) {
             query.put("DataLevel2BackupRetentionPeriod", request.dataLevel2BackupRetentionPeriod);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -30899,7 +31149,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</p>
+     * <p>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</p>
      * 
      * @param request ModifyDBClusterAccessWhitelistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30908,6 +31158,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBClusterAccessWhitelistResponse modifyDBClusterAccessWhitelistWithOptions(ModifyDBClusterAccessWhitelistRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterIPArrayAttribute)) {
             query.put("DBClusterIPArrayAttribute", request.DBClusterIPArrayAttribute);
         }
@@ -30918,6 +31172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.modifyMode)) {
@@ -30979,7 +31237,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</p>
+     * <p>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</p>
      * 
      * @param request ModifyDBClusterAccessWhitelistRequest
      * @return ModifyDBClusterAccessWhitelistResponse
@@ -30991,7 +31249,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the parameters of a cluster and applies them to specified nodes.</p>
+     * <p>Modifies cluster parameters and applies them to specified nodes.</p>
      * 
      * @param request ModifyDBClusterAndNodesParametersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31004,12 +31262,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ClearBinlog", request.clearBinlog);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBNodeIds)) {
             query.put("DBNodeIds", request.DBNodeIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fromTimeService)) {
@@ -31071,7 +31337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the parameters of a cluster and applies them to specified nodes.</p>
+     * <p>Modifies cluster parameters and applies them to specified nodes.</p>
      * 
      * @param request ModifyDBClusterAndNodesParametersRequest
      * @return ModifyDBClusterAndNodesParametersResponse
@@ -31341,7 +31607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a PolarDB cluster.</p>
+     * <p>Modifies the name of a PolarDB cluster.</p>
      * 
      * @param request ModifyDBClusterDescriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31350,12 +31616,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBClusterDescriptionResponse modifyDBClusterDescriptionWithOptions(ModifyDBClusterDescriptionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterDescription)) {
             query.put("DBClusterDescription", request.DBClusterDescription);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -31393,7 +31667,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a PolarDB cluster.</p>
+     * <p>Modifies the name of a PolarDB cluster.</p>
      * 
      * @param request ModifyDBClusterDescriptionRequest
      * @return ModifyDBClusterDescriptionResponse
@@ -31473,7 +31747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</p>
+     * <p>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</p>
      * 
      * @param request ModifyDBClusterEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31486,6 +31760,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AutoAddNewNodes", request.autoAddNewNodes);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
         }
@@ -31496,6 +31774,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBEndpointId)) {
             query.put("DBEndpointId", request.DBEndpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.endpointConfig)) {
@@ -31557,7 +31839,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the cluster endpoint attributes of a PolarDB cluster, including the read/write mode, whether new nodes are automatically added to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pooling.</p>
+     * <p>Modifies the attributes of a PolarDB cluster endpoint, including the read/write mode, whether to automatically add new nodes to the endpoint, consistency level, transaction splitting, whether the primary node accepts read requests, and connection pool settings.</p>
      * 
      * @param request ModifyDBClusterEndpointRequest
      * @return ModifyDBClusterEndpointResponse
@@ -35378,6 +35660,92 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+     * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</p>
+     * <ul>
+     * <li>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</li>
+     * <li>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</li>
+     * <li>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+     * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+     * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</p>
+     * 
+     * @param request ModifySearchServerlessConfRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifySearchServerlessConfResponse
+     */
+    public ModifySearchServerlessConfResponse modifySearchServerlessConfWithOptions(ModifySearchServerlessConfRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
+            query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scaleMax)) {
+            query.put("ScaleMax", request.scaleMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scaleMin)) {
+            query.put("ScaleMin", request.scaleMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleCpuEnlargeThreshold)) {
+            query.put("ServerlessRuleCpuEnlargeThreshold", request.serverlessRuleCpuEnlargeThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleCpuShrinkThreshold)) {
+            query.put("ServerlessRuleCpuShrinkThreshold", request.serverlessRuleCpuShrinkThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessRuleMode)) {
+            query.put("ServerlessRuleMode", request.serverlessRuleMode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifySearchServerlessConf"),
+            new TeaPair("version", "2017-08-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifySearchServerlessConfResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search serverless is independent of DB serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search serverless for clusters that do not contain Search nodes.
+     * Before you call this operation, you can use the Switchs parameter returned by DescribeSearchServerlessConf to determine the enabling status. Do not determine the status based only on the ScaleMin and ScaleMax values returned by the query.</p>
+     * <ul>
+     * <li>Enabled: Only the specified fields are modified. Unspecified fields retain their original configurations. If you explicitly specify both ScaleMin=0 and ScaleMax=0, the feature is disabled.</li>
+     * <li>Disabled: If you explicitly specify both ScaleMin=0 and ScaleMax=0, a success response is returned and the feature remains disabled. If you specify valid upper and lower limits that are not both 0, the feature is enabled. In this case, you must specify both ScaleMin and ScaleMax.</li>
+     * <li>When the feature is enabled, the specified sensitivity and CPU scale-up and scale-down thresholds are applied. If these parameters are not specified, the default values of the Search enabling process are used.
+     * The upper and lower limits represent the additional elastic PCUs beyond the defined specifications. Specifying only one value as 0 does not indicate a shutdown. If the console requires synchronization of the advanced configurations for the database and Search, you must invoke the two sets of operations separately and pass the same values. This operation does not perform automatic synchronization for the database.
+     * A success response does not indicate that the node resources have been immediately adjusted. You can query the configurations again later.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the upper and lower limits of elastic PCUs, elastic sensitivity, and CPU scale-up and scale-down thresholds for an associated Search cluster, and enables or disables the feature based on the current status.</p>
+     * 
+     * @param request ModifySearchServerlessConfRequest
+     * @return ModifySearchServerlessConfResponse
+     */
+    public ModifySearchServerlessConfResponse modifySearchServerlessConf(ModifySearchServerlessConfRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifySearchServerlessConfWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Modifies the IP address whitelist of a specified PolarDB cluster.</p>
      * 
@@ -38956,6 +39324,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.sheetMcpEndpoint)) {
             query.put("SheetMcpEndpoint", request.sheetMcpEndpoint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceConfig)) {
+            query.put("SourceConfig", request.sourceConfig);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceDeleteSyncEnabled)) {

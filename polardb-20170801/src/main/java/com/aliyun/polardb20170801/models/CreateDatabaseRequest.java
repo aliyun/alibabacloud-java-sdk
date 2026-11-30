@@ -8,8 +8,8 @@ public class CreateDatabaseRequest extends TeaModel {
      * <p>The name of the account that is authorized to access the database. You can call the <a href="https://help.aliyun.com/document_detail/98107.html">DescribeAccounts</a> operation to query account information.</p>
      * <blockquote>
      * <ul>
-     * <li>You can specify only a standard account. By default, privileged accounts have all permissions on all databases. You do not need to grant privileged accounts the permissions to access the database.</li>
-     * <li>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.</li>
+     * <li>Only standard accounts are supported. Privileged accounts have all permissions on the database by default and do not require authorization.</li>
+     * <li>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.</li>
      * </ul>
      * </blockquote>
      * 
@@ -20,25 +20,21 @@ public class CreateDatabaseRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The permissions that are granted to the account. Valid values:</p>
+     * <p>The permissions of the account. Valid values:</p>
      * <ul>
-     * <li><strong>ReadWrite</strong>: read and write permissions.</li>
-     * <li><strong>ReadOnly</strong>: read-only permissions.</li>
-     * <li><strong>DMLOnly</strong>: permissions only to execute DML statements on the database.</li>
-     * <li><strong>DDLOnly</strong>: permissions only to execute DDL statements on the database.</li>
+     * <li><strong>ReadWrite</strong>: read and write permissions. </li>
+     * <li><strong>ReadOnly</strong>: read-only permissions. </li>
+     * <li><strong>DMLOnly</strong>: DML-only permissions. </li>
+     * <li><strong>DDLOnly</strong>: DDL-only permissions.  </li>
      * <li><strong>ReadIndex</strong>: read-only and index permissions.</li>
      * </ul>
-     * <p>The default value is <strong>ReadWrite</strong>.</p>
+     * <p>Default value: <strong>ReadWrite</strong>.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>This parameter is valid only when the <strong>AccountName</strong> parameter is specified.</p>
-     * </li>
-     * <li><p>For a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster, this parameter is optional. If <strong>AccountName</strong> is specified, it is the account of the database owner.</p>
-     * </li>
-     * <li><p>For a PolarDB for MySQL cluster, this parameter is optional.</p>
-     * </li>
+     * <li>This parameter takes effect only when <strong>AccountName</strong> is not empty.</li>
+     * <li>This parameter is optional for PolarDB for PostgreSQL (Compatible with Oracle), PolarDB for PostgreSQL, and PolarDB for MySQL clusters. If <strong>AccountName</strong> is specified, the owner of the created database is the specified account.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>ReadWrite</p>
@@ -47,7 +43,7 @@ public class CreateDatabaseRequest extends TeaModel {
     public String accountPrivilege;
 
     /**
-     * <p>The character set that is used by the cluster. For more information, see <a href="https://help.aliyun.com/document_detail/99716.html">Character set tables</a>.</p>
+     * <p>The character set. For information about the valid values, see <a href="https://help.aliyun.com/document_detail/99716.html">Character sets</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,15 +53,23 @@ public class CreateDatabaseRequest extends TeaModel {
     public String characterSetName;
 
     /**
-     * <p>The language that defines the collation rules in the database.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The locale setting used to specify the collation of the new database.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>The language must be compatible with the character set that is specified by <strong>CharacterSetName</strong>.</p>
-     * </li>
-     * <li><p>This parameter is required for a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster. To view the valid values of this parameter, perform the following steps: Log on to the PolarDB console and click the ID of the cluster. In the left-side navigation pane, choose <strong>Settings and Management</strong> &gt; <strong>Databases</strong>. Then, click <strong>Create Database</strong>.</p>
-     * </li>
+     * <li>The locale must be compatible with the character set specified by the <strong>CharacterSetName</strong> parameter.</li>
+     * <li>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+     * To view the valid values of this parameter, log on to the PolarDB console, go to the <strong>Databases</strong> tab on the <strong>Configuration and Management</strong> page, and click <strong>Create Database</strong>.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>C</p>
@@ -74,15 +78,15 @@ public class CreateDatabaseRequest extends TeaModel {
     public String collate;
 
     /**
-     * <p>The language that indicates the character type of the database.</p>
+     * <p>The locale setting used to specify the character classification of the database.</p>
      * <blockquote>
      * <ul>
-     * <li>The language must be compatible with the character set that is specified by <strong>CharacterSetName</strong>.</li>
-     * <li>The value that you specify must be the same as the value of <strong>Collate</strong>.</li>
-     * <li>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) clusters or PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.</li>
+     * <li>The locale must be compatible with the character set specified by the <strong>CharacterSetName</strong> parameter.</li>
+     * <li>The value must be the same as that of <strong>Collate</strong>.</li>
+     * <li>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+     * To view the valid values of this parameter, log on to the PolarDB console, go to the <strong>Databases</strong> tab on the <strong>Configuration and Management</strong> page, and click <strong>Create Database</strong>.</li>
      * </ul>
      * </blockquote>
-     * <p>To view the valid values for this parameter, perform the following steps: Log on to the PolarDB console and click the ID of a cluster. In the left-side navigation pane, choose <strong>Settings and Management</strong> &gt; <strong>Databases</strong>. Then, click <strong>Create Database</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>C</p>
@@ -91,7 +95,7 @@ public class CreateDatabaseRequest extends TeaModel {
     public String ctype;
 
     /**
-     * <p>The ID of cluster.</p>
+     * <p>The ID of the cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -101,13 +105,13 @@ public class CreateDatabaseRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The description of the database. The description must meet the following requirements:</p>
+     * <p>The description of the database. The description must meet the following requirements: </p>
      * <ul>
-     * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+     * <li>It cannot start with <code>http://</code> or <code>https://</code>. </li>
      * <li>It must be 2 to 256 characters in length.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required for a PolarDB for Oracle or PolarDB for PostgreSQL cluster. This parameter is optional for a PolarDB for MySQL cluster.</p>
+     * <p>This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -119,11 +123,14 @@ public class CreateDatabaseRequest extends TeaModel {
     /**
      * <p>The name of the database. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name can contain lowercase letters, digits, hyphens (-), and underscores (_).</li>
-     * <li>The name must start with a lowercase letter and end with a lowercase letter or a digit. The name must be 1 to 64 characters in length.</li>
+     * <li>It can contain lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>It must start with a letter and end with a letter or digit. It can be up to 64 characters in length.</li>
      * </ul>
      * <blockquote>
-     * <p>Do not use reserved words as database names, such as <code>test</code> or <code>mysql</code>.</p>
+     * <ul>
+     * <li>An underscore (_) counts as two characters.</li>
+     * <li>Do not use reserved keywords such as <code>test</code> and <code>mysql</code> as the database name.</li>
+     * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -132,6 +139,17 @@ public class CreateDatabaseRequest extends TeaModel {
      */
     @NameInMap("DBName")
     public String DBName;
+
+    /**
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
+     * <li>false: performs the operation.
+     * Default value: false.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     @NameInMap("OwnerAccount")
     public String ownerAccount;
@@ -174,6 +192,14 @@ public class CreateDatabaseRequest extends TeaModel {
         return this.characterSetName;
     }
 
+    public CreateDatabaseRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public CreateDatabaseRequest setCollate(String collate) {
         this.collate = collate;
         return this;
@@ -212,6 +238,14 @@ public class CreateDatabaseRequest extends TeaModel {
     }
     public String getDBName() {
         return this.DBName;
+    }
+
+    public CreateDatabaseRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public CreateDatabaseRequest setOwnerAccount(String ownerAccount) {

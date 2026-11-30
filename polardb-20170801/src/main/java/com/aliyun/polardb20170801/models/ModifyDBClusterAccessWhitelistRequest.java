@@ -5,10 +5,19 @@ import com.aliyun.tea.*;
 
 public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     /**
-     * <p>The attribute of the IP address whitelist group. If this parameter is set to <strong>hidden</strong>, the group is invisible in the console.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The attribute of the IP whitelist. If you set this parameter to <strong>hidden</strong>, the whitelist is not visible in the console.</p>
      * <blockquote>
      * <ul>
-     * <li>IP address whitelist groups that are already displayed in the console cannot be hidden.</li>
+     * <li>You cannot hide an IP whitelist that is already visible in the console.</li>
      * <li>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</li>
      * </ul>
      * </blockquote>
@@ -20,15 +29,15 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public String DBClusterIPArrayAttribute;
 
     /**
-     * <p>The name of the IP address whitelist group. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.</p>
+     * <p>The name of the IP whitelist. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.</p>
      * <ul>
-     * <li>If the specified whitelist group name does not exist, the whitelist group is created.</li>
-     * <li>If the specified whitelist group name already exists, the whitelist group is modified.</li>
-     * <li>If this parameter is not specified, the default group is modified.</li>
+     * <li>If the specified whitelist name does not exist, the whitelist is created.</li>
+     * <li>If the specified whitelist name already exists, the whitelist is modified.</li>
+     * <li>If this parameter is not specified, the default whitelist is modified.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>A cluster supports a maximum of 50 IP address whitelist groups.</li>
+     * <li>A cluster supports a maximum of 50 IP whitelists.</li>
      * <li>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</li>
      * </ul>
      * </blockquote>
@@ -50,11 +59,17 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The modification mode of the IP address whitelist. Valid values:</p>
+     * <p>Specifies whether to perform only a dry run. true: performs only a dry run and does not make actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false: performs the actual operation. Default value: false.</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
+     * <p>The modification mode of the IP whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>Cover</strong>: Overwrites the original IP address whitelist. This is the default value.</li>
-     * <li><strong>Append</strong>: Appends IP addresses to the IP address whitelist.</li>
-     * <li><strong>Delete</strong>: Deletes IP addresses from the IP address whitelist.</li>
+     * <li><strong>Cover</strong>: overwrites the original IP whitelist. This is the default value.</li>
+     * <li><strong>Append</strong>: appends IP addresses to the IP whitelist.</li>
+     * <li><strong>Delete</strong>: deletes IP addresses from the IP whitelist.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</p>
@@ -97,7 +112,7 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The security group IDs. Separate multiple security group IDs with commas (,).</p>
+     * <p>The IDs of the security groups. Separate multiple security group IDs with commas (,).</p>
      * <blockquote>
      * <ul>
      * <li>A cluster supports a maximum of three security groups.</li>
@@ -112,10 +127,10 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public String securityGroupIds;
 
     /**
-     * <p>The IP addresses or CIDR blocks in the IP address whitelist group. A maximum of 1,000 IP addresses or CIDR blocks can be added across all IP address whitelist groups. Separate multiple IP addresses or CIDR blocks with commas (,). The following two formats are supported: </p>
+     * <p>The IP addresses or CIDR blocks in the IP whitelist. A maximum of 1,000 IP addresses or CIDR blocks can be added to all IP whitelists in total. Separate multiple IP addresses or CIDR blocks with commas (,). The following formats are supported: </p>
      * <ul>
      * <li>IP address format, such as 10.23.12.24.</li>
-     * <li>CIDR format, such as 10.23.12.24/24. In Classless Inter-Domain Routing (CIDR), 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.</li>
+     * <li>CIDR format, such as 10.23.12.24/24. 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is supported only when <strong>WhiteListType</strong> is set to <strong>IP</strong>.</p>
@@ -128,11 +143,11 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public String securityIps;
 
     /**
-     * <p>The whitelist type. Valid values:</p>
+     * <p>The type of the whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>IP</strong>: IP address whitelist group.</li>
-     * <li><strong>SecurityGroup</strong>: Security group.</li>
-     * <li><strong>ProjectIP</strong>: ProjectIP whitelist group.</li>
+     * <li><strong>IP</strong>: IP whitelist.</li>
+     * <li><strong>SecurityGroup</strong>: security group.</li>
+     * <li><strong>ProjectIP</strong>: ProjectIP whitelist.</li>
      * </ul>
      * <p>Default value: <strong>IP</strong>.</p>
      * 
@@ -145,6 +160,14 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     public static ModifyDBClusterAccessWhitelistRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyDBClusterAccessWhitelistRequest self = new ModifyDBClusterAccessWhitelistRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyDBClusterAccessWhitelistRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     public ModifyDBClusterAccessWhitelistRequest setDBClusterIPArrayAttribute(String DBClusterIPArrayAttribute) {
@@ -169,6 +192,14 @@ public class ModifyDBClusterAccessWhitelistRequest extends TeaModel {
     }
     public String getDBClusterId() {
         return this.DBClusterId;
+    }
+
+    public ModifyDBClusterAccessWhitelistRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyDBClusterAccessWhitelistRequest setModifyMode(String modifyMode) {

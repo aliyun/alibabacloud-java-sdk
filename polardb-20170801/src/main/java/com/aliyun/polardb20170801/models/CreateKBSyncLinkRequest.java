@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKBSyncLinkRequest extends TeaModel {
     /**
-     * <p>The endpoint of the DingTalk AI table MCP server.</p>
+     * <p>The endpoint of the DingTalk AI Tables MCP server.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://mcp-gw.dingtalk.com/server/example">https://mcp-gw.dingtalk.com/server/example</a></p>
@@ -14,7 +14,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String aiTableMcpEndpoint;
 
     /**
-     * <p>The TTL of a successful snapshot of chat members for fallback reuse, in seconds. This parameter applies to DINGTALK and FEISHU synchronization links. If this parameter is explicitly configured, it takes precedence. If it is not configured, Feishu uses the value of FeishuChatMemberStaleTtlSeconds. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of a successful snapshot in the same workspace, enterprise, and chat group allowed for reuse. If this parameter is omitted, Feishu uses the legacy dedicated field. If neither is configured, the default value is -1.</p>
+     * <p>The validity period of the successful chat member snapshot for fallback reuse, in seconds. Applicable to DINGTALK and FEISHU synchronization links. If this field is explicitly configured, it takes precedence. If not configured, FEISHU falls back to FeishuChatMemberStaleTtlSeconds. A value of -1 indicates that the snapshot never expires. A value of 0 disables snapshot fallback reuse. A positive integer indicates the maximum age of a successful snapshot in the same workspace, enterprise, and chat group allowed for reuse. If omitted, FEISHU falls back to the legacy dedicated field. If neither is configured, the default value is -1.</p>
      * 
      * <strong>example:</strong>
      * <p>-1</p>
@@ -24,7 +24,6 @@ public class CreateKBSyncLinkRequest extends TeaModel {
 
     /**
      * <p>The client identifier.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>cli_xxxxxxbe8</p>
@@ -34,7 +33,6 @@ public class CreateKBSyncLinkRequest extends TeaModel {
 
     /**
      * <p>The client secret.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>example-client-secret</p>
@@ -52,7 +50,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The time-to-live (TTL) of a successful snapshot of Feishu chat members for fallback reuse, in seconds. This parameter can be explicitly set only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of a snapshot allowed for reuse. Default value: -1. If this parameter is omitted, the default value -1 takes effect.</p>
+     * <p>The validity period of the successful Feishu chat member snapshot for fallback reuse, in seconds. Can be explicitly set only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 disables snapshot fallback reuse. A positive integer indicates the maximum age of a snapshot allowed for reuse. Default value: -1. If omitted, -1 takes effect.</p>
      * 
      * <strong>example:</strong>
      * <p>-1</p>
@@ -81,7 +79,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String linkName;
 
     /**
-     * <p>The endpoint of the DingTalk document MCP server.</p>
+     * <p>The endpoint of the DingTalk Docs MCP server.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://mcp-gw.dingtalk.com/server/1a2b3cxxxxxx789?key=d5e6fxxxxxx876">https://mcp-gw.dingtalk.com/server/1a2b3cxxxxxx789?key=d5e6fxxxxxx876</a></p>
@@ -100,12 +98,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The synchronization scope mode. This parameter applies only to DINGTALK sources and must be set together with SelectionRules. Valid values:</p>
-     * <ul>
-     * <li>ALL: Synchronizes files in the source directory that are not excluded by excludes. The includes array must be empty.</li>
-     * <li>SELECTED: Synchronizes only files that match includes and are not excluded by excludes. If includes is empty, no files are selected.
-     * New configurations take effect starting from the next synchronization.</li>
-     * </ul>
+     * <p>Applicable only to the DINGTALK source. Must be set together with SelectionRules. Valid values: ALL (synchronizes files in the source directory that are not excluded by excludes; includes must be an empty array) and SELECTED (synchronizes only files that match includes and are not excluded by excludes; if includes is empty, no files are selected). New configurations take effect starting from the next synchronization.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECTED</p>
@@ -114,13 +107,13 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String selectionMode;
 
     /**
-     * <p>The file path filtering rules in JSON format. This parameter contains only two required string arrays: includes and excludes. Paths are relative to SourceDir, and exclusion rules take precedence. GLOB is supported: * and ? do not cross directories, and ** matches zero or more directory levels when it occupies a path segment alone. The two arrays can contain a maximum of 256 entries in total. Each entry must be 1 to 512 characters in length. The maximum size of the JSON text is 65,536 UTF-8 bytes. After a file is removed from the synchronization scope, the corresponding document imported by this synchronization link is cleaned up, without affecting the source file or documents of other synchronization links.</p>
+     * <p>The file path filtering rules in JSON format. Contains only two required string arrays: includes and excludes. Paths are relative to SourceDir. Exclusion rules take precedence. GLOB is supported: * and ? do not cross directories, and ** matches zero or more directory levels when it occupies a path segment alone. The two arrays can contain a combined maximum of 256 entries. Each entry must be 1 to 512 characters in length. The maximum size of the JSON text is 65,536 UTF-8 bytes. After a file is removed from the synchronization scope, the corresponding document imported by this synchronization link is cleaned up. This does not affect the source file or documents in other synchronization links.</p>
      */
     @NameInMap("SelectionRules")
     public String selectionRules;
 
     /**
-     * <p>The endpoint of the DingTalk sheet MCP server.</p>
+     * <p>The endpoint of the DingTalk Sheets MCP server.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://mcp-gw.dingtalk.com/server/1a2b3cxxxxxx567?key=d5e6fxxxxxx543">https://mcp-gw.dingtalk.com/server/1a2b3cxxxxxx567?key=d5e6fxxxxxx543</a></p>
@@ -129,7 +122,16 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String sheetMcpEndpoint;
 
     /**
-     * <p>Specifies whether to enable synchronization for source deletions.</p>
+     * <p>Required only for DINGTALK_MINUTES. The value is a JSON string. The scope field is required. Valid values for scope: SPECIFIC (selects DingTalk Minutes by taskUuids, which must be a non-empty string array), TAG (selects DingTalk Minutes by tagIds, which must be a non-empty string array; results from multiple tags are unioned and deduplicated), and ACCESSIBLE (synchronizes DingTalk Minutes created by and shared with the MCP-authorized identity; historyStartTime is required as the lower bound for the creation time filter, using ISO 8601 format with a time zone, such as 2026-01-01T00:00:00+08:00 or 2026-01-01T00:00:00Z). The selection fields for the three scope values cannot be mixed. The contentMode field is optional. Valid values: SUMMARY (default, summary only), TRANSCRIPT (transcript only), and SUMMARY_AND_TRANSCRIPT (summary and transcript merged into a single Markdown file). Each DingTalk Minute corresponds to one file within each link. Subsequent synchronizations re-read content to detect changes. Narrowing the scope or removing tags does not automatically delete synchronized copies. SPECIFIC example: {&quot;scope&quot;:&quot;SPECIFIC&quot;,&quot;taskUuids&quot;:[&quot;313233343536373839305f393837363534333231305f31&quot;],&quot;contentMode&quot;:&quot;SUMMARY_AND_TRANSCRIPT&quot;}. TAG example: {&quot;scope&quot;:&quot;TAG&quot;,&quot;tagIds&quot;:[&quot;80f11c70-1d15-4f2f-86d4-b294af913262&quot;],&quot;contentMode&quot;:&quot;SUMMARY&quot;}. ACCESSIBLE example: {&quot;scope&quot;:&quot;ACCESSIBLE&quot;,&quot;historyStartTime&quot;:&quot;2026-01-01T00:00:00+08:00&quot;,&quot;contentMode&quot;:&quot;TRANSCRIPT&quot;}.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;scope&quot;:&quot;SPECIFIC&quot;,&quot;taskUuids&quot;:[&quot;313233343536373839305f393837363534333231305f31&quot;],&quot;contentMode&quot;:&quot;SUMMARY_AND_TRANSCRIPT&quot;}</p>
+     */
+    @NameInMap("SourceConfig")
+    public String sourceConfig;
+
+    /**
+     * <p>Specifies whether to clean up copies in the current link following confirmed deletions at the source. Default value: false. DINGTALK_MINUTES does not support this feature. Do not pass this parameter or set it to false. Removing a DingTalk Minute from a tag or scope does not automatically delete the synchronized copy. For other sources, this parameter takes effect based on their respective capabilities. Subsequent synchronizations after configuration propagation use the new value.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -139,7 +141,6 @@ public class CreateKBSyncLinkRequest extends TeaModel {
 
     /**
      * <p>The address of the source directory for synchronization.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.feishu.cn/wiki/space/xxxxxx">https://example.feishu.cn/wiki/space/xxxxxx</a></p>
@@ -148,7 +149,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String sourceDir;
 
     /**
-     * <p>The data source type. Valid values: OSS, DINGTALK, FEISHU, and SHAREPOINT.</p>
+     * <p>The type of the data source. Valid values: OSS, DINGTALK, FEISHU, and SHAREPOINT.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -167,7 +168,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public Integer syncIntervalMinutes;
 
     /**
-     * <p>The ID of the source tenant. This parameter is required and must be set to the Entra tenant ID when SourceType is set to SHAREPOINT, the tenant_key when SourceType is set to FEISHU, or the corpId when SourceType is set to DINGTALK. This parameter is not required when SourceType is set to OSS.</p>
+     * <p>The source tenant ID. Required when SourceType is SHAREPOINT (Entra tenant ID), FEISHU (tenant_key), or DINGTALK (corpId). Not required when SourceType is OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>63eexxxx-xxxx-xxxx-xxxx-xxxxxx090f82</p>
@@ -176,7 +177,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The Feishu user access token. This token is used only when the application identity cannot expand chat members because the bot is not in the chat group.</p>
+     * <p>The Feishu user access token. Used only when the application identity cannot expand chat members because the bot is not in the chat group.</p>
      * 
      * <strong>example:</strong>
      * <p>example-user-access-token</p>
@@ -185,7 +186,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String userAccessToken;
 
     /**
-     * <p>The ID of the DingTalk operator.</p>
+     * <p>The ID of the DingTalk operation user.</p>
      * 
      * <strong>example:</strong>
      * <p>123***56</p>
@@ -194,7 +195,7 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     public String userId;
 
     /**
-     * <p>The Feishu user refresh token. This token must be provided together with UserAccessToken to automatically rotate the fallback identity for expanding chat members.</p>
+     * <p>The Feishu user refresh token. Must be provided together with UserAccessToken to automatically rotate the fallback identity for chat member expansion.</p>
      * 
      * <strong>example:</strong>
      * <p>example-user-refresh-token</p>
@@ -309,6 +310,14 @@ public class CreateKBSyncLinkRequest extends TeaModel {
     }
     public String getSheetMcpEndpoint() {
         return this.sheetMcpEndpoint;
+    }
+
+    public CreateKBSyncLinkRequest setSourceConfig(String sourceConfig) {
+        this.sourceConfig = sourceConfig;
+        return this;
+    }
+    public String getSourceConfig() {
+        return this.sourceConfig;
     }
 
     public CreateKBSyncLinkRequest setSourceDeleteSyncEnabled(Boolean sourceDeleteSyncEnabled) {

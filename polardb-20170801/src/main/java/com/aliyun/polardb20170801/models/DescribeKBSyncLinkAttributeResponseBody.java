@@ -14,13 +14,13 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
     public String clientId;
 
     /**
-     * <p>The synchronization configuration whitelist returned by source type. For DINGTALK, UserId can be returned. For FEISHU, FeishuChatMemberStaleTtlSeconds can be returned.</p>
+     * <p>The synchronization configuration whitelist returned by source type. DINGTALK can return UserId, and FEISHU can return FeishuChatMemberStaleTtlSeconds.</p>
      */
     @NameInMap("Config")
     public DescribeKBSyncLinkAttributeResponseBodyConfig config;
 
     /**
-     * <p>The time when the synchronization link was created. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).</p>
+     * <p>The creation time of the synchronization link. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-22T12:00:00Z</p>
@@ -89,6 +89,15 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
     public String selectionRules;
 
     /**
+     * <p>Returns a non-sensitive scope JSON only for the AI minutes source, excluding MCP addresses, keys, or other authentication information. The scope can be SPECIFIC, TAG, or ACCESSIBLE, which corresponds to taskUuids, tagIds, or historyStartTime with a time zone. The contentMode can be SUMMARY (default), TRANSCRIPT, or SUMMARY_AND_TRANSCRIPT. The SUMMARY_AND_TRANSCRIPT mode merges the summary and transcript into a single Markdown file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;scope&quot;:&quot;TAG&quot;,&quot;tagIds&quot;:[&quot;80f11c70-1d15-4f2f-86d4-b294af913262&quot;],&quot;contentMode&quot;:&quot;SUMMARY&quot;}</p>
+     */
+    @NameInMap("SourceConfig")
+    public String sourceConfig;
+
+    /**
      * <p>The switch for source deletion synchronization.</p>
      * 
      * <strong>example:</strong>
@@ -105,6 +114,15 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
      */
     @NameInMap("SourceDir")
     public String sourceDir;
+
+    /**
+     * <p>The type of the data source. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI minutes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DINGTALK_MINUTES</p>
+     */
+    @NameInMap("SourceType")
+    public String sourceType;
 
     /**
      * <p>The automatic synchronization interval, in minutes.</p>
@@ -209,6 +227,14 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
         return this.selectionRules;
     }
 
+    public DescribeKBSyncLinkAttributeResponseBody setSourceConfig(String sourceConfig) {
+        this.sourceConfig = sourceConfig;
+        return this;
+    }
+    public String getSourceConfig() {
+        return this.sourceConfig;
+    }
+
     public DescribeKBSyncLinkAttributeResponseBody setSourceDeleteSyncEnabled(Boolean sourceDeleteSyncEnabled) {
         this.sourceDeleteSyncEnabled = sourceDeleteSyncEnabled;
         return this;
@@ -223,6 +249,14 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
     }
     public String getSourceDir() {
         return this.sourceDir;
+    }
+
+    public DescribeKBSyncLinkAttributeResponseBody setSourceType(String sourceType) {
+        this.sourceType = sourceType;
+        return this;
+    }
+    public String getSourceType() {
+        return this.sourceType;
     }
 
     public DescribeKBSyncLinkAttributeResponseBody setSyncIntervalMinutes(Integer syncIntervalMinutes) {
@@ -243,7 +277,7 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
 
     public static class DescribeKBSyncLinkAttributeResponseBodyConfig extends TeaModel {
         /**
-         * <p>The validity period of the group member success snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If it is not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If it is not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns a valid value.</p>
+         * <p>The validity period of the successful group member snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns the valid value.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -252,7 +286,7 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
         public Integer chatMemberStaleTtlSeconds;
 
         /**
-         * <p>The validity period of the Lark group member success snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.</p>
+         * <p>The validity period of the successful Lark group member snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -261,7 +295,7 @@ public class DescribeKBSyncLinkAttributeResponseBody extends TeaModel {
         public Integer feishuChatMemberStaleTtlSeconds;
 
         /**
-         * <p>The ID of the DingTalk user who performs the operation. This field is returned only for DINGTALK synchronization links.</p>
+         * <p>The ID of the DingTalk operation user. This field is returned only for DINGTALK synchronization links.</p>
          * 
          * <strong>example:</strong>
          * <p>manager123</p>

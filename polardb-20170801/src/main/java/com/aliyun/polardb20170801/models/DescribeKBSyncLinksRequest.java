@@ -24,7 +24,7 @@ public class DescribeKBSyncLinksRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The page number of the query results. Default value: 1.</p>
+     * <p>The page number of the query result. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

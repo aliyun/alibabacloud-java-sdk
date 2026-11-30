@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GrantAccountPrivilegeRequest extends TeaModel {
     /**
-     * <p>The username of the account.</p>
+     * <p>The account name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,21 +15,16 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The permissions that are granted to the account. Valid values:</p>
+     * <p>The permissions of the account. Valid values: </p>
      * <ul>
-     * <li><p><strong>ReadWrite</strong>: read and write permissions</p>
-     * </li>
-     * <li><p><strong>ReadOnly</strong>: read-only permissions</p>
-     * </li>
-     * <li><p><strong>DMLOnly</strong>: The account is granted the permissions to execute only DML statements on the database.</p>
-     * </li>
-     * <li><p><strong>DDLOnly</strong>: The account is granted the permissions to execute only DDL statements on the database.</p>
-     * </li>
-     * <li><p><strong>ReadIndex</strong>: The account has the read and index permissions on the database.</p>
-     * </li>
+     * <li><strong>ReadWrite</strong>: read and write</li>
+     * <li><strong>ReadOnly</strong>: read-only</li>
+     * <li><strong>DMLOnly</strong>: DML only </li>
+     * <li><strong>DDLOnly</strong>: DDL only</li>
+     * <li><strong>ReadIndex</strong>: read-only and index</li>
      * </ul>
      * <blockquote>
-     * <p>The number of <strong>AccountPrivilege</strong> values must be the consistent with the number of <strong>DBName</strong> values. Each account permission must correspond to a database name in sequence. For example, you can set <strong>DBName</strong> to <code>testdb_1,testdb_2</code> and set <strong>AccountPrivilege</strong> to <code>ReadWrite,ReadOnly</code>. In this case, the specified standard account is granted the <strong>read and write</strong> permissions on the <strong>testdb_1</strong> database and the <strong>read</strong> permission on the <strong>testdb_2</strong> database.</p>
+     * <p>The number of values specified for <strong>AccountPrivilege</strong> must be the same as the number of values specified for <strong>DBName</strong>, and the values must be in the same order. For example, if <strong>DBName</strong> is set to <code>testdb_1,testdb_2</code> and <strong>AccountPrivilege</strong> is set to <code>ReadWrite,ReadOnly</code>, the target account is granted the <strong>read and write</strong> permissions on the <strong>testdb_1</strong> database and the <strong>read-only</strong> permissions on the <strong>testdb_2</strong> database.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -40,7 +35,16 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
     public String accountPrivilege;
 
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, and you must make sure that the token is unique across different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +54,7 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The names of the databases that the account can access. You can grant the access permissions on one or more databases to the specified standard account. If you need to specify multiple database names, separate the database names with commas (,).</p>
+     * <p>The name of the database to which you want to grant access. You can grant access to one or more databases at a time. Separate multiple database names with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,6 +62,12 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
      */
     @NameInMap("DBName")
     public String DBName;
+
+    /**
+     * <p>Specifies whether to perform a dry run. true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, an error code is returned. false (default): performs the operation.</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     @NameInMap("OwnerAccount")
     public String ownerAccount;
@@ -92,6 +102,14 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
         return this.accountPrivilege;
     }
 
+    public GrantAccountPrivilegeRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public GrantAccountPrivilegeRequest setDBClusterId(String DBClusterId) {
         this.DBClusterId = DBClusterId;
         return this;
@@ -106,6 +124,14 @@ public class GrantAccountPrivilegeRequest extends TeaModel {
     }
     public String getDBName() {
         return this.DBName;
+    }
+
+    public GrantAccountPrivilegeRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public GrantAccountPrivilegeRequest setOwnerAccount(String ownerAccount) {

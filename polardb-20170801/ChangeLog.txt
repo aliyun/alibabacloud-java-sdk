@@ -1,3 +1,37 @@
+2026-11-30 Version: 9.5.0
+- Support API DescribeSearchServerlessConf.
+- Support API DisableSearchServerless.
+- Support API EnableSearchServerless.
+- Support API ModifySearchServerlessConf.
+- Update API CreateAccount: add request parameters DryRun.
+- Update API CreateBackup: add request parameters DryRun.
+- Update API CreateDatabase: add request parameters ClientToken.
+- Update API CreateDatabase: add request parameters DryRun.
+- Update API CreateKBSyncLink: add request parameters SourceConfig.
+- Update API DeleteDBCluster: add request parameters ClientToken.
+- Update API DeleteDBCluster: add request parameters DryRun.
+- Update API DeleteDatabase: add request parameters ClientToken.
+- Update API DeleteDatabase: add request parameters DryRun.
+- Update API DescribeKBSyncLinkAttribute: add response parameters Body.SourceConfig.
+- Update API DescribeKBSyncLinkAttribute: add response parameters Body.SourceType.
+- Update API DescribeKBSyncLinks: add response parameters Body.Items.$.SourceType.
+- Update API GrantAccountPrivilege: add request parameters ClientToken.
+- Update API GrantAccountPrivilege: add request parameters DryRun.
+- Update API ModifyAccountPassword: add request parameters ClientToken.
+- Update API ModifyAccountPassword: add request parameters DryRun.
+- Update API ModifyBackupPolicy: add request parameters ClientToken.
+- Update API ModifyBackupPolicy: add request parameters DryRun.
+- Update API ModifyDBClusterAccessWhitelist: add request parameters ClientToken.
+- Update API ModifyDBClusterAccessWhitelist: add request parameters DryRun.
+- Update API ModifyDBClusterAndNodesParameters: add request parameters ClientToken.
+- Update API ModifyDBClusterAndNodesParameters: add request parameters DryRun.
+- Update API ModifyDBClusterDescription: add request parameters ClientToken.
+- Update API ModifyDBClusterDescription: add request parameters DryRun.
+- Update API ModifyDBClusterEndpoint: add request parameters ClientToken.
+- Update API ModifyDBClusterEndpoint: add request parameters DryRun.
+- Update API UpdateKBSyncLink: add request parameters SourceConfig.
+
+
 2026-11-27 Version: 9.4.4
 - Update API CreateKBSyncLink: add request parameters AiTableMcpEndpoint.
 - Update API CreateKBSyncLink: add request parameters ChatMemberStaleTtlSeconds.

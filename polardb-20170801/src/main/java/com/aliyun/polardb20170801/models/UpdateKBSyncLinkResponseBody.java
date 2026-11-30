@@ -23,7 +23,7 @@ public class UpdateKBSyncLinkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.</p>
+     * <p>Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECTED</p>
@@ -32,13 +32,13 @@ public class UpdateKBSyncLinkResponseBody extends TeaModel {
     public String selectionMode;
 
     /**
-     * <p>Returns the current configuration, which does not indicate that the synchronization is complete. This parameter may not be returned if it is not set.</p>
+     * <p>Returns the current configuration, which does not mean that the synchronization is completed. This parameter may not be returned if it is not set.</p>
      */
     @NameInMap("SelectionRules")
     public String selectionRules;
 
     /**
-     * <p>The scheduled time of the synchronization task.</p>
+     * <p>The schedule time of the synchronization task.</p>
      */
     @NameInMap("SyncSchedule")
     public String syncSchedule;

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateAccountRequest extends TeaModel {
     /**
-     * <p>The description of the account. The description must meet the following requirements:</p>
+     * <p>The description of the account. It must meet the following requirements:</p>
      * <ul>
-     * <li>Cannot start with <code>http://</code> or <code>https://</code>.</li>
-     * <li>Is 2 to 256 characters in length.</li>
+     * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
+     * <li>It must be 2 to 256 characters in length.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,12 +18,12 @@ public class CreateAccountRequest extends TeaModel {
     public String accountDescription;
 
     /**
-     * <p>The account name. The name must meet the following requirements:</p>
+     * <p>The account name. It must meet the following requirements:</p>
      * <ul>
-     * <li>Starts with a lowercase letter and ends with a letter or digit.</li>
-     * <li>Contains only lowercase letters, digits, or underscores (_).</li>
-     * <li>Is 2 to 16 characters in length.</li>
-     * <li>Cannot use certain reserved usernames such as root or admin.</li>
+     * <li>It must start with a lowercase letter and end with a letter or a digit.</li>
+     * <li>It can contain lowercase letters, digits, and underscores (_).</li>
+     * <li>It must be 2 to 16 characters in length.</li>
+     * <li>It cannot be a reserved username, such as root or admin.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,10 +34,10 @@ public class CreateAccountRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The account password. The password must meet the following requirements:</p>
+     * <p>The account password. It must meet the following requirements:</p>
      * <ul>
-     * <li>Contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
-     * <li>Is 8 to 32 characters in length.</li>
+     * <li>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
+     * <li>It must be 8 to 32 characters in length.</li>
      * <li>Special characters include <code>!@#$%^&amp;*()_+-=</code>.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -51,17 +51,17 @@ public class CreateAccountRequest extends TeaModel {
     /**
      * <p>The permissions of the account. Valid values: </p>
      * <ul>
-     * <li><strong>ReadWrite</strong>: read and write</li>
-     * <li><strong>ReadOnly</strong>: read-only</li>
-     * <li><strong>DMLOnly</strong>: DML only</li>
-     * <li><strong>DDLOnly</strong>: DDL only</li>
-     * <li><strong>ReadIndex</strong>: read-only and index</li>
+     * <li><strong>ReadWrite</strong>: read and write.</li>
+     * <li><strong>ReadOnly</strong>: read-only.</li>
+     * <li><strong>DMLOnly</strong>: DML-only.</li>
+     * <li><strong>DDLOnly</strong>: DDL-only.</li>
+     * <li><strong>ReadIndex</strong>: read-only and index.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>The DBName parameter must be specified for AccountPrivilege to take effect.</li>
-     * <li>If you specify multiple database names for the DBName parameter, you must grant the corresponding permissions to each database. Separate multiple permissions with commas (,) and make sure that the total length of the AccountPrivilege string does not exceed 900 characters. For example, to grant read and write permissions on database DB1 and read-only permissions on database DB2, set DBName to <code>DB1,DB2</code> and set AccountPrivilege to <code>ReadWrite,ReadOnly</code>.</li>
-     * <li>This parameter is supported only for standard accounts of PolarDB for MySQL clusters.</li>
+     * <li>This parameter takes effect only when the <code>DBName</code> parameter is specified.</li>
+     * <li>If you specify multiple database names for the <code>DBName</code> parameter, you must grant the corresponding permissions to each database. Separate multiple permissions with commas (,), and ensure that the length of the <code>AccountPrivilege</code> string does not exceed 900 characters. For example, to grant read and write permissions on DB1 and read-only permissions on DB2, set <code>DBName</code> to <code>DB1,DB2</code> and <code>AccountPrivilege</code> to <code>ReadWrite,ReadOnly</code>.</li>
+     * <li>This parameter can be configured only for standard accounts in PolarDB for MySQL clusters.</li>
      * </ul>
      * </blockquote>
      * 
@@ -81,9 +81,9 @@ public class CreateAccountRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>If this parameter is left empty, a <strong>Super</strong> account is created by default.</li>
-     * <li>If the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster, you can create multiple privileged accounts for each cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</li>
-     * <li>If the cluster is a PolarDB for MySQL cluster, you can create at most one privileged account for each cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</li>
-     * <li>DynamoDB accounts are dedicated accounts created for the DynamoDB compatibility feature of PolarDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/2979941.html">DynamoDB usage instructions</a>.</li>
+     * <li>For PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL clusters, you can create multiple privileged accounts per cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</li>
+     * <li>For PolarDB for MySQL clusters, you can create only one privileged account per cluster. Privileged accounts have more permissions than standard accounts. For more information, see <a href="https://help.aliyun.com/document_detail/68508.html">Create a database account</a>.</li>
+     * <li>A DynamoDB account is a dedicated account created for the DynamoDB compatibility feature of PolarDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/2979941.html">DynamoDB usage notes</a>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -94,7 +94,7 @@ public class CreateAccountRequest extends TeaModel {
     public String accountType;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value. Make sure that the value is unique among different requests. The token is case-sensitive and cannot exceed 64 ASCII characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. The token must be unique across different requests and is case-sensitive. It can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>6000170000591aed949d0f54a343f1a4233c1e7d1c5c******</p>
@@ -113,9 +113,9 @@ public class CreateAccountRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The name of the database that the account is authorized to access. You can specify multiple database names separated by commas (,).</p>
+     * <p>The names of the databases that the account is authorized to access. You can specify multiple database names separated by commas (,).</p>
      * <blockquote>
-     * <p>This parameter is supported only for standard accounts of PolarDB for MySQL clusters.</p>
+     * <p>This parameter is supported only for standard accounts in PolarDB for MySQL clusters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -125,9 +125,15 @@ public class CreateAccountRequest extends TeaModel {
     public String DBName;
 
     /**
+     * <p>Specifies whether to perform a dry run. true: performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false (default): performs the actual operation.</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
      * <p>The node type. Valid values:</p>
      * <ul>
-     * <li>Search: required when creating an account for a PolarDB Search node</li>
+     * <li>Search: required when creating an account for a PolarDB Search node.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -143,15 +149,15 @@ public class CreateAccountRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Specifies whether to grant permissions on all existing databases and all new databases in the current cluster. Valid values:</p>
+     * <p>Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:</p>
      * <ul>
-     * <li><p><strong>0 or empty</strong>: does not grant permissions.</p>
+     * <li><p><strong>0 or empty</strong>: Do not grant permissions.</p>
      * </li>
-     * <li><p><strong>1</strong>: grants permissions.</p>
+     * <li><p><strong>1</strong>: Grant permissions.</p>
      * <blockquote>
      * <ul>
-     * <li>The AccountPrivilege parameter must be specified for this parameter to take effect.</li>
-     * <li>If this parameter is set to <code>1</code>, the permissions specified by AccountPrivilege are granted on all databases.</li>
+     * <li>This parameter takes effect only when the <code>AccountPrivilege</code> parameter is specified.</li>
+     * <li>If this parameter is set to <code>1</code>, the permissions specified by <code>AccountPrivilege</code> are granted to all databases.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -236,6 +242,14 @@ public class CreateAccountRequest extends TeaModel {
     }
     public String getDBName() {
         return this.DBName;
+    }
+
+    public CreateAccountRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public CreateAccountRequest setNodeType(String nodeType) {

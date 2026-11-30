@@ -14,7 +14,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
     public java.util.List<DescribeKBSyncLinksResponseBodyItems> items;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The current page number of the returned results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records per page in the returned results.</p>
+     * <p>The number of entries per page in the current returned results.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -96,7 +96,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
 
     public static class DescribeKBSyncLinksResponseBodyItems extends TeaModel {
         /**
-         * <p>The client ID.</p>
+         * <p>The client identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>cli_xxxxxxbe8</p>
@@ -105,7 +105,8 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         public String clientId;
 
         /**
-         * <p>The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The creation time.</p>
+         * <p>The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-11T09:55:19Z</p>
@@ -141,7 +142,7 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         public String linkId;
 
         /**
-         * <p>The name of the link.</p>
+         * <p>The name of the synchronization link.</p>
          * 
          * <strong>example:</strong>
          * <p>testName</p>
@@ -150,13 +151,22 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         public String linkName;
 
         /**
-         * <p>The address of the source directory for synchronization.</p>
+         * <p>The address of the synchronization source directory.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.feishu.cn/wiki/space/xxxxxx">https://example.feishu.cn/wiki/space/xxxxxx</a></p>
          */
         @NameInMap("SourceDir")
         public String sourceDir;
+
+        /**
+         * <p>The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DINGTALK_MINUTES</p>
+         */
+        @NameInMap("SourceType")
+        public String sourceType;
 
         /**
          * <p>The synchronization interval. Unit: minutes.</p>
@@ -241,6 +251,14 @@ public class DescribeKBSyncLinksResponseBody extends TeaModel {
         }
         public String getSourceDir() {
             return this.sourceDir;
+        }
+
+        public DescribeKBSyncLinksResponseBodyItems setSourceType(String sourceType) {
+            this.sourceType = sourceType;
+            return this;
+        }
+        public String getSourceType() {
+            return this.sourceType;
         }
 
         public DescribeKBSyncLinksResponseBodyItems setSyncIntervalMinutes(Integer syncIntervalMinutes) {
