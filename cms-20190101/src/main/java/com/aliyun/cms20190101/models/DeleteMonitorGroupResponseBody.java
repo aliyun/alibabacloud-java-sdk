@@ -137,7 +137,7 @@ public class DeleteMonitorGroupResponseBody extends TeaModel {
          * <p>The name of the application group.</p>
          * 
          * <strong>example:</strong>
-         * <p>生产应用分组</p>
+         * <p>Production application group</p>
          */
         @NameInMap("GroupName")
         public String groupName;

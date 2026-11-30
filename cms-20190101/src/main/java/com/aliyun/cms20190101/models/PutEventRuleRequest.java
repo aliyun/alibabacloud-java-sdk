@@ -165,7 +165,7 @@ public class PutEventRuleRequest extends TeaModel {
          * </li>
          * <li><p>Maintenance: O&amp;M.</p>
          * </li>
-         * <li><p>\*: unlimited.</p>
+         * <li><p>*: unlimited.</p>
          * </li>
          * </ul>
          * 
@@ -184,7 +184,7 @@ public class PutEventRuleRequest extends TeaModel {
          * </li>
          * <li><p>INFO: information.</p>
          * </li>
-         * <li><p>\*: all levels.</p>
+         * <li><p>*: all levels.</p>
          * </li>
          * </ul>
          * 

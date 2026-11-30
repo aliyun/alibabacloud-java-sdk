@@ -33,13 +33,24 @@ public class CreateSiteMonitorRequest extends TeaModel {
     public String alertIds;
 
     /**
-     * <p>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</p>
+     * <p>The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</p>
      */
     @NameInMap("CustomSchedule")
     public String customSchedule;
+
+    /**
+     * <p>Specifies whether to perform only a dry run. Valid values:</p>
+     * <ul>
+     * <li>true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.</li>
+     * <li>false: performs the actual operation.
+     * Default value: false.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.</p>
@@ -82,7 +93,7 @@ public class CreateSiteMonitorRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.</p>
+     * <p>The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -135,6 +146,14 @@ public class CreateSiteMonitorRequest extends TeaModel {
     }
     public String getCustomSchedule() {
         return this.customSchedule;
+    }
+
+    public CreateSiteMonitorRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public CreateSiteMonitorRequest setInterval(String interval) {

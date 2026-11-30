@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateSiteMonitorResponseBody extends TeaModel {
     /**
-     * <p>The status code. A value of 200 indicates success.</p>
+     * <p>The status code.</p>
+     * <blockquote>
+     * <p>200 indicates success.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -17,7 +20,7 @@ public class CreateSiteMonitorResponseBody extends TeaModel {
     public CreateSiteMonitorResponseBodyCreateResultList createResultList;
 
     /**
-     * <p>The details of the monitoring task result.</p>
+     * <p>The result details of the monitoring task.</p>
      */
     @NameInMap("Data")
     public CreateSiteMonitorResponseBodyData data;
@@ -41,11 +44,11 @@ public class CreateSiteMonitorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation is successful.</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false: The operation fails.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

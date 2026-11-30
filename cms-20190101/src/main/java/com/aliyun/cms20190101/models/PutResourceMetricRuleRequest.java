@@ -893,13 +893,13 @@ public class PutResourceMetricRuleRequest extends TeaModel {
         /**
          * <p>The alert conditions created by using expressions. This includes but is not limited to the following scenarios:</p>
          * <ul>
-         * <li>Set an alert blacklist for specific resources. Example: <code>$instanceId != \\&quot;i-io8kfvcpp7x5****\\&quot; &amp;&amp; $Average &gt; 50</code>. This indicates that no alert is triggered even if the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 50.</li>
-         * <li>Set a special alert threshold for a specific instance in the rule. Example: <code>$Average &gt; ($instanceId == \\&quot;i-io8kfvcpp7x5****\\&quot;? 80: 50)</code>. This indicates that an alert is triggered only when the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 80. For other instances, an alert is triggered when the <code>Average</code> value is greater than 50.</li>
+         * <li>Set an alert blacklist for specific resources. Example: <code>$instanceId != \&quot;i-io8kfvcpp7x5****\&quot; &amp;&amp; $Average &gt; 50</code>. This indicates that no alert is triggered even if the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 50.</li>
+         * <li>Set a special alert threshold for a specific instance in the rule. Example: <code>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</code>. This indicates that an alert is triggered only when the <code>Average</code> value of the instance <code>i-io8kfvcpp7x5****</code> in the alert rule is greater than 80. For other instances, an alert is triggered when the <code>Average</code> value is greater than 50.</li>
          * <li>Limit the number of instances that exceed the threshold in the rule. Example: <code>count($Average &gt; 20) &gt; 3</code>. This indicates that an alert is triggered only when the number of instances whose <code>Average</code> value is greater than 20 in the alert rule is greater than 3.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>$Average &gt; ($instanceId == \&quot;i-io8kfvcpp7x5****\&quot;? 80: 50)</p>
+         * <p>$Average &gt; ($instanceId == &quot;i-io8kfvcpp7x5****&quot;? 80: 50)</p>
          */
         @NameInMap("ExpressionRaw")
         public String expressionRaw;

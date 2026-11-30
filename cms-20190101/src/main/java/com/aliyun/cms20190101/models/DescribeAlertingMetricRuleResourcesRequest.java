@@ -17,7 +17,7 @@ public class DescribeAlertingMetricRuleResourcesRequest extends TeaModel {
      * <p>The dimension map used to query monitoring data of a specified resource.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;userId\&quot;:\&quot;120886317861****\&quot;,\&quot;region\&quot;:\&quot;cn-huhehaote\&quot;,\&quot;queue\&quot;:\&quot;test-0128\&quot;}</p>
+     * <p>{&quot;userId&quot;:&quot;120886317861****&quot;,&quot;region&quot;:&quot;cn-huhehaote&quot;,&quot;queue&quot;:&quot;test-0128&quot;}</p>
      */
     @NameInMap("Dimensions")
     public String dimensions;

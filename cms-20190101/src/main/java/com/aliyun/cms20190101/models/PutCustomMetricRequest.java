@@ -40,7 +40,7 @@ public class PutCustomMetricRequest extends TeaModel {
          * <p>The dimension map used to query the monitoring data of a specified resource. Valid values of N: 1 to 21.</p>
          * <p>Format: a set of key-value pairs. A common key-value pair is <code>{&quot;Key&quot;:&quot;Value&quot;}</code>.</p>
          * <p>The key and value must be 1 to 64 characters in length. If the length exceeds 64 characters, the string is truncated to 64 characters.</p>
-         * <p>The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes (\).</p>
+         * <p>The key and value can contain letters, digits, periods (.), hyphens (-), underscores (_), forward slashes (/), and backslashes ().</p>
          * <blockquote>
          * <p>You must specify the Dimensions parameter as a JSON string to represent the map object. The key-value pairs must be specified in order.</p>
          * </blockquote>

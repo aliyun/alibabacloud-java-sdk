@@ -311,7 +311,7 @@ public class DescribeLogMonitorAttributeResponseBody extends TeaModel {
         public Long groupId;
 
         /**
-         * <p>The dimension based on which log data is aggregated. This parameter is equivalent to the \<code>GROUP BY\\</code> clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.</p>
+         * <p>The dimension based on which log data is aggregated. This parameter is equivalent to the `GROUP BY` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.</p>
          */
         @NameInMap("Groupbys")
         public java.util.List<String> groupbys;
@@ -377,14 +377,14 @@ public class DescribeLogMonitorAttributeResponseBody extends TeaModel {
         public java.util.List<String> tumblingwindows;
 
         /**
-         * <p>The filter conditions. This parameter is used with \<code>ValueFilterRelation\\</code>. This parameter is equivalent to the \<code>WHERE\\</code> clause in an SQL statement.</p>
-         * <p>If you do not specify this parameter, all data is processed. For example, if a log contains a \<code>Level\\</code> field and you want to count the number of logs where the value of \<code>Level\\</code> is \<code>Error\\</code>, you can set the aggregation function to \<code>count\\</code> and specify a filter condition where \<code>Level\\</code> equals \<code>Error\\</code>.</p>
+         * <p>The filter conditions. This parameter is used with `ValueFilterRelation`. This parameter is equivalent to the `WHERE` clause in an SQL statement.</p>
+         * <p>If you do not specify this parameter, all data is processed. For example, if a log contains a `Level` field and you want to count the number of logs where the value of `Level` is `Error`, you can set the aggregation function to `count` and specify a filter condition where `Level` equals `Error`.</p>
          */
         @NameInMap("ValueFilter")
         public java.util.List<DescribeLogMonitorAttributeResponseBodyLogMonitorValueFilter> valueFilter;
 
         /**
-         * <p>The logical operator for the filter conditions. This parameter is used with \<code>ValueFilter\\</code>. Valid values:</p>
+         * <p>The logical operator for the filter conditions. This parameter is used with `ValueFilter`. Valid values:</p>
          * <ul>
          * <li><p>and: The logical AND operator.</p>
          * </li>

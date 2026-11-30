@@ -38,7 +38,7 @@ public class DescribeCustomMetricListResponseBody extends TeaModel {
      * <p>The reported custom metrics that are found in the query.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;all\&quot;:0,\&quot;size\&quot;:10,\&quot;param\&quot;:{\&quot;metric\&quot;:\&quot;{\\\&quot;metricName\\\&quot;:\\\&quot;cpu_total\\\&quot;,\\\&quot;groupId\\\&quot;:7378****,\\\&quot;project\\\&quot;:\\\&quot;acs_customMetric_120886317861****\\\&quot;,\\\&quot;dimension\\\&quot;:\\\&quot;sampleName1=value1&amp;sampleName2=value2\\\&quot;,\\\&quot;status\\\&quot;:1}\&quot;,\&quot;service\&quot;:\&quot;metric-center.aliyun-inc.com\&quot;},\&quot;page\&quot;:1,\&quot;list\&quot;:[]}</p>
+     * <p>{&quot;all&quot;:0,&quot;size&quot;:10,&quot;param&quot;:{&quot;metric&quot;:&quot;{\&quot;metricName\&quot;:\&quot;cpu_total\&quot;,\&quot;groupId\&quot;:7378****,\&quot;project\&quot;:\&quot;acs_customMetric_120886317861****\&quot;,\&quot;dimension\&quot;:\&quot;sampleName1=value1&amp;sampleName2=value2\&quot;,\&quot;status\&quot;:1}&quot;,&quot;service&quot;:&quot;metric-center.aliyun-inc.com&quot;},&quot;page&quot;:1,&quot;list&quot;:[]}</p>
      */
     @NameInMap("Result")
     public String result;

@@ -255,7 +255,7 @@ public class DescribeHybridMonitorNamespaceListResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \&quot;\&quot;</p>
+         * <p>products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: &quot;&quot;</p>
          */
         @NameInMap("YAMLConfig")
         public String YAMLConfig;

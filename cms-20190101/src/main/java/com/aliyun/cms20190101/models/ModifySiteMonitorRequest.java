@@ -14,7 +14,7 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a> operation to query the alert rule ID.</p>
+     * <p>The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>49f7c317-7645-4cc9-94fd-ea42e122****</p>
@@ -23,13 +23,24 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String alertIds;
 
     /**
-     * <p>The custom probing schedule. You can select a specific time period from Monday to Sunday for probing.</p>
+     * <p>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</p>
      */
     @NameInMap("CustomSchedule")
     public String customSchedule;
+
+    /**
+     * <p>Specifies whether to perform only a dry run. Valid values:</p>
+     * <ul>
+     * <li>true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.</li>
+     * <li>false: Performs the actual operation.
+     * Default value: false.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The monitoring frequency. Valid values: 1, 5, and 15. Unit: minutes. Default value: 1.</p>
@@ -51,9 +62,9 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String intervalUnit;
 
     /**
-     * <p>The probe information. The value is a JSON array. Example: <code>[{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]</code>. The <code>city</code> values correspond to Beijing, Hangzhou, and Qingdao.</p>
+     * <p>The probe information. The value is a JSON array. Example: <code>[{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]</code>. The <code>city</code> values correspond to Beijing, Hangzhou, and Qingdao, respectively.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a> operation to obtain the detection point information. If this parameter is left empty, the system randomly selects three detection points.</p>
+     * <p>You can call the DescribeSiteMonitorISPCityList operation to obtain the detection point information. For more information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>. If this parameter is left empty, the system randomly selects three detection points.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -120,6 +131,14 @@ public class ModifySiteMonitorRequest extends TeaModel {
     }
     public String getCustomSchedule() {
         return this.customSchedule;
+    }
+
+    public ModifySiteMonitorRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifySiteMonitorRequest setInterval(String interval) {

@@ -30,7 +30,7 @@ public class DescribeMetricDataResponseBody extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;timestamp\&quot;:1618368900000,\&quot;Average\&quot;:95.8291666666667,\&quot;Minimum\&quot;:65.48,\&quot;Maximum\&quot;:100.0},{\&quot;timestamp\&quot;:1618368960000,\&quot;Average\&quot;:95.8683333333333,\&quot;Minimum\&quot;:67.84,\&quot;Maximum\&quot;:100.0}]</p>
+     * <p>[{&quot;timestamp&quot;:1618368900000,&quot;Average&quot;:95.8291666666667,&quot;Minimum&quot;:65.48,&quot;Maximum&quot;:100.0},{&quot;timestamp&quot;:1618368960000,&quot;Average&quot;:95.8683333333333,&quot;Minimum&quot;:67.84,&quot;Maximum&quot;:100.0}]</p>
      */
     @NameInMap("Datapoints")
     public String datapoints;

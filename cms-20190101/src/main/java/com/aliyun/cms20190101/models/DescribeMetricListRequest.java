@@ -26,7 +26,7 @@ public class DescribeMetricListRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The interval between \<code>StartTime\\</code> and \<code>EndTime\\</code> must be less than or equal to 31 days.</p>
+     * <p>The interval between `StartTime` and `EndTime` must be less than or equal to 31 days.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class DescribeMetricListRequest extends TeaModel {
     /**
      * <p>The number of entries to return on each page for a paged query.</p>
      * <blockquote>
-     * <p>The maximum value of \<code>Length\\</code> in a single request is 1440.</p>
+     * <p>The maximum value of `Length` in a single request is 1440.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class DescribeMetricListRequest extends TeaModel {
     /**
      * <p>The pagination cursor.</p>
      * <blockquote>
-     * <p>If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \<code>NextToken\\</code> in your next request. A null value indicates that all data has been retrieved.</p>
+     * <p>If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the `NextToken` in your next request. A null value indicates that all data has been retrieved.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -125,11 +125,11 @@ public class DescribeMetricListRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>The time range is a left-open and right-closed interval. The value of \<code>StartTime\\</code> must be earlier than the value of \<code>EndTime\\</code>.</li>
+     * <li>The time range is a left-open and right-closed interval. The value of `StartTime` must be earlier than the value of `EndTime`.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The interval between \<code>StartTime\\</code> and \<code>EndTime\\</code> must be less than or equal to 31 days.</li>
+     * <li>The interval between `StartTime` and `EndTime` must be less than or equal to 31 days.</li>
      * </ul>
      * 
      * <strong>example:</strong>
