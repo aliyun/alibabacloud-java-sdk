@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
     /**
-     * <p>The API status.</p>
+     * <p>The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,56 +14,73 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data. This field is usually empty when the task fails.</p>
+     * <p>The business data. This field is usually empty when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>{
-     *   &quot;request_id&quot;: &quot;req-20261116-0001&quot;,
+     *   &quot;requestId&quot;: &quot;3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11&quot;,
      *   &quot;code&quot;: &quot;SUCCESS&quot;,
      *   &quot;message&quot;: &quot;success&quot;,
      *   &quot;data&quot;: {
-     *     &quot;task_id&quot;: &quot;task-20261116-abc123&quot;,
-     *     &quot;status&quot;: &quot;finished&quot;,
-     *     &quot;course&quot;: &quot;math&quot;,
-     *     &quot;dewarp_url&quot;: &quot;<a href="https://example.com/dewarp.jpg">https://example.com/dewarp.jpg</a>&quot;,
+     *     &quot;taskId&quot;: &quot;5a77ddee890c4f3abfe95319628d45f6&quot;,
+     *     &quot;status&quot;: &quot;running&quot;,
+     *     &quot;dewarpUrl&quot;: &quot;<a href="https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&Signature=">https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&amp;Signature=</a>...&quot;,
      *     &quot;angle&quot;: 0,
-     *     &quot;render_url&quot;: &quot;<a href="https://example.com/render.jpg">https://example.com/render.jpg</a>&quot;,
-     *     &quot;question_results&quot;: [
+     *     &quot;questionResults&quot;: [
      *       {
-     *         &quot;question_id&quot;: &quot;q-001&quot;,
-     *         &quot;question_type&quot;: &quot;choice&quot;,
-     *         &quot;question_content&quot;: &quot;1 + 1 = ?&quot;,
-     *         &quot;question_points&quot;: [
+     *         &quot;questionId&quot;: &quot;bf880a1500573dc39d7ad16900e6008b&quot;,
+     *         &quot;questionType&quot;: &quot;Fill-in-the-blank question&quot;,
+     *         &quot;questionContent&quot;: &quot;Calculate and fill in the blanks: 350+1=( ), 2800+30=( ).&quot;,
+     *         &quot;finish&quot;: true,
+     *         &quot;questionPoints&quot;: [
      *           [
-     *             {&quot;x&quot;: 100, &quot;y&quot;: 100},
-     *             {&quot;x&quot;: 200, &quot;y&quot;: 100},
-     *             {&quot;x&quot;: 200, &quot;y&quot;: 150},
-     *             {&quot;x&quot;: 100, &quot;y&quot;: 150}
+     *             { &quot;x&quot;: 65, &quot;y&quot;: 303 },
+     *             { &quot;x&quot;: 464, &quot;y&quot;: 304 },
+     *             { &quot;x&quot;: 464, &quot;y&quot;: 440 },
+     *             { &quot;x&quot;: 64, &quot;y&quot;: 440 }
      *           ]
      *         ],
-     *         &quot;finish&quot;: true,
-     *         &quot;answer_results&quot;: [
+     *         &quot;answerResults&quot;: [
      *           {
-     *             &quot;check_result&quot;: &quot;correct&quot;,
-     *             &quot;check_point&quot;: {&quot;x&quot;: 150, &quot;y&quot;: 125},
-     *             &quot;answer_points&quot;: [
-     *               {&quot;x&quot;: 120, &quot;y&quot;: 120},
-     *               {&quot;x&quot;: 180, &quot;y&quot;: 120},
-     *               {&quot;x&quot;: 180, &quot;y&quot;: 130},
-     *               {&quot;x&quot;: 120, &quot;y&quot;: 130}
+     *             &quot;answerPoints&quot;: [
+     *               { &quot;x&quot;: 300, &quot;y&quot;: 330 },
+     *               { &quot;x&quot;: 450, &quot;y&quot;: 330 },
+     *               { &quot;x&quot;: 450, &quot;y&quot;: 400 },
+     *               { &quot;x&quot;: 300, &quot;y&quot;: 400 }
      *             ],
-     *             &quot;user_answer&quot;: &quot;2&quot;,
-     *             &quot;standard_answer&quot;: &quot;2&quot;
+     *             &quot;userAnswer&quot;: &quot;351&quot;,
+     *             &quot;standardAnswer&quot;: &quot;351&quot;,
+     *             &quot;checkResult&quot;: &quot;true&quot;,
+     *             &quot;checkPoint&quot;: { &quot;x&quot;: 425, &quot;y&quot;: 350 }
+     *           },
+     *           {
+     *             &quot;answerPoints&quot;: [
+     *               { &quot;x&quot;: 300, &quot;y&quot;: 330 },
+     *               { &quot;x&quot;: 450, &quot;y&quot;: 330 },
+     *               { &quot;x&quot;: 450, &quot;y&quot;: 400 },
+     *               { &quot;x&quot;: 300, &quot;y&quot;: 400 }
+     *             ],
+     *             &quot;userAnswer&quot;: &quot;283&quot;,
+     *             &quot;standardAnswer&quot;: &quot;2830&quot;,
+     *             &quot;checkResult&quot;: &quot;false&quot;,
+     *             &quot;checkPoint&quot;: { &quot;x&quot;: 425, &quot;y&quot;: 390 }
      *           }
      *         ],
-     *         &quot;solution&quot;: &quot;1 + 1 = 2&quot;
+     *         &quot;solution&quot;: &quot;350+1=351; 2800+30=2830.&quot;
+     *       },
+     *       {
+     *         &quot;questionId&quot;: &quot;9f1cad5bc12b34a69eec437060235b35&quot;,
+     *         &quot;finish&quot;: false,
+     *         &quot;questionPoints&quot;: [
+     *           [
+     *             { &quot;x&quot;: 66, &quot;y&quot;: 740 },
+     *             { &quot;x&quot;: 465, &quot;y&quot;: 741 },
+     *             { &quot;x&quot;: 465, &quot;y&quot;: 870 },
+     *             { &quot;x&quot;: 65, &quot;y&quot;: 870 }
+     *           ]
+     *         ]
      *       }
-     *     ],
-     *     &quot;usage&quot;: {
-     *       &quot;prompt_tokens&quot;: 1000,
-     *       &quot;completion_tokens&quot;: 200,
-     *       &quot;total_tokens&quot;: 1200
-     *     }
+     *     ]
      *   }
      * }</p>
      */
@@ -71,7 +88,7 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
     public GetEduHomeworkCorrectionResultResponseBodyData data;
 
     /**
-     * <p>The request error message.</p>
+     * <p>The error message. A value of success indicates a successful request. An error description indicates a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -83,7 +100,7 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
      * <p>The request ID, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
-     * <p>req-20261116-0001</p>
+     * <p>3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11</p>
      */
     @NameInMap("requestId")
     public String requestId;
@@ -211,22 +228,33 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
 
     public static class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults extends TeaModel {
         /**
-         * <p>The coordinate group of the user\&quot;s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as <code>[{&quot;x&quot;: ..., &quot;y&quot;: ...}, ...]</code>.</p>
+         * <p>The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;x&quot;:411,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:293},{&quot;x&quot;:411,&quot;y&quot;:293}]</p>
          */
         @NameInMap("answerPoints")
         public java.util.List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsAnswerPoints> answerPoints;
 
         /**
-         * <p>The coordinates of the grading mark point, such as <code>{ &quot;x&quot;: ..., &quot;y&quot;: ... }</code>.</p>
+         * <p>The coordinates of the grading mark point.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{ &quot;x&quot;: 316, &quot;y&quot;: 267 }</p>
          */
         @NameInMap("checkPoint")
         public GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsCheckPoint checkPoint;
 
         /**
-         * <p>The grading conclusion, such as <code>correct</code>, <code>wrong</code>, or <code>partial</code>.</p>
+         * <p>The grading result. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Correct.</li>
+         * <li><strong>false</strong>: Incorrect.</li>
+         * <li><strong>unknown</strong>: Unable to determine.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>correct</p>
+         * <p>true</p>
          */
         @NameInMap("checkResult")
         public String checkResult;
@@ -241,7 +269,7 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
         public String standardAnswer;
 
         /**
-         * <p>The student\&quot;s answer.</p>
+         * <p>The student answer.</p>
          * 
          * <strong>example:</strong>
          * <p>980</p>
@@ -340,16 +368,16 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
 
     public static class GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults extends TeaModel {
         /**
-         * <p>The array of answering and grading results for the question. For more information, see the following table.</p>
+         * <p>The answer points and grading results.</p>
          */
         @NameInMap("answerResults")
         public java.util.List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults> answerResults;
 
         /**
-         * <p>Indicates whether the task is finished:</p>
+         * <p>Specifies whether the task is completed. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The task is finished.</li>
-         * <li><strong>false</strong>: The task is not finished.</li>
+         * <li><strong>true</strong>: The task is completed.</li>
+         * <li><strong>false</strong>: The task is not completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -359,10 +387,10 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
         public Boolean finish;
 
         /**
-         * <p>The text content of the question.</p>
+         * <p>The question content text, which can include LaTeX, line breaks, and whitespace.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 + 1 = ?</p>
+         * <p>Calculate and fill in the blanks: 350+1=( ), 2800+30=( )</p>
          */
         @NameInMap("questionContent")
         public String questionContent;
@@ -371,16 +399,16 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
          * <p>The question ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>q-001</p>
+         * <p>9f1cad5bc12b34a69eec437060235b35</p>
          */
         @NameInMap("questionId")
         public String questionId;
 
         /**
-         * <p>The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</p>
+         * <p>The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</p>
          * 
          * <strong>example:</strong>
-         * <p><code>[[{&quot;x&quot;: 120, &quot;y&quot;: 980}, ...]]</code></p>
+         * <p>[[{&quot;x&quot;:65,&quot;y&quot;:303},{&quot;x&quot;:464,&quot;y&quot;:304},{&quot;x&quot;:464,&quot;y&quot;:440},{&quot;x&quot;:64,&quot;y&quot;:440}]]</p>
          */
         @NameInMap("questionPoints")
         public java.util.List<java.util.List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPoints>> questionPoints;
@@ -389,16 +417,16 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
          * <p>The question type.</p>
          * 
          * <strong>example:</strong>
-         * <p>Multiple-choice question, applied subjective question, problem-solving question, calculation question, etc</p>
+         * <p>Multiple-choice question</p>
          */
         @NameInMap("questionType")
         public String questionType;
 
         /**
-         * <p>The question analysis or solution.</p>
+         * <p>The question analysis and solution.</p>
          * 
          * <strong>example:</strong>
-         * <p>Question analysis or solution</p>
+         * <p>Question analysis and solution</p>
          */
         @NameInMap("solution")
         public String solution;
@@ -466,9 +494,51 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
 
     }
 
+    public static class GetEduHomeworkCorrectionResultResponseBodyDataUsage extends TeaModel {
+        /**
+         * <p>The number of output tokens.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("completionTokens")
+        public Integer completionTokens;
+
+        /**
+         * <p>The number of input tokens.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("promptTokens")
+        public Integer promptTokens;
+
+        public static GetEduHomeworkCorrectionResultResponseBodyDataUsage build(java.util.Map<String, ?> map) throws Exception {
+            GetEduHomeworkCorrectionResultResponseBodyDataUsage self = new GetEduHomeworkCorrectionResultResponseBodyDataUsage();
+            return TeaModel.build(map, self);
+        }
+
+        public GetEduHomeworkCorrectionResultResponseBodyDataUsage setCompletionTokens(Integer completionTokens) {
+            this.completionTokens = completionTokens;
+            return this;
+        }
+        public Integer getCompletionTokens() {
+            return this.completionTokens;
+        }
+
+        public GetEduHomeworkCorrectionResultResponseBodyDataUsage setPromptTokens(Integer promptTokens) {
+            this.promptTokens = promptTokens;
+            return this;
+        }
+        public Integer getPromptTokens() {
+            return this.promptTokens;
+        }
+
+    }
+
     public static class GetEduHomeworkCorrectionResultResponseBodyData extends TeaModel {
         /**
-         * <p>The rotation angle of the image in the clockwise direction, in degrees.</p>
+         * <p>The image rotation angle in the clockwise direction, in degrees.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -477,7 +547,7 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
         public Long angle;
 
         /**
-         * <p>The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.</p>
+         * <p>The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/dewarp.jpg">https://example.com/dewarp.jpg</a></p>
@@ -486,16 +556,21 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
         public String dewarpUrl;
 
         /**
-         * <p>The array of question recognition and grading results. For more information, see the following table.</p>
+         * <p>The question recognition and grading results.</p>
          */
         @NameInMap("questionResults")
         public java.util.List<GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults> questionResults;
 
         /**
-         * <p>The task status.</p>
+         * <p>The task status. Valid values:</p>
+         * <ul>
+         * <li><strong>running</strong>: The task is running.</li>
+         * <li><strong>success</strong>: The task is successful.</li>
+         * <li><strong>failed</strong>: The task failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>submitted, processing, finished, or failed</p>
+         * <p>running / success / failed</p>
          */
         @NameInMap("status")
         public String status;
@@ -508,6 +583,12 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
          */
         @NameInMap("taskId")
         public String taskId;
+
+        /**
+         * <p>The token usage, returned after the task is completed.</p>
+         */
+        @NameInMap("usage")
+        public GetEduHomeworkCorrectionResultResponseBodyDataUsage usage;
 
         public static GetEduHomeworkCorrectionResultResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetEduHomeworkCorrectionResultResponseBodyData self = new GetEduHomeworkCorrectionResultResponseBodyData();
@@ -552,6 +633,14 @@ public class GetEduHomeworkCorrectionResultResponseBody extends TeaModel {
         }
         public String getTaskId() {
             return this.taskId;
+        }
+
+        public GetEduHomeworkCorrectionResultResponseBodyData setUsage(GetEduHomeworkCorrectionResultResponseBodyDataUsage usage) {
+            this.usage = usage;
+            return this;
+        }
+        public GetEduHomeworkCorrectionResultResponseBodyDataUsage getUsage() {
+            return this.usage;
         }
 
     }

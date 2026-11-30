@@ -20,7 +20,7 @@ public class GetQwenEduApiActivationStatusResponseBody extends TeaModel {
     public GetQwenEduApiActivationStatusResponseBodyData data;
 
     /**
-     * <p>The request error message.</p>
+     * <p>The error message of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class GetQwenEduApiActivationStatusResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The <strong>POP request ID</strong>. This field is not returned if signature verification or identity authentication fails.</p>
+     * <p><strong>POP request ID</strong>. This parameter is not returned if signature verification or identity authentication fails.</p>
      * 
      * <strong>example:</strong>
      * <p>5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11</p>
@@ -76,7 +76,7 @@ public class GetQwenEduApiActivationStatusResponseBody extends TeaModel {
 
     public static class GetQwenEduApiActivationStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The <strong>failure code</strong>. For more information, see 3.4.</p>
+         * <p><strong>Failure code</strong>. See 3.4.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVATION_FAILED</p>
@@ -85,7 +85,7 @@ public class GetQwenEduApiActivationStatusResponseBody extends TeaModel {
         public String failCode;
 
         /**
-         * <p>The <strong>failure description</strong>.</p>
+         * <p><strong>Failure description</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Service activation failed. Try again later</p>

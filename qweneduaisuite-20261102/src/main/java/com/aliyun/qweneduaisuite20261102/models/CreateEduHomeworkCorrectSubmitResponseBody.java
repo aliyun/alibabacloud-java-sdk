@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
     /**
-     * <p>The API status.</p>
+     * <p>The result code. If the request is processed normally, the value is SUCCESS. If the request fails, the value is a specific error code.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,13 +14,13 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The import command.</p>
+     * <p>The result data.</p>
      */
     @NameInMap("data")
     public CreateEduHomeworkCorrectSubmitResponseBodyData data;
 
     /**
-     * <p>The request error message.</p>
+     * <p>The error message. If the request is successful, the value is success. If the request fails, the value is the error description.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,10 +29,10 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID of the caller.</p>
+     * <p>The request ID provided by the caller.</p>
      * 
      * <strong>example:</strong>
-     * <p>req-20261116-0001</p>
+     * <p>3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11</p>
      */
     @NameInMap("requestId")
     public String requestId;
@@ -160,22 +160,33 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
 
     public static class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults extends TeaModel {
         /**
-         * <p>The coordinate group of the user\&quot;s answering area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as <code>[{&quot;x&quot;: ..., &quot;y&quot;: ...}, ...]</code>.</p>
+         * <p>The coordinate group of the user&quot;s answer area. It generally contains four vertex coordinates, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;x&quot;:411,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:257},{&quot;x&quot;:572,&quot;y&quot;:293},{&quot;x&quot;:411,&quot;y&quot;:293}]</p>
          */
         @NameInMap("answerPoints")
         public java.util.List<CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsAnswerPoints> answerPoints;
 
         /**
-         * <p>The coordinates of the grading mark point, such as <code>{ &quot;x&quot;: ..., &quot;y&quot;: ... }</code>.</p>
+         * <p>The coordinates of the grading mark point.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{ &quot;x&quot;: 316, &quot;y&quot;: 267 }</p>
          */
         @NameInMap("checkPoint")
         public CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsCheckPoint checkPoint;
 
         /**
-         * <p>The grading conclusion, such as <code>correct</code>, <code>wrong</code>, or <code>partial</code>.</p>
+         * <p>The grading result. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Correct.</li>
+         * <li><strong>false</strong>: Incorrect.</li>
+         * <li><strong>unknown</strong>: Unable to determine.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>correct</p>
+         * <p>true</p>
          */
         @NameInMap("checkResult")
         public String checkResult;
@@ -190,7 +201,7 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
         public String standardAnswer;
 
         /**
-         * <p>The student\&quot;s answer.</p>
+         * <p>The student&quot;s answer.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -289,7 +300,7 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
 
     public static class CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults extends TeaModel {
         /**
-         * <p>The array of answering and grading results for the question.</p>
+         * <p>The answer points and grading results.</p>
          */
         @NameInMap("answerResults")
         public java.util.List<CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults> answerResults;
@@ -308,10 +319,10 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
         public Boolean finish;
 
         /**
-         * <p>The text content of the question.</p>
+         * <p>The text content of the question, which can include LaTeX, line breaks, and whitespace.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 + 1 = ?</p>
+         * <p>Calculate and fill in the blanks: 350+1=( ), 2800+30=( )</p>
          */
         @NameInMap("questionContent")
         public String questionContent;
@@ -320,16 +331,16 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
          * <p>The question ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>q-001</p>
+         * <p>9f1cad5bc12b34a69eec437060235b35</p>
          */
         @NameInMap("questionId")
         public String questionId;
 
         /**
-         * <p>The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.</p>
+         * <p>The coordinates of the question area, represented as a two-dimensional array. Each block contains four {x,y} points, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.</p>
          * 
          * <strong>example:</strong>
-         * <p>Example: <code>[[{&quot;x&quot;: 0, &quot;y&quot;: 0}, ...]]</code></p>
+         * <p>[[{&quot;x&quot;:65,&quot;y&quot;:303},{&quot;x&quot;:464,&quot;y&quot;:304},{&quot;x&quot;:464,&quot;y&quot;:440},{&quot;x&quot;:64,&quot;y&quot;:440}]]</p>
          */
         @NameInMap("questionPoints")
         public java.util.List<java.util.List<CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsQuestionPoints>> questionPoints;
@@ -338,7 +349,7 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
          * <p>The question type.</p>
          * 
          * <strong>example:</strong>
-         * <p>choice</p>
+         * <p>Mental arithmetic</p>
          */
         @NameInMap("questionType")
         public String questionType;
@@ -417,7 +428,7 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
 
     public static class CreateEduHomeworkCorrectSubmitResponseBodyData extends TeaModel {
         /**
-         * <p>The rotation angle of the image in the clockwise direction, in degrees.</p>
+         * <p>The clockwise rotation angle of the image, in degrees.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -426,7 +437,7 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
         public Long angle;
 
         /**
-         * <p>The URL of the corrected image. If <code>dewarp</code> is set to <code>false</code>, the original image is returned.</p>
+         * <p>The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the URL of the rotated original image.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/dewarp.jpg">https://example.com/dewarp.jpg</a></p>
@@ -435,16 +446,21 @@ public class CreateEduHomeworkCorrectSubmitResponseBody extends TeaModel {
         public String dewarpUrl;
 
         /**
-         * <p>The array of question recognition and grading results.</p>
+         * <p>The question recognition and grading results.</p>
          */
         @NameInMap("questionResults")
         public java.util.List<CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults> questionResults;
 
         /**
-         * <p>The task status.</p>
+         * <p>The task status. The submission operation always returns running. Valid values:</p>
+         * <ul>
+         * <li><strong>running</strong>: The task is running.</li>
+         * <li><strong>success</strong>: The task is successful.</li>
+         * <li><strong>failed</strong>: The task failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Examples: submitted, processing, finished, and failed</p>
+         * <p>running/ success / failed</p>
          */
         @NameInMap("status")
         public String status;

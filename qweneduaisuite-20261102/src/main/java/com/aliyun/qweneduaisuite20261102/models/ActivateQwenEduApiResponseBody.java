@@ -14,7 +14,7 @@ public class ActivateQwenEduApiResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The activation result. This parameter is null when an error occurs.</p>
+     * <p>The activation result. This parameter is null if an error occurs.</p>
      */
     @NameInMap("data")
     public ActivateQwenEduApiResponseBodyData data;
@@ -29,7 +29,7 @@ public class ActivateQwenEduApiResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The POP request ID. This parameter is not returned when signature or identity verification fails.</p>
+     * <p>The POP request ID. This parameter is not returned if signature verification or identity authentication fails.</p>
      * 
      * <strong>example:</strong>
      * <p>5C5E3F0A-2B0E-4F7B-9C55-0E1A6A0E2F11</p>
@@ -85,12 +85,7 @@ public class ActivateQwenEduApiResponseBody extends TeaModel {
         public String failMessage;
 
         /**
-         * <p>The activation status. Valid values:</p>
-         * <ul>
-         * <li>ACTIVE: Activated.</li>
-         * <li>ACTIVATING: Activating.</li>
-         * <li>FAILED: Activation failed.</li>
-         * </ul>
+         * <p>The activation status. Valid values: ACTIVE: Activated, ACTIVATING: Activating, FAILED: Activation failed.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>

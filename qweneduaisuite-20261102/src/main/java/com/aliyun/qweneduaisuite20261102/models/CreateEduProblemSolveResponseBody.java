@@ -5,31 +5,31 @@ import com.aliyun.tea.*;
 
 public class CreateEduProblemSolveResponseBody extends TeaModel {
     /**
-     * <p>The API data identifier.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>change_batch</p>
+     * <p>QUESTION_UNAVAILABLE</p>
      */
     @NameInMap("code")
     public String code;
 
     /**
-     * <p>Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.</p>
+     * <p>Specifies whether the response is the final full snapshot. This value is always true in the complete event.</p>
      */
     @NameInMap("finished")
     public Boolean finished;
 
     /**
-     * <p>The current list of complete question results.</p>
+     * <p>The current list of complete problem results.</p>
      */
     @NameInMap("items")
     public java.util.List<CreateEduProblemSolveResponseBodyItems> items;
 
     /**
-     * <p>The actual message returned by the request.</p>
+     * <p>The error description. This field is used only for display and troubleshooting purposes.</p>
      * 
      * <strong>example:</strong>
-     * <p>ok</p>
+     * <p>The image content is not a question or cannot be recognized</p>
      */
     @NameInMap("message")
     public String message;
@@ -44,10 +44,10 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The type of the question resolution result. Valid values:</p>
+     * <p>The type of the problem-solving result. Valid values:</p>
      * <ul>
-     * <li>single: A single question.</li>
-     * <li>multiple: Multiple questions.</li>
+     * <li>single: Single problem.</li>
+     * <li>multiple: Multiple problems.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -150,12 +150,12 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         /**
          * <p>The thinking status. Valid values:</p>
          * <ul>
-         * <li>processing: The thinking process is in progress.</li>
-         * <li>complete: The thinking process is complete.</li>
+         * <li>processing: Processing.</li>
+         * <li>complete: Complete.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>200</p>
+         * <p>processing</p>
          */
         @NameInMap("status")
         public String status;
@@ -185,16 +185,16 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
 
     public static class CreateEduProblemSolveResponseBodyItems extends TeaModel {
         /**
-         * <p>The complete question resolution content in Markdown format, including the deduction process and the final result.</p>
+         * <p>The complete problem-solving content in Markdown format, including the deduction process and the final result.</p>
          * 
          * <strong>example:</strong>
-         * <p>{}</p>
+         * <p>Complete problem-solving process in Markdown format, including deduction steps and the final result</p>
          */
         @NameInMap("content")
         public String content;
 
         /**
-         * <p>The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.</p>
+         * <p>The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxx.jpg">https://xxx.jpg</a></p>
@@ -203,7 +203,7 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         public String imageUrl;
 
         /**
-         * <p>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.</p>
+         * <p>The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.</p>
          * 
          * <strong>example:</strong>
          * <p>50a10e43a33e36179e355556d319ebd5</p>
@@ -214,12 +214,12 @@ public class CreateEduProblemSolveResponseBody extends TeaModel {
         /**
          * <p>The current question status. Valid values:</p>
          * <ul>
-         * <li>processing: The question is being processed.</li>
-         * <li>complete: The question processing is complete.</li>
+         * <li>processing: Processing.</li>
+         * <li>complete: Complete.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>200</p>
+         * <p>complete</p>
          */
         @NameInMap("status")
         public String status;
