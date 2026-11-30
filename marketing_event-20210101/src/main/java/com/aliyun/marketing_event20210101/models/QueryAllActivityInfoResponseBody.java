@@ -96,6 +96,15 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
         @NameInMap("CompanyName")
         public String companyName;
 
+        /**
+         * <p>返回当前报名实际关联的有效标签。无标签时为空数组。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;VIP&quot;, &quot;思辨场&quot;]</p>
+         */
+        @NameInMap("CustomerLabels")
+        public java.util.List<String> customerLabels;
+
         @NameInMap("CustomerName")
         public String customerName;
 
@@ -144,6 +153,14 @@ public class QueryAllActivityInfoResponseBody extends TeaModel {
         }
         public String getCompanyName() {
             return this.companyName;
+        }
+
+        public QueryAllActivityInfoResponseBodyData setCustomerLabels(java.util.List<String> customerLabels) {
+            this.customerLabels = customerLabels;
+            return this;
+        }
+        public java.util.List<String> getCustomerLabels() {
+            return this.customerLabels;
         }
 
         public QueryAllActivityInfoResponseBodyData setCustomerName(String customerName) {

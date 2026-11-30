@@ -1,3 +1,7 @@
+2026-11-30 Version: 1.5.2
+- Update API QueryAllActivityInfo: add response parameters Body.Data.$.CustomerLabels.
+
+
 2026-11-27 Version: 1.5.1
 - Update API VerifyActivityAdmission: add response parameters Body.Data.ChannelName.
 - Update API VerifyActivityAdmission: add response parameters Body.Data.CustomerLabels.
