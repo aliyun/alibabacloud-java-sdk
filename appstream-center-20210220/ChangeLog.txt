@@ -1,3 +1,7 @@
+2026-11-30 Version: 1.3.4
+- Update API GetLoginToken: add request parameters DeviceInvitationCode.
+
+
 2026-06-08 Version: 1.3.3
 - Update API FindIdpListByLoginIdentifier: add response parameters Body.TenantAliasInfo.IsLoginByCipherParam.
 - Update API GetLoginToken: add request parameters CipherEndUserId.

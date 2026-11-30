@@ -4,16 +4,27 @@ package com.aliyun.appstream_center20210220.models;
 import com.aliyun.tea.*;
 
 public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
+    /**
+     * <p>The identity provider information.</p>
+     */
     @NameInMap("IdpInfos")
     public java.util.List<FindIdpListByLoginIdentifierResponseBodyIdpInfos> idpInfos;
 
+    /**
+     * <p>The queried office network information.</p>
+     */
     @NameInMap("OfficeSiteInfo")
     public FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo officeSiteInfo;
 
+    /**
+     * <p>The central service request URL, used for service high availability scenarios.</p>
+     */
     @NameInMap("PopRegionConfig")
     public java.util.Map<String, String> popRegionConfig;
 
     /**
+     * <p>The site to which the account belongs.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn_hangzhou</p>
      */
@@ -21,12 +32,17 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
     public String profileRegion;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>AD2D0761-1FE5-549D-B169-D3F8D19C****</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The enterprise identifier information.</p>
+     */
     @NameInMap("TenantAliasInfo")
     public FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo tenantAliasInfo;
 
@@ -85,6 +101,8 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
 
     public static class FindIdpListByLoginIdentifierResponseBodyIdpInfos extends TeaModel {
         /**
+         * <p>The account type.</p>
+         * 
          * <strong>example:</strong>
          * <p>simple</p>
          */
@@ -92,6 +110,8 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         public String accountType;
 
         /**
+         * <p>The cookies that the client needs to write to the application to implement in-app single sign-on by using cookies.</p>
+         * 
          * <strong>example:</strong>
          * <p>null</p>
          */
@@ -99,22 +119,44 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         public String cookies;
 
         /**
+         * <p>The configuration ID of the identity provider to which the user belongs.</p>
+         * 
          * <strong>example:</strong>
          * <p>idp-hlyexfvwert9m8****</p>
          */
         @NameInMap("IdpId")
         public String idpId;
 
+        /**
+         * <p>The name of the user identity provider.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DingTalk</p>
+         */
         @NameInMap("IdpName")
         public String idpName;
 
+        /**
+         * <p>The English name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wy-simple</p>
+         */
         @NameInMap("IdpNameEN")
         public String idpNameEN;
 
+        /**
+         * <p>The resource provider to which the application belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DingTalk</p>
+         */
         @NameInMap("IdpProvider")
         public String idpProvider;
 
         /**
+         * <p>Specifies whether to redirect to the browser for logon.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -122,12 +164,17 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         public String jumpSwitch;
 
         /**
+         * <p>The SSO protocol type.</p>
+         * 
          * <strong>example:</strong>
          * <p>SAML</p>
          */
         @NameInMap("SsoProtocol")
         public String ssoProtocol;
 
+        /**
+         * <p>The SSO service URL.</p>
+         */
         @NameInMap("SsoServiceUrl")
         public String ssoServiceUrl;
 
@@ -212,6 +259,8 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
 
     public static class FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo extends TeaModel {
         /**
+         * <p>The allowed network connectivity for the client.</p>
+         * 
          * <strong>example:</strong>
          * <p>INTERNET</p>
          */
@@ -219,16 +268,26 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         public String accessType;
 
         /**
+         * <p>The office network ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-shanghai+dir-448204****</p>
          */
         @NameInMap("OfficeSiteId")
         public String officeSiteId;
 
+        /**
+         * <p>Specifies whether to prefer VPC access.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("PreferVpcAccess")
         public Boolean preferVpcAccess;
 
         /**
+         * <p>The BID of the account to which the office network belongs.</p>
+         * 
          * <strong>example:</strong>
          * <p>26842</p>
          */
@@ -236,15 +295,26 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
         public String providerId;
 
         /**
+         * <p>The region ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
          */
         @NameInMap("RegionId")
         public String regionId;
 
+        /**
+         * <p>The SSO service URL.</p>
+         */
         @NameInMap("SsoServiceUrl")
         public String ssoServiceUrl;
 
+        /**
+         * <p>The VPC access address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>db.example.com</p>
+         */
         @NameInMap("VpcAccessAddress")
         public String vpcAccessAddress;
 
@@ -313,25 +383,47 @@ public class FindIdpListByLoginIdentifierResponseBody extends TeaModel {
 
     public static class FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo extends TeaModel {
         /**
+         * <p>The allowed network connectivity for the client.</p>
+         * 
          * <strong>example:</strong>
          * <p>INTERNET</p>
          */
         @NameInMap("AccessType")
         public String accessType;
 
+        /**
+         * <p>Specifies whether to use ciphertext parameters for logon.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("IsLoginByCipherParam")
         public String isLoginByCipherParam;
 
+        /**
+         * <p>Specifies whether to prefer VPC access.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("PreferVpcAccess")
         public Boolean preferVpcAccess;
 
         /**
+         * <p>The enterprise identifier.</p>
+         * 
          * <strong>example:</strong>
          * <p>Or09****</p>
          */
         @NameInMap("TenantAlias")
         public String tenantAlias;
 
+        /**
+         * <p>The VPC access address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>client.example.com</p>
+         */
         @NameInMap("VpcAccessAddress")
         public String vpcAccessAddress;
 

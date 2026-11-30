@@ -8,7 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "";
+        this._productId = "appstream-center";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("appstream-center", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>终端用户登出</p>
+     * <p>Logs out the client and destroys the logon credential.</p>
      * 
      * @param request ClientUserLogoutRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -76,7 +79,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>终端用户登出</p>
+     * <p>Logs out the client and destroys the logon credential.</p>
      * 
      * @param request ClientUserLogoutRequest
      * @return ClientUserLogoutResponse
@@ -88,7 +91,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about identity providers by logon identifier.</p>
+     * <p>Queries the logon configuration information of an office network or enterprise identifier for a client.</p>
      * 
      * @param tmpReq FindIdpListByLoginIdentifierRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -160,7 +163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about identity providers by logon identifier.</p>
+     * <p>Queries the logon configuration information of an office network or enterprise identifier for a client.</p>
      * 
      * @param request FindIdpListByLoginIdentifierRequest
      * @return FindIdpListByLoginIdentifierResponse
@@ -172,7 +175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a logon token using an enterprise identifier.</p>
+     * <p>Retrieves logon credentials by using an enterprise identifier.</p>
      * 
      * @param tmpReq GetLoginTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -233,6 +236,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.currentStage)) {
             query.put("CurrentStage", request.currentStage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deviceInvitationCode)) {
+            query.put("DeviceInvitationCode", request.deviceInvitationCode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.directoryId)) {
@@ -366,7 +373,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a logon token using an enterprise identifier.</p>
+     * <p>Retrieves logon credentials by using an enterprise identifier.</p>
      * 
      * @param request GetLoginTokenRequest
      * @return GetLoginTokenResponse
@@ -378,7 +385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains an STS token.</p>
+     * <p>Retrieves the Wuying STS token (temporary identity credential).</p>
      * 
      * @param request GetStsTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -430,7 +437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains an STS token.</p>
+     * <p>Retrieves the Wuying STS token (temporary identity credential).</p>
      * 
      * @param request GetStsTokenRequest
      * @return GetStsTokenResponse
@@ -441,8 +448,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Refreshes a logon token.</p>
+     * <p>Refreshes a logon credential.</p>
      * 
      * @param request RefreshLoginTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -505,8 +515,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Refreshes a logon token.</p>
+     * <p>Refreshes a logon credential.</p>
      * 
      * @param request RefreshLoginTokenRequest
      * @return RefreshLoginTokenResponse

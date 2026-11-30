@@ -4,10 +4,18 @@ package com.aliyun.appstream_center20210220.models;
 import com.aliyun.tea.*;
 
 public class FindIdpListByLoginIdentifierRequest extends TeaModel {
+    /**
+     * <p>The features supported by the client.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Business&quot;:&quot;1&quot;}</p>
+     */
     @NameInMap("AvailableFeatures")
     public java.util.Map<String, String> availableFeatures;
 
     /**
+     * <p>The custom client identifier used to distinguish different applications.</p>
+     * 
      * <strong>example:</strong>
      * <p>pc</p>
      */
@@ -15,6 +23,8 @@ public class FindIdpListByLoginIdentifierRequest extends TeaModel {
     public String clientChannel;
 
     /**
+     * <p>The custom unique ID of the client.</p>
+     * 
      * <strong>example:</strong>
      * <p>370b56f8-2812-4b6c-bfa6-2560791c****</p>
      */
@@ -22,6 +32,8 @@ public class FindIdpListByLoginIdentifierRequest extends TeaModel {
     public String clientId;
 
     /**
+     * <p>The IP address of the client.</p>
+     * 
      * <strong>example:</strong>
      * <p>22.21.XX.XX</p>
      */
@@ -29,13 +41,17 @@ public class FindIdpListByLoginIdentifierRequest extends TeaModel {
     public String clientIp;
 
     /**
+     * <p>The operating system of the client.</p>
+     * 
      * <strong>example:</strong>
-     * <p>windows_\&quot;Windows 10 Enterprise\&quot; 10.0 (Build 14393)</p>
+     * <p>windows_&quot;Windows 10 Enterprise&quot; 10.0 (Build 14393)</p>
      */
     @NameInMap("ClientOS")
     public String clientOS;
 
     /**
+     * <p>The client version of the application.</p>
+     * 
      * <strong>example:</strong>
      * <p>2.0.1-D-20211008.101607</p>
      */
@@ -43,6 +59,7 @@ public class FindIdpListByLoginIdentifierRequest extends TeaModel {
     public String clientVersion;
 
     /**
+     * <p>The enterprise identifier.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,10 +68,15 @@ public class FindIdpListByLoginIdentifierRequest extends TeaModel {
     @NameInMap("LoginIdentifier")
     public String loginIdentifier;
 
+    /**
+     * <p>The supported logon types.</p>
+     */
     @NameInMap("SupportTypes")
     public java.util.List<String> supportTypes;
 
     /**
+     * <p>The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.</p>
+     * 
      * <strong>example:</strong>
      * <p>2943802884B27030B6759F9132B2****</p>
      */

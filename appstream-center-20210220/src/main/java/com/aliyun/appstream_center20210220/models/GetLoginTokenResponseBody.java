@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetLoginTokenResponseBody extends TeaModel {
     /**
+     * <p>The network connectivity type of the client.</p>
+     * 
      * <strong>example:</strong>
      * <p>INTERNET</p>
      */
@@ -12,6 +14,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String accessType;
 
     /**
+     * <p>The account type, which can be a convenience account or an AD domain account.</p>
+     * 
      * <strong>example:</strong>
      * <p>ad</p>
      */
@@ -19,6 +23,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String accountType;
 
     /**
+     * <p>The AD office network address.</p>
+     * 
      * <strong>example:</strong>
      * <p>easthp***.com</p>
      */
@@ -26,13 +32,21 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String adDomain;
 
     /**
+     * <p>The email address of the user. It is returned along with the LoginToken after logon.</p>
+     * <ul>
+     * <li>If the account is a convenience account, the email address specified when the convenience account was created is returned.</li>
+     * <li>If the account is an AD domain account, the email address is returned in the following format: username@AD domain name.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>alice***@aliyun.com</p>
+     * <p>alice***@example.com</p>
      */
     @NameInMap("Email")
     public String email;
 
     /**
+     * <p>The username of the convenience account or the AD username.</p>
+     * 
      * <strong>example:</strong>
      * <p>alice</p>
      */
@@ -40,6 +54,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String endUserId;
 
     /**
+     * <p>The configuration ID of the identity source to which the user belongs.</p>
+     * 
      * <strong>example:</strong>
      * <p>idp-7ttvs4ove8bo5***</p>
      */
@@ -47,6 +63,10 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String idpId;
 
     /**
+     * <blockquote>
+     * <p>This parameter is not publicly available.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>edu</p>
      */
@@ -54,6 +74,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String industry;
 
     /**
+     * <p>The token used to keep the user logged on. If the logon is successful and the user enables the keep logged on option, the operation returns the <code>KeepAliveToken</code>. If the keep logged on option is not enabled, an empty value is returned.</p>
+     * 
      * <strong>example:</strong>
      * <p>006YwvYMsesWWsDBZnVB+Wq9AvJDVIqOY3YCktvtb7+KxMb3ClnNlV8+l/knhZYrXUmeP06IzkjF+IgcZ3vZKOyMprDyFHjCy1r27FRE/U7+geWCl8iQ+yF8GaCRHfJEkC2+ROs93HkT4tfHxyY1J8W7O7ZQGUC/cdCvm+cCP6FIy73IUuPuVR6PcKYXIp***</p>
      */
@@ -61,6 +83,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String keepAliveToken;
 
     /**
+     * <p>The properties of the convenience account. If the account is an AD domain account, an empty value is returned.</p>
+     * 
      * <strong>example:</strong>
      * <p>test:wuying</p>
      */
@@ -68,42 +92,76 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String label;
 
     /**
+     * <p>The logon token.</p>
+     * 
      * <strong>example:</strong>
      * <p>v185fdd7f6d39fa7861981639366085772e150a390a5bb7b43c4e62440d94fc392b945770e1596cebe90085ce0af4d****</p>
      */
     @NameInMap("LoginToken")
     public String loginToken;
 
+    /**
+     * <p>The available MFA verification types when MFA verification is triggered.</p>
+     */
     @NameInMap("MfaTypeList")
     public java.util.List<GetLoginTokenResponseBodyMfaTypeList> mfaTypeList;
 
     /**
+     * <p>The expected next stage. For example, if the administrator enables MFA authentication in the Wuying Workspace Enterprise Edition console, after the username and password authentication is passed (that is, after the <code>ADPassword</code> stage), this parameter returns <code>MFAVerify</code>, indicating that MFA authentication is required.</p>
+     * <blockquote>
+     * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>MFABind</p>
      */
     @NameInMap("NextStage")
     public String nextStage;
 
+    /**
+     * <p>The nickname of the user.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>user-001</p>
+     */
     @NameInMap("NickName")
     public String nickName;
 
+    /**
+     * <p>The office network information corresponding to the AD after AD logon.</p>
+     */
     @NameInMap("OfficeSites")
     public java.util.List<String> officeSites;
 
+    /**
+     * <p>The password policy.</p>
+     */
     @NameInMap("PasswordStrategy")
     public GetLoginTokenResponseBodyPasswordStrategy passwordStrategy;
 
     /**
+     * <p>The mobile phone number of the convenience account. If the account is an AD domain account, an empty value is returned.</p>
+     * 
      * <strong>example:</strong>
      * <p>1826717****</p>
      */
     @NameInMap("Phone")
     public String phone;
 
+    /**
+     * <blockquote>
+     * <p>This parameter is not publicly available.</p>
+     * </blockquote>
+     */
     @NameInMap("Props")
     public java.util.Map<String, String> props;
 
     /**
+     * <p>The QR code of the secret key used to attach a virtual MFA device. Base64 encoding is used. This parameter can be empty and is used in the <code>MFABind</code> stage.</p>
+     * <blockquote>
+     * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>5OCLLKKOJU5HPBX66H3QCTWY******</p>
      */
@@ -111,6 +169,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String qrCodePng;
 
     /**
+     * <p>The reason for logon failure.</p>
+     * 
      * <strong>example:</strong>
      * <p>PasswordExpired</p>
      */
@@ -118,16 +178,27 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String reason;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>EEA72491-B731-53D6-83ED-209769D6****</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The information related to logon risk identification. If a risk is detected, identity verification is required through the returned email address or mobile phone number.
+     * Call the <code>SendVerifyCode</code> operation to send a verification code to the returned mobile phone number or email address, and then call the <code>GetLoginToken</code> operation with the <code>CurrentStage</code> parameter set to <code>VerifyForRisk</code> to verify the identity.</p>
+     */
     @NameInMap("RiskVerifyInfo")
     public GetLoginTokenResponseBodyRiskVerifyInfo riskVerifyInfo;
 
     /**
+     * <p>The secret key used to attach a virtual MFA device. This parameter is used in the <code>MFABind</code> stage.</p>
+     * <blockquote>
+     * <p>For more information about each authentication stage, see the metric description of the <code>CurrentStage</code> request parameter in this operation.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>4JZNSDHDM3T6AZ4G2O5OWXBLLE4P****</p>
      */
@@ -135,6 +206,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String secret;
 
     /**
+     * <p>The session ID. This parameter is returned only when the GetLoginToken operation is called for the first time in the same session. If multiple authentications are required, this parameter must be passed in subsequent stages.</p>
+     * 
      * <strong>example:</strong>
      * <p>cc15c91c-821b-4edd-9af2-6df66cc****</p>
      */
@@ -142,6 +215,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String sessionId;
 
     /**
+     * <p>The name of the enterprise identifier for logon.</p>
+     * 
      * <strong>example:</strong>
      * <p>Rq201***</p>
      */
@@ -149,16 +224,23 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String tenantAlias;
 
     /**
+     * <p>The Alibaba Cloud account ID. This parameter is used for hardware terminal identification.</p>
+     * 
      * <strong>example:</strong>
      * <p>13747924304****</p>
      */
     @NameInMap("TenantId")
     public Long tenantId;
 
+    /**
+     * <p>The enterprise ID information. In the mobile phone number logon scenario, a single mobile phone number may be authorized to log on to multiple enterprise IDs. In this case, you must pass <code>CurrentState:PhoneVerifyTenantSelect</code> to select one of the enterprise IDs for logon.</p>
+     */
     @NameInMap("TenantInfos")
     public java.util.List<GetLoginTokenResponseBodyTenantInfos> tenantInfos;
 
     /**
+     * <p>The VPC region ID. This parameter is used for private network logon.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
      */
@@ -166,6 +248,10 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String vpcRegionId;
 
     /**
+     * <blockquote>
+     * <p>This parameter is not publicly available.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>Windowed</p>
      */
@@ -173,6 +259,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
     public String windowDisplayMode;
 
     /**
+     * <p>The globally unique ID of the user.</p>
+     * 
      * <strong>example:</strong>
      * <p>0aba1403b337a***</p>
      */
@@ -417,9 +505,21 @@ public class GetLoginTokenResponseBody extends TeaModel {
     }
 
     public static class GetLoginTokenResponseBodyMfaTypeList extends TeaModel {
+        /**
+         * <p>The MFA verification type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PHONE</p>
+         */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The value of the CurrentStage parameter after the MFA type is selected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MFABindV1</p>
+         */
         @NameInMap("Stage")
         public String stage;
 
@@ -447,10 +547,15 @@ public class GetLoginTokenResponseBody extends TeaModel {
     }
 
     public static class GetLoginTokenResponseBodyPasswordStrategy extends TeaModel {
+        /**
+         * <p>The required password content.</p>
+         */
         @NameInMap("TenantAlternativeChars")
         public java.util.List<String> tenantAlternativeChars;
 
         /**
+         * <p>The required password length.</p>
+         * 
          * <strong>example:</strong>
          * <p>12</p>
          */
@@ -482,6 +587,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
     public static class GetLoginTokenResponseBodyRiskVerifyInfo extends TeaModel {
         /**
+         * <p>The email address used for identity verification.</p>
+         * 
          * <strong>example:</strong>
          * <p>ppas***@aliyun.com</p>
          */
@@ -489,6 +596,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
         public String email;
 
         /**
+         * <p>The lock duration. Unit: seconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>12000</p>
          */
@@ -496,6 +605,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
         public Long lastLockDuration;
 
         /**
+         * <p>Indicates whether the user is locked.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -503,8 +614,10 @@ public class GetLoginTokenResponseBody extends TeaModel {
         public Boolean locked;
 
         /**
+         * <p>The mobile phone number used for identity verification.</p>
+         * 
          * <strong>example:</strong>
-         * <p>1826717****</p>
+         * <p>138****1111</p>
          */
         @NameInMap("Phone")
         public String phone;
@@ -550,6 +663,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
 
     public static class GetLoginTokenResponseBodyTenantInfos extends TeaModel {
         /**
+         * <p>The network connectivity type of the client.</p>
+         * 
          * <strong>example:</strong>
          * <p>INTERNET</p>
          */
@@ -557,6 +672,8 @@ public class GetLoginTokenResponseBody extends TeaModel {
         public String accessType;
 
         /**
+         * <p>The enterprise ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>Up830***</p>
          */

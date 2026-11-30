@@ -5,12 +5,17 @@ import com.aliyun.tea.*;
 
 public class GetStsTokenResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>CCF92035-6231-5ABB-930E-1E003C32****</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The details of the temporary identity credential.</p>
+     */
     @NameInMap("StsTokenModel")
     public GetStsTokenResponseBodyStsTokenModel stsTokenModel;
 
@@ -36,16 +41,36 @@ public class GetStsTokenResponseBody extends TeaModel {
     }
 
     public static class GetStsTokenResponseBodyStsTokenModel extends TeaModel {
+        /**
+         * <p>The end user ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alice</p>
+         */
         @NameInMap("EndUserId")
         public String endUserId;
 
+        /**
+         * <p>The logon token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v185fdd7f6d39fa7861981639366085772e150a390a5bb7b43c4e62440d94fc392b945770e1596cebe90085ce0af4d****</p>
+         */
         @NameInMap("LoginToken")
         public String loginToken;
 
+        /**
+         * <p>The region where the user profile is stored.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn_hangzhou</p>
+         */
         @NameInMap("ProfileRegion")
         public String profileRegion;
 
         /**
+         * <p>The logon session ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>be4be09e-cd00-4b4c-add7-11b4d8****</p>
          */
@@ -53,6 +78,8 @@ public class GetStsTokenResponseBody extends TeaModel {
         public String sessionId;
 
         /**
+         * <p>The temporary identity credential.</p>
+         * 
          * <strong>example:</strong>
          * <p>sts****</p>
          */
@@ -60,6 +87,8 @@ public class GetStsTokenResponseBody extends TeaModel {
         public String stsToken;
 
         /**
+         * <p>The tenant ID (Alibaba Cloud account UID).</p>
+         * 
          * <strong>example:</strong>
          * <p>105552640689****</p>
          */
