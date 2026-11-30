@@ -1,3 +1,10 @@
+2026-11-30 Version: 5.9.0
+- Support API DescribeVulDetails.
+- Support API ModifyCloudDriveService.
+- Support API ModifyNetworkPackage.
+- Support API ModifyOfficeSiteSecurityProtection.
+
+
 2026-11-23 Version: 5.8.1
 - Update API DescribeVulDesktops: add request parameters IncludePatchTask.
 - Update API DescribeVulnerability: add response parameters Body.Vulnerability.CurrentTotalVulCount.

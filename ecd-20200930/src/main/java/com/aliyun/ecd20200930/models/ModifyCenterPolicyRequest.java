@@ -2617,7 +2617,7 @@ public class ModifyCenterPolicyRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The region where the user\&quot;s OSS bucket is located. The value must match the actual region of the bucket.</p>
+         * <p>The region where the user&quot;s OSS bucket is located. The value must match the actual region of the bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

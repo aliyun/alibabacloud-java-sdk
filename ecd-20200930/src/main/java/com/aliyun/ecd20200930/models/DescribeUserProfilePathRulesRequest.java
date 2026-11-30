@@ -4,15 +4,31 @@ package com.aliyun.ecd20200930.models;
 import com.aliyun.tea.*;
 
 public class DescribeUserProfilePathRulesRequest extends TeaModel {
+    /**
+     * <p>The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-2i8qxpv6t1a03****</p>
+     */
     @NameInMap("DesktopGroupId")
     public String desktopGroupId;
 
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The rule type for directory settings.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DesktopGroup</p>
+     */
     @NameInMap("RuleType")
     public String ruleType;
 

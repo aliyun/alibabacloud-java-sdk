@@ -3853,16 +3853,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you create a cloud desktop, complete the following preparations:</p>
+     * <p>Before creating a cloud desktop, complete the following preparations:</p>
      * <ul>
-     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, see:<ul>
-     * <li>Convenience office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
-     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create an AD user</a>.</li>
+     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:<ul>
+     * <li>Simple office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
+     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create AD users</a>.</li>
      * </ul>
      * </li>
-     * <li>A policy is created by calling <a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a>, or an existing policy is used.
+     * <li><a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a> is called to create a policy, or an existing policy is used.
      * <strong>Call examples:</strong><details>
-     * <summary>Example of request parameters for creating a cloud desktop by using a template</summary></li>
+     * <summary>Sample request parameters for creating a cloud desktop by using a template</summary></li>
      * </ul>
      * <pre><code>{
      *   &quot;RegionId&quot;: &quot;cn-hangzhou&quot;,
@@ -3876,7 +3876,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * </details>
      * <details>
-     * <summary>Example of creating a cloud desktop without a template</summary>
+     * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -3896,7 +3896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating a monthly hourly package</summary>
+     * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -3921,7 +3921,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating an agent resource</summary>
+     * <summary>Sample request parameters for creating agent resources</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -3941,7 +3941,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * ```
      * </details>
-     * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+     * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
      * 
      * <b>summary</b> : 
      * <p>Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.</p>
@@ -4166,16 +4166,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you create a cloud desktop, complete the following preparations:</p>
+     * <p>Before creating a cloud desktop, complete the following preparations:</p>
      * <ul>
-     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, see:<ul>
-     * <li>Convenience office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
-     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create an AD user</a>.</li>
+     * <li>An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:<ul>
+     * <li>Simple office network: <a href="https://help.aliyun.com/document_detail/215416.html">CreateSimpleOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/437832.html">CreateUsers</a>.</li>
+     * <li>AD office network: <a href="https://help.aliyun.com/document_detail/215417.html">CreateADConnectorOfficeSite</a> and <a href="https://help.aliyun.com/document_detail/188619.html">Create AD users</a>.</li>
      * </ul>
      * </li>
-     * <li>A policy is created by calling <a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a>, or an existing policy is used.
+     * <li><a href="https://help.aliyun.com/document_detail/188889.html">CreatePolicyGroup</a> is called to create a policy, or an existing policy is used.
      * <strong>Call examples:</strong><details>
-     * <summary>Example of request parameters for creating a cloud desktop by using a template</summary></li>
+     * <summary>Sample request parameters for creating a cloud desktop by using a template</summary></li>
      * </ul>
      * <pre><code>{
      *   &quot;RegionId&quot;: &quot;cn-hangzhou&quot;,
@@ -4189,7 +4189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * </details>
      * <details>
-     * <summary>Example of creating a cloud desktop without a template</summary>
+     * <summary>Sample request parameters for creating a cloud desktop without a template</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -4209,7 +4209,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating a monthly hourly package</summary>
+     * <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -4234,7 +4234,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ```
      * </details>
      * <details>
-     * <summary>Example of request parameters for creating an agent resource</summary>
+     * <summary>Sample request parameters for creating agent resources</summary>
      * ```
      * {
      *   "RegionId": "cn-hangzhou",
@@ -4254,7 +4254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * ```
      * </details>
-     * To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+     * To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
      * 
      * <b>summary</b> : 
      * <p>Creates one or more cloud desktops. If user information is provided during creation, the cloud desktops are directly assigned.</p>
@@ -6549,11 +6549,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call the operation to manage client devices.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Deletes trusted devices.</p>
+     * <p>Deletes a trusted device.</p>
      * 
      * @param request DeleteDevicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6596,11 +6593,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call the operation to manage client devices.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Deletes trusted devices.</p>
+     * <p>Deletes a trusted device.</p>
      * 
      * @param request DeleteDevicesRequest
      * @return DeleteDevicesResponse
@@ -12865,11 +12859,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.</li>
+     * <li>This API operation is centralized and can only be called from the Shanghai or Singapore region.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the statistics on the number of different resources by region.</p>
+     * <p>Queries the statistics on the number of different resources by region.</p>
      * 
      * @param request DescribeResourceStatisticByRegionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12910,11 +12904,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.</li>
+     * <li>This API operation is centralized and can only be called from the Shanghai or Singapore region.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the statistics on the number of different resources by region.</p>
+     * <p>Queries the statistics on the number of different resources by region.</p>
      * 
      * @param request DescribeResourceStatisticByRegionRequest
      * @return DescribeResourceStatisticByRegionResponse
@@ -13689,6 +13683,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the blacklists and whitelists settings for UPM folders.</p>
+     * 
      * @param request DescribeUserProfilePathRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeUserProfilePathRulesResponse
@@ -13726,6 +13723,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the blacklists and whitelists settings for UPM folders.</p>
+     * 
      * @param request DescribeUserProfilePathRulesRequest
      * @return DescribeUserProfilePathRulesResponse
      */
@@ -14048,6 +14048,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeVulDesktopsResponse describeVulDesktops(DescribeVulDesktopsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeVulDesktopsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a vulnerability.</p>
+     * 
+     * @param request DescribeVulDetailsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeVulDetailsResponse
+     */
+    public DescribeVulDetailsResponse describeVulDetailsWithOptions(DescribeVulDetailsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aliasName)) {
+            query.put("AliasName", request.aliasName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeVulDetails"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeVulDetailsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a vulnerability.</p>
+     * 
+     * @param request DescribeVulDetailsRequest
+     * @return DescribeVulDetailsResponse
+     */
+    public DescribeVulDetailsResponse describeVulDetails(DescribeVulDetailsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeVulDetailsWithOptions(request, runtime);
     }
 
     /**
@@ -17640,6 +17700,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Modifies the editable properties of a Wuying cloud disk.</p>
+     * 
+     * @param request ModifyCloudDriveServiceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyCloudDriveServiceResponse
+     */
+    public ModifyCloudDriveServiceResponse modifyCloudDriveServiceWithOptions(ModifyCloudDriveServiceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.allowClientDisplay)) {
+            query.put("AllowClientDisplay", request.allowClientDisplay);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.autoCreateUserEnable)) {
+            query.put("AutoCreateUserEnable", request.autoCreateUserEnable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.autoCreateUserMaxSize)) {
+            query.put("AutoCreateUserMaxSize", request.autoCreateUserMaxSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cdsId)) {
+            query.put("CdsId", request.cdsId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cdsName)) {
+            query.put("CdsName", request.cdsName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxSize)) {
+            query.put("MaxSize", request.maxSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyCloudDriveService"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyCloudDriveServiceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the editable properties of a Wuying cloud disk.</p>
+     * 
+     * @param request ModifyCloudDriveServiceRequest
+     * @return ModifyCloudDriveServiceResponse
+     */
+    public ModifyCloudDriveServiceResponse modifyCloudDriveService(ModifyCloudDriveServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyCloudDriveServiceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modify basic properties of a user\&quot;s personal disk, such as the status and storage capacity limit.</p>
      * 
      * @param request ModifyCloudDriveUsersRequest
@@ -18970,6 +19098,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Modifies the bandwidth of an Internet access package (to be deprecated).</p>
+     * 
+     * @param request ModifyNetworkPackageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyNetworkPackageResponse
+     */
+    public ModifyNetworkPackageResponse modifyNetworkPackageWithOptions(ModifyNetworkPackageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bandwidth)) {
+            query.put("Bandwidth", request.bandwidth);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.networkPackageId)) {
+            query.put("NetworkPackageId", request.networkPackageId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyNetworkPackage"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyNetworkPackageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the bandwidth of an Internet access package (to be deprecated).</p>
+     * 
+     * @param request ModifyNetworkPackageRequest
+     * @return ModifyNetworkPackageResponse
+     */
+    public ModifyNetworkPackageResponse modifyNetworkPackage(ModifyNetworkPackageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyNetworkPackageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modifies the bandwidth of a premium Internet bandwidth plan.</p>
      * 
      * @param request ModifyNetworkPackageBandwidthRequest
@@ -19466,6 +19646,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyOfficeSiteMfaEnabledResponse modifyOfficeSiteMfaEnabled(ModifyOfficeSiteMfaEnabledRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyOfficeSiteMfaEnabledWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the Network Security Protection Settings for an office network.</p>
+     * 
+     * @param request ModifyOfficeSiteSecurityProtectionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyOfficeSiteSecurityProtectionResponse
+     */
+    public ModifyOfficeSiteSecurityProtectionResponse modifyOfficeSiteSecurityProtectionWithOptions(ModifyOfficeSiteSecurityProtectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.officeSiteIds)) {
+            query.put("OfficeSiteIds", request.officeSiteIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.securityProtection)) {
+            query.put("SecurityProtection", request.securityProtection);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyOfficeSiteSecurityProtection"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyOfficeSiteSecurityProtectionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the Network Security Protection Settings for an office network.</p>
+     * 
+     * @param request ModifyOfficeSiteSecurityProtectionRequest
+     * @return ModifyOfficeSiteSecurityProtectionResponse
+     */
+    public ModifyOfficeSiteSecurityProtectionResponse modifyOfficeSiteSecurityProtection(ModifyOfficeSiteSecurityProtectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyOfficeSiteSecurityProtectionWithOptions(request, runtime);
     }
 
     /**
@@ -22781,7 +23009,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>设置UPM用户目录黑白名单规则</p>
+     * <p>Configures the directory blacklists and whitelists for the UPM feature.</p>
      * 
      * @param tmpReq SetUserProfilePathRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22831,7 +23059,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>设置UPM用户目录黑白名单规则</p>
+     * <p>Configures the directory blacklists and whitelists for the UPM feature.</p>
      * 
      * @param request SetUserProfilePathRulesRequest
      * @return SetUserProfilePathRulesResponse
@@ -23307,7 +23535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.</p>
+     * <p>Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23355,7 +23583,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.</p>
+     * <p>Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

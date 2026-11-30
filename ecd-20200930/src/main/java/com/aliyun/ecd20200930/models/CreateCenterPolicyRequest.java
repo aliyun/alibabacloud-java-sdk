@@ -2593,7 +2593,7 @@ public class CreateCenterPolicyRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The region where the user\&quot;s OSS bucket is located. It must be the same as the actual region of the bucket.</p>
+         * <p>The region where the user&quot;s OSS bucket is located. It must be the same as the actual region of the bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>

@@ -108,7 +108,7 @@ public class DescribeGuestApplicationsResponseBody extends TeaModel {
          * <p>The path to the process.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe</p>
+         * <p>C:\Program Files\Google\Chrome\Application\ch****.exe</p>
          */
         @NameInMap("ProcessPath")
         public String processPath;
@@ -267,7 +267,7 @@ public class DescribeGuestApplicationsResponseBody extends TeaModel {
          * <p>The path to the process.</p>
          * 
          * <strong>example:</strong>
-         * <p>C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe</p>
+         * <p>C:\Program Files\Google\Chrome\Application\ch****.exe</p>
          */
         @NameInMap("ProcessPath")
         public String processPath;

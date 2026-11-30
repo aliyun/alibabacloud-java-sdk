@@ -32,7 +32,7 @@ public class CreateCloudDriveUsersRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The maximum storage capacity of the user\&quot;s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.</p>
+     * <p>The maximum storage capacity of the user&quot;s personal drive. This value cannot exceed the remaining allocatable capacity of the enterprise network drive. Unit: bytes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

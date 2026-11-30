@@ -16,7 +16,7 @@ public class GetConnectionTicketRequest extends TeaModel {
     /**
      * <p>The custom user-mode application to configure. After the credential is obtained, the application is automatically started.</p>
      * <ul>
-     * <li>appPath: a value of the STRING type that specifies the path of the application startup file. Example: <code>&quot;C:\\Program Files (x86)\\000\\000.exe&quot;</code>. Use double backslashes (\\) as path separators.</li>
+     * <li>appPath: a value of the STRING type that specifies the path of the application startup file. Example: <code>&quot;C:\Program Files (x86)\000\000.exe&quot;</code>. Use double backslashes (\) as path separators.</li>
      * <li>appParameter: a value of the STRING type that specifies the application startup parameters. Example: <code>&quot;meetingid 000 meetingname aaa&quot;</code>. Separate parameters with spaces.</li>
      * </ul>
      * 
@@ -28,7 +28,7 @@ public class GetConnectionTicketRequest extends TeaModel {
      *                         &quot;sessionName&quot;: &quot;&quot;,
      *                         &quot;appList&quot;: [
      *                               {
-     *                                     &quot;appPath&quot;: &quot;C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe&quot;,
+     *                                     &quot;appPath&quot;: &quot;C:\Program Files\Google\Chrome\Application\chrome.exe&quot;,
      *                                     &quot;appParameter&quot;: &quot;<a href="http://www.example.com">www.example.com</a> <a href="http://www.example1.com">www.example1.com</a>&quot;
      *                               }
      *                         ]

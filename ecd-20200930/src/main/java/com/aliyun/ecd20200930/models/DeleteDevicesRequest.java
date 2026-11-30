@@ -5,44 +5,34 @@ import com.aliyun.tea.*;
 
 public class DeleteDevicesRequest extends TeaModel {
     /**
-     * <p>The type of the client.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>1: hardware client.</li>
-     * <li>2: software client.</li>
-     * </ul>
+     * <p>The device type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>2</p>
+     * <p>1</p>
      */
     @NameInMap("ClientType")
     public Integer clientType;
 
     /**
-     * <p>The IDs of the devices. You can specify up to 200 IDs.</p>
+     * <p>The list of device IDs. You can specify 1 to 200 IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("DeviceIds")
     public java.util.List<String> deviceIds;
 
     /**
-     * <p>Specifies whether to forcefully delete the device if the device is bound to a user.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>0: do not forcefully delete the device.</li>
-     * <li>1: forcefully delete the device.</li>
-     * </ul>
+     * <p>Specifies whether to force delete the device when the device is already attached to an end user.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>0</p>
      */
     @NameInMap("Force")
     public Integer force;
 
     /**
-     * <p>The ID of the region. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</p>
+     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> to query the list of regions supported by Elastic Desktop Service.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

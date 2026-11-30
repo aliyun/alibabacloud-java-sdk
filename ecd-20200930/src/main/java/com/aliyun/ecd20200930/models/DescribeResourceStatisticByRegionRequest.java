@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeResourceStatisticByRegionRequest extends TeaModel {
     /**
-     * <p>Specifies whether the statistics include the number of shared cloud desktops.</p>
+     * <p>Specifies whether the statistical results include the number of shared desktops.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class DescribeResourceStatisticByRegionRequest extends TeaModel {
     public Boolean includeGroupDesktops;
 
     /**
-     * <p>The ID of the service region. Valid values: China (Shanghai) and Singapore.</p>
+     * <p>The region ID of the service. Valid values: Shanghai and Singapore.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -23,7 +23,7 @@ public class DescribeResourceStatisticByRegionRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the region to search. This parameter is used to filter cloud desktops in the specified region.</p>
+     * <p>The search region ID. This parameter is used to filter desktop information in the specified region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>

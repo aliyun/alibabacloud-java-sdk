@@ -119,7 +119,7 @@ public class CdsFileShareLinkModel extends TeaModel {
      * <p>The file sharing task IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;63886f1fe2014d9a5a3348768dcc27dfc57ee103\&quot;]</p>
+     * <p>[&quot;63886f1fe2014d9a5a3348768dcc27dfc57ee103&quot;]</p>
      */
     @NameInMap("FileIds")
     public String fileIds;

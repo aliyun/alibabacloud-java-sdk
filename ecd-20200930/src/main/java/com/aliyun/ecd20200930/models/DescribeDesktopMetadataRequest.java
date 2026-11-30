@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DescribeDesktopMetadataRequest extends TeaModel {
     /**
      * <p>The time when the cloud desktop was created. Specify the time in the UTC format:
-     * <code>yyyy-MM-dd\\&quot;T\\&quot;HH:mm:ss\\&quot;Z\\&quot;</code>.</p>
+     * <code>yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-01-01T12:00:00Z</p>
@@ -114,7 +114,7 @@ public class DescribeDesktopMetadataRequest extends TeaModel {
 
     /**
      * <p>The start time of the operation on the cloud desktop. Time format:
-     * <code>yyyy-MM-dd\\&quot;T\\&quot;HH:mm:ss\\&quot;Z\\&quot;</code>.</p>
+     * <code>yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-01-01T12:00:00Z</p>

@@ -120,7 +120,7 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The region where the user\&quot;s OSS bucket is located. It must match the actual region of the bucket.</p>
+         * <p>The region where the user&quot;s OSS bucket is located. It must match the actual region of the bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -1170,7 +1170,7 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
         public String displayMode;
 
         /**
-         * <p>The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).</p>
+         * <p>The access control for domain names. Domain names support wildcards (*). Separate multiple domain names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>off</p>

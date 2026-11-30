@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateImageRequest extends TeaModel {
     /**
-     * <p>Specifies whether to clear personal user data. If this parameter is set to <code>true</code>, the created image clears data in all directories under <code>C:\\Users</code> except the <code>Administrator</code> and <code>Public</code> directories.</p>
+     * <p>Specifies whether to clear personal user data. If this parameter is set to <code>true</code>, the created image clears data in all directories under <code>C:\Users</code> except the <code>Administrator</code> and <code>Public</code> directories.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

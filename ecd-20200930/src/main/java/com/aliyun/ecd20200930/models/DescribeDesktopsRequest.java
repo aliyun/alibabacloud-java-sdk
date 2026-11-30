@@ -6,8 +6,8 @@ import com.aliyun.tea.*;
 public class DescribeDesktopsRequest extends TeaModel {
     /**
      * <p>The business channel. Valid values:
-     * Enterprise: Enterprise Edition
-     * Business: Business Edition</p>
+     * Enterprise: Enterprise Edition.
+     * Business: Business Edition.</p>
      * 
      * <strong>example:</strong>
      * <p>Enterprise</p>
@@ -25,7 +25,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The desktop group ID. If you specify <code>DesktopId</code>, the <code>DesktopGroupId</code> parameter is ignored. If <code>DesktopId</code> is empty, the system queries the <code>DesktopId</code> of all cloud desktops in the desktop group based on <code>DesktopGroupId</code>.</p>
+     * <p>The ID of the cloud desktop pool. If <code>DesktopId</code> is specified, <code>DesktopGroupId</code> is ignored. If <code>DesktopId</code> is empty, the <code>DesktopId</code> of all cloud desktops in the cloud desktop pool is obtained based on <code>DesktopGroupId</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>
@@ -34,16 +34,13 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String desktopGroupId;
 
     /**
-     * <p>The cloud desktop IDs. You can specify 1 to 100 IDs.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>ecd-gx2x1dhsmucyy****</p>
+     * <p>The IDs of the cloud desktops. You can specify 1 to 100 IDs.</p>
      */
     @NameInMap("DesktopId")
     public java.util.List<String> desktopId;
 
     /**
-     * <p>The cloud desktop name.</p>
+     * <p>The name of the cloud desktop.</p>
      * 
      * <strong>example:</strong>
      * <p>DemoComputer01</p>
@@ -52,7 +49,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String desktopName;
 
     /**
-     * <p>The cloud desktop status.</p>
+     * <p>The status of the cloud desktop.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
@@ -67,7 +64,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public java.util.List<String> desktopStatusList;
 
     /**
-     * <p>The cloud desktop type. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the supported cloud desktop types.</p>
+     * <p>The specifications of the cloud desktop. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the IDs of the specifications supported by the cloud desktop.</p>
      * 
      * <strong>example:</strong>
      * <p>eds.general.2c8g</p>
@@ -76,7 +73,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String desktopType;
 
     /**
-     * <p>The directory ID. This parameter is equivalent to the office network ID.</p>
+     * <p>The directory ID. The value is the same as the office network ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou+dir-363353****</p>
@@ -85,29 +82,22 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The authorized users of the cloud desktop. You can specify 1 to 100 users.</p>
+     * <p>The list of authorized users of the cloud desktop. You can specify 1 to 100 users.</p>
      * <blockquote>
      * <p>Only one user can connect to and use the cloud desktop at a time.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>alice</p>
      */
     @NameInMap("EndUserId")
     public java.util.List<String> endUserId;
 
     /**
-     * <p>The authorized users of the cloud desktop to exclude. You can specify 1 to 100 users.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>andy</p>
+     * <p>The list of authorized users to exclude from the cloud desktop. You can specify 1 to 100 users.</p>
      */
     @NameInMap("ExcludedEndUserId")
     public java.util.List<String> excludedEndUserId;
 
     /**
-     * <p>The expiration time of the subscription cloud desktop.
-     * The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-12-31T15:59:59Z</p>
@@ -125,7 +115,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public Boolean fillResourceGroup;
 
     /**
-     * <p>Specifies whether to exclude pooled cloud desktops (cloud desktops in a desktop group).</p>
+     * <p>Specifies whether to exclude pooled cloud desktops (cloud desktops in a cloud desktop pool).</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -134,7 +124,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public Boolean filterDesktopGroup;
 
     /**
-     * <p>The elastic GPU pool ID.</p>
+     * <p>The ID of the elastic GPU pool.</p>
      * 
      * <strong>example:</strong>
      * <p>gp-0bm2iz1v6m6nx****</p>
@@ -143,7 +133,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String gpuInstanceGroupId;
 
     /**
-     * <p>The desktop group ID.</p>
+     * <p>The ID of the cloud desktop pool.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-boyczi8enfyc5****</p>
@@ -158,7 +148,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public java.util.List<String> imageId;
 
     /**
-     * <p>Specifies whether to include the automatic snapshot policy information in the response.</p>
+     * <p>Specifies whether to include automatic snapshot policy information in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -176,10 +166,10 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String managementFlag;
 
     /**
-     * <p>The number of entries to return per page in a paging query.</p>
+     * <p>The number of entries to return on each page in a paging query.</p>
      * <ul>
-     * <li>Maximum value: 100.</li>
-     * <li>Default value: 10.</li>
+     * <li>Maximum value: 100</li>
+     * <li>Default value: 10</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -189,7 +179,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Specifies whether there are multiple resources.</p>
+     * <p>Specifies whether multiple resources exist.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -207,7 +197,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String networkInterfaceIp;
 
     /**
-     * <p>The token that is used to start the next query. If NextToken is empty, no more results exist.</p>
+     * <p>The token used to start the next query. An empty value indicates that no next token is available.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -216,7 +206,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The office network ID.</p>
+     * <p>The ID of the office network.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou+dir-363353****</p>
@@ -225,7 +215,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String officeSiteId;
 
     /**
-     * <p>The office network name.</p>
+     * <p>The name of the office network.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -234,7 +224,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String officeSiteName;
 
     /**
-     * <p>Specifies whether to query only pooled cloud desktops (cloud desktops in a desktop group).</p>
+     * <p>Specifies whether to query only pooled cloud desktops (cloud desktops in a cloud desktop pool).</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -267,7 +257,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The cloud desktop policy ID.</p>
+     * <p>The ID of the cloud desktop policy.</p>
      * 
      * <strong>example:</strong>
      * <p>system-all-enabled-policy</p>
@@ -294,7 +284,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String publicIp;
 
     /**
-     * <p>The public network bandwidth throttling rule ID.</p>
+     * <p>The ID of the Internet bandwidth throttling rule.</p>
      * 
      * <strong>example:</strong>
      * <p>qos-5605u0gelk200****</p>
@@ -312,7 +302,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public Boolean queryFotaUpdate;
 
     /**
-     * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</p>
+     * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by WUYING Workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -322,7 +312,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource reservation pool ID (rp-xxx). This parameter is used to filter cloud desktops precisely by reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.</p>
+     * <p>The ID of the resource reservation pool (rp-xxx). Cloud desktops are filtered by the specified reservation pool. If this parameter is not specified or is empty, cloud desktops are not filtered by reservation pool.</p>
      * 
      * <strong>example:</strong>
      * <p>rp-xxx</p>
@@ -340,7 +330,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The snapshot policy ID.</p>
+     * <p>The ID of the snapshot policy.</p>
      * 
      * <strong>example:</strong>
      * <p>sp-hb12mclyne09xw***</p>
@@ -349,7 +339,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String snapshotPolicyId;
 
     /**
-     * <p>The billing method for the cloud desktop.</p>
+     * <p>The purchase method for the cloud desktop.</p>
      * 
      * <strong>example:</strong>
      * <p>monthPackage</p>
@@ -358,7 +348,7 @@ public class DescribeDesktopsRequest extends TeaModel {
     public String subPayType;
 
     /**
-     * <p>The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to manage cloud desktops in groups for easy search and batch operations. For more information, see <a href="https://help.aliyun.com/document_detail/203781.html">Use tags to manage cloud desktops</a>.</p>
+     * <p>The list of tags. A tag consists of a key-value pair and is used to identify a resource. You can use tags to group and manage cloud desktops for easy search and batch operations. For more information, see <a href="https://help.aliyun.com/document_detail/203781.html">Use tags to manage cloud desktops</a>.</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeDesktopsRequestTag> tag;
@@ -707,7 +697,7 @@ public class DescribeDesktopsRequest extends TeaModel {
 
     public static class DescribeDesktopsRequestTag extends TeaModel {
         /**
-         * <p>The tag key. If you specify <code>Tag</code>, <code>Key</code> is required. The tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>, and cannot contain only spaces.</p>
+         * <p>The tag key. If you specify <code>Tag</code>, <code>Key</code> is required. The tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, contain <code>http://</code> or <code>https://</code>, or contain only spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -716,7 +706,7 @@ public class DescribeDesktopsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value. The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

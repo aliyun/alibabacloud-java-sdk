@@ -132,7 +132,7 @@ public class CreateEcdReportTaskRequest extends TeaModel {
          * <li>DesktopIP: the cloud computer IP address.</li>
          * <li>SubPayType: the billing method.</li>
          * <li>EndUserId: the username (fuzzy match).</li>
-         * <li>ExpireTime: the expiration time, in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format.</li>
+         * <li>ExpireTime: the expiration time, in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</li>
          * <li>IncludeAssignedUser: specifies whether users are assigned.</li>
          * <li>ResourceGroupId: the resource group ID.</li>
          * <li>PolicyId: the policy ID.</li>

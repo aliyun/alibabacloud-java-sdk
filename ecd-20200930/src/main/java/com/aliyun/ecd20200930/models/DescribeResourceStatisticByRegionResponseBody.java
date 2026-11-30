@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -60,7 +60,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
         public Long connectedEndUserCount;
 
         /**
-         * <p>The number of cloud desktops in the current region.</p>
+         * <p>The number of cloud computers in the current region.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -69,7 +69,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
         public Long desktopCount;
 
         /**
-         * <p>The number of shared cloud desktops in the current region.</p>
+         * <p>The number of shared desktops in the current region.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -87,7 +87,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
         public Long networkPackageCount;
 
         /**
-         * <p>The number of policy groups in the current region.</p>
+         * <p>The number of policies in the current region.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -96,7 +96,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
         public Long policyGroupCount;
 
         /**
-         * <p>The region ID. You can call the <a href="https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</p>
+         * <p>The region ID. You can call the <a href="https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions">DescribeRegions</a> operation to query the list of regions supported by WUYING Workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shenzhen</p>
@@ -169,7 +169,7 @@ public class DescribeResourceStatisticByRegionResponseBody extends TeaModel {
 
     public static class DescribeResourceStatisticByRegionResponseBodyStatistic extends TeaModel {
         /**
-         * <p>The statistics by region.</p>
+         * <p>The region-specific results.</p>
          */
         @NameInMap("RegionStatistics")
         public java.util.List<DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics> regionStatistics;

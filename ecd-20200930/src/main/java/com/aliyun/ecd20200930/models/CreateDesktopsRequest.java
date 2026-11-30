@@ -23,7 +23,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String appRuleId;
 
     /**
-     * <p>Specifies whether to enable automatic payment. Valid values:</p>
+     * <p>Specifies whether to enable automatic payment.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when ChargeType is set to PrePaid. Valid values:</p>
+     * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when <code>ChargeType</code> is set to <code>PrePaid</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,7 +41,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The ID of the cloud desktop template. If you do not specify a template ID, you can complete the creation by specifying the required fields.</p>
+     * <p>The ID of the cloud desktop template. If no template ID is selected, you can complete the creation by populating the required fields.</p>
      * 
      * <strong>example:</strong>
      * <p>b-je9hani001wfn****</p>
@@ -70,7 +70,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String channelCookie;
 
     /**
-     * <p>The billing method of the cloud desktop. Valid values:</p>
+     * <p>The billing method of the cloud desktop.</p>
      * 
      * <strong>example:</strong>
      * <p>PrePaid</p>
@@ -94,10 +94,10 @@ public class CreateDesktopsRequest extends TeaModel {
     public String desktopMemberIp;
 
     /**
-     * <p>The name of the cloud desktop. The name must meet the following rules:</p>
+     * <p>The name of the cloud desktop. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name can be up to 64 characters in length.</li>
-     * <li>The name must start with a letter or a Chinese character, and cannot start with http:// or https://.</li>
+     * <li>The name cannot exceed 64 characters in length.</li>
+     * <li>The name must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>.</li>
      * <li>The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</li>
      * </ul>
      * 
@@ -114,7 +114,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public CreateDesktopsRequestDesktopNameModel desktopNameModel;
 
     /**
-     * <p>Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Valid values:</p>
+     * <p>Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -123,7 +123,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Boolean desktopNameSuffix;
 
     /**
-     * <p>The details of the scheduled tasks for the cloud desktop. This parameter is being deprecated. Use the TImerGroupId parameter instead.</p>
+     * <p>The details of the scheduled tasks for the cloud desktop. <strong>[Deprecated]</strong> This parameter is being deprecated. Use the TimerGroupId parameter instead.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -143,10 +143,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The list of IDs of authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>123456789</p>
+     * <p>The IDs of the authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.</p>
      */
     @NameInMap("EndUserId")
     public java.util.List<String> endUserId;
@@ -179,17 +176,17 @@ public class CreateDesktopsRequest extends TeaModel {
     public String hostGpuDriverVersion;
 
     /**
-     * <p>The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.</p>
-     * <p>The hostname must meet the following rules:</p>
+     * <p>Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.</p>
+     * <p>The hostname must meet the following requirements:</p>
      * <ul>
      * <li>The hostname must be 2 to 15 characters in length.</li>
      * <li>The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.</li>
      * </ul>
-     * <p>When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.</p>
+     * <p>When you create multiple cloud desktops, you can use the <code>name_prefix[begin_number,bits]name_suffix</code> format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.</p>
      * <ul>
-     * <li>name_prefix: the prefix of the hostname.</li>
-     * <li>[begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.</li>
-     * <li>name_suffix: the suffix of the hostname.</li>
+     * <li><code> name_prefix</code>: the prefix of the hostname.</li>
+     * <li><code> [begin_number,bits]</code>: the sequential number in the hostname. <code>begin_number</code> is the starting number. Valid values: 0 to 999999. Default value: 0. <code>bits</code> is the number of digits. Valid values: 1 to 6. Default value: 6.</li>
+     * <li><code>name_suffix</code>: the suffix of the hostname.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -199,7 +196,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String hostname;
 
     /**
-     * <p>The purchase parameters for the monthly hourly package.</p>
+     * <p>The purchase parameters for the monthly package.</p>
      */
     @NameInMap("MonthDesktopSetting")
     public CreateDesktopsRequestMonthDesktopSetting monthDesktopSetting;
@@ -223,9 +220,9 @@ public class CreateDesktopsRequest extends TeaModel {
     public String ouPath;
 
     /**
-     * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.</p>
+     * <p>The subscription period of the resource. The unit is specified by <code>PeriodUnit</code>. This parameter takes effect and is required only when <code>ChargeType</code> is set to <code>PrePaid</code>.</p>
      * <ul>
-     * <li><p>If PeriodUnit is set to Month, valid values of this parameter are:</p>
+     * <li><p>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values of this parameter are:</p>
      * <ul>
      * <li>1</li>
      * <li>2</li>
@@ -233,7 +230,7 @@ public class CreateDesktopsRequest extends TeaModel {
      * <li>6</li>
      * </ul>
      * </li>
-     * <li><p>If PeriodUnit is set to Year, valid values of this parameter are:</p>
+     * <li><p>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values of this parameter are:</p>
      * <ul>
      * <li>1</li>
      * <li>2</li>
@@ -251,7 +248,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The time unit for the subscription billing method. Valid values:</p>
+     * <p>The time unit of the subscription billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -284,7 +281,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public CreateDesktopsRequestPurchaseOptions purchaseOptions;
 
     /**
-     * <p>The ID of the Internet bandwidth throttling rule.</p>
+     * <p>The ID of the public network throttling rule.</p>
      * 
      * <strong>example:</strong>
      * <p>qos-52fqmg6kvyro7zu4l</p>
@@ -293,7 +290,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String qosRuleId;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the list of regions supported by WUYING Workspace.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by WUYING Workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -303,7 +300,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.</p>
+     * <p>The ID of the user for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.</p>
      * 
      * <strong>example:</strong>
      * <p>1828644634819902</p>
@@ -312,7 +309,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Long resellerOwnerUid;
 
     /**
-     * <p>The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, computing resources are provided by compute resource pool, and no computing fee order is generated. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.</p>
+     * <p>The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, and computing resources are provided by compute resource pool without generating computing fee orders. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.</p>
      * 
      * <strong>example:</strong>
      * <p>rp-xxx</p>
@@ -321,7 +318,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String reservePoolId;
 
     /**
-     * <p>The ID of the Wuying resource group.</p>
+     * <p>The ID of the WUYING Workspace resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-3mtuc28rx95lx****</p>
@@ -341,7 +338,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String savingPlanId;
 
     /**
-     * <p>The ID of the Wuying automatic snapshot policy.</p>
+     * <p>The ID of the automatic snapshot policy for WUYING Workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>sp-28mp6my0l6zow****</p>
@@ -352,10 +349,10 @@ public class CreateDesktopsRequest extends TeaModel {
     /**
      * <p>The billing method of the cloud desktop. Valid values:</p>
      * <ul>
-     * <li>prePaid: monthly subscription without a duration limit.</li>
+     * <li>prePaid: subscription.</li>
      * <li>postPaid: pay-as-you-go.</li>
-     * <li>monthPackage: monthly duration package.</li>
-     * <li>jvsAgentPackage: JVS agent duration package.</li>
+     * <li>monthPackage: monthly package.</li>
+     * <li>jvsAgentPackage: JVS agent package.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -389,9 +386,9 @@ public class CreateDesktopsRequest extends TeaModel {
     public String timerGroupId;
 
     /**
-     * <p>The assignment mode of the cloud desktop. Valid values:</p>
+     * <p>The assignment mode of the cloud desktop.</p>
      * <blockquote>
-     * <p>If EndUserId is not specified, the created cloud desktop is not assigned to any user.</p>
+     * <p>If <code>EndUserId</code> is not specified, the created cloud desktop is not assigned to any user.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -418,7 +415,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public String userName;
 
     /**
-     * <p>Specifies whether to enable cloud disk encryption. Valid values:</p>
+     * <p>Specifies whether to enable cloud disk encryption.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -427,7 +424,7 @@ public class CreateDesktopsRequest extends TeaModel {
     public Boolean volumeEncryptionEnabled;
 
     /**
-     * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation to obtain the key ID.</p>
+     * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</p>
@@ -831,10 +828,10 @@ public class CreateDesktopsRequest extends TeaModel {
         public String bundleId;
 
         /**
-         * <p>The name of the cloud desktop. The name must meet the following rules:</p>
+         * <p>The name of the cloud desktop. The name must meet the following requirements:</p>
          * <ul>
-         * <li>The name can be up to 64 characters in length.</li>
-         * <li>The name must start with a letter or a Chinese character, and cannot start with http:// or https://.</li>
+         * <li>The name cannot exceed 64 characters in length.</li>
+         * <li>The name must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>.</li>
          * <li>The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</li>
          * </ul>
          * 
@@ -851,17 +848,17 @@ public class CreateDesktopsRequest extends TeaModel {
         public java.util.List<String> endUserIds;
 
         /**
-         * <p>The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.</p>
-         * <p>The hostname must meet the following rules:</p>
+         * <p>Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.</p>
+         * <p>The hostname must meet the following requirements:</p>
          * <ul>
          * <li>The hostname must be 2 to 15 characters in length.</li>
          * <li>The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.</li>
          * </ul>
-         * <p>When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.</p>
+         * <p>When you create multiple cloud desktops, you can use the <code>name_prefix[begin_number,bits]name_suffix</code> format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.</p>
          * <ul>
-         * <li>name_prefix: the prefix of the hostname.</li>
-         * <li>[begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.</li>
-         * <li>name_suffix: the suffix of the hostname.</li>
+         * <li><code> name_prefix</code>: the prefix of the hostname.</li>
+         * <li><code> [begin_number,bits]</code>: the sequential number in the hostname. <code>begin_number</code> is the starting number. Valid values: 0 to 999999. Default value: 0. <code>bits</code> is the number of digits. Valid values: 1 to 6. Default value: 6.</li>
+         * <li><code>name_suffix</code>: the suffix of the hostname.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -871,7 +868,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String hostname;
 
         /**
-         * <p>Specifies whether to enable cloud disk encryption. Valid values:</p>
+         * <p>Specifies whether to enable cloud disk encryption.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -880,7 +877,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public Boolean volumeEncryptionEnabled;
 
         /**
-         * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation to obtain the key ID.</p>
+         * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</p>
@@ -953,10 +950,10 @@ public class CreateDesktopsRequest extends TeaModel {
 
     public static class CreateDesktopsRequestDesktopAttachment extends TeaModel {
         /**
-         * <p>The category of the data cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:</p>
+         * <p>The category of the data cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:</p>
          * <ul>
-         * <li>cloud_auto: standard SSD</li>
-         * <li>cloud_essd: ESSD cloud disk</li>
+         * <li>cloud_auto: standard SSD.</li>
+         * <li>cloud_essd: ESSD cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -966,7 +963,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String dataDiskCategory;
 
         /**
-         * <p>The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:</p>
+         * <p>The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:</p>
          * <ul>
          * <li>PL0</li>
          * <li>PL1</li>
@@ -979,7 +976,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String dataDiskPerLevel;
 
         /**
-         * <p>The capacity of the user disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.</p>
+         * <p>The size of the user disk. Valid values: 40 to 2040, in increments of 10 GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -988,7 +985,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public Integer dataDiskSize;
 
         /**
-         * <p>The language. Valid values:</p>
+         * <p>The default language. Valid values:</p>
          * <ul>
          * <li>zh-CN</li>
          * <li>zh-HK</li>
@@ -1003,7 +1000,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String defaultLanguage;
 
         /**
-         * <p>The specifications of the cloud desktop. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the IDs of supported cloud desktop specifications.</p>
+         * <p>The specifications of the cloud desktop. You can call the <a href="https://help.aliyun.com/document_detail/188882.html">DescribeDesktopTypes</a> operation to query the supported specification IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>eds.enterprise_office.8c16g</p>
@@ -1012,7 +1009,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String desktopType;
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>m-39ddhdb0ggzjx*****</p>
@@ -1021,10 +1018,10 @@ public class CreateDesktopsRequest extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The category of the system cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:</p>
+         * <p>The category of the system cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:</p>
          * <ul>
-         * <li>cloud_auto: standard SSD</li>
-         * <li>cloud_essd: ESSD cloud disk</li>
+         * <li>cloud_auto: standard SSD.</li>
+         * <li>cloud_essd: ESSD cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1034,7 +1031,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String systemDiskCategory;
 
         /**
-         * <p>The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:</p>
+         * <p>The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:</p>
          * <ul>
          * <li>PL0</li>
          * <li>PL1</li>
@@ -1047,7 +1044,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String systemDiskPerLevel;
 
         /**
-         * <p>The capacity of the system cloud disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.</p>
+         * <p>The size of the system cloud disk. Valid values: 40 to 2040, in increments of 10 GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -1136,7 +1133,7 @@ public class CreateDesktopsRequest extends TeaModel {
 
     public static class CreateDesktopsRequestDesktopNameModel extends TeaModel {
         /**
-         * <p>Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Default value: true.</p>
+         * <p>Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1170,9 +1167,9 @@ public class CreateDesktopsRequest extends TeaModel {
         public Boolean allowClientSetting;
 
         /**
-         * <p>The cron expression of the scheduled task.</p>
+         * <p>The cron expression of the scheduled node.</p>
          * <blockquote>
-         * <p>Notice: You must specify the time in UTC. For example, to specify 00:00:00 every day in UTC+8 (Beijing time), pass 0 0 16 ? * 1,2,3,4,5,6,7.</notice></p>
+         * <p>Notice: You must specify the time in UTC. For example, to schedule a node at 00:00:00 UTC+8 every day, specify 0 0 16 ? * 1,2,3,4,5,6,7.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1313,7 +1310,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String desktopId;
 
         /**
-         * <p>The plan selected when purchasing a monthly hourly package. Valid values: 120, 250, and 360.</p>
+         * <p>The package option selected when purchasing the monthly package. Valid values: 120, 250, and 360.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -1354,7 +1351,7 @@ public class CreateDesktopsRequest extends TeaModel {
 
     public static class CreateDesktopsRequestPurchaseOptions extends TeaModel {
         /**
-         * <p>The quota of the Wuying credit package.</p>
+         * <p>The quota of the WUYING Workspace credit package.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -1363,7 +1360,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public Integer creditPackageAmountSpec;
 
         /**
-         * <p>The duration of the Wuying credit package.</p>
+         * <p>The duration of the WUYING Workspace credit package.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1472,7 +1469,7 @@ public class CreateDesktopsRequest extends TeaModel {
 
     public static class CreateDesktopsRequestUserCommands extends TeaModel {
         /**
-         * <p>The content of the command.</p>
+         * <p>The command content.</p>
          * 
          * <strong>example:</strong>
          * <p>bmV3LWl0ZW0gZDpcdGVzdF91c2VyX2NvbW1hbmRzLnR4dCAtdHlwZSBm****</p>
@@ -1481,7 +1478,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String content;
 
         /**
-         * <p>The encoding method of the command content. Valid values:</p>
+         * <p>The encoding method of the command content.</p>
          * 
          * <strong>example:</strong>
          * <p>Base64</p>
@@ -1490,7 +1487,7 @@ public class CreateDesktopsRequest extends TeaModel {
         public String contentEncoding;
 
         /**
-         * <p>The language type of the command. Valid values:</p>
+         * <p>The language type of the command.</p>
          * 
          * <strong>example:</strong>
          * <p>RunPowerShellScript</p>

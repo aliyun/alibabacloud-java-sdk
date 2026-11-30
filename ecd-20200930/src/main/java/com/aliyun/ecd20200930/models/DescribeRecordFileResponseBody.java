@@ -62,7 +62,7 @@ public class DescribeRecordFileResponseBody extends TeaModel {
          * <p>The event details.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\n\t\&quot;messageInfo\&quot; : \&quot;mouse_move\&quot;,\n\t\&quot;messageType\&quot; : \&quot;UserInput\&quot;\n}\n&quot;</p>
+         * <p>{\n\t&quot;messageInfo&quot; : &quot;mouse_move&quot;,\n\t&quot;messageType&quot; : &quot;UserInput&quot;\n}\n&quot;</p>
          */
         @NameInMap("EventName")
         public String eventName;
