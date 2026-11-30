@@ -5,24 +5,16 @@ import com.aliyun.tea.*;
 
 public class ImageAsyncModerationRequest extends TeaModel {
     /**
-     * <p>The detection service supported by the enhanced image moderation feature. Valid values:</p>
+     * <p>The moderation services supported by Image Moderation Enhancement Edition. Valid values:</p>
      * <ul>
-     * <li><p>baselineCheck: common baseline moderation</p>
-     * </li>
-     * <li><p>baselineCheck_pro: common baseline moderation Professional Edition</p>
-     * </li>
-     * <li><p>baselineCheck_cb: common baseline moderation for services outside China</p>
-     * </li>
-     * <li><p>tonalityImprove: content administration moderation</p>
-     * </li>
-     * <li><p>aigcCheck: AIGC image moderation</p>
-     * </li>
-     * <li><p>profilePhotoCheck: profile picture moderation</p>
-     * </li>
-     * <li><p>advertisingCheck: ad material moderation</p>
-     * </li>
-     * <li><p>liveStreamCheck: video or live stream screenshot moderation</p>
-     * </li>
+     * <li>baselineCheck: General baseline check.</li>
+     * <li>baselineCheck_pro: General baseline check - Professional Edition.</li>
+     * <li>baselineCheck_cb: General baseline check - Overseas Edition.</li>
+     * <li>tonalityImprove: Content governance moderation.</li>
+     * <li>aigcCheck: AIGC image moderation.</li>
+     * <li>profilePhotoCheck: Profile photo moderation.</li>
+     * <li>advertisingCheck: Marketing material moderation.</li>
+     * <li>liveStreamCheck: Video or live stream snapshot moderation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,7 +24,7 @@ public class ImageAsyncModerationRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>A set of parameters related to the content to be moderated. The value must be a JSON string.</p>
+     * <p>The parameter set for the content moderation object in JSON character string format. When you specify imageUrl, the URL must be accessible from the Content Moderation backend via Direct Internet Access. Internal network URLs that require authentication, private links with access restrictions, or temporarily invalid URLs are not supported. Otherwise, a download error(imageUrl) fault is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;imageUrl&quot;:&quot;<a href="https://img.alicdn.com/tfs/TB1U4r9AeH2gK0jSZJnXXaT1FXa-2880-480.png%22,%22dataId%22:%22img123****%22%7D">https://img.alicdn.com/tfs/TB1U4r9AeH2gK0jSZJnXXaT1FXa-2880-480.png&quot;,&quot;dataId&quot;:&quot;img123****&quot;}</a></p>

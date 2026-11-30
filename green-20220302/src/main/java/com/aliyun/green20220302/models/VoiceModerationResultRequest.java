@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class VoiceModerationResultRequest extends TeaModel {
     /**
-     * <p>The moderation service type. Supported values include <code>nickname_detection</code> for user nickname moderation. Support for more types is planned.</p>
+     * <p>The type of the moderation service. Valid values:</p>
+     * <ul>
+     * <li>nickname_detection: User nickname.</li>
+     * <li>To be determined.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>nickname_detection</p>
@@ -14,11 +18,11 @@ public class VoiceModerationResultRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>Parameters that the gateway sends to the backend service.</p>
+     * <p>The description of the parameters that the gateway sends to the backend service in an API request.</p>
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/43988.html">ServiceParameter</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>暂无</p>
+     * <p>{&quot;taskId&quot;:&quot;AAAAA-BBBBB&quot;}</p>
      */
     @NameInMap("ServiceParameters")
     public String serviceParameters;

@@ -11,7 +11,7 @@ public class ManualModerationResultRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>\&quot;taskId\&quot;:\&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\&quot;</p>
+     * <p>&quot;taskId&quot;:&quot;m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3&quot;</p>
      */
     @NameInMap("ServiceParameters")
     public String serviceParameters;

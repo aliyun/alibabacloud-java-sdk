@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageModerationResultRequest extends TeaModel {
     /**
-     * <p>The \<code>ReqId\\</code> returned by the asynchronous Image Moderation Pro API.</p>
+     * <p>The Data.ReqId field returned by the ImageAsyncModeration operation. This field is used to query the results of the asynchronous image moderation task.</p>
      * 
      * <strong>example:</strong>
      * <p>B0963D30-BAB4-562F-9ED0-7A23AEC51C7C</p>

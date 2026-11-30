@@ -17,7 +17,7 @@ public class VideoModerationCancelRequest extends TeaModel {
      * <p>The TaskId of the task to cancel.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;taskId\&quot;:\&quot;vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\&quot;}</p>
+     * <p>{&quot;taskId&quot;:&quot;vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT&quot;}</p>
      */
     @NameInMap("ServiceParameters")
     public String serviceParameters;

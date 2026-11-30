@@ -5,12 +5,15 @@ import com.aliyun.tea.*;
 
 public class MultiModalGuardRequest extends TeaModel {
     /**
-     * <p>The type of the moderation service. Valid values:</p>
+     * <p>The moderation service category. Valid values:</p>
      * <ul>
-     * <li><p>query_security_check: AI input content moderation.</p>
-     * </li>
-     * <li><p>response_security_check: AI-generated content moderation.</p>
-     * </li>
+     * <li>query_security_check_pro: Pro edition of AI input content security detection.</li>
+     * <li>response_security_check_pro: Pro edition of AI-generated content security detection.</li>
+     * <li>img_query_security_check: AIGC input image security detection.</li>
+     * <li>img_response_security_check: AIGC output image security detection.</li>
+     * <li>text_img_mix_guard: Multimodal (text and image) security detection.</li>
+     * <li>file_security_sync_check: AIGC input or output file security detection.</li>
+     * <li>text_file_sec_sync_check: Multimodal (text and file) real-time security detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,21 +23,21 @@ public class MultiModalGuardRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>The set of parameters required for the moderation service. The value must be a JSON string.</p>
+     * <p>The parameter set required for the moderation service, in JSON string format. The input parameter for text content is content (String), the input parameter for image content is imageUrls (JSONArray), and the input parameter for file content is fileUrls (JSONArray).</p>
      * 
      * <strong>example:</strong>
      * <ul>
-     * <li><p>文本：
+     * <li><p>Text:
      * {
      * &quot;content&quot;: &quot;test&quot;
      * }</p>
      * </li>
-     * <li><p>图片：
+     * <li><p>Image:
      * {
      * &quot;imageUrls&quot;: [&quot;<a href="https://example.com/image.png%22%5D">https://example.com/image.png&quot;]</a>
      * }</p>
      * </li>
-     * <li><p>文件：
+     * <li><p>File:
      * {
      * &quot;fileUrls&quot;: [&quot;<a href="https://example.com/file.pdf%22%5D">https://example.com/file.pdf&quot;]</a>
      * }</p>

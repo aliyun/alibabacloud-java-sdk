@@ -76,7 +76,7 @@ public class MultiModalAgentSSEResponseBody extends TeaModel {
 
     public static class MultiModalAgentSSEResponseBodyDataUsage extends TeaModel {
         /**
-         * <p>The number of credits consumed.</p>
+         * <p>The consumed credits.</p>
          * 
          * <strong>example:</strong>
          * <p>1.23</p>
@@ -101,7 +101,7 @@ public class MultiModalAgentSSEResponseBody extends TeaModel {
 
     public static class MultiModalAgentSSEResponseBodyData extends TeaModel {
         /**
-         * <p>The timestamp when the session was created.</p>
+         * <p>The timestamp when the session is created.</p>
          * 
          * <strong>example:</strong>
          * <p>1783328536</p>
@@ -110,7 +110,7 @@ public class MultiModalAgentSSEResponseBody extends TeaModel {
         public Long created;
 
         /**
-         * <p>The value of DataId passed in the API request. This field is not returned if DataId is not specified in the request.</p>
+         * <p>The value of dataId passed in the API request. If no value is passed in the request, this field is not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>dataId-XXX</p>
@@ -119,7 +119,7 @@ public class MultiModalAgentSSEResponseBody extends TeaModel {
         public String dataId;
 
         /**
-         * <p>For streaming output, this value is null during generation. When generation ends, the value is stop if the generation stopped due to a stop token.</p>
+         * <p>If streaming output is used, the value is null during generation. If the generation ends because of a stop token, the value is stop.</p>
          * 
          * <strong>example:</strong>
          * <p>stop</p>
@@ -131,13 +131,13 @@ public class MultiModalAgentSSEResponseBody extends TeaModel {
          * <p>The output result.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;Violation, reason XX&quot;</p>
+         * <p>&quot;Violation, reason: XX&quot;</p>
          */
         @NameInMap("Output")
         public String output;
 
         /**
-         * <p>The credits usage information.</p>
+         * <p>The credits usage.</p>
          */
         @NameInMap("Usage")
         public MultiModalAgentSSEResponseBodyDataUsage usage;

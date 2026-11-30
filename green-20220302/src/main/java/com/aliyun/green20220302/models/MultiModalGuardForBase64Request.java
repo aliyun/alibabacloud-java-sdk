@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MultiModalGuardForBase64Request extends TeaModel {
     /**
-     * <p>The base64-encoded string of the document.</p>
+     * <p>The Base64-encoded document string.</p>
      * 
      * <strong>example:</strong>
      * <p>{base64}</p>
@@ -14,7 +14,7 @@ public class MultiModalGuardForBase64Request extends TeaModel {
     public String fileBase64Str;
 
     /**
-     * <p>The base64-encoded string of the image.</p>
+     * <p>The Base64-encoded image string.</p>
      * 
      * <strong>example:</strong>
      * <p>{base64}</p>

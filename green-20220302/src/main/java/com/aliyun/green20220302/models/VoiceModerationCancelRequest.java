@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VoiceModerationCancelRequest extends TeaModel {
     /**
-     * <p>The type of moderation service. Valid values include \<code>nickname_detection\\</code> for user nicknames. Other values are to be determined.</p>
+     * <p>The type of moderation service. Valid values include `nickname_detection` for user nicknames. Other values are to be determined.</p>
      * 
      * <strong>example:</strong>
      * <p>nickname_detection</p>

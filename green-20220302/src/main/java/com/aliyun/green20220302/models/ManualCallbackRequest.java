@@ -35,7 +35,7 @@ public class ManualCallbackRequest extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Result\&quot;: [{\&quot;Confidence\&quot;: 100.0, \&quot;CustomizedHit\&quot;: [{\&quot;KeyWords\&quot;: u\&quot;\u4fdd\u969c,\u6700\u5927,\u9ad8\u7ea7\&quot;, \&quot;LibName\&quot;: u\&quot;\u4f18\u8def\u654f\u611f\u8bcd\&quot;}], \&quot;Label\&quot;: \&quot;customized\&quot;}]}</p>
+     * <p>{&quot;Result&quot;: [{&quot;Confidence&quot;: 100.0, &quot;CustomizedHit&quot;: [{&quot;KeyWords&quot;: u&quot;\u4fdd\u969c,\u6700\u5927,\u9ad8\u7ea7&quot;, &quot;LibName&quot;: u&quot;\u4f18\u8def\u654f\u611f\u8bcd&quot;}], &quot;Label&quot;: &quot;customized&quot;}]}</p>
      */
     @NameInMap("Data")
     public String data;
@@ -50,7 +50,7 @@ public class ManualCallbackRequest extends TeaModel {
     public String msg;
 
     /**
-     * <p>The ID of the platform request. This ID is used to troubleshoot issues.</p>
+     * <p>The platform request ID used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>B0963D30-BAB4-562F-9ED0-7A23AEC51C7C</p>

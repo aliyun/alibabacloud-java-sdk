@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFileModerationResultRequest extends TeaModel {
     /**
-     * <p>The services supported by the enhanced file moderation edition.</p>
+     * <p>The services supported by the enhanced file moderation.</p>
      * 
      * <strong>example:</strong>
      * <p>document_detection</p>
@@ -14,13 +14,13 @@ public class DescribeFileModerationResultRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>The parameter set required by the moderation service, in JSON character string format.</p>
+     * <p>The set of parameters required by the moderation service, in JSON character string format.</p>
      * <ul>
-     * <li>taskId: Required. The URL of the object to be moderated. Make sure that the URL is accessible via public network access.</li>
+     * <li>taskId: Required. The URL of the object to be moderated. Ensure that the URL is accessible via public network access.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;taskId\&quot;:\&quot;vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v\&quot;}</p>
+     * <p>{&quot;taskId&quot;:&quot;vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v&quot;}</p>
      */
     @NameInMap("ServiceParameters")
     public String serviceParameters;

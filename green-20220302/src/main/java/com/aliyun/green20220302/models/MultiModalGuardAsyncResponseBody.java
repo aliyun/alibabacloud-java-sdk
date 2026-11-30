@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MultiModalGuardAsyncResponseBody extends TeaModel {
     /**
-     * <p>The response code. A value of 200 indicates that the request was successful.</p>
+     * <p>The response code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class MultiModalGuardAsyncResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -85,7 +85,7 @@ public class MultiModalGuardAsyncResponseBody extends TeaModel {
         public String dataId;
 
         /**
-         * <p>The ID of the asynchronous task.</p>
+         * <p>The task ID, which identifies the asynchronous task.</p>
          * 
          * <strong>example:</strong>
          * <p>au_f_xxxxx</p>

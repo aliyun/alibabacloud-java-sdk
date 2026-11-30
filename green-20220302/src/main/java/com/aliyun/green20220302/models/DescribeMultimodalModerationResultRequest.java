@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeMultimodalModerationResultRequest extends TeaModel {
     /**
-     * <p>The ReqId field returned by the asynchronous moderation API.</p>
+     * <p>The Data.ReqId field returned by the MultimodalAsyncModeration operation. This parameter is required. If you do not specify this parameter, the operation returns an HTTP 400 error with the message &quot;parameter is null(reqId)&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAA-BBBBB-AIXI-1314-CCCCC</p>
