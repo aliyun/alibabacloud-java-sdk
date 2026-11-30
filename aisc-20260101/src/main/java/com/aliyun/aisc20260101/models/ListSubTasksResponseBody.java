@@ -56,7 +56,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dispatched</p>
@@ -83,7 +83,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -132,7 +132,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>strategyId=1001</p>
@@ -159,7 +159,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -208,7 +208,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp check task created, detector not implemented yet</p>
@@ -235,7 +235,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -284,7 +284,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>memory check task created, detector not implemented yet</p>
@@ -311,7 +311,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -360,7 +360,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>session check task created, detector not implemented yet</p>
@@ -387,7 +387,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -436,7 +436,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dispatched</p>
@@ -463,7 +463,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -512,7 +512,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan extends TeaModel {
         /**
-         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the ID of the delivered policy.</p>
+         * <p>The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.</p>
          * 
          * <strong>example:</strong>
          * <p>submitted</p>
@@ -539,7 +539,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the policy corresponding to the check item. This field is used only by health check items.</p>
+         * <p>The policy ID corresponding to the check item. This field is used only by the health check item.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -600,7 +600,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck healthCheck;
 
         /**
-         * <p>The result of the MCP check item. If the detector is not connected, the result defaults to success.</p>
+         * <p>The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.</p>
          */
         @NameInMap("McpCheck")
         public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck mcpCheck;
@@ -1191,7 +1191,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The type of the check result. Valid values:</p>
+         * <p>The result type of the check. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risk.</li>
          * <li><strong>1</strong>: Risk detected.</li>
@@ -1236,14 +1236,66 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult extends TeaModel {
         /**
+         * <p>The temporary download URL for the English report of the Skill package.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://skill-">https://skill-</a>****</p>
+         */
+        @NameInMap("EnReportUrl")
+        public String enReportUrl;
+
+        /**
+         * <p>The English risk name of the Skill package.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Medium-Risk Skill</p>
+         */
+        @NameInMap("EnRiskName")
+        public String enRiskName;
+
+        /**
          * <p>The file check risk information.</p>
          */
         @NameInMap("RiskInfo")
         public java.util.List<ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo> riskInfo;
 
+        /**
+         * <p>The check score of the Skill package.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>95</p>
+         */
+        @NameInMap("Score")
+        public Integer score;
+
+        /**
+         * <p>The temporary download URL for the Chinese report of the Skill package.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://skill-">https://skill-</a>****</p>
+         */
+        @NameInMap("ZhReportUrl")
+        public String zhReportUrl;
+
         public static ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult build(java.util.Map<String, ?> map) throws Exception {
             ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult self = new ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult();
             return TeaModel.build(map, self);
+        }
+
+        public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult setEnReportUrl(String enReportUrl) {
+            this.enReportUrl = enReportUrl;
+            return this;
+        }
+        public String getEnReportUrl() {
+            return this.enReportUrl;
+        }
+
+        public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult setEnRiskName(String enRiskName) {
+            this.enRiskName = enRiskName;
+            return this;
+        }
+        public String getEnRiskName() {
+            return this.enRiskName;
         }
 
         public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult setRiskInfo(java.util.List<ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo> riskInfo) {
@@ -1254,11 +1306,27 @@ public class ListSubTasksResponseBody extends TeaModel {
             return this.riskInfo;
         }
 
+        public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult setScore(Integer score) {
+            this.score = score;
+            return this;
+        }
+        public Integer getScore() {
+            return this.score;
+        }
+
+        public ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult setZhReportUrl(String zhReportUrl) {
+            this.zhReportUrl = zhReportUrl;
+            return this;
+        }
+        public String getZhReportUrl() {
+            return this.zhReportUrl;
+        }
+
     }
 
     public static class ListSubTasksResponseBodyDataTaskResultMessage extends TeaModel {
         /**
-         * <p>The check results of the comprehensive health check task, which provides the status and description for each check item.</p>
+         * <p>The check result of the full check task, which provides the status and description for each check item.</p>
          */
         @NameInMap("FullCheckResult")
         public ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult fullCheckResult;
@@ -1294,7 +1362,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyData extends TeaModel {
         /**
-         * <p>The display name of the agent. It is parsed from the application information based on the target of the subtask. This field is empty if the application record is missing.</p>
+         * <p>The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-01</p>
@@ -1312,7 +1380,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public String fileHash;
 
         /**
-         * <p>The millisecond-level timestamp when the subtask finishes execution. This field is empty if the subtask has not finished.</p>
+         * <p>The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.</p>
          * 
          * <strong>example:</strong>
          * <p>1764036120000</p>
@@ -1321,7 +1389,7 @@ public class ListSubTasksResponseBody extends TeaModel {
         public Long gmtTaskFinished;
 
         /**
-         * <p>The millisecond-level timestamp when the subtask starts execution. This field is empty if the subtask has not started.</p>
+         * <p>The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.</p>
          * 
          * <strong>example:</strong>
          * <p>1764036000000</p>
@@ -1435,7 +1503,7 @@ public class ListSubTasksResponseBody extends TeaModel {
 
     public static class ListSubTasksResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of entries displayed on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
