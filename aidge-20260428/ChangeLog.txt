@@ -1,3 +1,7 @@
+2026-11-30 Version: 6.1.1
+- Update API VideoGeneration: add request parameters Input.OrbitProfile.
+
+
 2026-11-25 Version: 6.1.0
 - Support API GeneralImageGeneration.
 

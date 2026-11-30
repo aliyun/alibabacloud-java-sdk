@@ -12,7 +12,7 @@ public class VideoGenerationShrinkRequest extends TeaModel {
     public String inputShrink;
 
     /**
-     * <p>The intent parameters. Currently unavailable.</p>
+     * <p>The intent parameters. This parameter is currently unavailable.</p>
      */
     @NameInMap("Intent")
     public String intentShrink;

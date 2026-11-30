@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class GeneralImageGenerationRequest extends TeaModel {
     /**
-     * <p>The task type. Select the generation method.<br>text_to_image: Generate images using only text descriptions.<br>image_to_image: Generate or edit images based on existing images.</p>
+     * <p>The task type. Select the generation method. Valid values:   </p>
+     * <ul>
+     * <li>text_to_image: Generates an image using only text descriptions.   </li>
+     * <li>image_to_image: Generates or edits an image based on an existing image.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +19,7 @@ public class GeneralImageGenerationRequest extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer visual effects and supports more reference images.</p>
+     * <p>The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,35 +38,29 @@ public class GeneralImageGenerationRequest extends TeaModel {
     public Integer n;
 
     /**
-     * <p>The specific operation for image generation or editing. Only one operation can be selected. Valid values:<br>[general] scenario</p>
+     * <p>The specific operation for image generation or editing. Only one operation can be selected. Valid values:</p>
      * <ul>
-     * <li><p>general_generate (General generation)</p>
-     * </li>
-     * <li><p>outpaint (AI outpainting)</p>
-     * </li>
+     * <li>For the general scenario:<ul>
+     * <li>general_generate: General generation.</li>
+     * <li>outpaint: AI outpainting.</li>
      * </ul>
-     * <p>[product_ecommerce] scenario</p>
-     * <ul>
-     * <li><p>scene_generate (Scene image generation)</p>
      * </li>
-     * <li><p>product_replace (Product replacement)</p>
-     * </li>
+     * <li>For the product_ecommerce scenario:<ul>
+     * <li>scene_generate: Scene image generation.</li>
+     * <li>product_replace: Product replacement.</li>
      * </ul>
-     * <p>[cloth_ecommerce] scenario</p>
-     * <ul>
-     * <li>model_generate (Model image generation)</li>
+     * </li>
+     * <li>For the cloth_ecommerce scenario:<ul>
+     * <li>model_generate: Model image generation.</li>
      * </ul>
-     * <p>[product_ecommerce] scenario &amp; [cloth_ecommerce] scenario</p>
-     * <ul>
-     * <li><p>detail_generate (Detail image generation)</p>
      * </li>
-     * <li><p>selling_point_generate (Selling point image generation)</p>
-     * </li>
-     * <li><p>scene_variation (Scene variation)</p>
-     * </li>
-     * <li><p>subject_extract (Subject extraction)</p>
-     * </li>
-     * <li><p>recolor (Recolor)</p>
+     * <li>For both the product_ecommerce and cloth_ecommerce scenarios:<ul>
+     * <li>detail_generate: Detail image generation.</li>
+     * <li>selling_point_generate: Selling point image generation.</li>
+     * <li>scene_variation: Scene variation.</li>
+     * <li>subject_extract: Subject extraction.</li>
+     * <li>recolor: Recolor.</li>
+     * </ul>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -84,7 +82,7 @@ public class GeneralImageGenerationRequest extends TeaModel {
     public String prompt;
 
     /**
-     * <p>Specifies whether automatic optimization is enabled for the entered prompt. When the optimization is enabled, it completes image details to make the generated effect closer to the description. Default value: true.</p>
+     * <p>Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -102,8 +100,8 @@ public class GeneralImageGenerationRequest extends TeaModel {
     public String ratio;
 
     /**
-     * <p>The URLs of the reference images. Enter publicly accessible links.
-     * Used only for image-to-image generation. Not supported for text-to-image generation.
+     * <p>The URLs of the reference images. Enter publicly accessible URLs.
+     * This parameter is used only when generating images from images. It is not supported for generating images from text.
      * The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.</p>
      * 
      * <strong>example:</strong>
@@ -122,12 +120,14 @@ public class GeneralImageGenerationRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scenario. Valid values: general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.</p>
+     * <p>The scenario. Valid values:</p>
      * <ul>
-     * <li><p>If the task type is text_to_image, only general is supported.</p>
-     * </li>
-     * <li><p>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</p>
-     * </li>
+     * <li>general: General scenario.</li>
+     * <li>product_ecommerce: General product scenario.</li>
+     * <li>cloth_ecommerce: Apparel and accessories scenario.
+     * Only one scenario can be selected.</li>
+     * <li>If the task type is text_to_image, only general is supported.</li>
+     * <li>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VideoGenerationResponseBody extends TeaModel {
     /**
-     * <p>The response code. This parameter is not returned for successful calls. A value of success indicates a successful call, and a value of failed indicates a failed call.</p>
+     * <p>The response code. A value of success indicates that the call is successful, and a value of failed indicates that the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -20,7 +20,7 @@ public class VideoGenerationResponseBody extends TeaModel {
     public VideoGenerationResponseBodyData data;
 
     /**
-     * <p>The return message. This parameter is not returned for successful calls. An error message is returned when the call fails.</p>
+     * <p>The returned message. An error message is returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -102,7 +102,7 @@ public class VideoGenerationResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The metering and usage information.</p>
+         * <p>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ProcessedVideoDurationSeconds&quot;:10}</p>

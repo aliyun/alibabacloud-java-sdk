@@ -1572,22 +1572,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h1>Product introduction</h1>
-     * <p>Generates e-commerce-ready image assets based on AI foundation models. A single prompt or a prompt combined with reference images can produce materials covering general, product, and apparel scenarios. Supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. Preserves the color, material, pattern, and text of the product during generation, and extends a single image into a complete set of ready-to-list advertising materials.</p>
+     * <p>General image generation is an image generation API based on AI foundation models. A single prompt or a prompt with reference images can produce e-commerce-ready image assets. It covers three scenarios: general, product, and apparel and accessories. It supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. During generation, the color, material, pattern, and text of the product remain unchanged. A single image can be expanded into a complete set of ready-to-list advertising materials.</p>
      * <h1>Scenarios</h1>
      * <ul>
-     * <li><p><strong>General scenario display</strong>: Generate images from scratch using only a prompt, or provide a reference image to retain its composition and atmosphere. Extend an existing single image outward or resize it to the required aspect ratio to quickly obtain usable visuals even when materials are insufficient or unavailable.</p>
+     * <li><p><strong>General scenario display</strong>: Enter only a prompt to generate an image from scratch, or provide a reference image to retain its composition and atmosphere. An existing single image can also be extended outwards or resized to the required aspect ratio, allowing you to quickly obtain usable images when materials are unavailable or insufficient.</p>
      * </li>
-     * <li><p><strong>Product scenario display</strong>: Place products naturally into real-world usage scenarios such as indoor, outdoor, or handheld settings. Change scenes, replace products in the image, and zoom in to showcase materials and details. This allows a single product to have multiple sets of usable visuals without separate shooting and designing for each scene.</p>
+     * <li><p><strong>Product scenario display</strong>: Naturally place products in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and designing for each scene.</p>
      * </li>
-     * <li><p><strong>Apparel scenario display</strong>: Dress real human models with clothing and accessories. Change models, poses, and scenes, zoom in on fabric stitching, extract single-item white background images, and batch recolor based on color cards. Generate on-body images, detail images, and multi-color materials for a single style without scheduling photoshoots or reshooting for each color.</p>
+     * <li><p><strong>Apparel scenario display</strong>: Put clothing and accessories on real human models. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without the need for booking photoshoots and reshooting for each color.</p>
      * </li>
-     * <li><p><strong>Multi-platform product image production</strong>: Input product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page illustrations. This saves the time spent on designing and revising images one by one.</p>
+     * <li><p><strong>Multi-platform product image production</strong>: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This saves the time spent on designing and revising images one by one.</p>
      * </li>
-     * <li><p><strong>Holiday marketing and cross-market localization</strong>: Generate corresponding campaign main images and banners according to different countries, languages, holidays, and brand guidelines. Adjust visual elements, copy placement, and local aesthetics to suit the market. This helps cross-border sellers and brands cover multiple markets with the same set of products.</p>
+     * <li><p><strong>Holiday marketing and cross-market localization</strong>: Generate corresponding campaign main images and banners based on different countries, languages, holidays, and brand guidelines. Visual elements, copy placement, and local aesthetics are adjusted according to the market, helping cross-border sellers and brands cover multiple markets with the same set of products.</p>
      * </li>
      * </ul>
      * <h1>Features</h1>
-     * <p>General image generation targets e-commerce product image production and covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. A single prompt combined with a reference image can produce product images ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For details, visit the <a href="https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase">Aidge E-commerce Operations Assistant</a> to experience it.</p>
+     * <p>General image generation is designed for e-commerce product image production. It covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. With a single prompt and a reference image, you can produce product images that are ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For more information, go to the <a href="https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase">Aidge E-commerce Operations Assistant</a> to try it out.</p>
      * <table>
      * <thead>
      * <tr>
@@ -1600,35 +1600,35 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tbody><tr>
      * <td><strong>General generation</strong></td>
      * <td>General scenario</td>
-     * <td>Enter a prompt and provide a reference image to generate a new visual based on the reference image.</td>
+     * <td>Enter a prompt and provide a reference image to generate a new image based on the reference image.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Plus mode supports 1 to 9 input images.</td>
-     * <td></td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Lite mode supports 1 to 3 input images.</td>
+     * <td>The plus mode supports 1 to 9 input images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Supports user-uploaded prompts and image generation.</td>
-     * <td>Zero-barrier image creation: Generate usable visuals with a single prompt without relying on real-life photography.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Close to expectations: Retain the composition, atmosphere, and layout of the reference image to reduce trial and error and regeneration.</td>
+     * <td>The lite mode supports 1 to 3 input images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Batch creativity: Quickly generate multiple versions with the same prompt for easy selection and advertising testing.</td>
+     * <td>Users can upload their own prompts and generate images.</td>
+     * <td>Zero-barrier image generation: No real-world shooting is required. A single prompt can generate a usable image.</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Close to expectations: Retains the composition, atmosphere, and layout of the reference image, reducing trial and error and regeneration.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Batch creativity: Quickly generate multiple versions with the same prompt for easy image selection and advertising testing.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1636,17 +1636,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>AI outpainting</strong></td>
      * <td>General scenario</td>
-     * <td>Provide the original image to extend and complete the content outward, and obtain a larger, complete image.</td>
-     * <td>Flexible image sizing: Supports aspect ratios and custom sizes (such as 1920×1440). Adapts a single image for main images, detail pages, and off-site advertising without re-layout.</td>
+     * <td>Pass in the original image to extend and complete the content outwards, resulting in a larger, complete image.</td>
+     * <td>Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). A single image can be adapted for main images, detail pages, and off-site advertising without re-layout.</td>
      * </tr>
      * <tr>
-     * <td>Unchanged details: Text, portraits, and overall style remain unchanged. Reuse historical materials directly without reshooting or retouching.</td>
+     * <td>Details remain unchanged: Text, portraits, and overall style remain unchanged. Historical materials can be reused directly without reshooting or retouching.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reasonable element layout: Intelligently rearranges based on text-image relationships rather than mechanically extending the image, and automatically leaves safe margins so that adding titles later does not cause cropping.</td>
+     * <td>Reasonable element layout: Instead of mechanically expanding the image, it intelligently rearranges elements based on the relationship between text and images, automatically leaving safe margins so that adding titles later will not cause cropping.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1654,11 +1654,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Scene image generation</strong></td>
      * <td>General product scenario</td>
-     * <td>Provide a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment.</td>
-     * <td>Quick scene creation: Place a product from a white background image into real environments such as living rooms, kitchens, or outdoors to enhance the expressiveness of detail pages.</td>
+     * <td>Pass in a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment.</td>
+     * <td>Quick scene creation: A single white-background image can place the product in real environments such as living rooms, kitchens, or outdoors, enhancing the expressiveness of detail pages.</td>
      * </tr>
      * <tr>
-     * <td>No set construction for real-life photography: Save costs on set construction, props, and photography. Generate scene images for new products on the same day.</td>
+     * <td>No set construction for shooting: Saves the cost of set construction, props, and photography. Scene images for new products can be produced on the same day.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1672,17 +1672,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Model image generation</strong></td>
      * <td>Apparel scenario</td>
-     * <td>Provide clothing or accessory images and a model reference image to generate real human wearing effects.</td>
-     * <td>No real-life commercial photography: Generate real human wearing effects from a single apparel image, reducing costs for hiring models, photography, and reshooting.</td>
+     * <td>Pass in an apparel/accessory image and a model reference image to generate a real-person try-on display effect.</td>
+     * <td>No real-person commercial shooting: Generates a real-person try-on effect from a single apparel image, reducing the cost of booking models, photography, and reshooting.</td>
      * </tr>
      * <tr>
-     * <td>Intuitive on-body effects: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.</td>
+     * <td>Intuitive try-on effect: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Quick model change: Generate different models, poses, and scenes for the same piece of clothing to batch produce materials.</td>
+     * <td>Quick model change: The same piece of clothing can be displayed on different models, in different poses, and in different scenes, allowing batch material production.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1690,29 +1690,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Detail image generation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image to focus on and zoom in on local structures, and obtain detail images that showcase materials and craftsmanship.</td>
+     * <td>General product: Pass in a product image to focus on and zoom in on local structures, obtaining a detail image that showcases materials and craftsmanship.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image to zoom in on fabrics, stitching, and fasteners, and obtain close-up images that reflect texture and craftsmanship.</td>
-     * <td>Supplement detail pages with detail images and material close-ups, enhancing both product craftsmanship and apparel texture.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Zoom in on details: Directly generate close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.</td>
-     * <td></td>
+     * <td>Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining a close-up image that reflects texture and craftsmanship.</td>
+     * <td>Completes detail images and material close-ups for detail pages, enhancing both product craftsmanship and apparel texture.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Complete detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.</td>
+     * <td>Zoom in on details: Directly generates close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reduce expectation gap: Clearly see materials and craftsmanship in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel.</td>
+     * <td>Completes detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Reduces expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1720,12 +1720,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Selling point image generation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, and obtain an e-commerce selling point image with a complete design sense.</td>
+     * <td>General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image and a reference layout to generate title selling points around styling and usage scenarios, and obtain an apparel selling point display image.</td>
-     * <td>Single image with selling points: Generate titles, selling points, and layouts at once, ready for direct use in main images, detail pages, and information flow materials.</td>
+     * <td>Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image.</td>
+     * <td>One image carries selling points: Titles, selling points, and layouts are generated at once, ready for direct use in main images, detail pages, and information flow materials.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -1736,7 +1736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Speed up new product launches: Generate selling point images from a single product image or flat-lay image, saving time on design and copywriting scheduling.</td>
+     * <td>Speeds up new product launches: A single product image or flat-lay image can generate a selling point image, saving design and copywriting scheduling time.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1744,23 +1744,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Product replacement</strong></td>
      * <td>General product scenario</td>
-     * <td>General product: Provide a base image and a new product image to replace the original object in the image, and obtain a scene image where the environment and lighting remain unchanged but the product is replaced.</td>
+     * <td>General product: Pass in a background image and a new product image to replace the original object in the image, obtaining a scene image where the environment and lighting remain unchanged but the product is replaced.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a styling base image and clothing or accessory images to replace single items, and obtain a style-change display image in the same scene.</td>
-     * <td>Direct scene reuse: Retain lighting, props, and composition, only changing the main product or styling item.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Batch style change: Share a single high-quality base image across a batch of SKUs, avoiding scene-by-scene shooting for each style.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a styling background image and an apparel/accessory image to replace a single item, obtaining a style-change display image in the same scene.</td>
+     * <td>Direct scene reuse: Lighting, props, and composition are all retained, only the main product or styling item is replaced.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Natural blending: Place according to the product\&quot;s own shape and size, without ghosting or discordant lighting.</td>
+     * <td>Batch style change: A batch of SKUs share a single high-quality background image, eliminating the need for set construction and shooting for each style.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Natural blending: Placed according to the product\&quot;s own shape and size, with no ghosting or discordant lighting.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1768,23 +1768,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Scene variation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a single scene image to batch derive versions with different environments and angles, and obtain a set of multi-scene materials.</td>
+     * <td>General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a model styling image to generate versions with different scenes and poses, and obtain a set of apparel display images.</td>
-     * <td>Multiple scenes at once: Derive multiple sets of environments and matches from the same subject, preparing main images, detail pages, and ad placements at once.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Differentiated distribution: Generate different versions for multiple channels and stores to reduce the risk of duplicate materials.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images.</td>
+     * <td>Multiple scenes at once: Derives multiple sets of environments and matches from the same subject, preparing materials for main images, detail pages, and ad placements at once.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Stable subject: The product does not deform or change color, and the multiple generated images still represent the same item.</td>
+     * <td>Differentiated distribution: Generates different versions for multiple channels and stores, reducing the risk of duplicate materials.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Stable subject: The product does not deform or change color. The multiple generated images still represent the same product.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1792,23 +1792,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Subject extraction</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image with a background to extract the subject and place it on a white background, and obtain a clean white-background main image.</td>
+     * <td>General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a model image to extract all clothing and shoes or accessories on the body, and obtain a pure white-background flat-lay display image.</td>
-     * <td>One-click white background image: Directly convert an image with a background into a white-background main image, meeting platform listing specifications.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Split one image into multiple products: Extract tops, bottoms, and shoes or accessories from a model image, avoiding flat-lay shooting for each item.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a model image to extract all clothing and shoes/accessories on the body, obtaining a pure white-background flat-lay display image.</td>
+     * <td>One-click white-background image: Directly converts an image with a background into a white-background main image, meeting platform listing specifications.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reusable subject: The extracted product has clean edges and can continue to be used for other scene images and selling point images.</td>
+     * <td>One image splits into multiple products: Splits a model image into top, bottom, and shoe/accessory single-item images, eliminating the need for flat-lay shooting of each item.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Reusable subject: The extracted product has clean edges and can be continued to be used for other scene images and selling point images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1816,12 +1816,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Recolor</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image and a reference color image to change only the surface color, and obtain multi-color product images of the same style.</td>
+     * <td>General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image and a reference color to replace the fabric color, and obtain a color-changed version that retains the pattern and details.</td>
-     * <td>Multiple colors from one image: Batch generate based on color cards or reference colors, avoiding color-by-color shooting for multiple SKUs and color schemes.</td>
+     * <td>Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details.</td>
+     * <td>One image generates multiple colors: Batch generates based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -1832,7 +1832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Texture preserved: Change only the color, keeping the material, texture, lighting, logo, and stitching intact.</td>
+     * <td>Texture is not lost: Only the color is changed. Materials, textures, lighting, logos, and stitching remain the same.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -1843,7 +1843,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <thead>
      * <tr>
      * <th><strong>Feature</strong></th>
-     * <th>Scenario</th>
+     * <th><strong>Scenario</strong></th>
      * <th><strong>Short product description</strong></th>
      * <th><strong>Original user prompt</strong></th>
      * <th><strong>Original image</strong></th>
@@ -1860,17 +1860,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <ul>
-     * <li><p>Product: A pair of cream white low-top retro casual sneakers, featuring a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Show fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.</p>
+     * <li><p>Product: A pair of cream white low-top retro casual sneakers, with a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Presents fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.</p>
      * </li>
-     * <li><p>Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter front angle, fully exposing the toe, side logo, and sole. The other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.</p>
+     * <li><p>Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter side-front angle, fully exposing the toe, outer logo, and sole; the other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.</p>
      * </li>
      * <li><p>Photography and lighting: 85mm lens perspective, large softbox lighting from the upper left, slight fill light on the right, and soft contour light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.</p>
      * </li>
-     * <li><p>Restrictions: No people, no ad copy, no prices, no watermarks. Avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png" alt="image.png"> |
-     * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings. Keep the product, people, and existing text unchanged, do not add irrelevant objects, leave no splicing traces, and leave blank space around the edges for adding titles. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png" alt="EV0035-1.png"> |
-     * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Place it on a coffee table in a light-colored living room to show what the product looks like in the scene. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png" alt="image.png"> |
-     * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Show an adult model naturally wearing the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright, simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matching items simple, and do not change the color, texture, and decorations of the original product. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png" alt="image.png"> |
-     * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Zoom in on the texture of the handle and the surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as it is. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png" alt="image.png">
+     * <li><p>Restrictions: No people, no ad copy, no prices, no watermarks; avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png" alt="image.png"> |
+     * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings; the product, people, and existing text remain unchanged, no irrelevant objects are added, there are no splicing traces, and blank space is left around for adding titles. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png" alt="EV0035-1.png"> |
+     * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Please place it on the coffee table in a light-colored living room to show what the product looks like in the scene. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png" alt="image.png"> |
+     * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright and simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matches simple, and do not change the color, texture, and decorations of the original product. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png" alt="image.png"> |
+     * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as is. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/49825bf2-058a-40f9-9f09-be7460db1285.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3f484068-4e15-4096-9586-f750ce9513da.png" alt="image.png"> |
@@ -1879,31 +1879,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3b58612f-1b5d-4f93-ae28-cc2dc73149ba.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/21cbe9aa-1968-421d-829d-877e3b9277ad.png" alt="image.png"> |
      * | Selling point image generation | General product scenario | Fog blue wall-mounted small drum washing machine | General product scenario:
-     * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the main subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable to create an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2, use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png" alt="image.png">
+     * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, making it an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/9d2efcbf-c061-4b84-8d88-194a6812b2e3.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/7c9a9ae8-61e5-452b-adbc-825575cc4e08.png" alt="image.png"> |
-     * |  | Apparel scenario | Off-white stand-collar knot-button vest | Create a product selling point image for this off-white stand-collar knot-button vest. Arrange the title and copy to make it look good overall. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png" alt="image.png"> |
-     * | Product replacement | General product scenario | Base image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the base image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Keep the surrounding environment and props, ensure natural lighting and placement, and avoid ghosting of the original object. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png" alt="image.png">
+     * |  | Apparel scenario | Off-white stand-collar knot-button vest | Help me create a product selling point image for this off-white stand-collar knot-button vest. You can arrange the title and copy, just make it look good overall. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png" alt="image.png"> |
+     * | Product replacement | General product scenario | Background image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the background image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Retain the surrounding environment and props. The lighting and placement should be natural, and do not leave ghosting of the original object. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png" alt="image.png">
      *  Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/dabd86e7-f80a-49a6-9f0d-d51f72634127.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/584ae607-dca6-4cff-993b-f6a07b3a1feb.png" alt="image.png"> |
-     * | Scene variation | General product scenario | Two-column four-tier rolling storage cabinet with dark brown wood top, silver frame, and off-white solid drawers | Perform scene variation on Image 1, keeping the original style of the image and the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png" alt="image.png"> |
-     * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png" alt="image.png"> |
+     * | Scene variation | General product scenario | Dark brown wood top, silver frame, off-white solid drawer double-column four-tier rolling storage cabinet | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png" alt="image.png"> |
+     * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png" alt="image.png"> |
      * | Subject extraction | General product scenario | Gray cylindrical speaker | Extract the gray cylindrical speaker from the image separately and place it on a white background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/fc77334b-e5c7-4709-abea-312c2566227a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/8fe1d4e3-09d5-4edd-959b-f548d2ec51ce.png?x-oss-process=image/crop,x_157,y_141,w_718,h_787/ignore-error,1" alt="image.png"> |
-     * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and exclude the person and background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png" alt="image.png"> |
-     * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage ottoman in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png" alt="EV0340-8d60df612c02.png">
+     * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Help me extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png" alt="image.png"> |
+     * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage stool in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png" alt="EV0340-8d60df612c02.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png" alt="BG05-38b5aadd7aac.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b02ed1e4-0474-4736-a214-b1592d77e183.png" alt="image.png"> |
-     * |  | Apparel scenario | Brown halter-neck long jumpsuit | Change the long jumpsuit in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/72b0c388-bda6-4ead-ae1f-335f7500eb50.png" alt="image.png">
+     * |  | Apparel scenario | Brown halter jumpsuit | Change the jumpsuit in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/72b0c388-bda6-4ead-ae1f-335f7500eb50.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png" alt="BG05-38b5aadd7aac.png">Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/832390b2-5fdd-4f82-95e0-66b72131b04c.png" alt="image.png"> |</p>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates e-commerce-ready image assets based on AI foundation models. A single prompt or a prompt combined with reference images can produce materials covering general, product, and apparel scenarios. Supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. Preserves the color, material, pattern, and text of the product during generation, extending a single image into a complete set of ready-to-list advertising materials.</p>
+     * <p>Generates e-commerce-ready images based on large AI models by using a text prompt or a text prompt combined with a reference image. It covers general, product, and apparel, footwear, and accessories scenarios, and supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged, allowing a single image to be expanded into a complete set of promotional assets ready for listing.</p>
      * 
      * @param tmpReq GeneralImageGenerationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1982,22 +1982,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h1>Product introduction</h1>
-     * <p>Generates e-commerce-ready image assets based on AI foundation models. A single prompt or a prompt combined with reference images can produce materials covering general, product, and apparel scenarios. Supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. Preserves the color, material, pattern, and text of the product during generation, and extends a single image into a complete set of ready-to-list advertising materials.</p>
+     * <p>General image generation is an image generation API based on AI foundation models. A single prompt or a prompt with reference images can produce e-commerce-ready image assets. It covers three scenarios: general, product, and apparel and accessories. It supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. During generation, the color, material, pattern, and text of the product remain unchanged. A single image can be expanded into a complete set of ready-to-list advertising materials.</p>
      * <h1>Scenarios</h1>
      * <ul>
-     * <li><p><strong>General scenario display</strong>: Generate images from scratch using only a prompt, or provide a reference image to retain its composition and atmosphere. Extend an existing single image outward or resize it to the required aspect ratio to quickly obtain usable visuals even when materials are insufficient or unavailable.</p>
+     * <li><p><strong>General scenario display</strong>: Enter only a prompt to generate an image from scratch, or provide a reference image to retain its composition and atmosphere. An existing single image can also be extended outwards or resized to the required aspect ratio, allowing you to quickly obtain usable images when materials are unavailable or insufficient.</p>
      * </li>
-     * <li><p><strong>Product scenario display</strong>: Place products naturally into real-world usage scenarios such as indoor, outdoor, or handheld settings. Change scenes, replace products in the image, and zoom in to showcase materials and details. This allows a single product to have multiple sets of usable visuals without separate shooting and designing for each scene.</p>
+     * <li><p><strong>Product scenario display</strong>: Naturally place products in real-world usage scenarios such as indoor, outdoor, or handheld settings. You can change scenes, replace products in the image, and zoom in to display materials and details. This allows a single product to have multiple sets of usable images without the need for separate shooting and designing for each scene.</p>
      * </li>
-     * <li><p><strong>Apparel scenario display</strong>: Dress real human models with clothing and accessories. Change models, poses, and scenes, zoom in on fabric stitching, extract single-item white background images, and batch recolor based on color cards. Generate on-body images, detail images, and multi-color materials for a single style without scheduling photoshoots or reshooting for each color.</p>
+     * <li><p><strong>Apparel scenario display</strong>: Put clothing and accessories on real human models. You can change models, poses, and scenes, zoom in on fabric stitching, extract single items with white backgrounds, and batch recolor based on color cards. A single style can be expanded into try-on images, detail images, and multi-color materials without the need for booking photoshoots and reshooting for each color.</p>
      * </li>
-     * <li><p><strong>Multi-platform product image production</strong>: Input product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page illustrations. This saves the time spent on designing and revising images one by one.</p>
+     * <li><p><strong>Multi-platform product image production</strong>: Enter product information once to generate main images, scene images, detail images, selling point images, A+ content, and detail page images. This saves the time spent on designing and revising images one by one.</p>
      * </li>
-     * <li><p><strong>Holiday marketing and cross-market localization</strong>: Generate corresponding campaign main images and banners according to different countries, languages, holidays, and brand guidelines. Adjust visual elements, copy placement, and local aesthetics to suit the market. This helps cross-border sellers and brands cover multiple markets with the same set of products.</p>
+     * <li><p><strong>Holiday marketing and cross-market localization</strong>: Generate corresponding campaign main images and banners based on different countries, languages, holidays, and brand guidelines. Visual elements, copy placement, and local aesthetics are adjusted according to the market, helping cross-border sellers and brands cover multiple markets with the same set of products.</p>
      * </li>
      * </ul>
      * <h1>Features</h1>
-     * <p>General image generation targets e-commerce product image production and covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. A single prompt combined with a reference image can produce product images ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For details, visit the <a href="https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase">Aidge E-commerce Operations Assistant</a> to experience it.</p>
+     * <p>General image generation is designed for e-commerce product image production. It covers ten capabilities: general generation, outpainting, scene generation, model generation, detail generation, selling point generation, product replacement, scene variation, subject extraction, and recoloring. With a single prompt and a reference image, you can produce product images that are ready for listing and advertising. The platform provides a rich library of reference images and high-quality cases. For more information, go to the <a href="https://ecoa.console.aliyun.com/content-generation?sceneType=CommerceVideoApparelShowcase">Aidge E-commerce Operations Assistant</a> to try it out.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2010,35 +2010,35 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tbody><tr>
      * <td><strong>General generation</strong></td>
      * <td>General scenario</td>
-     * <td>Enter a prompt and provide a reference image to generate a new visual based on the reference image.</td>
+     * <td>Enter a prompt and provide a reference image to generate a new image based on the reference image.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Plus mode supports 1 to 9 input images.</td>
-     * <td></td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Lite mode supports 1 to 3 input images.</td>
+     * <td>The plus mode supports 1 to 9 input images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Supports user-uploaded prompts and image generation.</td>
-     * <td>Zero-barrier image creation: Generate usable visuals with a single prompt without relying on real-life photography.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Close to expectations: Retain the composition, atmosphere, and layout of the reference image to reduce trial and error and regeneration.</td>
+     * <td>The lite mode supports 1 to 3 input images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Batch creativity: Quickly generate multiple versions with the same prompt for easy selection and advertising testing.</td>
+     * <td>Users can upload their own prompts and generate images.</td>
+     * <td>Zero-barrier image generation: No real-world shooting is required. A single prompt can generate a usable image.</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Close to expectations: Retains the composition, atmosphere, and layout of the reference image, reducing trial and error and regeneration.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Batch creativity: Quickly generate multiple versions with the same prompt for easy image selection and advertising testing.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2046,17 +2046,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>AI outpainting</strong></td>
      * <td>General scenario</td>
-     * <td>Provide the original image to extend and complete the content outward, and obtain a larger, complete image.</td>
-     * <td>Flexible image sizing: Supports aspect ratios and custom sizes (such as 1920×1440). Adapts a single image for main images, detail pages, and off-site advertising without re-layout.</td>
+     * <td>Pass in the original image to extend and complete the content outwards, resulting in a larger, complete image.</td>
+     * <td>Flexible image size: Supports aspect ratios and custom sizes (such as 1920×1440). A single image can be adapted for main images, detail pages, and off-site advertising without re-layout.</td>
      * </tr>
      * <tr>
-     * <td>Unchanged details: Text, portraits, and overall style remain unchanged. Reuse historical materials directly without reshooting or retouching.</td>
+     * <td>Details remain unchanged: Text, portraits, and overall style remain unchanged. Historical materials can be reused directly without reshooting or retouching.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reasonable element layout: Intelligently rearranges based on text-image relationships rather than mechanically extending the image, and automatically leaves safe margins so that adding titles later does not cause cropping.</td>
+     * <td>Reasonable element layout: Instead of mechanically expanding the image, it intelligently rearranges elements based on the relationship between text and images, automatically leaving safe margins so that adding titles later will not cause cropping.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2064,11 +2064,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Scene image generation</strong></td>
      * <td>General product scenario</td>
-     * <td>Provide a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment.</td>
-     * <td>Quick scene creation: Place a product from a white background image into real environments such as living rooms, kitchens, or outdoors to enhance the expressiveness of detail pages.</td>
+     * <td>Pass in a product image, optionally with a scene reference image, to generate a display image of the product placed in a real environment.</td>
+     * <td>Quick scene creation: A single white-background image can place the product in real environments such as living rooms, kitchens, or outdoors, enhancing the expressiveness of detail pages.</td>
      * </tr>
      * <tr>
-     * <td>No set construction for real-life photography: Save costs on set construction, props, and photography. Generate scene images for new products on the same day.</td>
+     * <td>No set construction for shooting: Saves the cost of set construction, props, and photography. Scene images for new products can be produced on the same day.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2082,17 +2082,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Model image generation</strong></td>
      * <td>Apparel scenario</td>
-     * <td>Provide clothing or accessory images and a model reference image to generate real human wearing effects.</td>
-     * <td>No real-life commercial photography: Generate real human wearing effects from a single apparel image, reducing costs for hiring models, photography, and reshooting.</td>
+     * <td>Pass in an apparel/accessory image and a model reference image to generate a real-person try-on display effect.</td>
+     * <td>No real-person commercial shooting: Generates a real-person try-on effect from a single apparel image, reducing the cost of booking models, photography, and reshooting.</td>
      * </tr>
      * <tr>
-     * <td>Intuitive on-body effects: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.</td>
+     * <td>Intuitive try-on effect: Pattern, drape, and matching are clear at a glance, reducing misjudgments of size and style.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Quick model change: Generate different models, poses, and scenes for the same piece of clothing to batch produce materials.</td>
+     * <td>Quick model change: The same piece of clothing can be displayed on different models, in different poses, and in different scenes, allowing batch material production.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2100,29 +2100,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Detail image generation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image to focus on and zoom in on local structures, and obtain detail images that showcase materials and craftsmanship.</td>
+     * <td>General product: Pass in a product image to focus on and zoom in on local structures, obtaining a detail image that showcases materials and craftsmanship.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image to zoom in on fabrics, stitching, and fasteners, and obtain close-up images that reflect texture and craftsmanship.</td>
-     * <td>Supplement detail pages with detail images and material close-ups, enhancing both product craftsmanship and apparel texture.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Zoom in on details: Directly generate close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.</td>
-     * <td></td>
+     * <td>Apparel: Pass in an apparel image to zoom in on fabrics, stitching, and fasteners, obtaining a close-up image that reflects texture and craftsmanship.</td>
+     * <td>Completes detail images and material close-ups for detail pages, enhancing both product craftsmanship and apparel texture.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Complete detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.</td>
+     * <td>Zoom in on details: Directly generates close-ups of handles, rubber coatings, stitching, or fabrics and seams from a single product image without supplementary shooting.</td>
      * <td></td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reduce expectation gap: Clearly see materials and craftsmanship in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel.</td>
+     * <td>Completes detail pages: Detail images seamlessly connect with main images and scene images, maintaining a unified style without discontinuity.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Reduces expectation gap: Materials and craftsmanship are clearly visible in advance, reducing returns and negative reviews caused by discrepancies between images and actual products for both general products and apparel.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2130,12 +2130,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Selling point image generation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, and obtain an e-commerce selling point image with a complete design sense.</td>
+     * <td>General product: Pass in a product image (optionally with a layout reference image) to automatically arrange titles and selling point copy, obtaining an e-commerce selling point image with a complete design sense.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image and a reference layout to generate title selling points around styling and usage scenarios, and obtain an apparel selling point display image.</td>
-     * <td>Single image with selling points: Generate titles, selling points, and layouts at once, ready for direct use in main images, detail pages, and information flow materials.</td>
+     * <td>Apparel: Pass in an apparel image and a reference layout to generate title selling points around styling and usage scenarios, obtaining an apparel selling point display image.</td>
+     * <td>One image carries selling points: Titles, selling points, and layouts are generated at once, ready for direct use in main images, detail pages, and information flow materials.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2146,7 +2146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Speed up new product launches: Generate selling point images from a single product image or flat-lay image, saving time on design and copywriting scheduling.</td>
+     * <td>Speeds up new product launches: A single product image or flat-lay image can generate a selling point image, saving design and copywriting scheduling time.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2154,23 +2154,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Product replacement</strong></td>
      * <td>General product scenario</td>
-     * <td>General product: Provide a base image and a new product image to replace the original object in the image, and obtain a scene image where the environment and lighting remain unchanged but the product is replaced.</td>
+     * <td>General product: Pass in a background image and a new product image to replace the original object in the image, obtaining a scene image where the environment and lighting remain unchanged but the product is replaced.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a styling base image and clothing or accessory images to replace single items, and obtain a style-change display image in the same scene.</td>
-     * <td>Direct scene reuse: Retain lighting, props, and composition, only changing the main product or styling item.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Batch style change: Share a single high-quality base image across a batch of SKUs, avoiding scene-by-scene shooting for each style.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a styling background image and an apparel/accessory image to replace a single item, obtaining a style-change display image in the same scene.</td>
+     * <td>Direct scene reuse: Lighting, props, and composition are all retained, only the main product or styling item is replaced.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Natural blending: Place according to the product\&quot;s own shape and size, without ghosting or discordant lighting.</td>
+     * <td>Batch style change: A batch of SKUs share a single high-quality background image, eliminating the need for set construction and shooting for each style.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Natural blending: Placed according to the product\&quot;s own shape and size, with no ghosting or discordant lighting.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2178,23 +2178,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Scene variation</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a single scene image to batch derive versions with different environments and angles, and obtain a set of multi-scene materials.</td>
+     * <td>General product: Pass in a single scene image to batch derive versions with different environments and angles, obtaining a set of multi-scene materials.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a model styling image to generate versions with different scenes and poses, and obtain a set of apparel display images.</td>
-     * <td>Multiple scenes at once: Derive multiple sets of environments and matches from the same subject, preparing main images, detail pages, and ad placements at once.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Differentiated distribution: Generate different versions for multiple channels and stores to reduce the risk of duplicate materials.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a model styling image to generate versions with different scenes and poses, obtaining a set of apparel display images.</td>
+     * <td>Multiple scenes at once: Derives multiple sets of environments and matches from the same subject, preparing materials for main images, detail pages, and ad placements at once.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Stable subject: The product does not deform or change color, and the multiple generated images still represent the same item.</td>
+     * <td>Differentiated distribution: Generates different versions for multiple channels and stores, reducing the risk of duplicate materials.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Stable subject: The product does not deform or change color. The multiple generated images still represent the same product.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2202,23 +2202,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Subject extraction</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image with a background to extract the subject and place it on a white background, and obtain a clean white-background main image.</td>
+     * <td>General product: Pass in a product image with a background to extract the subject and place it on a white background, obtaining a clean white-background main image.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide a model image to extract all clothing and shoes or accessories on the body, and obtain a pure white-background flat-lay display image.</td>
-     * <td>One-click white background image: Directly convert an image with a background into a white-background main image, meeting platform listing specifications.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>Split one image into multiple products: Extract tops, bottoms, and shoes or accessories from a model image, avoiding flat-lay shooting for each item.</td>
-     * <td></td>
+     * <td>Apparel: Pass in a model image to extract all clothing and shoes/accessories on the body, obtaining a pure white-background flat-lay display image.</td>
+     * <td>One-click white-background image: Directly converts an image with a background into a white-background main image, meeting platform listing specifications.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Reusable subject: The extracted product has clean edges and can continue to be used for other scene images and selling point images.</td>
+     * <td>One image splits into multiple products: Splits a model image into top, bottom, and shoe/accessory single-item images, eliminating the need for flat-lay shooting of each item.</td>
+     * <td></td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td>Reusable subject: The extracted product has clean edges and can be continued to be used for other scene images and selling point images.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2226,12 +2226,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><strong>Recolor</strong></td>
      * <td>General product scenario, Apparel scenario</td>
-     * <td>General product: Provide a product image and a reference color image to change only the surface color, and obtain multi-color product images of the same style.</td>
+     * <td>General product: Pass in a product image and a reference color image to change only the surface color, obtaining multi-color product images of the same style.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Apparel: Provide an apparel image and a reference color to replace the fabric color, and obtain a color-changed version that retains the pattern and details.</td>
-     * <td>Multiple colors from one image: Batch generate based on color cards or reference colors, avoiding color-by-color shooting for multiple SKUs and color schemes.</td>
+     * <td>Apparel: Pass in an apparel image and a reference color to replace the fabric color, obtaining a color-changed version that retains the pattern and details.</td>
+     * <td>One image generates multiple colors: Batch generates based on color cards or reference colors. Multiple SKUs and color schemes do not require shooting for each color.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2242,7 +2242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Texture preserved: Change only the color, keeping the material, texture, lighting, logo, and stitching intact.</td>
+     * <td>Texture is not lost: Only the color is changed. Materials, textures, lighting, logos, and stitching remain the same.</td>
      * <td></td>
      * <td></td>
      * <td></td>
@@ -2253,7 +2253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <thead>
      * <tr>
      * <th><strong>Feature</strong></th>
-     * <th>Scenario</th>
+     * <th><strong>Scenario</strong></th>
      * <th><strong>Short product description</strong></th>
      * <th><strong>Original user prompt</strong></th>
      * <th><strong>Original image</strong></th>
@@ -2270,17 +2270,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <ul>
-     * <li><p>Product: A pair of cream white low-top retro casual sneakers, featuring a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Show fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.</p>
+     * <li><p>Product: A pair of cream white low-top retro casual sneakers, with a fabric upper paired with light beige short suede, cream white leather heel, and light gum rubber outsole. Presents fine fuzz, fabric texture, precise stitching, and natural lace structure, with realistic shoe proportions.</p>
      * </li>
-     * <li><p>Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter front angle, fully exposing the toe, side logo, and sole. The other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.</p>
+     * <li><p>Scene and placement: Boutique footwear showroom style, warm gray background paired with light beige matte stone steps. The foreground main shoe is displayed at a three-quarter side-front angle, fully exposing the toe, outer logo, and sole; the other paired shoe is placed on a higher step in the background to form layers without blocking the main subject. The sole naturally touches the surface, and the shadow conforms to real gravity and lighting.</p>
      * </li>
      * <li><p>Photography and lighting: 85mm lens perspective, large softbox lighting from the upper left, slight fill light on the right, and soft contour light outlining the heel. White materials are not overexposed, main shoe details are clear, and the background is soft. Cream white, warm gray, and light beige are the main colors, with brand gradient colors as accents.</p>
      * </li>
-     * <li><p>Restrictions: No people, no ad copy, no prices, no watermarks. Avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png" alt="image.png"> |
-     * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings. Keep the product, people, and existing text unchanged, do not add irrelevant objects, leave no splicing traces, and leave blank space around the edges for adding titles. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png" alt="EV0035-1.png"> |
-     * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Place it on a coffee table in a light-colored living room to show what the product looks like in the scene. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png" alt="image.png"> |
-     * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Show an adult model naturally wearing the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright, simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matching items simple, and do not change the color, texture, and decorations of the original product. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png" alt="image.png"> |
-     * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Zoom in on the texture of the handle and the surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as it is. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png" alt="image.png">
+     * <li><p>Restrictions: No people, no ad copy, no prices, no watermarks; avoid shoe deformation, floating, duplicate laces, plastic texture, and cluttered props. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/aec9a71d-a41b-48e4-b0b9-92e59827b324.png" alt="image.png"> |
+     * | AI outpainting | General scenario | Pink lip balm | Extend this product image to a 1920×1440 landscape format, continuing the original background, lighting, and texture to complete the surroundings; the product, people, and existing text remain unchanged, no irrelevant objects are added, there are no splicing traces, and blank space is left around for adding titles. | \- | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5d321cfb-3def-46e2-98a5-ee2933c2028d.png" alt="EV0035-1.png"> |
+     * | Scene image generation | General product scenario | Transparent acrylic remote control storage rack | This is a remote control storage rack. Please place it on the coffee table in a light-colored living room to show what the product looks like in the scene. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/1687aa20-3a3f-4c97-af9e-ced2215e62b5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/592810f2-8977-4f59-b922-a719100993ca.png" alt="image.png"> |
+     * | Model image generation | Apparel scenario | Light yellow long-sleeve cardigan paired with a white inner top | Have an adult model naturally wear the light yellow long-sleeve cardigan paired with a white inner top from Image 1, and take an apparel display photo in a bright and simple indoor setting. Stand naturally facing forward, with hands on both sides. Keep other matches simple, and do not change the color, texture, and decorations of the original product. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a238a8a0-7cee-4860-8b21-1162afbd4cb6.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/476ad957-86fe-4d4c-badf-a25e7093b523.png" alt="image.png"> |
+     * | Detail image generation | General product scenario | Green hexagonal rubber-coated dumbbell | This is a dumbbell. Take a closer shot to see the texture of the handle and surface. Refer to the windowing and detail layout in Image 2, and use the product angle from Image 1. Keep the product background as is. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/075e7d34-58ce-40a5-8689-0f15d9620de6.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/49825bf2-058a-40f9-9f09-be7460db1285.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3f484068-4e15-4096-9586-f750ce9513da.png" alt="image.png"> |
@@ -2289,31 +2289,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/3b58612f-1b5d-4f93-ae28-cc2dc73149ba.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/21cbe9aa-1968-421d-829d-877e3b9277ad.png" alt="image.png"> |
      * | Selling point image generation | General product scenario | Fog blue wall-mounted small drum washing machine | General product scenario:
-     * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the main subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable to create an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2, use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png" alt="image.png">
+     * Create a selling point display image for the light lavender purple neckband earphones in Image 1. Retain the full view of the subject, and place a partial zoom-in window on one side of the image without marking numbers or dimensions. The product should be easily recognizable, making it an e-commerce selling point image with a complete design sense. Refer to the selling point image layout in Image 2. Use the product from Image 1, and do not use the product, brand, and specific effects from the reference image. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/c621bf49-668b-4fd7-bc9f-fbeda55265e6.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/9d2efcbf-c061-4b84-8d88-194a6812b2e3.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/7c9a9ae8-61e5-452b-adbc-825575cc4e08.png" alt="image.png"> |
-     * |  | Apparel scenario | Off-white stand-collar knot-button vest | Create a product selling point image for this off-white stand-collar knot-button vest. Arrange the title and copy to make it look good overall. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png" alt="image.png"> |
-     * | Product replacement | General product scenario | Base image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the base image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Keep the surrounding environment and props, ensure natural lighting and placement, and avoid ghosting of the original object. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png" alt="image.png">
+     * |  | Apparel scenario | Off-white stand-collar knot-button vest | Help me create a product selling point image for this off-white stand-collar knot-button vest. You can arrange the title and copy, just make it look good overall. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/a7663e6d-6295-4f90-b61d-bbda22cfa524.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/85ba57f1-b944-4400-b48d-2fce030375e2.png" alt="image.png"> |
+     * | Product replacement | General product scenario | Background image: Silver-gray desktop laminator; New product: White desktop laser printer | Image 1 is the background image. Replace the round wall clock in it with the terracotta orange wall fan from Image 2. Place it in the original position according to the shape and natural size of the product in Image 2. Retain the surrounding environment and props. The lighting and placement should be natural, and do not leave ghosting of the original object. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/d69cfa22-1486-4652-afa3-e90b44d9df4e.png" alt="image.png">
      *  Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/dabd86e7-f80a-49a6-9f0d-d51f72634127.png" alt="image.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/584ae607-dca6-4cff-993b-f6a07b3a1feb.png" alt="image.png"> |
-     * | Scene variation | General product scenario | Two-column four-tier rolling storage cabinet with dark brown wood top, silver frame, and off-white solid drawers | Perform scene variation on Image 1, keeping the original style of the image and the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png" alt="image.png"> |
-     * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png" alt="image.png"> |
+     * | Scene variation | General product scenario | Dark brown wood top, silver frame, off-white solid drawer double-column four-tier rolling storage cabinet | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/5559ee78-f354-4783-a039-23cdc80336f5.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/19e2bd71-278f-47d9-9f1f-de10b6279ca9.png" alt="image.png"> |
+     * |  | Apparel scenario | ### Dark blue top, off-white layered midi skirt, and floral sandals | Perform scene variation on Image 1, keeping the original style of the image and keeping the product unchanged. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/0801afdd-f06b-46cb-a1b1-34c948c6eb25.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/e5755fdb-30ea-4d39-a8d2-a8afae4b0db0.png" alt="image.png"> |
      * | Subject extraction | General product scenario | Gray cylindrical speaker | Extract the gray cylindrical speaker from the image separately and place it on a white background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/fc77334b-e5c7-4709-abea-312c2566227a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/8fe1d4e3-09d5-4edd-959b-f548d2ec51ce.png?x-oss-process=image/crop,x_157,y_141,w_718,h_787/ignore-error,1" alt="image.png"> |
-     * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and exclude the person and background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png" alt="image.png"> |
-     * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage ottoman in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png" alt="EV0340-8d60df612c02.png">
+     * |  | Apparel scenario | ### White crop top, beige long pants, and white shoes | Help me extract the entire outfit on this model, display it flat-lay on a white background, keep the original color and style of each piece, and remove the person and background. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/76b2536e-170c-4670-bf5e-e834d8f8539a.png" alt="image.png"> | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/062f599e-6361-42ac-bb2b-dcf7df415dc1.png" alt="image.png"> |
+     * | Recolor | General product scenario | Caramel round soft-padded storage ottoman | Change the soft-padded surface of the storage stool in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b30e2889-bb74-4110-8a82-2021d74bee3c.png" alt="EV0340-8d60df612c02.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png" alt="BG05-38b5aadd7aac.png">
      * Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/b02ed1e4-0474-4736-a214-b1592d77e183.png" alt="image.png"> |
-     * |  | Apparel scenario | Brown halter-neck long jumpsuit | Change the long jumpsuit in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/72b0c388-bda6-4ead-ae1f-335f7500eb50.png" alt="image.png">
+     * |  | Apparel scenario | Brown halter jumpsuit | Change the jumpsuit in Image 1 to the light pink color of the bag in Image 2. | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/72b0c388-bda6-4ead-ae1f-335f7500eb50.png" alt="image.png">
      * Image 1
      * <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/ce688dc4-475b-4780-a16f-45d50d540dd7.png" alt="BG05-38b5aadd7aac.png">Image 2 | <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/K4ny98ENKaeaonLb/img/832390b2-5fdd-4f82-95e0-66b72131b04c.png" alt="image.png"> |</p>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates e-commerce-ready image assets based on AI foundation models. A single prompt or a prompt combined with reference images can produce materials covering general, product, and apparel scenarios. Supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variation, subject extraction, and recoloring. Preserves the color, material, pattern, and text of the product during generation, extending a single image into a complete set of ready-to-list advertising materials.</p>
+     * <p>Generates e-commerce-ready images based on large AI models by using a text prompt or a text prompt combined with a reference image. It covers general, product, and apparel, footwear, and accessories scenarios, and supports scene images, model images, detail images, selling point images, outpainting, product replacement, scene variations, subject extraction, and recoloring. During generation, the color, material, style, and text of the product remain unchanged, allowing a single image to be expanded into a complete set of promotional assets ready for listing.</p>
      * 
      * @param request GeneralImageGenerationRequest
      * @return GeneralImageGenerationResponse
@@ -8966,27 +8966,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h1>Scenarios</h1>
      * <ul>
-     * <li>Batch generation of short product videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, information feed placements, short video promotions, and event venue materials.</li>
-     * <li>Quick generation of initial video materials for new product launches: When merchants launch a large number of new products, they only need to upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos. This helps merchants quickly complete material deployment during the launch phase.</li>
-     * <li>High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as silhouette restoration, fabric texture retention, accurate color presentation, and stable and consistent details. It supports common e-commerce showcase methods such as try-on, turning, walking, close-up shots, and multi-angle switching.</li>
-     * <li>Generation of high-quality commercial shooting models: Features a built-in target audience model library that covers plus-size women, plus-size men, swimwear, girlish style, light mature commute, youth casual, business menswear, sports and fitness, and other models of various body types, skin colors, and races. It supports various commercial shooting poses such as standing, side profile, walking, and partial close-ups.</li>
+     * <li>Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, feed ad placements, short video promotions, and campaign venue materials.</li>
+     * <li>Quick generation of initial video materials for new product launches: When merchants have a large number of new products to list, they can simply upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos, helping merchants rapidly deploy materials during the launch phase.</li>
+     * <li>High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and consistent details. It supports common e-commerce display methods such as clothing try-on, turning, walking, close-up shots, and multi-angle switching.</li>
+     * <li>Generation of high-quality commercial shooting models: Includes a built-in target audience model library covering plus-size women, plus-size men, swimwear, girl style, light mature commute, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.</li>
      * <li>High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning and daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.</li>
-     * <li>Multi-product and multi-selling point testing to improve placement efficiency: For information feed advertising, short video placement, and content promotion scenarios, it can quickly generate multiple versions of video materials. This makes it easy for enterprises to verify the conversion effects of different selling points and presentation forms at a low cost and improve placement ROI.</li>
+     * <li>Multi-product and multi-selling point testing to improve delivery efficiency: For feed ads, short video placements, and content promotion scenarios, it can quickly generate multiple versions of video materials, enabling enterprises to verify the conversion effects of different selling points and presentation formats at a low cost and improve delivery ROI.</li>
      * </ul>
      * <h1>Features</h1>
      * <ul>
-     * <li>Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Multiple built-in agents for product understanding, image quality inspection, script planning, and director camera movement greatly lower the barrier to entry.</li>
-     * <li>Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanism to output usable materials with fewer retries. This reduces invalid generation and resource waste, making the overall production cost more controllable.</li>
-     * <li>E-commerce exclusive product fidelity capability: A built-in multi-round quality inspection agent locks the product state throughout the video generation process (for example, zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense of script rewriting, explicit constraint injection, and failure-aware retry.</li>
-     * <li>Reference image first + 6-axis consistency check: Adopts the reference-image-first generation paradigm, using the original product image as the only visual source of truth. It automatically performs 6-dimensional VL diagnosis (color drift, missing patterns, contour deviation, structure addition or reduction, model matching, and dirt detection) to mechanically eliminate the problem of generated images not looking like the product.</li>
-     * <li>Flexible storyboard arrangement and duration control: Supports an adjustable video duration of 5 to 30 seconds. The agent independently plans storyboards to showcase the product\&quot;s effects in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.</li>
-     * <li>Cinematic camera movement capabilities: Features built-in advanced camera movement modes such as bullet time, slow motion, 360° surround rotation, and full-body model rotation showcase. It achieves deterministic output through segmented precise control.</li>
-     * <li>Model library and customization services: Features a built-in multi-type model resource library. It supports merchants in specifying fixed models, customizing exclusive model images, and binding brand visual personas for the long term to ensure brand visual consistency.</li>
-     * <li>Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and multiple aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or information feed placements, event venue materials, and new product and promotional video generation.</li>
+     * <li>Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement significantly lower the barrier to entry.</li>
+     * <li>Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanisms to output usable materials with fewer retries, reducing invalid generation and resource waste, and making the overall production cost more controllable.</li>
+     * <li>E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (e.g., zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense including script rewriting, explicit constraint injection, and failure-aware retries.</li>
+     * <li>Reference image first + 6-axis consistency check: Adopts the Reference-Image-First generation paradigm, using the original product image as the sole visual source of truth. It automatically performs 6-dimensional VL diagnostics (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the issue of generated images not resembling the product.</li>
+     * <li>Flexible storyboard arrangement and duration control: Supports adjustable video durations of 5 to 30 seconds. Agents independently plan storyboards to showcase the product in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.</li>
+     * <li>Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° orbit rotation, and full-body model rotation display. It achieves deterministic output through precise segmented control.</li>
+     * <li>Model library and customization services: Includes a built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.</li>
+     * <li>Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and various aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or feed ad placements, campaign venue materials, and new product and promotional video generation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>The e-commerce AI video generation agent generates 5- to 30-second product showcase short videos for e-commerce merchants and platforms based on product main images, titles, and selling points, helping customers efficiently produce and distribute e-commerce content. The product supports multiple resolution outputs such as 720P and 1080P, and allows you to quickly invoke single products and generate multiple products in batches, meeting the needs of both daily operations and large-scale product content production. It currently covers all apparel categories (tops, pants, skirts, suits, underwear, swimwear, etc.) and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.</p>
+     * <p>Generates 5- to 30-second short videos for product showcases through the e-commerce AI video generation agent based on product main images, titles, and selling points, helping e-commerce merchants and platforms efficiently produce and distribute content. This service supports multiple resolutions such as 720p and 1080p, and allows users to quickly invoke single-product generation and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.</p>
      * 
      * @param tmpReq VideoGenerationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9042,27 +9042,27 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h1>Scenarios</h1>
      * <ul>
-     * <li>Batch generation of short product videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, information feed placements, short video promotions, and event venue materials.</li>
-     * <li>Quick generation of initial video materials for new product launches: When merchants launch a large number of new products, they only need to upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos. This helps merchants quickly complete material deployment during the launch phase.</li>
-     * <li>High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as silhouette restoration, fabric texture retention, accurate color presentation, and stable and consistent details. It supports common e-commerce showcase methods such as try-on, turning, walking, close-up shots, and multi-angle switching.</li>
-     * <li>Generation of high-quality commercial shooting models: Features a built-in target audience model library that covers plus-size women, plus-size men, swimwear, girlish style, light mature commute, youth casual, business menswear, sports and fitness, and other models of various body types, skin colors, and races. It supports various commercial shooting poses such as standing, side profile, walking, and partial close-ups.</li>
+     * <li>Batch generation of product short videos for sellers and platforms: Supports multiple video aspect ratios and sizes (3:4, 9:16), adapting to scenarios such as product detail page video slots, product homepage displays, feed ad placements, short video promotions, and campaign venue materials.</li>
+     * <li>Quick generation of initial video materials for new product launches: When merchants have a large number of new products to list, they can simply upload basic information such as product images and titles to quickly generate product showcase videos, model try-on videos, and voiceover explanation videos, helping merchants rapidly deploy materials during the launch phase.</li>
+     * <li>High-fidelity apparel showcase: Generates model showcase videos based on product main images that closely resemble real commercial shooting effects. It focuses on optimizing capabilities such as pattern restoration, fabric texture retention, accurate color presentation, and consistent details. It supports common e-commerce display methods such as clothing try-on, turning, walking, close-up shots, and multi-angle switching.</li>
+     * <li>Generation of high-quality commercial shooting models: Includes a built-in target audience model library covering plus-size women, plus-size men, swimwear, girl style, light mature commute, youth casual, business menswear, sports and fitness, and other body types, skin colors, and races. It supports various commercial shooting expressions such as standing display, side display, walking display, and partial close-ups.</li>
      * <li>High-frequency e-commerce scenarios such as standard product explanations: Applicable to standardized product categories such as skincare, cosmetics, personal care small appliances, food and beverages, home cleaning and daily necessities, and 3C digital products. It can quickly generate product explanation videos based on product main images, titles, selling point information, and explanation scripts.</li>
-     * <li>Multi-product and multi-selling point testing to improve placement efficiency: For information feed advertising, short video placement, and content promotion scenarios, it can quickly generate multiple versions of video materials. This makes it easy for enterprises to verify the conversion effects of different selling points and presentation forms at a low cost and improve placement ROI.</li>
+     * <li>Multi-product and multi-selling point testing to improve delivery efficiency: For feed ads, short video placements, and content promotion scenarios, it can quickly generate multiple versions of video materials, enabling enterprises to verify the conversion effects of different selling points and presentation formats at a low cost and improve delivery ROI.</li>
      * </ul>
      * <h1>Features</h1>
      * <ul>
-     * <li>Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Multiple built-in agents for product understanding, image quality inspection, script planning, and director camera movement greatly lower the barrier to entry.</li>
-     * <li>Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanism to output usable materials with fewer retries. This reduces invalid generation and resource waste, making the overall production cost more controllable.</li>
-     * <li>E-commerce exclusive product fidelity capability: A built-in multi-round quality inspection agent locks the product state throughout the video generation process (for example, zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense of script rewriting, explicit constraint injection, and failure-aware retry.</li>
-     * <li>Reference image first + 6-axis consistency check: Adopts the reference-image-first generation paradigm, using the original product image as the only visual source of truth. It automatically performs 6-dimensional VL diagnosis (color drift, missing patterns, contour deviation, structure addition or reduction, model matching, and dirt detection) to mechanically eliminate the problem of generated images not looking like the product.</li>
-     * <li>Flexible storyboard arrangement and duration control: Supports an adjustable video duration of 5 to 30 seconds. The agent independently plans storyboards to showcase the product\&quot;s effects in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.</li>
-     * <li>Cinematic camera movement capabilities: Features built-in advanced camera movement modes such as bullet time, slow motion, 360° surround rotation, and full-body model rotation showcase. It achieves deterministic output through segmented precise control.</li>
-     * <li>Model library and customization services: Features a built-in multi-type model resource library. It supports merchants in specifying fixed models, customizing exclusive model images, and binding brand visual personas for the long term to ensure brand visual consistency.</li>
-     * <li>Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and multiple aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or information feed placements, event venue materials, and new product and promotional video generation.</li>
+     * <li>Fully automated end-to-end batch generation with zero prompt threshold: Callers only need to pass in the product image URL and title. The system automatically completes the entire process from product understanding and storyboard planning to video generation, without the need for manual prompt writing, template selection, or repeated parameter tuning. Built-in agents for product understanding, image quality inspection, script planning, and director camera movement significantly lower the barrier to entry.</li>
+     * <li>Highly stable generation with a low waste rate: Adopts a deterministic generation process and multi-layer quality control mechanisms to output usable materials with fewer retries, reducing invalid generation and resource waste, and making the overall production cost more controllable.</li>
+     * <li>E-commerce exclusive product fidelity capability: Built-in multi-round quality inspection agents lock the product state throughout the video generation process (e.g., zippers will not be unzipped, sleeves will not be rolled down, and prints will not disappear). It ensures product consistency through multi-layer defense including script rewriting, explicit constraint injection, and failure-aware retries.</li>
+     * <li>Reference image first + 6-axis consistency check: Adopts the Reference-Image-First generation paradigm, using the original product image as the sole visual source of truth. It automatically performs 6-dimensional VL diagnostics (color drift, pattern missing, contour deviation, structure addition or reduction, model matching, and dirt detection) to fundamentally eliminate the issue of generated images not resembling the product.</li>
+     * <li>Flexible storyboard arrangement and duration control: Supports adjustable video durations of 5 to 30 seconds. Agents independently plan storyboards to showcase the product in different scenarios. It also supports a fixed scene mode to deeply showcase the product tone under a unified visual style.</li>
+     * <li>Cinematic camera movement capabilities: Built-in advanced camera movement modes such as bullet time, Grammy slow motion, 360° orbit rotation, and full-body model rotation display. It achieves deterministic output through precise segmented control.</li>
+     * <li>Model library and customization services: Includes a built-in multi-type model resource library, supporting merchants to specify fixed models, customize exclusive model images, and bind brand visual personas for the long term to ensure brand visual consistency.</li>
+     * <li>Adaptation to high-frequency e-commerce content scenarios: Supports multiple resolutions such as 720p and 1080p, and various aspect ratios such as 3:4 and 9:16. It adapts to product detail page video slots, product homepage video displays, waterfall or feed ad placements, campaign venue materials, and new product and promotional video generation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>The e-commerce AI video generation agent generates 5- to 30-second product showcase short videos for e-commerce merchants and platforms based on product main images, titles, and selling points, helping customers efficiently produce and distribute e-commerce content. The product supports multiple resolution outputs such as 720P and 1080P, and allows you to quickly invoke single products and generate multiple products in batches, meeting the needs of both daily operations and large-scale product content production. It currently covers all apparel categories (tops, pants, skirts, suits, underwear, swimwear, etc.) and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.</p>
+     * <p>Generates 5- to 30-second short videos for product showcases through the e-commerce AI video generation agent based on product main images, titles, and selling points, helping e-commerce merchants and platforms efficiently produce and distribute content. This service supports multiple resolutions such as 720p and 1080p, and allows users to quickly invoke single-product generation and batch generate multiple products to meet the needs of daily operations and large-scale content production. It can overwrite all apparel categories, including tops, pants, skirts, sets, underwear, and swimwear, and is gradually expanding to core e-commerce categories such as skincare, cosmetics, food and beverages, and home appliances.</p>
      * 
      * @param request VideoGenerationRequest
      * @return VideoGenerationResponse
