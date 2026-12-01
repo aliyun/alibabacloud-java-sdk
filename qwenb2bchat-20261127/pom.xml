@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>qwenb2bchat20261127</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
   <packaging>jar</packaging>
   <name>qwenb2bchat20261127</name>
   <description>Alibaba Cloud QwenB2BChat (20261127) SDK for Java

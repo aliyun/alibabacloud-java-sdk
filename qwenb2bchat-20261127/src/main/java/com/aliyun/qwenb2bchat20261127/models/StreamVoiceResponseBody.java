@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StreamVoiceResponseBody extends TeaModel {
     /**
-     * <p>Describes only the request identifier for the WebSocket access or handshake, and does not represent subsequent voice turns or audio results. After a successful connection, use the VoiceEvent text events and VoiceOutputAudio binary frames described below. The entire WSS connection cannot be processed as a single JSON response.</p>
+     * <p>Describes only the request identifier for the WebSocket access or handshake. Does not represent subsequent voice turns or audio results. After a successful connection, use the VoiceEvent text events and VoiceOutputAudio binary frames described below. Do not treat the entire WSS connection as a single JSON response.</p>
      * 
      * <strong>example:</strong>
      * <p>example-platform-request-id</p>

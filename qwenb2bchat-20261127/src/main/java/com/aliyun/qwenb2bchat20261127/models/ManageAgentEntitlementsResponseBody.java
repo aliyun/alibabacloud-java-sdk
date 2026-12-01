@@ -25,7 +25,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
     public Boolean effective;
 
     /**
-     * <p>The error details returned upon failure, including the error code, message, and request correlation ID.</p>
+     * <p>The error details returned upon failure, including the error code, error message, and request correlation ID.</p>
      */
     @NameInMap("error")
     public ManageAgentEntitlementsResponseBodyError error;
@@ -79,7 +79,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
 
     public static class ManageAgentEntitlementsResponseBodyError extends TeaModel {
         /**
-         * <p>The error code for programmatic identification.</p>
+         * <p>The machine-readable error code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The request correlation ID for troubleshooting.</p>
+         * <p>The request correlation ID used for troubleshooting.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

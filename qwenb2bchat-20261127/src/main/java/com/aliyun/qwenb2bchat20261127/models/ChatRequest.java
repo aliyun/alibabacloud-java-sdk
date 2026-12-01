@@ -12,14 +12,14 @@ public class ChatRequest extends TeaModel {
     public ChatRequestCommunication communication;
 
     /**
-     * <p>Required. An object that accepts only messages. No default value.</p>
+     * <p>Required. An object that accepts only messages. There is no default value.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
     public ChatRequestData data;
 
     /**
-     * <p>Optional. A business parameter object, which cannot be null. responseStreaming selects the response format, and historyOwner is filled in communication. Agent extensions forward JSON values and are used only after explicit agreement with the selected agent. The extension types, allowed values, default values, and combination constraints are subject to the integration conventions of the selected agent.</p>
+     * <p>Optional. A business parameter object. It cannot be null. responseStreaming selects the response format, and historyOwner is filled in communication. Agent extensions forward JSON values and are used only after explicit agreement with the selected agent. The extension types, allowed values, default values, and combination constraints are subject to the integration conventions of the selected agent.</p>
      */
     @NameInMap("params")
     public ChatRequestParams params;
@@ -55,7 +55,7 @@ public class ChatRequest extends TeaModel {
 
     public static class ChatRequestCommunicationUserInfo extends TeaModel {
         /**
-         * <p>Optional. A string of up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass the gateway verification. If the current turn or history messages contain media, it must be a non-blank string without control characters when provided. Omit it when not in use. Example: device-001.</p>
+         * <p>Optional. A string of up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass the gateway verification. If the current turn or history messages contain media, the provided string must be non-blank and contain no control characters. Omit it when not in use. Example: device-001.</p>
          * 
          * <strong>example:</strong>
          * <p>device-001</p>
@@ -64,7 +64,7 @@ public class ChatRequest extends TeaModel {
         public String deviceId;
 
         /**
-         * <p>It can always be omitted. If omitted, the user remains anonymous and user memory is not enabled. It does not automatically become required just because user mapping is configured. If explicitly provided, it is verified according to the user binding or delegation rules of the business credentials. It is not an Alibaba Cloud UID. It must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: user-001.</p>
+         * <p>You can always omit it. If omitted, the user remains anonymous and user memory is not enabled. It does not automatically become required because user mapping is configured. If explicitly provided, it is verified according to the user binding or delegation rules of the business credentials. It is not an Alibaba Cloud UID. It must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: user-001.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -131,7 +131,7 @@ public class ChatRequest extends TeaModel {
 
     public static class ChatRequestCommunication extends TeaModel {
         /**
-         * <p>Conditionally required. It depends on the application authorization of the business credentials. It can be omitted for fixed applications. If provided, it must be consistent with the bound value. In delegation scenarios, provide it according to the authorization. The identity value must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: example-app.</p>
+         * <p>Conditionally required. It depends on the application authorization of the business credentials. You can omit it for fixed applications. If provided, it must be consistent with the bound value. In delegation scenarios, provide it according to the authorization. The identity value must be non-empty, up to 256 characters long, and contain no leading or trailing whitespace or control characters. Example: example-app.</p>
          * 
          * <strong>example:</strong>
          * <p>example-app</p>
@@ -149,7 +149,7 @@ public class ChatRequest extends TeaModel {
         public String appScene;
 
         /**
-         * <p>Required for each turn. GATEWAY or CLIENT, case-sensitive, no default value. For GATEWAY, pass only the <code>user</code> message for the current turn. For CLIENT, pass paired <code>user</code> and <code>assistant</code> history and the <code>user</code> message for the current turn. It cannot be switched after the first determination, otherwise a 409 error is returned. It can only be placed in communication.historyOwner, not at the top level or in params.</p>
+         * <p>Required for each turn. The value must be GATEWAY or CLIENT, and it is case-sensitive. There is no default value. For GATEWAY, pass only the user message for the current turn. For CLIENT, pass paired user and assistant history messages and the user message for the current turn. It cannot be switched after the first determination. Otherwise, a 409 error is returned. It can only be placed in communication.historyOwner, not at the top level or in params.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class ChatRequest extends TeaModel {
         public String requestId;
 
         /**
-         * <p>Required. The session ID created by the customer, which matches [A-Za-z0-9._:-]{1,512}. Example: conversation-001. Reuse it to continue the conversation in the same session, and keep the same identity and historyOwner. No default value. It is different from the business user ID, order number, or service instance ID.</p>
+         * <p>Required. The session ID created by the customer, which matches [A-Za-z0-9._:-]{1,512}. Example: conversation-001. Reuse it for continued conversations in the same session, and keep the same identity and historyOwner. There is no default value. It is different from the business user ID, order number, or service instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -179,7 +179,7 @@ public class ChatRequest extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>Optional. An object. If omitted, the user identity remains anonymous, and it does not become required just because user mapping is configured. Explicit user values are verified according to the credential binding or delegation rules. Other fields are optional context.</p>
+         * <p>Optional. An object. If omitted, the user identity remains anonymous. It does not become required simply because user mapping is configured. Explicit user values are verified according to the credential binding or delegation rules. Other fields are optional context.</p>
          */
         @NameInMap("userInfo")
         public ChatRequestCommunicationUserInfo userInfo;
@@ -241,7 +241,7 @@ public class ChatRequest extends TeaModel {
 
     public static class ChatRequestDataMessages extends TeaModel {
         /**
-         * <p>Required. For text, you can directly pass a string or use a content block with type=text and fill in text. When image input is enabled, use a content block with type=image_url and fill in imageUrl. The image reference can be a non-empty string or an object containing only url, and the value is an HTTPS image URL accessible by the service or a complete Base64 data URL. The compatible type=image and the field with the same name image are supported. For each block, specify only type and the corresponding content field. The <code>assistant</code> history accepts only text. If you have confirmed that the agent you use has the file input capability enabled, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.</p>
+         * <p>Required. For text, you can directly pass a string or use a content block with type=text and fill in text. When image input is enabled, use a content block with type=image_url and fill in imageUrl. Image references can be non-empty strings or objects containing only url. The value must be an HTTPS image URL accessible to the service or a complete Base64 data URL. The compatible type=image and the field with the same name image are supported. For each block, fill in only the type and the corresponding content field. assistant history accepts only text. If you have confirmed that the agent you are using has the file input capability enabled, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class ChatRequest extends TeaModel {
         public Object content;
 
         /**
-         * <p>Required. Only user or assistant is allowed, and it is case-sensitive. Both hosting modes end with the <code>user</code> message for the current turn. system, tool, unknown roles, or two consecutive <code>user</code> messages are not accepted. The <code>assistant</code> history can only contain text.</p>
+         * <p>Required. Only user or assistant is allowed, and it is case-sensitive. Both hosting modes end with the user message for the current turn. system, tool, unknown roles, or two consecutive user messages are not accepted. assistant messages can only contain text history.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class ChatRequest extends TeaModel {
 
     public static class ChatRequestData extends TeaModel {
         /**
-         * <p>Required. A non-empty array. For GATEWAY, there is exactly one <code>user</code> message for the current turn per round. For CLIENT, there are zero to multiple complete pairs of <code>user</code> and <code>assistant</code> history, followed by the <code>user</code> message for the current turn. The number of history messages is limited by the tenant policy. Each message can only have role and content.</p>
+         * <p>Required. A non-empty array. For GATEWAY, each turn contains exactly one user message for the current turn. For CLIENT, it contains zero to multiple complete pairs of user and assistant history messages, followed by the user message for the current turn. The number of history messages is limited by the tenant policy. Each message can only have role and content.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("messages")
@@ -308,7 +308,7 @@ public class ChatRequest extends TeaModel {
 
     public static class ChatRequestParams extends TeaModel {
         /**
-         * <p>Optional. Use the exact string debug_level=DEBUG1 to request joint debugging and diagnostics. When public diagnostics results are generated, they can be read in data.debug. Fields are allowed to be missing.</p>
+         * <p>Optional. Use the exact string debug_level=DEBUG1 to request debugging and diagnostics. When public diagnostic results are generated, you can read them in data.debug. Fields are allowed to be missing.</p>
          * 
          * <strong>example:</strong>
          * <p>debug_level=DEBUG1</p>
@@ -317,7 +317,7 @@ public class ChatRequest extends TeaModel {
         public Object debug;
 
         /**
-         * <p>Optional. A string. The exact string true requests deep thinking, while the string false or omission uses normal routing. The JSON boolean value true does not enable deep thinking in the hub. Deep thinking also requires the corresponding capability to be enabled.</p>
+         * <p>Optional. A string. The exact string true requests deep thinking. The string false or omission uses normal routing. The JSON boolean value true does not enable deep thinking in the hub. Deep thinking also requires the corresponding capability to be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -326,7 +326,7 @@ public class ChatRequest extends TeaModel {
         public String deepthink;
 
         /**
-         * <p>Optional. A string that selects the agent to use for the current turn. It must be an exact match for the authorization scope. It cannot be null, blank, or contain leading or trailing whitespace characters. If unauthorized, a 403 DIRECT_AGENT_FORBIDDEN error is returned. Use med_qa for medical Q&amp;A with authorization, and study_qa for learning Q&amp;A. If omitted, the default service processing method is used.</p>
+         * <p>Optional. A string of characters that selects the agent to be used for the current turn. It must be an exact match for the scope of authorization. It cannot be null, blank, or contain leading or trailing whitespace. If unauthorized, a 403 DIRECT_AGENT_FORBIDDEN error is returned. For authorized medical Q&amp;A, use med_qa. For study Q&amp;A, use study_qa. If omitted, the default service processing method is used.</p>
          * 
          * <strong>example:</strong>
          * <p>med_qa</p>
@@ -335,7 +335,7 @@ public class ChatRequest extends TeaModel {
         public String directAgent;
 
         /**
-         * <p>Optional. A boolean value that controls the text-and-image mixed output when the selected agent has it enabled. The gateway retains and passes it down. The default behavior and supported card types are subject to the agent contract, and no unified default is assumed. Public messages and cards are still parsed according to mimeType and metaData.</p>
+         * <p>Optional. A boolean value that controls the mixed output of text and images when the selected agent has this feature enabled. The gateway retains and passes it down. The default behavior and supported card types are subject to the agent contract. A unified default is not assumed. Public messages and cards are still parsed according to mimeType and metaData.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -353,7 +353,7 @@ public class ChatRequest extends TeaModel {
         public Integer maxTokens;
 
         /**
-         * <p>Optional. A JSON boolean value. true requests the gateway to read the business response aloud, which requires the HTTP audio resource to be enabled and the response to contain readable text. false or omission does not request additional voice. The JSON response may contain audioFrames, and SSE may have separate audio events.</p>
+         * <p>Optional. A JSON boolean value. A value of true requests the gateway to read the business response aloud. The HTTP audio resource must be enabled, and the response must contain readable text. A value of false or omission does not request additional speech. The JSON response may contain audioFrames, and SSE may have separate audio events.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -362,7 +362,7 @@ public class ChatRequest extends TeaModel {
         public Boolean outputAudio;
 
         /**
-         * <p>Optional. A JSON boolean value. false returns a complete JSON response at once, and true returns SSE. If omitted, SSE is used if the actual Accept header contains text/event-stream or X-DashScope-SSE is enabled; otherwise, JSON is used. Strings, numbers, and null are invalid. Explicitly pass a value.</p>
+         * <p>Optional. A JSON boolean value. A value of false returns a complete JSON response at once, and true returns SSE. If omitted, SSE is used if the actual back-to-origin Accept header contains text/event-stream or X-DashScope-SSE is enable. Otherwise, JSON is used. Strings, numbers, and null are invalid. It is recommended to explicitly pass a value.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

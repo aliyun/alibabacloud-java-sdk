@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ManageAgentEntitlementsRequest extends TeaModel {
     /**
-     * <p>The entitlement operation. Set to <code>QUERY</code> to query, <code>UPGRADE</code> to upgrade, or <code>DOWNGRADE</code> to downgrade.</p>
+     * <p>The entitlement operation. Valid values: <code>QUERY</code> for querying, <code>UPGRADE</code> for upgrading, and <code>DOWNGRADE</code> for downgrading.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ManageAgentEntitlementsRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>The target edition. Required for upgrades and downgrades.</p>
+     * <p>The target edition. This parameter is required for upgrades and downgrades.</p>
      * 
      * <strong>example:</strong>
      * <p>PROFESSIONAL</p>
@@ -24,7 +24,7 @@ public class ManageAgentEntitlementsRequest extends TeaModel {
     public String edition;
 
     /**
-     * <p>The idempotency key. Required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+     * <p>The idempotency token. This parameter is required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, and the following special characters: <code>.</code>, <code>_</code>, and <code>-</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>entitlement-change-001</p>

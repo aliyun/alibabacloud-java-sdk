@@ -8,7 +8,7 @@ public class OpenServiceHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The AccessKey used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
+     * <p>The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
      * 
      * <strong>example:</strong>
      * <p>your-gateway-access-key</p>
@@ -17,7 +17,7 @@ public class OpenServiceHeaders extends TeaModel {
     public String xGWAccess;
 
     /**
-     * <p>The random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.</p>
+     * <p>The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.</p>
      * 
      * <strong>example:</strong>
      * <p>cbe5a839-2a4e-4992-a621-10f1ba894cd8</p>
@@ -26,7 +26,7 @@ public class OpenServiceHeaders extends TeaModel {
     public String xGWNonce;
 
     /**
-     * <p>The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.</p>
+     * <p>The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.</p>
      * 
      * <strong>example:</strong>
      * <p>0000000000000000000000000000000000000000000000000000000000000000</p>
@@ -35,7 +35,7 @@ public class OpenServiceHeaders extends TeaModel {
     public String xGWSignature;
 
     /**
-     * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.</p>
+     * <p>The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.</p>
      * 
      * <strong>example:</strong>
      * <p>1800000000000</p>
@@ -44,7 +44,7 @@ public class OpenServiceHeaders extends TeaModel {
     public String xGWTimestamp;
 
     /**
-     * <p>Required. The customer request correlation ID. Exactly one ID is allowed, matching the pattern [A-Za-z0-9._:-]{1,128}. The reserved prefix gw-ingress- cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
+     * <p>The required customer request correlation ID. Exactly one ID is allowed, matching the pattern <code>[A-Za-z0-9._:-]{1,128}</code>. The <code>gw-ingress-</code> reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -8,7 +8,7 @@ public class ManageAgentEntitlementsHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>Required. The tenant AccessKey ID returned upon initial activation.</p>
+     * <p>The required tenant AccessKey ID returned upon initial activation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ManageAgentEntitlementsHeaders extends TeaModel {
     public String xGWAccess;
 
     /**
-     * <p>Required. A random string for the current request, which is included in the tenant signature.</p>
+     * <p>The required random string for the current request, which is used for tenant signature calculation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class ManageAgentEntitlementsHeaders extends TeaModel {
     public String xGWNonce;
 
     /**
-     * <p>Required. The lowercase hexadecimal HMAC-SHA256 signature calculated by using the tenant AccessKey secret.</p>
+     * <p>The required HMAC-SHA256 signature in lowercase hexadecimal, calculated by using the tenant AccessKey secret.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class ManageAgentEntitlementsHeaders extends TeaModel {
     public String xGWSignature;
 
     /**
-     * <p>Required. The current UNIX timestamp in milliseconds, which is included in the tenant signature.</p>
+     * <p>The required current UNIX timestamp in milliseconds, which is used for tenant signature calculation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
