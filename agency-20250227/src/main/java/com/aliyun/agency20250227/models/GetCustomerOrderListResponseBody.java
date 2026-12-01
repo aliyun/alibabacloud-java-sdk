@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCustomerOrderListResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -56,7 +56,7 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -74,7 +74,7 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -217,13 +217,13 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
          * <p>The customer classification.</p>
          * 
          * <strong>example:</strong>
-         * <p>Type C</p>
+         * <p>Class C</p>
          */
         @NameInMap("CustomerClassification")
         public String customerClassification;
 
         /**
-         * <p>The customer UID.</p>
+         * <p>The UID of the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -232,7 +232,7 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
         public Long customerUid;
 
         /**
-         * <p>The coupon amount.</p>
+         * <p>The voucher amount.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -259,12 +259,7 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
         public Long orderId;
 
         /**
-         * <p>The order status. Valid values:</p>
-         * <ul>
-         * <li>1: unpaid</li>
-         * <li>2: paid</li>
-         * <li>3: canceled.</li>
-         * </ul>
+         * <p>The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -273,7 +268,7 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
         public Integer orderStatus;
 
         /**
-         * <p>The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.</p>
+         * <p>The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.</p>
          * 
          * <strong>example:</strong>
          * <p>BUY</p>
@@ -291,10 +286,10 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
         public String paidAt;
 
         /**
-         * <p>The payment type. Valid values:</p>
+         * <p>The payment method. Valid values:</p>
          * <ul>
-         * <li>1: non-delegated payment</li>
-         * <li>2: delegated payment.</li>
+         * <li>1: Self-paid.</li>
+         * <li>2: Paid on behalf.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,12 +335,14 @@ public class GetCustomerOrderListResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The employee who follows up with the customer.</p>
+         * <p>The RAM account of the customer manager.</p>
          */
         @NameInMap("RamAccountForCustomerManagers")
         public java.util.List<String> ramAccountForCustomerManagers;
 
         /**
+         * <p>The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
