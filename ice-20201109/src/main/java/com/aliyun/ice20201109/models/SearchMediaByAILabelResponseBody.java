@@ -14,7 +14,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The collection of matched media assets.</p>
+     * <p>The matched media assets.</p>
      */
     @NameInMap("MediaList")
     public java.util.List<SearchMediaByAILabelResponseBodyMediaList> mediaList;
@@ -152,7 +152,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
 
     public static class SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences extends TeaModel {
         /**
-         * <p>The segment ID.</p>
+         * <p>The clip ID.</p>
          * 
          * <strong>example:</strong>
          * <p>158730355E4B82257D8AA1583A58****</p>
@@ -188,7 +188,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String finegrainName;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -224,7 +224,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String tableBatchSeqId;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -372,7 +372,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String labelType;
 
         /**
-         * <p>The segment information.</p>
+         * <p>The clip information.</p>
          */
         @NameInMap("Occurrences")
         public java.util.List<SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences> occurrences;
@@ -451,7 +451,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
 
     public static class SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo extends TeaModel {
         /**
-         * <p>The segment ID.</p>
+         * <p>The clip ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5FE19530C7A422197535FE74F5DB****</p>
@@ -469,7 +469,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -478,7 +478,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public Double from;
 
         /**
-         * <p>The segment timestamp.</p>
+         * <p>The timestamp of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -487,7 +487,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public Double timestamp;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -544,7 +544,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
 
     public static class SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo extends TeaModel {
         /**
-         * <p>The segment ID.</p>
+         * <p>The clip ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5FE19530C7A422197535FE74F5DB****</p>
@@ -562,7 +562,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -571,7 +571,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public Double from;
 
         /**
-         * <p>The segment timestamp.</p>
+         * <p>The timestamp of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -580,7 +580,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public Double timestamp;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -637,19 +637,19 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
 
     public static class SearchMediaByAILabelResponseBodyMediaListAiData extends TeaModel {
         /**
-         * <p>The AI label information list.</p>
+         * <p>The list of AI label information.</p>
          */
         @NameInMap("AiLabelInfo")
         public java.util.List<SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo> aiLabelInfo;
 
         /**
-         * <p>The speech information list.</p>
+         * <p>The list of speech information.</p>
          */
         @NameInMap("AsrInfo")
         public java.util.List<SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo> asrInfo;
 
         /**
-         * <p>The subtitle information list.</p>
+         * <p>The list of subtitle information.</p>
          */
         @NameInMap("OcrInfo")
         public java.util.List<SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo> ocrInfo;
@@ -789,7 +789,7 @@ public class SearchMediaByAILabelResponseBody extends TeaModel {
         public String storageLocation;
 
         /**
-         * <p>The tag list.</p>
+         * <p>The list of tags.</p>
          * 
          * <strong>example:</strong>
          * <p>Tag1, Tag2</p>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AlterSearchLibRequest extends TeaModel {
     /**
-     * <p>The search library configuration in JSON string format. It includes the following fields:</p>
+     * <p>The search library configuration in JSON string format. The configuration includes the following fields:</p>
      * <ul>
-     * <li>faceGroupIds: the IDs of self-registered face libraries created by calling CreateRecognitionLib. A maximum of three self-registered face libraries are supported, concatenated by commas (,).</li>
+     * <li>faceGroupIds: the IDs of the self-registered face libraries created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries, separated by commas (,).</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -29,7 +29,7 @@ public class SubmitAvatarVideoJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;Text&quot;: &quot;Do you not see the Yellow River\&quot;s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day.&quot;}</p>
+     * <p>{&quot;Text&quot;: &quot;Do you not see the Yellow River&quot;s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day.&quot;}</p>
      */
     @NameInMap("InputConfig")
     public String inputConfig;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSchedulesResponseBody extends TeaModel {
     /**
-     * <p>The page number. Default value: 1.</p>
+     * <p>The current page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListSchedulesResponseBody extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page. Default value: 20. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,13 +23,13 @@ public class ListSchedulesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The program schedule.</p>
+     * <p>The program schedules.</p>
      */
     @NameInMap("Programs")
     public java.util.List<ChannelAssemblyScheduleData> programs;
 
     /**
-     * <p><strong>Request ID</strong></p>
+     * <p><strong>The request ID.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>xxx-xxxx-xxxxx-xxxx</p>
@@ -38,7 +38,7 @@ public class ListSchedulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>

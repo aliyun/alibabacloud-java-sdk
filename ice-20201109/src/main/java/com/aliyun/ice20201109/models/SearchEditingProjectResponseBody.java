@@ -173,7 +173,7 @@ public class SearchEditingProjectResponseBody extends TeaModel {
          * <p>The error message returned when the production of the cloud editing project fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;EventTime&quot;:&quot;2021-08-12T10:04:15Z&quot;,&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;The specified parameter \&quot;LiveStreamConfig\&quot; is not valid. specified parameter example is not valid.</p>
+         * <p>&quot;EventTime&quot;:&quot;2021-08-12T10:04:15Z&quot;,&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;The specified parameter &quot;LiveStreamConfig&quot; is not valid. specified parameter example is not valid.</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;

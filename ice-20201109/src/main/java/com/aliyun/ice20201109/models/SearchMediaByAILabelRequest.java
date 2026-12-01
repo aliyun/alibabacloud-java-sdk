@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchMediaByAILabelRequest extends TeaModel {
     /**
-     * <p>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields use the AND logical operator.</p>
+     * <p>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one matching method for the same field. Filters for different fields use the AND logical operator.</p>
      * <ul>
      * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</li>
      * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</li>
@@ -21,8 +21,8 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     /**
      * <p>The matching mode. Default value: fuzzy. Valid values:</p>
      * <ul>
-     * <li>fuzzy: fuzzy match.</li>
-     * <li>precise: exact match. This mode takes effect only for newly added media assets.</li>
+     * <li>fuzzy: Fuzzy match.</li>
+     * <li>precise: Exact match. This mode takes effect only for newly added media assets.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     public String matchingMode;
 
     /**
-     * <p>The media asset ID. This parameter is required for precise search.</p>
+     * <p>The media asset ID. This parameter is required for fine search.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>c469e944b5a856828dc2</strong></strong></p>
@@ -43,9 +43,9 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     /**
      * <p>The media asset type. Valid values:</p>
      * <ul>
-     * <li>image: images</li>
-     * <li>video: videos</li>
-     * <li>audio: audio</li>
+     * <li>image: Image.</li>
+     * <li>video: Video.</li>
+     * <li>audio: Audio.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,10 +57,10 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     /**
      * <p>The multimodal search type. Default value: FullSearch. Valid values:</p>
      * <ul>
-     * <li>PersonName: person name search</li>
-     * <li>Ocr: subtitle search</li>
-     * <li>AiCategory: AI categorization search</li>
-     * <li>FullSearch: full text search</li>
+     * <li>PersonName: Search by person name.</li>
+     * <li>Ocr: Search by subtitle.</li>
+     * <li>AiCategory: Search by AI categorization.</li>
+     * <li>FullSearch: full text search.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,10 +106,10 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     public String searchLibName;
 
     /**
-     * <p>The sorting of query results. Valid values:</p>
+     * <p>The sorting method for query results. Valid values:</p>
      * <ul>
-     * <li>CreationTime:Desc (default): sorts by creation time in descending order.</li>
-     * <li>CreationTime:Asc: sorts by creation time in ascending order.</li>
+     * <li>CreationTime:Desc: Sorts by creation time in descending order. This is the default value.</li>
+     * <li>CreationTime:Asc: Sorts by creation time in ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -119,10 +119,10 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>Specifies whether to perform a precise search. Valid values:</p>
+     * <p>Specifies whether to perform a fine search. Valid values:</p>
      * <ul>
-     * <li>true: performs a precise search.</li>
-     * <li>false: performs a coarse search.</li>
+     * <li>true: Performs a fine search.</li>
+     * <li>false: Performs a coarse search.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class SearchMediaByAILabelRequest extends TeaModel {
     public String text;
 
     /**
-     * <p>The creation time, in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
+     * <p>The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
      * <ul>
      * <li>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</li>
      * </ul>

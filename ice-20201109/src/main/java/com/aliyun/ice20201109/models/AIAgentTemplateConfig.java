@@ -64,17 +64,17 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The role of the conversation participant. Valid values:</p>
          * <ul>
-         * <li><p>user: User</p>
+         * <li><p>user: User.</p>
          * </li>
-         * <li><p>assistant: Assistant</p>
+         * <li><p>assistant: Assistant.</p>
          * </li>
-         * <li><p>system: System</p>
+         * <li><p>system: System.</p>
          * </li>
-         * <li><p>function: Function</p>
+         * <li><p>function: Function.</p>
          * </li>
-         * <li><p>plugin: Plug-in</p>
+         * <li><p>plugin: Plug-in.</p>
          * </li>
-         * <li><p>tool: Tool</p>
+         * <li><p>tool: Tool.</p>
          * </li>
          * </ul>
          * 
@@ -109,19 +109,20 @@ public class AIAgentTemplateConfig extends TeaModel {
 
     public static class AIAgentTemplateConfigAvatarChat3D extends TeaModel {
         /**
-         * <p>The list of hotwords for ASR. The hotword list supports a maximum of 128 words.</p>
+         * <p>The ASR hot word list. The hot word list supports a maximum of 128 words.</p>
          */
         @NameInMap("AsrHotWords")
         public java.util.List<String> asrHotWords;
 
         /**
-         * <p>The language ID for automatic speech recognition (ASR). Valid values:</p>
+         * <p>The ASR language ID.
+         * Valid values:</p>
          * <ul>
-         * <li>zh_mandarin: Chinese</li>
-         * <li>en: English</li>
-         * <li>zh_en: Chinese and English mixed</li>
-         * <li>es: Spanish</li>
-         * <li>jp: Japanese</li>
+         * <li>zh_mandarin: Chinese.</li>
+         * <li>en: English.</li>
+         * <li>zh_en: Mixed Chinese and English.</li>
+         * <li>es: Spanish.</li>
+         * <li>jp: Japanese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +132,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String asrLanguageId;
 
         /**
-         * <p>The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
+         * <p>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -157,6 +158,12 @@ public class AIAgentTemplateConfig extends TeaModel {
         @NameInMap("BailianAppParams")
         public String bailianAppParams;
 
+        /**
+         * <p>Specifies whether to enable the single-character interruption filtering policy. Default value: <code>true</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("CharBreak")
         public Boolean charBreak;
 
@@ -190,7 +197,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>Specifies whether to enable graceful shutdown. Default value: false.</p>
          * <ul>
-         * <li>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.</li>
+         * <li>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,7 +207,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Boolean gracefulShutdown;
 
         /**
-         * <p>The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
+         * <p>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Good morning, my friend!</p>
@@ -215,13 +222,13 @@ public class AIAgentTemplateConfig extends TeaModel {
         public java.util.List<String> interruptWords;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</p>
          */
         @NameInMap("LlmHistory")
         public java.util.List<AIAgentTemplateConfigAvatarChat3DLlmHistory> llmHistory;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -239,7 +246,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String llmSystemPrompt;
 
         /**
-         * <p>The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.</p>
+         * <p>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -277,9 +284,9 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</p>
          * <ul>
-         * <li>0: Disables the voice activity detection (VAD) feature.</li>
+         * <li>0: Disables the VAD feature.</li>
          * <li>1 to 10: A higher value indicates that it is more difficult to interrupt.</li>
-         * <li>11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.</li>
+         * <li>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -289,7 +296,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Integer vadLevel;
 
         /**
-         * <p>The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
+         * <p>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>zhixiaoxia</p>
@@ -313,9 +320,9 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String voiceprintId;
 
         /**
-         * <p>The volume of the agent\&quot;s speech.</p>
+         * <p>The volume of the agent&quot;s speech.</p>
          * <ul>
-         * <li><p>If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
+         * <li><p>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
          * </li>
          * <li><p>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</p>
          * </li>
@@ -323,9 +330,9 @@ public class AIAgentTemplateConfig extends TeaModel {
          * <ol>
          * <li><p>If volume is set to 0, the output volume is 0.</p>
          * </li>
-         * <li><p>If volume is set to 100, the volume is the original volume.</p>
+         * <li><p>If volume is set to 100, the output volume is the original volume.</p>
          * </li>
-         * <li><p>If volume is set to 200, the volume is twice the original volume.</p>
+         * <li><p>If volume is set to 200, the output volume is twice the original volume.</p>
          * </li>
          * </ol>
          * 
@@ -336,7 +343,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Long volume;
 
         /**
-         * <p>The user\&quot;s instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
+         * <p>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
          * 
          * <strong>example:</strong>
          * <p>How’s the weather today?</p>
@@ -345,7 +352,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String wakeUpQuery;
 
         /**
-         * <p>The override parameters for the workflow. Default value: none.</p>
+         * <p>The workflow override parameters. Default value: none.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -581,17 +588,17 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The role of the conversation participant. Valid values:</p>
          * <ul>
-         * <li><p>user: User</p>
+         * <li><p>user: User.</p>
          * </li>
-         * <li><p>assistant: Assistant</p>
+         * <li><p>assistant: Assistant.</p>
          * </li>
-         * <li><p>system: System</p>
+         * <li><p>system: System.</p>
          * </li>
-         * <li><p>function: Function</p>
+         * <li><p>function: Function.</p>
          * </li>
-         * <li><p>plugin: Plug-in</p>
+         * <li><p>plugin: Plug-in.</p>
          * </li>
-         * <li><p>tool: Tool</p>
+         * <li><p>tool: Tool.</p>
          * </li>
          * </ul>
          * 
@@ -626,19 +633,20 @@ public class AIAgentTemplateConfig extends TeaModel {
 
     public static class AIAgentTemplateConfigVisionChat extends TeaModel {
         /**
-         * <p>The list of hotwords for ASR. The hotword list supports a maximum of 128 words.</p>
+         * <p>The ASR hot word list. The hot word list supports a maximum of 128 words.</p>
          */
         @NameInMap("AsrHotWords")
         public java.util.List<String> asrHotWords;
 
         /**
-         * <p>The language ID for automatic speech recognition (ASR). Valid values:</p>
+         * <p>The ASR language ID.
+         * Valid values:</p>
          * <ul>
-         * <li>zh_mandarin: Chinese</li>
-         * <li>en: English</li>
-         * <li>zh_en: Chinese and English mixed</li>
-         * <li>es: Spanish</li>
-         * <li>jp: Japanese</li>
+         * <li>zh_mandarin: Chinese.</li>
+         * <li>en: English.</li>
+         * <li>zh_en: Mixed Chinese and English.</li>
+         * <li>es: Spanish.</li>
+         * <li>jp: Japanese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -648,7 +656,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String asrLanguageId;
 
         /**
-         * <p>The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
+         * <p>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -665,6 +673,12 @@ public class AIAgentTemplateConfig extends TeaModel {
         @NameInMap("BailianAppParams")
         public String bailianAppParams;
 
+        /**
+         * <p>Specifies whether to enable the single-character interruption filtering policy. Default value: <code>true</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("CharBreak")
         public Boolean charBreak;
 
@@ -697,7 +711,7 @@ public class AIAgentTemplateConfig extends TeaModel {
 
         /**
          * <p>Specifies whether to enable graceful shutdown. Default value: false.</p>
-         * <p>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.</p>
+         * <p>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -706,7 +720,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Boolean gracefulShutdown;
 
         /**
-         * <p>The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
+         * <p>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Good morning, my friend!</p>
@@ -721,13 +735,13 @@ public class AIAgentTemplateConfig extends TeaModel {
         public java.util.List<String> interruptWords;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</p>
          */
         @NameInMap("LlmHistory")
         public java.util.List<AIAgentTemplateConfigVisionChatLlmHistory> llmHistory;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -745,7 +759,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String llmSystemPrompt;
 
         /**
-         * <p>The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.</p>
+         * <p>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -783,9 +797,9 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</p>
          * <ul>
-         * <li>0: Disables the voice activity detection (VAD) feature.</li>
+         * <li>0: Disables the VAD feature.</li>
          * <li>1 to 10: A higher value indicates that it is more difficult to interrupt.</li>
-         * <li>11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.</li>
+         * <li>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -795,7 +809,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Integer vadLevel;
 
         /**
-         * <p>The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
+         * <p>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>zhixiaoxia</p>
@@ -819,12 +833,12 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String voiceprintId;
 
         /**
-         * <p>The volume of the agent\&quot;s speech.</p>
-         * <p>If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
+         * <p>The volume of the agent&quot;s speech.</p>
+         * <p>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
          * <p>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</p>
          * <p>If volume is set to 0, the output volume is 0.</p>
-         * <p>If volume is set to 100, the volume is the original volume.</p>
-         * <p>If volume is set to 200, the volume is twice the original volume.</p>
+         * <p>If volume is set to 100, the output volume is the original volume.</p>
+         * <p>If volume is set to 200, the output volume is twice the original volume.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -833,7 +847,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Long volume;
 
         /**
-         * <p>The user\&quot;s instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
+         * <p>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
          * 
          * <strong>example:</strong>
          * <p>How’s the weather today?</p>
@@ -842,7 +856,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String wakeUpQuery;
 
         /**
-         * <p>The override parameters for the workflow. Default value: none.</p>
+         * <p>The workflow override parameters. Default value: none.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -1070,17 +1084,17 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The role of the conversation participant. Valid values:</p>
          * <ul>
-         * <li><p>user: user</p>
+         * <li><p>user: The user.</p>
          * </li>
-         * <li><p>assistant: assistant</p>
+         * <li><p>assistant: The assistant.</p>
          * </li>
-         * <li><p>system: system</p>
+         * <li><p>system: The system.</p>
          * </li>
-         * <li><p>function: function</p>
+         * <li><p>function: The function.</p>
          * </li>
-         * <li><p>plugin: plug-in</p>
+         * <li><p>plugin: The plug-in.</p>
          * </li>
-         * <li><p>tool: tool</p>
+         * <li><p>tool: The tool.</p>
          * </li>
          * </ul>
          * 
@@ -1115,19 +1129,20 @@ public class AIAgentTemplateConfig extends TeaModel {
 
     public static class AIAgentTemplateConfigVoiceChat extends TeaModel {
         /**
-         * <p>The list of hotwords for ASR. The hotword list supports a maximum of 128 words.</p>
+         * <p>The ASR hot word list. The hot word list supports a maximum of 128 words.</p>
          */
         @NameInMap("AsrHotWords")
         public java.util.List<String> asrHotWords;
 
         /**
-         * <p>The language ID for automatic speech recognition (ASR). Valid values:</p>
+         * <p>The ASR language ID.
+         * Valid values:</p>
          * <ul>
-         * <li>zh_mandarin: Chinese</li>
-         * <li>en: English</li>
-         * <li>zh_en: Chinese and English mixed</li>
-         * <li>es: Spanish</li>
-         * <li>jp: Japanese</li>
+         * <li>zh_mandarin: Chinese.</li>
+         * <li>en: English.</li>
+         * <li>zh_en: Mixed Chinese and English.</li>
+         * <li>es: Spanish.</li>
+         * <li>jp: Japanese.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1137,7 +1152,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String asrLanguageId;
 
         /**
-         * <p>The threshold for speech segmentation detection. Silence exceeding this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
+         * <p>The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -1146,7 +1161,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Integer asrMaxSilence;
 
         /**
-         * <p>The URL of the agent avatar for voice calls. Default value: none.</p>
+         * <p>The avatar URL of the agent for voice calls. Default value: none.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example.com/a.jpg">http://example.com/a.jpg</a></p>
@@ -1155,7 +1170,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String avatarUrl;
 
         /**
-         * <p>The type of the agent avatar URL. Default value: none.</p>
+         * <p>The type of the avatar URL for the agent. Default value: none.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>
@@ -1172,6 +1187,12 @@ public class AIAgentTemplateConfig extends TeaModel {
         @NameInMap("BailianAppParams")
         public String bailianAppParams;
 
+        /**
+         * <p>Specifies whether to enable the single-character interruption filtering policy. Default value: <code>true</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("CharBreak")
         public Boolean charBreak;
 
@@ -1205,7 +1226,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>Specifies whether to enable graceful shutdown. Default value: false.</p>
          * <ul>
-         * <li>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast duration of 10 seconds.</li>
+         * <li>Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1215,7 +1236,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Boolean gracefulShutdown;
 
         /**
-         * <p>The greeting message, which takes effect when joining the session. If not specified, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
+         * <p>The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Good morning, my friend</p>
@@ -1236,7 +1257,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public java.util.List<AIAgentTemplateConfigVoiceChatLlmHistory> llmHistory;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.</p>
+         * <p>The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1254,7 +1275,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String llmSystemPrompt;
 
         /**
-         * <p>The maximum waiting time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.</p>
+         * <p>The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -1292,9 +1313,9 @@ public class AIAgentTemplateConfig extends TeaModel {
         /**
          * <p>The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.</p>
          * <ul>
-         * <li>0: Disables the voice activity detection (VAD) feature.</li>
+         * <li>0: Disables the VAD feature.</li>
          * <li>1 to 10: A higher value indicates that it is more difficult to interrupt.</li>
-         * <li>11: Significantly different from previous values, with lower pre-processing speech damage and stronger anti-interference.</li>
+         * <li>11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1304,7 +1325,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Integer vadLevel;
 
         /**
-         * <p>The ID of the voice, which takes effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset text-to-speech (TTS). Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
+         * <p>The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to <a href="https://help.aliyun.com/document_detail/449563.html">Intelligent speech effect examples</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>zhixiaoxia</p>
@@ -1328,9 +1349,9 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String voiceprintId;
 
         /**
-         * <p>The volume of the agent\&quot;s speech.</p>
+         * <p>The volume of the agent&quot;s speech.</p>
          * <ul>
-         * <li><p>If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
+         * <li><p>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</p>
          * </li>
          * <li><p>If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</p>
          * </li>
@@ -1338,9 +1359,9 @@ public class AIAgentTemplateConfig extends TeaModel {
          * <ol>
          * <li><p>If volume is set to 0, the output volume is 0.</p>
          * </li>
-         * <li><p>If volume is set to 100, the volume is the original volume.</p>
+         * <li><p>If volume is set to 100, the output volume is the original volume.</p>
          * </li>
-         * <li><p>If volume is set to 200, the volume is twice the original volume.</p>
+         * <li><p>If volume is set to 200, the output volume is twice the original volume.</p>
          * </li>
          * </ol>
          * 
@@ -1351,7 +1372,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public Long volume;
 
         /**
-         * <p>The user\&quot;s instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
+         * <p>The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.</p>
          * 
          * <strong>example:</strong>
          * <p>How’s the weather today?</p>
@@ -1360,7 +1381,7 @@ public class AIAgentTemplateConfig extends TeaModel {
         public String wakeUpQuery;
 
         /**
-         * <p>The override parameters for the workflow. Default value: none.</p>
+         * <p>The workflow override parameters. Default value: none.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

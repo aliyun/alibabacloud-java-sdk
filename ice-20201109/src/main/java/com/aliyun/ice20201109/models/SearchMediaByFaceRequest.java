@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class SearchMediaByFaceRequest extends TeaModel {
     /**
-     * <p>The custom filter. JSON string. Supported fields include integer field intField1 and string fields strField1 and strField2. Each field supports only one matching mode. Filters on different fields are combined with an AND relationship.</p>
+     * <p>The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields are combined by using the AND operator.</p>
      * <ul>
-     * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</li>
-     * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}</li>
-     * <li>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}</li>
+     * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</li>
+     * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</li>
+     * <li>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class SearchMediaByFaceRequest extends TeaModel {
     public String entityId;
 
     /**
-     * <p>The token used to identify paginated results under the same search condition. Use this parameter together with the FaceSearchToken parameter in the <a href="https://help.aliyun.com/document_detail/612891.html">refined search operation</a>.</p>
+     * <p>This parameter is used to determine whether the paginated results are returned under the same search conditions. It is used in conjunction with the FaceSearchToken parameter in the <a href="https://help.aliyun.com/document_detail/612891.html">exact search operation</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,8 +40,8 @@ public class SearchMediaByFaceRequest extends TeaModel {
     /**
      * <p>The media asset type. Valid values:</p>
      * <ul>
-     * <li>image: image</li>
-     * <li>video: video</li>
+     * <li>image: Image.</li>
+     * <li>video: Video.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class SearchMediaByFaceRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The page number. Default value: 1.</p>
+     * <p>The current page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -69,7 +69,7 @@ public class SearchMediaByFaceRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page. Default value: 10. Maximum value: 50.</p>
+     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -97,9 +97,9 @@ public class SearchMediaByFaceRequest extends TeaModel {
     public String searchLibName;
 
     /**
-     * <p>The creation time, in millisecond-precision timestamp. gte specifies greater than or equal to, and lte specifies less than or equal to.</p>
+     * <p>The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
      * <ul>
-     * <li>Range, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}</li>
+     * <li>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</li>
      * </ul>
      * 
      * <strong>example:</strong>

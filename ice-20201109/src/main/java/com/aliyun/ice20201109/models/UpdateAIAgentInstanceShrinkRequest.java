@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAIAgentInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The agent configuration to be updated. This configuration is merged with the configuration used when the instance was started. For more information, see the AIAgentConfig definition. The following parameters in AIAgentTemplateConfig can be updated:</p>
+     * <p>The agent configuration to be updated. This configuration is merged with the configuration used to start the instance. For more information, see the AIAgentConfig definition. The following parameters in AIAgentTemplateConfig can be updated:</p>
      * <ul>
      * <li><p>VoiceId</p>
      * </li>
@@ -41,24 +41,24 @@ public class UpdateAIAgentInstanceShrinkRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>The agent template configuration. <strong>[Deprecated]</strong> Use the AgentConfig parameter instead.</p>
+     * <p><strong>[Deprecated]</strong> Agent template configuration. Use the AgentConfig field instead.</p>
      * </blockquote>
-     * <p>The agent configuration to be updated. This configuration is merged with the configuration used when the instance was started. For more information, see the <a href="https://help.aliyun.com/document_detail/2846193.html">AIAgentTemplateConfig</a> definition.
+     * <p>The agent configuration to be updated. This configuration is merged with the configuration used to start the instance. For more information, see the <a href="https://help.aliyun.com/document_detail/2846193.html">AIAgentTemplateConfig</a> definition.
      * The following parameters in AIAgentTemplateConfig can be updated:</p>
      * <ul>
-     * <li><p>VoiceId (voice ID)</p>
+     * <li><p>VoiceId (Voice ID)</p>
      * </li>
-     * <li><p>EnableVoiceInterrupt (enable voice interruption)</p>
+     * <li><p>EnableVoiceInterrupt (Voice interruption)</p>
      * </li>
-     * <li><p>Greeting (greeting)</p>
+     * <li><p>Greeting (Greeting)</p>
      * </li>
-     * <li><p>Volume (volume)</p>
+     * <li><p>Volume (Volume)</p>
      * </li>
-     * <li><p>EnablePushToTalk (enable push-to-talk)</p>
+     * <li><p>EnablePushToTalk (Push-to-talk)</p>
      * </li>
-     * <li><p>UseVoiceprint (use voiceprint)</p>
+     * <li><p>UseVoiceprint (Voiceprint)</p>
      * </li>
-     * <li><p>AsrMaxSilence (maximum ASR silence duration)</p>
+     * <li><p>AsrMaxSilence (Maximum ASR silence duration)</p>
      * </li>
      * </ul>
      */

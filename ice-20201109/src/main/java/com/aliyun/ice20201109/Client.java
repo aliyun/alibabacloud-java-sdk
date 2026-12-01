@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ICE";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("ap-northeast-1", "ice.aliyuncs.com"),
@@ -382,13 +385,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * <li>By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.</li>
      * </ul>
-     * <h3>Input type descriptions</h3>
+     * <h3>Input types</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP listener input. You can push streams to the URL returned by the API by using the RTMP protocol.</li>
-     * <li>RTMP-PULL: Creates an RTMP back-to-origin pull input. The flow pulls RTMP live streams from the origin server that you specify.</li>
-     * <li>SRT-Listener: Creates an SRT listener input. You can push streams to the URL returned by the API by using the SRT protocol.</li>
-     * <li>SRT-Caller: Creates an SRT back-to-origin pull input. The flow pulls SRT live streams from the origin server that you specify.</li>
-     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances are cascaded, Express Connect circuits are used by default. This can be used for cross-region distribution among multiple flows.</li>
+     * <li>RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.</li>
+     * <li>RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.</li>
+     * <li>SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.</li>
+     * <li>SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.</li>
+     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -472,13 +475,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * <li>By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.</li>
      * </ul>
-     * <h3>Input type descriptions</h3>
+     * <h3>Input types</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP listener input. You can push streams to the URL returned by the API by using the RTMP protocol.</li>
-     * <li>RTMP-PULL: Creates an RTMP back-to-origin pull input. The flow pulls RTMP live streams from the origin server that you specify.</li>
-     * <li>SRT-Listener: Creates an SRT listener input. You can push streams to the URL returned by the API by using the SRT protocol.</li>
-     * <li>SRT-Caller: Creates an SRT back-to-origin pull input. The flow pulls SRT live streams from the origin server that you specify.</li>
-     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances are cascaded, Express Connect circuits are used by default. This can be used for cross-region distribution among multiple flows.</li>
+     * <li>RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.</li>
+     * <li>RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.</li>
+     * <li>SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.</li>
+     * <li>SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.</li>
+     * <li>Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -502,11 +505,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Output type descriptions</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server in Settings.</li>
+     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.</li>
      * <li>RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>SRT-Caller: Creates an SRT push output. The flow uses the SRT protocol to push the live stream to the origin server in Settings.</li>
-     * <li>SRT-Listener: Creates an SRT pull output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. This instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, which is active for cross-area distribution among multiple flows.</li>
+     * <li>SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.</li>
+     * <li>SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
+     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -590,11 +593,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Output type descriptions</h3>
      * <ul>
-     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server in Settings.</li>
+     * <li>RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.</li>
      * <li>RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>SRT-Caller: Creates an SRT push output. The flow uses the SRT protocol to push the live stream to the origin server in Settings.</li>
-     * <li>SRT-Listener: Creates an SRT pull output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
-     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. This instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, which is active for cross-area distribution among multiple flows.</li>
+     * <li>SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.</li>
+     * <li>SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.</li>
+     * <li>Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -658,10 +661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Tags media assets created from live streams.</p>
+     * <p>Tags media assets created for live streams.</p>
      * 
      * <b>summary</b> : 
-     * <p>Tags streaming media assets.</p>
+     * <p>Adds a tagging record for a specified streaming media asset, recording the tagged interval and associated business data.</p>
      * 
      * @param request AddStreamTagToSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -705,10 +708,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Tags media assets created from live streams.</p>
+     * <p>Tags media assets created for live streams.</p>
      * 
      * <b>summary</b> : 
-     * <p>Tags streaming media assets.</p>
+     * <p>Adds a tagging record for a specified streaming media asset, recording the tagged interval and associated business data.</p>
      * 
      * @param request AddStreamTagToSearchLibRequest
      * @return AddStreamTagToSearchLibResponse
@@ -722,14 +725,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
-     * <li>To use standard templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for standard templates</a>.</li>
+     * <li>To use common templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for common templates</a>.</li>
      * <li>To use advanced templates, refer to <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</li>
      * </ul>
      * <h3>Limits</h3>
-     * <p>After an advanced template is created, it requires parsing time and its status is Processing. During this period, the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
+     * <p>After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a template for intelligent media production, which supports the video clip feature based on standard and advanced templates. You can invoke AddTemplate to create a template.</p>
+     * <p>Creates a template. Intelligent media production supports the video clip feature based on common and advanced templates, and you can invoke AddTemplate to create a template.</p>
      * 
      * @param request AddTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -793,14 +796,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Usage notes</h3>
      * <ul>
-     * <li>To use standard templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for standard templates</a>.</li>
+     * <li>To use common templates, refer to <a href="https://help.aliyun.com/document_detail/445399.html">Quick start for common templates</a>.</li>
      * <li>To use advanced templates, refer to <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</li>
      * </ul>
      * <h3>Limits</h3>
-     * <p>After an advanced template is created, it requires parsing time and its status is Processing. During this period, the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
+     * <p>After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a template for intelligent media production, which supports the video clip feature based on standard and advanced templates. You can invoke AddTemplate to create a template.</p>
+     * <p>Creates a template. Intelligent media production supports the video clip feature based on common and advanced templates, and you can invoke AddTemplate to create a template.</p>
      * 
      * @param request AddTemplateRequest
      * @return AddTemplateResponse
@@ -860,7 +863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the search index information, such as the index status or index configuration.</p>
+     * <p>Modifies the configuration status or index configuration of a specific type of index in a specified search library.</p>
      * 
      * @param request AlterSearchIndexRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -904,7 +907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the search index information, such as the index status or index configuration.</p>
+     * <p>Modifies the configuration status or index configuration of a specific type of index in a specified search library.</p>
      * 
      * @param request AlterSearchIndexRequest
      * @return AlterSearchIndexResponse
@@ -916,7 +919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a search library.</p>
+     * <p>Modifies the configuration of a specified search library and updates the associated self-registered face libraries.</p>
      * 
      * @param request AlterSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -952,7 +955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a search library.</p>
+     * <p>Modifies the configuration of a specified search library and updates the associated self-registered face libraries.</p>
      * 
      * @param request AlterSearchLibRequest
      * @return AlterSearchLibResponse
@@ -1371,11 +1374,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before the call can succeed.</li>
+     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disables the dual-stream disaster recovery feature for a MediaConnect instance.</p>
+     * <p>Disables the dual-stream disaster recovery feature for a specified MediaConnect instance.</p>
      * 
      * @param request CloseMediaConnectFlowFailoverRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1408,11 +1411,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before the call can succeed.</li>
+     * <li>If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disables the dual-stream disaster recovery feature for a MediaConnect instance.</p>
+     * <p>Disables the dual-stream disaster recovery feature for a specified MediaConnect instance.</p>
      * 
      * @param request CloseMediaConnectFlowFailoverRequest
      * @return CloseMediaConnectFlowFailoverResponse
@@ -1424,7 +1427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables streaming media assets and stops tagging and analysis.</p>
+     * <p>Closes the specified streaming media asset and stops subsequent tagging and analysis.</p>
      * 
      * @param request CloseStreamToSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1464,7 +1467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables streaming media assets and stops tagging and analysis.</p>
+     * <p>Closes the specified streaming media asset and stops subsequent tagging and analysis.</p>
      * 
      * @param request CloseStreamToSearchLibRequest
      * @return CloseStreamToSearchLibResponse
@@ -1722,13 +1725,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
      * <ul>
-     * <li>To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.</li>
+     * <li>To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a voice cloning task to initialize the basic configuration information for the task.</p>
+     * <p>Creates a voice cloning task to initialize and configure the basic information of the voice cloning task.</p>
      * 
      * @param request CreateCustomizedVoiceJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1776,13 +1779,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see <a href="~~2399891#section-gy3-80e-clt~~">Voice cloning billing</a>.</p>
      * <ul>
-     * <li>To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.</li>
+     * <li>To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a voice cloning task to initialize the basic configuration information for the task.</p>
+     * <p>Creates a voice cloning task to initialize and configure the basic information of the voice cloning task.</p>
      * 
      * @param request CreateCustomizedVoiceJobRequest
      * @return CreateCustomizedVoiceJobResponse
@@ -2527,12 +2530,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The flow names cannot be duplicated in the same region.</li>
-     * <li>Take note of the returned flow ID. You may reference it in other API operations.</li>
+     * <li>The name of a flow must be unique within a region.</li>
+     * <li>The flow instance ID is returned in a successful response. Keep the ID secure.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a MediaConnect flow.</p>
+     * <p>Creates a MediaConnect flow instance.</p>
      * 
      * @param request CreateMediaConnectFlowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2569,12 +2572,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The flow names cannot be duplicated in the same region.</li>
-     * <li>Take note of the returned flow ID. You may reference it in other API operations.</li>
+     * <li>The name of a flow must be unique within a region.</li>
+     * <li>The flow instance ID is returned in a successful response. Keep the ID secure.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a MediaConnect flow.</p>
+     * <p>Creates a MediaConnect flow instance.</p>
      * 
      * @param request CreateMediaConnectFlowRequest
      * @return CreateMediaConnectFlowResponse
@@ -3192,10 +3195,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before using this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing</a> methods and pricing of intelligent retrieval.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing methods and pricing of Intelligent Search</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a search index in a search library. A search library can contain multiple search indexes of different types.</p>
+     * <p>Creates a search index in a specified search library, supporting face, intelligent tag, and large model search indexes.</p>
      * 
      * @param request CreateSearchIndexRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3239,10 +3242,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before using this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing</a> methods and pricing of intelligent retrieval.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/2840897.html">billing methods and pricing of Intelligent Search</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a search index in a search library. A search library can contain multiple search indexes of different types.</p>
+     * <p>Creates a search index in a specified search library, supporting face, intelligent tag, and large model search indexes.</p>
      * 
      * @param request CreateSearchIndexRequest
      * @return CreateSearchIndexResponse
@@ -3254,7 +3257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a search media library. You can use the library to store media assets.</p>
+     * <p>Creates a search library to manage media assets involved in searches. You can associate self-registered face libraries through search library configurations.</p>
      * 
      * @param request CreateSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3290,7 +3293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a search media library. You can use the library to store media assets.</p>
+     * <p>Creates a search library to manage media assets involved in searches. You can associate self-registered face libraries through search library configurations.</p>
      * 
      * @param request CreateSearchLibRequest
      * @return CreateSearchLibResponse
@@ -3414,7 +3417,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers a live stream as a media asset.</p>
+     * <p>Registers a live stream as a streaming media asset in a specified search library and returns the media asset ID for subsequent operations such as adding tags, querying tags, or disabling the streaming media asset.</p>
      * 
      * @param request CreateStreamToSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3454,7 +3457,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers a live stream as a media asset.</p>
+     * <p>Registers a live stream as a streaming media asset in a specified search library and returns the media asset ID for subsequent operations such as adding tags, querying tags, or disabling the streaming media asset.</p>
      * 
      * @param request CreateStreamToSearchLibRequest
      * @return CreateStreamToSearchLibResponse
@@ -5117,13 +5120,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is deleted, its source and outputs are also deleted.</li>
-     * <li>When a flow is in the online state, it cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.</li>
+     * <li>You cannot delete a flow instance that is in the online state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a MediaConnect flow.</p>
+     * <p>Deletes a MediaConnect instance by instance ID.</p>
      * 
      * @param request DeleteMediaConnectFlowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5156,13 +5159,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is deleted, its source and outputs are also deleted.</li>
-     * <li>When a flow is in the online state, it cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.</li>
+     * <li>You cannot delete a flow instance that is in the online state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a MediaConnect flow.</p>
+     * <p>Deletes a MediaConnect instance by instance ID.</p>
      * 
      * @param request DeleteMediaConnectFlowRequest
      * @return DeleteMediaConnectFlowResponse
@@ -5175,13 +5178,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the provided Flow instance ID does not exist, the interface will return an error.</li>
-     * <li>When the Flow instance status is online, the input cannot be deleted.</li>
-     * <li>Only after all outputs under the Flow instance have been deleted can the input be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns a fault.</li>
+     * <li>You cannot delete an input when the flow instance status is online.</li>
+     * <li>You can delete an input only after all outputs of the flow instance are deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delete the input of a specific MediaConnect instance</p>
+     * <p>Deletes an input of a MediaConnect instance.</p>
      * 
      * @param request DeleteMediaConnectFlowInputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5218,13 +5221,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the provided Flow instance ID does not exist, the interface will return an error.</li>
-     * <li>When the Flow instance status is online, the input cannot be deleted.</li>
-     * <li>Only after all outputs under the Flow instance have been deleted can the input be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns a fault.</li>
+     * <li>You cannot delete an input when the flow instance status is online.</li>
+     * <li>You can delete an input only after all outputs of the flow instance are deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delete the input of a specific MediaConnect instance</p>
+     * <p>Deletes an input of a MediaConnect instance.</p>
      * 
      * @param request DeleteMediaConnectFlowInputRequest
      * @return DeleteMediaConnectFlowInputResponse
@@ -5237,12 +5240,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is in the online state, its outputs cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns a fault.</li>
+     * <li>You cannot delete an output when the instance status of the flow is online.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an output of a MediaConnect flow.</p>
+     * <p>Deletes an output of a MediaConnect flow instance.</p>
      * 
      * @param request DeleteMediaConnectFlowOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5279,12 +5282,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the specified flow ID is not available, an error code is returned.</li>
-     * <li>When a flow is in the online state, its outputs cannot be deleted.</li>
+     * <li>If the specified flow instance ID does not exist, the API operation returns a fault.</li>
+     * <li>You cannot delete an output when the instance status of the flow is online.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an output of a MediaConnect flow.</p>
+     * <p>Deletes an output of a MediaConnect flow instance.</p>
      * 
      * @param request DeleteMediaConnectFlowOutputRequest
      * @return DeleteMediaConnectFlowOutputResponse
@@ -5296,7 +5299,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete the specified media asset from the search library.</p>
+     * <p>Deletes a media asset record from a specified search library by using the search library name and the media asset ID.</p>
      * 
      * @param request DeleteMediaFromSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5340,7 +5343,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete the specified media asset from the search library.</p>
+     * <p>Deletes a media asset record from a specified search library by using the search library name and the media asset ID.</p>
      * 
      * @param request DeleteMediaFromSearchLibRequest
      * @return DeleteMediaFromSearchLibResponse
@@ -6406,7 +6409,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li><strong>Feature description</strong>: This operation queries the details of a specified agent instance.</li>
-     * <li><strong>Scenarios</strong>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
+     * <li><strong>Scenarios</strong>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6444,7 +6447,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li><strong>Feature description</strong>: This operation queries the details of a specified agent instance.</li>
-     * <li><strong>Scenarios</strong>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
+     * <li><strong>Scenarios</strong>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6736,10 +6739,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the event callback configuration for a specified AIAgent.</p>
+     * <p><em>Feature description</em>*: This operation queries the event callback configuration details of a specified agent.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the event callback configuration for a specified AIAgent.</p>
+     * <p>Retrieves the event callback settings of a specified agent.</p>
      * 
      * @param request DescribeNotifyConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6771,10 +6774,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the event callback configuration for a specified AIAgent.</p>
+     * <p><em>Feature description</em>*: This operation queries the event callback configuration details of a specified agent.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the event callback configuration for a specified AIAgent.</p>
+     * <p>Retrieves the event callback settings of a specified agent.</p>
      * 
      * @param request DescribeNotifyConfigRequest
      * @return DescribeNotifyConfigResponse
@@ -6958,7 +6961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a search index. After you delete a search index, the existing index data is cleared and index-based analysis, storage, and query are not supported for subsequent media assets.</p>
+     * <p>Deletes a specific type of index and its existing index data in a specified search library. After the deletion, newly added media assets are no longer analyzed, stored, or searched by using this type of index.</p>
      * 
      * @param request DropSearchIndexRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6994,7 +6997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a search index. After you delete a search index, the existing index data is cleared and index-based analysis, storage, and query are not supported for subsequent media assets.</p>
+     * <p>Deletes a specific type of index and its existing index data in a specified search library. After the deletion, newly added media assets are no longer analyzed, stored, or searched by using this type of index.</p>
      * 
      * @param request DropSearchIndexRequest
      * @return DropSearchIndexResponse
@@ -7006,7 +7009,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a search library and all media assets in the library.</p>
+     * <p>Deletes a specified search library and its media assets.</p>
      * 
      * @param request DropSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7038,7 +7041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a search library and all media assets in the library.</p>
+     * <p>Deletes a specified search library and its media assets.</p>
      * 
      * @param request DropSearchLibRequest
      * @return DropSearchLibResponse
@@ -7050,7 +7053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables an output of a MediaConnect flow. When disabled, the output retains its configuration, but no live stream is delivered to the destination.</p>
+     * <p>Disables an output of a MediaConnect instance. After the output is disabled, its configuration is retained, but the live stream signal is no longer transmitted.</p>
      * 
      * @param request ForbidMediaConnectFlowOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7086,7 +7089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables an output of a MediaConnect flow. When disabled, the output retains its configuration, but no live stream is delivered to the destination.</p>
+     * <p>Disables an output of a MediaConnect instance. After the output is disabled, its configuration is retained, but the live stream signal is no longer transmitted.</p>
      * 
      * @param request ForbidMediaConnectFlowOutputRequest
      * @return ForbidMediaConnectFlowOutputResponse
@@ -7158,13 +7161,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows you to create an agent instance based on the provided AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
+     * <p>Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
      * <blockquote>
-     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</notice></p>
+     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent instance and returns the channel where the agent is located, the name within the channel, and the token required to join the channel.</p>
+     * <p>Creates an agent instance and returns the channel where the agent is located, the username in the channel, and the token required to join the channel.</p>
      * 
      * @param tmpReq GenerateAIAgentCallRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7238,13 +7241,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows you to create an agent instance based on the provided AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
+     * <p>Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.</p>
      * <blockquote>
-     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</notice></p>
+     * <p>Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent instance and returns the channel where the agent is located, the name within the channel, and the token required to join the channel.</p>
+     * <p>Creates an agent instance and returns the channel where the agent is located, the username in the channel, and the token required to join the channel.</p>
      * 
      * @param request GenerateAIAgentCallRequest
      * @return GenerateAIAgentCallResponse
@@ -9047,7 +9050,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a MediaConnect flow by instance ID.</p>
+     * <p>Retrieves the details of a MediaConnect flow based on the instance ID.</p>
      * 
      * @param request GetMediaConnectFlowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9085,7 +9088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a MediaConnect flow by instance ID.</p>
+     * <p>Retrieves the details of a MediaConnect flow based on the instance ID.</p>
      * 
      * @param request GetMediaConnectFlowRequest
      * @return GetMediaConnectFlowResponse
@@ -9097,7 +9100,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the names of all outputs for a specific MediaConnect instance.</p>
+     * <p>Retrieves the names of all outputs for a MediaConnect instance.</p>
      * 
      * @param request GetMediaConnectFlowAllOutputNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9129,7 +9132,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the names of all outputs for a specific MediaConnect instance.</p>
+     * <p>Retrieves the names of all outputs for a MediaConnect instance.</p>
      * 
      * @param request GetMediaConnectFlowAllOutputNameRequest
      * @return GetMediaConnectFlowAllOutputNameResponse
@@ -9200,7 +9203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9241,7 +9244,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the specified flow instance ID does not exist, the API operation returns an error.</li>
+     * <li>If the specified flow instance ID does not exist, the API returns an error.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9622,10 +9625,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Limits</h3>
-     * <p>This operation supports querying data of video editing tasks from the last three months.</p>
+     * <p>This operation supports querying editing task data only for the last three months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a video editing and producing job, including the task status, timeline, template, and data.</p>
+     * <p>Queries the details of a video editing and producing job, including the task status, timeline, template, and data of the job.</p>
      * 
      * @param request GetMediaProducingJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9658,10 +9661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Limits</h3>
-     * <p>This operation supports querying data of video editing tasks from the last three months.</p>
+     * <p>This operation supports querying editing task data only for the last three months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a video editing and producing job, including the task status, timeline, template, and data.</p>
+     * <p>Queries the details of a video editing and producing job, including the task status, timeline, template, and data of the job.</p>
      * 
      * @param request GetMediaProducingJobRequest
      * @return GetMediaProducingJobResponse
@@ -9761,7 +9764,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the playback URL of a media file (video or audio) by audio or video ID. After integrating the Alibaba Cloud Player SDK (for URL-based playback) or a third-party player, you can use the URL for audio and video playback.</p>
+     * <p>Retrieves the playback URL of a media file, such as a video or an audio file, by using the media ID. After you integrate the ApsaraVideo Player SDK for URL-based playback or a third-party player, you can use the URL to play the media file.</p>
      * 
      * @param request GetPlayInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9801,7 +9804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the playback URL of a media file (video or audio) by audio or video ID. After integrating the Alibaba Cloud Player SDK (for URL-based playback) or a third-party player, you can use the URL for audio and video playback.</p>
+     * <p>Retrieves the playback URL of a media file, such as a video or an audio file, by using the media ID. After you integrate the ApsaraVideo Player SDK for URL-based playback or a third-party player, you can use the URL to play the media file.</p>
      * 
      * @param request GetPlayInfoRequest
      * @return GetPlayInfoResponse
@@ -10245,7 +10248,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves tags of a live stream media asset.</p>
+     * <p>Queries the tagging records of a specified streaming media asset. You can filter the records by tagging start time, sort the records by time, and paginate the results.</p>
      * 
      * @param request GetStreamTagListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10309,7 +10312,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves tags of a live stream media asset.</p>
+     * <p>Queries the tagging records of a specified streaming media asset. You can filter the records by tagging start time, sort the records by time, and paginate the results.</p>
      * 
      * @param request GetStreamTagListRequest
      * @return GetStreamTagListResponse
@@ -10624,7 +10627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation retrieves up to 5,000 audio and video files that meet specified filter conditions, such as video status and category ID. Specify StartTime and EndTime to retrieve data in batches.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of video information.</p>
+     * <p>Queries a list of audio and video media assets based on conditions such as creation time, category, and video status, and supports sorting and paging.</p>
      * 
      * @param request GetVideoListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10683,7 +10686,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation retrieves up to 5,000 audio and video files that meet specified filter conditions, such as video status and category ID. Specify StartTime and EndTime to retrieve data in batches.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of video information.</p>
+     * <p>Queries a list of audio and video media assets based on conditions such as creation time, category, and video status, and supports sorting and paging.</p>
      * 
      * @param request GetVideoListRequest
      * @return GetVideoListResponse
@@ -11091,11 +11094,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Prerequisites</h3>
-     * <p>Before inserting a media asset into the search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> API to create the search library.</p>
+     * <h3>Before you begin</h3>
+     * <p>Before you insert a media asset into a search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> operation to create the search library.</p>
      * 
      * <b>summary</b> : 
-     * <p>Insert a media asset into the search library.</p>
+     * <p>Adds a video, audio, or image to a specified search library, and supports configuring the media asset ID, basic information, and business group. The returned media asset ID can be used to query indexing tasks or perform subsequent operations on the media asset.</p>
      * 
      * @param request InsertMediaToSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11151,11 +11154,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Prerequisites</h3>
-     * <p>Before inserting a media asset into the search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> API to create the search library.</p>
+     * <h3>Before you begin</h3>
+     * <p>Before you insert a media asset into a search library, you must call the <a href="https://help.aliyun.com/document_detail/2584454.html">CreateSearchLib</a> operation to create the search library.</p>
      * 
      * <b>summary</b> : 
-     * <p>Insert a media asset into the search library.</p>
+     * <p>Adds a video, audio, or image to a specified search library, and supports configuring the media asset ID, basic information, and business group. The returned media asset ID can be used to query indexing tasks or perform subsequent operations on the media asset.</p>
      * 
      * @param request InsertMediaToSearchLibRequest
      * @return InsertMediaToSearchLibResponse
@@ -11235,13 +11238,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to query a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), and optional parameters such as the time range (<code>StartTime</code> and <code>EndTime</code>), number of entries per page (<code>PageSize</code>), and current page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call logs of each instance.</p>
+     * <p>Queries a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), an optional time range (<code>StartTime</code> and <code>EndTime</code>), page size (<code>PageSize</code>), and page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</p>
      * <blockquote>
-     * <p>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</p>
+     * <p>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</p>
+     * <p>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</p>
      * 
      * @param request ListAIAgentInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11289,13 +11292,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to query a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), and optional parameters such as the time range (<code>StartTime</code> and <code>EndTime</code>), number of entries per page (<code>PageSize</code>), and current page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call logs of each instance.</p>
+     * <p>Queries a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), an optional time range (<code>StartTime</code> and <code>EndTime</code>), page size (<code>PageSize</code>), and page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</p>
      * <blockquote>
-     * <p>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</p>
+     * <p>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of AI agent instances. You can retrieve all instances or filter them based on specified conditions.</p>
+     * <p>Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.</p>
      * 
      * @param request ListAIAgentInstanceRequest
      * @return ListAIAgentInstanceResponse
@@ -11567,7 +11570,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all tags for media assets in the public media asset library.</p>
+     * <p>Lists all tags for media assets in the public material library.</p>
      * 
      * @param request ListAllPublicMediaTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11603,7 +11606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all tags for media assets in the public media asset library.</p>
+     * <p>Lists all tags for media assets in the public material library.</p>
      * 
      * @param request ListAllPublicMediaTagsRequest
      * @return ListAllPublicMediaTagsResponse
@@ -13017,7 +13020,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of real-time media transcoding templates by calling ListLiveTranscodeTemplates.</p>
+     * <p>Queries real-time media transcoding templates.</p>
      * 
      * @param request ListLiveTranscodeTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13073,7 +13076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of real-time media transcoding templates by calling ListLiveTranscodeTemplates.</p>
+     * <p>Queries real-time media transcoding templates.</p>
      * 
      * @param request ListLiveTranscodeTemplatesRequest
      * @return ListLiveTranscodeTemplatesResponse
@@ -14176,8 +14179,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListSchedules operation to retrieve the program schedule.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Lists the program schedule of a MediaWeaver channel.</p>
+     * <p>Retrieves the program schedule.</p>
      * 
      * @param request ListSchedulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14220,8 +14226,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the ListSchedules operation to retrieve the program schedule.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Lists the program schedule of a MediaWeaver channel.</p>
+     * <p>Retrieves the program schedule.</p>
      * 
      * @param request ListSchedulesRequest
      * @return ListSchedulesResponse
@@ -14233,7 +14242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of search libraries.</p>
+     * <p>Queries the search library list by paging and returns the name, status, configuration, and index information of each search library.</p>
      * 
      * @param request ListSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14269,7 +14278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of search libraries.</p>
+     * <p>Queries the search library list by paging and returns the name, status, configuration, and index information of each search library.</p>
      * 
      * @param request ListSearchLibRequest
      * @return ListSearchLibResponse
@@ -15260,12 +15269,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before this operation, you must add a source to the flow.</li>
-     * <li>After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.</li>
+     * <li>Add an input before calling this operation to enable dual-stream disaster recovery.</li>
+     * <li>After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables Source Failover for a MediaConnect flow.</p>
+     * <p>Enables input dual-stream disaster recovery for a MediaConnect instance.</p>
      * 
      * @param request OpenMediaConnectFlowFailoverRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15298,12 +15307,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before this operation, you must add a source to the flow.</li>
-     * <li>After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.</li>
+     * <li>Add an input before calling this operation to enable dual-stream disaster recovery.</li>
+     * <li>After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables Source Failover for a MediaConnect flow.</p>
+     * <p>Enables input dual-stream disaster recovery for a MediaConnect instance.</p>
      * 
      * @param request OpenMediaConnectFlowFailoverRequest
      * @return OpenMediaConnectFlowFailoverResponse
@@ -15589,7 +15598,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query IPC usage.</p>
+     * <p>Queries the IPC usage.</p>
      * 
      * @param request QueryIpcQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15637,7 +15646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query IPC usage.</p>
+     * <p>Queries the IPC usage.</p>
      * 
      * @param request QueryIpcQuotaRequest
      * @return QueryIpcQuotaResponse
@@ -15722,6 +15731,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Query only the content moderation jobs within the most recent three months.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries a list of content moderation jobs.</p>
+     * 
      * @param request QueryMediaCensorJobListRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryMediaCensorJobListResponse
@@ -15791,6 +15806,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Query only the content moderation jobs within the most recent three months.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries a list of content moderation jobs.</p>
+     * 
      * @param request QueryMediaCensorJobListRequest
      * @return QueryMediaCensorJobListResponse
      */
@@ -15801,7 +15822,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the indexing jobs enabled for a media asset.</p>
+     * <p>Queries the index task information of a specified media asset and returns the processing status, submission time, and completion time of various index tasks.</p>
      * 
      * @param request QueryMediaIndexJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15837,7 +15858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the indexing jobs enabled for a media asset.</p>
+     * <p>Queries the index task information of a specified media asset and returns the processing status, submission time, and completion time of various index tasks.</p>
      * 
      * @param request QueryMediaIndexJobRequest
      * @return QueryMediaIndexJobResponse
@@ -15849,7 +15870,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets details about a search index.</p>
+     * <p>Queries the details of a specific type of index in a specified search library, including the index status and the number of associated media assets.</p>
      * 
      * @param request QuerySearchIndexRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15885,7 +15906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets details about a search index.</p>
+     * <p>Queries the details of a specific type of index in a specified search library, including the index status and the number of associated media assets.</p>
      * 
      * @param request QuerySearchIndexRequest
      * @return QuerySearchIndexResponse
@@ -15897,7 +15918,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets information about a search library.</p>
+     * <p>Queries the configuration and status of a specified search library, and returns the search library information, index configuration status, and index resource readiness status.</p>
      * 
      * @param request QuerySearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15929,7 +15950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets information about a search library.</p>
+     * <p>Queries the configuration and status of a specified search library, and returns the search library information, index configuration status, and index resource readiness status.</p>
      * 
      * @param request QuerySearchLibRequest
      * @return QuerySearchLibResponse
@@ -16505,7 +16526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resumes an output of a MediaConnect flow. When resumed, the output can deliver the live stream to the destination.</p>
+     * <p>Resumes an output of a MediaConnect instance and restores the normal output of live streaming signals.</p>
      * 
      * @param request ResumeMediaConnectFlowOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16541,7 +16562,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resumes an output of a MediaConnect flow. When resumed, the output can deliver the live stream to the destination.</p>
+     * <p>Resumes an output of a MediaConnect instance and restores the normal output of live streaming signals.</p>
      * 
      * @param request ResumeMediaConnectFlowOutputRequest
      * @return ResumeMediaConnectFlowOutputResponse
@@ -16673,7 +16694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reanalyzes search index tasks for specified media assets in batches. You can rerun index tasks for up to 20 media assets per request.</p>
+     * <p>Resubmits the index processing tasks for specified media assets, supporting the specification of index types and batch submission of media asset IDs.</p>
      * 
      * @param request SearchIndexJobRerunRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16717,7 +16738,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reanalyzes search index tasks for specified media assets in batches. You can rerun index tasks for up to 20 media assets per request.</p>
+     * <p>Resubmits the index processing tasks for specified media assets, supporting the specification of index types and batch submission of media asset IDs.</p>
      * 
      * @param request SearchIndexJobRerunRequest
      * @return SearchIndexJobRerunResponse
@@ -16729,10 +16750,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the IMS Multimodal Search Customer Support group and contact us.</p>
+     * <p>For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&amp;A group and retrieve support from us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves media asset information that matches the specified parameters.</p>
+     * <p>Retrieves media assets based on conditional criteria such as the title, creation time, and custom property, and returns the information of the matched media assets. Sorting and paging are supported in the paged query.</p>
      * 
      * @param request SearchMediaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16792,10 +16813,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the IMS Multimodal Search Customer Support group and contact us.</p>
+     * <p>For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&amp;A group and retrieve support from us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves media asset information that matches the specified parameters.</p>
+     * <p>Retrieves media assets based on conditional criteria such as the title, creation time, and custom property, and returns the information of the matched media assets. Sorting and paging are supported in the paged query.</p>
      * 
      * @param request SearchMediaRequest
      * @return SearchMediaResponse
@@ -16807,10 +16828,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset granularity, while precise search returns matched segment information within the media asset.</p>
+     * <p>Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a multimodal search based on person names, subtitles, and AI categories.</p>
+     * <p>Retrieves media assets based on recognized content such as person names, on-screen text, or AI categories. Supports returning matched media assets and hit segments within specified media assets.</p>
      * 
      * @param request SearchMediaByAILabelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16890,10 +16911,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset granularity, while precise search returns matched segment information within the media asset.</p>
+     * <p>Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a multimodal search based on person names, subtitles, and AI categories.</p>
+     * <p>Retrieves media assets based on recognized content such as person names, on-screen text, or AI categories. Supports returning matched media assets and hit segments within specified media assets.</p>
      * 
      * @param request SearchMediaByAILabelRequest
      * @return SearchMediaByAILabelResponse
@@ -16905,10 +16926,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Searches for media assets by face image (coarse search). Accepts a face image as input and returns information about media assets that contain the person.</p>
+     * <p>Retrieves candidate media assets based on an input face image and returns the IDs of the candidate media assets. To obtain the video clips in which the person appears, call SearchMediaClipByFace.</p>
      * 
      * @param request SearchMediaByFaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16976,10 +16997,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Searches for media assets by face image (coarse search). Accepts a face image as input and returns information about media assets that contain the person.</p>
+     * <p>Retrieves candidate media assets based on an input face image and returns the IDs of the candidate media assets. To obtain the video clips in which the person appears, call SearchMediaClipByFace.</p>
      * 
      * @param request SearchMediaByFaceRequest
      * @return SearchMediaByFaceResponse
@@ -16991,10 +17012,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs hybrid search for media assets. Combines intelligent tag text search and large model search capabilities for multi-channel recall, allowing users to search using natural language descriptions.</p>
+     * <p>Queries relevant media assets by combining intelligent tag-based text retrieval and large model retrieval, and supports querying the hit details of a specified media asset.</p>
      * 
      * @param request SearchMediaByHybridRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17058,10 +17079,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs hybrid search for media assets. Combines intelligent tag text search and large model search capabilities for multi-channel recall, allowing users to search using natural language descriptions.</p>
+     * <p>Queries relevant media assets by combining intelligent tag-based text retrieval and large model retrieval, and supports querying the hit details of a specified media asset.</p>
      * 
      * @param request SearchMediaByHybridRequest
      * @return SearchMediaByHybridResponse
@@ -17073,10 +17094,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Searches for media assets by using large models. Users can perform searches by using natural language descriptions.</p>
+     * <p>Retrieves semantically related visual content based on natural language descriptions and returns matching media assets and clip information.</p>
      * 
      * @param request SearchMediaByMultimodalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17136,10 +17157,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Searches for media assets by using large models. Users can perform searches by using natural language descriptions.</p>
+     * <p>Retrieves semantically related visual content based on natural language descriptions and returns matching media assets and clip information.</p>
      * 
      * @param request SearchMediaByMultimodalRequest
      * @return SearchMediaByMultimodalResponse
@@ -17151,10 +17172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries media asset clips by face image in exact search mode and returns the clip information of the matched person in the media assets based on rough search results.</p>
+     * <p>Queries the matching clips of a target person in specified candidate media assets based on face coarse search results, and returns the appearance time intervals and related face information.</p>
      * 
      * @param request SearchMediaClipByFaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17206,10 +17227,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group 30415005038 to join the Intelligent Media Services multimodal search customer support group and contact us.</p>
+     * <p>For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&amp;A group and contact us.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries media asset clips by face image in exact search mode and returns the clip information of the matched person in the media assets based on rough search results.</p>
+     * <p>Queries the matching clips of a target person in specified candidate media assets based on face coarse search results, and returns the appearance time intervals and related face information.</p>
      * 
      * @param request SearchMediaClipByFaceRequest
      * @return SearchMediaClipByFaceResponse
@@ -17911,11 +17932,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.</p>
+     * <h2>Request description</h2>
+     * <p>This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (<code>EnableNotify</code>), set the callback URL for receiving notifications (<code>CallbackUrl</code>), and specify the types of event notifications to receive (<code>EventTypes</code>). Additionally, you can pass a verification token (<code>Token</code>) to enhance security. Upon a successful request, a unique request ID (<code>RequestId</code>) is returned for subsequent tracking.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables event notifications for an AI Agent and sets the Callback URL and the Event Types to subscribe to.</p>
+     * <p>Enables or disables agent event notifications, and configures the callback URL and event types of interest.</p>
      * 
      * @param request SetNotifyConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17971,11 +17992,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.</p>
+     * <h2>Request description</h2>
+     * <p>This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (<code>EnableNotify</code>), set the callback URL for receiving notifications (<code>CallbackUrl</code>), and specify the types of event notifications to receive (<code>EventTypes</code>). Additionally, you can pass a verification token (<code>Token</code>) to enhance security. Upon a successful request, a unique request ID (<code>RequestId</code>) is returned for subsequent tracking.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables event notifications for an AI Agent and sets the Callback URL and the Event Types to subscribe to.</p>
+     * <p>Enables or disables agent event notifications, and configures the callback URL and event types of interest.</p>
      * 
      * @param request SetNotifyConfigRequest
      * @return SetNotifyConfigResponse
@@ -18035,7 +18056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this API to start a configured AI agent instance and engage it in a conversation. You must provide the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user-defined information (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
+     * <p>You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user data (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
      * 
      * <b>summary</b> : 
      * <p>Starts an AI agent instance configured in IMS.</p>
@@ -18112,7 +18133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this API to start a configured AI agent instance and engage it in a conversation. You must provide the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user-defined information (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
+     * <p>You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (<code>AIAgentId</code>) and runtime configuration (<code>RuntimeConfig</code>). Optional parameters include the template configuration (<code>TemplateConfig</code>) and user data (<code>UserData</code>). After the agent instance is successfully started, a unique <code>InstanceId</code> is returned for subsequent tracking or operations.</p>
      * 
      * <b>summary</b> : 
      * <p>Starts an AI agent instance configured in IMS.</p>
@@ -19969,7 +19990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After the job is submitted, a job ID is returned. The job is not yet complete and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/441215.html">Query intelligent production job</a> operation to query the job status.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling <a href="https://help.aliyun.com/document_detail/441215.html">Query an intelligent production job</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits an intelligent production job.</p>
@@ -20050,7 +20071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After the job is submitted, a job ID is returned. The job is not yet complete and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/441215.html">Query intelligent production job</a> operation to query the job status.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling <a href="https://help.aliyun.com/document_detail/441215.html">Query an intelligent production job</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits an intelligent production job.</p>
@@ -22125,7 +22146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a task, a task ID is returned. The task is not completed immediately and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a video understanding task.</p>
@@ -22186,7 +22207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a task, a task ID is returned. The task is not completed immediately and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
+     * <p>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the <a href="https://help.aliyun.com/document_detail/2975154.html">Query intelligent content understanding tasks</a> operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a video understanding task.</p>
@@ -22517,7 +22538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Allows you to specify an agent instance ID and configuration to update the agent configuration, such as the voice.</p>
+     * <p>Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified AI agent instance.</p>
@@ -22574,7 +22595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Allows you to specify an agent instance ID and configuration to update the agent configuration, such as the voice.</p>
+     * <p>Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified AI agent instance.</p>
@@ -23662,12 +23683,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The input can only be modified when the Flow instance status is offline.</li>
-     * <li>The input type cannot be modified.</li>
+     * <li>You can modify the input only when the flow instance status is offline.</li>
+     * <li>You cannot modify the input type.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modify the input information of a specific MediaConnect flow</p>
+     * <p>Modifies the input of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowInputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23728,12 +23749,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The input can only be modified when the Flow instance status is offline.</li>
-     * <li>The input type cannot be modified.</li>
+     * <li>You can modify the input only when the flow instance status is offline.</li>
+     * <li>You cannot modify the input type.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modify the input information of a specific MediaConnect flow</p>
+     * <p>Modifies the input of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowInputRequest
      * @return UpdateMediaConnectFlowInputResponse
@@ -23746,12 +23767,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can modify an output only when the flow is in the offline state.</li>
-     * <li>The output type cannot be modified.</li>
+     * <li>You can modify an output only when the instance status of the flow is offline.</li>
+     * <li>You cannot modify the output type.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies an output of a MediaConnect flow.</p>
+     * <p>Modifies an output of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23812,12 +23833,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can modify an output only when the flow is in the offline state.</li>
-     * <li>The output type cannot be modified.</li>
+     * <li>You can modify an output only when the instance status of the flow is offline.</li>
+     * <li>You cannot modify the output type.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies an output of a MediaConnect flow.</p>
+     * <p>Modifies an output of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowOutputRequest
      * @return UpdateMediaConnectFlowOutputResponse
@@ -23829,7 +23850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the state of a MediaConnect flow.</p>
+     * <p>Modifies the status of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23865,7 +23886,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the state of a MediaConnect flow.</p>
+     * <p>Modifies the status of a MediaConnect flow instance.</p>
      * 
      * @param request UpdateMediaConnectFlowStatusRequest
      * @return UpdateMediaConnectFlowStatusResponse
@@ -24273,7 +24294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Update media asset information in the search library.</p>
+     * <p>Updates the information of an existing media asset in a specified search library. Specifies the target media asset by its ID and submits the updates in the message body.</p>
      * 
      * @param request UpdateMediaToSearchLibRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24317,7 +24338,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Update media asset information in the search library.</p>
+     * <p>Updates the information of an existing media asset in a specified search library. Specifies the target media asset by its ID and submits the updates in the message body.</p>
      * 
      * @param request UpdateMediaToSearchLibRequest
      * @return UpdateMediaToSearchLibResponse

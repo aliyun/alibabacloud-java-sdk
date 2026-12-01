@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateSearchLibRequest extends TeaModel {
     /**
-     * <p>The configuration of the search library. The value is in JSON string format. Fields:</p>
+     * <p>The configuration of the search library. The value is a JSON string that contains the following field:</p>
      * <ul>
-     * <li>faceGroupIds: the IDs of self-registered face libraries created by calling CreateRecognitionLib. A maximum of three self-registered face library IDs are supported, separated by commas (,).</li>
+     * <li>faceGroupIds: the IDs of self-registered face libraries. The face libraries are created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries. Separate multiple IDs with commas (,).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateSearchLibRequest extends TeaModel {
     public String searchLibConfig;
 
     /**
-     * <p>The name of the search library. The name must be a combination of letters and digits. For network monitoring camera (IPC) scenarios, the prefix must be &quot;IPCamera_&quot;. For other scenarios, you can customize the name.</p>
+     * <p>The name of the search library. It must be a combination of digits and letters. For IP camera (IPC) scenarios, the prefix must be &quot;IPCamera_&quot;. For other scenarios, you can customize the name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

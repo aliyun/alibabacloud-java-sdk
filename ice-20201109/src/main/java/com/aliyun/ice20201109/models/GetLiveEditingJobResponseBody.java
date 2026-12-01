@@ -162,7 +162,7 @@ public class GetLiveEditingJobResponseBody extends TeaModel {
         public String mediaURL;
 
         /**
-         * <p>If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.</p>
+         * <p>If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.</p>
          * 
          * <strong>example:</strong>
          * <p>outin-xxxxxx.oss-cn-shanghai.aliyuncs.com</p>
@@ -256,7 +256,7 @@ public class GetLiveEditingJobResponseBody extends TeaModel {
          * <p>The clips.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;StartTime\&quot;: \&quot; 2021-06-21T08:01:00Z\&quot;,  \&quot;EndTime\&quot;: \&quot; 2021-06-21T08:03:00Z\&quot; }]</p>
+         * <p>[{&quot;StartTime&quot;: &quot; 2021-06-21T08:01:00Z&quot;,  &quot;EndTime&quot;: &quot; 2021-06-21T08:03:00Z&quot; }]</p>
          */
         @NameInMap("Clips")
         public String clips;
@@ -373,7 +373,7 @@ public class GetLiveEditingJobResponseBody extends TeaModel {
          * <p>The user-defined data.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;key&quot;: &quot;value\&quot;}</p>
+         * <p>{&quot;key&quot;: &quot;value&quot;}</p>
          */
         @NameInMap("UserData")
         public String userData;

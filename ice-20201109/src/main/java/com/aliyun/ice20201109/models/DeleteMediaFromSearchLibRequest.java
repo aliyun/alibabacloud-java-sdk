@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteMediaFromSearchLibRequest extends TeaModel {
     /**
-     * <p>The ID of the media asset.</p>
+     * <p>The media asset ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteMediaFromSearchLibRequest extends TeaModel {
     public String mediaId;
 
     /**
-     * <p>The message body.</p>
+     * <p>The message body of the media asset information.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -24,7 +24,7 @@ public class DeleteMediaFromSearchLibRequest extends TeaModel {
     public String msgBody;
 
     /**
-     * <p>Namespace.</p>
+     * <p>The namespace.</p>
      * 
      * <strong>example:</strong>
      * <p>name-1</p>
@@ -33,7 +33,7 @@ public class DeleteMediaFromSearchLibRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The name of the search library. Default value: ims-default-search-lib.</p>
+     * <p>The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.</p>
      * 
      * <strong>example:</strong>
      * <p>test1</p>

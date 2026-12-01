@@ -12,6 +12,9 @@ public class VodPackagingConfig extends TeaModel {
 
     /**
      * <p>The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>index</p>
      */
     @NameInMap("ManifestName")
     public String manifestName;
@@ -75,6 +78,9 @@ public class VodPackagingConfig extends TeaModel {
          * <li>AES_128</li>
          * <li>SAMPLE_AES</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>AES_128</p>
          */
         @NameInMap("EncryptionMethod")
         public String encryptionMethod;
@@ -154,12 +160,18 @@ public class VodPackagingConfig extends TeaModel {
     public static class VodPackagingConfigStreamSelection extends TeaModel {
         /**
          * <p>The maximum video stream bitrate in bps.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1000000000</p>
          */
         @NameInMap("MaxVideoBitsPerSecond")
         public Long maxVideoBitsPerSecond;
 
         /**
          * <p>The minimum video stream bitrate in bps.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100000</p>
          */
         @NameInMap("MinVideoBitsPerSecond")
         public Long minVideoBitsPerSecond;
@@ -171,6 +183,9 @@ public class VodPackagingConfig extends TeaModel {
          * <li>VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.</li>
          * <li>VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>ORIGINAL</p>
          */
         @NameInMap("StreamOrder")
         public String streamOrder;

@@ -42,7 +42,7 @@ public class AddTemplateResponseBody extends TeaModel {
 
     public static class AddTemplateResponseBodyTemplate extends TeaModel {
         /**
-         * <p>The configuration of the template.</p>
+         * <p>The Timeline template Config documentation.</p>
          * 
          * <strong>example:</strong>
          * <p>See Config documentation</p>
@@ -51,7 +51,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String config;
 
         /**
-         * <p>The URL of the template cover.</p>
+         * <p>The template cover.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg">http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg</a></p>
@@ -60,7 +60,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String coverUrl;
 
         /**
-         * <p>The source from which the template was created.</p>
+         * <p>The template creation source.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAPI</p>
@@ -69,7 +69,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String createSource;
 
         /**
-         * <p>The source from which the template was modified.</p>
+         * <p>The template modification source.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAPI</p>
@@ -78,7 +78,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String modifiedSource;
 
         /**
-         * <p>The name of the template.</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
          * <p>TemplateName</p>
@@ -87,7 +87,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The media asset ID of the preview video.</p>
+         * <p>The media ID of the preview video.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>01bf24bf41c78b2754cb3187</strong></strong></p>
@@ -96,7 +96,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String previewMedia;
 
         /**
-         * <p>The status of the template.</p>
+         * <p>The template status.</p>
          * 
          * <strong>example:</strong>
          * <p>Available</p>
@@ -105,7 +105,7 @@ public class AddTemplateResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the template.</p>
+         * <p>The template ID.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>01bf24bf41c78b2754cb3187</strong></strong></p>

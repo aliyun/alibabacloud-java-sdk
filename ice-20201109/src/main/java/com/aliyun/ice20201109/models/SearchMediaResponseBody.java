@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchMediaResponseBody extends TeaModel {
     /**
-     * <p>The return code.</p>
+     * <p>The response code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class SearchMediaResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The collection of media assets that meet the requirements.</p>
+     * <p>The matching media assets.</p>
      */
     @NameInMap("MediaInfoList")
     public java.util.List<SearchMediaResponseBodyMediaInfoList> mediaInfoList;
@@ -196,7 +196,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String finegrainName;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -232,7 +232,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String tableBatchSeqId;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -241,7 +241,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public Double to;
 
         /**
-         * <p>The track sequence.</p>
+         * <p>The list of tracks.</p>
          */
         @NameInMap("Tracks")
         public java.util.List<SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrencesTracks> tracks;
@@ -389,7 +389,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String labelType;
 
         /**
-         * <p>The list of segments.</p>
+         * <p>The list of occurrences.</p>
          */
         @NameInMap("Occurrences")
         public java.util.List<SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences> occurrences;
@@ -486,7 +486,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -495,7 +495,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public Double from;
 
         /**
-         * <p>The timestamp of the segment.</p>
+         * <p>The timestamp of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -504,7 +504,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public Double timestamp;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -579,7 +579,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The start time of the segment.</p>
+         * <p>The start time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -588,7 +588,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public Double from;
 
         /**
-         * <p>The timestamp of the segment.</p>
+         * <p>The timestamp of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>1.4</p>
@@ -597,7 +597,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public Double timestamp;
 
         /**
-         * <p>The end time of the segment.</p>
+         * <p>The end time of the clip.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5</p>
@@ -660,7 +660,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public java.util.List<SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo> aiLabelInfo;
 
         /**
-         * <p>The list of speech information.</p>
+         * <p>The list of ASR information.</p>
          */
         @NameInMap("AsrInfo")
         public java.util.List<SearchMediaResponseBodyMediaInfoListAiDataAsrInfo> asrInfo;
@@ -731,7 +731,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String result;
 
         /**
-         * <p>The save type.</p>
+         * <p>The storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>TEXT</p>
@@ -806,7 +806,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The creation time. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+         * <p>The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-30T02:02:17Z</p>
@@ -896,7 +896,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String imagesInput;
 
         /**
-         * <p>The last modification time. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+         * <p>The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-10T12:19Z</p>
@@ -1043,7 +1043,7 @@ public class SearchMediaResponseBody extends TeaModel {
 
     public static class SearchMediaResponseBodyMediaInfoListFileInfoList extends TeaModel {
         /**
-         * <p>The basic file information, including the duration and size.</p>
+         * <p>The basic information of the file, including the duration and size.</p>
          */
         @NameInMap("FileBasicInfo")
         public SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo fileBasicInfo;
@@ -1067,9 +1067,9 @@ public class SearchMediaResponseBody extends TeaModel {
         /**
          * <p>The index status. Valid values:</p>
          * <ul>
-         * <li>Running: running</li>
-         * <li>Fail: failed</li>
-         * <li>Success: successful</li>
+         * <li>Running: Running.</li>
+         * <li>Fail: Failed.</li>
+         * <li>Success: Successful.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1081,9 +1081,9 @@ public class SearchMediaResponseBody extends TeaModel {
         /**
          * <p>The index type. Valid values:</p>
          * <ul>
-         * <li>mm: large model</li>
-         * <li>face: face</li>
-         * <li>aiLabel: intelligent label</li>
+         * <li>mm: Large model.</li>
+         * <li>face: Face.</li>
+         * <li>aiLabel: Smart label.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1171,7 +1171,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String coverURL;
 
         /**
-         * <p>The creation time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+         * <p>The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-01T19:48Z</p>
@@ -1180,7 +1180,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The deletion time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+         * <p>The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-01T19:48Z</p>
@@ -1234,7 +1234,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String mediaType;
 
         /**
-         * <p>The modification time of the media asset. The time follows the ISO 8601 standard and uses UTC (ending with Z).</p>
+         * <p>The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-01T19:48Z</p>
@@ -1252,7 +1252,7 @@ public class SearchMediaResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. It must be unique per user.</p>
+         * <p>The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.</p>
          * 
          * <strong>example:</strong>
          * <p>123-123</p>
@@ -1582,13 +1582,13 @@ public class SearchMediaResponseBody extends TeaModel {
          * <p>The custom filter parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;intField1\&quot;:12,\&quot;strField1\&quot;:\&quot;abc\&quot;}</p>
+         * <p>{&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}</p>
          */
         @NameInMap("CustomFields")
         public String customFields;
 
         /**
-         * <p>The file information list.</p>
+         * <p>The file information.</p>
          */
         @NameInMap("FileInfoList")
         public java.util.List<SearchMediaResponseBodyMediaInfoListFileInfoList> fileInfoList;

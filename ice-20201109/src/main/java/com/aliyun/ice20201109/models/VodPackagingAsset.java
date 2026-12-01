@@ -91,12 +91,18 @@ public class VodPackagingAsset extends TeaModel {
     public static class VodPackagingAssetInput extends TeaModel {
         /**
          * <p>The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OSS://test-bucket/video/202208/test.m3u8</p>
          */
         @NameInMap("Media")
         public String media;
 
         /**
          * <p>The input type. Currently, only OSS is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OSS</p>
          */
         @NameInMap("Type")
         public String type;

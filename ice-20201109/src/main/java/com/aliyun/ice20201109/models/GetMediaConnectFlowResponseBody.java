@@ -76,7 +76,7 @@ public class GetMediaConnectFlowResponseBody extends TeaModel {
 
     public static class GetMediaConnectFlowResponseBodyContent extends TeaModel {
         /**
-         * <p>The time when the flow was created. The time follows the ISO 8601 standard in UTC and ends with Z.</p>
+         * <p>The creation time of the flow. The time is in ISO 8601 format in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-18T01:29:24Z</p>
@@ -103,7 +103,7 @@ public class GetMediaConnectFlowResponseBody extends TeaModel {
         public String flowId;
 
         /**
-         * <p>The flow instance name.</p>
+         * <p>The name of the flow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>AliTestFlow</p>
@@ -121,7 +121,7 @@ public class GetMediaConnectFlowResponseBody extends TeaModel {
         public String flowRegion;
 
         /**
-         * <p>The flow status.</p>
+         * <p>The status of the flow.</p>
          * 
          * <strong>example:</strong>
          * <p>online</p>
@@ -130,7 +130,7 @@ public class GetMediaConnectFlowResponseBody extends TeaModel {
         public String flowStatus;
 
         /**
-         * <p>The time when the flow was started. The time follows the ISO 8601 standard in UTC and ends with Z.</p>
+         * <p>The start time of the flow. The time is in ISO 8601 format in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-18T01:39:24Z</p>

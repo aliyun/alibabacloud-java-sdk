@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchIndexJobRerunRequest extends TeaModel {
     /**
-     * <p>The media asset IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The media asset IDs. Separate multiple IDs with commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,11 @@ public class SearchIndexJobRerunRequest extends TeaModel {
     public String searchLibName;
 
     /**
-     * <p>The task type. Separate multiple types with commas (,). Valid values:</p>
+     * <p>The task types. Separate multiple types with commas. Valid values:</p>
      * <ul>
-     * <li>aiLabel: intelligent tagging.</li>
-     * <li>face: face recognition.</li>
-     * <li>mm: foundation model.</li>
+     * <li>aiLabel: Intelligent tagging.</li>
+     * <li>face: Face.</li>
+     * <li>mm: Large model.</li>
      * </ul>
      * 
      * <strong>example:</strong>

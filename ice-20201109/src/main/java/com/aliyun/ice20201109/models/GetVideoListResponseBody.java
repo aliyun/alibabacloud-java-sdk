@@ -14,7 +14,7 @@ public class GetVideoListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of media assets.</p>
+     * <p>The list of media asset information.</p>
      */
     @NameInMap("MediaList")
     public java.util.List<GetVideoListResponseBodyMediaList> mediaList;
@@ -133,7 +133,7 @@ public class GetVideoListResponseBody extends TeaModel {
         public String coverUrl;
 
         /**
-         * <p>The creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2017-11-14T09:15:50Z</p>
@@ -169,7 +169,7 @@ public class GetVideoListResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The update time. The time is in the yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2017-11-14T09:16:50Z</p>

@@ -11,7 +11,7 @@ public class SubmitVideoCognitionJobRequest extends TeaModel {
     public SubmitVideoCognitionJobRequestInput input;
 
     /**
-     * <p>The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot detection, custom tagging, and action recognition.</p>
+     * <p>The additional request parameters, represented as a JSON string. This parameter supports additional parameters for operators such as natural language processing, shot segmentation, custom tagging, and action recognition.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -31,11 +31,17 @@ public class SubmitVideoCognitionJobRequest extends TeaModel {
     @NameInMap("Params")
     public String params;
 
+    /**
+     * <p>The template configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;AnalyseTypes&quot;:&quot;ocr,face&quot;}</p>
+     */
     @NameInMap("TemplateConfig")
     public String templateConfig;
 
     /**
-     * <p>The template ID used to specify the analysis algorithm. For template-related operations, refer to <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate">Create a custom template</a> and <a href="https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template">Smart tagging template</a>.</p>
+     * <p>The ID of the template used to specify the analysis algorithm. For related operations, see <a href="https://www.alibabacloud.com/help/en/ims/developer-reference/api-ice-2020-11-09-createcustomtemplate">Create a custom template</a> and <a href="https://www.alibabacloud.com/help/en/ims/user-guide/smart-tagging-template">Smart label templates</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>39f8e0bc00***************</p>
@@ -53,7 +59,7 @@ public class SubmitVideoCognitionJobRequest extends TeaModel {
     public String title;
 
     /**
-     * <p>The user-defined data. The data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.</p>
+     * <p>The user-defined data. This data is returned as-is when the result is retrieved. The length cannot exceed 1,024 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;:1}</p>
@@ -116,9 +122,7 @@ public class SubmitVideoCognitionJobRequest extends TeaModel {
 
     public static class SubmitVideoCognitionJobRequestInput extends TeaModel {
         /**
-         * <p>If the Type parameter is set to OSS, specify the OSS address, such as OSS://test-bucket/video/202208/test.mp4.</p>
-         * <p>If the Type parameter is set to Media, specify the mediaId, such as c5c62d8f0361337cab312dce8e77dc6d.</p>
-         * <p>If the Type parameter is set to URL, specify the HTTP URL, such as <a href="https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4">https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4</a>.</p>
+         * <p>The media address. If the Type parameter is set to OSS, specify an OSS address, such as OSS://test-bucket/video/202208/test.mp4. If the Type parameter is set to Media, specify a mediaId, such as c5c62d8f0361337cab312dce8e77dc6d. If the Type parameter is set to URL, specify an HTTP URL, such as <a href="https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4">https://zc-test.oss-cn-shanghai.aliyuncs.com/test/unknowFace.mp4</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>c5c62d8f03613************c6d</p>

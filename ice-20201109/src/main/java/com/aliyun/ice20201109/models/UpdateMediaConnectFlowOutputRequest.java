@@ -14,7 +14,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String cidrs;
 
     /**
-     * <p>The flow ID.</p>
+     * <p>The instance ID of the flow.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String flowId;
 
     /**
-     * <p>The output name.</p>
+     * <p>The name of the output.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String outputName;
 
     /**
-     * <p>The output URL. You can modify this parameter only when the output type is RTMP-PUSH or SRT-Caller.</p>
+     * <p>The output URL. You can modify this parameter when the output type is RTMP-PUSH or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>rtmp://push.test.alivecdn.com/live/alitest</p>
@@ -43,7 +43,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String outputToUrl;
 
     /**
-     * <p>The maximum number of viewers.</p>
+     * <p>The maximum number of concurrent viewers.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -52,7 +52,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String playerLimit;
 
     /**
-     * <p>The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -61,7 +61,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String srtLatency;
 
     /**
-     * <p>The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>FICUBPX4Q77DYHRF</p>
@@ -70,7 +70,7 @@ public class UpdateMediaConnectFlowOutputRequest extends TeaModel {
     public String srtPassphrase;
 
     /**
-     * <p>The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>32</p>

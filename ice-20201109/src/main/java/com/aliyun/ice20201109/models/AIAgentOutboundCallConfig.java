@@ -17,20 +17,22 @@ public class AIAgentOutboundCallConfig extends TeaModel {
     public AIAgentOutboundCallConfigAsrConfig asrConfig;
 
     /**
-     * <p>The automatic speech configuration module for the agent, including LLM waiting prompts and user long-time silence inquiries.</p>
+     * <p>The automatic speech configuration module for the agent, which includes LLM waiting prompts and user long-time silence inquiries.</p>
      */
     @NameInMap("AutoSpeechConfig")
     public AIAgentOutboundCallConfigAutoSpeechConfig autoSpeechConfig;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use BackChannelingConfigs instead.</p>
+     * <blockquote>
+     * <p>Notice: <strong>[Deprecated]</strong> Use BackChannelingConfigs instead.</notice></p>
+     * </blockquote>
      */
     @NameInMap("BackChannelingConfig")
     @Deprecated
     public AIAgentOutboundCallConfigBackChannelingConfig backChannelingConfig;
 
     /**
-     * <p>The backchanneling feature configuration module. After this feature is enabled, the system randomly broadcasts short backchanneling words at specific trigger timings.</p>
+     * <p>The backchanneling feature configuration module. After this feature is enabled, the system randomly broadcasts short backchanneling words at specific trigger times.</p>
      */
     @NameInMap("BackChannelingConfigs")
     public java.util.List<AIAgentOutboundCallConfigBackChannelingConfigs> backChannelingConfigs;
@@ -233,7 +235,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is disabled.</p>
+         * <p>The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -272,13 +274,13 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public java.util.List<String> asrHotWords;
 
         /**
-         * <p>The language ID for automatic speech recognition (ASR). Valid values:</p>
+         * <p>The language ID for ASR. Valid values:</p>
          * <ul>
          * <li><p>zh_mandarin: Chinese</p>
          * </li>
          * <li><p>en: English</p>
          * </li>
-         * <li><p>zh_en: Chinese and English mixed</p>
+         * <li><p>zh_en: Mixed Chinese and English</p>
          * </li>
          * <li><p>es: Spanish</p>
          * </li>
@@ -293,7 +295,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String asrLanguageId;
 
         /**
-         * <p>The silence duration threshold for speech segmentation. If the silence duration exceeds this threshold, the speech is considered segmented. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.</p>
+         * <p>The silence duration threshold for speech segmentation. Silence longer than this threshold is treated as a pause. Valid values: 200 to 1200, in milliseconds. Default value: 400.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -302,7 +304,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Integer asrMaxSilence;
 
         /**
-         * <p>The pass-through parameters for the proprietary ASR integration.</p>
+         * <p>The pass-through parameters for custom ASR integration.</p>
          * 
          * <strong>example:</strong>
          * <p>mode=fast&amp;sample=16000&amp;format=wav</p>
@@ -311,7 +313,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String customParams;
 
         /**
-         * <p>The minimum duration threshold for voice activity detection, which is used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 characters. Default value: empty. This parameter does not take effect when left empty.</p>
+         * <p>The minimum duration threshold for voice activity detection, which is used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000, in milliseconds. Common values are 200 to 500, which correspond to 1 to 4 words. Default value: empty, which indicates that this feature does not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -324,7 +326,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
          * <ul>
          * <li>0: Disables the voice activity detection (VAD) feature.</li>
          * <li>1 to 10: A higher value indicates that it is more difficult to interrupt the speech.</li>
-         * <li>11: Significantly different from previous values. It causes less damage to the conversation voice during pre-processing and provides stronger anti-interference capability.</li>
+         * <li>11: Significantly different from previous values, with lower voice damage during pre-processing and stronger anti-interference capability.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -437,6 +439,12 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         @NameInMap("Messages")
         public java.util.List<AIAgentOutboundCallConfigAutoSpeechConfigLlmPendingMessages> messages;
 
+        /**
+         * <p>The selection mode for the LLM waiting prompt. Valid values: probability and ai_select. probability indicates that a prompt is randomly selected based on the probability of each prompt in Messages. ai_select indicates that the AI selects an appropriate waiting prompt based on the conversation context. If this parameter is not specified, the default value in the management DTO is ai_select. The effect of AI selection depends on the support of the deployed engine.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ai_select</p>
+         */
         @NameInMap("Mode")
         public String mode;
 
@@ -533,7 +541,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String hangupEndWord;
 
         /**
-         * <p>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this number is exceeded, no more inquiries are triggered, and the call is directly closed.</p>
+         * <p>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this number is exceeded, no more inquiries are triggered and the call is directly closed.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -715,7 +723,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
 
     public static class AIAgentOutboundCallConfigBackChannelingConfigsWords extends TeaModel {
         /**
-         * <p>The trigger probability of the phrase. Valid values: 0.0 to 1.0. Required.</p>
+         * <p>The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>0.3</p>
@@ -724,7 +732,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Double probability;
 
         /**
-         * <p>The text of the phrase. The maximum length is 20 characters. Multiple languages are supported. Required.</p>
+         * <p>The text of the phrase. The text can be up to 20 characters in length and supports multiple languages. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -775,7 +783,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Double probability;
 
         /**
-         * <p>The trigger timing for backchanneling. Valid values:</p>
+         * <p>The trigger time for backchanneling. Valid values:</p>
          * <ul>
          * <li>pause_detected: A short pause in speech is detected.</li>
          * </ul>
@@ -787,7 +795,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String triggerStage;
 
         /**
-         * <p>The collection of backchanneling phrases. A maximum of 10 phrases are supported. The length of each phrase cannot exceed 20 characters. The sum of probabilities must be 1.0.</p>
+         * <p>The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length, and the sum of probabilities must be 1.0.</p>
          */
         @NameInMap("Words")
         public java.util.List<AIAgentOutboundCallConfigBackChannelingConfigsWords> words;
@@ -852,9 +860,9 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public java.util.List<String> interruptWords;
 
         /**
-         * <p>Specifies whether to retain the interrupt words and send them to the LLM. Default value: discard.</p>
+         * <p>Specifies whether to retain the interrupt words and send them to the LLM. Default value: false.</p>
          * <blockquote>
-         * <p>Example: If the interrupt word is &quot;wait&quot;, the phrase &quot;wait how is the weather today&quot; becomes &quot;how is the weather today&quot; after the interrupt word is discarded and sent to the LLM.</p>
+         * <p>Example: If the interrupt word is &quot;wait&quot;, the phrase &quot;wait how is the weather today&quot; is changed to &quot;how is the weather today&quot; after the interrupt word is discarded and sent to the LLM.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -864,7 +872,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Boolean keepInterruptWordsForLLM;
 
         /**
-         * <p>The ASR processing policy in the No Interrupting mode. Valid values:</p>
+         * <p>The ASR processing policy in No Interrupting mode. Valid values:</p>
          * <ul>
          * <li><p>cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.</p>
          * </li>
@@ -938,7 +946,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String function;
 
         /**
-         * <p>The name of the LLM function that corresponds to the feature. This name is customized by the user and used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">Standard LLM API</a>.</p>
+         * <p>The name of the LLM function that corresponds to this feature. This name is customized by the user and is used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">Standard LLM API</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>hangup</p>
@@ -971,7 +979,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
 
     public static class AIAgentOutboundCallConfigLlmConfigLlmHistory extends TeaModel {
         /**
-         * <p>The actual text content of the conversation, which records the specific expression or response of the role in the conversation.</p>
+         * <p>The actual text content of the conversation, which records the specific expressions or responses of the role in the conversation.</p>
          * 
          * <strong>example:</strong>
          * <p>hello</p>
@@ -1030,7 +1038,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
          * <p>The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;biz_params\&quot;:{\&quot;user_defined_params\&quot;:{\&quot;your_plugin_id\&quot;:{\&quot;article_index\&quot;:2}}},\&quot;memory_id\&quot;:\&quot;your_memory_id\&quot;,\&quot;image_list\&quot;:[\&quot;<a href="https://your_image_url%5C%5C%22%5D,%5C%5C%22rag_options%5C%5C%22:%7B%5C%5C%22pipeline_ids%5C%5C%22:%5B%5C%5C%22your_id%5C%5C%22%5D,%5C%5C%22file_ids%5C%5C%22:%5B%5C%5C%22DocumentID1%5C%5C%22,%5C%5C%22DocumentID2%5C%5C%22%5D,%5C%5C%22metadata_filter%5C%5C%22:%7B%5C%5C%22name%5C%5C%22:%5C%5C%22ZhangSan%5C%5C%22%7D,%5C%5C%22structured_filter%5C%5C%22:%7B%5C%5C%22key1%5C%5C%22:%5C%5C%22value1%5C%5C%22,%5C%5C%22key2%5C%5C%22:%5C%5C%22value2%5C%5C%22%7D,%5C%5C%22tags%5C%5C%22:%5B%5C%5C%22Tag1%5C%5C%22,%5C%5C%22Tag2%5C%5C%22%5D%7D%7D">https://your_image_url\\&quot;],\\&quot;rag_options\\&quot;:{\\&quot;pipeline_ids\\&quot;:[\\&quot;your_id\\&quot;],\\&quot;file_ids\\&quot;:[\\&quot;DocumentID1\\&quot;,\\&quot;DocumentID2\\&quot;],\\&quot;metadata_filter\\&quot;:{\\&quot;name\\&quot;:\\&quot;ZhangSan\\&quot;},\\&quot;structured_filter\\&quot;:{\\&quot;key1\\&quot;:\\&quot;value1\\&quot;,\\&quot;key2\\&quot;:\\&quot;value2\\&quot;},\\&quot;tags\\&quot;:[\\&quot;Tag1\\&quot;,\\&quot;Tag2\\&quot;]}}</a>&quot;</p>
+         * <p>&quot;{&quot;biz_params&quot;:{&quot;user_defined_params&quot;:{&quot;your_plugin_id&quot;:{&quot;article_index&quot;:2}}},&quot;memory_id&quot;:&quot;your_memory_id&quot;,&quot;image_list&quot;:[&quot;<a href="https://your_image_url%5C%22%5D,%5C%22rag_options%5C%22:%7B%5C%22pipeline_ids%5C%22:%5B%5C%22your_id%5C%22%5D,%5C%22file_ids%5C%22:%5B%5C%22DocumentID1%5C%22,%5C%22DocumentID2%5C%22%5D,%5C%22metadata_filter%5C%22:%7B%5C%22name%5C%22:%5C%22ZhangSan%5C%22%7D,%5C%22structured_filter%5C%22:%7B%5C%22key1%5C%22:%5C%22value1%5C%22,%5C%22key2%5C%22:%5C%22value2%5C%22%7D,%5C%22tags%5C%22:%5B%5C%22Tag1%5C%22,%5C%22Tag2%5C%22%5D%7D%7D">https://your_image_url\&quot;],\&quot;rag_options\&quot;:{\&quot;pipeline_ids\&quot;:[\&quot;your_id\&quot;],\&quot;file_ids\&quot;:[\&quot;DocumentID1\&quot;,\&quot;DocumentID2\&quot;],\&quot;metadata_filter\&quot;:{\&quot;name\&quot;:\&quot;ZhangSan\&quot;},\&quot;structured_filter\&quot;:{\&quot;key1\&quot;:\&quot;value1\&quot;,\&quot;key2\&quot;:\&quot;value2\&quot;},\&quot;tags\&quot;:[\&quot;Tag1\&quot;,\&quot;Tag2\&quot;]}}</a>&quot;</p>
          */
         @NameInMap("BailianAppParams")
         public String bailianAppParams;
@@ -1051,7 +1059,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Boolean historySyncWithTTS;
 
         /**
-         * <p>After this feature is enabled, the complete LLM result is sent to the client after the LLM generates the result.</p>
+         * <p>Specifies whether to send the complete LLM result to the client after the LLM generates the result.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1060,13 +1068,13 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public Boolean llmCompleteReply;
 
         /**
-         * <p>The LLM or MLLM conversation history context.</p>
+         * <p>The conversation history context of the LLM or MLLM.</p>
          */
         @NameInMap("LlmHistory")
         public java.util.List<AIAgentOutboundCallConfigLlmConfigLlmHistory> llmHistory;
 
         /**
-         * <p>The maximum number of retained turns for the LLM or multimodal LLM (MLLM) conversation history context. Default value: 10.</p>
+         * <p>The maximum number of retained turns for the LLM or MLLM conversation history context. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1093,7 +1101,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String openAIExtraQuery;
 
         /**
-         * <p>The maximum delay time for text output in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.</p>
+         * <p>The maximum delay time for text output, in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -1102,7 +1110,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String outputMaxDelay;
 
         /**
-         * <p>The minimum length of text output in characters. Text shorter than this length is cached and waiting to be concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.</p>
+         * <p>The minimum length of text output, in characters. Text shorter than this length is cached and concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -1279,7 +1287,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
         public String emotion;
 
         /**
-         * <p>The language ID. Currently, only MiniMax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects. After this parameter is set, the speech performance in the specified minority language or dialect scenarios is improved. If the minority language type is not clear, you can set this parameter to auto, and the model automatically determines the minority language type. Valid values:</p>
+         * <p>The language ID. Currently, only MiniMax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, and improves the speech performance in these scenarios. If the minority language type is not specified, you can set this parameter to auto, and the model automatically determines the language type. Valid values:</p>
          * <details>
          * <summary>Supported languages</summary>
          * 
@@ -1424,8 +1432,8 @@ public class AIAgentOutboundCallConfig extends TeaModel {
          * <p>The eagerness level. This parameter takes effect only in Semantic mode. It controls the speed at which the AI initiates a response after detecting a pause. Valid values:</p>
          * <ul>
          * <li>Low: Waits patiently with a maximum waiting time of 6 seconds to reduce the risk of being interrupted.</li>
-         * <li>Medium: Balances waiting with a maximum waiting time of 4 seconds. This value is suitable for most scenarios.</li>
-         * <li>High: Responds quickly with a maximum waiting time of 2 seconds. This value improves speed but may increase the risk of false cuts.</li>
+         * <li>Medium: Balances the waiting time with a maximum waiting time of 4 seconds, which is suitable for most scenarios.</li>
+         * <li>High: Responds quickly with a maximum waiting time of 2 seconds, which improves speed but may increase the risk of false cuts.</li>
          * </ul>
          * <p>Default value: empty.</p>
          * 
@@ -1459,7 +1467,7 @@ public class AIAgentOutboundCallConfig extends TeaModel {
          * <li><p>0 to 10000: Custom waiting time. We recommend that you set this value to 0 to 1500.</p>
          * </li>
          * </ul>
-         * <p>Note: This parameter is invalid in normal mode.</p>
+         * <p>Note: This parameter is invalid in Normal mode.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>

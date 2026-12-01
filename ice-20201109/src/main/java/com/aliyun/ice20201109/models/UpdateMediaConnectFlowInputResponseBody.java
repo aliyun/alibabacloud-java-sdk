@@ -14,7 +14,7 @@ public class UpdateMediaConnectFlowInputResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>The call description.</p>
+     * <p>The description of the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -23,7 +23,7 @@ public class UpdateMediaConnectFlowInputResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>52451256-FFEA-5D2E-AA60-EE7053000F22</p>
@@ -32,7 +32,7 @@ public class UpdateMediaConnectFlowInputResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned error code. A value of 0 indicates the call is successful.</p>
+     * <p>The returned error code. A value of 0 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

@@ -62,7 +62,7 @@ public class SearchPublicMediaInfoResponseBody extends TeaModel {
          * <p>The metadata JSON string.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;AuditionUrl\&quot;: \&quot;<a href="http://xxx%5C%5C">http://xxx\\</a>&quot;, \&quot;AuditionCount\&quot;: 3...}&quot;</p>
+         * <p>&quot;{&quot;AuditionUrl&quot;: &quot;<a href="http://xxx%5C">http://xxx\</a>&quot;, &quot;AuditionCount&quot;: 3...}&quot;</p>
          */
         @NameInMap("Data")
         public String data;

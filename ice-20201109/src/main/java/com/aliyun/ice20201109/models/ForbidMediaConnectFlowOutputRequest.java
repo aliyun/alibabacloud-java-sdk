@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ForbidMediaConnectFlowOutputRequest extends TeaModel {
     /**
-     * <p>The ID of the MediaConnect flow.</p>
+     * <p>The instance ID of the flow.</p>
      * 
      * <strong>example:</strong>
      * <p>34900dc6-90ec-4968-af3c-fcd87f231a5f</p>

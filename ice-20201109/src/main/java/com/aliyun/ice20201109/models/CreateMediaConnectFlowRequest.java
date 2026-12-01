@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMediaConnectFlowRequest extends TeaModel {
     /**
-     * <p>The flow name.</p>
+     * <p>The name of the flow instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateMediaConnectFlowRequest extends TeaModel {
     public String flowName;
 
     /**
-     * <p>The region in which the flow resides.</p>
+     * <p>The region where the flow instance resides.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

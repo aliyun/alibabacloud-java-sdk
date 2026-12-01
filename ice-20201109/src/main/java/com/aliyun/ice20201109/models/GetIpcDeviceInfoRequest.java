@@ -28,7 +28,7 @@ public class GetIpcDeviceInfoRequest extends TeaModel {
     public String deviceId;
 
     /**
-     * <p>The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The interval between the end time and the start time cannot exceed 180 days.</p>
+     * <p>The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The difference between the end time and the start time cannot exceed 180 days.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-02-11T12:00:00Z</p>

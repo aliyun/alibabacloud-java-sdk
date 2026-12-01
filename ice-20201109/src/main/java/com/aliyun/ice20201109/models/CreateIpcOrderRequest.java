@@ -7,11 +7,11 @@ public class CreateIpcOrderRequest extends TeaModel {
     /**
      * <p>The capability. Valid values:</p>
      * <ul>
-     * <li>understand: Image understanding. Supports 300 image understanding tasks per day.</li>
-     * <li>understand-reid: Image understanding with ReID. Supports 300 image understanding tasks per day.</li>
-     * <li>search: Search. Supports 75 searches per day.</li>
-     * <li>understand-search: Image understanding and search. Supports 300 image understanding tasks and 75 searches per day.</li>
-     * <li>understand-reid-search: Image understanding with ReID and search. Supports 300 image understanding tasks and 75 searches per day.</li>
+     * <li>understand: image understanding, supporting 300 image understanding tasks per day</li>
+     * <li>understand-reid: image understanding with ReID, supporting 300 image understanding tasks per day</li>
+     * <li>search: search, supporting 75 searches per day</li>
+     * <li>understand-search: image understanding and search, supporting 300 image understanding tasks and 75 searches per day</li>
+     * <li>understand-reid-search: image understanding with ReID and search, supporting 300 image understanding tasks and 75 searches per day</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,9 +32,9 @@ public class CreateIpcOrderRequest extends TeaModel {
     /**
      * <p>The subscription period. Valid values:</p>
      * <ul>
-     * <li>month: Monthly subscription, calculated as 30 days.</li>
-     * <li>quarter: Quarterly subscription, calculated as 90 days.</li>
-     * <li>year: Annual subscription, calculated as 365 days.</li>
+     * <li>month: monthly subscription, calculated as 30 days</li>
+     * <li>quarter: quarterly subscription, calculated as 90 days</li>
+     * <li>year: annual subscription, calculated as 365 days</li>
      * </ul>
      * 
      * <strong>example:</strong>

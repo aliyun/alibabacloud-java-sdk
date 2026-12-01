@@ -31,8 +31,8 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li>true: The operation is successful.</li>
-     * <li>false: The operation fails.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
 
     public static class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition extends TeaModel {
         /**
-         * <p>The height of the bounding box. Unit: pixels.</p>
+         * <p>The height of the bounding box, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>168</p>
@@ -106,7 +106,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public Integer h;
 
         /**
-         * <p>The width of the bounding box. Unit: pixels.</p>
+         * <p>The width of the bounding box, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -115,7 +115,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public Integer w;
 
         /**
-         * <p>The x-axis coordinate of the upper-left vertex. Unit: pixels.</p>
+         * <p>The x-axis coordinate of the upper-left vertex, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>517</p>
@@ -124,7 +124,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public Integer x;
 
         /**
-         * <p>The y-axis coordinate of the upper-left vertex. Unit: pixels.</p>
+         * <p>The y-axis coordinate of the upper-left vertex, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>409</p>
@@ -179,7 +179,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition boxPosition;
 
         /**
-         * <p>The timestamp when the face appears in the media asset. The value is a floating-point number in seconds.</p>
+         * <p>The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.</p>
          * 
          * <strong>example:</strong>
          * <p>62.03302</p>
@@ -212,7 +212,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
 
     public static class SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos extends TeaModel {
         /**
-         * <p>The end time of the matched clip. The value is a floating-point number in seconds.</p>
+         * <p>The end time of the matched clip, in seconds. The value is a floating-point number.</p>
          * 
          * <strong>example:</strong>
          * <p>69.06635</p>
@@ -230,7 +230,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public String expression;
 
         /**
-         * <p>The start time of the matched clip. The value is a floating-point number in seconds.</p>
+         * <p>The start time of the matched clip, in seconds. The value is a floating-point number.</p>
          * 
          * <strong>example:</strong>
          * <p>61.066353</p>
@@ -239,7 +239,7 @@ public class SearchMediaClipByFaceResponseBody extends TeaModel {
         public Float startTime;
 
         /**
-         * <p>The detailed information of the face in the clip.</p>
+         * <p>The specific information of the face in the clip.</p>
          */
         @NameInMap("TrackData")
         public java.util.List<SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData> trackData;

@@ -153,7 +153,7 @@ public class ListAIAgentDialoguesResponseBody extends TeaModel {
          * <p>The extended information. A JSON-formatted extension field used to store additional custom data, such as sentiment tags and intent recognition results.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;addTransferLock\&quot;:true}</p>
+         * <p>{&quot;addTransferLock&quot;:true}</p>
          */
         @NameInMap("Extend")
         public String extend;

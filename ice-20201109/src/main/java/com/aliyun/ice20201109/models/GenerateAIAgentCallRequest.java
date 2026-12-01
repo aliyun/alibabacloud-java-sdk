@@ -17,7 +17,7 @@ public class GenerateAIAgentCallRequest extends TeaModel {
     /**
      * <p>The agent template configurations. The specified configurations are merged and updated with the agent template configurations in the console. If you do not specify this parameter, the default configurations of the agent in the console are used.</p>
      * <blockquote>
-     * <p>Compatibility rules for TemplateConfig: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.</p>
+     * <p>Compatibility rules for TemplateConfig: The fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.</p>
      * </blockquote>
      */
     @NameInMap("AgentConfig")
@@ -30,7 +30,7 @@ public class GenerateAIAgentCallRequest extends TeaModel {
     public GenerateAIAgentCallRequestChatSyncConfig chatSyncConfig;
 
     /**
-     * <p>Optional. The expiration time of the token, in seconds. Default value: 3600. Valid values: 0 to 604800.</p>
+     * <p>Optional. The expiration time of the token. Unit: seconds. Default value: 3600. Valid values: 0 to 604800.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -55,7 +55,7 @@ public class GenerateAIAgentCallRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Agent template configurations. <strong>[Deprecated]</strong> For more information, see the AgentConfig parameter.</p>
+     * <p>The agent template configurations. <strong>[Deprecated]</strong> This parameter is deprecated. For more information, see the AgentConfig parameter.</p>
      * </blockquote>
      */
     @NameInMap("TemplateConfig")
@@ -152,7 +152,7 @@ public class GenerateAIAgentCallRequest extends TeaModel {
 
     public static class GenerateAIAgentCallRequestChatSyncConfig extends TeaModel {
         /**
-         * <p>The agent ID for IM.</p>
+         * <p>The ID of the IM agent.</p>
          * 
          * <strong>example:</strong>
          * <p>**<strong><strong>005e4f309379701645f4</strong></strong></p>

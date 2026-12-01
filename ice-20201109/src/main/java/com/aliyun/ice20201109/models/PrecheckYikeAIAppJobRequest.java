@@ -14,10 +14,10 @@ public class PrecheckYikeAIAppJobRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The application\&quot;s runtime parameters, serialized as a JSON string.</p>
+     * <p>The application&quot;s runtime parameters, serialized as a JSON string.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;LoadImage.1.TargetImage\&quot;:\&quot;794da8a01b8c71f1b973e6e7c7586301\&quot;}</p>
+     * <p>{&quot;LoadImage.1.TargetImage&quot;:&quot;794da8a01b8c71f1b973e6e7c7586301&quot;}</p>
      */
     @NameInMap("AppParams")
     public String appParams;

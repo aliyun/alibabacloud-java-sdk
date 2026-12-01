@@ -17,7 +17,7 @@ public class GetYikeAIAppJobResponseBody extends TeaModel {
      * <p>The input parameters for running the AI application, serialized as a JSON string.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;LoadImage.1.TargetImage\&quot;:\&quot;MediaId1\&quot;}</p>
+     * <p>{&quot;LoadImage.1.TargetImage&quot;:&quot;MediaId1&quot;}</p>
      */
     @NameInMap("AppParams")
     public String appParams;

@@ -14,7 +14,7 @@ public class GenerateAIAgentCallResponseBody extends TeaModel {
     public String AIAgentUserId;
 
     /**
-     * <p>The user ID of the digital human joining the session.</p>
+     * <p>The user ID of the digital human joining the channel.</p>
      * 
      * <strong>example:</strong>
      * <p>avatar_39f8e0bc005e4f309379701645f4****</p>
@@ -50,7 +50,7 @@ public class GenerateAIAgentCallResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ARTC token for the client.</p>
+     * <p>The ARTC token on the client side.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhcHBpZCI6ICIxMjM0MTIzNxxxxx</p>

@@ -20,7 +20,7 @@ public class AddMediaConnectFlowOutputResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>11AA9E73-FBA0-58DC-97BA-D606D847BCB6</p>

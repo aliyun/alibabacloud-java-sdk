@@ -82,7 +82,7 @@ public class GetCategoriesResponseBody extends TeaModel {
          * <p>The category name.</p>
          * 
          * <strong>example:</strong>
-         * <p>First-level category</p>
+         * <p>一级分类</p>
          */
         @NameInMap("CateName")
         public String cateName;

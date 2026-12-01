@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class QueryIpcQuotaRequest extends TeaModel {
     /**
-     * <p>Capability. Default value is understand. Valid values:</p>
+     * <p>The capability. Default value: understand. Valid values:</p>
      * <ul>
-     * <li><p>understand: understanding</p>
-     * </li>
-     * <li><p>understand-reid: understanding with reid</p>
-     * </li>
-     * <li><p>search: search</p>
-     * </li>
+     * <li>understand: Understanding.</li>
+     * <li>understand-reid: Understanding with ReID.</li>
+     * <li>search: Search.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +19,7 @@ public class QueryIpcQuotaRequest extends TeaModel {
     public String capability;
 
     /**
-     * <p>End time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ. The difference between EndTime and StartTime must not exceed 180 days.</p>
+     * <p>The end time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format. The interval between the end time and the start time cannot exceed 180 days.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-09T08:52:00Z</p>
@@ -31,7 +28,7 @@ public class QueryIpcQuotaRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Page number for paging. Default Value: 1.</p>
+     * <p>The page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -40,7 +37,7 @@ public class QueryIpcQuotaRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>Page size, which specifies the number of entries displayed per page. Default value is 10, and the maximum value is 50.</p>
+     * <p>The number of entries per page. Default value: 10. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -49,7 +46,7 @@ public class QueryIpcQuotaRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Start Time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The start time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-08T08:52:00Z</p>

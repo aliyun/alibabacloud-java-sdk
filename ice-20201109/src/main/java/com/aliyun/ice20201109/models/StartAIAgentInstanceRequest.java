@@ -15,7 +15,7 @@ public class StartAIAgentInstanceRequest extends TeaModel {
     public String AIAgentId;
 
     /**
-     * <p>The agent template configuration. The specified configuration is merged and updated with the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.</p>
+     * <p>The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.</p>
      * <blockquote>
      * <p>Compatible with TemplateConfig rules: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. Use AgentConfig instead of TemplateConfig.</p>
      * </blockquote>
@@ -24,20 +24,20 @@ public class StartAIAgentInstanceRequest extends TeaModel {
     public AIAgentConfig agentConfig;
 
     /**
-     * <p>The configuration for synchronizing chat history.</p>
+     * <p>The configuration for synchronizing chat records.</p>
      */
     @NameInMap("ChatSyncConfig")
     public StartAIAgentInstanceRequestChatSyncConfig chatSyncConfig;
 
     /**
-     * <p>The configuration required for the agent runtime.</p>
+     * <p>The runtime configuration required for the agent.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RuntimeConfig")
     public AIAgentRuntimeConfig runtimeConfig;
 
     /**
-     * <p>The unique identifier of the conversation. Default value: none.</p>
+     * <p>The unique identifier of the conversation. No default value.</p>
      * 
      * <strong>example:</strong>
      * <p>f213fbc005e4f309379701645f4****</p>
@@ -46,9 +46,9 @@ public class StartAIAgentInstanceRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The agent template configuration. The specified configuration is merged and updated with the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.</p>
+     * <p>The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.</p>
      * <blockquote>
-     * <p>Agent template configuration. <strong>[Deprecated]</strong> For more information, see the AgentConfig field.</p>
+     * <p><strong>[Deprecated]</strong> The agent template configuration. For more information, see the AgentConfig parameter.</p>
      * </blockquote>
      */
     @NameInMap("TemplateConfig")

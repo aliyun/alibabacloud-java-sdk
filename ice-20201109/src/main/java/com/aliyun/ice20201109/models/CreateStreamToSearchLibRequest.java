@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStreamToSearchLibRequest extends TeaModel {
     /**
-     * <p>The URL of the live stream to be ingested and analyzed.</p>
+     * <p>The URL of the live stream.</p>
      * 
      * <strong>example:</strong>
      * <p>rtmp://xxx</p>

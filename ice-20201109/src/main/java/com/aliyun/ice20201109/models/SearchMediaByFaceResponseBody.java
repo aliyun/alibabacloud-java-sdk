@@ -14,7 +14,7 @@ public class SearchMediaByFaceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of media assets that match the search criteria.</p>
+     * <p>The collection of media assets that meet the search conditions.</p>
      */
     @NameInMap("MediaInfoList")
     public java.util.List<SearchMediaByFaceResponseBodyMediaInfoList> mediaInfoList;
@@ -29,7 +29,7 @@ public class SearchMediaByFaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.</p>
+     * <p>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -38,7 +38,7 @@ public class SearchMediaByFaceResponseBody extends TeaModel {
     public String success;
 
     /**
-     * <p>The total number of media assets that match the search criteria.</p>
+     * <p>The total number of media assets that meet the search conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>163</p>

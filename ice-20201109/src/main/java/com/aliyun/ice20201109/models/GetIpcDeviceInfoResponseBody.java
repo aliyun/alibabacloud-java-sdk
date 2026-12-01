@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetIpcDeviceInfoResponseBody extends TeaModel {
     /**
-     * <p>The list of device identity information.</p>
+     * <p>The list of device identification information.</p>
      */
     @NameInMap("DeviceInfos")
     public java.util.List<GetIpcDeviceInfoResponseBodyDeviceInfos> deviceInfos;
@@ -20,7 +20,7 @@ public class GetIpcDeviceInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>78</p>

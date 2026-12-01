@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryMediaIndexJobResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The return code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The indexing jobs enabled for the media asset.</p>
+     * <p>The list of index task information.</p>
      */
     @NameInMap("IndexJobInfoList")
     public java.util.List<QueryMediaIndexJobResponseBodyIndexJobInfoList> indexJobInfoList;
@@ -29,12 +29,10 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,7 +80,7 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
 
     public static class QueryMediaIndexJobResponseBodyIndexJobInfoList extends TeaModel {
         /**
-         * <p>The end time of the indexing job.</p>
+         * <p>The completion time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-11-21 11:33:51</p>
@@ -91,7 +89,7 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
         public String gmtFinish;
 
         /**
-         * <p>The time when the index job was submitted.</p>
+         * <p>The submission time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-11-21 11:33:50</p>
@@ -100,14 +98,11 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
         public String gmtSubmit;
 
         /**
-         * <p>The index type. Valid values:</p>
+         * <p>The index category. Valid values:</p>
          * <ul>
-         * <li><p>mm: large visual model.</p>
-         * </li>
-         * <li><p>face: face recognition.</p>
-         * </li>
-         * <li><p>aiLabel: smart tagging.</p>
-         * </li>
+         * <li>mm: Large model.</li>
+         * <li>face: Face.</li>
+         * <li>aiLabel: Intelligent tag.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -117,14 +112,11 @@ public class QueryMediaIndexJobResponseBody extends TeaModel {
         public String indexType;
 
         /**
-         * <p>The job status. Valid values:</p>
+         * <p>The task status. Valid values: </p>
          * <ul>
-         * <li><p>Running</p>
-         * </li>
-         * <li><p>Success</p>
-         * </li>
-         * <li><p>Fail</p>
-         * </li>
+         * <li>Running: Running.</li>
+         * <li>Success: Successful.</li>
+         * <li>Fail: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

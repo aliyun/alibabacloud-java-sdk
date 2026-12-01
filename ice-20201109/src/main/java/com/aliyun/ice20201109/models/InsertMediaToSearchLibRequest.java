@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InsertMediaToSearchLibRequest extends TeaModel {
     /**
-     * <p>Image set information. Supports only the IPCamera scenario, and MediaType must be video.</p>
+     * <p>The information about the image set. This parameter is supported only in IP camera scenarios. The MediaType parameter must be set to video.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -21,10 +21,14 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String imagesInput;
 
     /**
-     * <p>The URL of the video, audio, or image file that you want to import to the search library.</p>
-     * <p>Note: Make sure that you specify a correct file name and the bucket in which the file resides is in the same region where this operation is called. Otherwise, the file cannot be found or the operation may fail.</p>
-     * <p>Specify an Object Storage Service (OSS) URL in the following format: oss\://[Bucket name]/[File path]. For example, you can specify oss\://[example-bucket-<strong><strong>]/[object_path-</strong></strong>].</p>
-     * <p>Specify an HTTP URL in the following format: public endpoint. For example, you can specify http\://example-test-\<em>\</em>\<em>\</em>.mp4.</p>
+     * <p>The URL of the video, audio, or image file to be added to the library. Do not use temporary URLs, and ensure that the source file is accessible.</p>
+     * <blockquote>
+     * <p>Ensure that the file name is correct and the bucket is in the same region where the API is called. Otherwise, the file may not be found or the API call may fail.</p>
+     * <ul>
+     * <li>OSS URL (recommended): oss://[bucket name]/[file path], such as oss://[example-bucket-<strong><strong>]/[object_path-</strong></strong>].</li>
+     * <li>HTTP URL: a publicly downloadable URL, such as <a href="http://example-test-****.mp4">http://example-test-****.mp4</a>.</li>
+     * </ul>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +38,7 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String input;
 
     /**
-     * <p>The ID of the media asset. Each media ID is unique. If you leave this parameter empty, a media ID is automatically generated for this parameter.</p>
+     * <p>The ID of the media asset. The ID must be unique. If you do not specify this parameter, the system automatically generates an ID.</p>
      * 
      * <strong>example:</strong>
      * <p>411bed50018971edb60b0764a0ec6***</p>
@@ -43,14 +47,11 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String mediaId;
 
     /**
-     * <p>The type of the media asset. Valid values:</p>
+     * <p>The type of the media asset. Default value: video. Valid values:</p>
      * <ul>
-     * <li><p>video (default)</p>
-     * </li>
-     * <li><p>image</p>
-     * </li>
-     * <li><p>audio</p>
-     * </li>
+     * <li>video: Video.</li>
+     * <li>image: Image.</li>
+     * <li>audio: Audio.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +61,11 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String mediaType;
 
     /**
-     * <p>The message body.</p>
+     * <p>The information about the media asset. The value is a JSON string. Supported fields:</p>
+     * <ul>
+     * <li>title: the title, of the String type.</li>
+     * <li>customFields: the custom fields, of the JSONObject type. This parameter cannot be modified. Supported sub-fields include intField1 of the Integer type, and strField1 and strField2 of the String type.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>{&quot;title&quot;:&quot;test&quot;,&quot;customFields&quot;:{&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}}</p>
@@ -69,7 +74,7 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String msgBody;
 
     /**
-     * <p>Namespace.</p>
+     * <p>The namespace.</p>
      * 
      * <strong>example:</strong>
      * <p>name-1</p>
@@ -78,7 +83,7 @@ public class InsertMediaToSearchLibRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The name of the search library. Default value: ims-default-search-lib.</p>
+     * <p>The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.</p>
      * 
      * <strong>example:</strong>
      * <p>test1</p>

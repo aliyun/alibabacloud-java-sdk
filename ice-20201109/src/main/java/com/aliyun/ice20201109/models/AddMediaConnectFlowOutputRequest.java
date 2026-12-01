@@ -80,7 +80,7 @@ public class AddMediaConnectFlowOutputRequest extends TeaModel {
     public Integer playerLimit;
 
     /**
-     * <p>The SRT latency. This parameter is required only when the output type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -89,7 +89,7 @@ public class AddMediaConnectFlowOutputRequest extends TeaModel {
     public Integer srtLatency;
 
     /**
-     * <p>The SRT encryption passphrase. This parameter is required only when the output type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>BETTERG08S01</p>
@@ -98,7 +98,7 @@ public class AddMediaConnectFlowOutputRequest extends TeaModel {
     public String srtPassphrase;
 
     /**
-     * <p>The SRT encryption key length. This parameter is required only when the output type is SRT-Listener or SRT-Caller.</p>
+     * <p>The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
      * 
      * <strong>example:</strong>
      * <p>32</p>

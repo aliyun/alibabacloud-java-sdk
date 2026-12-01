@@ -271,7 +271,7 @@ public class ListWorkflowTasksResponseBody extends TeaModel {
          * <p>The input of the workflow task.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Type\&quot;:\&quot;Media\&quot;,\&quot;Media\&quot;:\&quot;<strong><strong>8b40884171efb0d9e7f7f458</strong></strong>\&quot;}</p>
+         * <p>{&quot;Type&quot;:&quot;Media&quot;,&quot;Media&quot;:&quot;<strong><strong>8b40884171efb0d9e7f7f458</strong></strong>&quot;}</p>
          */
         @NameInMap("TaskInput")
         public String taskInput;

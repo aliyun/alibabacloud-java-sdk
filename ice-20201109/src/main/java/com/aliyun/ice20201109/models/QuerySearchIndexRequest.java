@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class QuerySearchIndexRequest extends TeaModel {
     /**
-     * <p>The category of the index. Valid values:</p>
+     * <p>The index type. Valid values:</p>
      * <ul>
-     * <li><p>mm: large visual model.</p>
-     * </li>
-     * <li><p>face: face recognition.</p>
-     * </li>
-     * <li><p>aiLabel: smart tagging.</p>
-     * </li>
+     * <li>mm: Large model.</li>
+     * <li>face: Face.</li>
+     * <li>aiLabel: Smart tag.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,10 +22,8 @@ public class QuerySearchIndexRequest extends TeaModel {
     /**
      * <p>The name of the search library.</p>
      * <ul>
-     * <li><p>If you leave this parameter empty, the search index is created in the default search library of Intelligent Media Service (IMS). Default value: ims-default-search-lib.</p>
-     * </li>
-     * <li><p>To query information about an existing search library, call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> API operation.</p>
-     * </li>
+     * <li>If you do not specify a search library name, the search index is created in the default search library of IMS by default. Default value: ims-default-search-lib.</li>
+     * <li>You can also call the <a href="https://help.aliyun.com/document_detail/2584455.html">QuerySearchLib</a> operation to query existing search libraries.</li>
      * </ul>
      * 
      * <strong>example:</strong>

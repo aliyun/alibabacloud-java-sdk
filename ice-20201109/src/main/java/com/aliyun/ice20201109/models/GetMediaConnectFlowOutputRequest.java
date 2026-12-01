@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMediaConnectFlowOutputRequest extends TeaModel {
     /**
-     * <p>The flow instance ID.</p>
+     * <p>The Flow instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -7,8 +7,8 @@ public class CreateCustomizedVoiceJobRequest extends TeaModel {
     /**
      * <p>The gender. Valid values:</p>
      * <ul>
-     * <li>female: female.</li>
-     * <li>male: male.</li>
+     * <li>female: Female.</li>
+     * <li>male: Male.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,9 +21,9 @@ public class CreateCustomizedVoiceJobRequest extends TeaModel {
     /**
      * <p>The scenario. Valid values:</p>
      * <ul>
-     * <li>story: story.</li>
-     * <li>interaction: interaction.</li>
-     * <li>navigation: navigation.</li>
+     * <li>story: Story.</li>
+     * <li>interaction: Interaction.</li>
+     * <li>navigation: Navigation.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,9 +34,9 @@ public class CreateCustomizedVoiceJobRequest extends TeaModel {
     public String scenario;
 
     /**
-     * <p>The voice description.</p>
+     * <p>The description of the voice.</p>
      * <ul>
-     * <li>The description cannot exceed 256 characters.</li>
+     * <li>The description cannot exceed 256 characters in length.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,11 +46,11 @@ public class CreateCustomizedVoiceJobRequest extends TeaModel {
     public String voiceDesc;
 
     /**
-     * <p>The custom voice ID (English name or pinyin of the voice).</p>
+     * <p>The custom voice ID, which can be the English name or Pinyin of the voice.</p>
      * <ul>
-     * <li>The ID cannot be the same as any of your other custom voice IDs.</li>
-     * <li>The ID cannot exceed 32 characters.</li>
-     * <li>Only letters and numbers are supported.</li>
+     * <li>The ID cannot be the same as the ID of any other custom voice.</li>
+     * <li>The ID cannot exceed 32 characters in length.</li>
+     * <li>Only letters and digits are supported.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -61,9 +61,9 @@ public class CreateCustomizedVoiceJobRequest extends TeaModel {
     public String voiceId;
 
     /**
-     * <p>The voice name (generally a Chinese name).</p>
+     * <p>The name of the voice, which is typically a Chinese name.</p>
      * <ul>
-     * <li>The name cannot exceed 32 characters.</li>
+     * <li>The name cannot exceed 32 characters in length.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -14,11 +14,11 @@ public class SubmitIProductionJobShrinkRequest extends TeaModel {
      * <li><strong>CaptionExtraction</strong>: subtitle fetch</li>
      * <li><strong>VideoGreenScreenMatting</strong>: image matting</li>
      * <li><strong>FaceBeauty</strong>: video face beautification</li>
-     * <li><strong>VideoH2V</strong>: video landscape-to-portrait conversion</li>
+     * <li><strong>VideoH2V</strong>: video horizontal-to-vertical conversion</li>
      * <li><strong>MusicSegmentDetect</strong>: chorus detection</li>
-     * <li><strong>AudioBeatDetection</strong>: beat detection</li>
+     * <li><strong>AudioBeatDetection</strong>: audio beat detection</li>
      * <li><strong>AudioQualityAssessment</strong>: audio quality assessment</li>
-     * <li><strong>SpeechDenoise</strong>: speech noise reduction</li>
+     * <li><strong>SpeechDenoise</strong>: speech denoising</li>
      * <li><strong>AudioMixing</strong>: audio mixing</li>
      * <li><strong>MusicDemix</strong>: vocal and accompaniment separation</li>
      * </ul>
@@ -32,7 +32,7 @@ public class SubmitIProductionJobShrinkRequest extends TeaModel {
 
     /**
      * <p>The input media. OSS paths and media asset IDs are supported.</p>
-     * <p>The file requirements for the input media vary based on the algorithm feature. For more information, see the supplementary instructions below.</p>
+     * <p>The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Input")
@@ -48,11 +48,11 @@ public class SubmitIProductionJobShrinkRequest extends TeaModel {
     public String jobParams;
 
     /**
-     * <p>The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is used. You can leave this parameter empty and use the default model.</p>
-     * <p>The following algorithm features support non-default models:</p>
+     * <p>The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.</p>
+     * <p>Currently, the following algorithm features support non-default models:</p>
      * <ul>
      * <li>VideoDetext<ul>
-     * <li>ModelId = algo-video-detext-new: a subtitle removal algorithm that delivers better results but runs slower and costs more than the default algorithm.</li>
+     * <li>ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.</li>
      * </ul>
      * </li>
      * </ul>

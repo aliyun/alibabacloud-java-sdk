@@ -14,7 +14,7 @@ public class SearchMediaClipByFaceRequest extends TeaModel {
     public String entityId;
 
     /**
-     * <p>The face search token. Keep this value consistent with the FaceSearchToken value in the <a href="https://help.aliyun.com/document_detail/612893.html">rough search operation</a>. This parameter is used to determine whether the paginated results are returned under the same search conditions.</p>
+     * <p>The value must be the same as the FaceSearchToken value in the <a href="https://help.aliyun.com/document_detail/612893.html">coarse search operation</a>. This parameter is used to determine whether the paginated results are returned under the same search conditions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

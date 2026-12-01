@@ -17,7 +17,7 @@ public class SearchPublicMediaInfoRequest extends TeaModel {
      * <p>The matching conditions for dynamic metadata search.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;ApprovalStatus=\&quot;Available\&quot;&amp;MaterialBags=\&quot;boutiquemusic\&quot;&amp;Mood=\&quot;Nervous\&quot;&quot;</p>
+     * <p>&quot;ApprovalStatus=&quot;Available&quot;&amp;MaterialBags=&quot;boutiquemusic&quot;&amp;Mood=&quot;Nervous&quot;&quot;</p>
      */
     @NameInMap("DynamicMetaDataMatchFields")
     public String dynamicMetaDataMatchFields;

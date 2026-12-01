@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAllPublicMediaTagsResponseBody extends TeaModel {
     /**
-     * <p>The list of tags in the public media asset library.</p>
+     * <p>The list of tags in the public material library.</p>
      */
     @NameInMap("MediaTagList")
     public java.util.List<ListAllPublicMediaTagsResponseBodyMediaTagList> mediaTagList;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B45F83B7-7F87-4792-BFE9-63CD2137CAF0</p>
@@ -101,7 +101,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
 
     public static class ListAllPublicMediaTagsResponseBodyMediaTagList extends TeaModel {
         /**
-         * <p>The ID of the media asset tag.</p>
+         * <p>The ID of the media tag.</p>
          * 
          * <strong>example:</strong>
          * <p>sticker-gif</p>
@@ -110,7 +110,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
         public String mediaTagId;
 
         /**
-         * <p>The Chinese name of the media asset tag.</p>
+         * <p>The Chinese name of the media tag.</p>
          * 
          * <strong>example:</strong>
          * <p>动图</p>
@@ -119,7 +119,7 @@ public class ListAllPublicMediaTagsResponseBody extends TeaModel {
         public String mediaTagNameChinese;
 
         /**
-         * <p>The English name of the media asset tag.</p>
+         * <p>The English name of the media tag.</p>
          * 
          * <strong>example:</strong>
          * <p>Gif</p>

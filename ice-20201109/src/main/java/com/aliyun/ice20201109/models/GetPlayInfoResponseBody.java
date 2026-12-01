@@ -11,7 +11,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
     public GetPlayInfoResponseBodyMediaBase mediaBase;
 
     /**
-     * <p>The audio or video playback information (stream information).</p>
+     * <p>The playback information (stream information) of the audio or video.</p>
      */
     @NameInMap("PlayInfoList")
     public java.util.List<GetPlayInfoResponseBodyPlayInfoList> playInfoList;
@@ -56,11 +56,11 @@ public class GetPlayInfoResponseBody extends TeaModel {
 
     public static class GetPlayInfoResponseBodyMediaBase extends TeaModel {
         /**
-         * <p>The category ID. You can obtain the category ID by using the following methods:</p>
+         * <p>The category ID. You can obtain the category ID by using one of the following methods:</p>
          * <ul>
-         * <li>Log on to the <a href="https://ims.console.aliyun.com">IMS console</a> and choose <strong>Media Asset Management</strong> &gt; <strong>Category Management</strong> to view the category ID.</li>
-         * <li>When you create a category by calling the create category operation, the category ID is the value of CateId in the response.</li>
-         * <li>When you query a category by calling the get category operation, the category ID is the value of CateId in the response.</li>
+         * <li>Log on to the <a href="https://ims.console.aliyun.com">IMS console</a> and choose <strong>Media Assets</strong> &gt; <strong>Categories</strong> to view the category ID.</li>
+         * <li>Call the API operation for creating a category. The category ID is the value of the CateId response parameter.</li>
+         * <li>Call the API operation for querying a category. The category ID is the value of the CateId response parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -70,7 +70,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public Long cateId;
 
         /**
-         * <p>The cover URL.</p>
+         * <p>The URL of the cover image.</p>
          * 
          * <strong>example:</strong>
          * <p>https://***.oss-cn-shanghai.aliyuncs.com/cover/281c64d6-b5fb-4c57-97cd-84da56a8b151_large_cover_url.jpg</p>
@@ -79,7 +79,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String coverURL;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The time is in the ISO 8601 format and includes the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-09-22T10:07:31+08:00</p>
@@ -97,7 +97,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The media asset ID.</p>
+         * <p>The media ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2eea77a61c7b4ddd95bec34a6f65b***</p>
@@ -110,11 +110,11 @@ public class GetPlayInfoResponseBody extends TeaModel {
          * <ul>
          * <li><p>A maximum of 16 tags are supported.</p>
          * </li>
-         * <li><p>Separate multiple tags with commas (,).</p>
+         * <li><p>Separate multiple tags with commas.</p>
          * </li>
-         * <li><p>Each tag can be up to 32 bytes in length.</p>
+         * <li><p>Each tag cannot exceed 32 bytes in size.</p>
          * </li>
-         * <li><p>UTF-8 encoding is used.</p>
+         * <li><p>The tags are encoded in UTF-8.</p>
          * </li>
          * </ul>
          * 
@@ -126,8 +126,8 @@ public class GetPlayInfoResponseBody extends TeaModel {
 
         /**
          * <p>The media file type. Valid values:</p>
-         * <p>video: video.
-         * audio: audio only.</p>
+         * <p>video: Video.
+         * audio: Audio only.</p>
          * 
          * <strong>example:</strong>
          * <p>video</p>
@@ -138,13 +138,13 @@ public class GetPlayInfoResponseBody extends TeaModel {
         /**
          * <p>The resource status. Valid values:</p>
          * <ul>
-         * <li><p>Init: The source file is not ready.</p>
+         * <li><p>Init: The initial state. The source file is not ready.</p>
          * </li>
-         * <li><p>Preparing: The source file is being prepared, for example, being uploaded or composed.</p>
+         * <li><p>Preparing: The source file is being prepared, such as being uploaded or edited and produced.</p>
          * </li>
-         * <li><p>PrepareFail: The source file failed to be prepared, for example, failed to obtain source file information.</p>
+         * <li><p>PrepareFail: The preparation of the source file failed, such as a failure to obtain the source file information.</p>
          * </li>
-         * <li><p>Normal: The source file is ready.</p>
+         * <li><p>Normal: The normal state. The source file is ready.</p>
          * </li>
          * </ul>
          * 
@@ -262,7 +262,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The creation time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-10T02:28:49Z</p>
@@ -273,16 +273,16 @@ public class GetPlayInfoResponseBody extends TeaModel {
         /**
          * <p>The definition of the video stream. Valid values:</p>
          * <ul>
-         * <li><strong>FD</strong>: low definition.</li>
-         * <li><strong>LD</strong>: standard definition.</li>
-         * <li><strong>SD</strong>: high definition.</li>
-         * <li><strong>HD</strong>: ultra-high definition.</li>
-         * <li><strong>OD</strong>: original quality.</li>
+         * <li><strong>FD</strong>: Smooth.</li>
+         * <li><strong>LD</strong>: Standard definition.</li>
+         * <li><strong>SD</strong>: High definition.</li>
+         * <li><strong>HD</strong>: Ultra high definition.</li>
+         * <li><strong>OD</strong>: Original definition.</li>
          * <li><strong>2K</strong>: 2K.</li>
          * <li><strong>4K</strong>: 4K.</li>
-         * <li><strong>SQ</strong>: standard sound quality.</li>
-         * <li><strong>HQ</strong>: high sound quality.</li>
-         * <li><strong>AUTO</strong>: adaptive bitrate.</li>
+         * <li><strong>SQ</strong>: Standard audio quality.</li>
+         * <li><strong>HQ</strong>: High audio quality.</li>
+         * <li><strong>AUTO</strong>: Adaptive bitrate.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -301,10 +301,10 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String duration;
 
         /**
-         * <p>Indicates whether the media stream is encrypted. Valid values:</p>
+         * <p>Specifies whether the media stream is encrypted. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: not encrypted.</li>
-         * <li><strong>1</strong>: encrypted.</li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -320,7 +320,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
          * <li><strong>HLSEncryption</strong>: HLS standard encryption.</li>
          * </ul>
          * <blockquote>
-         * <p>If the encryption type is <strong>AliyunVoDEncryption</strong>, only the Alibaba Cloud Player SDK can be used for playback.</p>
+         * <p>If the encryption type is <strong>AliyunVoDEncryption</strong>, the media stream can be played only by using the ApsaraVideo Player SDK.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
          * <p>The format of the media stream.</p>
          * <ul>
          * <li>If the media file is a video, valid values are <strong>mp4</strong> and <strong>m3u8</strong>.</li>
-         * <li>If the media file is audio only, the value is <strong>mp3</strong>.</li>
+         * <li>If the media file is an audio file, the value is <strong>mp3</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -396,7 +396,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String jobId;
 
         /**
-         * <p>The modification time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>The update time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-13T11:39:41.714+08:00</p>
@@ -407,11 +407,11 @@ public class GetPlayInfoResponseBody extends TeaModel {
         /**
          * <p>The Narrowband HD type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: normal.</li>
+         * <li><strong>0</strong>: Standard.</li>
          * <li><strong>1.0</strong>: Narrowband HD 1.0.</li>
          * <li><strong>2.0</strong>: Narrowband HD 2.0.</li>
          * </ul>
-         * <p>This parameter takes effect only when the definition of a Narrowband HD 1.0 built-in transcoding template is configured. For more information, see <a href="https://help.aliyun.com/document_detail/52839.html">Transcoding template configuration - Definition</a>.</p>
+         * <p>This parameter takes effect only when the definition of the built-in transcoding template for Narrowband HD 1.0 is configured. For more information, see <a href="https://help.aliyun.com/document_detail/52839.html">Transcoding template configuration - Definition</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -438,10 +438,10 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The media stream status. Valid values:</p>
+         * <p>The status of the media stream. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: normal.</li>
-         * <li><strong>Invisible</strong>: invisible.</li>
+         * <li><strong>Normal</strong>: Normal.</li>
+         * <li><strong>Invisible</strong>: Invisible.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -451,16 +451,16 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The stream tag that identifies the transcoding processing type.</p>
+         * <p>The stream tag, which is used to identify the transcoding processing type.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;ims.audioServiceType\&quot;: \&quot;AudioEnhancement\&quot;}&quot;</p>
+         * <p>&quot;{&quot;ims.audioServiceType&quot;: &quot;AudioEnhancement&quot;}&quot;</p>
          */
         @NameInMap("StreamTags")
         public String streamTags;
 
         /**
-         * <p>The media stream type. If the media stream is a video, the value is <strong>video</strong>. If the media stream is audio only, the value is <strong>audio</strong>.</p>
+         * <p>The type of the media stream. If the media stream is a video, the value is <strong>video</strong>. If the media stream is an audio file, the value is <strong>audio</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>video</p>
@@ -471,12 +471,12 @@ public class GetPlayInfoResponseBody extends TeaModel {
         /**
          * <p>The transcoding templatetype. Valid values:</p>
          * <ul>
-         * <li>Normal: normal template.</li>
-         * <li>AudioTranscode: audio transcoding.</li>
-         * <li>Remux: encapsulation conversion.</li>
+         * <li>Normal: Standard template.</li>
+         * <li>AudioTranscode: Audio transcoding.</li>
+         * <li>Remux: Re-encapsulation.</li>
          * <li>NarrowBandV1: Narrowband HD 1.0.</li>
          * <li>NarrowBandV2: Narrowband HD 2.0.</li>
-         * <li>UHD: audio and video enhancement (ultra-high definition).</li>
+         * <li>UHD: Audio and video enhancement (Ultra HD).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -486,7 +486,7 @@ public class GetPlayInfoResponseBody extends TeaModel {
         public String transTemplateType;
 
         /**
-         * <p>The watermark ID associated with the current media stream.</p>
+         * <p>The ID of the watermark associated with the current media stream.</p>
          * 
          * <strong>example:</strong>
          * <p>5bed88672b1e2520ead228935ed51***</p>

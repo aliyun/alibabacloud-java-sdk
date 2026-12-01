@@ -4,13 +4,19 @@ package com.aliyun.ice20201109.models;
 import com.aliyun.tea.*;
 
 public class GetMediaInfoRequest extends TeaModel {
+    /**
+     * <p>The expiration time of the returned file signature, in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3600</p>
+     */
     @NameInMap("AuthTimeout")
     public Long authTimeout;
 
     /**
      * <p>The URL of the media asset to be queried in the corresponding system. The media asset must be registered in the IMS content library and attached to an IMS media ID before use.</p>
      * <ul>
-     * <li>OSS addresses. Two formats are supported:</li>
+     * <li>OSS URLs: Two formats are supported:</li>
      * </ul>
      * <p>http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or</p>
      * <p>oss://example-bucket/example.mp4. In this format, the default OSS region is the same as the service registration area.</p>
@@ -31,11 +37,11 @@ public class GetMediaInfoRequest extends TeaModel {
     public String mediaId;
 
     /**
-     * <p>The type of the media asset file URL in the response. Valid values:</p>
+     * <p>The type of the media asset file URL returned in the response. Valid values:</p>
      * <ul>
-     * <li><p>oss: Returns the OSS URL. This is the default value.</p>
+     * <li><p>oss: Returns an OSS URL. This is the default value.</p>
      * </li>
-     * <li><p>cdn: Returns the CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.</p>
+     * <li><p>cdn: Returns a CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.</p>
      * </li>
      * </ul>
      * 
@@ -47,9 +53,9 @@ public class GetMediaInfoRequest extends TeaModel {
 
     /**
      * <p>Specifies whether to return detailed information for the corresponding media asset fields. Supported fields:</p>
-     * <p>AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis. Valid values:</p>
+     * <p>AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis.</p>
      * <ul>
-     * <li><p>false: The task result is returned as a URL. This is the default value.</p>
+     * <li><p>Default value: false. The task result is returned as a URL.</p>
      * </li>
      * <li><p>true: The task result is returned as text.</p>
      * </li>

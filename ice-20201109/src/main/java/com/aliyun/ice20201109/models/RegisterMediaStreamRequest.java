@@ -8,7 +8,7 @@ public class RegisterMediaStreamRequest extends TeaModel {
      * <p>The URL of the media asset in another service. The URL is associated with the ID of the media asset in IMS. The URL cannot be modified once registered.</p>
      * <p>Set this parameter to the OSS URL of the media asset. The following formats are supported:</p>
      * <p>http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</p>
-     * <p>oss\://example-bucket/example.mp4: In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.</p>
+     * <p>oss://example-bucket/example.mp4: In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.</p>
      */
     @NameInMap("InputURL")
     public String inputURL;

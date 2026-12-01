@@ -197,7 +197,7 @@ public class GetBatchMediaProducingJobResponseBody extends TeaModel {
     public static class GetBatchMediaProducingJobResponseBodyEditingBatchJob extends TeaModel {
         /**
          * <p>The time when the task was completed. The time is displayed in UTC.</p>
-         * <p>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</p>
+         * <p>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-13T08:57:07Z</p>
@@ -245,7 +245,7 @@ public class GetBatchMediaProducingJobResponseBody extends TeaModel {
          * <strong>example:</strong>
          * <p>{
          *     &quot;ErrorCode&quot;: &quot;InvalidMaterial.NotFound&quot;,
-         *     &quot;ErrorMessage&quot;: &quot;The specified clips id not found:[\&quot;<strong><strong>30d0b5e871eebb2ff7f6c75a</strong></strong>\&quot;]&quot;
+         *     &quot;ErrorMessage&quot;: &quot;The specified clips id not found:[&quot;<strong><strong>30d0b5e871eebb2ff7f6c75a</strong></strong>&quot;]&quot;
          * }</p>
          */
         @NameInMap("Extend")
@@ -362,7 +362,7 @@ public class GetBatchMediaProducingJobResponseBody extends TeaModel {
 
         /**
          * <p>The time when the task was modified. The time is displayed in UTC.</p>
-         * <p>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</p>
+         * <p>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-13T08:57:07Z</p>

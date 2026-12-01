@@ -29,7 +29,7 @@ public class SearchIndexJobRerunResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
      * <li>true: Successful.</li>
      * <li>false: Failed.</li>
@@ -80,7 +80,7 @@ public class SearchIndexJobRerunResponseBody extends TeaModel {
 
     public static class SearchIndexJobRerunResponseBodyData extends TeaModel {
         /**
-         * <p>The list of media asset IDs that do not exist.</p>
+         * <p>The list of non-existent media asset IDs.</p>
          */
         @NameInMap("MediaIdsNoExist")
         public java.util.List<String> mediaIdsNoExist;

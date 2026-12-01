@@ -42,7 +42,7 @@ public class CreateYikeUserResponseBody extends TeaModel {
 
     public static class CreateYikeUserResponseBodyUserInfo extends TeaModel {
         /**
-         * <p>The user\&quot;s nickname.</p>
+         * <p>The user&quot;s nickname.</p>
          * 
          * <strong>example:</strong>
          * <p>nick</p>

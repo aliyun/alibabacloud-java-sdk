@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMediaConnectFlowStatusRequest extends TeaModel {
     /**
-     * <p>The flow ID.</p>
+     * <p>The instance ID of the flow.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class UpdateMediaConnectFlowStatusRequest extends TeaModel {
     public String flowId;
 
     /**
-     * <p>The flow state. Valid values:</p>
+     * <p>The status of the flow. Valid values:</p>
      * <ul>
-     * <li><p>online: starts the flow.</p>
-     * </li>
-     * <li><p>offline: stops the flow.</p>
-     * </li>
+     * <li>online: Starts the flow.</li>
+     * <li>offline: Stops the flow.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

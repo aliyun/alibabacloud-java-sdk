@@ -136,8 +136,8 @@ public class SubmitTraceAbJobRequest extends TeaModel {
         /**
          * <p>The location of the input file. This can be an OSS URL or a media asset ID.
          * The supported OSS URL formats are:</p>
-         * <p>1\. <code>oss://&lt;bucket&gt;/&lt;object&gt;</code></p>
-         * <p>2\. <code>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;object&gt;</code></p>
+         * <p>1. <code>oss://&lt;bucket&gt;/&lt;object&gt;</code></p>
+         * <p>2. <code>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;object&gt;</code></p>
          * <p>In these formats, <code>&lt;bucket&gt;</code> is the name of the OSS bucket, which must be in the same region as your project, and <code>&lt;object&gt;</code> is the path to the file.</p>
          * <p>This parameter is required.</p>
          * 
@@ -189,8 +189,8 @@ public class SubmitTraceAbJobRequest extends TeaModel {
     public static class SubmitTraceAbJobRequestOutput extends TeaModel {
         /**
          * <p>The output path. Specify an OSS directory URL or a media asset ID. If you specify an OSS URL, use one of the following formats for the output directory:</p>
-         * <p>1\. <code>oss://&lt;bucket&gt;/&lt;dir&gt;/</code></p>
-         * <p>2\. <code>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;dir&gt;/</code></p>
+         * <p>1. <code>oss://&lt;bucket&gt;/&lt;dir&gt;/</code></p>
+         * <p>2. <code>http(s)://&lt;bucket&gt;.oss-[regionId].aliyuncs.com/&lt;dir&gt;/</code></p>
          * <p>In these formats, <code>&lt;bucket&gt;</code> is the name of the OSS bucket, which must be in the same region as your project, and <code>&lt;dir&gt;</code> is the output directory path.</p>
          * <p>This parameter is required.</p>
          * 

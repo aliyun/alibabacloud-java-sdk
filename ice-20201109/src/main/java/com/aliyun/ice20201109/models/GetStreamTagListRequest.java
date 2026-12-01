@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStreamTagListRequest extends TeaModel {
     /**
-     * <p>The end of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The end time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-22T08:00:00Z</p>
@@ -14,7 +14,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The ID of the media asset.</p>
+     * <p>The media asset ID.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong><strong>b48fb04483915d4f2cd8</strong></strong></strong></p>
@@ -32,7 +32,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>73f33c91-d59383e8280b</strong></strong></p>
@@ -41,7 +41,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number. Default value: 1.</p>
+     * <p>The current page number for paging in the paged query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 100. Default value: 10.</p>
+     * <p>The number of entries per page. Valid values: 1 to 50. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +59,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The name of the search library.</p>
+     * <p>The search library.</p>
      * 
      * <strong>example:</strong>
      * <p>Stream_xxx</p>
@@ -68,12 +68,11 @@ public class GetStreamTagListRequest extends TeaModel {
     public String searchLibName;
 
     /**
-     * <p>The sorting order for the results. Valid values:</p>
+     * <p>The sorting method for query results. Valid values:</p>
      * <ul>
-     * <li><p>StartTime:Desc (default): Sort by creation time in descending order.</p>
-     * </li>
-     * <li><p>StartTime:Asc: Sort by creation time in ascending order.</p>
-     * </li>
+     * <li>StartTime:Desc: Sorts the results by creation time in descending order.</li>
+     * <li>StartTime:Asc: Sorts the results by creation time in ascending order.
+     * Default value: StartTime:Desc.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +82,7 @@ public class GetStreamTagListRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The start of the query time range, based on the tagging timestamp. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The start time of the tagging operation. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-23T02:26:00Z</p>

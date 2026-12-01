@@ -11,7 +11,7 @@ public class CreateMediaConnectFlowResponseBody extends TeaModel {
     public CreateMediaConnectFlowResponseBodyContent content;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -20,7 +20,7 @@ public class CreateMediaConnectFlowResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>86D92F9D-65E8-58A2-85D1-9DEEECC172E8</p>
@@ -29,7 +29,7 @@ public class CreateMediaConnectFlowResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned error code. A value of 0 indicates the call is successful.</p>
+     * <p>The error code returned. A value of 0 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -76,7 +76,7 @@ public class CreateMediaConnectFlowResponseBody extends TeaModel {
 
     public static class CreateMediaConnectFlowResponseBodyContent extends TeaModel {
         /**
-         * <p>The flow ID.</p>
+         * <p>The flow instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>34900dc6-90ec-4968-af3c-fcd87f231a5f</p>

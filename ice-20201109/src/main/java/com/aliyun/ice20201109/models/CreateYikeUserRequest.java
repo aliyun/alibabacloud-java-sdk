@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateYikeUserRequest extends TeaModel {
     /**
-     * <p>The user\&quot;s nickname.</p>
+     * <p>The user&quot;s nickname.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateYikeUserRequest extends TeaModel {
     public String nickname;
 
     /**
-     * <p>The user\&quot;s password.</p>
+     * <p>The user&quot;s password.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

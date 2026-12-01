@@ -29,7 +29,7 @@ public class GetMediaConnectFlowAllOutputNameResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The error code returned. A value of 0 indicates success.</p>
+     * <p>The returned error code. A value of 0 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

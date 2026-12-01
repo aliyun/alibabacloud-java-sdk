@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class SearchMediaByHybridRequest extends TeaModel {
     /**
-     * <p>The custom filters. A JSON string. Supports the integer field intField1 and the string fields strField1 and strField2. You can select at most one match type for the same field. Filters for different fields use the AND logical operator.</p>
+     * <p>The custom filter. The value is a JSON string. The supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator.</p>
      * <ul>
-     * <li>Exact match, such as {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</li>
-     * <li>Multi-value match, such as {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</li>
-     * <li>Range match, such as {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</li>
+     * <li>Exact match. Example: {&quot;intField1&quot;:12,&quot;strField1&quot;:&quot;abc&quot;}.</li>
+     * <li>Multi-value match. Example: {&quot;intField1&quot;:[12,13],&quot;strField1&quot;:[&quot;abc&quot;,&quot;cd&quot;]}.</li>
+     * <li>Range match. Example: {&quot;intField1&quot;:{&quot;gte&quot;:12,&quot;lte&quot;:13}}.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class SearchMediaByHybridRequest extends TeaModel {
     public String customFilters;
 
     /**
-     * <p>The media asset ID. If specified, detailed hit information of the media asset is returned.</p>
+     * <p>The media asset ID. If specified, the detailed hit information of the media asset is returned.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>c469e944b5a856828dc2</strong></strong></p>
@@ -47,6 +47,7 @@ public class SearchMediaByHybridRequest extends TeaModel {
 
     /**
      * <p>The current page number. Default value: 1.</p>
+     * <p>Valid values:</p>
      * <ul>
      * <li>image: Images.</li>
      * <li>video: Videos.</li>
@@ -59,7 +60,7 @@ public class SearchMediaByHybridRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 50.</p>
+     * <p>The number of entries returned per page. Default value: 10. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -86,9 +87,9 @@ public class SearchMediaByHybridRequest extends TeaModel {
     public String text;
 
     /**
-     * <p>The creation time. A millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
+     * <p>The creation time. The value is a millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.</p>
      * <ul>
-     * <li>Range match, such as {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</li>
+     * <li>Range match. Example: {&quot;gte&quot;:1761205662998,&quot;lte&quot;:1771205662998}.</li>
      * </ul>
      * 
      * <strong>example:</strong>

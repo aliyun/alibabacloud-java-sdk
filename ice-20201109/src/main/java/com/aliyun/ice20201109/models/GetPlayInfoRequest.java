@@ -4,25 +4,31 @@ package com.aliyun.ice20201109.models;
 import com.aliyun.tea.*;
 
 public class GetPlayInfoRequest extends TeaModel {
+    /**
+     * <p>The expiration time of the file signature. Unit: seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3600</p>
+     */
     @NameInMap("AuthTimeout")
     public Long authTimeout;
 
     /**
-     * <p>The InputURL specified when the media asset was registered. For more information, see <a href="https://help.aliyun.com/document_detail/441152.html">RegisterMediaInfo</a>.</p>
+     * <p>The input URL specified when the media asset is registered. For more information, see <a href="https://help.aliyun.com/document_detail/441152.html">RegisterMediaInfo</a>.</p>
      * <blockquote>
-     * <p>At least one of MediaId and InputURL must be specified.</p>
+     * <p>At least one of the MediaId and InputURL parameters must be specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a>  or  vod://<strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>
+     * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a> or vod://<strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>
      */
     @NameInMap("InputURL")
     public String inputURL;
 
     /**
-     * <p>The media asset ID.</p>
+     * <p>The media ID.</p>
      * <blockquote>
-     * <p>At least one of MediaId and InputURL must be specified.</p>
+     * <p>At least one of the MediaId and InputURL parameters must be specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

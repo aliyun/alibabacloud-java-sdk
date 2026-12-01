@@ -247,7 +247,7 @@ public class MediaConvertVideo extends TeaModel {
     /**
      * <p>The scan mode. Valid values:</p>
      * <ul>
-     * <li>If you leave this parameter empty, the output follows the source\&quot;s original scan mode.</li>
+     * <li>If you leave this parameter empty, the output follows the source&quot;s original scan mode.</li>
      * <li>auto: automatic deinterlacing</li>
      * <li>progressive</li>
      * <li>interlaced</li>

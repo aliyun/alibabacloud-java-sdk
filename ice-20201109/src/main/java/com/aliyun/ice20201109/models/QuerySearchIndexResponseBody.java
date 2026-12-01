@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySearchIndexResponseBody extends TeaModel {
     /**
-     * <p>The status code returned.</p>
+     * <p>The return code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,12 +14,10 @@ public class QuerySearchIndexResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The state of the index. Valid values:</p>
+     * <p>The index status. Valid values:</p>
      * <ul>
-     * <li><p>active: the index is enabled.</p>
-     * </li>
-     * <li><p>Deactive: the index is not enabled.</p>
-     * </li>
+     * <li>Active: Active.</li>
+     * <li>Deactive: Inactive.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,14 +27,11 @@ public class QuerySearchIndexResponseBody extends TeaModel {
     public String indexStatus;
 
     /**
-     * <p>The category of the index. Valid values:</p>
+     * <p>The index type. Valid values:</p>
      * <ul>
-     * <li><p>mm: large visual model.</p>
-     * </li>
-     * <li><p>face: face recognition.</p>
-     * </li>
-     * <li><p>aiLabel: smart tagging.</p>
-     * </li>
+     * <li>mm: Large model.</li>
+     * <li>face: Face.</li>
+     * <li>aiLabel: Smart tag.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +50,7 @@ public class QuerySearchIndexResponseBody extends TeaModel {
     public String mediaTotal;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4E84BE44-58A7-<strong><strong>-</strong></strong>-FBEBEA16EF94</p>
@@ -73,12 +68,10 @@ public class QuerySearchIndexResponseBody extends TeaModel {
     public String searchLibName;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

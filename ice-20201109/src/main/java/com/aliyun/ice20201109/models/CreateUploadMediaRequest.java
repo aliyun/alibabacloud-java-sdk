@@ -32,7 +32,7 @@ public class CreateUploadMediaRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Type\&quot;:\&quot;video\&quot;,\&quot;Name\&quot;:\&quot;test\&quot;,\&quot;Size\&quot;:108078336,\&quot;Ext\&quot;:\&quot;mp4\&quot;}</p>
+     * <p>{&quot;Type&quot;:&quot;video&quot;,&quot;Name&quot;:&quot;test&quot;,&quot;Size&quot;:108078336,&quot;Ext&quot;:&quot;mp4&quot;}</p>
      */
     @NameInMap("FileInfo")
     public String fileInfo;
@@ -69,7 +69,7 @@ public class CreateUploadMediaRequest extends TeaModel {
      * <p>DynamicMetaData: the dynamic metadata. The value is a string.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Title\&quot;: \&quot;UploadTest\&quot;, \&quot;Description\&quot;: \&quot;UploadImageTest\&quot;, \&quot;Tags\&quot;: \&quot;tag1,tag2\&quot;,\&quot;BusinessType\&quot;:\&quot;cover\&quot;}</p>
+     * <p>{&quot;Title&quot;: &quot;UploadTest&quot;, &quot;Description&quot;: &quot;UploadImageTest&quot;, &quot;Tags&quot;: &quot;tag1,tag2&quot;,&quot;BusinessType&quot;:&quot;cover&quot;}</p>
      */
     @NameInMap("MediaMetaData")
     public String mediaMetaData;
@@ -84,7 +84,7 @@ public class CreateUploadMediaRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;ProcessType\&quot;:\&quot;Workflow\&quot;,\&quot;ProcessID\&quot;:\&quot;74ba870f1a4873a3ba238e0bf6fa9***\&quot;}</p>
+     * <p>{&quot;ProcessType&quot;:&quot;Workflow&quot;,&quot;ProcessID&quot;:&quot;74ba870f1a4873a3ba238e0bf6fa9***&quot;}</p>
      */
     @NameInMap("PostProcessConfig")
     public String postProcessConfig;
@@ -97,7 +97,7 @@ public class CreateUploadMediaRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;StorageType\&quot;:\&quot;oss\&quot;,\&quot;StorageLocation\&quot;:\&quot;outin-***.oss-cn-shanghai.aliyuncs.com\&quot;}</p>
+     * <p>{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageLocation&quot;:&quot;outin-***.oss-cn-shanghai.aliyuncs.com&quot;}</p>
      */
     @NameInMap("UploadTargetConfig")
     public String uploadTargetConfig;

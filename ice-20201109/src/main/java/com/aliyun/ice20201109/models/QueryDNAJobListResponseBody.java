@@ -166,7 +166,7 @@ public class QueryDNAJobListResponseBody extends TeaModel {
          * <p>The error message returned for the job execution.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;The resource operated \&quot;a887d0b***d805ef6f7f6786302\&quot; cannot be found&quot;</p>
+         * <p>&quot;The resource operated &quot;a887d0b***d805ef6f7f6786302&quot; cannot be found&quot;</p>
          */
         @NameInMap("Message")
         public String message;

@@ -20,10 +20,10 @@ public class CreateCustomizedVoiceJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li>true: The call was successful.</li>
-     * <li>false: The call failed.</li>
+     * <li>true: The call is successful.</li>
+     * <li>false: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class CreateCustomizedVoiceJobResponseBody extends TeaModel {
 
     public static class CreateCustomizedVoiceJobResponseBodyData extends TeaModel {
         /**
-         * <p>The voice cloning task ID.</p>
+         * <p>The ID of the voice cloning task.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>29faef8144638ba42eb8e037</strong></strong></p>

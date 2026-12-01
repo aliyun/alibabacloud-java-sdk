@@ -89,7 +89,7 @@ public class AiRtcLicenseInfoDTO extends TeaModel {
      * <p>The status of the batch. Valid values:</p>
      * <ul>
      * <li>1: Active</li>
-     * <li>2\. Expired</li>
+     * <li>2. Expired</li>
      * </ul>
      * 
      * <strong>example:</strong>

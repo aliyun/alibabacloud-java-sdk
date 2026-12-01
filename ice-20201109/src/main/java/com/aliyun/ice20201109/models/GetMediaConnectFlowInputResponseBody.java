@@ -11,7 +11,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
     public GetMediaConnectFlowInputResponseBodyContent content;
 
     /**
-     * <p>The API call description.</p>
+     * <p>The description of the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -20,7 +20,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D4C231DF-103A-55FF-8D09-E699552457DE</p>
@@ -76,7 +76,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
 
     public static class GetMediaConnectFlowInputResponseBodyContent extends TeaModel {
         /**
-         * <p>The IP address whitelist for the backup input.</p>
+         * <p>The IP address whitelist of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>10.211.0.0/17</p>
@@ -94,7 +94,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupCreateTime;
 
         /**
-         * <p>The internal IP address for backup stream ingestion. This field is valid only when cloud access is established over an Express Connect circuit.</p>
+         * <p>The internal IP address for pushing the backup stream. This parameter is valid only when cloud access is established through an Express Connect circuit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -103,7 +103,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupInnerInputUrl;
 
         /**
-         * <p>The backup input name.</p>
+         * <p>The name of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>AliTestInput-sub</p>
@@ -112,7 +112,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupInputName;
 
         /**
-         * <p>The backup input status, which indicates whether the backup stream is being ingested.</p>
+         * <p>The status of the backup input, which indicates whether the backup stream is being pushed.</p>
          * 
          * <strong>example:</strong>
          * <p>online</p>
@@ -121,7 +121,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupInputStatus;
 
         /**
-         * <p>The backup input URL.</p>
+         * <p>The URL of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be_backup</p>
@@ -130,7 +130,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupInputUrl;
 
         /**
-         * <p>The maximum bitrate for the backup input.</p>
+         * <p>The maximum bitrate of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>2000000</p>
@@ -139,7 +139,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public Integer backupMaxBitrate;
 
         /**
-         * <p>The SRT latency for the backup input.</p>
+         * <p>The SRT latency of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -148,7 +148,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public Integer backupSrtLatency;
 
         /**
-         * <p>The SRT encryption passphrase for the backup input.</p>
+         * <p>The SRT encryption passphrase of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>FICUBPX4Q77DYHRF</p>
@@ -157,7 +157,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String backupSrtPassphrase;
 
         /**
-         * <p>The SRT encryption key length for the backup input.</p>
+         * <p>The SRT encryption key length of the backup input.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>
@@ -175,7 +175,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String cidrs;
 
         /**
-         * <p>The time when the input was created. The time is displayed in ISO 8601 format in UTC (ending with Z).</p>
+         * <p>The time when the input was created. The time is displayed in UTC and formatted in accordance with ISO 8601, ending with Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-18T01:29:24Z</p>
@@ -184,7 +184,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The internal IP address for stream ingestion. This field is valid only when cloud access is established over an Express Connect circuit.</p>
+         * <p>The internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -193,7 +193,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String innerInputUrl;
 
         /**
-         * <p>The input name.</p>
+         * <p>The name of the input.</p>
          * 
          * <strong>example:</strong>
          * <p>AliTestInput</p>
@@ -202,7 +202,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String inputName;
 
         /**
-         * <p>The input protocol.</p>
+         * <p>The input type.</p>
          * 
          * <strong>example:</strong>
          * <p>RTMP-PUSH</p>
@@ -211,7 +211,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String inputProtocol;
 
         /**
-         * <p>The input status, which indicates whether the primary stream is being ingested.</p>
+         * <p>The input status, which indicates whether the primary stream is being pushed.</p>
          * 
          * <strong>example:</strong>
          * <p>online</p>
@@ -220,7 +220,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String inputStatus;
 
         /**
-         * <p>The input URL.</p>
+         * <p>The URL of the input.</p>
          * 
          * <strong>example:</strong>
          * <p>rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be</p>
@@ -229,7 +229,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String inputUrl;
 
         /**
-         * <p>The maximum input bitrate, in bps.</p>
+         * <p>The maximum bitrate of the input, in bps.</p>
          * 
          * <strong>example:</strong>
          * <p>2000000</p>
@@ -238,7 +238,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public Integer maxBitrate;
 
         /**
-         * <p>The peer flow instance ID. This field is required when the output type is Flow.</p>
+         * <p>The instance ID of the peer flow. This parameter is required when the output type is Flow.</p>
          * 
          * <strong>example:</strong>
          * <p>05c3adf4-aa0e-421d-a991-48ceae3e642e</p>
@@ -247,7 +247,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String pairFlowId;
 
         /**
-         * <p>The output name of the peer flow. This field is required only when the input type is Flow.</p>
+         * <p>The output name of the peer flow. This parameter is required only when the input type is Flow.</p>
          * 
          * <strong>example:</strong>
          * <p>AliTestOutput</p>
@@ -256,7 +256,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String pairOutputName;
 
         /**
-         * <p>The SRT latency, in milliseconds. This field is required only when the input type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT latency, in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -265,7 +265,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public Integer srtLatency;
 
         /**
-         * <p>The SRT encryption passphrase. This field is required only when the input type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>FICUBPX4Q77DYHRF</p>
@@ -274,7 +274,7 @@ public class GetMediaConnectFlowInputResponseBody extends TeaModel {
         public String srtPassphrase;
 
         /**
-         * <p>The SRT encryption key length. This field is required only when the input type is SRT-Listener or SRT-Caller.</p>
+         * <p>The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>

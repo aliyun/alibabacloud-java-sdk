@@ -77,7 +77,7 @@ public class SubmitTraceExtractJobRequest extends TeaModel {
         /**
          * <p>The input source. Specify an OSS object URL or a media asset ID.</p>
          * <p>An OSS object URL can be in one of the following formats:</p>
-         * <p>1\. oss\://bucket/object</p>
+         * <p>1. oss://bucket/object</p>
          * <p>In these formats, <code>bucket</code> is the name of an OSS bucket in the same region as your IMS service, and <code>object</code> is the path of the OSS object.</p>
          * <p>This parameter is required.</p>
          * 

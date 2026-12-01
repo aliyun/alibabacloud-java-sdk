@@ -53,7 +53,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         /**
          * <p>The error code of the video editing and producing job.</p>
          * <blockquote>
-         * <p>Notice: Pay attention to this field when the job fails.</p>
+         * <p>Notice: Check this field when the job fails.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
 
         /**
          * <p>The time when the video editing and producing job was completed. The time is displayed in UTC.</p>
-         * <p>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</p>
+         * <p>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-23T13:33:52Z</p>
@@ -74,7 +74,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
 
         /**
          * <p>The time when the video editing and producing job was created. The time is displayed in UTC.</p>
-         * <p>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</p>
+         * <p>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-23T13:33:40Z</p>
@@ -83,9 +83,9 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The duration of the produced media.</p>
+         * <p>The duration of the produced media asset.</p>
          * <blockquote>
-         * <p>Notice: This field has a value only when the producing task is successful and the output type is audio or video.</p>
+         * <p>Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         public String jobId;
 
         /**
-         * <p>The resource ID of the produced media.</p>
+         * <p>The resource ID of the produced media asset.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>0cc6ba49eab379332c5b</strong></strong></p>
@@ -113,7 +113,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The URL of the resource file for the produced media.</p>
+         * <p>The URL of the resource file for the produced media asset.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4</a></p>
@@ -124,7 +124,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         /**
          * <p>The error message of the video editing and producing job.</p>
          * <blockquote>
-         * <p>Notice: Pay attention to this field when the job fails.</p>
+         * <p>Notice: Check this field when the job fails.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
 
         /**
          * <p>The time when the video editing and producing job was modified. The time is displayed in UTC.</p>
-         * <p>Format: &quot;YYYY-MM-DD\&quot;T\&quot;hh:mm:ss\&quot;Z\&quot;&quot;.</p>
+         * <p>Format: &quot;YYYY-MM-DD&quot;T&quot;hh:mm:ss&quot;Z&quot;&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-23T13:33:49Z</p>
@@ -143,6 +143,12 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         @NameInMap("ModifiedTime")
         public String modifiedTime;
 
+        /**
+         * <p>The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
         @NameInMap("Progress")
         public Integer progress;
 
@@ -158,11 +164,11 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         /**
          * <p>The status of the video editing and producing job. Valid values:</p>
          * <ul>
-         * <li>Init: initial state</li>
-         * <li>Queuing: queuing</li>
-         * <li>Processing: processing</li>
-         * <li>Success: successful</li>
-         * <li>Failed: failed</li>
+         * <li>Init: Initial state.</li>
+         * <li>Queuing: Queuing.</li>
+         * <li>Processing: Processing.</li>
+         * <li>Success: Succeeded.</li>
+         * <li>Failed: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +214,7 @@ public class GetMediaProducingJobResponseBody extends TeaModel {
         public String userData;
 
         /**
-         * <p>The ID of the media asset in ApsaraVideo VOD. If the produced media of the editing task is output to ApsaraVideo VOD, the produced media is registered as a media asset in ApsaraVideo VOD, and this field indicates the ID of the media asset.</p>
+         * <p>The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>332c5b0cc6ba49eab379</strong></strong></p>

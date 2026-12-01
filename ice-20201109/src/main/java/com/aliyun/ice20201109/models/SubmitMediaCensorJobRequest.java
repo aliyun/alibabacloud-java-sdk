@@ -195,8 +195,8 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
         /**
          * <p>The identifier for the input file. You can specify either an OSS URL or a media ID.
          * Valid OSS URL formats:</p>
-         * <p>1\. <code>oss://bucket/object</code></p>
-         * <p>2\. <code>http(s)://bucket.oss-[regionId].aliyuncs.com/object</code></p>
+         * <p>1. <code>oss://bucket/object</code></p>
+         * <p>2. <code>http(s)://bucket.oss-[regionId].aliyuncs.com/object</code></p>
          * <p>The <code>bucket</code> must be in the same region as the project, and <code>object</code> is the path to the file.</p>
          * 
          * <strong>example:</strong>

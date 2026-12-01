@@ -97,8 +97,8 @@ public class UpdateMediaInfoRequest extends TeaModel {
     /**
      * <p>The input URL of the media asset in another service. The URL must be bound to the ID of the media asset in IMS. The URL cannot be modified once registered.</p>
      * <p>For a media asset from Object Storage Service (OSS), the URL may have one of the following formats:</p>
-     * <p>1\. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</p>
-     * <p>2\. oss\://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.</p>
+     * <p>1. http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</p>
+     * <p>2. oss://example-bucket/example.mp4. This format indicates that the region in which the OSS bucket of the media asset resides is the same as the region in which OSS is activated.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></p>
