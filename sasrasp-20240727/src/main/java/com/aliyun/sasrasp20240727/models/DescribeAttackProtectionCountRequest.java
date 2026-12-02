@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeAttackProtectionCountRequest extends TeaModel {
     /**
+     * <p>The type of agent to query.</p>
+     * 
      * <strong>example:</strong>
      * <p>sas</p>
      */
@@ -12,6 +14,7 @@ public class DescribeAttackProtectionCountRequest extends TeaModel {
     public String agentType;
 
     /**
+     * <p>The end time, in milliseconds (UNIX timestamp).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,6 +24,7 @@ public class DescribeAttackProtectionCountRequest extends TeaModel {
     public Integer endTimestamp;
 
     /**
+     * <p>The start time, in milliseconds (UNIX timestamp).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

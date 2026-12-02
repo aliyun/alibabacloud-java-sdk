@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeAttacksRequest extends TeaModel {
     /**
+     * <p>The type of the agent to retrieve. Only sas is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>sas</p>
      */
@@ -12,6 +14,11 @@ public class DescribeAttacksRequest extends TeaModel {
     public String agentType;
 
     /**
+     * <p>The application ID.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeSasApplications~~">DescribeSasApplications</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>67e283ee866f097cf07d****</p>
      */
@@ -19,6 +26,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public String applicationId;
 
     /**
+     * <p>The ID of the attacked host.</p>
+     * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
      */
@@ -26,6 +35,37 @@ public class DescribeAttacksRequest extends TeaModel {
     public String attackHostId;
 
     /**
+     * <p>The attack type. Valid values:</p>
+     * <ul>
+     * <li>file_read: Arbitrary file read.</li>
+     * <li>sql: SQL injection.</li>
+     * <li>xxe: XML external entity (XXE) injection.</li>
+     * <li>ssrf: Malicious outbound connection.</li>
+     * <li>rce: Command execute.</li>
+     * <li>file: Malicious file read and write.</li>
+     * <li>thread_inject: Thread injection.</li>
+     * <li>file_upload: Malicious file upload.</li>
+     * <li>file_list: Folder traverse.</li>
+     * <li>memory_shell: In-memory webshell injection.</li>
+     * <li>jni: JNI injection.</li>
+     * <li>dns: Malicious DNS query.</li>
+     * <li>reflect: Malicious reflection invoke.</li>
+     * <li>file_delete: Arbitrary file deletion.</li>
+     * <li>jndi: JNDI injection.</li>
+     * <li>read_object: Deserialize sequence attack.</li>
+     * <li>dangerous_protocol: Dangerous protocol usage.</li>
+     * <li>attach: Malicious attach.</li>
+     * <li>expression: Expression injection.</li>
+     * <li>engine: DPI engine injection.</li>
+     * <li>beans: Malicious beans binding.</li>
+     * <li>classloader: Malicious class loading.</li>
+     * <li>jstl: JSTL arbitrary file inclusion.</li>
+     * <li>callable: Callback function execute.</li>
+     * <li>unserialize: Deserialize sequence.</li>
+     * <li>include: Malicious file inclusion.</li>
+     * <li>eval: Arbitrary code execute.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>sql</p>
      */
@@ -33,6 +73,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public String attackType;
 
     /**
+     * <p>The request URL.</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="http://aliyun.com">http://aliyun.com</a></p>
      */
@@ -40,6 +82,7 @@ public class DescribeAttacksRequest extends TeaModel {
     public String attackUrl;
 
     /**
+     * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,10 +91,26 @@ public class DescribeAttacksRequest extends TeaModel {
     @NameInMap("EndTimestamp")
     public Long endTimestamp;
 
+    /**
+     * <p>The handling status. Valid values:</p>
+     * <ul>
+     * <li>0: Unhandled.</li>
+     * <li>1: Handled.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("HandleStatus")
     public Integer handleStatus;
 
     /**
+     * <p>The handling method. Valid values:</p>
+     * <ul>
+     * <li>monitor: Monitor.</li>
+     * <li>block: Block.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>block</p>
      */
@@ -59,6 +118,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public String handlerType;
 
     /**
+     * <p>The hostname.</p>
+     * 
      * <strong>example:</strong>
      * <p>lshm-sec-waf-new-38</p>
      */
@@ -66,6 +127,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public String hostname;
 
     /**
+     * <p>The IP address in the alert event.</p>
+     * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
      */
@@ -73,6 +136,12 @@ public class DescribeAttacksRequest extends TeaModel {
     public String ip;
 
     /**
+     * <p>The language type of the request and response messages. Valid values:</p>
+     * <ul>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>zh</p>
      */
@@ -80,6 +149,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The page number. Default value: 1.</p>
+     * 
      * <strong>example:</strong>
      * <p>4</p>
      */
@@ -87,16 +158,30 @@ public class DescribeAttacksRequest extends TeaModel {
     public Long pageNumber;
 
     /**
+     * <p>The number of entries per page. Default value: 10.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Long pageSize;
 
+    /**
+     * <p>The process ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10359</p>
+     */
     @NameInMap("Pid")
     public String pid;
 
     /**
+     * <p>The application language. Valid values:</p>
+     * <ul>
+     * <li>java: Java.</li>
+     * <li>php: PHP.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>java</p>
      */
@@ -104,16 +189,31 @@ public class DescribeAttacksRequest extends TeaModel {
     public String raspType;
 
     /**
+     * <p>The region. Only cn-hangzhou is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
     @NameInMap("Region")
     public String region;
 
+    /**
+     * <p>The IP address of the attacker.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127.0.0.1</p>
+     */
     @NameInMap("Remote")
     public String remote;
 
     /**
+     * <p>The severity level of the attack. Valid values:</p>
+     * <ul>
+     * <li>low: Low.</li>
+     * <li>medium: Medium.</li>
+     * <li>high: High.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>high</p>
      */
@@ -121,6 +221,7 @@ public class DescribeAttacksRequest extends TeaModel {
     public String severity;
 
     /**
+     * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -130,6 +231,8 @@ public class DescribeAttacksRequest extends TeaModel {
     public Long startTimestamp;
 
     /**
+     * <p>The unionId (employee ID) of the creator.</p>
+     * 
      * <strong>example:</strong>
      * <p>2d14556b77cf1bf7c696e010aaa*****</p>
      */

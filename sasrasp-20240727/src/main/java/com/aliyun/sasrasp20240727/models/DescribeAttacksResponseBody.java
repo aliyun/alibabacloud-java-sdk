@@ -4,10 +4,15 @@ package com.aliyun.sasrasp20240727.models;
 import com.aliyun.tea.*;
 
 public class DescribeAttacksResponseBody extends TeaModel {
+    /**
+     * <p>The list of attack data.</p>
+     */
     @NameInMap("Attacks")
     public java.util.List<DescribeAttacksResponseBodyAttacks> attacks;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>4E7772EA-1AD0-5583-BA55-A4E7B65F****</p>
      */
@@ -15,6 +20,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The total number of entries.</p>
+     * 
      * <strong>example:</strong>
      * <p>289</p>
      */
@@ -52,6 +59,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
 
     public static class DescribeAttacksResponseBodyAttacksInputParamItemList extends TeaModel {
         /**
+         * <p>The processed key.</p>
+         * 
          * <strong>example:</strong>
          * <p>4E7772EA-1AD0-5583-BA55-A4****</p>
          */
@@ -59,6 +68,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String processedKey;
 
         /**
+         * <p>The original key.</p>
+         * 
          * <strong>example:</strong>
          * <p>4E7772EA-1AD0-5583-BA55-A4****</p>
          */
@@ -66,6 +77,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String rawKey;
 
         /**
+         * <p>The value.</p>
+         * 
          * <strong>example:</strong>
          * <p>10.101.9.189</p>
          */
@@ -105,6 +118,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
 
     public static class DescribeAttacksResponseBodyAttacks extends TeaModel {
         /**
+         * <p>The application directory.</p>
+         * 
          * <strong>example:</strong>
          * <p>/app</p>
          */
@@ -112,6 +127,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String appDir;
 
         /**
+         * <p>The application ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>661dece60bb1</p>
          */
@@ -119,6 +136,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String appId;
 
         /**
+         * <p>The application name.</p>
+         * 
          * <strong>example:</strong>
          * <p>zhxy</p>
          */
@@ -126,6 +145,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String appName;
 
         /**
+         * <p>The virtual device.</p>
+         * 
          * <strong>example:</strong>
          * <p>null</p>
          */
@@ -133,6 +154,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String avd;
 
         /**
+         * <p>The process command line.</p>
+         * 
          * <strong>example:</strong>
          * <p>jar</p>
          */
@@ -140,6 +163,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String cmdline;
 
         /**
+         * <p>The confidence level.</p>
+         * 
          * <strong>example:</strong>
          * <p>high</p>
          */
@@ -147,13 +172,17 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String confidence;
 
         /**
+         * <p>The detected content.</p>
+         * 
          * <strong>example:</strong>
-         * <p>{\&quot;Exist\&quot;: \&quot;false\&quot;}</p>
+         * <p>{&quot;Exist&quot;: &quot;false&quot;}</p>
          */
         @NameInMap("Content")
         public String content;
 
         /**
+         * <p>The content length.</p>
+         * 
          * <strong>example:</strong>
          * <p>1024</p>
          */
@@ -161,6 +190,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long contentLength;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -168,13 +199,17 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long count;
 
         /**
+         * <p>The returned data.</p>
+         * 
          * <strong>example:</strong>
-         * <p>{\&quot;All\&quot;: 12, \&quot;Online\&quot;: 9}</p>
+         * <p>{&quot;All&quot;: 12, &quot;Online&quot;: 9}</p>
          */
         @NameInMap("Data")
         public String data;
 
         /**
+         * <p>The alert handling status.</p>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -182,6 +217,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Integer handleStatus;
 
         /**
+         * <p>The alert handling time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1758607200</p>
          */
@@ -189,13 +226,17 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long handleTimestamp;
 
         /**
+         * <p>The header name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>{\&quot;X-Total-Count\&quot;: 1}</p>
+         * <p>{&quot;X-Total-Count&quot;: 1}</p>
          */
         @NameInMap("Headers")
         public String headers;
 
         /**
+         * <p>The host ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>100.116.60.78</p>
          */
@@ -203,19 +244,37 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String hostId;
 
         /**
+         * <p>The hostname.</p>
+         * 
          * <strong>example:</strong>
          * <p>hostnames</p>
          */
         @NameInMap("Hostname")
         public String hostname;
 
+        /**
+         * <p>The list of input parameter items.</p>
+         */
         @NameInMap("InputParamItemList")
         public java.util.List<DescribeAttacksResponseBodyAttacksInputParamItemList> inputParamItemList;
 
+        /**
+         * <p>The installation method. Valid values:</p>
+         * <ul>
+         * <li>1: Static installation.</li>
+         * <li>2: Dynamic installation.</li>
+         * <li>3: ACK installation.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("InstallType")
         public Long installType;
 
         /**
+         * <p>The IP address information.</p>
+         * 
          * <strong>example:</strong>
          * <p>47.92.92.85</p>
          */
@@ -223,6 +282,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String ip;
 
         /**
+         * <p>The JDK version.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.8.0_342</p>
          */
@@ -230,6 +291,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String jdk;
 
         /**
+         * <p>The language.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn</p>
          */
@@ -237,26 +300,41 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String language;
 
         /**
+         * <p>The language version of the application descriptor.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.0</p>
          */
         @NameInMap("LanguageVersion")
         public String languageVersion;
 
+        /**
+         * <p>Indicates whether the attack involves large language model assets.</p>
+         */
         @NameInMap("LlmAsset")
         public Boolean llmAsset;
 
         /**
+         * <p>The timestamp of the earliest message currently stored in the topic.</p>
+         * 
          * <strong>example:</strong>
          * <p>1727281449756</p>
          */
         @NameInMap("MaxTimestamp")
         public Long maxTimestamp;
 
+        /**
+         * <p>The attack information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Reads sensitive files through a dangerous stack</p>
+         */
         @NameInMap("Message")
         public String message;
 
         /**
+         * <p>The request method.</p>
+         * 
          * <strong>example:</strong>
          * <p>POST</p>
          */
@@ -264,6 +342,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String method;
 
         /**
+         * <p>The middleware instance ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>null</p>
          */
@@ -271,6 +351,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String middlewareInstanceId;
 
         /**
+         * <p>The timestamp of the latest message currently stored in the topic.</p>
+         * 
          * <strong>example:</strong>
          * <p>1727281449756</p>
          */
@@ -278,6 +360,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long minTimestamp;
 
         /**
+         * <p>The operating system type of the server.</p>
+         * 
          * <strong>example:</strong>
          * <p>linux</p>
          */
@@ -285,6 +369,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String os;
 
         /**
+         * <p>The system architecture.</p>
+         * 
          * <strong>example:</strong>
          * <p>linux</p>
          */
@@ -292,6 +378,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String osArch;
 
         /**
+         * <p>The model name.</p>
+         * 
          * <strong>example:</strong>
          * <p>aliyun_V3_5.1</p>
          */
@@ -299,6 +387,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String osVersion;
 
         /**
+         * <p>The database information.</p>
+         * 
          * <strong>example:</strong>
          * <p>PUBLIC_CLOUD</p>
          */
@@ -306,6 +396,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String param;
 
         /**
+         * <p>The response body.</p>
+         * 
          * <strong>example:</strong>
          * <p>245256</p>
          */
@@ -313,6 +405,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String payload;
 
         /**
+         * <p>The minimum packet length.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */
@@ -320,6 +414,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long payloadLength;
 
         /**
+         * <p>The process.</p>
+         * 
          * <strong>example:</strong>
          * <p>29719</p>
          */
@@ -327,6 +423,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String pid;
 
         /**
+         * <p>The RASP version.</p>
+         * 
          * <strong>example:</strong>
          * <p>php</p>
          */
@@ -334,6 +432,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String raspVersion;
 
         /**
+         * <p>The geographical information.</p>
+         * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
          */
@@ -341,6 +441,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String region;
 
         /**
+         * <p>The IP address of the attacker.</p>
+         * 
          * <strong>example:</strong>
          * <p>192.168.1.1</p>
          */
@@ -348,13 +450,17 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String remote;
 
         /**
+         * <p>The subject alternative name of the certificate.</p>
+         * 
          * <strong>example:</strong>
-         * <p>[{\&quot;TagKey\&quot;: \&quot;acs:rm:rgId\&quot;, \&quot;TagValue\&quot;: \&quot;rg-aek25bwhtt22cjq\&quot;}]</p>
+         * <p>[{&quot;TagKey&quot;: &quot;acs:rm:rgId&quot;, &quot;TagValue&quot;: &quot;rg-aek25bwhtt22cjq&quot;}]</p>
          */
         @NameInMap("Result")
         public String result;
 
         /**
+         * <p>The defense status.</p>
+         * 
          * <strong>example:</strong>
          * <p>2</p>
          */
@@ -362,16 +468,28 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String ruleResult;
 
         /**
+         * <p>The severity level of the attack. Valid values:</p>
+         * <ul>
+         * <li>low: Low.</li>
+         * <li>medium: Medium.</li>
+         * <li>high: High.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>low</p>
          */
         @NameInMap("Severity")
         public String severity;
 
+        /**
+         * <p>The list of stack traces.</p>
+         */
         @NameInMap("Stacktrace")
         public java.util.List<String> stacktrace;
 
         /**
+         * <p>The latest occurrence time. The value is a UNIX timestamp in seconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1724033134746</p>
          */
@@ -379,6 +497,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String time;
 
         /**
+         * <p>The timestamp.</p>
+         * 
          * <strong>example:</strong>
          * <p>1712284140</p>
          */
@@ -386,6 +506,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public Long timestamp;
 
         /**
+         * <p>The attack type.</p>
+         * 
          * <strong>example:</strong>
          * <p>exact</p>
          */
@@ -393,7 +515,7 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>unionId。</p>
+         * <p>The union ID.</p>
          * 
          * <strong>example:</strong>
          * <p>23yaet4dg6ek3s7aj</p>
@@ -402,6 +524,8 @@ public class DescribeAttacksResponseBody extends TeaModel {
         public String unionId;
 
         /**
+         * <p>The request URL.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg">https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg</a></p>
          */
