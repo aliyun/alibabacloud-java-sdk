@@ -14,7 +14,7 @@ public class ListCustomAgentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The opaque token for querying the next page. Omit this parameter in the first request. For subsequent requests, use the <code>nextToken</code> value from the previous response as is and keep the same workspace. Do not construct the token manually.</p>
+     * <p>The opaque token for querying the next page. Omit this parameter in the first request. For subsequent requests, use the nextToken value from the previous response as is and keep the same workspace. Do not construct this token manually.</p>
      * 
      * <strong>example:</strong>
      * <p>djE6YWdlbnRjb3JlLmFnZW50Lmxpc3QuY3VzdG9tOjIw</p>

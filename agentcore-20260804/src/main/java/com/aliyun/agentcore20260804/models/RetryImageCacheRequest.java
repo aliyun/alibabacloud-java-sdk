@@ -6,12 +6,15 @@ import com.aliyun.tea.*;
 public class RetryImageCacheRequest extends TeaModel {
     /**
      * <p>The retry image cache request body.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("body")
     public RetryImageCacheRequestBody body;
 
     /**
-     * <p>The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.</p>
+     * <p>The non-empty request identifier passed as a query parameter. The current implementation does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

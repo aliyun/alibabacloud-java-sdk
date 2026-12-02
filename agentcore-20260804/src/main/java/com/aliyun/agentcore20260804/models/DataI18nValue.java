@@ -17,16 +17,16 @@ public class DataI18nValue extends TeaModel {
      * <p>The name of the MCP marketplace template in the language.</p>
      * 
      * <strong>example:</strong>
-     * <p>Knowledge base</p>
+     * <p>Knowledge Base</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The instructions for the MCP marketplace template in the language.</p>
+     * <p>The usage instructions for the MCP marketplace template in the language.</p>
      * 
      * <strong>example:</strong>
-     * <h1>Knowledge base\nKnowledge base query service</h1>
+     * <h1>Knowledge Base\nKnowledge base query service</h1>
      */
     @NameInMap("readme")
     public String readme;

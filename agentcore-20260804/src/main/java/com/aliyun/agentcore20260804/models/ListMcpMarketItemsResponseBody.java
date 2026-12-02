@@ -29,7 +29,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
     public java.util.List<ListMcpMarketItemsResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of records to return for this query.</p>
+     * <p>The maximum number of records to return in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -71,7 +71,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records that meet the conditions.</p>
+     * <p>The total number of records that match the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -177,6 +177,9 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
 
         /**
          * <p>The display metadata of the template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;featured&quot;:true,&quot;badge&quot;:&quot;Officially Recommended&quot;,&quot;tags&quot;:[&quot;Knowledge Base&quot;,&quot;RAG&quot;]}</p>
          */
         @NameInMap("displayMetadata")
         public java.util.Map<String, ?> displayMetadata;
@@ -251,7 +254,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The usage instructions for the MCP marketplace template.</p>
+         * <p>The readme of the MCP marketplace template.</p>
          * 
          * <strong>example:</strong>
          * <h1>Knowledge\nKnowledge base query service</h1>
@@ -260,7 +263,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
         public String readme;
 
         /**
-         * <p>The template schema version.</p>
+         * <p>The schema version of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -269,7 +272,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
         public String schemaVersion;
 
         /**
-         * <p>The template input schema, represented as a JSON Schema string.</p>
+         * <p>The input schema of the template, represented as a JSON Schema string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;addresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}</p>
@@ -278,7 +281,7 @@ public class ListMcpMarketItemsResponseBody extends TeaModel {
         public String templateInputSchema;
 
         /**
-         * <p>The MCP marketplace template version.</p>
+         * <p>The version of the MCP marketplace template.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>

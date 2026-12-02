@@ -5,13 +5,22 @@ import com.aliyun.tea.*;
 
 public class ListMcpsRequest extends TeaModel {
     /**
-     * <p>The custom tags used to filter results. An exact match is required.</p>
+     * <p>Filters the results by custom tag. The value must exactly match the tag.</p>
      * 
      * <strong>example:</strong>
      * <p>Knowledge base</p>
      */
     @NameInMap("customTag")
     public String customTag;
+
+    /**
+     * <p>Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("includeVirtualConfig")
+    public Boolean includeVirtualConfig;
 
     /**
      * <p>The maximum number of entries to return per page.</p>
@@ -41,7 +50,7 @@ public class ListMcpsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The official usage tags used to filter results.</p>
+     * <p>Filters the results by official usage tag.</p>
      * 
      * <strong>example:</strong>
      * <p>KNOWLEDGE_BASE</p>
@@ -59,7 +68,16 @@ public class ListMcpsRequest extends TeaModel {
     public String searchType;
 
     /**
-     * <p>Specifies whether the service is still subject to official template usage constraints.</p>
+     * <p>Filters the results by MCP type. If this parameter is not specified, all types are returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>VIRTUAL</p>
+     */
+    @NameInMap("type")
+    public String type;
+
+    /**
+     * <p>Specifies whether the service is still subject to the official template usage constraints.</p>
      */
     @NameInMap("usageActive")
     public Boolean usageActive;
@@ -75,6 +93,14 @@ public class ListMcpsRequest extends TeaModel {
     }
     public String getCustomTag() {
         return this.customTag;
+    }
+
+    public ListMcpsRequest setIncludeVirtualConfig(Boolean includeVirtualConfig) {
+        this.includeVirtualConfig = includeVirtualConfig;
+        return this;
+    }
+    public Boolean getIncludeVirtualConfig() {
+        return this.includeVirtualConfig;
     }
 
     public ListMcpsRequest setMaxResults(Integer maxResults) {
@@ -115,6 +141,14 @@ public class ListMcpsRequest extends TeaModel {
     }
     public String getSearchType() {
         return this.searchType;
+    }
+
+    public ListMcpsRequest setType(String type) {
+        this.type = type;
+        return this;
+    }
+    public String getType() {
+        return this.type;
     }
 
     public ListMcpsRequest setUsageActive(Boolean usageActive) {

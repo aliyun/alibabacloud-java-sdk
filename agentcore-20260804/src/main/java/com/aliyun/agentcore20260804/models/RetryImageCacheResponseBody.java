@@ -130,7 +130,7 @@ public class RetryImageCacheResponseBody extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Image cache creation failed. Please try again</p>
+         * <p>Image cache creation failed. Try again</p>
          */
         @NameInMap("message")
         public String message;

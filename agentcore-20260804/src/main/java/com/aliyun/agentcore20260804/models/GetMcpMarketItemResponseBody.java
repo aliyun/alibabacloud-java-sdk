@@ -38,7 +38,7 @@ public class GetMcpMarketItemResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used to locate and troubleshoot the request.</p>
+     * <p>The request ID used to locate and troubleshoot requests.</p>
      * 
      * <strong>example:</strong>
      * <p>request-123456</p>
@@ -126,12 +126,15 @@ public class GetMcpMarketItemResponseBody extends TeaModel {
 
         /**
          * <p>The display metadata of the template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;featured&quot;:true,&quot;badge&quot;:&quot;Officially Recommended&quot;,&quot;tags&quot;:[&quot;Knowledge Base&quot;,&quot;RAG&quot;]}</p>
          */
         @NameInMap("displayMetadata")
         public java.util.Map<String, ?> displayMetadata;
 
         /**
-         * <p>The multilingual display content, organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.</p>
+         * <p>The multilingual display content organized by BCP-47 language tags. If a language is not matched, the system falls back to the default fields.</p>
          */
         @NameInMap("i18n")
         public java.util.Map<String, DataI18nValue> i18n;
@@ -146,7 +149,7 @@ public class GetMcpMarketItemResponseBody extends TeaModel {
         public String iconUrl;
 
         /**
-         * <p>The number of times the template has been installed.</p>
+         * <p>The template installation count.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -200,7 +203,7 @@ public class GetMcpMarketItemResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The instructions for the MCP marketplace template.</p>
+         * <p>The usage instructions for the MCP marketplace template.</p>
          * 
          * <strong>example:</strong>
          * <h1>Knowledge\nKnowledge base query service</h1>

@@ -29,7 +29,7 @@ public class ListMcpToolsResponseBody extends TeaModel {
     public java.util.List<ListMcpToolsResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of entries to return per page.</p>
+     * <p>The maximum number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -41,7 +41,7 @@ public class ListMcpToolsResponseBody extends TeaModel {
      * <p>The response message.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully</p>
+     * <p>The request was processed successfully</p>
      */
     @NameInMap("message")
     public String message;
@@ -65,7 +65,7 @@ public class ListMcpToolsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      */
     @NameInMap("success")
     public Boolean success;
@@ -158,6 +158,15 @@ public class ListMcpToolsResponseBody extends TeaModel {
 
     public static class ListMcpToolsResponseBodyItems extends TeaModel {
         /**
+         * <p>The canonical SHA-256 digest of the tool name, description, and input and output schemas.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
+         */
+        @NameInMap("definitionDigest")
+        public String definitionDigest;
+
+        /**
          * <p>The input parameter schema of the tool.</p>
          * 
          * <strong>example:</strong>
@@ -196,6 +205,14 @@ public class ListMcpToolsResponseBody extends TeaModel {
         public static ListMcpToolsResponseBodyItems build(java.util.Map<String, ?> map) throws Exception {
             ListMcpToolsResponseBodyItems self = new ListMcpToolsResponseBodyItems();
             return TeaModel.build(map, self);
+        }
+
+        public ListMcpToolsResponseBodyItems setDefinitionDigest(String definitionDigest) {
+            this.definitionDigest = definitionDigest;
+            return this;
+        }
+        public String getDefinitionDigest() {
+            return this.definitionDigest;
         }
 
         public ListMcpToolsResponseBodyItems setInputSchema(String inputSchema) {

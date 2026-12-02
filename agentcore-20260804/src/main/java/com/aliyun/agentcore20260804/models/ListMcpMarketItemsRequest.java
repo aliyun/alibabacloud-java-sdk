@@ -14,7 +14,7 @@ public class ListMcpMarketItemsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of records to return for this query.</p>
+     * <p>The maximum number of records to return in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class SubmitSkillVersionShrinkRequest extends TeaModel {
     /**
      * <p>The request body.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("body")
     public String bodyShrink;

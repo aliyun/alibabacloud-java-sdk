@@ -1,0 +1,763 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.agentcore20260804.models;
+
+import com.aliyun.tea.*;
+
+public class CreateKnowledgeBaseResponseBody extends TeaModel {
+    /**
+     * <p>The stable result code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SUCCESS</p>
+     */
+    @NameInMap("code")
+    public String code;
+
+    /**
+     * <p>The details of the knowledge base that has entered the creation process, including the tenant ownership, status, and lastError. You can call the GetKnowledgeBase or ListKnowledgeBases operation to query the creation result.</p>
+     */
+    @NameInMap("data")
+    public CreateKnowledgeBaseResponseBodyData data;
+
+    /**
+     * <p>The actual HTTP status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("httpStatusCode")
+    public Integer httpStatusCode;
+
+    /**
+     * <p>The description of the data masking result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
+     */
+    @NameInMap("message")
+    public String message;
+
+    /**
+     * <p>The request trace ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>01A00000-0000-0000-0000-000000000001</p>
+     */
+    @NameInMap("requestId")
+    public String requestId;
+
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     */
+    @NameInMap("success")
+    public Boolean success;
+
+    public static CreateKnowledgeBaseResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        CreateKnowledgeBaseResponseBody self = new CreateKnowledgeBaseResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public CreateKnowledgeBaseResponseBody setCode(String code) {
+        this.code = code;
+        return this;
+    }
+    public String getCode() {
+        return this.code;
+    }
+
+    public CreateKnowledgeBaseResponseBody setData(CreateKnowledgeBaseResponseBodyData data) {
+        this.data = data;
+        return this;
+    }
+    public CreateKnowledgeBaseResponseBodyData getData() {
+        return this.data;
+    }
+
+    public CreateKnowledgeBaseResponseBody setHttpStatusCode(Integer httpStatusCode) {
+        this.httpStatusCode = httpStatusCode;
+        return this;
+    }
+    public Integer getHttpStatusCode() {
+        return this.httpStatusCode;
+    }
+
+    public CreateKnowledgeBaseResponseBody setMessage(String message) {
+        this.message = message;
+        return this;
+    }
+    public String getMessage() {
+        return this.message;
+    }
+
+    public CreateKnowledgeBaseResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public CreateKnowledgeBaseResponseBody setSuccess(Boolean success) {
+        this.success = success;
+        return this;
+    }
+    public Boolean getSuccess() {
+        return this.success;
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules extends TeaModel {
+        /**
+         * <p>Specifies whether to remove URLs and email addresses during parsing.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("removeUrlsAndEmails")
+        public Boolean removeUrlsAndEmails;
+
+        /**
+         * <p>Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("replaceConsecutiveWhitespace")
+        public Boolean replaceConsecutiveWhitespace;
+
+        public static CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules self = new CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules setRemoveUrlsAndEmails(Boolean removeUrlsAndEmails) {
+            this.removeUrlsAndEmails = removeUrlsAndEmails;
+            return this;
+        }
+        public Boolean getRemoveUrlsAndEmails() {
+            return this.removeUrlsAndEmails;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules setReplaceConsecutiveWhitespace(Boolean replaceConsecutiveWhitespace) {
+            this.replaceConsecutiveWhitespace = replaceConsecutiveWhitespace;
+            return this;
+        }
+        public Boolean getReplaceConsecutiveWhitespace() {
+            return this.replaceConsecutiveWhitespace;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyDataChunkConfiguration extends TeaModel {
+        /**
+         * <p>Required under BY_HEADING, with a range of 1 to 6. Headings less than or equal to this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("headingLevel")
+        public Integer headingLevel;
+
+        /**
+         * <p>1 to 6000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>512</p>
+         */
+        @NameInMap("maxChunkSize")
+        public Integer maxChunkSize;
+
+        /**
+         * <p>Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk size. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40</p>
+         */
+        @NameInMap("overlapSize")
+        public Integer overlapSize;
+
+        /**
+         * <p>The text preprocessing rules before chunking.</p>
+         */
+        @NameInMap("preprocessRules")
+        public CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules preprocessRules;
+
+        /**
+         * <p>Required and non-empty under BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. Ignored for other strategies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>\n\n</p>
+         */
+        @NameInMap("separator")
+        public String separator;
+
+        /**
+         * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for historical configuration compatibility. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
+         */
+        @NameInMap("strategy")
+        public String strategy;
+
+        public static CreateKnowledgeBaseResponseBodyDataChunkConfiguration build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataChunkConfiguration self = new CreateKnowledgeBaseResponseBodyDataChunkConfiguration();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setHeadingLevel(Integer headingLevel) {
+            this.headingLevel = headingLevel;
+            return this;
+        }
+        public Integer getHeadingLevel() {
+            return this.headingLevel;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setMaxChunkSize(Integer maxChunkSize) {
+            this.maxChunkSize = maxChunkSize;
+            return this;
+        }
+        public Integer getMaxChunkSize() {
+            return this.maxChunkSize;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setOverlapSize(Integer overlapSize) {
+            this.overlapSize = overlapSize;
+            return this;
+        }
+        public Integer getOverlapSize() {
+            return this.overlapSize;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setPreprocessRules(CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules preprocessRules) {
+            this.preprocessRules = preprocessRules;
+            return this;
+        }
+        public CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules getPreprocessRules() {
+            return this.preprocessRules;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setSeparator(String separator) {
+            this.separator = separator;
+            return this;
+        }
+        public String getSeparator() {
+            return this.separator;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration setStrategy(String strategy) {
+            this.strategy = strategy;
+            return this;
+        }
+        public String getStrategy() {
+            return this.strategy;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyDataLastError extends TeaModel {
+        /**
+         * <p>The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ProcessingFailed</p>
+         */
+        @NameInMap("code")
+        public String code;
+
+        /**
+         * <p>The sanitized error summary that can be displayed to users.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>File parsing failed</p>
+         */
+        @NameInMap("message")
+        public String message;
+
+        public static CreateKnowledgeBaseResponseBodyDataLastError build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataLastError self = new CreateKnowledgeBaseResponseBodyDataLastError();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataLastError setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataLastError setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyDataMetadataSchema extends TeaModel {
+        /**
+         * <p>The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>department</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STRING</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        /**
+         * <p>The fixed value or system variable name. Retains DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names retain EB compatibility.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>engineering</p>
+         */
+        @NameInMap("value")
+        public String value;
+
+        /**
+         * <p>CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. You cannot modify the schema after creation.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("valueMode")
+        public String valueMode;
+
+        public static CreateKnowledgeBaseResponseBodyDataMetadataSchema build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataMetadataSchema self = new CreateKnowledgeBaseResponseBodyDataMetadataSchema();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataMetadataSchema setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataMetadataSchema setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataMetadataSchema setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataMetadataSchema setValueMode(String valueMode) {
+            this.valueMode = valueMode;
+            return this;
+        }
+        public String getValueMode() {
+            return this.valueMode;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyDataSearchConfiguration extends TeaModel {
+        /**
+         * <p>KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HYBRID</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>The fusion algorithm. Valid values: RRF for reciprocal rank fusion and WEIGHTED for weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RRF</p>
+         */
+        @NameInMap("rankAlgorithm")
+        public String rankAlgorithm;
+
+        /**
+         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is specified, the default value is false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("rerankEnabled")
+        public Boolean rerankEnabled;
+
+        /**
+         * <p>The reranking model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3-rerank</p>
+         */
+        @NameInMap("rerankModel")
+        public String rerankModel;
+
+        /**
+         * <p>The k parameter for RRF. The default value is 60. The value must be greater than 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
+         */
+        @NameInMap("rrfK")
+        public Integer rrfK;
+
+        /**
+         * <p>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        @NameInMap("topK")
+        public Integer topK;
+
+        /**
+         * <p>The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.7</p>
+         */
+        @NameInMap("vectorWeight")
+        public Double vectorWeight;
+
+        public static CreateKnowledgeBaseResponseBodyDataSearchConfiguration build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataSearchConfiguration self = new CreateKnowledgeBaseResponseBodyDataSearchConfiguration();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setRankAlgorithm(String rankAlgorithm) {
+            this.rankAlgorithm = rankAlgorithm;
+            return this;
+        }
+        public String getRankAlgorithm() {
+            return this.rankAlgorithm;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setRerankEnabled(Boolean rerankEnabled) {
+            this.rerankEnabled = rerankEnabled;
+            return this;
+        }
+        public Boolean getRerankEnabled() {
+            return this.rerankEnabled;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setRerankModel(String rerankModel) {
+            this.rerankModel = rerankModel;
+            return this;
+        }
+        public String getRerankModel() {
+            return this.rerankModel;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setRrfK(Integer rrfK) {
+            this.rrfK = rrfK;
+            return this;
+        }
+        public Integer getRrfK() {
+            return this.rrfK;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setTopK(Integer topK) {
+            this.topK = topK;
+            return this;
+        }
+        public Integer getTopK() {
+            return this.topK;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration setVectorWeight(Double vectorWeight) {
+            this.vectorWeight = vectorWeight;
+            return this;
+        }
+        public Double getVectorWeight() {
+            return this.vectorWeight;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseResponseBodyData extends TeaModel {
+        /**
+         * <p>The valid configuration with parsed default values. It only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
+         */
+        @NameInMap("chunkConfiguration")
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration chunkConfiguration;
+
+        /**
+         * <p>The time in ISO 8601 UTC format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-27T02:00:00Z</p>
+         */
+        @NameInMap("createdAt")
+        public String createdAt;
+
+        /**
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Product documentation</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("description")
+        public String description;
+
+        /**
+         * <p>The actual effective vector dimensions. Default value: 1024. It cannot be modified after creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("embeddingDimension")
+        public Integer embeddingDimension;
+
+        /**
+         * <p>The actual effective model name. It cannot be modified after creation. Default value: text-embedding-v4.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text-embedding-v4</p>
+         */
+        @NameInMap("embeddingModel")
+        public String embeddingModel;
+
+        /**
+         * <p>The stable knowledge base ID generated by the platform, which is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>kb-001</p>
+         */
+        @NameInMap("knowledgeBaseId")
+        public String knowledgeBaseId;
+
+        /**
+         * <p>The sanitized error summary when a lifecycle operation fails.</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("lastError")
+        public CreateKnowledgeBaseResponseBodyDataLastError lastError;
+
+        /**
+         * <p>The metadata schema determined during creation. It cannot be modified after creation and includes configurations for constants or system variables.</p>
+         */
+        @NameInMap("metadataSchema")
+        public java.util.List<CreateKnowledgeBaseResponseBodyDataMetadataSchema> metadataSchema;
+
+        /**
+         * <p>The display name of the knowledge base.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>product-docs</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The region where the knowledge base is located. This region is the same as that of the associated workspace and is maintained by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The valid search configuration with parsed platform default values, which can be overridden by a single search request.</p>
+         */
+        @NameInMap("searchConfiguration")
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration searchConfiguration;
+
+        /**
+         * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource while the backend continues cleanup. For the cause of a creation failure, see lastError.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
+         */
+        @NameInMap("status")
+        public String status;
+
+        /**
+         * <p>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation, which is consistent with the tenant of the workspace to which it belongs. Client-specified or modified values are not accepted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("tenantId")
+        public String tenantId;
+
+        /**
+         * <p>The time in ISO 8601 UTC format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-27T02:05:00Z</p>
+         */
+        @NameInMap("updatedAt")
+        public String updatedAt;
+
+        /**
+         * <p>The AgentCore workspace to which the resource belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ws-001</p>
+         */
+        @NameInMap("workspaceId")
+        public String workspaceId;
+
+        public static CreateKnowledgeBaseResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyData self = new CreateKnowledgeBaseResponseBodyData();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setChunkConfiguration(CreateKnowledgeBaseResponseBodyDataChunkConfiguration chunkConfiguration) {
+            this.chunkConfiguration = chunkConfiguration;
+            return this;
+        }
+        public CreateKnowledgeBaseResponseBodyDataChunkConfiguration getChunkConfiguration() {
+            return this.chunkConfiguration;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setCreatedAt(String createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+        public String getCreatedAt() {
+            return this.createdAt;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setEmbeddingDimension(Integer embeddingDimension) {
+            this.embeddingDimension = embeddingDimension;
+            return this;
+        }
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setEmbeddingModel(String embeddingModel) {
+            this.embeddingModel = embeddingModel;
+            return this;
+        }
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setKnowledgeBaseId(String knowledgeBaseId) {
+            this.knowledgeBaseId = knowledgeBaseId;
+            return this;
+        }
+        public String getKnowledgeBaseId() {
+            return this.knowledgeBaseId;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setLastError(CreateKnowledgeBaseResponseBodyDataLastError lastError) {
+            this.lastError = lastError;
+            return this;
+        }
+        public CreateKnowledgeBaseResponseBodyDataLastError getLastError() {
+            return this.lastError;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setMetadataSchema(java.util.List<CreateKnowledgeBaseResponseBodyDataMetadataSchema> metadataSchema) {
+            this.metadataSchema = metadataSchema;
+            return this;
+        }
+        public java.util.List<CreateKnowledgeBaseResponseBodyDataMetadataSchema> getMetadataSchema() {
+            return this.metadataSchema;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setSearchConfiguration(CreateKnowledgeBaseResponseBodyDataSearchConfiguration searchConfiguration) {
+            this.searchConfiguration = searchConfiguration;
+            return this;
+        }
+        public CreateKnowledgeBaseResponseBodyDataSearchConfiguration getSearchConfiguration() {
+            return this.searchConfiguration;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setTenantId(String tenantId) {
+            this.tenantId = tenantId;
+            return this;
+        }
+        public String getTenantId() {
+            return this.tenantId;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setUpdatedAt(String updatedAt) {
+            this.updatedAt = updatedAt;
+            return this;
+        }
+        public String getUpdatedAt() {
+            return this.updatedAt;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setWorkspaceId(String workspaceId) {
+            this.workspaceId = workspaceId;
+            return this;
+        }
+        public String getWorkspaceId() {
+            return this.workspaceId;
+        }
+
+    }
+
+}

@@ -107,7 +107,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The AgentCore credential ID referenced when the mode is set to CREDENTIAL.</p>
+         * <p>The AgentCore credential referenced when the mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
@@ -116,7 +116,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>Specifies whether to enable entry access control.</p>
+         * <p>Specifies whether to enable ingress access control.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -169,7 +169,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Boolean authorizationEnabled;
 
         /**
-         * <p>The credential provider ARN.</p>
+         * <p>The ARN of the credential provider.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -178,7 +178,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String credentialProviderArn;
 
         /**
-         * <p>The credential provider type.</p>
+         * <p>The type of the credential provider.</p>
          * 
          * <strong>example:</strong>
          * <p>oauth2</p>
@@ -187,7 +187,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String credentialProviderType;
 
         /**
-         * <p>Specifies whether to enable agent identity.</p>
+         * <p>Specifies whether to enable Agent Identity.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -242,13 +242,13 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String codePackageToken;
 
         /**
-         * <p>The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.</p>
+         * <p>The complete startup command, passed sequentially by parameter boundaries. For example, when you use supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.</p>
          */
         @NameInMap("command")
         public java.util.List<String> command;
 
         /**
-         * <p>The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.</p>
+         * <p>The runtime environment for the code package, such as python3.13, nodejs22, or java17.</p>
          * 
          * <strong>example:</strong>
          * <p>python3.13</p>
@@ -283,6 +283,199 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         }
         public String getLanguage() {
             return this.language;
+        }
+
+    }
+
+    public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends TeaModel {
+        /**
+         * <p>The password for the image registry. The password is encrypted and stored on the server, and is not returned in queries. Omit this field during updates to retain the existing password.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-password</p>
+         */
+        @NameInMap("password")
+        public String password;
+
+        /**
+         * <p>The username for the image registry.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>puller</p>
+         */
+        @NameInMap("userName")
+        public String userName;
+
+        public static UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig self = new UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig setPassword(String password) {
+            this.password = password;
+            return this;
+        }
+        public String getPassword() {
+            return this.password;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig setUserName(String userName) {
+            this.userName = userName;
+            return this;
+        }
+        public String getUserName() {
+            return this.userName;
+        }
+
+    }
+
+    public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends TeaModel {
+        /**
+         * <p>Specifies whether to skip the TLS certificate verification for the image registry. A value of true indicates that the verification is skipped. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("insecure")
+        public Boolean insecure;
+
+        /**
+         * <p>The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LS0tLS1CRUdJTi...</p>
+         */
+        @NameInMap("rootCaCertBase64")
+        public String rootCaCertBase64;
+
+        public static UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig self = new UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig setInsecure(Boolean insecure) {
+            this.insecure = insecure;
+            return this;
+        }
+        public Boolean getInsecure() {
+            return this.insecure;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig setRootCaCertBase64(String rootCaCertBase64) {
+            this.rootCaCertBase64 = rootCaCertBase64;
+            return this;
+        }
+        public String getRootCaCertBase64() {
+            return this.rootCaCertBase64;
+        }
+
+    }
+
+    public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig extends TeaModel {
+        /**
+         * <p>The ID of the security group used to pull images.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-example</p>
+         */
+        @NameInMap("securityGroupId")
+        public String securityGroupId;
+
+        /**
+         * <p>The ID of the vSwitch used to pull images.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-example</p>
+         */
+        @NameInMap("vSwitchId")
+        public String vSwitchId;
+
+        /**
+         * <p>The ID of the VPC where the image registry is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-example</p>
+         */
+        @NameInMap("vpcId")
+        public String vpcId;
+
+        public static UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig self = new UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig setSecurityGroupId(String securityGroupId) {
+            this.securityGroupId = securityGroupId;
+            return this;
+        }
+        public String getSecurityGroupId() {
+            return this.securityGroupId;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig setVSwitchId(String vSwitchId) {
+            this.vSwitchId = vSwitchId;
+            return this;
+        }
+        public String getVSwitchId() {
+            return this.vSwitchId;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig setVpcId(String vpcId) {
+            this.vpcId = vpcId;
+            return this;
+        }
+        public String getVpcId() {
+            return this.vpcId;
+        }
+
+    }
+
+    public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig extends TeaModel {
+        /**
+         * <p>The image registry authentication configuration. Specify this parameter when the image registry requires username and password authentication.</p>
+         */
+        @NameInMap("authConfig")
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig authConfig;
+
+        /**
+         * <p>The TLS certificate verification configuration for the image registry.</p>
+         */
+        @NameInMap("certConfig")
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig certConfig;
+
+        /**
+         * <p>The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.</p>
+         */
+        @NameInMap("networkConfig")
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig networkConfig;
+
+        public static UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig self = new UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig setAuthConfig(UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig authConfig) {
+            this.authConfig = authConfig;
+            return this;
+        }
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig getAuthConfig() {
+            return this.authConfig;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig setCertConfig(UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig certConfig) {
+            this.certConfig = certConfig;
+            return this;
+        }
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig getCertConfig() {
+            return this.certConfig;
+        }
+
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig setNetworkConfig(UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig networkConfig) {
+            this.networkConfig = networkConfig;
+            return this;
+        }
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig getNetworkConfig() {
+            return this.networkConfig;
         }
 
     }
@@ -328,7 +521,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String imageRegistryType;
 
         /**
-         * <p>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this value to SELF_HOSTED.</p>
+         * <p>The MCP runtime mode. Custom containers must currently expose standard MCP by themselves. Set the value to SELF_HOSTED.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF_HOSTED</p>
@@ -337,7 +530,13 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String mcpRuntimeMode;
 
         /**
-         * <p>The container source type. Currently, this value is fixed to CONTAINER_IMAGE.</p>
+         * <p>The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pulling.</p>
+         */
+        @NameInMap("registryConfig")
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig registryConfig;
+
+        /**
+         * <p>The container source type. Currently, this parameter is fixed to CONTAINER_IMAGE.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTAINER_IMAGE</p>
@@ -398,6 +597,14 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
             return this.mcpRuntimeMode;
         }
 
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfiguration setRegistryConfig(UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig registryConfig) {
+            this.registryConfig = registryConfig;
+            return this;
+        }
+        public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig getRegistryConfig() {
+            return this.registryConfig;
+        }
+
         public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigContainerConfiguration setSourceType(String sourceType) {
             this.sourceType = sourceType;
             return this;
@@ -422,7 +629,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
          * <p>The description of the hook.</p>
          * 
          * <strong>example:</strong>
-         * <p>Record MCP tool calls</p>
+         * <p>Log MCP tool calls</p>
          */
         @NameInMap("description")
         public String description;
@@ -443,13 +650,13 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String event;
 
         /**
-         * <p>The hook request headers.</p>
+         * <p>The request headers of the hook.</p>
          */
         @NameInMap("headers")
         public java.util.Map<String, String> headers;
 
         /**
-         * <p>The timeout period of the hook, in milliseconds.</p>
+         * <p>The timeout period in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -531,7 +738,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigHookConfiguration extends TeaModel {
         /**
-         * <p>The ordered list of hooks. Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in array order.</p>
+         * <p>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.</p>
          */
         @NameInMap("hooks")
         public java.util.List<UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigHookConfigurationHooks> hooks;
@@ -565,7 +772,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Boolean enableRequestMetrics;
 
         /**
-         * <p>The start rule for FC log splitting.</p>
+         * <p>The start rule for splitting Function Compute logs.</p>
          * 
          * <strong>example:</strong>
          * <p>DefaultRegex</p>
@@ -574,7 +781,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String logBeginRule;
 
         /**
-         * <p>The Logstore name.</p>
+         * <p>The name of the Logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-logs</p>
@@ -583,7 +790,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The Simple Log Service project name.</p>
+         * <p>The name of the Simple Log Service project.</p>
          * 
          * <strong>example:</strong>
          * <p>agentcore-mcp-logs</p>
@@ -649,7 +856,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String endpointPath;
 
         /**
-         * <p>The number of concurrent sessions per instance. Currently, this value is fixed to 1.</p>
+         * <p>The number of concurrent sessions per instance. This value is currently fixed at 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -658,7 +865,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Integer sessionConcurrencyPerInstance;
 
         /**
-         * <p>The session idle timeout period in seconds. Default value: 1800.</p>
+         * <p>The session idle timeout in seconds. Default value: 1800.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -676,7 +883,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Integer sessionMaxLifetimeSeconds;
 
         /**
-         * <p>The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.</p>
+         * <p>Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>STATEFUL</p>
@@ -789,7 +996,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigNasConfiguration extends TeaModel {
         /**
-         * <p>The runtime user group ID.</p>
+         * <p>The ID of the runtime user group.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -804,7 +1011,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public java.util.List<UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigNasConfigurationMountPoints> mountPoints;
 
         /**
-         * <p>The runtime user ID.</p>
+         * <p>The ID of the runtime user.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -854,7 +1061,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String networkMode;
 
         /**
-         * <p>The security group ID.</p>
+         * <p>The ID of the security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -869,7 +1076,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public java.util.List<String> vSwitchIds;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The ID of the virtual private cloud (VPC).</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -927,7 +1134,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The path of the OSS bucket.</p>
+         * <p>The path in the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>/data</p>
@@ -936,7 +1143,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String bucketPath;
 
         /**
-         * <p>The OSS service endpoint.</p>
+         * <p>The endpoint of the OSS service.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -1036,7 +1243,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The reserved parameter transformation and result enhancement rule set reference.</p>
+         * <p>The reserved reference to the parameter transformation and result enhancement rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>rules-1</p>
@@ -1045,7 +1252,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String ruleSetId;
 
         /**
-         * <p>The transformation rule version.</p>
+         * <p>The version of the transformation rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -1108,7 +1315,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigRuntimeConfiguration extends TeaModel {
         /**
-         * <p>The CPU specification in cores. Default value: 0.25.</p>
+         * <p>The CPU specification, in cores. Default value: 0.25.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -1117,7 +1324,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Double cpu;
 
         /**
-         * <p>The temporary disk size in MB. Valid values: 512 and 10240.</p>
+         * <p>The ephemeral disk size, in MB. Valid values: 512 and 10240.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1141,7 +1348,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String executionRoleArn;
 
         /**
-         * <p>The number of concurrent requests per instance. Default value: 200.</p>
+         * <p>The maximum number of concurrent requests per instance. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -1150,7 +1357,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Integer instanceConcurrency;
 
         /**
-         * <p>The memory specification in MB. Default value: 512.</p>
+         * <p>The memory specification, in MB. Default value: 512.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1168,7 +1375,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The function timeout period in seconds. Default value: 300.</p>
+         * <p>The function timeout period, in seconds. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -1249,13 +1456,13 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP entry access control.</p>
+         * <p>The MCP ingress access control.</p>
          */
         @NameInMap("accessControl")
         public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigAccessControl accessControl;
 
         /**
-         * <p>The agent identity configuration.</p>
+         * <p>The Agent Identity configuration.</p>
          */
         @NameInMap("agentIdentityConfiguration")
         public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfigAgentIdentityConfiguration agentIdentityConfiguration;
@@ -1456,7 +1663,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
 
     public static class UpdateMcpTemplateConfigResponseBodyDataMarketSource extends TeaModel {
         /**
-         * <p>The ID of the MCP marketplace template.</p>
+         * <p>The MCP marketplace template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>market-1</p>
@@ -1508,7 +1715,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String schemaVersion;
 
         /**
-         * <p>The template input schema, represented as a JSON Schema string.</p>
+         * <p>The template input schema represented as a JSON schema string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;addresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}</p>
@@ -1517,7 +1724,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String templateInputSchema;
 
         /**
-         * <p>Indicates whether an updated template version is available.</p>
+         * <p>Specifies whether a template version update is available.</p>
          */
         @NameInMap("updateAvailable")
         public Boolean updateAvailable;
@@ -1583,16 +1790,16 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public java.util.List<String> customTags;
 
         /**
-         * <p>The deployment configuration for a code-deployed MCP.</p>
+         * <p>The deployment configuration for code-deployed MCP.</p>
          */
         @NameInMap("deploymentConfig")
         public UpdateMcpTemplateConfigResponseBodyDataDeploymentConfig deploymentConfig;
 
         /**
-         * <p>The description of the MCP service.</p>
+         * <p>The MCP service description.</p>
          * 
          * <strong>example:</strong>
-         * <p>MCP service used to query the knowledge base</p>
+         * <p>MCP service for querying the knowledge base</p>
          */
         @NameInMap("description")
         public String description;
@@ -1607,7 +1814,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>The name of the Function Compute function corresponding to the code-deployed MCP.</p>
+         * <p>The name of the Function Compute function corresponding to the code deployment MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>agentcore-mcp-example</p>
@@ -1616,7 +1823,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String functionName;
 
         /**
-         * <p>The source marketplace template of the MCP.</p>
+         * <p>The source marketplace template for the MCP.</p>
          */
         @NameInMap("marketSource")
         public UpdateMcpTemplateConfigResponseBodyDataMarketSource marketSource;
@@ -1640,7 +1847,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The official usage tags, which are managed by the server.</p>
+         * <p>The official usage tag managed by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>KNOWLEDGE_BASE</p>
@@ -1667,7 +1874,7 @@ public class UpdateMcpTemplateConfigResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The reason for the current status of the MCP service.</p>
+         * <p>The reason for the current MCP service status.</p>
          * 
          * <strong>example:</strong>
          * <p>Code package deployment failed</p>
