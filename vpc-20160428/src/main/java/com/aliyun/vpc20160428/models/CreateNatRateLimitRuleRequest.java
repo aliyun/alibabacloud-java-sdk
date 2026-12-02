@@ -15,7 +15,7 @@ public class CreateNatRateLimitRuleRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
@@ -27,11 +27,11 @@ public class CreateNatRateLimitRuleRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The system prechecks the request without creating the rate limiting rule. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</p>
+     * <li><p><strong>true</strong>: The system performs a dry run on the request without creating the rate limiting rule. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the rate limiting rule is created.</p>
+     * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, the rate limiting rule is created.</p>
      * </li>
      * </ul>
      * 
@@ -42,9 +42,9 @@ public class CreateNatRateLimitRuleRequest extends TeaModel {
     public String dryRun;
 
     /**
-     * <p>The source match type for rate limiting. Valid values:</p>
-     * <p>CIDR: CIDR block match. This is the default value.
-     * TUNNEL: tunnel match. If you set the value to TUNNEL, a corresponding SNAT rule of the TUNNEL type must exist.</p>
+     * <p>The source matching type for rate limiting. Valid values:</p>
+     * <p>CIDR: CIDR block matching. This is the default value.
+     * TUNNEL: tunnel matching. If you set the value to TUNNEL, a corresponding SNAT rule of the TUNNEL type must exist.</p>
      * 
      * <strong>example:</strong>
      * <p>CIDR</p>
@@ -63,7 +63,7 @@ public class CreateNatRateLimitRuleRequest extends TeaModel {
 
     /**
      * <p>The region ID of the NAT gateway.</p>
-     * <p>You can call the DescribeRegions operation to query region IDs.</p>
+     * <p>You can call the DescribeRegions operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -90,7 +90,7 @@ public class CreateNatRateLimitRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The list of source CIDR blocks to which the rate limiting rule applies.</p>
+     * <p>The list of source CIDR blocks to be rate-limited.</p>
      */
     @NameInMap("SourceCIDRs")
     public java.util.List<String> sourceCIDRs;

@@ -18,11 +18,11 @@ public class AddSourcesToTrafficMirrorSessionRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run and does not add the traffic mirror sources. The system checks whether the required parameters are specified, the request format is valid, and the limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the <code>DryRunOperation</code> error code.</p>
+     * <li><p><strong>true</strong>: Prechecks the request without adding the traffic mirror sources. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the dry run, the system adds the traffic mirror sources.</p>
+     * <li><p><strong>false</strong> (default): Sends the request. After the request passes the precheck, the traffic mirror sources are added.</p>
      * </li>
      * </ul>
      * 
@@ -40,7 +40,7 @@ public class AddSourcesToTrafficMirrorSessionRequest extends TeaModel {
 
     /**
      * <p>The region ID of the traffic mirror session.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</p>
      * <p>This parameter is required.</p>
      * 
@@ -57,7 +57,7 @@ public class AddSourcesToTrafficMirrorSessionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The instance ID of the traffic mirror session for which you want to add traffic mirror sources.</p>
+     * <p>The instance ID of the traffic mirror session to which you want to add traffic mirror sources.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,11 +67,11 @@ public class AddSourcesToTrafficMirrorSessionRequest extends TeaModel {
     public String trafficMirrorSessionId;
 
     /**
-     * <p>The instance IDs of the traffic mirror sources that you want to add. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources. The default value of <strong>N</strong> is <strong>1</strong>, which indicates that only one traffic mirror source can be added to a traffic mirror session.</p>
+     * <p>The instance IDs of the traffic mirror sources that you want to add. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources. The default value of <strong>N</strong> is <strong>1</strong>, which indicates that you can add only one traffic mirror source to a traffic mirror session.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>eni-j6ccmrl8z3xkvxgw****</p>
+     * <p>[&quot;eni-j6ccmrl8z3xkvxgw****&quot;]</p>
      */
     @NameInMap("TrafficMirrorSourceIds")
     public java.util.List<String> trafficMirrorSourceIds;

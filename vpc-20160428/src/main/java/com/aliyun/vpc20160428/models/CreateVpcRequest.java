@@ -7,8 +7,8 @@ public class CreateVpcRequest extends TeaModel {
     /**
      * <p>The CIDR block of the VPC.</p>
      * <ul>
-     * <li>We recommend that you use an IPv4 address specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.</li>
-     * <li>You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, or their subnets as the primary IPv4 CIDR block of the virtual private cloud (VPC).</li>
+     * <li>We recommend that you use the private IPv4 addresses specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.</li>
+     * <li>You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of a virtual private cloud (VPC).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,9 +19,9 @@ public class CreateVpcRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,8 +43,8 @@ public class CreateVpcRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run without creating the VPC. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a Normal request and sends the request. If the request passes the check, an HTTP 2xx status code is returned and the system proceeds to create a VPC.</li>
+     * <li><strong>true</strong>: performs a dry run and does not create a VPC. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
+     * <li><strong>false</strong> (default): sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and directly creates a VPC.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,8 +56,8 @@ public class CreateVpcRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the DNS hostname feature. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): disabled.</li>
-     * <li><strong>true</strong>: enabled.</li>
+     * <li><strong>false</strong> (default): disables the DNS hostname feature.</li>
+     * <li><strong>true</strong>: enables the DNS hostname feature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,8 +69,8 @@ public class CreateVpcRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable IPv6. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): disabled.</li>
-     * <li><strong>true</strong>: enabled.</li>
+     * <li><strong>false</strong> (default): disables IPv6.</li>
+     * <li><strong>true</strong>: enables IPv6.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,9 +80,9 @@ public class CreateVpcRequest extends TeaModel {
     public Boolean enableIpv6;
 
     /**
-     * <p>The subnet mask used to allocate a CIDR block from the IPAM pool to the VPC.</p>
+     * <p>The subnet mask of the IPv4 CIDR block to be allocated from the IPAM pool.</p>
      * <blockquote>
-     * <p>When you create a VPC by specifying an IPAM pool, you must specify at least one of CidrBlock or Ipv4CidrMask.</p>
+     * <p>When you create a VPC by specifying an IPAM pool, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class CreateVpcRequest extends TeaModel {
     public String ipv4IpamPoolId;
 
     /**
-     * <p>The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you need to first invoke the <a href="https://help.aliyun.com/document_detail/448916.html">AllocateVpcIpv6Cidr</a> operation to reserve the specified IPv6 CIDR block, and then pass it in.</p>
+     * <p>The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first call the <a href="https://help.aliyun.com/document_detail/448916.html">AllocateVpcIpv6Cidr</a> operation to reserve the specified IPv6 CIDR block and pass it in.</p>
      * 
      * <strong>example:</strong>
      * <p>2408:XXXX:0:6a::/56</p>
@@ -110,7 +110,7 @@ public class CreateVpcRequest extends TeaModel {
     public String ipv6CidrBlock;
 
     /**
-     * <p>The subnet mask used to add an IPv6 CIDR block to the VPC from the IPAM pool.</p>
+     * <p>The subnet mask of the IPv6 CIDR block to be added to the VPC from the IPAM pool.</p>
      * 
      * <strong>example:</strong>
      * <p>56</p>
@@ -128,15 +128,15 @@ public class CreateVpcRequest extends TeaModel {
     public String ipv6IpamPoolId;
 
     /**
-     * <p>The type of the IPv6 CIDR block of the VPC. Valid values:</p>
+     * <p>The ISP of the IPv6 CIDR block of the VPC. Valid values:</p>
      * <ul>
      * <li><strong>BGP</strong> (default): Alibaba Cloud BGP IPv6.</li>
-     * <li><strong>ChinaMobile</strong>: China Mobile (single ISP).</li>
-     * <li><strong>ChinaUnicom</strong>: China Unicom (single ISP).</li>
-     * <li><strong>ChinaTelecom</strong>: China Telecom (single ISP).</li>
+     * <li><strong>ChinaMobile</strong>: China Mobile (single line).</li>
+     * <li><strong>ChinaUnicom</strong>: China Unicom (single line).</li>
+     * <li><strong>ChinaTelecom</strong>: China Telecom (single line).</li>
      * </ul>
      * <blockquote>
-     * <p>If your account is included in the China single-ISP bandwidth whitelist, you can set this parameter to <strong>ChinaTelecom</strong> (China Telecom), <strong>ChinaUnicom</strong> (China Unicom), or <strong>ChinaMobile</strong> (China Mobile).</p>
+     * <p>If you are granted permissions to use single-line bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class CreateVpcRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/2381067.html">What is a resource group?</a>.</p>
      * 
      * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class CreateVpcRequest extends TeaModel {
 
     /**
      * <p>The user CIDR block. Separate multiple CIDR blocks with commas (,). You can specify up to three CIDR blocks.</p>
-     * <p>For more information about user CIDR blocks, see the <code>What is a user CIDR block?</code> section in <a href="https://help.aliyun.com/document_detail/185311.html">virtual private cloud (VPC) FAQ</a>.</p>
+     * <p>For more information about user CIDR blocks, see the &quot;What is a user CIDR block?&quot; section in <a href="https://help.aliyun.com/document_detail/185311.html">Virtual Private Cloud (VPC) FAQ</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.0/12</p>
@@ -379,8 +379,8 @@ public class CreateVpcRequest extends TeaModel {
 
     public static class CreateVpcRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-         * <p>The tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -389,8 +389,8 @@ public class CreateVpcRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

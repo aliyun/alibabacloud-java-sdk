@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The ID of the access point to which the VBR belongs. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36062.html">DescribeAccessPoints</a> operation to query the IDs of access points for Express Connect circuits.  </p>
+     * <p>You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeAccessPoints">DescribeAccessPoints</a> operation to query the ID of the Express Connect circuit access point.  </p>
      * <blockquote>
-     * <p>This parameter is required when you connect to an Express Connect circuit.</p>
+     * <p>This parameter is required in Express Connect circuit scenarios.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -22,11 +22,11 @@ public class CreateRouterInterfaceRequest extends TeaModel {
      * <ul>
      * <li><p><strong>false</strong> (default): disables automatic payment. You must complete the payment in the User Center after the order is generated.   </p>
      * </li>
-     * <li><p><strong>true</strong>: enables automatic payment. The system automatically pays the order.</p>
+     * <li><p><strong>true</strong>: enables automatic payment. The order is automatically paid.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,8 +38,8 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): no.</li>
-     * <li><strong>true</strong>: yes.</li>
+     * <li><strong>false</strong> (default): disables auto-renewal.</li>
+     * <li><strong>true</strong>: enables auto-renewal.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
 
     /**
      * <p>The description of the router interface.  </p>
-     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>abcabc</p>
@@ -72,7 +72,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether the router interface is an uplink router interface of a VBR created in fast connection mode. Fast connection mode allows the router interfaces at the VBR and VPC ends to be automatically connected after they are created. Valid values:</p>
+     * <p>Specifies whether the router interface is an uplink router interface created in fast connection mode for a VBR. The fast connection mode automatically connects the router interfaces at the VBR and VPC ends after they are created. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: yes.</li>
      * <li><strong>false</strong> (default): no.</li>
@@ -83,7 +83,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>When <strong>FastLinkMode</strong> is set to <strong>true</strong>, <strong>Role</strong> must be set to <strong>InitiatingSide</strong>, and <strong>AccessPointId</strong>, <strong>OppositeRouterType</strong>, <strong>OppsiteRouterId</strong>, and <strong>OppositeInterfaceOwnerId</strong> are required.</li>
+     * <li>If <strong>FastLinkMode</strong> is set to <strong>true</strong>, <strong>Role</strong> must be set to <strong>InitiatingSide</strong>, and <strong>AccessPointId</strong>, <strong>OppositeRouterType</strong>, <strong>OppositeRouterId</strong>, and <strong>OppositeInterfaceOwnerId</strong> are required.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,9 +93,9 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     public Boolean fastLinkMode;
 
     /**
-     * <p>The source IP address for health checks. It must be an unused IP address in the local VPC. </p>
+     * <p>The source IP address for health checks. The IP address must be an unused IP address in the local VPC. </p>
      * <blockquote>
-     * <p>You can specify this parameter when you connect to an Express Connect circuit.</p>
+     * <p>You can specify this parameter in Express Connect circuit scenarios.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -107,7 +107,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The destination IP address for health checks. </p>
      * <blockquote>
-     * <p>This parameter is required when <strong>HealthCheckSourceIp</strong> is specified.</p>
+     * <p>This parameter is required if <strong>HealthCheckSourceIp</strong> is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The ID of the access point to which the peer belongs.</p>
      * <blockquote>
-     * <p>This parameter is required when the peer router interface belongs to a VBR. It cannot be modified after the router interface is created.</p>
+     * <p>This parameter is required if the peer router interface belongs to a VBR. The parameter cannot be modified after the router interface is created.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     public String oppositeInterfaceOwnerId;
 
     /**
-     * <p>The region ID of the accepter.</p>
+     * <p>The region ID of the connection accepter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -193,9 +193,9 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The type of the router associated with the peer router interface. Valid values: </p>
      * <ul>
-     * <li><p><strong>VRouter</strong>: vRouter.</p>
+     * <li><p><strong>VRouter</strong>: a vRouter.</p>
      * </li>
-     * <li><p><strong>VBR</strong>: Virtual Border Router.</p>
+     * <li><p><strong>VBR</strong>: a Virtual Border Router (VBR).</p>
      * </li>
      * </ul>
      * 
@@ -214,13 +214,13 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The subscription duration. Valid values: </p>
      * <ul>
-     * <li><p>If you select monthly subscription, valid values are <strong>1</strong> to <strong>9</strong>.</p>
+     * <li><p>If you select monthly billing, valid values are <strong>1</strong> to <strong>9</strong>.</p>
      * </li>
-     * <li><p>If you select yearly subscription, valid values are <strong>1</strong> to <strong>3</strong>.</p>
+     * <li><p>If you select yearly billing, valid values are <strong>1</strong> to <strong>3</strong>.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -232,13 +232,13 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The billing cycle of the subscription. Valid values: </p>
      * <ul>
-     * <li><p><strong>Month</strong> (default): monthly subscription.</p>
+     * <li><p><strong>Month</strong> (default): monthly billing.</p>
      * </li>
-     * <li><p><strong>Year</strong>: yearly subscription.</p>
+     * <li><p><strong>Year</strong>: yearly billing.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -277,9 +277,9 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The role of the router interface. Valid values: </p>
      * <ul>
-     * <li><p><strong>InitiatingSide</strong>: requester.   </p>
+     * <li><p><strong>InitiatingSide</strong>: the connection initiator.   </p>
      * </li>
-     * <li><p><strong>AcceptingSide</strong>: accepter.</p>
+     * <li><p><strong>AcceptingSide</strong>: the connection accepter.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -303,9 +303,9 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     /**
      * <p>The type of the router associated with the router interface. Valid values: </p>
      * <ul>
-     * <li><p><strong>VRouter</strong>: vRouter.</p>
+     * <li><p><strong>VRouter</strong>: a vRouter.</p>
      * </li>
-     * <li><p><strong>VBR</strong>: Virtual Border Router.</p>
+     * <li><p><strong>VBR</strong>: a Virtual Border Router (VBR).</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -345,7 +345,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>When <strong>Role</strong> is set to <strong>AcceptingSide</strong> (accepter), set <strong>Spec</strong> to <strong>Negative</strong>. This means that specifications are not required when you create an accepter router interface.</p>
+     * <p>If <strong>Role</strong> is set to <strong>AcceptingSide</strong> (connection accepter), set <strong>Spec</strong> to <strong>Negative</strong>. This means that no specification is required when you create a router interface for the connection accepter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -601,7 +601,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
     public static class CreateRouterInterfaceRequestTags extends TeaModel {
         /**
          * <p>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. This value cannot be an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -611,7 +611,7 @@ public class CreateRouterInterfaceRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource. You can specify up to 20 tag values. This value can be an empty string.</p>
-         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

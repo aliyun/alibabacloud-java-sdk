@@ -17,7 +17,7 @@ public class DescribeFlowLogsResponseBody extends TeaModel {
     public String pageNumber;
 
     /**
-     * <p>The number of entries per page for paging in a paged query.</p>
+     * <p>The number of entries per page for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

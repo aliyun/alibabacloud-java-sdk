@@ -771,16 +771,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>AddSourcesToTrafficMirrorSession</strong> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<ul>
+     * <li>The <strong>AddSourcesToTrafficMirrorSession</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<ul>
      * <li>If the traffic mirror session is in the <strong>Modifying</strong> state, the traffic mirror sources are being added.</li>
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror sources are added.</li>
      * </ul>
      * </li>
-     * <li>You cannot call the <strong>AddSourcesToTrafficMirrorSession</strong> operation to concurrently add traffic mirror sources to the same traffic mirror session.</li>
+     * <li>You cannot call the <strong>AddSourcesToTrafficMirrorSession</strong> operation to add traffic mirror sources to the same traffic mirror session concurrently.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds one or more traffic mirror sources to a traffic mirror session.</p>
+     * <p>Adds traffic mirror sources to a traffic mirror session.</p>
      * 
      * @param request AddSourcesToTrafficMirrorSessionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -845,16 +845,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>AddSourcesToTrafficMirrorSession</strong> operation is asynchronous. The system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the addition status of the traffic mirror sources:<ul>
+     * <li>The <strong>AddSourcesToTrafficMirrorSession</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the addition status of the traffic mirror sources:<ul>
      * <li>If the traffic mirror session is in the <strong>Modifying</strong> state, the traffic mirror sources are being added.</li>
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror sources are added.</li>
      * </ul>
      * </li>
-     * <li>You cannot call the <strong>AddSourcesToTrafficMirrorSession</strong> operation to concurrently add traffic mirror sources to the same traffic mirror session.</li>
+     * <li>You cannot call the <strong>AddSourcesToTrafficMirrorSession</strong> operation to add traffic mirror sources to the same traffic mirror session concurrently.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds one or more traffic mirror sources to a traffic mirror session.</p>
+     * <p>Adds traffic mirror sources to a traffic mirror session.</p>
      * 
      * @param request AddSourcesToTrafficMirrorSessionRequest
      * @return AddSourcesToTrafficMirrorSessionResponse
@@ -5186,8 +5186,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>The <strong>CreateFlowLog</strong> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</p>
      * <ul>
-     * <li>If the flow log is in the <strong>Activating</strong> state, the flow log is being created.</li>
-     * <li>If the flow log is in the <strong>Active</strong> state, the flow log is created and started.</li>
+     * <li>When the flow log is in the <strong>Activating</strong> state, the flow log is being created.</li>
+     * <li>When the flow log is in the <strong>Active</strong> state, the flow log is created and started.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5293,8 +5293,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>The <strong>CreateFlowLog</strong> operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/448670.html">DescribeFlowLogs</a> operation to query the creation status of the flow log:</p>
      * <ul>
-     * <li>If the flow log is in the <strong>Activating</strong> state, the flow log is being created.</li>
-     * <li>If the flow log is in the <strong>Active</strong> state, the flow log is created and started.</li>
+     * <li>When the flow log is in the <strong>Activating</strong> state, the flow log is being created.</li>
+     * <li>When the flow log is in the <strong>Active</strong> state, the flow log is created and started.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7032,18 +7032,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+     * <p>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
      * When you call this operation to add a rate limiting rule, take note of the following items:</p>
      * <ul>
-     * <li>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<ul>
-     * <li>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</li>
-     * <li>If the rule is in the Available state, the source IP address rate limiting rule is created.</li>
+     * <li>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<ul>
+     * <li>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</li>
+     * <li>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</p>
+     * <p>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</p>
      * 
      * @param request CreateNatRateLimitRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7111,18 +7111,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term NAT gateway in this document refers to both types unless otherwise specified.
+     * <p>This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term &quot;NAT gateway&quot; in this topic refers to both types of NAT gateways unless otherwise specified.
      * When you call this operation to add a rate limiting rule, take note of the following items:</p>
      * <ul>
-     * <li>The CreateNatRateLimitRule operation is asynchronous. The system returns a rate limiting rule ID, but the rule is not immediately added. The addition task is still running in the background.<ul>
-     * <li>If the rule is in the Creating state, the source IP address rate limiting rule is being created. In this state, you can only perform query operations.</li>
-     * <li>If the rule is in the Available state, the source IP address rate limiting rule is created.</li>
+     * <li>The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.<ul>
+     * <li>If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.</li>
+     * <li>If the rule is in the Available state, the source IP address-based rate limiting rule is created.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a rate limiting rule to throttle traffic from specified source CIDR blocks.</p>
+     * <p>Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.</p>
      * 
      * @param request CreateNatRateLimitRuleRequest
      * @return CreateNatRateLimitRuleResponse
@@ -8182,13 +8182,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li><p>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </p>
      * </li>
-     * <li><p>A maximum of five router interfaces can be created on a single router.  </p>
+     * <li><p>You can create a maximum of five router interfaces on a single router.  </p>
      * </li>
-     * <li><p>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </p>
+     * <li><p>You cannot create a router interface if your account has overdue payments for router interfaces.  </p>
      * </li>
      * <li><p>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </p>
      * </li>
-     * <li><p>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </p>
+     * <li><p>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </p>
      * </li>
      * <li><p>You can use this operation to create subscription and pay-as-you-go router interfaces.</p>
      * </li>
@@ -8347,13 +8347,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li><p>A maximum of one pair of interconnected router interfaces can exist between any two routers.  </p>
      * </li>
-     * <li><p>A maximum of five router interfaces can be created on a single router.  </p>
+     * <li><p>You can create a maximum of five router interfaces on a single router.  </p>
      * </li>
-     * <li><p>If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.  </p>
+     * <li><p>You cannot create a router interface if your account has overdue payments for router interfaces.  </p>
      * </li>
      * <li><p>Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).   </p>
      * </li>
-     * <li><p>A Virtual Border Router (VBR) can only act as the requester and must be in the active state.  </p>
+     * <li><p>A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.  </p>
      * </li>
      * <li><p>You can use this operation to create subscription and pay-as-you-go router interfaces.</p>
      * </li>
@@ -8942,7 +8942,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateTrafficMirrorSession</strong> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</p>
+     * <p>The <strong>CreateTrafficMirrorSession</strong> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</p>
      * <ul>
      * <li>If the traffic mirror session is in the <strong>Creating</strong> state, the traffic mirror session is being created.</li>
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror session is created.</li>
@@ -9053,7 +9053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateTrafficMirrorSession</strong> operation is asynchronous. After you call this operation, the system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> operation to query the creation status of the traffic mirror session:</p>
+     * <p>The <strong>CreateTrafficMirrorSession</strong> operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/261367.html">ListTrafficMirrorSessions</a> to query the creation status of the traffic mirror session:</p>
      * <ul>
      * <li>If the traffic mirror session is in the <strong>Creating</strong> state, the traffic mirror session is being created.</li>
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror session is created.</li>
@@ -9072,15 +9072,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a vSwitch, take note of the following items:</p>
+     * <p>Take note of the following items when you call this operation to create a vSwitch:</p>
      * <ul>
-     * <li>You can create up to 150 vSwitches in a VPC.</li>
+     * <li>You can create a maximum of 150 vSwitches in each VPC.</li>
      * <li>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</li>
-     * <li>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</li>
+     * <li>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</li>
      * <li>Each cloud service instance can belong to only one vSwitch.</li>
      * <li>vSwitches do not support multicast or broadcast.</li>
      * <li>After a vSwitch is created, you cannot modify its CIDR block.</li>
-     * <li>The <strong>CreateVSwitch</strong> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<ul>
+     * <li>The <strong>CreateVSwitch</strong> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<ul>
      * <li>If the vSwitch is in the <strong>Pending</strong> state, the vSwitch is being configured.</li>
      * <li>If the vSwitch is in the <strong>Available</strong> state, the vSwitch is active.</li>
      * </ul>
@@ -9186,15 +9186,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a vSwitch, take note of the following items:</p>
+     * <p>Take note of the following items when you call this operation to create a vSwitch:</p>
      * <ul>
-     * <li>You can create up to 150 vSwitches in a VPC.</li>
+     * <li>You can create a maximum of 150 vSwitches in each VPC.</li>
      * <li>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</li>
-     * <li>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.</li>
+     * <li>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</li>
      * <li>Each cloud service instance can belong to only one vSwitch.</li>
      * <li>vSwitches do not support multicast or broadcast.</li>
      * <li>After a vSwitch is created, you cannot modify its CIDR block.</li>
-     * <li>The <strong>CreateVSwitch</strong> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<ul>
+     * <li>The <strong>CreateVSwitch</strong> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<ul>
      * <li>If the vSwitch is in the <strong>Pending</strong> state, the vSwitch is being configured.</li>
      * <li>If the vSwitch is in the <strong>Available</strong> state, the vSwitch is active.</li>
      * </ul>
@@ -9808,25 +9808,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a VPC, take note of the following items:</p>
+     * <p>When you call this operation to create a VPC, note the following items:</p>
      * <ul>
-     * <li><p>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</p>
+     * <li><p>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</p>
      * </li>
-     * <li><p>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</p>
+     * <li><p>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</p>
      * </li>
-     * <li><p>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</p>
+     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</p>
+     * <ul>
+     * <li><p>After a VPC is created, a vRouter and a route table are automatically created.</p>
      * </li>
-     * <li><p>After a VPC is created, a vRouter and a routing table are automatically created.</p>
+     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
      * </li>
-     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</p>
+     * </ul>
      * </li>
-     * <li><p><strong>CreateVpc</strong> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</p>
+     * <li><p>The <strong>CreateVpc</strong> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</p>
      * <ul>
      * <li>If the VPC is in the <strong>Creating</strong> state, the VPC is being created.</li>
      * <li>If the VPC is in the <strong>Created</strong> state, the VPC is created.</li>
+     * <li>The <strong>CreateVpc</strong> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</li>
      * </ul>
-     * </li>
-     * <li><p><strong>CreateVpc</strong> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</p>
      * </li>
      * </ul>
      * 
@@ -9943,25 +9944,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a VPC, take note of the following items:</p>
+     * <p>When you call this operation to create a VPC, note the following items:</p>
      * <ul>
-     * <li><p>A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.</p>
+     * <li><p>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</p>
      * </li>
-     * <li><p>After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.</p>
+     * <li><p>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</p>
      * </li>
-     * <li><p>Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.</p>
+     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</p>
+     * <ul>
+     * <li><p>After a VPC is created, a vRouter and a route table are automatically created.</p>
      * </li>
-     * <li><p>After a VPC is created, a vRouter and a routing table are automatically created.</p>
+     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
      * </li>
-     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.</p>
+     * </ul>
      * </li>
-     * <li><p><strong>CreateVpc</strong> is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> to query the VPC creation status:</p>
+     * <li><p>The <strong>CreateVpc</strong> operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94565.html">DescribeVpcAttribute</a> operation to query the creation status of the VPC:</p>
      * <ul>
      * <li>If the VPC is in the <strong>Creating</strong> state, the VPC is being created.</li>
      * <li>If the VPC is in the <strong>Created</strong> state, the VPC is created.</li>
+     * <li>The <strong>CreateVpc</strong> operation supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quotas</a>.</li>
      * </ul>
-     * </li>
-     * <li><p><strong>CreateVpc</strong> supports concurrent creation of non-default VPCs in the same region, subject to <a href="https://help.aliyun.com/document_detail/27750.html">quota</a> limits.</p>
      * </li>
      * </ul>
      * 
@@ -14203,9 +14205,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>DeleteRouteTargetGroup</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<ul>
+     * <li>The <strong>DeleteRouteTargetGroup</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<ul>
      * <li>If the route target group is in the <strong>Deleting</strong> state, the route target group is being deleted.</li>
-     * <li>If the specified route target group cannot be queried, the route target group is deleted.</li>
+     * <li>If the specified route target group cannot be found, the route target group is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -14264,9 +14266,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>DeleteRouteTargetGroup</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call the ListRouteTargetGroup operation to query the deletion status of the route target group:<ul>
+     * <li>The <strong>DeleteRouteTargetGroup</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:<ul>
      * <li>If the route target group is in the <strong>Deleting</strong> state, the route target group is being deleted.</li>
-     * <li>If the specified route target group cannot be queried, the route target group is deleted.</li>
+     * <li>If the specified route target group cannot be found, the route target group is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -16846,7 +16848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <strong>Throttling.DeepPageSkip</strong> error code may be returned. Reduce the query frequency or use sequential paging.</p>
+     * <p>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <strong>Throttling.DeepPageSkip</strong> error code may be returned. Reduce the query frequency or use sequential paging.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the elastic IP addresses (EIPs) created in a specified region.</p>
@@ -16977,7 +16979,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the <strong>Throttling.DeepPageSkip</strong> error code may be returned. Reduce the query frequency or use sequential paging.</p>
+     * <p>Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the <strong>Throttling.DeepPageSkip</strong> error code may be returned. Reduce the query frequency or use sequential paging.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the elastic IP addresses (EIPs) created in a specified region.</p>
@@ -19094,7 +19096,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource reservations of NAT gateway instances.</p>
+     * <p>Queries the capacity reservation of a NAT gateway.</p>
      * 
      * @param request DescribeNatGatewayCapacityReservationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19122,7 +19124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource reservations of NAT gateway instances.</p>
+     * <p>Queries the capacity reservation of a NAT gateway.</p>
      * 
      * @param request DescribeNatGatewayCapacityReservationRequest
      * @return DescribeNatGatewayCapacityReservationResponse
@@ -25737,7 +25739,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of rate limiting rules.</p>
+     * <p>Queries a list of rate limiting rules.</p>
      * 
      * @param request ListNatRateLimitRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25801,7 +25803,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of rate limiting rules.</p>
+     * <p>Queries a list of rate limiting rules.</p>
      * 
      * @param request ListNatRateLimitRulesRequest
      * @return ListNatRateLimitRulesResponse
@@ -28284,7 +28286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>ModifyFlowLogAttribute</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<ul>
+     * <li>The <strong>ModifyFlowLogAttribute</strong> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<ul>
      * <li>If the flow log is in the <strong>Modifying</strong> state, the flow log is being modified.</li>
      * <li>If the flow log is in the <strong>Active</strong> or <strong>Inactive</strong> state, the flow log is modified.</li>
      * </ul>
@@ -28366,7 +28368,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>ModifyFlowLogAttribute</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<ul>
+     * <li>The <strong>ModifyFlowLogAttribute</strong> operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/87923.html">DescribeFlowLogs</a> operation to query the modification status of the flow log:<ul>
      * <li>If the flow log is in the <strong>Modifying</strong> state, the flow log is being modified.</li>
      * <li>If the flow log is in the <strong>Active</strong> or <strong>Inactive</strong> state, the flow log is modified.</li>
      * </ul>
@@ -29659,10 +29661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</p>
+     * <p>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the NAT gateway resource prefetch.</p>
+     * <p>Modifies the NAT resource prefetch.</p>
      * 
      * @param tmpReq ModifyNatGatewayCapacityReservationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -29720,10 +29722,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.</p>
+     * <p>Make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation">billing methods</a> and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw">pricing</a> of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the NAT gateway resource prefetch.</p>
+     * <p>Modifies the NAT resource prefetch.</p>
      * 
      * @param request ModifyNatGatewayCapacityReservationRequest
      * @return ModifyNatGatewayCapacityReservationResponse
@@ -31797,7 +31799,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</p>
+     * <p>Modifies the primary or secondary CIDR block of a VPC.</p>
      * 
      * @param request ModifyVpcCidrBlockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31849,7 +31851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).</p>
+     * <p>Modifies the primary or secondary CIDR block of a VPC.</p>
      * 
      * @param request ModifyVpcCidrBlockRequest
      * @return ModifyVpcCidrBlockResponse
@@ -34131,7 +34133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror sources are removed.</li>
      * </ul>
      * </li>
-     * <li><strong>RemoveSourcesFromTrafficMirrorSession</strong> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</li>
+     * <li>You cannot call <strong>RemoveSourcesFromTrafficMirrorSession</strong> to concurrently remove traffic mirror sources from the same traffic mirror session.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -34205,7 +34207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>If the traffic mirror session is in the <strong>Created</strong> state, the traffic mirror sources are removed.</li>
      * </ul>
      * </li>
-     * <li><strong>RemoveSourcesFromTrafficMirrorSession</strong> does not support concurrent removal of traffic mirror sources from the same traffic mirror session.</li>
+     * <li>You cannot call <strong>RemoveSourcesFromTrafficMirrorSession</strong> to concurrently remove traffic mirror sources from the same traffic mirror session.</li>
      * </ul>
      * 
      * <b>summary</b> : 

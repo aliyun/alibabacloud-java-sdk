@@ -11,7 +11,7 @@ public class ModifyNatGatewayCapacityReservationResponseBody extends TeaModel {
     public ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus capacityReservationStatus;
 
     /**
-     * <p>The remaining number of times that you can downgrade or cancel the resource reservation.</p>
+     * <p>The remaining number of times that you can downgrade the configuration or cancel the resource reservation.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -104,7 +104,7 @@ public class ModifyNatGatewayCapacityReservationResponseBody extends TeaModel {
 
     public static class ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus extends TeaModel {
         /**
-         * <p>The reason for the processing failure.</p>
+         * <p>The reason for the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>No Available Resource</p>
@@ -115,11 +115,16 @@ public class ModifyNatGatewayCapacityReservationResponseBody extends TeaModel {
         /**
          * <p>The status of the resource reservation. Valid values:</p>
          * <ul>
-         * <li>pending: The reservation is in progress.</li>
-         * <li>provisioned: The reservation is completed.</li>
-         * <li>failed: The reservation failed.</li>
-         * <li>deleting: The reservation is being deleted.</li>
-         * <li>deleted: The reservation is deleted.</li>
+         * <li><p>pending: The reservation is in progress.</p>
+         * </li>
+         * <li><p>provisioned: The resource is reserved.</p>
+         * </li>
+         * <li><p>failed: The reservation failed.</p>
+         * </li>
+         * <li><p>deleting: The reservation is being deleted.</p>
+         * </li>
+         * <li><p>deleted: The reservation is deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,7 +158,7 @@ public class ModifyNatGatewayCapacityReservationResponseBody extends TeaModel {
 
     public static class ModifyNatGatewayCapacityReservationResponseBodyNatGatewayCapacity extends TeaModel {
         /**
-         * <p>The number of LCUs reserved per hour.</p>
+         * <p>The number of load balancer capacity units (LCUs) reserved per hour.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -196,7 +201,7 @@ public class ModifyNatGatewayCapacityReservationResponseBody extends TeaModel {
         public Integer cps;
 
         /**
-         * <p>The number of packets per second.</p>
+         * <p>The number of packets. Unit: PPS.</p>
          * 
          * <strong>example:</strong>
          * <p>3200000</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel {
     /**
-     * <p>The resource reservation status.</p>
+     * <p>The capacity reservation status.</p>
      */
     @NameInMap("CapacityReservationStatus")
     public DescribeNatGatewayCapacityReservationResponseBodyCapacityReservationStatus capacityReservationStatus;
 
     /**
-     * <p>The remaining number of times that you can downgrade or cancel the resource reservation.</p>
+     * <p>The remaining number of times that you can downgrade or cancel the capacity reservation.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -20,10 +20,10 @@ public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel 
     public String decreaseRequestsRemaining;
 
     /**
-     * <p>The time when the resource reservation was last modified.</p>
+     * <p>The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.</p>
      * 
      * <strong>example:</strong>
-     * <p>2026-07-02 10:07:51</p>
+     * <p>1767323045000</p>
      */
     @NameInMap("LastModifiedTime")
     public Long lastModifiedTime;
@@ -44,7 +44,7 @@ public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel 
     public String natGatewayId;
 
     /**
-     * <p>The performance metrics of the NAT gateway resource reservation.</p>
+     * <p>The performance metrics of the NAT gateway capacity reservation.</p>
      */
     @NameInMap("NatGatewayPerformanceValues")
     public DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues natGatewayPerformanceValues;
@@ -130,11 +130,11 @@ public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel 
         public String reason;
 
         /**
-         * <p>The resource reservation status. Valid values:</p>
+         * <p>The capacity reservation status. Valid values:</p>
          * <ul>
-         * <li><p>pending: The reservation is in progress.</p>
+         * <li><p>pending: The reservation is pending.</p>
          * </li>
-         * <li><p>provisioned: The reservation is completed.</p>
+         * <li><p>provisioned: The reservation is provisioned.</p>
          * </li>
          * <li><p>failed: The reservation failed.</p>
          * </li>
@@ -200,7 +200,7 @@ public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel 
 
     public static class DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues extends TeaModel {
         /**
-         * <p>The bandwidth value. Unit: Gbit/s.</p>
+         * <p>The bandwidth value. Unit: Gbps.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -209,7 +209,7 @@ public class DescribeNatGatewayCapacityReservationResponseBody extends TeaModel 
         public Integer bandwidth;
 
         /**
-         * <p>The number of new connections per second.</p>
+         * <p>The number of new connections.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>

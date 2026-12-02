@@ -11,7 +11,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
      * <p>The ID of the EIP to query. </p>
      * <p>You can enter up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).</p>
      * <blockquote>
-     * <p>If you specify both <strong>EipAddress</strong> and <strong>AllocationId</strong>, you can enter up to 50 EIP instance IDs for <strong>AllocationId</strong> and up to 50 EIP addresses for <strong>EipAddress</strong>.</p>
+     * <p>If you specify both the <strong>EipAddress</strong> and <strong>AllocationId</strong> parameters, you can enter up to 50 EIP instance IDs for <strong>AllocationId</strong> and up to 50 EIP addresses for <strong>EipAddress</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
     public String associatedInstanceId;
 
     /**
-     * <p>The type of the cloud service instance to associate with. Valid values: </p>
+     * <p>The type of the cloud service instance to attach to the EIP. Valid values: </p>
      * <ul>
      * <li><strong>EcsInstance</strong> (default): an ECS instance in a VPC.</li>
      * <li><strong>SlbInstance</strong>: a CLB instance in a VPC.</li>
@@ -40,7 +40,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
      * <li><strong>IpAddress</strong>: an IP address.</li>
      * </ul>
      * <blockquote>
-     * <p>You can associate only one EIP with each ECS instance, CLB instance, high-availability virtual IP address, or IP address at a time. You can associate multiple EIPs with a NAT gateway. The number of EIPs that can be associated with a secondary ENI depends on the EIP association mode. For more information, see <a href="https://help.aliyun.com/document_detail/72125.html">Overview of EIPs</a>.</p>
+     * <p>You can attach only one EIP to each ECS instance, CLB instance, high-availability virtual IP address, or IP address at a time. You can attach multiple EIPs to a NAT gateway. The number of EIPs that can be attached to a secondary ENI depends on the EIP attach mode. For more information, see <a href="https://help.aliyun.com/document_detail/72125.html">Overview of elastic IP addresses</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -65,9 +65,9 @@ public class DescribeEipAddressesRequest extends TeaModel {
     /**
      * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: sends a check request and does not query resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, the corresponding error is returned. If the request passes the check, the <code>DryRunOperation</code> error code is returned.</p>
+     * <li><p><strong>true</strong>: sends a precheck request without querying the resource status. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends a regular request. If the request passes the check, the HTTP 2xx status code is returned and the operation is performed.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request. After the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -81,7 +81,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
      * <p>The IP address of the EIP to query.</p>
      * <p>You can enter up to 50 EIP addresses. Separate multiple IP addresses with commas (,).</p>
      * <blockquote>
-     * <p>If you specify both <strong>EipAddress</strong> and <strong>AllocationId</strong>, you can enter up to 50 EIP addresses for <strong>EipAddress</strong> and up to 50 EIP instance IDs for <strong>AllocationId</strong>.</p>
+     * <p>If you specify both the <strong>EipAddress</strong> and <strong>AllocationId</strong> parameters, you can enter up to 50 EIP addresses for <strong>EipAddress</strong> and up to 50 EIP instance IDs for <strong>AllocationId</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -103,10 +103,10 @@ public class DescribeEipAddressesRequest extends TeaModel {
     /**
      * <p>The line type. Valid values:</p>
      * <ul>
-     * <li><strong>BGP</strong> (default): BGP (multi-ISP) line. BGP (multi-ISP) EIPs are supported in all regions.</li>
-     * <li><strong>BGP_PRO</strong>: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro EIPs are supported only in the China (Hong Kong), Singapore, Japan (Tokyo), Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.</li>
+     * <li><strong>BGP</strong> (default): BGP (multi-ISP) line. EIPs of the BGP (multi-ISP) line are supported in all regions.</li>
+     * <li><strong>BGP_PRO</strong>: BGP (multi-ISP)_Pro line. EIPs of the BGP (multi-ISP)_Pro line are supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.</li>
      * </ul>
-     * <p>For more information about BGP (multi-ISP) and BGP (multi-ISP) Pro lines, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</p>
+     * <p>For more information about the BGP (multi-ISP) line and BGP (multi-ISP)_Pro line, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</p>
      * <p>If you are a whitelisted user of single-ISP bandwidth, you can also select the following types:</p>
      * <ul>
      * <li><strong>ChinaTelecom</strong>: China Telecom</li>
@@ -125,11 +125,11 @@ public class DescribeEipAddressesRequest extends TeaModel {
     public String ISP;
 
     /**
-     * <p>Specifies whether to include inactive subscription data. Valid values:</p>
+     * <p>Specifies whether to include subscription data that has not taken effect. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): does not include inactive subscription data.</p>
+     * <li><p><strong>false</strong> (default): does not include subscription data that has not taken effect</p>
      * </li>
-     * <li><p><strong>true</strong>: includes inactive subscription data.</p>
+     * <li><p><strong>true</strong>: includes subscription data that has not taken effect</p>
      * </li>
      * </ul>
      * 
@@ -142,9 +142,9 @@ public class DescribeEipAddressesRequest extends TeaModel {
     /**
      * <p>The lock type. Valid values:</p>
      * <ul>
-     * <li><p><strong>financial</strong>: locked due to overdue payments.</p>
+     * <li><p><strong>financial</strong>: The EIP is locked due to overdue payments.</p>
      * </li>
-     * <li><p><strong>security</strong>: locked due to security reasons.</p>
+     * <li><p><strong>security</strong>: The EIP is locked due to security reasons.</p>
      * </li>
      * </ul>
      * 
@@ -170,7 +170,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -216,8 +216,8 @@ public class DescribeEipAddressesRequest extends TeaModel {
     /**
      * <p>Specifies whether Anti-DDoS (Enhanced) is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: disabled.</li>
-     * <li><strong>true</strong>: enabled.</li>
+     * <li><strong>false</strong>: Anti-DDoS (Enhanced) is disabled.</li>
+     * <li><strong>true</strong>: Anti-DDoS (Enhanced) is enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -252,15 +252,15 @@ public class DescribeEipAddressesRequest extends TeaModel {
     /**
      * <p>The status of the EIP. Valid values:</p>
      * <ul>
-     * <li><p><strong>Associating</strong>: being associated.</p>
+     * <li><p><strong>Associating</strong>: The EIP is being associated.</p>
      * </li>
-     * <li><p><strong>Unassociating</strong>: being disassociated.</p>
+     * <li><p><strong>Unassociating</strong>: The EIP is being disassociated.</p>
      * </li>
-     * <li><p><strong>InUse</strong>: allocated.</p>
+     * <li><p><strong>InUse</strong>: The EIP is allocated.</p>
      * </li>
-     * <li><p><strong>Available</strong>: available.</p>
+     * <li><p><strong>Available</strong>: The EIP is available.</p>
      * </li>
-     * <li><p><strong>Releasing</strong>: being released.</p>
+     * <li><p><strong>Releasing</strong>: The EIP is being released.</p>
      * </li>
      * </ul>
      * 
@@ -525,7 +525,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
 
     public static class DescribeEipAddressesRequestTag extends TeaModel {
         /**
-         * <p>The tag key. You can enter up to 20 tag keys. If you specify this parameter, it cannot be an empty string.</p>
+         * <p>The tag key. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.</p>
          * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
@@ -535,7 +535,7 @@ public class DescribeEipAddressesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. You can enter up to 20 tag values. If you specify this parameter, it can be an empty string.</p>
+         * <p>The tag value. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.</p>
          * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

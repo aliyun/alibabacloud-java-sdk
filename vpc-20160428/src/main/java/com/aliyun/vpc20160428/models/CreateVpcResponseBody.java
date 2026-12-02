@@ -14,7 +14,7 @@ public class CreateVpcResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxazb4ph6aiy****</p>
@@ -23,7 +23,7 @@ public class CreateVpcResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The ID of the route table that is automatically created when the VPC is created.</p>
+     * <p>The ID of the route table that is automatically created after you create a VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>vtb-bp145q7glnuzdv****</p>
@@ -32,7 +32,7 @@ public class CreateVpcResponseBody extends TeaModel {
     public String routeTableId;
 
     /**
-     * <p>The ID of the vRouter that is automatically created when the VPC is created.</p>
+     * <p>The ID of the vRouter that is automatically created after you create a VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>vrt-bp1lhl0taikrteen8****</p>

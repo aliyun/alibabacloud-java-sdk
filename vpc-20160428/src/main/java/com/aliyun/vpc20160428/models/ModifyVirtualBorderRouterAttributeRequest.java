@@ -9,12 +9,12 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
      * <ul>
      * <li><strong>VlanId</strong>: the VLAN ID of the VBR instance.</li>
      * <li><strong>CircuitCode</strong>: the circuit encoding provided by the carrier for the Express Connect circuit.</li>
-     * <li><strong>LocalGatewayIp</strong>: the IP address of the VBR on the Alibaba Cloud side.</li>
-     * <li><strong>PeerGatewayIp</strong>: the IP address of the VBR on the customer side.</li>
-     * <li><strong>PeeringSubnetMask</strong>: the subnet mask of the IP addresses of the VBR on the Alibaba Cloud side and the customer side.</li>
-     * <li><strong>LocalIpv6GatewayIp</strong>: the IPv6 address of the VBR on the Alibaba Cloud side.</li>
-     * <li><strong>PeerIpv6GatewayIp</strong>: the IPv6 address of the VBR on the customer side.</li>
-     * <li><strong>PeeringIpv6SubnetMask</strong>: the subnet mask of the IPv6 addresses of the VBR on the Alibaba Cloud side and the customer side.</li>
+     * <li><strong>LocalGatewayIp</strong>: the IP address of the VBR instance on the Alibaba Cloud side.</li>
+     * <li><strong>PeerGatewayIp</strong>: the IP address of the VBR instance on the customer side.</li>
+     * <li><strong>PeeringSubnetMask</strong>: the subnet mask of the IP addresses of the VBR instance on the Alibaba Cloud side and the customer side.</li>
+     * <li><strong>LocalIpv6GatewayIp</strong>: the IPv6 address of the VBR instance on the Alibaba Cloud side.</li>
+     * <li><strong>PeerIpv6GatewayIp</strong>: the IPv6 address of the VBR instance on the customer side.</li>
+     * <li><strong>PeeringIpv6SubnetMask</strong>: the subnet mask of the IPv6 addresses of the VBR instance on the Alibaba Cloud side and the customer side.</li>
      * <li><strong>ipv6Enable</strong>: specifies whether to enable IPv6.</li>
      * <li><strong>PhysicalConnectionId</strong>: the instance ID of the Express Connect circuit.</li>
      * </ul>
@@ -39,7 +39,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
     public String associatedPhysicalConnections;
 
     /**
-     * <p>The bandwidth value. Unit: Mbit/s.</p>
+     * <p>The bandwidth. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -61,7 +61,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
@@ -74,7 +74,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
 
     /**
      * <p>The description of the VBR.</p>
-     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>desc</p>
@@ -93,7 +93,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
     public Long detectMultiplier;
 
     /**
-     * <p>Specifies whether to enable IPv6.</p>
+     * <p>Specifies whether to enable IPv6. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: enables IPv6.</p>
      * </li>
@@ -136,7 +136,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
     public Long minRxInterval;
 
     /**
-     * <p>The send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: <strong>200</strong> to <strong>1000</strong>. Unit: milliseconds.</p>
+     * <p>Configures the send interval for Bidirectional Forwarding Detection (BFD) packets. Valid values: <strong>200</strong> to <strong>1000</strong>. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -146,7 +146,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
 
     /**
      * <p>The maximum transmission unit (MTU) value supported by the VBR. Valid values: 1500 and 8500.
-     * You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs within the same ECR.</p>
+     * You can set this value only when the VBR is associated with an Express Connect Router (ECR). This value also affects all other VBRs and VPCs in the same ECR.</p>
      * 
      * <strong>example:</strong>
      * <p>1500</p>
@@ -156,7 +156,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
 
     /**
      * <p>The name of the VBR.</p>
-     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>VBR</p>
@@ -185,7 +185,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
      * <ul>
      * <li><p>Only the owner of the VBR can specify or modify this property.</p>
      * </li>
-     * <li><p>This parameter is required when you create a VBR for the owner of the Express Connect circuit. This parameter is not required when you create a VBR for another account.</p>
+     * <li><p>This parameter is required when you create a VBR for the owner of the Express Connect circuit, and is not required when you create a VBR for another account.</p>
      * </li>
      * </ul>
      * 
@@ -233,7 +233,7 @@ public class ModifyVirtualBorderRouterAttributeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Specifies whether to allow service access between data centers.</p>
+     * <p>Specifies whether to allow service access between data centers. Valid values:</p>
      * <ul>
      * <li><p>true: allows service access between data centers.</p>
      * </li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CalculateNatGatewayCapacityUnitsRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
      * 
      * <strong>example:</strong>
      * <p>02fb3da4-130e-11e9-8e44-001****</p>
@@ -16,8 +16,9 @@ public class CalculateNatGatewayCapacityUnitsRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li>true: sends the request without upgrading the Internet NAT gateway. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, an error message is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
-     * <li>false (default value): sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the Internet NAT gateway is directly upgraded.</li>
+     * <li>true: performs a dry run and will send the request without upgrading the Internet NAT gateway. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false: sends a Normal request. If the request passes the check, a 2xx HTTP status code is returned and the Internet NAT gateway is upgraded.
+     * Default value: false.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,13 +28,13 @@ public class CalculateNatGatewayCapacityUnitsRequest extends TeaModel {
     public String dryRun;
 
     /**
-     * <p>The details of the reserved capacity units (CUs) to be calculated.</p>
+     * <p>The details of the resource reservation capacity units (CUs) to be calculated.</p>
      */
     @NameInMap("NatGatewayCapacity")
     public CalculateNatGatewayCapacityUnitsRequestNatGatewayCapacity natGatewayCapacity;
 
     /**
-     * <p>The instance ID of the NAT gateway.</p>
+     * <p>The NAT gateway instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ngw-2ze0dcn4mq31qx2jc****</p>
@@ -48,7 +49,7 @@ public class CalculateNatGatewayCapacityUnitsRequest extends TeaModel {
     public CalculateNatGatewayCapacityUnitsRequestNatGatewayPerformanceValues natGatewayPerformanceValues;
 
     /**
-     * <p>The region ID of the NAT gateway.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

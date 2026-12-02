@@ -610,6 +610,9 @@ public class CreateVpnAttachmentRequest extends TeaModel {
     public static class CreateVpnAttachmentRequestTunnelOptionsSpecificationTunnelBgpConfig extends TeaModel {
         /**
          * <p>The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel. Valid values: <strong>1</strong> to <strong>4294967295</strong>. Default value: <strong>45104</strong>.</p>
+         * <blockquote>
+         * <p>We recommend that you use a private ASN to establish a BGP connection with Alibaba Cloud. For more information about the ranges of private ASNs, see the related documentation.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>65530</p>

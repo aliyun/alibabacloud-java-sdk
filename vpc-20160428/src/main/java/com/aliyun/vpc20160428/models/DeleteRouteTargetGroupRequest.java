@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DeleteRouteTargetGroupRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>You can use the client to generate the token. Make sure that the token is unique across different requests. The token can be up to 64 ASCII characters in length.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -18,17 +18,24 @@ public class DeleteRouteTargetGroupRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run without performing the actual operation.</p>
+     * <p>Specifies whether to perform a dry run without actually executing the operation.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
+    /**
+     * <p>Specifies whether to force delete the route target group. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: force deletes the route target group. The route target group can be deleted even if it is referenced by a route entry. When the route target group is deleted, the route entries that point to the route target group are also deleted.</li>
+     * <li><strong>false</strong> (default): does not force delete the route target group. If the route target group is referenced by a route entry, it cannot be deleted, and the DependencyViolation.RouteEntry error is returned.</li>
+     * </ul>
+     */
     @NameInMap("ForceDelete")
     public Boolean forceDelete;
 
     /**
      * <p>The region ID of the resource group to be modified.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +45,7 @@ public class DeleteRouteTargetGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The instance ID of the routing target group.</p>
+     * <p>The routing target group instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

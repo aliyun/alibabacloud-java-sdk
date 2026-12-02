@@ -14,7 +14,7 @@ public class ListNatRateLimitRulesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The NAT gateway instance ID.</p>
+     * <p>The instance ID of the NAT gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>ngw-bp1b0lic8uz4r6vf2****</p>
@@ -125,8 +125,8 @@ public class ListNatRateLimitRulesResponseBody extends TeaModel {
         /**
          * <p>The source match type of the rate limiting rule. Valid values:</p>
          * <ul>
-         * <li><strong>CIDR</strong>: CIDR block match. This is the default value.</li>
-         * <li><strong>TUNNEL</strong>: tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.</li>
+         * <li><strong>CIDR</strong>: CIDR block match (default value).</li>
+         * <li><strong>TUNNEL</strong>: Tunnel match. If this value is specified, a corresponding SNAT rule of the TUNNEL type must exist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,9 +171,9 @@ public class ListNatRateLimitRulesResponseBody extends TeaModel {
         /**
          * <p>The status of the rate limiting rule. Valid values:</p>
          * <ul>
-         * <li><strong>Created</strong>: The rule is available.</li>
-         * <li><strong>Deleting</strong>: The rule is being deleted.</li>
-         * <li><strong>Modifying</strong>: The rule is being modified.</li>
+         * <li><strong>Created</strong>: Available.</li>
+         * <li><strong>Deleting</strong>: Being deleted.</li>
+         * <li><strong>Modifying</strong>: Being modified.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,7 +183,7 @@ public class ListNatRateLimitRulesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The tunnel index. If the MatchType parameter is set to TUNNEL, a corresponding SNAT rule must exist.</p>
+         * <p>The tunnel index. If MatchType is set to TUNNEL, a corresponding SNAT rule must exist.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

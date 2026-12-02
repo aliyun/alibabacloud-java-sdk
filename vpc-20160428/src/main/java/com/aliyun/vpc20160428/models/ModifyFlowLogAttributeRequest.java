@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyFlowLogAttributeRequest extends TeaModel {
     /**
-     * <p>The sampling interval of the flow log. Unit: minutes. Valid values: <strong>1</strong>, <strong>5</strong>, and <strong>10</strong>.</p>
+     * <p>The new sampling interval of the flow log. Unit: minutes. Valid values: <strong>1</strong>, <strong>5</strong>, and <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,8 +14,8 @@ public class ModifyFlowLogAttributeRequest extends TeaModel {
     public Integer aggregationInterval;
 
     /**
-     * <p>The description of the flow log.</p>
-     * <p>The description must be 1 to 256 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The new description of the flow log.</p>
+     * <p>The description must be 1 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>This is my Flowlog.</p>
@@ -24,7 +24,7 @@ public class ModifyFlowLogAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The flow log ID.</p>
+     * <p>The ID of the flow log.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,8 +34,8 @@ public class ModifyFlowLogAttributeRequest extends TeaModel {
     public String flowLogId;
 
     /**
-     * <p>The name of the flow log.</p>
-     * <p>The name must be 1 to 128 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The new name of the flow log.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>myFlowlog</p>
@@ -52,6 +52,12 @@ public class ModifyFlowLogAttributeRequest extends TeaModel {
     @NameInMap("IpVersion")
     public String ipVersion;
 
+    /**
+     * <p>The custom log field format of the flow log. The format consists of one or more <code>${field_name}</code> strings separated by spaces. Fields cannot be repeated and must be supported. If this parameter is not specified or is set to <code>DEFAULT</code>, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>${account-id} ${vpc-id} ${srcaddr} ${dstaddr}</p>
+     */
     @NameInMap("LogFormat")
     public String logFormat;
 

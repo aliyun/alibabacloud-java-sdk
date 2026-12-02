@@ -42,15 +42,22 @@ public class CreateFlowLogRequest extends TeaModel {
     @NameInMap("IpVersion")
     public String ipVersion;
 
+    /**
+     * <p>The custom log field format of the flow log. The format consists of one or more <code>${field_name}</code> variables separated by spaces. The fields cannot be duplicated and must be supported. If this parameter is left empty or set to <code>DEFAULT</code>, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>${account-id} ${vpc-id} ${srcaddr} ${dstaddr}</p>
+     */
     @NameInMap("LogFormat")
     public String logFormat;
 
     /**
-     * <p>The name of the Log Service Logstore that is used to store the captured traffic.</p>
+     * <p>The name of the Logstore that stores the captured traffic.</p>
      * <ul>
-     * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>The Logstore name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
      * <li>The name must start and end with a lowercase letter or a digit.</li>
      * <li>The name must be 3 to 63 characters in length.</li>
+     * <li>This parameter must be configured together with ProjectName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,11 +73,12 @@ public class CreateFlowLogRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The name of the Log Service project that is used to manage the captured traffic.</p>
+     * <p>The name of the Simple Log Service project that manages the captured traffic.</p>
      * <ul>
-     * <li>The name can contain only lowercase letters, digits, and hyphens (-).</li>
+     * <li>The project name can contain only lowercase letters, digits, and hyphens (-).</li>
      * <li>The name must start and end with a lowercase letter or a digit.</li>
      * <li>The name must be 3 to 63 characters in length.</li>
+     * <li>This parameter must be configured together with LogStoreName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +88,7 @@ public class CreateFlowLogRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The region ID of the flow log. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the flow log. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -115,9 +123,9 @@ public class CreateFlowLogRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The type of the resource whose traffic you want to catch. Valid values:</p>
+     * <p>The type of the resource whose traffic you want to capture. Valid values:</p>
      * <ul>
-     * <li><p><strong>NetworkInterface</strong>: elastic network interfaces (ENIs), which act as a network interface controller (NIC).</p>
+     * <li><p><strong>NetworkInterface</strong>: elastic network interfaces (ENIs).</p>
      * </li>
      * <li><p><strong>VSwitch</strong>: all elastic network interfaces (ENIs) in the vSwitch.</p>
      * </li>
@@ -139,25 +147,25 @@ public class CreateFlowLogRequest extends TeaModel {
     public java.util.List<CreateFlowLogRequestTag> tag;
 
     /**
-     * <p>The traffic path to catch. Valid values:</p>
+     * <p>The traffic path to capture. Valid values:</p>
      * <ul>
-     * <li><strong>all</strong> (default): catches all traffic.</li>
-     * <li><strong>internetGateway</strong>: catches traffic to access the Internet.</li>
-     * <li><strong>natGateway</strong>: catches traffic through NAT gateways.</li>
-     * <li><strong>vpnGateway</strong>: catches traffic through VPN gateways.</li>
-     * <li><strong>transitRouter</strong>: catches traffic through TR.</li>
-     * <li><strong>gatewayEndpoint</strong>: catches traffic through gateway endpoints to access cloud services.</li>
-     * <li><strong>vbr</strong>: catches traffic through the border router (VBR) to access Express Connect circuits.</li>
-     * <li><strong>ecr</strong>: catches traffic through the Express Connect Router (ECR).</li>
-     * <li><strong>ipv4Gateway</strong>: catches traffic to access the Internet through IPv4 gateways.</li>
-     * <li><strong>gatewayLoadBalancerEndpoint</strong>: catches traffic through the Gateway Load Balancer endpoint (GWLBe).</li>
+     * <li><strong>all</strong> (default): captures all traffic.</li>
+     * <li><strong>internetGateway</strong>: captures traffic that accesses the Internet.</li>
+     * <li><strong>natGateway</strong>: captures traffic through NAT gateway.</li>
+     * <li><strong>vpnGateway</strong>: captures traffic through VPN gateway.</li>
+     * <li><strong>transitRouter</strong>: captures traffic through TR.</li>
+     * <li><strong>gatewayEndpoint</strong>: captures traffic through gateway endpoint.</li>
+     * <li><strong>vbr</strong>: captures traffic through VBR.</li>
+     * <li><strong>ecr</strong>: captures traffic through ECR.</li>
+     * <li><strong>ipv4Gateway</strong>: captures traffic that accesses the Internet through the IPv4 gateway.</li>
+     * <li><strong>gatewayLoadBalancerEndpoint</strong>: captures traffic through GWLB endpoint (Gateway Load Balancer endpoint (GWLBe)).</li>
      * </ul>
      */
     @NameInMap("TrafficPath")
     public java.util.List<String> trafficPath;
 
     /**
-     * <p>The traffic type to catch. Valid values:</p>
+     * <p>The traffic type to capture. Valid values:</p>
      * <ul>
      * <li><p><strong>All</strong>: all traffic.</p>
      * </li>
