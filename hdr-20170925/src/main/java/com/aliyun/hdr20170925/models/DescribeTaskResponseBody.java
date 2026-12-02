@@ -4,36 +4,102 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeTaskResponseBody extends TeaModel {
+    /**
+     * <p>The return code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The task content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;sitePairId&quot;:&quot;s-xxxxxxxxxxxxxxxxxx&quot;,&quot;serverId&quot;:&quot;sr-xxxxxxxxxxxxxxxxxx&quot;}</p>
+     */
     @NameInMap("Content")
     public String content;
 
+    /**
+     * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1646100927</p>
+     */
     @NameInMap("CreatedTime")
     public Long createdTime;
 
+    /**
+     * <p>The error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The task name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>hdr.task.name.TestFailoverTask</p>
+     */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The task progress percentage.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("Progress")
     public Integer progress;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8F8A2274-F2A5-5782-89A0-7FA442BFA16B</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The task status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>hdr.task.TestFailoverTask.waitStartFailover</p>
+     */
     @NameInMap("StatusCode")
     public String statusCode;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The task ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-000bzkmmlwh57miq4mwh</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>The last modification time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1636452195</p>
+     */
     @NameInMap("UpdatedTime")
     public Long updatedTime;
 

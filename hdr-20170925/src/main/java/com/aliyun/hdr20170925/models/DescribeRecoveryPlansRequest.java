@@ -4,12 +4,30 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeRecoveryPlansRequest extends TeaModel {
+    /**
+     * <p>The page number settings for paging in a paged query. Default value: 1.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>The number of entries per page settings for paging in a paged query. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The site pair ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-0005qxusucbii5ab6wuj</p>
+     */
     @NameInMap("SitePairId")
     public String sitePairId;
 

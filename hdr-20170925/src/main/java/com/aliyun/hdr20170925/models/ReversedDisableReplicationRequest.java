@@ -7,6 +7,12 @@ public class ReversedDisableReplicationRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000cm9ax8sh2i6pc16u9</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

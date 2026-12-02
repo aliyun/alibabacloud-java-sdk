@@ -7,6 +7,12 @@ public class TriggerReversedRegisterRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>ID of the protected server</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-0007rvzart0bneyhl4q1</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

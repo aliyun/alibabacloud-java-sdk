@@ -7,6 +7,13 @@ public class DescribeSitePairRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The site pair ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-0007rvzart0c4cn130df</p>
+     */
     @NameInMap("SitePairId")
     public String sitePairId;
 

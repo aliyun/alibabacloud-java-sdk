@@ -4,39 +4,105 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class CreateSitePairRequest extends TeaModel {
+    /**
+     * <p>The name of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Hangzhou Zone G</p>
+     */
     @NameInMap("PrimarySiteName")
     public String primarySiteName;
 
+    /**
+     * <p>The region ID of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-shanghai</p>
+     */
     @NameInMap("PrimarySiteRegionId")
     public String primarySiteRegionId;
 
+    /**
+     * <p>The type of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloud</p>
+     */
     @NameInMap("PrimarySiteType")
     public String primarySiteType;
 
+    /**
+     * <p>The VPC ID of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-uf6j3rao8wkr7hb4uopv2</p>
+     */
     @NameInMap("PrimarySiteVpcId")
     public String primarySiteVpcId;
 
+    /**
+     * <p>The zone ID of the primary site. This parameter is valid only when the site pair type is cross-zone disaster recovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou-g</p>
+     */
     @NameInMap("PrimarySiteZoneId")
     public String primarySiteZoneId;
 
+    /**
+     * <p>The name of the secondary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Hangzhou Zone F</p>
+     */
     @NameInMap("SecondarySiteName")
     public String secondarySiteName;
 
+    /**
+     * <p>The region ID of the secondary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("SecondarySiteRegionId")
     public String secondarySiteRegionId;
 
+    /**
+     * <p>The type of the secondary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloud</p>
+     */
     @NameInMap("SecondarySiteType")
     public String secondarySiteType;
 
+    /**
+     * <p>The VPC ID of the secondary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-bp1wu55gbyqd7gh3yu3ey</p>
+     */
     @NameInMap("SecondarySiteVpcId")
     public String secondarySiteVpcId;
 
+    /**
+     * <p>The zone ID of the secondary site. This parameter is valid only when the site pair type is cross-zone disaster recovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou-i</p>
+     */
     @NameInMap("SecondarySiteZoneId")
     public String secondarySiteZoneId;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The site pair type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloud2cloud</p>
+     */
     @NameInMap("SitePairType")
     public String sitePairType;
 

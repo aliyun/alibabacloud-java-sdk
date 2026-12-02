@@ -4,18 +4,48 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class ReversedEnableReplicationResponseBody extends TeaModel {
+    /**
+     * <p>API return code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>Error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>Request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>D5CF3A51-1F39-5B16-AC0C-AD9B632D100D</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the operation succeeded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>Job ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0004ka624vrxwublmqw6</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

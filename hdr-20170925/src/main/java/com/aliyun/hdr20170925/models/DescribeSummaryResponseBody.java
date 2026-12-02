@@ -4,33 +4,81 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeSummaryResponseBody extends TeaModel {
+    /**
+     * <p>The status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
     /**
-     * <p>-</p>
+     * <p>The number of database servers.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("DbServerCount")
     public Long dbServerCount;
 
+    /**
+     * <p>The returned message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The replication status statistics information.</p>
+     */
     @NameInMap("ReplicationDetails")
     public DescribeSummaryResponseBodyReplicationDetails replicationDetails;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DE78056B-E82A-52FD-BF5E-F737D8B63845</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The total number of protected servers.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
     @NameInMap("ServerCount")
     public Long serverCount;
 
+    /**
+     * <p>The number of sites.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
     @NameInMap("SiteCount")
     public Long siteCount;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The total number of site pairs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("TotalSize")
     public Long totalSize;
 
@@ -118,9 +166,6 @@ public class DescribeSummaryResponseBody extends TeaModel {
         @NameInMap("InstanceId")
         public String instanceId;
 
-        /**
-         * <p>RPO</p>
-         */
         @NameInMap("Rpo")
         public Long rpo;
 
@@ -214,9 +259,6 @@ public class DescribeSummaryResponseBody extends TeaModel {
         @NameInMap("InstanceId")
         public String instanceId;
 
-        /**
-         * <p>RPO</p>
-         */
         @NameInMap("Rpo")
         public Long rpo;
 
@@ -310,9 +352,6 @@ public class DescribeSummaryResponseBody extends TeaModel {
         @NameInMap("InstanceId")
         public String instanceId;
 
-        /**
-         * <p>RPO</p>
-         */
         @NameInMap("Rpo")
         public Long rpo;
 

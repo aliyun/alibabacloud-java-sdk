@@ -4,18 +4,42 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeTasksRequest extends TeaModel {
+    /**
+     * <p>Page number of the paged query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>Number of entries per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>ID of the site pair.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-000cm9ax8sh22u8r9gs0</p>
+     */
     @NameInMap("SitePairId")
     public String sitePairId;
 
+    /**
+     * <p>Sort by creation time or update time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>createdTime</p>
+     */
     @NameInMap("SortBy")
     public String sortBy;
 

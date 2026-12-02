@@ -4,27 +4,69 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeSitePairsResponseBody extends TeaModel {
+    /**
+     * <p>Status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>Error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>Current page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>Number of entries per page for paged query. Default value is 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>Request ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>24CFBF97-EAD7-5D53-8D50-7F9E9D20C3A3</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
     @NameInMap("SitePairs")
     public DescribeSitePairsResponseBodySitePairs sitePairs;
 
+    /**
+     * <p>Indicates whether the operation succeeded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>Total quantity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>28</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 

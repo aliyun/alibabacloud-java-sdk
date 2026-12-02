@@ -4,6 +4,13 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeSiteRequest extends TeaModel {
+    /**
+     * <p>The site ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>si-000bzkmmlwh01trrecuw</p>
+     */
     @NameInMap("SiteId")
     public String siteId;
 

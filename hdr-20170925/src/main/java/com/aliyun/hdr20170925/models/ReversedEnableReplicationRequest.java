@@ -5,85 +5,192 @@ import com.aliyun.tea.*;
 
 public class ReversedEnableReplicationRequest extends TeaModel {
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("AppConsistentPointPolicy")
     public String appConsistentPointPolicy;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("CrashConsistentPointPolicy")
     public String crashConsistentPointPolicy;
 
+    /**
+     * <p>VSwitch ID of the recovery network for reverse replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1xmea0mkjtxqoubk7q8</p>
+     */
     @NameInMap("RecoveryNetwork")
     public String recoveryNetwork;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationComputeResource")
     public String replicationComputeResource;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationDatastore")
     public String replicationDatastore;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationDns")
     public String replicationDns;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationGateway")
     public String replicationGateway;
 
+    /**
+     * <p>Target site infrastructure ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>is-000bzkmmlwgibbduuoff</p>
+     */
     @NameInMap("ReplicationInfrastructureId")
     public String replicationInfrastructureId;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationIpAddress")
     public String replicationIpAddress;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationLocation")
     public String replicationLocation;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationNetMask")
     public String replicationNetMask;
 
+    /**
+     * <p>VSwitch ID of the replication network for reverse replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1ii4x07tey6sisg4blp</p>
+     */
     @NameInMap("ReplicationNetwork")
     public String replicationNetwork;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ReplicationUseDhcp")
     public Boolean replicationUseDhcp;
 
+    /**
+     * <p>Use the source instance for reverse replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("ReplicationUseOriginalInstance")
     public Boolean replicationUseOriginalInstance;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>Protected server ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000cm9ax8sh2381wa7kv</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 
     /**
-     * <p>-</p>
+     * <ul>
+     * <li></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("ShadowInstanceType")
     public String shadowInstanceType;

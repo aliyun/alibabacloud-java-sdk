@@ -4,6 +4,12 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeRecoveryPlanRequest extends TeaModel {
+    /**
+     * <p>The ID of the recovery plan.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rp-xxxxxxxxxxxxxxxxxx</p>
+     */
     @NameInMap("RecoveryPlanId")
     public String recoveryPlanId;
 

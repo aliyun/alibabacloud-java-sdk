@@ -1,0 +1,361 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.hdr20170925.models;
+
+import com.aliyun.tea.*;
+
+public class DescribeSitePairSecurityGroupMappingsResponseBody extends TeaModel {
+    /**
+     * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("Code")
+    public String code;
+
+    /**
+     * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
+    @NameInMap("Message")
+    public String message;
+
+    /**
+     * <p>The request ID. It is generated and passed through by the POP gateway for troubleshooting.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
+     */
+    @NameInMap("RequestId")
+    public String requestId;
+
+    /**
+     * <p>The security group mappings.</p>
+     */
+    @NameInMap("SecurityGroupMappings")
+    public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings securityGroupMappings;
+
+    /**
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
+     */
+    @NameInMap("Success")
+    public Boolean success;
+
+    public static DescribeSitePairSecurityGroupMappingsResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        DescribeSitePairSecurityGroupMappingsResponseBody self = new DescribeSitePairSecurityGroupMappingsResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public DescribeSitePairSecurityGroupMappingsResponseBody setCode(String code) {
+        this.code = code;
+        return this;
+    }
+    public String getCode() {
+        return this.code;
+    }
+
+    public DescribeSitePairSecurityGroupMappingsResponseBody setMessage(String message) {
+        this.message = message;
+        return this;
+    }
+    public String getMessage() {
+        return this.message;
+    }
+
+    public DescribeSitePairSecurityGroupMappingsResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public DescribeSitePairSecurityGroupMappingsResponseBody setSecurityGroupMappings(DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings securityGroupMappings) {
+        this.securityGroupMappings = securityGroupMappings;
+        return this;
+    }
+    public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings getSecurityGroupMappings() {
+        return this.securityGroupMappings;
+    }
+
+    public DescribeSitePairSecurityGroupMappingsResponseBody setSuccess(Boolean success) {
+        this.success = success;
+        return this;
+    }
+    public Boolean getSuccess() {
+        return this.success;
+    }
+
+    public static class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping extends TeaModel {
+        /**
+         * <p>Specifies whether to automatically synchronize security group rules. If set to true, changes to rules at the primary site trigger automatic synchronization to the secondary site. Only synchronization from the primary site to the secondary site is supported.</p>
+         */
+        @NameInMap("AutoSyncRule")
+        public Boolean autoSyncRule;
+
+        /**
+         * <p>The error code returned when the mapping is inconsistent. The value is an i18n error code key. This query operation does not return this field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hdr.securityGroupMapping.primarySecurityGroupNotExist</p>
+         */
+        @NameInMap("ErrorCode")
+        public String errorCode;
+
+        /**
+         * <p>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This query operation does not return this field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;primarySecurityGroupName&quot;:&quot;sg-A&quot;}</p>
+         */
+        @NameInMap("ErrorParams")
+        public String errorParams;
+
+        /**
+         * <p>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>is-000ycsaug4umgcaacgmu</p>
+         */
+        @NameInMap("PrimaryInfrastructureId")
+        public String primaryInfrastructureId;
+
+        /**
+         * <p>The details of the primary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
+         */
+        @NameInMap("PrimarySecurityGroupDetail")
+        public String primarySecurityGroupDetail;
+
+        /**
+         * <p>The ID of the primary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp11lb79hvf513bp9z</p>
+         */
+        @NameInMap("PrimarySecurityGroupId")
+        public String primarySecurityGroupId;
+
+        /**
+         * <p>The name of the primary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-A</p>
+         */
+        @NameInMap("PrimarySecurityGroupName")
+        public String primarySecurityGroupName;
+
+        /**
+         * <p>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>is-0005jzh1nb1tnjhhjnt1</p>
+         */
+        @NameInMap("SecondaryInfrastructureId")
+        public String secondaryInfrastructureId;
+
+        /**
+         * <p>The details of the secondary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;name&quot;:&quot;abc&quot;}</p>
+         */
+        @NameInMap("SecondarySecurityGroupDetail")
+        public String secondarySecurityGroupDetail;
+
+        /**
+         * <p>The ID of the secondary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-j6ccwmiks6qgcem0ka</p>
+         */
+        @NameInMap("SecondarySecurityGroupId")
+        public String secondarySecurityGroupId;
+
+        /**
+         * <p>The name of the secondary site security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-B</p>
+         */
+        @NameInMap("SecondarySecurityGroupName")
+        public String secondarySecurityGroupName;
+
+        /**
+         * <p>The ID of the security group mapping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>nm-000s6m4oayoga6446ago</p>
+         */
+        @NameInMap("SecurityGroupMappingId")
+        public String securityGroupMappingId;
+
+        /**
+         * <p>The ID of the site pair.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>s-0007l1j3pd3vpljjlpv3</p>
+         */
+        @NameInMap("SitePairId")
+        public String sitePairId;
+
+        /**
+         * <p>The consistency status of the mapping. Valid values:</p>
+         * <ul>
+         * <li>compliant: Consistent.</li>
+         * <li>notcompliant: Inconsistent.</li>
+         * <li>creating: Creating.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>compliant</p>
+         */
+        @NameInMap("Status")
+        public String status;
+
+        public static DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping build(java.util.Map<String, ?> map) throws Exception {
+            DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping self = new DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setAutoSyncRule(Boolean autoSyncRule) {
+            this.autoSyncRule = autoSyncRule;
+            return this;
+        }
+        public Boolean getAutoSyncRule() {
+            return this.autoSyncRule;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setErrorCode(String errorCode) {
+            this.errorCode = errorCode;
+            return this;
+        }
+        public String getErrorCode() {
+            return this.errorCode;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setErrorParams(String errorParams) {
+            this.errorParams = errorParams;
+            return this;
+        }
+        public String getErrorParams() {
+            return this.errorParams;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setPrimaryInfrastructureId(String primaryInfrastructureId) {
+            this.primaryInfrastructureId = primaryInfrastructureId;
+            return this;
+        }
+        public String getPrimaryInfrastructureId() {
+            return this.primaryInfrastructureId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setPrimarySecurityGroupDetail(String primarySecurityGroupDetail) {
+            this.primarySecurityGroupDetail = primarySecurityGroupDetail;
+            return this;
+        }
+        public String getPrimarySecurityGroupDetail() {
+            return this.primarySecurityGroupDetail;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setPrimarySecurityGroupId(String primarySecurityGroupId) {
+            this.primarySecurityGroupId = primarySecurityGroupId;
+            return this;
+        }
+        public String getPrimarySecurityGroupId() {
+            return this.primarySecurityGroupId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setPrimarySecurityGroupName(String primarySecurityGroupName) {
+            this.primarySecurityGroupName = primarySecurityGroupName;
+            return this;
+        }
+        public String getPrimarySecurityGroupName() {
+            return this.primarySecurityGroupName;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSecondaryInfrastructureId(String secondaryInfrastructureId) {
+            this.secondaryInfrastructureId = secondaryInfrastructureId;
+            return this;
+        }
+        public String getSecondaryInfrastructureId() {
+            return this.secondaryInfrastructureId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSecondarySecurityGroupDetail(String secondarySecurityGroupDetail) {
+            this.secondarySecurityGroupDetail = secondarySecurityGroupDetail;
+            return this;
+        }
+        public String getSecondarySecurityGroupDetail() {
+            return this.secondarySecurityGroupDetail;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSecondarySecurityGroupId(String secondarySecurityGroupId) {
+            this.secondarySecurityGroupId = secondarySecurityGroupId;
+            return this;
+        }
+        public String getSecondarySecurityGroupId() {
+            return this.secondarySecurityGroupId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSecondarySecurityGroupName(String secondarySecurityGroupName) {
+            this.secondarySecurityGroupName = secondarySecurityGroupName;
+            return this;
+        }
+        public String getSecondarySecurityGroupName() {
+            return this.secondarySecurityGroupName;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSecurityGroupMappingId(String securityGroupMappingId) {
+            this.securityGroupMappingId = securityGroupMappingId;
+            return this;
+        }
+        public String getSecurityGroupMappingId() {
+            return this.securityGroupMappingId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setSitePairId(String sitePairId) {
+            this.sitePairId = sitePairId;
+            return this;
+        }
+        public String getSitePairId() {
+            return this.sitePairId;
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
+    public static class DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings extends TeaModel {
+        /**
+         * <p>The list of security group mappings.</p>
+         */
+        @NameInMap("SecurityGroupMapping")
+        public java.util.List<DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping> securityGroupMapping;
+
+        public static DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings build(java.util.Map<String, ?> map) throws Exception {
+            DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings self = new DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings setSecurityGroupMapping(java.util.List<DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping> securityGroupMapping) {
+            this.securityGroupMapping = securityGroupMapping;
+            return this;
+        }
+        public java.util.List<DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping> getSecurityGroupMapping() {
+            return this.securityGroupMapping;
+        }
+
+    }
+
+}

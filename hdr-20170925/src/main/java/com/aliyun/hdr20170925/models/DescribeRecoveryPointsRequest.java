@@ -7,9 +7,21 @@ public class DescribeRecoveryPointsRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-0008fj9dbe1xzlg6805i</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 
+    /**
+     * <p>The start time from which to query available recovery points.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1633503912</p>
+     */
     @NameInMap("StartTime")
     public Long startTime;
 

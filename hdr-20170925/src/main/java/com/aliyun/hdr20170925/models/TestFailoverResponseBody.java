@@ -4,18 +4,48 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class TestFailoverResponseBody extends TeaModel {
+    /**
+     * <p>Error code</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>Error message</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>Unique request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>6758891B-CF5A-5CA6-BF59-633573B91140</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Whether the call was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>Task ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-000h3k00ckeknbukn5a5</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

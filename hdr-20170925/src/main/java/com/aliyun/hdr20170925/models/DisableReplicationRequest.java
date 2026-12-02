@@ -4,6 +4,12 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DisableReplicationRequest extends TeaModel {
+    /**
+     * <p>Protected server ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000cvyfewfi6fzi9zoql</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

@@ -7,6 +7,13 @@ public class UnregisterServerRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the protected server.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000jf20efavec47ucq5g</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

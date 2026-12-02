@@ -4,39 +4,111 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeSitePairResponseBody extends TeaModel {
+    /**
+     * <p>The status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1637293095</p>
+     */
     @NameInMap("CreatedTime")
     public Long createdTime;
 
+    /**
+     * <p>The error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The primary site ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>si-0001jntih0phb0i2w1ya</p>
+     */
     @NameInMap("PrimarySiteId")
     public String primarySiteId;
 
+    /**
+     * <p>The primary site name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Hangzhou Zone F</p>
+     */
     @NameInMap("PrimarySiteName")
     public String primarySiteName;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>700F1972-16A2-5639-A937-D2A6D61557B8</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The secondary site ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>si-0007rvzart0a2wpup82m</p>
+     */
     @NameInMap("SecondarySiteId")
     public String secondarySiteId;
 
+    /**
+     * <p>The secondary site name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Hangzhou Zone D</p>
+     */
     @NameInMap("SecondarySiteName")
     public String secondarySiteName;
 
+    /**
+     * <p>The site pair ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-000j6lhiuvdqakqa6k7l</p>
+     */
     @NameInMap("SitePairId")
     public String sitePairId;
 
+    /**
+     * <p>The site pair type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloud2cloud</p>
+     */
     @NameInMap("SitePairType")
     public String sitePairType;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The version number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.7.3</p>
+     */
     @NameInMap("Version")
     public String version;
 

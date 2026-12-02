@@ -7,6 +7,13 @@ public class DeleteSitePairRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the site pair.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-0003obqyc8f8a6u3bfw4</p>
+     */
     @NameInMap("SitePairId")
     public String sitePairId;
 

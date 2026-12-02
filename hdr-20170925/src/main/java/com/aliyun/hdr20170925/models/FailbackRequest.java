@@ -4,45 +4,123 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class FailbackRequest extends TeaModel {
+    /**
+     * <p>Number of CPU cores for the disaster recovery instance</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
     @NameInMap("RecoveryCpu")
     public Integer recoveryCpu;
 
+    /**
+     * <p>Recovery site infrastructure ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>is-0007rvzart0rz2byr2x0</p>
+     */
     @NameInMap("RecoveryInfrastructureId")
     public String recoveryInfrastructureId;
 
+    /**
+     * <p>Instance name for disaster recovery</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HDR_Recovery-sr-0007rvzart0rz2bv9fzm</p>
+     */
     @NameInMap("RecoveryInstanceName")
     public String recoveryInstanceName;
 
+    /**
+     * <p>Instance type for disaster recovery. If not specified, the system automatically selects an available instance type based on the number of CPU cores and memory size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ecs.c5.2xlarge</p>
+     */
     @NameInMap("RecoveryInstanceType")
     public String recoveryInstanceType;
 
+    /**
+     * <p>Manually set the IP address for the failback instance</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.2.2</p>
+     */
     @NameInMap("RecoveryIpAddress")
     public String recoveryIpAddress;
 
+    /**
+     * <p>Memory size for the disaster recovery instance, in MB</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4294967296</p>
+     */
     @NameInMap("RecoveryMemory")
     public Long recoveryMemory;
 
+    /**
+     * <p>VSwitch ID of the failback instance</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1xmea0mkjtxqoubk7q8</p>
+     */
     @NameInMap("RecoveryNetwork")
     public String recoveryNetwork;
 
+    /**
+     * <p>Recovery point ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rp-0001625ljmig7ahibe0y</p>
+     */
     @NameInMap("RecoveryPointId")
     public String recoveryPointId;
 
+    /**
+     * <p>Script content to run after the failback instance starts</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;echo &quot;127.0.0.1 kubernetes.docker.internal&quot; &gt;&gt; /etc/hosts&quot;</p>
+     */
     @NameInMap("RecoveryPostScriptContent")
     public String recoveryPostScriptContent;
 
+    /**
+     * <p>Script type to run after the failback instance starts</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SHELL</p>
+     */
     @NameInMap("RecoveryPostScriptType")
     public String recoveryPostScriptType;
 
+    /**
+     * <p>Retain the original IP address for the failback instance</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("RecoveryReserveIp")
     public Boolean recoveryReserveIp;
 
+    /**
+     * <p>Use DHCP to assign an IP address to the failback instance</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseDhcp")
     public Boolean recoveryUseDhcp;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>Protected server ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000bzkmmlwghj95tnx15</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

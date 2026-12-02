@@ -4,18 +4,48 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class TriggerReversedRegisterResponseBody extends TeaModel {
+    /**
+     * <p>Error code</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>Error message</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>Request ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1D39F0BE-B3F9-5AA9-AD49-BE8CD7B4BF7B</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the operation succeeded</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>Task ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-000fzufp79idzl6bniso</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 

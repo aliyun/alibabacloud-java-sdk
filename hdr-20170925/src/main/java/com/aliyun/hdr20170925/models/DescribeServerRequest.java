@@ -4,6 +4,12 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeServerRequest extends TeaModel {
+    /**
+     * <p>The ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-0005qxusucbiga738e9s</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

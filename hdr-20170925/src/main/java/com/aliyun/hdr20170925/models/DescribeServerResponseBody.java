@@ -4,186 +4,540 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeServerResponseBody extends TeaModel {
+    /**
+     * <p>The client agent port.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>9080</p>
+     */
     @NameInMap("AgentPort")
     public Integer agentPort;
 
+    /**
+     * <p>The client version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.7.3</p>
+     */
     @NameInMap("AgentVersion")
     public String agentVersion;
 
+    /**
+     * <p>The alias.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>bsdewmpci_rz</p>
+     */
     @NameInMap("Alias")
     public String alias;
 
+    /**
+     * <p>The status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The connection status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>connected</p>
+     */
     @NameInMap("ConnectionStatus")
     public String connectionStatus;
 
+    /**
+     * <p>Indicates whether the instance is in a consistent state.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("Consistent")
     public Boolean consistent;
 
+    /**
+     * <p>The number of CPU cores.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
     @NameInMap("Cpu")
     public Integer cpu;
 
+    /**
+     * <p>The recovery point policy.</p>
+     */
     @NameInMap("CrashConsistentPointPolicy")
     public String crashConsistentPointPolicy;
 
+    /**
+     * <p>The disk list.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;id&quot;:&quot;0&quot;,&quot;boot&quot;:true,&quot;size&quot;:500363689984}]</p>
+     */
     @NameInMap("Disks")
     public String disks;
 
+    /**
+     * <p>The error cause.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cdr.console.plugin.failed_to_connect</p>
+     */
     @NameInMap("Errno")
     public String errno;
 
+    /**
+     * <p>The completed size of full replication, in bytes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3285276688384</p>
+     */
     @NameInMap("FullSyncCurrentSize")
     public Long fullSyncCurrentSize;
 
+    /**
+     * <p>The progress percentage of full replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>17</p>
+     */
     @NameInMap("FullSyncProgress")
     public Integer fullSyncProgress;
 
+    /**
+     * <p>The start time of full replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("FullSyncStartTime")
     public Long fullSyncStartTime;
 
+    /**
+     * <p>The total size of full replication, in bytes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>365072220160</p>
+     */
     @NameInMap("FullSyncTotalSize")
     public Long fullSyncTotalSize;
 
+    /**
+     * <p>The hostname.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>iZ2ze0jazgwtuxettbk1ywZ</p>
+     */
     @NameInMap("Hostname")
     public String hostname;
 
+    /**
+     * <p>The start time of incremental replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("IncrementalSyncStartTime")
     public Long incrementalSyncStartTime;
 
+    /**
+     * <p>The IP address of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>30.42.105.6</p>
+     */
     @NameInMap("IpAddress")
     public String ipAddress;
 
+    /**
+     * <p>The time when the latest recovery point was created.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1661419052</p>
+     */
     @NameInMap("LatestRecoveryPointTime")
     public String latestRecoveryPointTime;
 
+    /**
+     * <p>The memory size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8589934591</p>
+     */
     @NameInMap("Memory")
     public Long memory;
 
+    /**
+     * <p>The returned message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The supported operations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;{&quot;Resynchronize&quot;:true,&quot;TestFailover&quot;:true,&quot;TestCleanup&quot;:true,&quot;ChangeRecoveryPoint&quot;:true,&quot;UnregisterServer&quot;:true,&quot;ReversedEnableReplication&quot;:true,&quot;ReversedDisableReplication&quot;:true,&quot;DisableReplication&quot;:true,&quot;CommitFailover&quot;:true,&quot;RestartServer&quot;:true,&quot;UpgradeServer&quot;:true,&quot;ForcedFailover&quot;:true,&quot;RepairReplication&quot;:true,&quot;EnableReplication&quot;:true,&quot;TriggerReversedRegister&quot;:true,&quot;SetupAgent&quot;:true,&quot;TriggerRegister&quot;:true,&quot;CollectSupportBundle&quot;:true,&quot;Failback&quot;:true}&quot;</p>
+     */
     @NameInMap("Operations")
     public String operations;
 
+    /**
+     * <p>The source instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp19axn91irnsi9204xg</p>
+     */
     @NameInMap("OriginalInstanceId")
     public String originalInstanceId;
 
+    /**
+     * <p>The operating system details.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CentOS;7.9.2009</p>
+     */
     @NameInMap("OsDetail")
     public String osDetail;
 
+    /**
+     * <p>The operating system type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>linux</p>
+     */
     @NameInMap("OsType")
     public String osType;
 
+    /**
+     * <p>The ID of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>si-0001jntih0phb0i2w1ya</p>
+     */
     @NameInMap("PrimarySiteId")
     public String primarySiteId;
 
+    /**
+     * <p>The ID of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp19axn91irnsi9204xg</p>
+     */
     @NameInMap("RecoveredInstanceId")
     public String recoveredInstanceId;
 
+    /**
+     * <p>The IP address of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.2.2</p>
+     */
     @NameInMap("RecoveredIpAddress")
     public String recoveredIpAddress;
 
+    /**
+     * <p>The number of CPU cores of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
     @NameInMap("RecoveryCpu")
     public Integer recoveryCpu;
 
+    /**
+     * <p>The performance level of the ESSD used by the drill or failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL1</p>
+     */
     @NameInMap("RecoveryEssdPerformanceLevel")
     public String recoveryEssdPerformanceLevel;
 
+    /**
+     * <p>The name of the instance used for failover.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HDR_Recovery-sr-000bzkmmlwghq3soqry2</p>
+     */
     @NameInMap("RecoveryInstanceName")
     public String recoveryInstanceName;
 
+    /**
+     * <p>The instance type used for failover.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ecs.c5.2xlarge</p>
+     */
     @NameInMap("RecoveryInstanceType")
     public String recoveryInstanceType;
 
+    /**
+     * <p>The manually configured IP address of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.2.2</p>
+     */
     @NameInMap("RecoveryIpAddress")
     public String recoveryIpAddress;
 
+    /**
+     * <p>The memory size of the instance used for failover.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4294967296</p>
+     */
     @NameInMap("RecoveryMemory")
     public Long recoveryMemory;
 
+    /**
+     * <p>The vSwitch ID of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-uf61v3bg6r790ir22jqv4</p>
+     */
     @NameInMap("RecoveryNetwork")
     public String recoveryNetwork;
 
+    /**
+     * <p>The content of the script executed after the failover instance is started.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>echo &quot;127.0.0.1 kubernetes.docker.internal&quot; &gt;&gt; /etc/hosts</p>
+     */
     @NameInMap("RecoveryPostScriptContent")
     public String recoveryPostScriptContent;
 
+    /**
+     * <p>The type of the script executed after the drill instance is started. Valid value: SHELL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SHELL</p>
+     */
     @NameInMap("RecoveryPostScriptType")
     public String recoveryPostScriptType;
 
+    /**
+     * <p>Specifies whether the drill instance retains the IP address of the source server. The vSwitch where the drill is performed must contain the corresponding CIDR block.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryReserveIp")
     public Boolean recoveryReserveIp;
 
+    /**
+     * <p>Specifies whether DHCP is used to automatically assign an IP address during recovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseDhcp")
     public Boolean recoveryUseDhcp;
 
+    /**
+     * <p>Specifies whether ESSDs are used as the cloud disk type for the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseEssd")
     public Boolean recoveryUseEssd;
 
+    /**
+     * <p>Specifies whether standard SSDs are used as the cloud disk type for the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseSsd")
     public Boolean recoveryUseSsd;
 
+    /**
+     * <p>The infrastructure ID of the destination site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>is-000bzkmmlwgibbduuoff</p>
+     */
     @NameInMap("ReplicationInfrastructureId")
     public String replicationInfrastructureId;
 
+    /**
+     * <p>The infrastructure type used for replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>aliyun</p>
+     */
     @NameInMap("ReplicationInfrastructureType")
     public String replicationInfrastructureType;
 
+    /**
+     * <p>The vSwitch ID of the replication network.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1g0s2u3b2kbn46kiy53</p>
+     */
     @NameInMap("ReplicationNetwork")
     public String replicationNetwork;
 
     /**
-     * <p>-</p>
+     * <p>Specifies whether DHCP is used for replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
      */
     @NameInMap("ReplicationUseDhcp")
     public Boolean replicationUseDhcp;
 
+    /**
+     * <p>Specifies whether ESSDs are used for the shadow instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("ReplicationUseEssd")
     public Boolean replicationUseEssd;
 
+    /**
+     * <p>Specifies whether the source server is used for reverse replication.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("ReplicationUseOriginalInstance")
     public Boolean replicationUseOriginalInstance;
 
+    /**
+     * <p>Specifies whether standard SSDs are used for the shadow instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("ReplicationUseSsd")
     public Boolean replicationUseSsd;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BBCC4082-98DF-5804-96C6-0E74C37C5867</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The recovery point objective, in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>45</p>
+     */
     @NameInMap("Rpo")
     public Integer rpo;
 
+    /**
+     * <p>The ID of the secondary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>si-000imvpcegvbh6i5kd2u</p>
+     */
     @NameInMap("SecondarySiteId")
     public String secondarySiteId;
 
+    /**
+     * <p>The ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-0005qxusucbiip0g6t93</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 
+    /**
+     * <p>The gateway version of the primary site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.7.3</p>
+     */
     @NameInMap("SourceGatewayVersion")
     public String sourceGatewayVersion;
 
+    /**
+     * <p>The instance status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>replicating</p>
+     */
     @NameInMap("Status")
     public String status;
 
+    /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The gateway version of the destination.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp13zgzv13am2n2z92lb</p>
+     */
     @NameInMap("TargetGatewayVersion")
     public String targetGatewayVersion;
 
+    /**
+     * <p>The task ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>t-0004ka624vrza82g46ne</p>
+     */
     @NameInMap("TaskId")
     public String taskId;
 
+    /**
+     * <p>The status of disaster recovery drills.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>testFailovered</p>
+     */
     @NameInMap("TestFailoverStatus")
     public String testFailoverStatus;
 
+    /**
+     * <p>The ID of the instance used for disaster recovery drills.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp13zgzv13am2n2z92lb</p>
+     */
     @NameInMap("TestRecoveredInstanceId")
     public String testRecoveredInstanceId;
 
+    /**
+     * <p>The name of the instance used for disaster recovery drills.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HDR_Recovery-sr-000c2rz7q8tak59pt6sw</p>
+     */
     @NameInMap("TestRecoveredInstanceName")
     public String testRecoveredInstanceName;
 
+    /**
+     * <p>The IP address of the instance used for disaster recovery drills.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.2.2</p>
+     */
     @NameInMap("TestRecoveredIpAddress")
     public String testRecoveredIpAddress;
 

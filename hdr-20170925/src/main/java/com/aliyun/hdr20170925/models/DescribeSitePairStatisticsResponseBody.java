@@ -4,27 +4,57 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class DescribeSitePairStatisticsResponseBody extends TeaModel {
+    /**
+     * <p>Status code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>Response message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>Information about the primary site gateway.</p>
+     */
     @NameInMap("PrimarySiteGatewayInfo")
     public DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo primarySiteGatewayInfo;
 
     @NameInMap("PrimarySiteServers")
     public DescribeSitePairStatisticsResponseBodyPrimarySiteServers primarySiteServers;
 
+    /**
+     * <p>Request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>C0D9AAEE-8A21-5693-BCBD-8548914E4F3B</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Information about the secondary site gateway.</p>
+     */
     @NameInMap("SecondarySiteGatewayInfo")
     public DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo secondarySiteGatewayInfo;
 
     @NameInMap("SecondarySiteServers")
     public DescribeSitePairStatisticsResponseBodySecondarySiteServers secondarySiteServers;
 
+    /**
+     * <p>Indicates whether the request succeeded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
@@ -98,15 +128,39 @@ public class DescribeSitePairStatisticsResponseBody extends TeaModel {
     }
 
     public static class DescribeSitePairStatisticsResponseBodyPrimarySiteGatewayInfo extends TeaModel {
+        /**
+         * <p>Gateway ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000bzkmmlwgzptnzsdnh</p>
+         */
         @NameInMap("GatewayId")
         public String gatewayId;
 
+        /**
+         * <p>Timestamp of the last gateway heartbeat.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1642562996</p>
+         */
         @NameInMap("HeartbeatedTime")
         public Long heartbeatedTime;
 
+        /**
+         * <p>Gateway status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>connected</p>
+         */
         @NameInMap("Status")
         public String status;
 
+        /**
+         * <p>Gateway version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3.7.3</p>
+         */
         @NameInMap("Version")
         public String version;
 
@@ -221,15 +275,39 @@ public class DescribeSitePairStatisticsResponseBody extends TeaModel {
     }
 
     public static class DescribeSitePairStatisticsResponseBodySecondarySiteGatewayInfo extends TeaModel {
+        /**
+         * <p>Gateway ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0005qxusucbigzug9wpe</p>
+         */
         @NameInMap("GatewayId")
         public String gatewayId;
 
+        /**
+         * <p>Timestamp of the last gateway heartbeat.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1642562996</p>
+         */
         @NameInMap("HeartbeatedTime")
         public Long heartbeatedTime;
 
+        /**
+         * <p>Gateway status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>connected</p>
+         */
         @NameInMap("Status")
         public String status;
 
+        /**
+         * <p>Gateway version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3.7.3</p>
+         */
         @NameInMap("Version")
         public String version;
 

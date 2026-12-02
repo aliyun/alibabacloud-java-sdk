@@ -4,57 +4,159 @@ package com.aliyun.hdr20170925.models;
 import com.aliyun.tea.*;
 
 public class ForcedFailoverRequest extends TeaModel {
+    /**
+     * <p>The ID of the elastic network interface (ENI) that is attached to the instance for failover.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>eip-bp1x7nua6eab8m4vsis9k</p>
+     */
     @NameInMap("EipAddressId")
     public String eipAddressId;
 
+    /**
+     * <p>The number of vCPUs for the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
     @NameInMap("RecoveryCpu")
     public Integer recoveryCpu;
 
+    /**
+     * <p>The performance level (PL) of the ESSD. The supported PL is determined by the minimum cloud disk size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL2</p>
+     */
     @NameInMap("RecoveryEssdPerformanceLevel")
     public String recoveryEssdPerformanceLevel;
 
+    /**
+     * <p>The name of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HDR_Recovery-sr-000bzkmmlwghq3soqry2</p>
+     */
     @NameInMap("RecoveryInstanceName")
     public String recoveryInstanceName;
 
+    /**
+     * <p>The instance type of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ecs.r5.3xlarge</p>
+     */
     @NameInMap("RecoveryInstanceType")
     public String recoveryInstanceType;
 
+    /**
+     * <p>The IP address that is manually specified for the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.2.2</p>
+     */
     @NameInMap("RecoveryIpAddress")
     public String recoveryIpAddress;
 
+    /**
+     * <p>The memory size of the failover instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4294967296</p>
+     */
     @NameInMap("RecoveryMemory")
     public Long recoveryMemory;
 
+    /**
+     * <p>The ID of the vSwitch where the failover instance is located.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1fh05y7ybq9kep6rtwu</p>
+     */
     @NameInMap("RecoveryNetwork")
     public String recoveryNetwork;
 
+    /**
+     * <p>The recovery point ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rp-000184qxs690bth6jyqn</p>
+     */
     @NameInMap("RecoveryPointId")
     public String recoveryPointId;
 
+    /**
+     * <p>The time of the recovery point.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1636526948</p>
+     */
     @NameInMap("RecoveryPointTime")
     public Long recoveryPointTime;
 
+    /**
+     * <p>The content of the script to execute after the failover instance starts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>echo &quot;127.0.0.1 kubernetes.docker.internal&quot; &gt;&gt; /etc/hosts</p>
+     */
     @NameInMap("RecoveryPostScriptContent")
     public String recoveryPostScriptContent;
 
+    /**
+     * <p>The type of the script to execute after the failover instance starts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SHELL</p>
+     */
     @NameInMap("RecoveryPostScriptType")
     public String recoveryPostScriptType;
 
+    /**
+     * <p>Indicates whether the failover instance retains the IP address of the source server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryReserveIp")
     public Boolean recoveryReserveIp;
 
+    /**
+     * <p>Indicates whether the failover instance uses Dynamic Host Configuration Protocol (DHCP) to assign an IP address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseDhcp")
     public Boolean recoveryUseDhcp;
 
+    /**
+     * <p>Indicates whether the cloud disks of the failover instance are Enhanced SSDs (ESSDs).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseEssd")
     public Boolean recoveryUseEssd;
 
+    /**
+     * <p>Indicates whether the cloud disks of the failover instance are solid-state drives (SSDs).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("RecoveryUseSsd")
     public Boolean recoveryUseSsd;
 
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000ih1rl47q6hksc910d</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

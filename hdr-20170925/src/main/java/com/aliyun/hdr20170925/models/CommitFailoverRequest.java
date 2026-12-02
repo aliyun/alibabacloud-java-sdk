@@ -7,6 +7,12 @@ public class CommitFailoverRequest extends TeaModel {
     @NameInMap("SecurityToken")
     public String securityToken;
 
+    /**
+     * <p>The ID of the protected server.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sr-000bzkmmlwghq3soqry2</p>
+     */
     @NameInMap("ServerId")
     public String serverId;
 

@@ -1,0 +1,77 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.hdr20170925.models;
+
+import com.aliyun.tea.*;
+
+public class UpdateNetworkMappingResponseBody extends TeaModel {
+    /**
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("Code")
+    public String code;
+
+    /**
+     * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
+    @NameInMap("Message")
+    public String message;
+
+    /**
+     * <p>The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
+     */
+    @NameInMap("RequestId")
+    public String requestId;
+
+    /**
+     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
+     */
+    @NameInMap("Success")
+    public Boolean success;
+
+    public static UpdateNetworkMappingResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        UpdateNetworkMappingResponseBody self = new UpdateNetworkMappingResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public UpdateNetworkMappingResponseBody setCode(String code) {
+        this.code = code;
+        return this;
+    }
+    public String getCode() {
+        return this.code;
+    }
+
+    public UpdateNetworkMappingResponseBody setMessage(String message) {
+        this.message = message;
+        return this;
+    }
+    public String getMessage() {
+        return this.message;
+    }
+
+    public UpdateNetworkMappingResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public UpdateNetworkMappingResponseBody setSuccess(Boolean success) {
+        this.success = success;
+        return this;
+    }
+    public Boolean getSuccess() {
+        return this.success;
+    }
+
+}
