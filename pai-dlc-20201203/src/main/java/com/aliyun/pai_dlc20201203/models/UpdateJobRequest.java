@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJobRequest extends TeaModel {
     /**
-     * <p>The visibility of the job can only be increased, not decreased. Valid values:</p>
+     * <p>The visibility of the job. The visibility can only be expanded, not reduced. Valid values:</p>
      * <ul>
      * <li>PUBLIC: The job is visible to all users in the workspace.</li>
      * </ul>

@@ -7,8 +7,8 @@ public class ListTensorboardsRequest extends TeaModel {
     /**
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
-     * <li>PUBLIC: The job is visible to all users in the workspace.</li>
-     * <li>PRIVATE: The job is visible only to you and administrators in the workspace.</li>
+     * <li>PUBLIC: visible to all users in the workspace</li>
+     * <li>PRIVATE: visible only to you and administrators in the workspace</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String accessibility;
 
     /**
-     * <p>The display name of the TensorBoard instance.</p>
+     * <p>The display name of the Tensorboard.</p>
      * 
      * <strong>example:</strong>
      * <p>TestTensorboard</p>
@@ -27,7 +27,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The end time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is the current time.</p>
+     * <p>The end time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-09T14:45:00Z</p>
@@ -36,7 +36,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Filters TensorBoard instances by the DLC job ID. Refer to <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a> to obtain the job ID.</p>
+     * <p>Filters Tensorboard jobs by DLC job ID. Refer to <a href="https://help.aliyun.com/document_detail/459676.html">ListJobs</a> to obtain the job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dlc-xxx</p>
@@ -47,8 +47,8 @@ public class ListTensorboardsRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>desc: Descending order.</li>
-     * <li>asc: Ascending order.</li>
+     * <li>desc: descending order</li>
+     * <li>asc: ascending order</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The page number of the current page in the paged query. Pages start from 1.</p>
+     * <p>The page number for the paging query. The starting value is 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -67,7 +67,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of TensorBoard instances to return on each page in the paged query.</p>
+     * <p>The number of Tensorboards to return per page in the paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -76,10 +76,10 @@ public class ListTensorboardsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The billing method of the TensorBoard instance. Valid values:</p>
+     * <p>The billing type of the Tensorboard job. Valid values:</p>
      * <ul>
-     * <li>Free: The instance uses free resources.</li>
-     * <li>Postpaid: The instance uses pay-as-you-go resources.</li>
+     * <li>Free: The Tensorboard job uses free resources.</li>
+     * <li>Postpaid: The Tensorboard job uses pay-as-you-go resources.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,8 +92,8 @@ public class ListTensorboardsRequest extends TeaModel {
      * <p>The resource quota ID.</p>
      * <blockquote>
      * <ul>
-     * <li>Currently, only whitelisted users can use resource quotas to create TensorBoard instances. To use this feature, contact us.</li>
-     * <li>This parameter is valid only when the TensorBoard instance uses resources from a resource quota.</li>
+     * <li>Currently, only whitelisted users can use resource quotas to create Tensorboard jobs. Contact us to use this feature.</li>
+     * <li>This value is valid only when the Tensorboard job uses resources from a resource quota.</li>
      * </ul>
      * </blockquote>
      * 
@@ -104,7 +104,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String quotaId;
 
     /**
-     * <p>Specifies whether to return only the TensorBoard instances created by the current logged-on user.</p>
+     * <p>Specifies whether to return only the Tensorboards created by the current logged-in user.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -115,8 +115,8 @@ public class ListTensorboardsRequest extends TeaModel {
     /**
      * <p>The field by which to sort the returned results. Valid values:</p>
      * <ul>
-     * <li>DisplayName: The name of the job.</li>
-     * <li>GmtCreateTime: The creation time of the job.</li>
+     * <li>DisplayName: the job name</li>
+     * <li>GmtCreateTime: the job creation time</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The start time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is 7 days before the current time.</p>
+     * <p>The start time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is 7 days before the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>
@@ -153,13 +153,13 @@ public class ListTensorboardsRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The status of the TensorBoard instance. Valid values:</p>
+     * <p>The Tensorboard status. Valid values:</p>
      * <ul>
-     * <li>Creating: The instance is being created.</li>
-     * <li>Running: The instance is running.</li>
-     * <li>Stopped: The instance is stopped.</li>
-     * <li>Succeeded: The instance succeeded.</li>
-     * <li>Failed: The instance failed.</li>
+     * <li>Creating: The Tensorboard is being created.</li>
+     * <li>Running: The Tensorboard is running.</li>
+     * <li>Stopped: The Tensorboard is stopped.</li>
+     * <li>Succeeded: The Tensorboard has succeeded.</li>
+     * <li>Failed: The Tensorboard has failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>Filters TensorBoard instances by the TensorBoard ID.</p>
+     * <p>Filters the Tensorboard list by Tensorboard ID.</p>
      * 
      * <strong>example:</strong>
      * <p>tensorboard-xxx</p>
@@ -196,10 +196,10 @@ public class ListTensorboardsRequest extends TeaModel {
     public String username;
 
     /**
-     * <p>Specifies whether to display details. Valid values:</p>
+     * <p>Specifies whether to show details. Valid values:</p>
      * <ul>
-     * <li>true: Displays details.</li>
-     * <li>false: Does not display details.</li>
+     * <li>true: Shows details.</li>
+     * <li>false: Does not show details.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class ListTensorboardsRequest extends TeaModel {
     public Boolean verbose;
 
     /**
-     * <p>The workspace ID. Retrieves the list of TensorBoard instances based on the workspace ID. &lt;props=&quot;china&quot;&gt;Refer to <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a> to obtain the workspace ID.</p>
+     * <p>The workspace ID. Queries the Tensorboard list based on the workspace ID. &lt;props=&quot;china&quot;&gt;Refer to <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a> to obtain the workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>380</p>

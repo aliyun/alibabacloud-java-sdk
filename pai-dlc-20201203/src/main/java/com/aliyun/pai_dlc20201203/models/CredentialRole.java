@@ -38,7 +38,7 @@ public class CredentialRole extends TeaModel {
     public String roleArn;
 
     /**
-     * <p>The role type. Valid values: service and user.</p>
+     * <p>The role type. Valid values: service, user.</p>
      * 
      * <strong>example:</strong>
      * <p>service</p>

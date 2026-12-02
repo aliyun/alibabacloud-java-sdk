@@ -450,7 +450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a TensorBoard by using a node or a specified datasource config.</p>
+     * <p>Creates a TensorBoard instance by using a node or a specified datasource config.</p>
      * 
      * @param request CreateTensorboardRequest
      * @param headers map
@@ -560,7 +560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a TensorBoard by using a node or a specified datasource config.</p>
+     * <p>Creates a TensorBoard instance by using a node or a specified datasource config.</p>
      * 
      * @param request CreateTensorboardRequest
      * @return CreateTensorboardResponse
@@ -751,7 +751,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the dashboard URL of a DLC job if it exists.</p>
@@ -792,7 +792,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the dashboard URL of a DLC job if it exists.</p>
@@ -855,7 +855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves system events for a job.</p>
+     * <p>Retrieves the system events of a job.</p>
      * 
      * @param request GetJobEventsRequest
      * @param headers map
@@ -897,7 +897,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves system events for a job.</p>
+     * <p>Retrieves the system events of a job.</p>
      * 
      * @param request GetJobEventsRequest
      * @return GetJobEventsResponse
@@ -975,7 +975,181 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the results of a specific computing power health check for a DLC job.</p>
+     * <p>Retrieves the paginated system events of a task.</p>
+     * 
+     * @param request GetJobPagedEventsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetJobPagedEventsResponse
+     */
+    public GetJobPagedEventsResponse getJobPagedEventsWithOptions(String JobId, GetJobPagedEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyWords)) {
+            query.put("KeyWords", request.keyWords);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxLines)) {
+            query.put("MaxLines", request.maxLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("Offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pods)) {
+            query.put("Pods", request.pods);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reverse)) {
+            query.put("Reverse", request.reverse);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetJobPagedEvents"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pagedevents"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetJobPagedEventsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the paginated system events of a task.</p>
+     * 
+     * @param request GetJobPagedEventsRequest
+     * @return GetJobPagedEventsResponse
+     */
+    public GetJobPagedEventsResponse getJobPagedEvents(String JobId, GetJobPagedEventsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getJobPagedEventsWithOptions(JobId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <blockquote>
+     * <p>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves paginated task-level aggregated logs.</p>
+     * 
+     * @param request GetJobPagedLogsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetJobPagedLogsResponse
+     */
+    public GetJobPagedLogsResponse getJobPagedLogsWithOptions(String JobId, GetJobPagedLogsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.containers)) {
+            query.put("Containers", request.containers);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ignoreTruncate)) {
+            query.put("IgnoreTruncate", request.ignoreTruncate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyWords)) {
+            query.put("KeyWords", request.keyWords);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxLines)) {
+            query.put("MaxLines", request.maxLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("Offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pods)) {
+            query.put("Pods", request.pods);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reverse)) {
+            query.put("Reverse", request.reverse);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetJobPagedLogs"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pagedlogs"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetJobPagedLogsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <blockquote>
+     * <p>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves paginated task-level aggregated logs.</p>
+     * 
+     * @param request GetJobPagedLogsRequest
+     * @return GetJobPagedLogsResponse
+     */
+    public GetJobPagedLogsResponse getJobPagedLogs(String JobId, GetJobPagedLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getJobPagedLogsWithOptions(JobId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves a specific computing power health check result for a DLC job.</p>
      * 
      * @param request GetJobSanityCheckResultRequest
      * @param headers map
@@ -1017,7 +1191,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the results of a specific computing power health check for a DLC job.</p>
+     * <p>Retrieves a specific computing power health check result for a DLC job.</p>
      * 
      * @param request GetJobSanityCheckResultRequest
      * @return GetJobSanityCheckResultResponse
@@ -1182,7 +1356,129 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</p>
+     * <p>Retrieves the context of an event.</p>
+     * 
+     * @param request GetPodContextEventsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPodContextEventsResponse
+     */
+    public GetPodContextEventsResponse getPodContextEventsWithOptions(String JobId, String PodId, GetPodContextEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backLines)) {
+            query.put("BackLines", request.backLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.forwardLines)) {
+            query.put("ForwardLines", request.forwardLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPodContextEvents"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pods/" + com.aliyun.openapiutil.Client.getEncodeParam(PodId) + "/contextevents"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPodContextEventsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the context of an event.</p>
+     * 
+     * @param request GetPodContextEventsRequest
+     * @return GetPodContextEventsResponse
+     */
+    public GetPodContextEventsResponse getPodContextEvents(String JobId, String PodId, GetPodContextEventsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getPodContextEventsWithOptions(JobId, PodId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the context logs of a specific log entry.</p>
+     * 
+     * @param request GetPodContextLogsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPodContextLogsResponse
+     */
+    public GetPodContextLogsResponse getPodContextLogsWithOptions(String JobId, String PodId, GetPodContextLogsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backLines)) {
+            query.put("BackLines", request.backLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.forwardLines)) {
+            query.put("ForwardLines", request.forwardLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ignoreTruncate)) {
+            query.put("IgnoreTruncate", request.ignoreTruncate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPodContextLogs"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pods/" + com.aliyun.openapiutil.Client.getEncodeParam(PodId) + "/contextlogs"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPodContextLogsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the context logs of a specific log entry.</p>
+     * 
+     * @param request GetPodContextLogsRequest
+     * @return GetPodContextLogsResponse
+     */
+    public GetPodContextLogsResponse getPodContextLogs(String JobId, String PodId, GetPodContextLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getPodContextLogsWithOptions(JobId, PodId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</p>
      * 
      * @param request GetPodEventsRequest
      * @param headers map
@@ -1228,7 +1524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves system events for a specific node in a job to locate and troubleshoot issues.</p>
+     * <p>Retrieves system events of a specific node in a job to locate and troubleshoot issues.</p>
      * 
      * @param request GetPodEventsRequest
      * @return GetPodEventsResponse
@@ -1241,7 +1537,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</p>
+     * <p>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</p>
      * 
      * @param request GetPodLogsRequest
      * @param headers map
@@ -1295,7 +1591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.</p>
+     * <p>Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.</p>
      * 
      * @param request GetPodLogsRequest
      * @return GetPodLogsResponse
@@ -1304,6 +1600,168 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getPodLogsWithOptions(JobId, PodId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the paginated system events for a node in a job.</p>
+     * 
+     * @param request GetPodPagedEventsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPodPagedEventsResponse
+     */
+    public GetPodPagedEventsResponse getPodPagedEventsWithOptions(String JobId, String PodId, GetPodPagedEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyWords)) {
+            query.put("KeyWords", request.keyWords);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxLines)) {
+            query.put("MaxLines", request.maxLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("Offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.podUids)) {
+            query.put("PodUids", request.podUids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reverse)) {
+            query.put("Reverse", request.reverse);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPodPagedEvents"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pods/" + com.aliyun.openapiutil.Client.getEncodeParam(PodId) + "/pagedevents"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPodPagedEventsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the paginated system events for a node in a job.</p>
+     * 
+     * @param request GetPodPagedEventsRequest
+     * @return GetPodPagedEventsResponse
+     */
+    public GetPodPagedEventsResponse getPodPagedEvents(String JobId, String PodId, GetPodPagedEventsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getPodPagedEventsWithOptions(JobId, PodId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves a specific segment of logs for a specified pod in a paginated manner.</p>
+     * 
+     * @param request GetPodPagedLogsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPodPagedLogsResponse
+     */
+    public GetPodPagedLogsResponse getPodPagedLogsWithOptions(String JobId, String PodId, GetPodPagedLogsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.containers)) {
+            query.put("Containers", request.containers);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ignoreTruncate)) {
+            query.put("IgnoreTruncate", request.ignoreTruncate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyWords)) {
+            query.put("KeyWords", request.keyWords);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxLines)) {
+            query.put("MaxLines", request.maxLines);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("Offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.podUids)) {
+            query.put("PodUids", request.podUids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reverse)) {
+            query.put("Reverse", request.reverse);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPodPagedLogs"),
+            new TeaPair("version", "2020-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobs/" + com.aliyun.openapiutil.Client.getEncodeParam(JobId) + "/pods/" + com.aliyun.openapiutil.Client.getEncodeParam(PodId) + "/pagedlogs"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPodPagedLogsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves a specific segment of logs for a specified pod in a paginated manner.</p>
+     * 
+     * @param request GetPodPagedLogsRequest
+     * @return GetPodPagedLogsResponse
+     */
+    public GetPodPagedLogsResponse getPodPagedLogs(String JobId, String PodId, GetPodPagedLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getPodPagedLogsWithOptions(JobId, PodId, request, headers, runtime);
     }
 
     /**
@@ -2059,7 +2517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all computing power health check results for a DLC job.</p>
+     * <p>Retrieves all computing power health check results for a specific DLC job.</p>
      * 
      * @param request ListJobSanityCheckResultsRequest
      * @param headers map
@@ -2093,7 +2551,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all computing power health check results for a DLC job.</p>
+     * <p>Retrieves all computing power health check results for a specific DLC job.</p>
      * 
      * @param request ListJobSanityCheckResultsRequest
      * @return ListJobSanityCheckResultsResponse
@@ -2185,7 +2643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
+     * <p>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param tmpReq ListJobsRequest
      * @param headers map
@@ -2369,7 +2827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
+     * <p>Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param request ListJobsRequest
      * @return ListJobsResponse
@@ -2708,7 +3166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of created TensorBoard instances.</p>
+     * <p>Queries a list of created Tensorboards.</p>
      * 
      * @param request ListTensorboardsRequest
      * @param headers map
@@ -2818,7 +3276,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of created TensorBoard instances.</p>
+     * <p>Queries a list of created Tensorboards.</p>
      * 
      * @param request ListTensorboardsRequest
      * @return ListTensorboardsResponse
@@ -3115,10 +3573,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates and attaches tags to specified resources.</p>
+     * <p>Adds tags to resources.</p>
      * 
      * @param request TagResourcesRequest
      * @param headers map
@@ -3164,10 +3622,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates and attaches tags to specified resources.</p>
+     * <p>Adds tags to resources.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse

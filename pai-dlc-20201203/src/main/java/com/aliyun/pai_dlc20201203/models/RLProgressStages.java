@@ -14,7 +14,7 @@ public class RLProgressStages extends TeaModel {
     public Integer currentIndex;
 
     /**
-     * <p>The disagg, colocate, or empty string.</p>
+     * <p>The disagg, colocate, or empty string mode.</p>
      * 
      * <strong>example:</strong>
      * <p>colocate</p>
@@ -32,7 +32,7 @@ public class RLProgressStages extends TeaModel {
     public java.util.List<RLProgressStage> stages;
 
     /**
-     * <p>Indicates whether the stage pipeline for this step is completed.</p>
+     * <p>Indicates whether the stage pipeline for the current step is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

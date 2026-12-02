@@ -7,8 +7,8 @@ public class CreateTensorboardRequest extends TeaModel {
     /**
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
-     * <li>PUBLIC: The job is visible to all users in the workspace.</li>
-     * <li>PRIVATE: The job is visible only to you and administrators in the workspace.</li>
+     * <li>PUBLIC: visible to all users in the workspace.</li>
+     * <li>PRIVATE: visible only to you and administrators in the workspace.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class CreateTensorboardRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The maximum running duration. Unit: minutes.</p>
+     * <p>The maximum running duration in minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>240</p>
@@ -82,7 +82,7 @@ public class CreateTensorboardRequest extends TeaModel {
     public Long maxRunningTimeMinutes;
 
     /**
-     * <p>The memory size. Unit: GB.</p>
+     * <p>The memory size in GB.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -91,7 +91,7 @@ public class CreateTensorboardRequest extends TeaModel {
     public Long memory;
 
     /**
-     * <p>The extended fields of custom dataset in JSON format. Currently, MountPath is supported, which specifies the custom mount path of custom dataset.</p>
+     * <p>The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;mountpath&quot;:&quot;/root/data/&quot;}</p>
@@ -100,7 +100,7 @@ public class CreateTensorboardRequest extends TeaModel {
     public String options;
 
     /**
-     * <p>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</p>
+     * <p>The priority of the job. Valid values: 1 to 9. Default value: 1.</p>
      * <ul>
      * <li>1: the lowest priority.</li>
      * <li>9: the highest priority.</li>
@@ -166,7 +166,7 @@ public class CreateTensorboardRequest extends TeaModel {
     public java.util.List<TensorboardDataSourceSpec> tensorboardDataSources;
 
     /**
-     * <p>The pay-as-you-go configuration information of the TensorBoard instance, which is used to create a TensorBoard job that uses pay-as-you-go resources.</p>
+     * <p>The pay-as-you-go configuration for TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.</p>
      */
     @NameInMap("TensorboardSpec")
     public TensorboardSpec tensorboardSpec;

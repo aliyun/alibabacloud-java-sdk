@@ -32,7 +32,7 @@ public class RLJobItem extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The end time in the UTC RFC 3339 format. This is consistent with the DLC GetJob operation. The job end time is used first. If the job end time is missing, the stop time is used. If both are missing, this field is not returned. The same value rule applies to sorting.</p>
+     * <p>The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T09:30:00Z</p>
@@ -41,7 +41,7 @@ public class RLJobItem extends TeaModel {
     public String gmtFinishTime;
 
     /**
-     * <p>The start time in UTC RFC 3339 format.</p>
+     * <p>The execution start time in UTC RFC 3339 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T07:05:00Z</p>
@@ -68,7 +68,7 @@ public class RLJobItem extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The model names and in-container paths associated with the job.</p>
+     * <p>The model names and container paths associated with the job.</p>
      */
     @NameInMap("Models")
     public java.util.List<RLJobModelConfig> models;
@@ -119,7 +119,7 @@ public class RLJobItem extends TeaModel {
     public String status;
 
     /**
-     * <p>The substatus. Examples include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.</p>
+     * <p>The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.</p>
      * 
      * <strong>example:</strong>
      * <p>Evaluating</p>
@@ -137,7 +137,7 @@ public class RLJobItem extends TeaModel {
     public String trainerMode;
 
     /**
-     * <p>The ID of the user who submitted the job. This has the same meaning as UserId in DLC.</p>
+     * <p>The ID of the user who submitted the job. This is consistent with the UserId in DLC.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>

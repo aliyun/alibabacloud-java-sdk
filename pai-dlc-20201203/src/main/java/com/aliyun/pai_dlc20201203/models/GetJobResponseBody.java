@@ -8,7 +8,7 @@ public class GetJobResponseBody extends TeaModel {
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
      * <li>PUBLIC: Visible to all users in this workspace.</li>
-     * <li>PRIVATE: Visible only to you and administrators in this workspace. This is the default value.</li>
+     * <li>PRIVATE (default): Visible only to you and administrators in this workspace.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class GetJobResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The display name of the job.</p>
+     * <p>The job name.</p>
      * 
      * <strong>example:</strong>
      * <p>tf-mnist-test</p>
@@ -78,7 +78,7 @@ public class GetJobResponseBody extends TeaModel {
     public Long duration;
 
     /**
-     * <p>The parameters for the elastic job.</p>
+     * <p>The elastic job parameters.</p>
      */
     @NameInMap("ElasticSpec")
     public JobElasticSpec elasticSpec;
@@ -174,7 +174,7 @@ public class GetJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The job replica statuses.</p>
+     * <p>The job replica status.</p>
      */
     @NameInMap("JobReplicaStatuses")
     public java.util.List<JobReplicaStatus> jobReplicaStatuses;
@@ -195,7 +195,7 @@ public class GetJobResponseBody extends TeaModel {
     public String jobType;
 
     /**
-     * <p>All pods running in the job.</p>
+     * <p>All pods that are running the job.</p>
      */
     @NameInMap("Pods")
     public java.util.List<GetJobResponseBodyPods> pods;
@@ -210,7 +210,7 @@ public class GetJobResponseBody extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The status detail code, which categorizes the sub-status under the current status.</p>
+     * <p>The reason code, which categorizes the sub-status under the current status.</p>
      * 
      * <strong>example:</strong>
      * <p>JobStoppedByUser</p>
@@ -219,7 +219,7 @@ public class GetJobResponseBody extends TeaModel {
     public String reasonCode;
 
     /**
-     * <p>The detailed description of the job status.</p>
+     * <p>The detailed description of the status.</p>
      * 
      * <strong>example:</strong>
      * <p>Job is stopped by user.</p>
@@ -291,13 +291,13 @@ public class GetJobResponseBody extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The job restart records.</p>
+     * <p>The job restart record.</p>
      */
     @NameInMap("RestartRecord")
     public java.util.List<GetJobResponseBodyRestartRecord> restartRecord;
 
     /**
-     * <p>The number of retries used and the maximum number of retries allowed for the job.</p>
+     * <p>The number of retries used and the maximum number of retries for the job.</p>
      * 
      * <strong>example:</strong>
      * <p>0/10</p>
@@ -354,13 +354,13 @@ public class GetJobResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The historical statuses of the job.</p>
+     * <p>The historical statuses.</p>
      */
     @NameInMap("StatusHistory")
     public java.util.List<StatusTransitionItem> statusHistory;
 
     /**
-     * <p>The sub-status of the job, such as the preemption retry status.</p>
+     * <p>The substatus of the job, such as the preemption retry status.</p>
      * 
      * <strong>example:</strong>
      * <p>Restarting</p>
@@ -867,7 +867,7 @@ public class GetJobResponseBody extends TeaModel {
         public String branch;
 
         /**
-         * <p>The code source ID.</p>
+         * <p>The ID of the code source.</p>
          * 
          * <strong>example:</strong>
          * <p>code******</p>
@@ -876,7 +876,7 @@ public class GetJobResponseBody extends TeaModel {
         public String codeSourceId;
 
         /**
-         * <p>The code commit ID.</p>
+         * <p>The commit ID of the code.</p>
          * 
          * <strong>example:</strong>
          * <p>44da109b59f8596152987eaa8f3b2487xxxxxx</p>
@@ -993,7 +993,7 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyDataSources extends TeaModel {
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>d*******</p>
@@ -1002,7 +1002,7 @@ public class GetJobResponseBody extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).</p>
+         * <p>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/data/</p>
@@ -1011,7 +1011,7 @@ public class GetJobResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The URI of the data source.</p>
+         * <p>The path of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</p>
@@ -1148,7 +1148,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The sub-status of the pod, such as the preemption status. Valid values:</p>
+         * <p>The substatus of the pod, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1408,7 +1408,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The sub-status of the pod, such as the preemption status. Valid values:</p>
+         * <p>The substatus of the pod, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1589,6 +1589,9 @@ public class GetJobResponseBody extends TeaModel {
 
         /**
          * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>499</p>
          */
         @NameInMap("ErrorCode")
         public String errorCode;
@@ -1604,6 +1607,9 @@ public class GetJobResponseBody extends TeaModel {
 
         /**
          * <p>The error source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AIMaster</p>
          */
         @NameInMap("ErrorSource")
         public String errorSource;
@@ -1728,7 +1734,10 @@ public class GetJobResponseBody extends TeaModel {
         public Long jobRestartCount;
 
         /**
-         * <p>The phase where the event occurred.</p>
+         * <p>The phase in which the event occurred.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
          */
         @NameInMap("OccurPhase")
         public String occurPhase;
@@ -1770,13 +1779,19 @@ public class GetJobResponseBody extends TeaModel {
         public String restartFailReason;
 
         /**
-         * <p>The restart level, such as pod-level restart or job-level restart.</p>
+         * <p>The restart level (Pod-level restart or job-level restart).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>JobLevel</p>
          */
         @NameInMap("RestartLevelType")
         public String restartLevelType;
 
         /**
          * <p>The restart status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Succeeded</p>
          */
         @NameInMap("RestartStatus")
         public String restartStatus;
@@ -1890,7 +1905,7 @@ public class GetJobResponseBody extends TeaModel {
         public String defaultRoute;
 
         /**
-         * <p>The extended CIDR block. Example: 192.168.0.1/24.</p>
+         * <p>The extended CIDR blocks. Example: 192.168.0.1/24.</p>
          */
         @NameInMap("ExtendedCidrs")
         public java.util.List<String> extendedCidrs;

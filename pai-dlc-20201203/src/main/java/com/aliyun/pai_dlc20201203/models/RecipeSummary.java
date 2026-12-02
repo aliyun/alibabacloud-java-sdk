@@ -14,7 +14,7 @@ public class RecipeSummary extends TeaModel {
     public java.util.List<String> algorithmLabel;
 
     /**
-     * <p>The user ID of the creator. This field is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.</p>
+     * <p>The ID of the creator. This ID is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -41,7 +41,7 @@ public class RecipeSummary extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The modification time in UTC RFC 3339 format.</p>
+     * <p>The update time in UTC RFC 3339 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T09:30:00Z</p>
@@ -50,7 +50,7 @@ public class RecipeSummary extends TeaModel {
     public String gmtModifyTime;
 
     /**
-     * <p>The default recipe indicator for the model. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other records with empty workspaces are not exposed simply because they have the default indicator.</p>
+     * <p>The default recipe indicator. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other empty workspace records are not made public due to the default flag.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -77,7 +77,7 @@ public class RecipeSummary extends TeaModel {
     public String name;
 
     /**
-     * <p>The owner type derived from the source. A value of preset maps to platform, and custom maps to user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to expose the record.</p>
+     * <p>The owner type derived from the source. Valid values: platform and user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to make the record public.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -95,7 +95,7 @@ public class RecipeSummary extends TeaModel {
     public String recipeId;
 
     /**
-     * <p>The list of recipe types. Valid values: train and eval. A value of [&quot;train&quot;] indicates training, [&quot;eval&quot;] indicates independent evaluation, and [&quot;train&quot;,&quot;eval&quot;] indicates both.</p>
+     * <p>The list of recipe types. Valid values: train and eval. [&quot;train&quot;] indicates training, [&quot;eval&quot;] indicates independent evaluation, and [&quot;train&quot;,&quot;eval&quot;] indicates both.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;train&quot;]</p>
@@ -104,7 +104,7 @@ public class RecipeSummary extends TeaModel {
     public java.util.List<String> recipeType;
 
     /**
-     * <p>The source of the recipe. Valid values: preset (platform preset) and custom (user-created).</p>
+     * <p>The source. Valid values: preset (platform preset) and custom (user-created).</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -113,7 +113,7 @@ public class RecipeSummary extends TeaModel {
     public String source;
 
     /**
-     * <p>The persistent workspace to which the recipe belongs. Returns the actual workspace ID for custom recipes and an empty string for public official preset recipes. A public official preset recipe must simultaneously meet the following conditions: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other records with empty workspaces are not exposed. Access to official items requires the RAM permissions of the current request workspace.</p>
+     * <p>The persistent workspace. For custom recipes, the actual workspace ID is returned. For public official preset recipes, an empty string is returned. Public official preset recipes must meet the following conditions simultaneously: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other empty workspace records are not made public. When accessing official items, the RAM permissions of the current request workspace are used.</p>
      * 
      * <strong>example:</strong>
      * <p>ws-20210126170216-mtl37ge7gkvdz</p>

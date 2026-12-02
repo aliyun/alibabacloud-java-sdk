@@ -23,7 +23,7 @@ public class RLProgressSlow extends TeaModel {
     public Double elapsed;
 
     /**
-     * <p>The log timestamp of the slowest entry in UNIX seconds.</p>
+     * <p>The log time of the slowest entry in UNIX seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1787474487</p>

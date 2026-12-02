@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobEventsRequest extends TeaModel {
     /**
-     * <p>The end time (UTC) of the event query interval. Default value: current time.</p>
+     * <p>The end time of the time range to query events in UTC. Default value: the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T18:00:00Z</p>
@@ -23,7 +23,7 @@ public class GetJobEventsRequest extends TeaModel {
     public Integer maxEventsNum;
 
     /**
-     * <p>The start time (UTC) of the event query interval. Default value: 7 days ago.</p>
+     * <p>The start time of the time range to query events in UTC. Default value: 7 days ago.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>

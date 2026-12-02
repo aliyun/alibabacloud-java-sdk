@@ -23,7 +23,7 @@ public class JobItem extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The code source configuration used by this job.</p>
+     * <p>The code source configuration used by the job.</p>
      */
     @NameInMap("CodeSource")
     public JobItemCodeSource codeSource;
@@ -35,7 +35,7 @@ public class JobItem extends TeaModel {
     public CredentialConfig credentialConfig;
 
     /**
-     * <p>The list of all datasource configs used by this job.</p>
+     * <p>The list of all datasource configs used by the job.</p>
      */
     @NameInMap("DataSources")
     public java.util.List<JobItemDataSources> dataSources;
@@ -50,7 +50,7 @@ public class JobItem extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The job duration in seconds.</p>
+     * <p>The runtime of the job, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>243</p>
@@ -59,13 +59,13 @@ public class JobItem extends TeaModel {
     public Long duration;
 
     /**
-     * <p>The elastic job parameters.</p>
+     * <p>The parameters for the elastic job.</p>
      */
     @NameInMap("ElasticSpec")
     public JobElasticSpec elasticSpec;
 
     /**
-     * <p>Specifies whether the preemptible job is enabled.</p>
+     * <p>Specifies whether the preemptible job feature is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -83,7 +83,7 @@ public class JobItem extends TeaModel {
     public Boolean enabledDebugger;
 
     /**
-     * <p>The environment variables injected during job execution.</p>
+     * <p>The environment variables injected when the job runs.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ENABLE_DEBUG_MODE&quot;:&quot;true&quot;}</p>
@@ -92,7 +92,7 @@ public class JobItem extends TeaModel {
     public java.util.Map<String, String> envs;
 
     /**
-     * <p>The job creation time in UTC format.</p>
+     * <p>The time when the job was created, in UTC format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:25:34Z</p>
@@ -101,7 +101,7 @@ public class JobItem extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The job failure time in UTC.</p>
+     * <p>The time when the job failed (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -110,7 +110,7 @@ public class JobItem extends TeaModel {
     public String gmtFailedTime;
 
     /**
-     * <p>The job end time in UTC.</p>
+     * <p>The time when the job was completed (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:28:20Z</p>
@@ -119,7 +119,7 @@ public class JobItem extends TeaModel {
     public String gmtFinishTime;
 
     /**
-     * <p>The job modification time in UTC.</p>
+     * <p>The time when the job was modified (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:28:22Z</p>
@@ -128,7 +128,7 @@ public class JobItem extends TeaModel {
     public String gmtModifiedTime;
 
     /**
-     * <p>The job start time in UTC.</p>
+     * <p>The time when the job started running, in UTC format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:26:41Z</p>
@@ -137,7 +137,7 @@ public class JobItem extends TeaModel {
     public String gmtRunningTime;
 
     /**
-     * <p>The job stop time in UTC.</p>
+     * <p>The time when the job was stopped (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -146,7 +146,7 @@ public class JobItem extends TeaModel {
     public String gmtStoppedTime;
 
     /**
-     * <p>The job submission time in UTC.</p>
+     * <p>The time when the job was submitted, in UTC format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:26:14Z</p>
@@ -155,7 +155,7 @@ public class JobItem extends TeaModel {
     public String gmtSubmittedTime;
 
     /**
-     * <p>The job success time in UTC.</p>
+     * <p>The time when the job was successfully completed, in UTC format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:28:20Z</p>
@@ -182,7 +182,7 @@ public class JobItem extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The maximum job running time.</p>
+     * <p>The maximum runtime of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -191,13 +191,13 @@ public class JobItem extends TeaModel {
     public Long jobMaxRunningTimeMinutes;
 
     /**
-     * <p>The list of replica running statuses for each task role.</p>
+     * <p>The running statuses of replicas for each job role.</p>
      */
     @NameInMap("JobReplicaStatuses")
     public java.util.List<JobReplicaStatus> jobReplicaStatuses;
 
     /**
-     * <p>The node configuration during job execution.</p>
+     * <p>The node configurations when the job runs.</p>
      */
     @NameInMap("JobSpecs")
     public java.util.List<JobSpec> jobSpecs;
@@ -243,7 +243,7 @@ public class JobItem extends TeaModel {
     public java.util.List<PodItem> pods;
 
     /**
-     * <p>The job priority.</p>
+     * <p>The priority of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -252,7 +252,7 @@ public class JobItem extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The reason code for the current job status. Valid values:</p>
+     * <p>The reason code for the current status of the job. Valid values:</p>
      * <ul>
      * <li>InvalidParameter</li>
      * <li>JobSucceeded</li>
@@ -266,7 +266,7 @@ public class JobItem extends TeaModel {
     public String reasonCode;
 
     /**
-     * <p>The detailed description of the reason for the current job status.</p>
+     * <p>The detailed description of the reason for the current status of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>Job is stopped by user.</p>
@@ -329,7 +329,7 @@ public class JobItem extends TeaModel {
     public String resourceName;
 
     /**
-     * <p>The name of the resource.</p>
+     * <p>The name of the resource quota.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -338,7 +338,7 @@ public class JobItem extends TeaModel {
     public String resourceQuotaName;
 
     /**
-     * <p>The resource type, such as ECS, Lingjun, or ACS.</p>
+     * <p>The type of the resource. Valid values include ECS, Lingjun, and ACS.</p>
      * 
      * <strong>example:</strong>
      * <p>ECS</p>
@@ -347,7 +347,7 @@ public class JobItem extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The number of times the job is restarted.</p>
+     * <p>The number of times the job has been restarted.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -356,7 +356,7 @@ public class JobItem extends TeaModel {
     public String restartTimes;
 
     /**
-     * <p>The number of retries configured for the node.</p>
+     * <p>The configured number of retries for the job.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -365,7 +365,7 @@ public class JobItem extends TeaModel {
     public Integer retryCount;
 
     /**
-     * <p>The scheduling strategy of the node.</p>
+     * <p>The scheduling strategy of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>Auto</p>
@@ -399,7 +399,7 @@ public class JobItem extends TeaModel {
     public java.util.List<StatusTransitionItem> statusHistory;
 
     /**
-     * <p>The substatus of the job, such as the preemptible retry status.</p>
+     * <p>The substatus of the job, such as the preemption retry status.</p>
      * 
      * <strong>example:</strong>
      * <p>Restarting</p>
@@ -408,7 +408,7 @@ public class JobItem extends TeaModel {
     public String subStatus;
 
     /**
-     * <p>The system environment variable configuration.</p>
+     * <p>The system environment variables.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ENABLE_DEBUG_MODE&quot;:&quot;true&quot;}</p>
@@ -417,7 +417,7 @@ public class JobItem extends TeaModel {
     public java.util.Map<String, String> systemEnvs;
 
     /**
-     * <p>The ID of the node template used to create the node.</p>
+     * <p>The ID of the job template used to create the job.</p>
      * 
      * <strong>example:</strong>
      * <p>tplmceolmf2****</p>
@@ -426,7 +426,7 @@ public class JobItem extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The name of the node template used to create the node.</p>
+     * <p>The name of the job template used to create the job.</p>
      * 
      * <strong>example:</strong>
      * <p>job-template-example-1778047****</p>
@@ -444,7 +444,7 @@ public class JobItem extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The directory where the third-party library file requirements.txt is located.</p>
+     * <p>The directory where the requirements.txt file for third-party libraries is located.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/code/</p>
@@ -459,7 +459,7 @@ public class JobItem extends TeaModel {
     public java.util.List<String> thirdpartyLibs;
 
     /**
-     * <p>Specifies whether the job uses idle resources.</p>
+     * <p>Specifies whether the job uses oversold resources.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -498,7 +498,7 @@ public class JobItem extends TeaModel {
      * <p>The user VPC.</p>
      * 
      * <strong>example:</strong>
-     * <p>vpc-1</p>
+     * <p>{&quot;VpcId&quot;:&quot;vpc-2zed***&quot;,&quot;SwitchId&quot;:&quot;vsw-2ze6***&quot;,&quot;SecurityGroupId&quot;:&quot;sg-2zeef***&quot;,&quot;DefaultRoute&quot;:&quot;eth0&quot;}</p>
      */
     @NameInMap("UserVpc")
     public JobItemUserVpc userVpc;
@@ -1051,7 +1051,7 @@ public class JobItem extends TeaModel {
 
     public static class JobItemCodeSource extends TeaModel {
         /**
-         * <p>The code repository branch.</p>
+         * <p>The branch of the code repository.</p>
          * 
          * <strong>example:</strong>
          * <p>master</p>
@@ -1060,7 +1060,7 @@ public class JobItem extends TeaModel {
         public String branch;
 
         /**
-         * <p>The code source configuration ID.</p>
+         * <p>The ID of the code source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>code-20210111103721-********</p>
@@ -1069,7 +1069,7 @@ public class JobItem extends TeaModel {
         public String codeSourceId;
 
         /**
-         * <p>The commit ID of the code repository used by this job.</p>
+         * <p>The commit ID of the code repository used by the job.</p>
          * 
          * <strong>example:</strong>
          * <p>44da109b59f8596152987eaa8f3b2487bb******</p>
@@ -1127,7 +1127,7 @@ public class JobItem extends TeaModel {
 
     public static class JobItemDataSources extends TeaModel {
         /**
-         * <p>The datasource config ID.</p>
+         * <p>The ID of the datasource config.</p>
          * 
          * <strong>example:</strong>
          * <p>data-20210114104214-********</p>

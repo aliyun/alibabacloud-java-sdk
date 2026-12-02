@@ -14,13 +14,13 @@ public class ListTensorboardsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list and details of TensorBoard instances.</p>
+     * <p>The Tensorboard list and details.</p>
      */
     @NameInMap("Tensorboards")
     public java.util.List<Tensorboard> tensorboards;
 
     /**
-     * <p>The total number of data sources that meet the filter conditions.</p>
+     * <p>The total number of data sources that meet the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobSanityCheckResultsResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1AC9xxx-3xxx-5xxx2-xxxx-FA5</p>
@@ -14,7 +14,7 @@ public class ListJobSanityCheckResultsResponseBody extends TeaModel {
     public String requestID;
 
     /**
-     * <p>All computing power health check results.</p>
+     * <p>The computing power health check results.</p>
      */
     @NameInMap("SanityCheckResults")
     public java.util.List<java.util.List<SanityCheckResultItem>> sanityCheckResults;
