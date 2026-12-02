@@ -5,18 +5,18 @@ import com.aliyun.tea.*;
 
 public class SubmitTranslationTaskRequest extends TeaModel {
     /**
-     * <p>The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.</p>
+     * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>sk-0123456789ab****0123456789abcdef</p>
      */
     @NameInMap("APIKey")
     public String APIKey;
 
     /**
-     * <p>The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.</p>
+     * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
      * <ul>
-     * <li>You must pass in either this parameter or TaskId.</li>
+     * <li>Specify either this parameter or TaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class SubmitTranslationTaskRequest extends TeaModel {
     /**
      * <p>The custom terms.</p>
      * <blockquote>
-     * <p>Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice></p>
+     * <p>Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -55,8 +55,8 @@ public class SubmitTranslationTaskRequest extends TeaModel {
     /**
      * <p>The translation task ID.</p>
      * <ul>
-     * <li>Obtained from the TaskId returned by UploadTranslationFile.</li>
-     * <li>You must pass in either this parameter or BaseTaskId.</li>
+     * <li>The task ID obtained from UploadTranslationFile.</li>
+     * <li>Specify either this parameter or BaseTaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         public String agent;
 
         /**
-         * <p>The agent ID passed to the Agent Console platform.</p>
+         * <p>The agent ID of the Agent Console platform.</p>
          * 
          * <strong>example:</strong>
          * <p>app-11111111</p>
@@ -126,8 +126,8 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         /**
          * <p>The font.</p>
          * <ul>
-         * <li>For new tasks, obtain this from UploadTranslationFile.</li>
-         * <li>For retranslation of historical tasks, obtain this from GetTranslationTask.</li>
+         * <li>For a new task, obtain the font from UploadTranslationFile.</li>
+         * <li>For a resubmitted historical task, obtain the font from GetTranslationTask.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         public String font;
 
         /**
-         * <p>The language of the source file.</p>
+         * <p>The source language of the file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class SubmitTranslationTaskRequest extends TeaModel {
         public String sourceLanguage;
 
         /**
-         * <p>The translation style. Takes effect only when the translation file is a PPT file.</p>
+         * <p>The translation style. This parameter takes effect only when the file to be translated is a PPT file.</p>
          * 
          * <strong>example:</strong>
          * <p>minimal</p>

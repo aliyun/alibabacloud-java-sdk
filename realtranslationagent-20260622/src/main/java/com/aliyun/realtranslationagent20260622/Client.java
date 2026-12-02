@@ -14,6 +14,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "RealTranslationAgent";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("public", "realtranslationagent.aliyuncs.com")
@@ -432,20 +435,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Billing description</em>*
-     * This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <code>UploadTranslationFile</code>, you can check the <code>CreditsAvailable</code> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <code>CreditBreakdown</code> field.
-     * <strong>Task submission description</strong></p>
+     * <p><em>Billing</em>*
+     * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <code>UploadTranslationFile</code>, you can check the <code>CreditsAvailable</code> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <code>CreditBreakdown</code> field.
+     * <strong>Task submission</strong></p>
      * <ul>
-     * <li>To submit a new translation task, pass in the <code>TaskId</code> returned by the <code>UploadTranslationFile</code> operation.</li>
-     * <li>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <code>BaseTaskId</code>.</li>
-     * <li>You must pass in either <code>TaskId</code> or <code>BaseTaskId</code>. You cannot pass in both at the same time.
+     * <li>To submit a new translation task, specify the <code>TaskId</code> returned by the <code>UploadTranslationFile</code> operation.</li>
+     * <li>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <code>BaseTaskId</code>.</li>
+     * <li>You must specify either <code>TaskId</code> or <code>BaseTaskId</code>, but not both.
      * <strong>Precautions</strong></li>
-     * <li>The <code>Style</code> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</li>
-     * <li>For new tasks, you can obtain the list of available fonts from the <code>Fonts</code> field in the response of <code>UploadTranslationFile</code>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <code>GetTranslationTask</code> operation.</li>
+     * <li>The <code>Style</code> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</li>
+     * <li>For a new task, you can obtain the list of available fonts from the <code>Fonts</code> field in the response of <code>UploadTranslationFile</code>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <code>GetTranslationTask</code> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</p>
+     * <p>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</p>
      * 
      * @param tmpReq SubmitTranslationTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -505,20 +508,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Billing description</em>*
-     * This operation involves Credits consumption. Before submitting a translation task, ensure that your account has sufficient Credits balance. After calling <code>UploadTranslationFile</code>, you can check the <code>CreditsAvailable</code> field in the response to confirm whether your current balance meets the requirements of this translation task. For detailed billing information, refer to the <code>CreditBreakdown</code> field.
-     * <strong>Task submission description</strong></p>
+     * <p><em>Billing</em>*
+     * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call <code>UploadTranslationFile</code>, you can check the <code>CreditsAvailable</code> field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the <code>CreditBreakdown</code> field.
+     * <strong>Task submission</strong></p>
      * <ul>
-     * <li>To submit a new translation task, pass in the <code>TaskId</code> returned by the <code>UploadTranslationFile</code> operation.</li>
-     * <li>To resubmit a historical task for translation, pass in the task ID of a previously submitted translation task, which is the <code>BaseTaskId</code>.</li>
-     * <li>You must pass in either <code>TaskId</code> or <code>BaseTaskId</code>. You cannot pass in both at the same time.
+     * <li>To submit a new translation task, specify the <code>TaskId</code> returned by the <code>UploadTranslationFile</code> operation.</li>
+     * <li>To resubmit a historical task, specify the ID of a previously submitted translation task, which is <code>BaseTaskId</code>.</li>
+     * <li>You must specify either <code>TaskId</code> or <code>BaseTaskId</code>, but not both.
      * <strong>Precautions</strong></li>
-     * <li>The <code>Style</code> parameter takes effect only when the translation file is a PPT file. Passing in this parameter for files in other formats has no effect.</li>
-     * <li>For new tasks, you can obtain the list of available fonts from the <code>Fonts</code> field in the response of <code>UploadTranslationFile</code>. For retranslation of historical tasks, you can obtain the list of available fonts by calling the <code>GetTranslationTask</code> operation.</li>
+     * <li>The <code>Style</code> parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.</li>
+     * <li>For a new task, you can obtain the list of available fonts from the <code>Fonts</code> field in the response of <code>UploadTranslationFile</code>. For a resubmitted historical task, you can obtain the list of available fonts by calling the <code>GetTranslationTask</code> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits a translation task. You can submit a new translation task by passing in a TaskId, or resubmit a historical task for translation by passing in a BaseTaskId. After successful submission, the translation task ID and current task status are returned. You can use the task ID to call subsequent operations to query translation progress and results.</p>
+     * <p>Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.</p>
      * 
      * @param request SubmitTranslationTaskRequest
      * @return SubmitTranslationTaskResponse
@@ -692,7 +695,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -700,11 +703,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             uploadTranslationFileReq.file = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
         UploadTranslationFileResponse uploadTranslationFileResp = this.uploadTranslationFileWithOptions(uploadTranslationFileReq, runtime);
         return uploadTranslationFileResp;
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

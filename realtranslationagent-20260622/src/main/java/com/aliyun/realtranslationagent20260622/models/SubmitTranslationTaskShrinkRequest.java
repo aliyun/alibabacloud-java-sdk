@@ -5,18 +5,18 @@ import com.aliyun.tea.*;
 
 public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.</p>
+     * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>sk-0123456789ab****0123456789abcdef</p>
      */
     @NameInMap("APIKey")
     public String APIKey;
 
     /**
-     * <p>The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.</p>
+     * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
      * <ul>
-     * <li>You must pass in either this parameter or TaskId.</li>
+     * <li>Specify either this parameter or TaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     /**
      * <p>The custom terms.</p>
      * <blockquote>
-     * <p>Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice></p>
+     * <p>Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -55,8 +55,8 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     /**
      * <p>The translation task ID.</p>
      * <ul>
-     * <li>Obtained from the TaskId returned by UploadTranslationFile.</li>
-     * <li>You must pass in either this parameter or BaseTaskId.</li>
+     * <li>The task ID obtained from UploadTranslationFile.</li>
+     * <li>Specify either this parameter or BaseTaskId.</li>
      * </ul>
      * 
      * <strong>example:</strong>

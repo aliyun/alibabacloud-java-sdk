@@ -332,6 +332,35 @@ public class GetTranslationTaskResponseBody extends TeaModel {
 
         /**
          * <p>The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;default&quot;: [
+         *         &quot;Arial&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Times New Roman&quot;
+         *     ],
+         *     &quot;ja&quot;: [
+         *         &quot;MS Mincho&quot;,
+         *         &quot;Yu Mincho&quot;,
+         *         &quot;Meiryo&quot;
+         *     ],
+         *     &quot;en&quot;: [
+         *         &quot;Times New Roman&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Arial&quot;
+         *     ],
+         *     &quot;id&quot;: [
+         *         &quot;Arial&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Times New Roman&quot;
+         *     ],
+         *     &quot;fr&quot;: [
+         *         &quot;Calibri&quot;,
+         *         &quot;Arial&quot;,
+         *         &quot;Marianne&quot;
+         *     ]
+         * }</p>
          */
         @NameInMap("Fonts")
         public java.util.Map<String, java.util.List<String>> fonts;
