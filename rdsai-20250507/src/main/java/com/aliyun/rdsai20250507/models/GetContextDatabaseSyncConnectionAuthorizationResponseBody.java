@@ -116,7 +116,7 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         public String authKind;
 
         /**
-         * <p>The authorization status.</p>
+         * <p>The authorization state.</p>
          * 
          * <strong>example:</strong>
          * <p>ready</p>
@@ -141,6 +141,12 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
          */
         @NameInMap("DisplayName")
         public String displayName;
+
+        /**
+         * <p>The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.</p>
+         */
+        @NameInMap("EgressAllowlist")
+        public java.util.List<String> egressAllowlist;
 
         /**
          * <p>The connection ID, which is a system-generated UUID.</p>
@@ -197,6 +203,15 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         public String secretUpdatedAt;
 
         /**
+         * <p>The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://kb.example.com/wiki">https://kb.example.com/wiki</a></p>
+         */
+        @NameInMap("SourceDomain")
+        public String sourceDomain;
+
+        /**
          * <p>The update time.</p>
          * 
          * <strong>example:</strong>
@@ -251,6 +266,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
             return this.displayName;
         }
 
+        public GetContextDatabaseSyncConnectionAuthorizationResponseBodyData setEgressAllowlist(java.util.List<String> egressAllowlist) {
+            this.egressAllowlist = egressAllowlist;
+            return this;
+        }
+        public java.util.List<String> getEgressAllowlist() {
+            return this.egressAllowlist;
+        }
+
         public GetContextDatabaseSyncConnectionAuthorizationResponseBodyData setId(String id) {
             this.id = id;
             return this;
@@ -297,6 +320,14 @@ public class GetContextDatabaseSyncConnectionAuthorizationResponseBody extends T
         }
         public String getSecretUpdatedAt() {
             return this.secretUpdatedAt;
+        }
+
+        public GetContextDatabaseSyncConnectionAuthorizationResponseBodyData setSourceDomain(String sourceDomain) {
+            this.sourceDomain = sourceDomain;
+            return this;
+        }
+        public String getSourceDomain() {
+            return this.sourceDomain;
         }
 
         public GetContextDatabaseSyncConnectionAuthorizationResponseBodyData setUpdatedAt(String updatedAt) {

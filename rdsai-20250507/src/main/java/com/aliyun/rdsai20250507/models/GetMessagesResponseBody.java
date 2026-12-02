@@ -144,9 +144,18 @@ public class GetMessagesResponseBody extends TeaModel {
         @NameInMap("ToolName")
         public String toolName;
 
+        /**
+         * <strong>example:</strong>
+         * <p>用户询问实例 pgm-example12345678（PostgreSQL，cn-hangzhou）的存储扩容方法。先检索相关文档，再查询实例配置。</p>
+         * <p>当前会话处于只读模式，仅提供操作说明，不执行变更。</p>
+         */
         @NameInMap("answer")
         public String answer;
 
+        /**
+         * <strong>example:</strong>
+         * <p>thinking</p>
+         */
         @NameInMap("event")
         public String event;
 
@@ -238,12 +247,24 @@ public class GetMessagesResponseBody extends TeaModel {
     }
 
     public static class GetMessagesResponseBodyDataMessageFiles extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>ac6bff58-75b7-43b2-8149-7dcc1c57cf11</p>
+         */
         @NameInMap("Id")
         public String id;
 
+        /**
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/3493759g.png?x-oss-date=20260102T030405Z&x-oss-expires=723&x-oss-signature-version=OSS4********A256&x-oss-credential=PC******zb&x-oss-signature=">https://example.com/3493759g.png?x-oss-date=20260102T030405Z&amp;x-oss-expires=723&amp;x-oss-signature-version=OSS4********A256&amp;x-oss-credential=PC******zb&amp;x-oss-signature=</a></p>
+         */
         @NameInMap("PreviewUrl")
         public String previewUrl;
 
+        /**
+         * <strong>example:</strong>
+         * <p>image</p>
+         */
         @NameInMap("Type")
         public String type;
 
@@ -338,12 +359,24 @@ public class GetMessagesResponseBody extends TeaModel {
         @NameInMap("Feedback")
         public String feedback;
 
+        /**
+         * <strong>example:</strong>
+         * <p>1767323076</p>
+         */
         @NameInMap("GenerationFinishedAt")
         public String generationFinishedAt;
 
+        /**
+         * <strong>example:</strong>
+         * <p>1767323045</p>
+         */
         @NameInMap("GenerationStartedAt")
         public String generationStartedAt;
 
+        /**
+         * <strong>example:</strong>
+         * <p>completed</p>
+         */
         @NameInMap("GenerationStatus")
         public String generationStatus;
 
@@ -356,6 +389,10 @@ public class GetMessagesResponseBody extends TeaModel {
         @NameInMap("Id")
         public String id;
 
+        /**
+         * <strong>example:</strong>
+         * <p>5561345587003-4</p>
+         */
         @NameInMap("LastSentEntryId")
         public String lastSentEntryId;
 

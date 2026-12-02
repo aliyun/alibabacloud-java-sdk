@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetStandAloneReportsResponseBody extends TeaModel {
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Successfully retrieved the inspection report list</p>
+     * <p>The inspection report list was retrieved successfully</p>
      */
     @NameInMap("Message")
     public String message;
@@ -47,7 +47,7 @@ public class GetStandAloneReportsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The request result.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -136,7 +136,7 @@ public class GetStandAloneReportsResponseBody extends TeaModel {
         public String createdTime;
 
         /**
-         * <p>The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.</p>
+         * <p>The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-23T08:20:31Z</p>
@@ -144,20 +144,44 @@ public class GetStandAloneReportsResponseBody extends TeaModel {
         @NameInMap("EndTime")
         public String endTime;
 
+        /**
+         * <p>The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance_info,resource_usage</p>
+         */
         @NameInMap("InspectionItems")
         public String inspectionItems;
 
+        /**
+         * <p>The region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
         @NameInMap("RegionId")
         public String regionId;
 
+        /**
+         * <p>The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
+         */
         @NameInMap("ReportLanguage")
         public String reportLanguage;
 
+        /**
+         * <p>The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql</p>
+         */
         @NameInMap("ReportType")
         public String reportType;
 
         /**
-         * <p>The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.</p>
+         * <p>The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-23T08:00:31Z</p>
@@ -175,7 +199,7 @@ public class GetStandAloneReportsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The inspection report ID.</p>
+         * <p>The ID of the inspection report.</p>
          * 
          * <strong>example:</strong>
          * <p>0f19210c-7bb8-4e38-a099-f94152df****</p>
@@ -183,9 +207,21 @@ public class GetStandAloneReportsResponseBody extends TeaModel {
         @NameInMap("TaskId")
         public String taskId;
 
+        /**
+         * <p>The ID of the inspection template used to generate the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>system-default-mysql-template</p>
+         */
         @NameInMap("TemplateId")
         public String templateId;
 
+        /**
+         * <p>The name of the inspection template used to generate the inspection report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MySQL default inspection template</p>
+         */
         @NameInMap("TemplateName")
         public String templateName;
 

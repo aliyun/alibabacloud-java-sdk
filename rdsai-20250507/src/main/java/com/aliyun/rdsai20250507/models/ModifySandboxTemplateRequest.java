@@ -14,6 +14,15 @@ public class ModifySandboxTemplateRequest extends TeaModel {
     public String defaultCpu;
 
     /**
+     * <p>The default disk space for sandboxes created by using this template.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>30Gi</p>
+     */
+    @NameInMap("DefaultDisk")
+    public String defaultDisk;
+
+    /**
      * <p>The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.</p>
      * 
      * <strong>example:</strong>
@@ -23,7 +32,7 @@ public class ModifySandboxTemplateRequest extends TeaModel {
     public String defaultMemory;
 
     /**
-     * <p>The container image used for the sandbox template. Format: <code>[registry/]&lt;repo&gt;[:tag][@sha256:digest]</code>.</p>
+     * <p>The container image used by the sandbox template. Format: <code>[registry/]&lt;repo&gt;[:tag][@sha256:digest]</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.example.com/example/sandbox:1.0</p>
@@ -32,7 +41,7 @@ public class ModifySandboxTemplateRequest extends TeaModel {
     public String image;
 
     /**
-     * <p>The instance ID of the AI application.</p>
+     * <p>The ID of the AI application instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +69,7 @@ public class ModifySandboxTemplateRequest extends TeaModel {
     public Long replicas;
 
     /**
-     * <p>The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tag createdBy or the system-reserved tag hidden.</p>
+     * <p>The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tags createdBy and hidden.</p>
      */
     @NameInMap("Tags")
     public java.util.Map<String, String> tags;
@@ -86,6 +95,14 @@ public class ModifySandboxTemplateRequest extends TeaModel {
     }
     public String getDefaultCpu() {
         return this.defaultCpu;
+    }
+
+    public ModifySandboxTemplateRequest setDefaultDisk(String defaultDisk) {
+        this.defaultDisk = defaultDisk;
+        return this;
+    }
+    public String getDefaultDisk() {
+        return this.defaultDisk;
     }
 
     public ModifySandboxTemplateRequest setDefaultMemory(String defaultMemory) {

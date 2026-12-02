@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScheduledTasksResponseBody extends TeaModel {
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>Task information queried successfully</p>
@@ -56,7 +56,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -136,10 +136,10 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The inspection description.</p>
+         * <p>The description of the inspection.</p>
          * 
          * <strong>example:</strong>
-         * <p>Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day</p>
+         * <p>Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day</p>
          */
         @NameInMap("Description")
         public String description;
@@ -156,7 +156,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
          * <li>Saturday: Saturday</li>
          * <li>Sunday: Sunday</li>
          * </ul>
-         * <h3>Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
+         * <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
          * 
          * <strong>example:</strong>
          * <p>Monday</p>
@@ -164,6 +164,12 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         @NameInMap("Frequency")
         public String frequency;
 
+        /**
+         * <p>The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance_info,resource_usage</p>
+         */
         @NameInMap("InspectionItems")
         public String inspectionItems;
 
@@ -177,7 +183,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         public Long instanceCount;
 
         /**
-         * <p>The task name.</p>
+         * <p>The name of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>Inspection test</p>
@@ -185,12 +191,30 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
         @NameInMap("RegionId")
         public String regionId;
 
+        /**
+         * <p>The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh-CN</p>
+         */
         @NameInMap("ReportLanguage")
         public String reportLanguage;
 
+        /**
+         * <p>The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql</p>
+         */
         @NameInMap("ReportType")
         public String reportType;
 
@@ -212,9 +236,21 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         @NameInMap("TaskStartTime")
         public String taskStartTime;
 
+        /**
+         * <p>The ID of the inspection template associated with the scheduled inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>system-default-mysql-template</p>
+         */
         @NameInMap("TemplateId")
         public String templateId;
 
+        /**
+         * <p>The name of the inspection template associated with the scheduled inspection task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MySQL default inspection template</p>
+         */
         @NameInMap("TemplateName")
         public String templateName;
 

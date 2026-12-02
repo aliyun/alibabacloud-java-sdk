@@ -14,7 +14,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The position from which the read operation starts. An empty value indicates that the read operation starts from the beginning.</p>
+     * <p>The position from which the current read starts. An empty value indicates that the read starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</p>
@@ -56,7 +56,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
     public java.util.List<DescribeSandboxTemplatesResponseBodySandboxTemplates> sandboxTemplates;
 
     /**
-     * <p>The total number of entries that meet the request conditions.</p>
+     * <p>The total count of data under the current request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -127,7 +127,11 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
 
     public static class DescribeSandboxTemplatesResponseBodySandboxTemplates extends TeaModel {
         /**
-         * <p>The source that created the sandbox template. Valid values: user (created by a user) and system (created by the system).</p>
+         * <p>The creation source of the sandbox template. Valid values:</p>
+         * <ul>
+         * <li>user: Created by a user.</li>
+         * <li>system: Created by the system.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -136,13 +140,22 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         public String createdBy;
 
         /**
-         * <p>The number of CPUs allocated to the sandbox created by using this template.</p>
+         * <p>The number of CPUs for the sandbox created by using this template.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
          */
         @NameInMap("DefaultCpu")
         public String defaultCpu;
+
+        /**
+         * <p>The default disk space size of the sandbox created by using this template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30Gi</p>
+         */
+        @NameInMap("DefaultDisk")
+        public String defaultDisk;
 
         /**
          * <p>The memory size of the sandbox created by using this template.</p>
@@ -163,7 +176,7 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the sandbox created by using this template can access resources in the VPC where Supabase resides.</p>
+         * <p>Specifies whether the sandbox created by using this template can access resources in the VPC where Supabase resides.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -199,13 +212,13 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         public Long replicas;
 
         /**
-         * <p>The custom tags of the sandbox template. A key represents a tag name, and a value represents a tag value.</p>
+         * <p>The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.</p>
          */
         @NameInMap("Tags")
         public java.util.Map<String, String> tags;
 
         /**
-         * <p>The ID of the sandbox template. Specify this ID when creating a sandbox by using this template.</p>
+         * <p>The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.</p>
          * 
          * <strong>example:</strong>
          * <p>code-interpreter-asdxxxx</p>
@@ -232,6 +245,14 @@ public class DescribeSandboxTemplatesResponseBody extends TeaModel {
         }
         public String getDefaultCpu() {
             return this.defaultCpu;
+        }
+
+        public DescribeSandboxTemplatesResponseBodySandboxTemplates setDefaultDisk(String defaultDisk) {
+            this.defaultDisk = defaultDisk;
+            return this;
+        }
+        public String getDefaultDisk() {
+            return this.defaultDisk;
         }
 
         public DescribeSandboxTemplatesResponseBodySandboxTemplates setDefaultMemory(String defaultMemory) {

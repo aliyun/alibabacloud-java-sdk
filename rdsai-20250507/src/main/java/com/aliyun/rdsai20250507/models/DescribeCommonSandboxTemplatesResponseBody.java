@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,7 +14,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</p>
@@ -76,7 +76,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
 
     public static class DescribeCommonSandboxTemplatesResponseBodyTemplates extends TeaModel {
         /**
-         * <p>The default number of CPUs for a sandbox created by using this template.</p>
+         * <p>The default number of CPUs for sandboxes created by using this template.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -85,7 +85,16 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         public String defaultCpu;
 
         /**
-         * <p>The default memory size for a sandbox created by using this template. The unit ends with Gi.</p>
+         * <p>The default disk space for sandboxes created by using this template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30Gi</p>
+         */
+        @NameInMap("DefaultDisk")
+        public String defaultDisk;
+
+        /**
+         * <p>The default memory size for sandboxes created by using this template, in Gi.</p>
          * 
          * <strong>example:</strong>
          * <p>1Gi</p>
@@ -94,7 +103,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         public String defaultMemory;
 
         /**
-         * <p>The default number of prewarmed sandboxes.</p>
+         * <p>The default number of pre-warmed sandboxes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -103,7 +112,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         public Long defaultReplicas;
 
         /**
-         * <p>The sandbox template description.</p>
+         * <p>The description of the sandbox template.</p>
          * 
          * <strong>example:</strong>
          * <p>Execute user-provided Python code in the sandbox environment. Runs any Python script the user provides and returns the output.</p>
@@ -112,7 +121,7 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The sandbox template name.</p>
+         * <p>The name of the sandbox template.</p>
          * 
          * <strong>example:</strong>
          * <p>desktop</p>
@@ -131,6 +140,14 @@ public class DescribeCommonSandboxTemplatesResponseBody extends TeaModel {
         }
         public String getDefaultCpu() {
             return this.defaultCpu;
+        }
+
+        public DescribeCommonSandboxTemplatesResponseBodyTemplates setDefaultDisk(String defaultDisk) {
+            this.defaultDisk = defaultDisk;
+            return this;
+        }
+        public String getDefaultDisk() {
+            return this.defaultDisk;
         }
 
         public DescribeCommonSandboxTemplatesResponseBodyTemplates setDefaultMemory(String defaultMemory) {

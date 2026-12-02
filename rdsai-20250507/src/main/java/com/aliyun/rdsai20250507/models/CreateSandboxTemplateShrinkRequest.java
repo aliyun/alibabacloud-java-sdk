@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSandboxTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.</p>
+     * <p>The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,16 @@ public class CreateSandboxTemplateShrinkRequest extends TeaModel {
     public String defaultCpu;
 
     /**
-     * <p>The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.</p>
+     * <p>The default disk space size for sandboxes created by using this template.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>30Gi</p>
+     */
+    @NameInMap("DefaultDisk")
+    public String defaultDisk;
+
+    /**
+     * <p>The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.</p>
      * 
      * <strong>example:</strong>
      * <p>1Gi</p>
@@ -23,7 +32,7 @@ public class CreateSandboxTemplateShrinkRequest extends TeaModel {
     public String defaultMemory;
 
     /**
-     * <p>The description of the sandbox template. It must be unique within the VPC.</p>
+     * <p>The description of the sandbox template. The description must be unique within the VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>code-interpreter</p>
@@ -95,6 +104,14 @@ public class CreateSandboxTemplateShrinkRequest extends TeaModel {
     }
     public String getDefaultCpu() {
         return this.defaultCpu;
+    }
+
+    public CreateSandboxTemplateShrinkRequest setDefaultDisk(String defaultDisk) {
+        this.defaultDisk = defaultDisk;
+        return this;
+    }
+    public String getDefaultDisk() {
+        return this.defaultDisk;
     }
 
     public CreateSandboxTemplateShrinkRequest setDefaultMemory(String defaultMemory) {

@@ -681,17 +681,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.</p>
+     * <p>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+     * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a synchronization connection.</p>
      * 
-     * @param request CreateContextDatabaseSyncConnectionRequest
+     * @param tmpReq CreateContextDatabaseSyncConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateContextDatabaseSyncConnectionResponse
      */
-    public CreateContextDatabaseSyncConnectionResponse createContextDatabaseSyncConnectionWithOptions(CreateContextDatabaseSyncConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateContextDatabaseSyncConnectionResponse createContextDatabaseSyncConnectionWithOptions(CreateContextDatabaseSyncConnectionRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateContextDatabaseSyncConnectionShrinkRequest request = new CreateContextDatabaseSyncConnectionShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.egressAllowlist)) {
+            request.egressAllowlistShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.egressAllowlist, "EgressAllowlist", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.authKind)) {
             query.put("AuthKind", request.authKind);
@@ -705,8 +712,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DisplayName", request.displayName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.egressAllowlistShrink)) {
+            query.put("EgressAllowlist", request.egressAllowlistShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.pluginId)) {
             query.put("PluginId", request.pluginId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceDomain)) {
+            query.put("SourceDomain", request.sourceDomain);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
@@ -732,7 +747,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.</p>
+     * <p>You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
+     * Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a synchronization connection.</p>
@@ -1228,6 +1244,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.defaultCpu)) {
             query.put("DefaultCpu", request.defaultCpu);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.defaultDisk)) {
+            query.put("DefaultDisk", request.defaultDisk);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.defaultMemory)) {
@@ -2233,9 +2253,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
@@ -2279,9 +2299,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
@@ -3095,11 +3115,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of sandbox templates used to create Supabase sandboxes.</p>
+     * <p>Queries a list of sandbox templates for creating Supabase sandboxes.</p>
      * 
      * @param request DescribeSandboxTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3161,11 +3181,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of sandbox templates used to create Supabase sandboxes.</p>
+     * <p>Queries a list of sandbox templates for creating Supabase sandboxes.</p>
      * 
      * @param request DescribeSandboxTemplatesRequest
      * @return DescribeSandboxTemplatesResponse
@@ -3468,10 +3488,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
+     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.</p>
+     * <p>Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.</p>
      * 
      * @param request GetContextDatabaseCreditUsageSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3527,10 +3547,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
+     * <p>Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.</p>
+     * <p>Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.</p>
      * 
      * @param request GetContextDatabaseCreditUsageSummaryRequest
      * @return GetContextDatabaseCreditUsageSummaryResponse
@@ -3542,10 +3562,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.</p>
+     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the member credit consumption ranking for a single workspace under the caller\&quot;s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call <code>ListContextDatabaseCreditUsageRecords</code>.</p>
+     * <p>Queries the ranking of member credit consumption for a single workspace within the caller\&quot;s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.</p>
      * 
      * @param request GetContextDatabaseCreditUsageSummaryByMemberRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3601,10 +3621,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.</p>
+     * <p>Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the member credit consumption ranking for a single workspace under the caller\&quot;s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call <code>ListContextDatabaseCreditUsageRecords</code>.</p>
+     * <p>Queries the ranking of member credit consumption for a single workspace within the caller\&quot;s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.</p>
      * 
      * @param request GetContextDatabaseCreditUsageSummaryByMemberRequest
      * @return GetContextDatabaseCreditUsageSummaryByMemberResponse
@@ -3619,7 +3639,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a connection.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a datasource configuration.</p>
+     * <p>Retrieves the details of a data source.</p>
      * 
      * @param request GetContextDatabaseSyncConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3658,7 +3678,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a connection.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a datasource configuration.</p>
+     * <p>Retrieves the details of a data source.</p>
      * 
      * @param request GetContextDatabaseSyncConnectionRequest
      * @return GetContextDatabaseSyncConnectionResponse
@@ -4105,7 +4125,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the context database usage of the caller account within a specified time range. If <code>WorkspaceId</code> is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call <code>ListContextDatabaseCreditUsageRecords</code> or <code>GetContextDatabaseCreditUsageSummary</code>.</p>
+     * <p>Queries the context database usage of the caller account within a specified time range. If <code>WorkspaceId</code> is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call <code>ListContextDatabaseCreditUsageRecords</code> or <code>GetContextDatabaseCreditUsageSummary</code>.</p>
      * 
      * @param request GetContextDatabaseUsageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4148,7 +4168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the context database usage (number of calls, token consumption, and storage usage) of the caller account within a UTC time window, excluding any amounts. If WorkspaceId is passed, the query is at the workspace dimension. If omitted, the query aggregates all workspaces at the account (primary account UID) dimension. Returns all billing catalog items and fills in zeros for missing quantities, so the length of Items is fixed. The account identity is obtained from POP common parameters and cannot be specified by input parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the context database usage of the caller account within a specified time range. If <code>WorkspaceId</code> is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call <code>ListContextDatabaseCreditUsageRecords</code> or <code>GetContextDatabaseCreditUsageSummary</code>.</p>
+     * <p>Queries the context database usage of the caller account within a specified time range. If <code>WorkspaceId</code> is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call <code>ListContextDatabaseCreditUsageRecords</code> or <code>GetContextDatabaseCreditUsageSummary</code>.</p>
      * 
      * @param request GetContextDatabaseUsageRequest
      * @return GetContextDatabaseUsageResponse
@@ -4488,7 +4508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.</p>
+     * <p>Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.</p>
      * 
      * @param request GetScheduledReportsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4536,7 +4556,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.</p>
+     * <p>Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.</p>
      * 
      * @param request GetScheduledReportsRequest
      * @return GetScheduledReportsResponse
@@ -4612,7 +4632,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.</p>
+     * <p>Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.</p>
      * 
      * @param request GetStandAloneReportsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4660,7 +4680,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.</p>
+     * <p>Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.</p>
      * 
      * @param request GetStandAloneReportsRequest
      * @return GetStandAloneReportsResponse
@@ -4794,10 +4814,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.</p>
+     * <p>Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.</p>
+     * <p>Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.</p>
      * 
      * @param request ListContextDatabaseCreditUsageRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4865,10 +4885,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.</p>
+     * <p>Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.</p>
+     * <p>Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.</p>
      * 
      * @param request ListContextDatabaseCreditUsageRecordsRequest
      * @return ListContextDatabaseCreditUsageRecordsResponse
@@ -4938,8 +4958,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-     * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
+     * <p>By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+     * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the data sources in a workspace.</p>
@@ -4986,8 +5006,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
-     * The Data field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
+     * <p>By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
+     * The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the data sources in a workspace.</p>
@@ -5184,8 +5204,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
+     * <p>This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists available synchronization plugins.</p>
@@ -5220,8 +5239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
+     * <p>This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists available synchronization plugins.</p>
@@ -5683,7 +5701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取 RDS PG AI 网关指标</p>
+     * <p>Retrieves ApsaraDB RDS for PostgreSQL AI gateway metrics.</p>
      * 
      * @param request ListLLMGatewayMetricsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5739,7 +5757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取 RDS PG AI 网关指标</p>
+     * <p>Retrieves ApsaraDB RDS for PostgreSQL AI gateway metrics.</p>
      * 
      * @param request ListLLMGatewayMetricsRequest
      * @return ListLLMGatewayMetricsResponse
@@ -5819,7 +5837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of basic information about all inspection configurations under a specified user UID.</p>
+     * <p>Queries a list of basic information about all inspection configurations for a specified user ID.</p>
      * 
      * @param request ListScheduledTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5859,7 +5877,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of basic information about all inspection configurations under a specified user UID.</p>
+     * <p>Queries a list of basic information about all inspection configurations for a specified user ID.</p>
      * 
      * @param request ListScheduledTasksRequest
      * @return ListScheduledTasksResponse
@@ -5943,7 +5961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -5996,6 +6014,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegionId", request.regionId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.vSwitchId)) {
+            query.put("VSwitchId", request.vSwitchId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -6015,7 +6037,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -6623,9 +6645,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
@@ -6646,6 +6668,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.defaultCpu)) {
             query.put("DefaultCpu", request.defaultCpu);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.defaultDisk)) {
+            query.put("DefaultDisk", request.defaultDisk);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.defaultMemory)) {
@@ -6695,9 +6721,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
@@ -7795,17 +7821,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the metadata of a data source.</p>
+     * <p>Updates datasource metadata.</p>
      * 
-     * @param request UpdateContextDatabaseSyncConnectionRequest
+     * @param tmpReq UpdateContextDatabaseSyncConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateContextDatabaseSyncConnectionResponse
      */
-    public UpdateContextDatabaseSyncConnectionResponse updateContextDatabaseSyncConnectionWithOptions(UpdateContextDatabaseSyncConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public UpdateContextDatabaseSyncConnectionResponse updateContextDatabaseSyncConnectionWithOptions(UpdateContextDatabaseSyncConnectionRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateContextDatabaseSyncConnectionShrinkRequest request = new UpdateContextDatabaseSyncConnectionShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.egressAllowlist)) {
+            request.egressAllowlistShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.egressAllowlist, "EgressAllowlist", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
@@ -7817,6 +7849,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
             query.put("DisplayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.egressAllowlistShrink)) {
+            query.put("EgressAllowlist", request.egressAllowlistShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
@@ -7842,10 +7878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the metadata of a data source.</p>
+     * <p>Updates datasource metadata.</p>
      * 
      * @param request UpdateContextDatabaseSyncConnectionRequest
      * @return UpdateContextDatabaseSyncConnectionResponse

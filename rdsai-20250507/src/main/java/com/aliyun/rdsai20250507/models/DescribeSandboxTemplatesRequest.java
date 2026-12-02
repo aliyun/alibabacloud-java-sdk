@@ -24,7 +24,7 @@ public class DescribeSandboxTemplatesRequest extends TeaModel {
      * <p>The backup parameter. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>5</p>
      */
     @NameInMap("MaxResults")
     public Integer maxResults;

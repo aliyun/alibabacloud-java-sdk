@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStandAloneReportsRequest extends TeaModel {
     /**
-     * <p>The end time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the end time.</p>
+     * <p>The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-01-19T02:20:20Z</p>
@@ -31,11 +31,17 @@ public class GetStandAloneReportsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Long pageSize;
 
+    /**
+     * <p>The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type. If not specified, no filtering by report type is applied.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mysql</p>
+     */
     @NameInMap("ReportType")
     public String reportType;
 
     /**
-     * <p>The start time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the start time.</p>
+     * <p>The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-03-11T02:09:00Z</p>

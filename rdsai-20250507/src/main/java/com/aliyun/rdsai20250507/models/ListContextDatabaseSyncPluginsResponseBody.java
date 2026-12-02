@@ -146,7 +146,7 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The plugin type. This operation returns only plugins of the source type.</p>
+         * <p>The plugin type. This operation returns only source plugins.</p>
          * 
          * <strong>example:</strong>
          * <p>source</p>
@@ -155,13 +155,25 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
         public String kind;
 
         /**
-         * <p>The datasource config template (JSON character string, structure varies depending on the plugin).</p>
+         * <p>The datasource config template. It is a JSON string and its structure varies depending on the plugin.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;hint&quot;:&quot;Select import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / document scope&quot;}]}</p>
+         * <p>{&quot;hint&quot;:&quot;Select the import scope&quot;,&quot;fields&quot;:[{&quot;key&quot;:&quot;folderIds&quot;,&quot;type&quot;:&quot;string-list&quot;,&quot;label&quot;:&quot;Folder / Document scope&quot;}]}</p>
          */
         @NameInMap("SourceConfig")
         public String sourceConfig;
+
+        /**
+         * <p>Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.</p>
+         */
+        @NameInMap("UserEgressAllowlist")
+        public Boolean userEgressAllowlist;
+
+        /**
+         * <p>Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.</p>
+         */
+        @NameInMap("UserSourceDomain")
+        public Boolean userSourceDomain;
 
         /**
          * <p>The version.</p>
@@ -223,6 +235,22 @@ public class ListContextDatabaseSyncPluginsResponseBody extends TeaModel {
         }
         public String getSourceConfig() {
             return this.sourceConfig;
+        }
+
+        public ListContextDatabaseSyncPluginsResponseBodyData setUserEgressAllowlist(Boolean userEgressAllowlist) {
+            this.userEgressAllowlist = userEgressAllowlist;
+            return this;
+        }
+        public Boolean getUserEgressAllowlist() {
+            return this.userEgressAllowlist;
+        }
+
+        public ListContextDatabaseSyncPluginsResponseBodyData setUserSourceDomain(Boolean userSourceDomain) {
+            this.userSourceDomain = userSourceDomain;
+            return this;
+        }
+        public Boolean getUserSourceDomain() {
+            return this.userSourceDomain;
         }
 
         public ListContextDatabaseSyncPluginsResponseBodyData setVersion(String version) {

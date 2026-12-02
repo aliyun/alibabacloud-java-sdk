@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyAppInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>A reserved parameter.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Reserved parameter</p>
@@ -14,7 +14,7 @@ public class ModifyAppInstanceShrinkRequest extends TeaModel {
     public String branchName;
 
     /**
-     * <p>The client token used to ensure idempotence.</p>
+     * <p>The idempotency parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -57,7 +57,7 @@ public class ModifyAppInstanceShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>A reserved parameter.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Reserved parameter</p>
@@ -73,6 +73,15 @@ public class ModifyAppInstanceShrinkRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The reserved parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Reserved parameter</p>
+     */
+    @NameInMap("VSwitchId")
+    public String vSwitchId;
 
     public static ModifyAppInstanceShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyAppInstanceShrinkRequest self = new ModifyAppInstanceShrinkRequest();
@@ -141,6 +150,14 @@ public class ModifyAppInstanceShrinkRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public ModifyAppInstanceShrinkRequest setVSwitchId(String vSwitchId) {
+        this.vSwitchId = vSwitchId;
+        return this;
+    }
+    public String getVSwitchId() {
+        return this.vSwitchId;
     }
 
 }

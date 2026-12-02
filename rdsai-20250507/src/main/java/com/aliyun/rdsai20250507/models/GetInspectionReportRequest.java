@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInspectionReportRequest extends TeaModel {
     /**
-     * <p>The instance ID. If this parameter is not specified, the entire report is returned. If this parameter is specified, only the content for the specified instance is returned.</p>
+     * <p>The ID of the inspected instance. If this parameter is not specified, the entire report is returned. If this parameter is specified, only the content for this instance is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-2zep6e5u6l2yu****</p>
@@ -13,6 +13,12 @@ public class GetInspectionReportRequest extends TeaModel {
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>The report type. A value of mysql indicates the standard inspection compatibility type, and a value of rds_custom_report indicates the extended report type. This parameter is used to select the report query path.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mysql</p>
+     */
     @NameInMap("ReportType")
     public String reportType;
 
