@@ -67,7 +67,7 @@ public class WebFetchResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -96,12 +96,12 @@ public class WebFetchResponseBody extends TeaModel {
     /**
      * <p>The URL classification result. Valid values:</p>
      * <ul>
-     * <li><strong>static_html</strong>: A static HTML page.</li>
-     * <li><strong>dynamic_js</strong>: A single-page application (SPA) page that requires JavaScript rendering.</li>
-     * <li><strong>audio</strong>: An audio file.</li>
-     * <li><strong>video</strong>: A video file.</li>
-     * <li><strong>document</strong>: A document file (PDF, Word, PPT, or Excel).</li>
-     * <li><strong>unknown</strong>: Unrecognizable.</li>
+     * <li><strong>static_html</strong>: Static HTML pages.</li>
+     * <li><strong>dynamic_js</strong>: Single-page application (SPA) pages that require JavaScript rendering.</li>
+     * <li><strong>audio</strong>: Audio files.</li>
+     * <li><strong>video</strong>: Video files.</li>
+     * <li><strong>document</strong>: Document files, such as PDF, Word, PPT, and Excel.</li>
+     * <li><strong>unknown</strong>: Unrecognized.</li>
      * </ul>
      * 
      * <strong>example:</strong>

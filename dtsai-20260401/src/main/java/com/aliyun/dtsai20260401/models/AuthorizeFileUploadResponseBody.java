@@ -13,6 +13,9 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     @NameInMap("AccessKeyId")
     public String accessKeyId;
 
+    /**
+     * <p>The list of OSS PostObject direct upload authorizations returned in batch.</p>
+     */
     @NameInMap("Authorizations")
     public java.util.List<AuthorizeFileUploadResponseBodyAuthorizations> authorizations;
 
@@ -26,7 +29,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     public String bucket;
 
     /**
-     * <p>The Base64-encoded PostObject policy, which includes the ObjectKey and file size limits.</p>
+     * <p>The Base64-encoded PostObject policy, which includes the object key and file size limit.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJleHBpcmF0aW9uIjo...</p>
@@ -61,11 +64,17 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
+    /**
+     * <p>The expiration time of the OSS PostObject direct upload authorization.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("ExpireTime")
     public Long expireTime;
 
     /**
-     * <p>The business-level HTTP status code.</p>
+     * <p>The business semantic status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -92,7 +101,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Security Token Service (STS) temporary security token.</p>
+     * <p>The temporary Security Token Service (STS) token.</p>
      * 
      * <strong>example:</strong>
      * <p>CAISxxx</p>
@@ -110,7 +119,7 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     public String signature;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -236,12 +245,30 @@ public class AuthorizeFileUploadResponseBody extends TeaModel {
     }
 
     public static class AuthorizeFileUploadResponseBodyAuthorizations extends TeaModel {
+        /**
+         * <p>The Base64-encoded PostObject policy, which includes the object key and file size limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJleHBpcmF0aW9uIjo...</p>
+         */
         @NameInMap("EncodedPolicy")
         public String encodedPolicy;
 
+        /**
+         * <p>The object key that must be used as-is for the upload.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0a1b_123456_0123456789abcdef0123456789abcdef</p>
+         */
         @NameInMap("ObjectKey")
         public String objectKey;
 
+        /**
+         * <p>The policy signature.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>masked-signature</p>
+         */
         @NameInMap("Signature")
         public String signature;
 

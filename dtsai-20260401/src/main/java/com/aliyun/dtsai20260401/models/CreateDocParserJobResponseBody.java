@@ -32,7 +32,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The document parsing task ID.</p>
+     * <p>The ID of the document parsing task.</p>
      * 
      * <strong>example:</strong>
      * <p>job_abc123</p>
@@ -51,30 +51,42 @@ public class CreateDocParserJobResponseBody extends TeaModel {
 
     /**
      * <p>The result data.</p>
+     * 
+     * <strong>example:</strong>
+     * <h1>Document Title</h1>
      */
     @NameInMap("Result")
     public String result;
 
     /**
      * <p>The result type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>content</p>
      */
     @NameInMap("ResultType")
     public String resultType;
 
     /**
-     * <p>The result URL.</p>
+     * <p>The URL of the result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&OSSAccessKeyId=****&Signature=">http://shuanglu-prod.oss-cn-shanghai-finance-1-pub.aliyuncs.com/idrs/24/local/remoteresult?Expires=1764472809&amp;OSSAccessKeyId=****&amp;Signature=</a>****</p>
      */
     @NameInMap("ResultUrl")
     public String resultUrl;
 
     /**
      * <p>The status information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>running</p>
      */
     @NameInMap("Status")
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

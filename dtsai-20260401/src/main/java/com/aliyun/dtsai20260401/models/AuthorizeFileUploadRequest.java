@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AuthorizeFileUploadRequest extends TeaModel {
     /**
-     * <p>The Agent or client source that initiates the call, such as codex, cursor, or openapi. Maximum length: 32 characters. Used only for statistics and does not participate in authentication, throttling, quota, or billing.</p>
+     * <p>The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quotas, or billing.</p>
      * 
      * <strong>example:</strong>
      * <p>codex</p>
@@ -13,6 +13,12 @@ public class AuthorizeFileUploadRequest extends TeaModel {
     @NameInMap("AgentName")
     public String agentName;
 
+    /**
+     * <p>The number of OSS PostObject direct upload authorizations returned in the current request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("BatchSize")
     public String batchSize;
 

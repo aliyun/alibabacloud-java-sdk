@@ -14,10 +14,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "DtsAI";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("cn-beijing", "dtsai.cn-beijing.aliyuncs.com")
-        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dtsai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -136,7 +136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</p>
+     * <p>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</p>
      * 
      * @param request AuthorizeFileUploadRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -180,7 +180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uploads a file directly to the Bucket/ObjectKey specified in the response, and then uses the object URL as OssFileUrl to create a parsing task.</p>
+     * <p>Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.</p>
      * 
      * @param request AuthorizeFileUploadRequest
      * @return AuthorizeFileUploadResponse
@@ -193,19 +193,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: The service is free of charge during the public preview period.</li>
+     * <li>Region: Only the China (Beijing) region is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
      * </ul>
      * 
      * <b>summary</b> : 
      * <p>Creates a document parsing task.</p>
      * 
-     * @param request CreateDocParserJobRequest
+     * @param tmpReq CreateDocParserJobRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateDocParserJobResponse
      */
-    public CreateDocParserJobResponse createDocParserJobWithOptions(CreateDocParserJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateDocParserJobResponse createDocParserJobWithOptions(CreateDocParserJobRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateDocParserJobShrinkRequest request = new CreateDocParserJobShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.agentName)) {
             query.put("AgentName", request.agentName);
@@ -225,6 +231,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.chunkSummary)) {
             query.put("ChunkSummary", request.chunkSummary);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.documentStructure)) {
+            query.put("DocumentStructure", request.documentStructure);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fileFormat)) {
@@ -291,6 +301,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegionId", request.regionId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.reservedShrink)) {
+            query.put("Reserved", request.reservedShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.responseMode)) {
             query.put("ResponseMode", request.responseMode);
         }
@@ -323,8 +337,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: The service is free of charge during the public preview period.</li>
+     * <li>Region: Only the China (Beijing) region is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -410,7 +424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -418,7 +432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             createDocParserJobReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -429,9 +443,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: Free of charge during the public preview period.</li>
-     * <li>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</li>
+     * <li>Region: Only the China (Beijing) region is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
+     * <li>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -480,9 +494,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: Free of charge during the public preview period.</li>
-     * <li>Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.</li>
+     * <li>Region: Only the China (Beijing) region is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
+     * <li>Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -500,7 +514,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: The service is free of charge during the public preview period.</li>
+     * <li>Billing: Free of charge during the public preview.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -546,7 +560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Region: Only China (Beijing) is supported.</li>
-     * <li>Fees: The service is free of charge during the public preview period.</li>
+     * <li>Billing: Free of charge during the public preview.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -563,19 +577,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) and Singapore regions are supported.</li>
-     * <li>Fees: Free of charge during the public preview period.</li>
+     * <li>Region: Only China North 2 (Beijing) is supported.</li>
+     * <li>Billing: Free during the public preview. No fees are charged.
+     * General notes:</li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </li>
+     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </li>
+     * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
+     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the content of a web page.</p>
+     * <p>Retrieves web page content.</p>
      * 
-     * @param request WebFetchRequest
+     * @param tmpReq WebFetchRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return WebFetchResponse
      */
-    public WebFetchResponse webFetchWithOptions(WebFetchRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public WebFetchResponse webFetchWithOptions(WebFetchRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        WebFetchShrinkRequest request = new WebFetchShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.agentName)) {
             query.put("AgentName", request.agentName);
@@ -587,6 +613,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reservedShrink)) {
+            query.put("Reserved", request.reservedShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.url)) {
@@ -613,12 +643,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) and Singapore regions are supported.</li>
-     * <li>Fees: Free of charge during the public preview period.</li>
+     * <li>Region: Only China North 2 (Beijing) is supported.</li>
+     * <li>Billing: Free during the public preview. No fees are charged.
+     * General notes:</li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur. </li>
+     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </li>
+     * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
+     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the content of a web page.</p>
+     * <p>Retrieves web page content.</p>
      * 
      * @param request WebFetchRequest
      * @return WebFetchResponse
@@ -631,19 +667,32 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) and Singapore regions are supported.</li>
-     * <li>Fees: Free during the public preview period. No fees are charged.</li>
+     * <li>Region: Only China North 2 (Beijing) is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
+     * <li>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+     * General notes:</li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </li>
+     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </li>
+     * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
+     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a web search.</p>
+     * <p>Searches the web.</p>
      * 
-     * @param request WebSearchRequest
+     * @param tmpReq WebSearchRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return WebSearchResponse
      */
-    public WebSearchResponse webSearchWithOptions(WebSearchRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public WebSearchResponse webSearchWithOptions(WebSearchRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        WebSearchShrinkRequest request = new WebSearchShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.reserved)) {
+            request.reservedShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.reserved, "Reserved", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.agentName)) {
             query.put("AgentName", request.agentName);
@@ -659,6 +708,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reservedShrink)) {
+            query.put("Reserved", request.reservedShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.urlScopeDomains)) {
@@ -689,12 +742,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Region: Only China (Beijing) and Singapore regions are supported.</li>
-     * <li>Fees: Free during the public preview period. No fees are charged.</li>
+     * <li>Region: Only China North 2 (Beijing) is supported.</li>
+     * <li>Billing: Free to use during the public preview. No fees are charged.</li>
+     * <li>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+     * General notes:</li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </li>
+     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </li>
+     * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
+     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a web search.</p>
+     * <p>Searches the web.</p>
      * 
      * @param request WebSearchRequest
      * @return WebSearchResponse
@@ -702,5 +762,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public WebSearchResponse webSearch(WebSearchRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.webSearchWithOptions(request, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

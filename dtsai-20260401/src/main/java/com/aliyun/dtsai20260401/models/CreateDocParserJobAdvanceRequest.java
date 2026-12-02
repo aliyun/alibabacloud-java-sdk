@@ -6,46 +6,70 @@ import com.aliyun.tea.*;
 public class CreateDocParserJobAdvanceRequest extends TeaModel {
     /**
      * <p>The agent name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>codex</p>
      */
     @NameInMap("AgentName")
     public String agentName;
 
     /**
-     * <p>The language type for speech recognition.</p>
+     * <p>The language hint for Automatic Speech Recognition (ASR). Valid values: auto, zh, and en. Default value: auto. When auto is used, the language field in the result is empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
      */
     @NameInMap("AsrLanguage")
     public String asrLanguage;
 
     /**
-     * <p>The audio clip output.</p>
+     * <p>Specifies whether to output segmented audio clips to OSS. Default value: true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("AudioClipOutput")
     public Boolean audioClipOutput;
 
     /**
-     * <p>The audio window duration in seconds.</p>
+     * <p>The audio chunk window duration in seconds. This parameter takes effect only for pure audio. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
      */
     @NameInMap("AudioWindowSeconds")
     public Integer audioWindowSeconds;
 
     /**
-     * <p>The chunk summary information.</p>
+     * <p>Specifies whether to generate a one-sentence summary for each segment. Default value: true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("ChunkSummary")
     public Boolean chunkSummary;
+
+    /**
+     * <p>Specifies whether to extract the table of contents and section structure of the document. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("DocumentStructure")
+    public Boolean documentStructure;
 
     /**
      * <p>The format of the input file. Valid values:</p>
      * <ul>
      * <li><p><strong>pdf</strong>: PDF file.</p>
      * </li>
-     * <li><p><strong>docx</strong>: Word file in docx format.</p>
+     * <li><p><strong>docx</strong>: Word document (DOCX format).</p>
      * </li>
-     * <li><p><strong>doc</strong>: Word file in doc format.</p>
+     * <li><p><strong>doc</strong>: Word document (DOC format).</p>
      * </li>
-     * <li><p><strong>pptx</strong>: PPT file in pptx format.</p>
+     * <li><p><strong>pptx</strong>: PowerPoint presentation (PPTX format).</p>
      * </li>
-     * <li><p><strong>ppt</strong>: PPT file in ppt format.</p>
+     * <li><p><strong>ppt</strong>: PowerPoint presentation (PPT format).</p>
      * </li>
      * <li><p><strong>txt</strong>: Plain text file.</p>
      * </li>
@@ -67,7 +91,7 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     public String fileFormat;
 
     /**
-     * <p>The file name, which must include the file name extension.</p>
+     * <p>The name of the file. The name must include the file name extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,11 +103,11 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     /**
      * <p>The HTTP or HTTPS URL of the file to be parsed.</p>
      * <blockquote>
-     * <p>SDKs for various programming languages additionally provide a <code>CreateDocParserJobAdvance</code> method that supports passing a local file stream directly (such as Java InputStream), without the need to upload the file to OSS and construct a FileUrl in advance. When using the Advance method, replace the <code>FileUrl</code> parameter (URL string) with the <code>FileUrlObject</code> parameter (file stream). All other request parameters remain unchanged. The SDK automatically performs the following operations:</p>
+     * <p>SDKs in various languages also provide the <code>CreateDocParserJobAdvance</code> method, which allows you to directly pass a local file stream (such as InputStream in Java) without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, use the <code>FileUrlObject</code> parameter (file stream) instead of the <code>FileUrl</code> parameter (URL string), and keep other request parameters unchanged. The SDK automatically performs the following operations:</p>
      * <ol>
      * <li>Obtains temporary OSS upload credentials.</li>
      * <li>Uploads the file stream directly to OSS.</li>
-     * <li>Calls the CreateDocParserJob operation using the generated OSS URL.</li>
+     * <li>Calls the CreateDocParserJob operation by using the generated OSS URL.</li>
      * </ol>
      * </blockquote>
      * 
@@ -94,61 +118,91 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     public java.io.InputStream fileUrlObject;
 
     /**
-     * <p>The frame output result.</p>
+     * <p>Specifies whether to output the original images of keyframes to OSS. This parameter takes effect only for videos. Default value: true. The media references in the result are oss:// protocol addresses, and the caller must have OSS permissions to read them.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("FrameOutput")
     public Boolean frameOutput;
 
     /**
-     * <p>The global summary information.</p>
+     * <p>Specifies whether to generate a global summary for the entire media. Default value: true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("GlobalSummary")
     public Boolean globalSummary;
 
     /**
-     * <p>The image processing format.</p>
+     * <p>The image hosting mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. In oss mode, image links are returned in the body text.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ignore</p>
      */
     @NameInMap("ImageMode")
     public String imageMode;
 
     /**
-     * <p>The image understanding and analysis setting.</p>
+     * <p>Specifies whether to generate image understanding text. Valid values: full and none. Default value: full.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>full</p>
      */
     @NameInMap("ImageUnderstanding")
     public String imageUnderstanding;
 
     /**
-     * <p>The media chunk interval in seconds.</p>
+     * <p>The media chunk interval in seconds. This parameter takes effect only for videos. It specifies the duration of each segment in seconds when the interval strategy is used. Valid values: 5 to 600.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
      */
     @NameInMap("MediaChunkIntervalSeconds")
     public Integer mediaChunkIntervalSeconds;
 
     /**
-     * <p>The media chunk strategy.</p>
+     * <p>The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene. In scene mode, the video is chunked by scene. In interval mode, the video is chunked at fixed intervals.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>scene</p>
      */
     @NameInMap("MediaChunkStrategy")
     public String mediaChunkStrategy;
 
     /**
-     * <p>The number of media frames per minute.</p>
+     * <p>The number of frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
      */
     @NameInMap("MediaFramesPerMinute")
     public Double mediaFramesPerMinute;
 
     /**
-     * <p>The maximum frame budget for media.</p>
+     * <p>The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit cannot be greater than the upper limit.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
      */
     @NameInMap("MediaMaxFrameBudget")
     public Integer mediaMaxFrameBudget;
 
     /**
-     * <p>The minimum frame budget for media.</p>
+     * <p>The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit cannot be greater than the upper limit.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
      */
     @NameInMap("MediaMinFrameBudget")
     public Integer mediaMinFrameBudget;
 
     /**
      * <p>The OSS file URL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://pop-file-upload-cn-beijing.oss-cn-beijing.aliyuncs.com/121852226">https://pop-file-upload-cn-beijing.oss-cn-beijing.aliyuncs.com/121852226</a>****</p>
      */
     @NameInMap("OssFileUrl")
     public String ossFileUrl;
@@ -167,7 +221,10 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     public String outputFormat;
 
     /**
-     * <p>The parsing scene.</p>
+     * <p>The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. In formula_ocr mode, full-page OCR is performed, and formulas are output in LaTeX format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>formula_ocr</p>
      */
     @NameInMap("ParseScene")
     public String parseScene;
@@ -183,19 +240,37 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The response mode.</p>
+     * <p>Reserved for system use. You do not need to specify this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
+     */
+    @NameInMap("Reserved")
+    public java.util.Map<String, ?> reserved;
+
+    /**
+     * <p>The response mode. Valid values: async and sync. Default value: async. In async mode, only the JobId is returned, and the caller must poll for the result. In sync mode, the parsing result is returned synchronously within the same request. For more information, see the response description below.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sync</p>
      */
     @NameInMap("ResponseMode")
     public String responseMode;
 
     /**
-     * <p>The result type.</p>
+     * <p>The result return method. Valid values: content and url. Default value: content. In content mode, the Markdown body text is returned. In url mode, a temporary OSS download URL is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>content</p>
      */
     @NameInMap("ResultType")
     public String resultType;
 
     /**
-     * <p>The table processing format.</p>
+     * <p>The table format. Valid values: html and markdown. Default value: markdown.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>html</p>
      */
     @NameInMap("TableFormat")
     public String tableFormat;
@@ -243,6 +318,14 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     }
     public Boolean getChunkSummary() {
         return this.chunkSummary;
+    }
+
+    public CreateDocParserJobAdvanceRequest setDocumentStructure(Boolean documentStructure) {
+        this.documentStructure = documentStructure;
+        return this;
+    }
+    public Boolean getDocumentStructure() {
+        return this.documentStructure;
     }
 
     public CreateDocParserJobAdvanceRequest setFileFormat(String fileFormat) {
@@ -371,6 +454,14 @@ public class CreateDocParserJobAdvanceRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public CreateDocParserJobAdvanceRequest setReserved(java.util.Map<String, ?> reserved) {
+        this.reserved = reserved;
+        return this;
+    }
+    public java.util.Map<String, ?> getReserved() {
+        return this.reserved;
     }
 
     public CreateDocParserJobAdvanceRequest setResponseMode(String responseMode) {

@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeDocParserJobStatusRequest extends TeaModel {
     /**
-     * <p>The agent name.</p>
+     * <p>The name of the agent.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>codex</p>
      */
     @NameInMap("AgentName")
     public String agentName;
 
     /**
-     * <p>The ID of the document parsing task. You can obtain this ID by calling CreateDocParserJob.</p>
+     * <p>The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class WebFetchRequest extends TeaModel {
     /**
-     * <p>The agent name.</p>
+     * <p>The name of the agent.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>codex</p>
      */
     @NameInMap("AgentName")
     public String agentName;
@@ -38,7 +41,16 @@ public class WebFetchRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The URL of the target web page to crawl.</p>
+     * <p>Reserved for system use. You do not need to specify this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
+     */
+    @NameInMap("Reserved")
+    public java.util.Map<String, ?> reserved;
+
+    /**
+     * <p>The URL of the target web page to fetch.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,6 +86,14 @@ public class WebFetchRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public WebFetchRequest setReserved(java.util.Map<String, ?> reserved) {
+        this.reserved = reserved;
+        return this;
+    }
+    public java.util.Map<String, ?> getReserved() {
+        return this.reserved;
     }
 
     public WebFetchRequest setUrl(String url) {

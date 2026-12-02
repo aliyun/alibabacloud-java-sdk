@@ -23,7 +23,7 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The failure reason. This parameter has a value only when Status is failed.</p>
+     * <p>The cause of the failure. This parameter is returned only when Status is set to failed.</p>
      * 
      * <strong>example:</strong>
      * <p>Failed Message</p>
@@ -52,17 +52,17 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     /**
      * <p>The task status. Valid values:</p>
      * <ul>
-     * <li><p><strong>init</strong>: Created and being prepared.</p>
+     * <li><p><strong>init</strong>: The task is created and being prepared.</p>
      * </li>
-     * <li><p><strong>pending</strong>: Queued and waiting to be scheduled.</p>
+     * <li><p><strong>pending</strong>: The task is queued and waiting to be scheduled.</p>
      * </li>
-     * <li><p><strong>running</strong>: Being processed and parsed.</p>
+     * <li><p><strong>running</strong>: The task is being processed and parsed.</p>
      * </li>
-     * <li><p><strong>success</strong>: Completed. You can call DescribeDocParserJobResult to obtain the result.</p>
+     * <li><p><strong>success</strong>: The task is completed. You can call the DescribeDocParserJobResult operation to obtain the result.</p>
      * </li>
-     * <li><p><strong>failed</strong>: Failed. The reason is provided in FailureMessage.</p>
+     * <li><p><strong>failed</strong>: The task failed. The cause is provided in the FailureMessage parameter.</p>
      * </li>
-     * <li><p><strong>cancelled</strong>: Cancelled.</p>
+     * <li><p><strong>cancelled</strong>: The task is canceled.</p>
      * </li>
      * </ul>
      * 
@@ -73,7 +73,7 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

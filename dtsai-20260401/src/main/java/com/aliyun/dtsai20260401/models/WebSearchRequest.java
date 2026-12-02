@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class WebSearchRequest extends TeaModel {
     /**
-     * <p>The agent name.</p>
+     * <p>The name of the agent.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>codex</p>
      */
     @NameInMap("AgentName")
     public String agentName;
@@ -40,13 +43,28 @@ public class WebSearchRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of domain names.</p>
+     * <p>This parameter is reserved and does not need to be specified.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
+     */
+    @NameInMap("Reserved")
+    public java.util.Map<String, ?> reserved;
+
+    /**
+     * <p>A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>spring.io,docs.spring.io</p>
      */
     @NameInMap("UrlScopeDomains")
     public String urlScopeDomains;
 
     /**
-     * <p>The URL scope mode.</p>
+     * <p>The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>allowOnly</p>
      */
     @NameInMap("UrlScopeMode")
     public String urlScopeMode;
@@ -86,6 +104,14 @@ public class WebSearchRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public WebSearchRequest setReserved(java.util.Map<String, ?> reserved) {
+        this.reserved = reserved;
+        return this;
+    }
+    public java.util.Map<String, ?> getReserved() {
+        return this.reserved;
     }
 
     public WebSearchRequest setUrlScopeDomains(String urlScopeDomains) {
