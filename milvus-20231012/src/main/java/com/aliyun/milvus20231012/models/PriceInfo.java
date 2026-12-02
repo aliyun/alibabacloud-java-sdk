@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class PriceInfo extends TeaModel {
     /**
-     * <p>The pricing currency.</p>
+     * <p>The currency of the price.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CNY</p>
      */
     @NameInMap("currency")
     public String currency;
 
     /**
      * <p>The discount amount.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20.0000</p>
      */
     @NameInMap("discountAmount")
     public String discountAmount;
@@ -24,6 +30,9 @@ public class PriceInfo extends TeaModel {
 
     /**
      * <p>The original amount.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100.0000</p>
      */
     @NameInMap("originalAmount")
     public String originalAmount;
@@ -42,12 +51,18 @@ public class PriceInfo extends TeaModel {
 
     /**
      * <p>The tax amount.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0.0000</p>
      */
     @NameInMap("taxAmount")
     public String taxAmount;
 
     /**
      * <p>The final transaction amount.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>80.0000</p>
      */
     @NameInMap("tradeAmount")
     public String tradeAmount;
@@ -124,12 +139,18 @@ public class PriceInfo extends TeaModel {
     public static class PriceInfoPriceModules extends TeaModel {
         /**
          * <p>The original amount of the module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100.0000</p>
          */
         @NameInMap("originalAmount")
         public String originalAmount;
 
         /**
          * <p>The type of the pricing module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>worker</p>
          */
         @NameInMap("type")
         public String type;
@@ -159,19 +180,28 @@ public class PriceInfo extends TeaModel {
 
     public static class PriceInfoRules extends TeaModel {
         /**
-         * <p>The discount amount of the rule.</p>
+         * <p>The discount amount for the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20.0000</p>
          */
         @NameInMap("amount")
         public String amount;
 
         /**
          * <p>The name of the discount rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample discount rule</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
          * <p>The ID of the discount rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100001</p>
          */
         @NameInMap("ruleId")
         public String ruleId;

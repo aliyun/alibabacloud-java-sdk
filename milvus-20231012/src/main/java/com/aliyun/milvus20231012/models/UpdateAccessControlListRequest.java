@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAccessControlListRequest extends TeaModel {
     /**
-     * <p>The public access control ID.</p>
+     * <p>The public network access control ID.</p>
      * 
      * <strong>example:</strong>
      * <p>acl-123xxx</p>
@@ -15,9 +15,6 @@ public class UpdateAccessControlListRequest extends TeaModel {
 
     /**
      * <p>The CIDR block.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><code>192.168.**.**</code>/24,<code>172.1.**.**</code>/16</p>
      */
     @NameInMap("Cidr")
     public String cidr;

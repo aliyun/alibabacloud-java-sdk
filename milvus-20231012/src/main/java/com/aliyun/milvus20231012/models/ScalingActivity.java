@@ -6,12 +6,18 @@ import com.aliyun.tea.*;
 public class ScalingActivity extends TeaModel {
     /**
      * <p>The types of components involved in the auto scaling activity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>query</p>
      */
     @NameInMap("componentTypes")
     public String componentTypes;
 
     /**
      * <p>The detailed description of the auto scaling activity, which can be used to identify the cause when the activity fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Confilct with activity: asa-7f3a2c186c474eb7a6bb8432a394a620</p>
      */
     @NameInMap("description")
     public String description;
@@ -24,48 +30,72 @@ public class ScalingActivity extends TeaModel {
 
     /**
      * <p>The ID of the Milvus instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c-xxx</p>
      */
     @NameInMap("instanceId")
     public String instanceId;
 
     /**
      * <p>The type of the elastic scaling policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AUTO</p>
      */
     @NameInMap("policyType")
     public String policyType;
 
     /**
      * <p>The ID of the elastic scaling activity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>asa-7f3a2c186c474eb7a6bb8432a394a620</p>
      */
     @NameInMap("scalingActivityId")
     public String scalingActivityId;
 
     /**
      * <p>The execution status of the auto scaling activity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SUCCESSFUL</p>
      */
     @NameInMap("scalingActivityState")
     public String scalingActivityState;
 
     /**
      * <p>The ID of the elastic scaling policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>asp-7f3a2c186c474eb7a6bb8432a394a620</p>
      */
     @NameInMap("scalingPolicyId")
     public String scalingPolicyId;
 
     /**
      * <p>The details of the elastic scaling rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;ruleId&quot;:&quot;asr-7f3a2c186c474eb7a6bb8432a394a620&quot;,&quot;ruleName&quot;:&quot;rule1&quot;,&quot;timeZone&quot;:&quot;Asia/Shanghai&quot;,&quot;cronStr&quot;:&quot;0 0 8 * * ?&quot;,&quot;startTime&quot;:1794182400000,&quot;endTime&quot;:1794268800000,&quot;adjustInfos&quot;:[{&quot;componentType&quot;:&quot;query&quot;,&quot;targetValue&quot;:2}],&quot;disabled&quot;:false}</p>
      */
     @NameInMap("scalingRuleDetail")
     public String scalingRuleDetail;
 
     /**
      * <p>The ID of the elastic scaling rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>asr-7f3a2c186c474eb7a6bb8432a394a620</p>
      */
     @NameInMap("scalingRuleId")
     public String scalingRuleId;
 
     /**
      * <p>The name of the rule that triggered the auto scaling activity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rule1</p>
      */
     @NameInMap("scalingRuleName")
     public String scalingRuleName;
@@ -78,6 +108,9 @@ public class ScalingActivity extends TeaModel {
 
     /**
      * <p>The time zone used by the elastic scaling rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Asia/Shanghai</p>
      */
     @NameInMap("timeZone")
     public String timeZone;

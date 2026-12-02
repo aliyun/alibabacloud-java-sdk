@@ -12,6 +12,9 @@ public class MigrationSource extends TeaModel {
 
     /**
      * <p>The name of the database to be migrated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test_db</p>
      */
     @NameInMap("database")
     public String database;
@@ -54,24 +57,36 @@ public class MigrationSource extends TeaModel {
     public static class MigrationSourceAuthInfo extends TeaModel {
         /**
          * <p>The authentication type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TOKEN</p>
          */
         @NameInMap("authType")
         public String authType;
 
         /**
          * <p>The password used for authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>YourPassword123</p>
          */
         @NameInMap("password")
         public String password;
 
         /**
          * <p>The token used for authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>root:YourPassword123</p>
          */
         @NameInMap("token")
         public String token;
 
         /**
          * <p>The username used for authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>root</p>
          */
         @NameInMap("username")
         public String username;
@@ -118,12 +133,18 @@ public class MigrationSource extends TeaModel {
     public static class MigrationSourceEndpoint extends TeaModel {
         /**
          * <p>The endpoint of the migration source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c-example-internal.milvus.aliyuncs.com</p>
          */
         @NameInMap("endpoint")
         public String endpoint;
 
         /**
          * <p>The port number of the migration source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>19530</p>
          */
         @NameInMap("port")
         public String port;

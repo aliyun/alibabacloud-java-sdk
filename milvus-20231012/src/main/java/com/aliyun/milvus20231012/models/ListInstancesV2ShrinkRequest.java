@@ -32,7 +32,7 @@ public class ListInstancesV2ShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The maximum number of records to retrieve in a single request.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -41,7 +41,7 @@ public class ListInstancesV2ShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next request (not currently enabled).</p>
+     * <p>The pagination token for the next request. This parameter is currently not enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>

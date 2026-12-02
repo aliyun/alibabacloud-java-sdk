@@ -12,12 +12,18 @@ public class DBVersionDetail extends TeaModel {
 
     /**
      * <p>The status of the database version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>normal</p>
      */
     @NameInMap("status")
     public String status;
 
     /**
      * <p>The database version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2.4</p>
      */
     @NameInMap("version")
     public String version;
@@ -54,24 +60,36 @@ public class DBVersionDetail extends TeaModel {
     public static class DBVersionDetailSpecsComponentSpecs extends TeaModel {
         /**
          * <p>The default number of replicas for the component.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         @NameInMap("defaultReplicas")
         public Integer defaultReplicas;
 
         /**
          * <p>The maximum number of replicas allowed for the component.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
          */
         @NameInMap("maxReplicas")
         public Integer maxReplicas;
 
         /**
          * <p>The minimum number of replicas allowed for the component.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         @NameInMap("minReplicas")
         public Integer minReplicas;
 
         /**
          * <p>The name of the component.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>query</p>
          */
         @NameInMap("name")
         public String name;
@@ -83,13 +101,19 @@ public class DBVersionDetail extends TeaModel {
         public java.util.List<String> specs;
 
         /**
-         * <p>The step size for adjusting the number of replicas for the component.</p>
+         * <p>The step size for adjusting the number of component replicas.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         @NameInMap("step")
         public Integer step;
 
         /**
          * <p>The type of the component.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>perf</p>
          */
         @NameInMap("type")
         public String type;
@@ -184,6 +208,9 @@ public class DBVersionDetail extends TeaModel {
 
         /**
          * <p>The zone deployment mode supported by the specification.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>single</p>
          */
         @NameInMap("zoneMode")
         public String zoneMode;

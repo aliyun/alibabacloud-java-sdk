@@ -13,6 +13,13 @@ public class OpenStructDlfTagDto extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>9007199254740993</p>
+     */
+    @NameInMap("snapshotIdString")
+    public String snapshotIdString;
+
+    /**
+     * <strong>example:</strong>
      * <p>milvus-auto-20260101</p>
      */
     @NameInMap("tagName")
@@ -43,6 +50,14 @@ public class OpenStructDlfTagDto extends TeaModel {
     }
     public Long getSnapshotId() {
         return this.snapshotId;
+    }
+
+    public OpenStructDlfTagDto setSnapshotIdString(String snapshotIdString) {
+        this.snapshotIdString = snapshotIdString;
+        return this;
+    }
+    public String getSnapshotIdString() {
+        return this.snapshotIdString;
     }
 
     public OpenStructDlfTagDto setTagName(String tagName) {

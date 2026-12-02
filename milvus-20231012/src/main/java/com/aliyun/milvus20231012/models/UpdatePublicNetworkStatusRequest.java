@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class UpdatePublicNetworkStatusRequest extends TeaModel {
     /**
      * <p>The CIDR block.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><code>192.168.**.**</code>/24,<code>172.1.**.**</code>/16</p>
      */
     @NameInMap("Cidr")
     public String cidr;

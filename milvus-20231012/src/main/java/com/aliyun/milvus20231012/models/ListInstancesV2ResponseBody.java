@@ -20,7 +20,7 @@ public class ListInstancesV2ResponseBody extends TeaModel {
     public java.util.List<InstanceDetail> instances;
 
     /**
-     * <p>The maximum number of records to retrieve in a single request.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class ListInstancesV2ResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token (not currently enabled).</p>
+     * <p>The pagination token. This parameter is currently not enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -38,7 +38,7 @@ public class ListInstancesV2ResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -47,7 +47,7 @@ public class ListInstancesV2ResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>

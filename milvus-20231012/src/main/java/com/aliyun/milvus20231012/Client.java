@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "milvus";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("milvus", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group of a resource.</p>
+     * <p>Transfers a resource to another resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param headers map
@@ -78,7 +81,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group of a resource.</p>
+     * <p>Transfers a resource to another resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -91,7 +94,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an ACL group.</p>
+     * <p>Creates an access control list (ACL) group.</p>
      * 
      * @param request CreateAclGroupRequest
      * @param headers map
@@ -137,7 +140,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an ACL group.</p>
+     * <p>Creates an access control list (ACL) group.</p>
      * 
      * @param request CreateAclGroupRequest
      * @return CreateAclGroupResponse
@@ -150,7 +153,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates the service role required by Milvus to access other cloud products.</p>
+     * <p>Creates the service role required for Milvus to access other Alibaba Cloud services.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -176,7 +179,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates the service role required by Milvus to access other cloud products.</p>
+     * <p>Creates the service role required for Milvus to access other Alibaba Cloud services.</p>
      * @return CreateDefaultRoleResponse
      */
     public CreateDefaultRoleResponse createDefaultRole() throws Exception {
@@ -197,6 +200,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateInstanceResponse createInstanceWithOptions(CreateInstanceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
         }
@@ -395,7 +402,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get the public IP address whitelist of a Milvus instance.</p>
+     * <p>Retrieves the public network access IP whitelist for a Milvus instance.</p>
      * 
      * @param request DescribeAccessControlListRequest
      * @param headers map
@@ -429,7 +436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get the public IP address whitelist of a Milvus instance.</p>
+     * <p>Retrieves the public network access IP whitelist for a Milvus instance.</p>
      * 
      * @param request DescribeAccessControlListRequest
      * @return DescribeAccessControlListResponse
@@ -638,7 +645,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of Milvus instances under the current account.</p>
+     * <p>Queries the Milvus instances under the current account.</p>
      * 
      * @param tmpReq ListInstancesRequest
      * @param headers map
@@ -682,6 +689,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Tag", request.tagShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.dbVersion)) {
+            query.put("dbVersion", request.dbVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.excludeDbVersion)) {
+            query.put("excludeDbVersion", request.excludeDbVersion);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers),
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
@@ -702,7 +717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of Milvus instances under the current account.</p>
+     * <p>Queries the Milvus instances under the current account.</p>
      * 
      * @param request ListInstancesRequest
      * @return ListInstancesResponse
@@ -715,7 +730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for clusters by cluster ID or name.</p>
+     * <p>Queries clusters by cluster ID or name.</p>
      * 
      * @param tmpReq ListInstancesV2Request
      * @param headers map
@@ -787,7 +802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for clusters by cluster ID or name.</p>
+     * <p>Queries clusters by cluster ID or name.</p>
      * 
      * @param request ListInstancesV2Request
      * @return ListInstancesV2Response
@@ -867,7 +882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Tags specified resources.</p>
      * 
      * @param request TagResourcesRequest
      * @param headers map
@@ -913,7 +928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Tags specified resources.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -926,7 +941,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Remove resource tags.</p>
+     * <p>Deletes tags.</p>
      * 
      * @param tmpReq UnTagResourcesRequest
      * @param headers map
@@ -986,7 +1001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Remove resource tags.</p>
+     * <p>Deletes tags.</p>
      * 
      * @param request UnTagResourcesRequest
      * @return UnTagResourcesResponse
@@ -999,7 +1014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the IP address whitelist for public access to a Milvus instance.</p>
+     * <p>Configures the IP address whitelist for public network access to Milvus.</p>
      * 
      * @param request UpdateAccessControlListRequest
      * @param headers map
@@ -1041,7 +1056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the IP address whitelist for public access to a Milvus instance.</p>
+     * <p>Configures the IP address whitelist for public network access to Milvus.</p>
      * 
      * @param request UpdateAccessControlListRequest
      * @return UpdateAccessControlListResponse
@@ -1054,7 +1069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the CIDR blocks in a specified allow list group.</p>
+     * <p>Modifies the whitelist in a group.</p>
      * 
      * @param request UpdateAclGroupCidrsRequest
      * @param headers map
@@ -1096,7 +1111,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the CIDR blocks in a specified allow list group.</p>
+     * <p>Modifies the whitelist in a group.</p>
      * 
      * @param request UpdateAclGroupCidrsRequest
      * @return UpdateAclGroupCidrsResponse
@@ -1190,7 +1205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the name of an instance.</p>
+     * <p>Modifies the name of an instance.</p>
      * 
      * @param request UpdateInstanceNameRequest
      * @param headers map
@@ -1228,7 +1243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the name of an instance.</p>
+     * <p>Modifies the name of an instance.</p>
      * 
      * @param request UpdateInstanceNameRequest
      * @return UpdateInstanceNameResponse

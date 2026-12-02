@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UnTagResourcesShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the resources. This parameter takes effect only when the TagKey parameter is left empty. Valid values: true, false, True, and False. Default: false.</p>
+     * <p>Specifies whether to delete all tags. This parameter takes effect only when the tags parameter is empty. Valid values: true, false, True, and False. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -24,7 +24,7 @@ public class UnTagResourcesShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource IDs. A maximum of 50 resource IDs are supported.</p>
+     * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ResourceId")
@@ -41,7 +41,7 @@ public class UnTagResourcesShrinkRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys to remove. A maximum of 20 tag keys are supported.</p>
+     * <p>The tag keys. You can specify up to 20 tag keys.</p>
      */
     @NameInMap("TagKey")
     public String tagKeyShrink;

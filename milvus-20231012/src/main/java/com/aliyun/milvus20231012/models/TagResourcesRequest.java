@@ -32,7 +32,7 @@ public class TagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tags to add to the resources. You can add up to 20 tags.</p>
+     * <p>The list of tags to add. You can specify up to 20 tags.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Tag")

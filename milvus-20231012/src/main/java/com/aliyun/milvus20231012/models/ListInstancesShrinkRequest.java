@@ -32,7 +32,7 @@ public class ListInstancesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -63,6 +63,24 @@ public class ListInstancesShrinkRequest extends TeaModel {
      */
     @NameInMap("Tag")
     public String tagShrink;
+
+    /**
+     * <p>The Milvus version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.0</p>
+     */
+    @NameInMap("dbVersion")
+    public String dbVersion;
+
+    /**
+     * <p>The Milvus versions to exclude.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.0</p>
+     */
+    @NameInMap("excludeDbVersion")
+    public String excludeDbVersion;
 
     public static ListInstancesShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         ListInstancesShrinkRequest self = new ListInstancesShrinkRequest();
@@ -123,6 +141,22 @@ public class ListInstancesShrinkRequest extends TeaModel {
     }
     public String getTagShrink() {
         return this.tagShrink;
+    }
+
+    public ListInstancesShrinkRequest setDbVersion(String dbVersion) {
+        this.dbVersion = dbVersion;
+        return this;
+    }
+    public String getDbVersion() {
+        return this.dbVersion;
+    }
+
+    public ListInstancesShrinkRequest setExcludeDbVersion(String excludeDbVersion) {
+        this.excludeDbVersion = excludeDbVersion;
+        return this;
+    }
+    public String getExcludeDbVersion() {
+        return this.excludeDbVersion;
     }
 
 }

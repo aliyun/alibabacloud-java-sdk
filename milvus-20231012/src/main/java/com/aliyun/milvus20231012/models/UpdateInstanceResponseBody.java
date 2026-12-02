@@ -24,6 +24,9 @@ public class UpdateInstanceResponseBody extends TeaModel {
 
     /**
      * <p>The order ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2001234567890123</p>
      */
     @NameInMap("orderId")
     public String orderId;

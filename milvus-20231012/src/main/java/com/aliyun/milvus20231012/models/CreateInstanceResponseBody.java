@@ -71,7 +71,7 @@ public class CreateInstanceResponseBody extends TeaModel {
          * <p>The order ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>270000000000001</p>
          */
         @NameInMap("orderId")
         public String orderId;

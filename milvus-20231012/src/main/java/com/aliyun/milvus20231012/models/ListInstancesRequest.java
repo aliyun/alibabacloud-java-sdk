@@ -32,7 +32,7 @@ public class ListInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -63,6 +63,24 @@ public class ListInstancesRequest extends TeaModel {
      */
     @NameInMap("Tag")
     public java.util.List<ListInstancesRequestTag> tag;
+
+    /**
+     * <p>The Milvus version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.0</p>
+     */
+    @NameInMap("dbVersion")
+    public String dbVersion;
+
+    /**
+     * <p>The Milvus versions to exclude.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.0</p>
+     */
+    @NameInMap("excludeDbVersion")
+    public String excludeDbVersion;
 
     public static ListInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListInstancesRequest self = new ListInstancesRequest();
@@ -123,6 +141,22 @@ public class ListInstancesRequest extends TeaModel {
     }
     public java.util.List<ListInstancesRequestTag> getTag() {
         return this.tag;
+    }
+
+    public ListInstancesRequest setDbVersion(String dbVersion) {
+        this.dbVersion = dbVersion;
+        return this;
+    }
+    public String getDbVersion() {
+        return this.dbVersion;
+    }
+
+    public ListInstancesRequest setExcludeDbVersion(String excludeDbVersion) {
+        this.excludeDbVersion = excludeDbVersion;
+        return this;
+    }
+    public String getExcludeDbVersion() {
+        return this.excludeDbVersion;
     }
 
     public static class ListInstancesRequestTag extends TeaModel {

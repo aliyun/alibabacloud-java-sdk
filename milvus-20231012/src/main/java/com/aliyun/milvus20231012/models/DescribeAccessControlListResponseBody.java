@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAccessControlListResponseBody extends TeaModel {
     /**
-     * <p>The detailed information about the failed permission verification.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;SubUser&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;milvus:xxxx&quot; }</p>
@@ -14,7 +14,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DescribeAccessControlListResponseBodyData data;
@@ -29,7 +29,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The error code returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>Instance.NotFound</p>
@@ -38,7 +38,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The HTTP request status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ABCD-1234-5678-EFGH</p>
@@ -56,7 +56,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -127,7 +127,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
 
     public static class DescribeAccessControlListResponseBodyData extends TeaModel {
         /**
-         * <p>AclId for public network access control.</p>
+         * <p>The ACL ID for public network access control.</p>
          * 
          * <strong>example:</strong>
          * <p>acl-xxxx</p>
@@ -136,7 +136,7 @@ public class DescribeAccessControlListResponseBody extends TeaModel {
         public String aclId;
 
         /**
-         * <p>The CIDR blocks.</p>
+         * <p>The CIDR block.</p>
          */
         @NameInMap("Cidr")
         public java.util.List<String> cidr;

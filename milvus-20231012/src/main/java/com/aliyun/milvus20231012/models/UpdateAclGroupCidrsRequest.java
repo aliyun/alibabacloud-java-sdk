@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateAclGroupCidrsRequest extends TeaModel {
     /**
-     * <p>The name of the allow list group.</p>
+     * <p>The name of the whitelist group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>acl_demo_001</p>
      */
     @NameInMap("groupName")
     public String groupName;
@@ -20,7 +23,7 @@ public class UpdateAclGroupCidrsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The new CIDR blocks for the allow list group. To specify multiple CIDR blocks, separate them with a comma.</p>
+     * <p>The CIDR blocks.</p>
      * 
      * <strong>example:</strong>
      * <p>140.205.11.0/24,140.205.11.2</p>

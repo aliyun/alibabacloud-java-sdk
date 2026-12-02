@@ -41,6 +41,13 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>9007199254740993</p>
+     */
+    @NameInMap("snapshotIdString")
+    public String snapshotIdString;
+
+    /**
+     * <strong>example:</strong>
      * <p>1711334400000</p>
      */
     @NameInMap("timeMillis")
@@ -96,6 +103,14 @@ public class OpenStructDlfSnapshotDto extends TeaModel {
     }
     public Long getSnapshotId() {
         return this.snapshotId;
+    }
+
+    public OpenStructDlfSnapshotDto setSnapshotIdString(String snapshotIdString) {
+        this.snapshotIdString = snapshotIdString;
+        return this;
+    }
+    public String getSnapshotIdString() {
+        return this.snapshotIdString;
     }
 
     public OpenStructDlfSnapshotDto setTimeMillis(Long timeMillis) {
