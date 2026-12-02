@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendBatchCardSmsRequest extends TeaModel {
     /**
-     * <p>The code of the card SMS template. On the <strong>Card SMS</strong> <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the console, select the code of a card SMS template that has been <strong>approved</strong>.</p>
+     * <p>The code of the card message template. On the <strong>Card Message</strong> <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the console, select a card message template code that has <strong>passed the review</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String cardTemplateCode;
 
     /**
-     * <p>The actual values of the variables in the card SMS template. This parameter is required when the card SMS template specified by <strong>CardTemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the variables in the card message template. This parameter is required when the <strong>CardTemplateCode</strong> card message template contains variables.</p>
      * <blockquote>
-     * <p>If the JSON contains line breaks, handle them based on the standard JSON protocol.</p>
+     * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,8 +27,8 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String cardTemplateParamJson;
 
     /**
-     * <p>The code of the digital SMS template used for fallback. This parameter is required when <strong>FallbackType</strong> is set to <strong>DIGITALSMS</strong> (fallback to digital SMS).</p>
-     * <p>You can view the list of digital SMS templates on the <strong>Domestic Digital SMS</strong> <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page in the console.</p>
+     * <p>The code of the fallback digital message template. This parameter is required when <strong>FallbackType</strong> is set to <strong>DIGITALSMS</strong> for fallback to digital messages.</p>
+     * <p>You can view the digital message template list on the <strong>Domestic Digital Message</strong> <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page in the console.</p>
      * <blockquote>
      * <p>The template must be added and approved.</p>
      * </blockquote>
@@ -40,9 +40,9 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String digitalTemplateCode;
 
     /**
-     * <p>The actual values of the variables in the digital SMS template. This parameter is required when the fallback digital SMS template specified by <strong>DigitalTemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the variables in the digital message template. This parameter is required when the <strong>DigitalTemplateCode</strong> fallback digital message template contains variables.</p>
      * <blockquote>
-     * <p>If the JSON contains line breaks, handle them based on the standard JSON protocol.</p>
+     * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,8 +54,8 @@ public class SendBatchCardSmsRequest extends TeaModel {
     /**
      * <p>The fallback type. Valid values:</p>
      * <ul>
-     * <li><strong>SMS</strong>: Phone numbers that do not support card SMS messages fall back to text SMS messages.</li>
-     * <li><strong>DIGITALSMS</strong>: Phone numbers that do not support card SMS messages fall back to digital SMS messages.</li>
+     * <li><strong>SMS</strong>: Falls back to text messages for phone numbers that do not support card messages.</li>
+     * <li><strong>DIGITALSMS</strong>: Falls back to digital messages for phone numbers that do not support card messages.</li>
      * <li><strong>NONE</strong>: No fallback is required.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -76,7 +76,7 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String outId;
 
     /**
-     * <p>The mobile phone numbers that receive the SMS messages.</p>
+     * <p>The phone numbers to receive the messages.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -86,22 +86,22 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String phoneNumberJson;
 
     /**
-     * <p>The name of the SMS signature.
-     * You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that have been submitted under the current account, or you can view the list of signatures in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</p>
+     * <p>The signature names for the messages.
+     * You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query signatures applied for under the current account, or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">SMS Service console</a>.</p>
      * <blockquote>
-     * <p>The signature must be added and approved. The number of SMS signatures must be the same as the number of phone numbers, and the signatures must be in one-to-one correspondence with the phone numbers.</p>
+     * <p>The signatures must be added and approved. The number of signatures must be the same as the number of phone numbers, and they must correspond one-to-one.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;阿里云&quot;,&quot;阿里巴巴&quot;]</p>
+     * <p>[&quot;Alibaba Cloud&quot;,&quot;Alibaba&quot;]</p>
      */
     @NameInMap("SignNameJson")
     public String signNameJson;
 
     /**
-     * <p>The code of the text SMS template used for fallback. This parameter is required when <strong>FallbackType</strong> is set to <strong>SMS</strong> (fallback to text SMS).</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the templates that have been submitted under the current account, or you can view the list of templates in the <a href="https://dysms.console.aliyun.com/domestic/text/template">Short Message Service console</a>.</p>
+     * <p>The code of the fallback text message template. This parameter is required when <strong>FallbackType</strong> is set to <strong>SMS</strong> for fallback to text messages.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query templates applied for under the current account, or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS Service console</a>.</p>
      * <blockquote>
      * <p>The template must be added and approved.</p>
      * </blockquote>
@@ -113,9 +113,9 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String smsTemplateCode;
 
     /**
-     * <p>The actual values of the variables in the text SMS template. This parameter is required when the fallback text SMS template specified by <strong>SmsTemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the variables in the text message template. This parameter is required when the <strong>SmsTemplateCode</strong> fallback text message template contains variables.</p>
      * <blockquote>
-     * <p>If the JSON contains line breaks, handle them based on the standard JSON protocol.</p>
+     * <p>If the JSON contains line breaks, process them according to the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -125,21 +125,21 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String smsTemplateParamJson;
 
     /**
-     * <p>The extension code of the MO (mobile-originated) SMS message.</p>
+     * <p>The upstream message extension code.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;6\&quot;,\&quot;6\&quot;]</p>
+     * <p>[&quot;6&quot;,&quot;6&quot;]</p>
      */
     @NameInMap("SmsUpExtendCodeJson")
     public String smsUpExtendCodeJson;
 
     /**
-     * <p>The code of the custom send content template.</p>
-     * <p>The custom content is sent to the terminal in the form of the selected text SMS template plus the card parsing link. You can log on to the <a href="https://dysms.console.aliyun.com/overview">Short Message Service console</a>, choose <strong>Domestic Messages</strong> or <strong>International/Hong Kong, Macao, and Taiwan Messages</strong>, and then view the <strong>Template Code</strong> on the <strong>Template Management</strong> page.</p>
+     * <p>The code of the custom content template.</p>
+     * <p>The custom content is sent to the terminal in the format of the selected text message template plus the card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS Service console</a>, select <strong>Domestic Messages</strong> or <strong>International/Hong Kong, Macao, and Taiwan Messages</strong>, and view the <strong>Template CODE</strong> on the <strong>Template Management</strong> page.</p>
      * <blockquote>
      * <ul>
-     * <li>The template must be added and approved. To send international or Hong Kong, Macao, and Taiwan messages, use an international or Hong Kong, Macao, and Taiwan SMS template.</li>
-     * <li>For example, the selected text SMS template content is: You have a message to check; the card parsing link is: <code>1*.cn/2**d</code>. The final delivered content is: <code>You have a message to check 1*.cn/2**d</code>. Perform testing and control the number of characters before sending.</li>
+     * <li>The template must be added and approved. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international message template.</li>
+     * <li>For example, if the selected text message template content is: You have a message to view, and the card parsing link is: <code>1*.cn/2**d</code>, the final delivered content is: <code>You have a message to view 1*.cn/2**d</code>. Test and control the character count before sending.</li>
      * </ul>
      * </blockquote>
      * 
@@ -150,11 +150,11 @@ public class SendBatchCardSmsRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The actual values of the variables in the custom send content template. This parameter is required when the SMS template specified by <strong>TemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the variables in the custom content template. This parameter is required when the <strong>TemplateCode</strong> contains a message template with variables.</p>
      * <blockquote>
      * <ul>
-     * <li>If the JSON contains line breaks, handle them based on the standard JSON protocol.</li>
-     * <li>The number of template variable values must be the same as the number of phone numbers and signatures, and they must be in one-to-one correspondence. This indicates that an SMS message with the corresponding signature is sent to the specified phone number, and the variable parameters in the SMS template are replaced with the corresponding values.</li>
+     * <li>If the JSON contains line breaks, process them according to the standard JSON protocol.</li>
+     * <li>The number of template variable values must be the same as the number of phone numbers and signatures, and they must correspond one-to-one. This indicates that the message with the corresponding signature is sent to the specified phone number, and the variables in the message template are replaced with the corresponding values.</li>
      * </ul>
      * </blockquote>
      * 

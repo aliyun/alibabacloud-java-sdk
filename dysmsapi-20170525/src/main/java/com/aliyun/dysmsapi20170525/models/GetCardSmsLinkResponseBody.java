@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetCardSmsLinkResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。取值：</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li>OK：代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</li>
+     * <li>OK: The request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>返回数据。</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public GetCardSmsLinkResponseBodyData data;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CC89A90C-978F-46AC-B80D-54738371E7CA</p>
@@ -33,10 +33,10 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>接口调用是否成功。取值：</p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>：调用成功。</li>
-     * <li><strong>false</strong>：调用失败。</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,41 +84,41 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
 
     public static class GetCardSmsLinkResponseBodyData extends TeaModel {
         /**
-         * <p>支持卡片短信的手机号码。</p>
+         * <p>The mobile phone numbers that support card messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;1390000****\&quot;,\&quot;1370000****\&quot;]</p>
+         * <p>[&quot;1390000****&quot;,&quot;1370000****&quot;]</p>
          */
         @NameInMap("CardPhoneNumbers")
         public String cardPhoneNumbers;
 
         /**
-         * <p>用于申请卡片短信短链的短信签名，在发送时签名、接收号码、卡片短信短链要一一对应。</p>
+         * <p>The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;阿里云&quot;,&quot;阿里云2&quot;]</p>
+         * <p>[&quot;Alibaba Cloud&quot;,&quot;Alibaba Cloud 2&quot;]</p>
          */
         @NameInMap("CardSignNames")
         public String cardSignNames;
 
         /**
-         * <p>卡片短信短链。</p>
+         * <p>The short links for the card messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;mw2m.cn/LAaGGa\&quot;,\&quot;mw2m.cn/LAAaes\&quot;]</p>
+         * <p>[&quot;mw2m.cn/LAaGGa&quot;,&quot;mw2m.cn/LAAaes&quot;]</p>
          */
         @NameInMap("CardSmsLinks")
         public String cardSmsLinks;
 
         /**
-         * <p>卡片短信模板审核状态。取值：</p>
+         * <p>The review status of the card message template. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>：审核中。</li>
-         * <li><strong>1</strong>：审核通过。</li>
-         * <li><strong>2</strong>：审核不通过。</li>
+         * <li><strong>0</strong>: Under review.</li>
+         * <li><strong>1</strong>: Approved.</li>
+         * <li><strong>2</strong>: Rejected.</li>
          * </ul>
          * <blockquote>
-         * <p>未审核通过的短信走回落流程。</p>
+         * <p>Messages that are not approved fall back to standard text messages.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class GetCardSmsLinkResponseBody extends TeaModel {
         public Integer cardTmpState;
 
         /**
-         * <p>不支持卡片短信的手机号。</p>
+         * <p>The mobile phone numbers that do not support card messages.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>

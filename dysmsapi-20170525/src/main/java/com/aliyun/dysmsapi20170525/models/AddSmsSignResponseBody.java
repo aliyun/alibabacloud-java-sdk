@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddSmsSignResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>OK is returned if the request is successful.</li>
+     * <li>OK indicates that the request was successful.</li>
      * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
@@ -39,7 +39,7 @@ public class AddSmsSignResponseBody extends TeaModel {
      * <p>The signature name.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>China Chinese Chinese.</p>
      */
     @NameInMap("SignName")
     public String signName;

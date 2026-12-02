@@ -14,10 +14,10 @@ public class GetSmsTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The code of the SMS template.</p>
+     * <p>The code of the message template.</p>
      * <ul>
-     * <li>Obtain the SMS template code from the response parameters of the <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a> operation.</li>
-     * <li>View the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Templates</a> page.</li>
+     * <li>Obtain the template code from the response parameters of the <a href="https://help.aliyun.com/document_detail/2807431.html">CreateSmsTemplate</a> operation.</li>
+     * <li>View the template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

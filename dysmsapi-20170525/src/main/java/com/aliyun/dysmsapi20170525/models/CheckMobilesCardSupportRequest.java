@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class CheckMobilesCardSupportRequest extends TeaModel {
     /**
-     * <p>The list of phone numbers to be queried.</p>
+     * <p>The list of phone numbers to query.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Mobiles")
     public java.util.List<java.util.Map<String, ?>> mobiles;
 
     /**
-     * <p>The code of the card SMS template.
-     * Log on to the SMS Service console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page. On the <strong>Template Management</strong> tab, you can view the list of card SMS templates.</p>
+     * <p>The code of the card message template.
+     * Log on to the China Short Message Service console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page. On the <strong>Template Management</strong> tab, view the list of card message templates.</p>
      * <blockquote>
      * <p>The template must be added and approved.</p>
      * </blockquote>

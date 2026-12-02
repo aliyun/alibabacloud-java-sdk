@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifySmsTemplateResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</li>
+     * <li>A return value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ModifySmsTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -27,7 +27,7 @@ public class ModifySmsTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
@@ -36,7 +36,7 @@ public class ModifySmsTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>已修改的模板Code。</p>
+     * <p>The code of the modified template.</p>
      * 
      * <strong>example:</strong>
      * <p>SMS_15255****</p>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     /**
-     * <p>Validity period of the administrator ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+     * <p>The validity period of the administrator&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
      * <blockquote>
-     * <p>When the certificate validity period is long-term, the end date can be set to 2099-12-31.</p>
+     * <p>If the ID card has a long-term validity period, you can set the end date to 2099-12-31.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,10 +17,10 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminIDCardExpDate;
 
     /**
-     * <p>Photo of the front of the administrator\&quot;s ID card (national emblem side). Only jpg, png, gif, and jpeg image formats are supported, and the image must not exceed 5 MB. Please provide the path of the file uploaded to OSS. The file name to be uploaded must not contain Chinese characters or special characters. For upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload Files via OSS</a>.</p>
+     * <p>The front photo of the administrator&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
      * <blockquote>
      * <p>Notice: 
-     * No stamp is required for color originals of the certificate. If you upload a photocopy or black-and-white photo, you must affix the enterprise red seal to the photocopy and take a photo to upload.</p>
+     * Color originals of the certificate do not require a seal. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload a photo of it.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminIDCardFrontFace;
 
     /**
-     * <p>Administrator\&quot;s ID number.</p>
+     * <p>The ID card number of the administrator.</p>
      * 
      * <strong>example:</strong>
      * <p>511391********5123</p>
@@ -39,10 +39,10 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminIDCardNo;
 
     /**
-     * <p>Photo of the back of the administrator\&quot;s ID card (portrait side). Only jpg, png, gif, and jpeg image formats are supported, and the image must not exceed 5 MB. Please provide the path of the file uploaded to OSS. The file name to be uploaded must not contain Chinese characters or special characters. For upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload Files via OSS</a>.</p>
+     * <p>The back photo of the administrator&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
      * <blockquote>
      * <p>Notice: 
-     *  No stamp is required for color originals of the certificate. If you upload a photocopy or black-and-white photo, you must affix the enterprise red seal to the photocopy and take a photo to upload.</p>
+     * Color originals of the certificate do not require a seal. If you upload a photocopy or a black-and-white photo, you must affix the official red seal of the enterprise on the photocopy and upload a photo of it.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,9 +52,9 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminIDCardPic;
 
     /**
-     * <p>Administrator ID card type. Valid values:</p>
+     * <p>The ID card type of the administrator. Valid values:</p>
      * <ul>
-     * <li>identityCard: ID card.</li>
+     * <li>identityCard: Resident identity card.</li>
      * <li>passport: Passport.</li>
      * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
      * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
@@ -69,19 +69,19 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminIDCardType;
 
     /**
-     * <p>Administrator name.</p>
+     * <p>The name of the administrator.</p>
      * <blockquote>
-     * <p>The administrator (also known as the operator) refers to the person who logs in to the Alibaba Cloud account and manages the SMS service. Generally, this is the operations personnel who manages qualifications, signatures, and templates and sends SMS messages under this Alibaba Cloud account, and whose phone number can receive verification codes. The administrator is not necessarily the administrator of this Alibaba Cloud account. The administrator can be the same person as the enterprise\&quot;s legal representative.</p>
+     * <p>The administrator (also known as the handler) refers to the person who logs on to the Alibaba Cloud account and manages the SMS business. This is typically the operations personnel who manages the qualifications, signatures, and templates under the Alibaba Cloud account, sends SMS messages, and can receive verification codes on their mobile phone. The administrator is not necessarily the account administrator of the Alibaba Cloud account, and the administrator can be the same person as the legal representative of the enterprise.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>李华</p>
+     * <p>Li Hua</p>
      */
     @NameInMap("AdminName")
     public String adminName;
 
     /**
-     * <p>Administrator\&quot;s mobile phone number. Format: +/+86/0086/86 prefix or a phone number without any prefix, for example, 1390000****.</p>
+     * <p>The mobile phone number of the administrator. Format: a mobile phone number with the +, +86, 0086, or 86 prefix, or without any prefix, such as 1390000****.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -91,15 +91,15 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String adminPhoneNo;
 
     /**
-     * <p>Enterprise business license information. This parameter is required when the purpose of the qualification to be modified is for use by others.</p>
+     * <p>The enterprise business certificate information. This parameter is required when the purpose of the qualification to be modified is for third-party use.</p>
      */
     @NameInMap("BusinessLicensePics")
     public String businessLicensePicsShrink;
 
     /**
-     * <p>Validity period of the business license. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+     * <p>The validity period of the business certificate. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
      * <blockquote>
-     * <p>When the certificate validity period is long-term, the end date can be set to 2099-12-31.</p>
+     * <p>If the certificate has a long-term validity period, you can set the end date to 2099-12-31.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -109,7 +109,7 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String bussinessLicenseExpDate;
 
     /**
-     * <p>Phone verification code. Please call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> API and pass in the <strong>administrator\&quot;s phone number</strong>, then enter the SMS verification code you receive here.</p>
+     * <p>The mobile phone verification code. Call the <a href="~~RequiredPhoneCode~~">RequiredPhoneCode</a> operation and pass in the <strong>administrator mobile phone number</strong>, and then enter the received SMS verification code here.</p>
      * <blockquote>
      * <p>You can use <a href="~~ValidPhoneCode~~">ValidPhoneCode</a> to verify whether the SMS verification code is correct before passing it in.</p>
      * </blockquote>
@@ -122,16 +122,16 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String certifyCode;
 
     /**
-     * <p>Enterprise name. Supported symbols are only the middle dot <code>·</code>, the Chinese symbols <code>【】（）</code>, the English symbols <code>()</code>, and the <code>space</code>. Other symbols or pure numbers are not allowed. The length must not exceed 150 characters.</p>
+     * <p>The enterprise name. Supported symbols include the middle dot (·), Chinese brackets (【】 and （）), English parentheses (()), and spaces. The name cannot contain other symbols or consist only of digits. The maximum length is 150 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云云通信有限公司</p>
+     * <p>Alibaba Cloud Communications Co., Ltd</p>
      */
     @NameInMap("CompanyName")
     public String companyName;
 
     /**
-     * <p>Legal person\&quot;s ID number.</p>
+     * <p>The ID card number of the legal representative.</p>
      * 
      * <strong>example:</strong>
      * <p>511391********5123</p>
@@ -140,9 +140,9 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String legalPersonIDCardNo;
 
     /**
-     * <p>Legal person ID card type. Valid values:</p>
+     * <p>The ID card type of the legal representative. Valid values:</p>
      * <ul>
-     * <li>identityCard: ID card.</li>
+     * <li>identityCard: Resident identity card.</li>
      * <li>passport: Passport.</li>
      * <li>homeReturnPermit: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
      * <li>TaiwanCompatriotPermit: Mainland Travel Permit for Taiwan Residents.</li>
@@ -157,9 +157,9 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String legalPersonIDCardType;
 
     /**
-     * <p>Photo of the back of the legal representative\&quot;s ID card (portrait side). Only jpg, png, gif, and jpeg image formats are supported, and the image must not exceed 5 MB. Please provide the path of the file uploaded to OSS. The file name to be uploaded must not contain Chinese characters or special characters. For upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload Files via OSS</a>.</p>
+     * <p>The back photo of the legal representative&quot;s ID card (the side with the portrait). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
      * <blockquote>
-     * <p>The system will use the legal person name and ID number you provide for verification. If the verification fails, you need to upload a photo of the legal representative\&quot;s ID card.</p>
+     * <p>The system verifies the information based on the legal representative&quot;s name and ID card number that you provide. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -169,9 +169,9 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String legalPersonIdCardBackSide;
 
     /**
-     * <p>Validity period of the legal person ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
+     * <p>The validity period of the legal representative&quot;s ID card. Format: YYYY-MM-DD~YYYY-MM-DD.</p>
      * <blockquote>
-     * <p>When the certificate validity period is long-term, the end date can be set to 2099-12-31.</p>
+     * <p>If the ID card has a long-term validity period, you can set the end date to 2099-12-31.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -181,9 +181,9 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String legalPersonIdCardEffTime;
 
     /**
-     * <p>Photo of the front of the legal representative\&quot;s ID card (national emblem side). Only jpg, png, gif, and jpeg image formats are supported, and the image must not exceed 5 MB. Please provide the path of the file uploaded to OSS. The file name to be uploaded must not contain Chinese characters or special characters. For upload operations, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload Files via OSS</a>.</p>
+     * <p>The front photo of the legal representative&quot;s ID card (the side with the national emblem). Only JPG, PNG, GIF, and JPEG formats are supported. The image size cannot exceed 5 MB. Specify the file path of the image uploaded to OSS. The file name cannot contain Chinese characters or special characters. For more information about the upload operation, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload objects to OSS</a>.</p>
      * <blockquote>
-     * <p>The system will use the legal person name and ID number you provide for verification. If the verification fails, you need to upload a photo of the legal representative\&quot;s ID card.</p>
+     * <p>The system verifies the information based on the legal representative&quot;s name and ID card number that you provide. If the verification fails, you must upload the photo of the legal representative&quot;s ID card.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -193,22 +193,22 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public String legalPersonIdCardFrontSide;
 
     /**
-     * <p>Name of the legal representative.</p>
+     * <p>The name of the legal representative.</p>
      * <blockquote>
      * <ul>
-     * <li>If there is no legal representative information on the organization\&quot;s certificate, but there is information about a person in charge / chief representative or similar, please prepare the ID card photo of the corresponding person in charge or chief representative listed on the certificate.</li>
-     * <li>If there is no legal representative information on the organization\&quot;s certificate, and there is no information about any person in charge, please prepare the name and ID card photo of the main business contact person.</li>
+     * <li>If the organization certificate does not contain information about the legal representative but contains information about the person in charge or chief representative, prepare the ID card photo of the corresponding person in charge or chief representative on the certificate.</li>
+     * <li>If the organization certificate does not contain information about the legal representative or any person in charge, prepare the name and ID card photo of the primary person in charge of the business.</li>
      * </ul>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>李华</p>
+     * <p>Li Hua</p>
      */
     @NameInMap("LegalPersonName")
     public String legalPersonName;
 
     /**
-     * <p>The review order ID. You can obtain the qualifications and their corresponding review order IDs under the current account by calling <a href="~~QuerySmsQualificationRecord~~">Query Qualification List</a>.</p>
+     * <p>The review order ID. You can obtain the qualifications and their corresponding review order IDs under the current account by <a href="~~QuerySmsQualificationRecord~~">querying the qualification list</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -218,7 +218,7 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>Additional materials. If you have other supporting or supplementary materials, photos, etc., you can upload them here.</p>
+     * <p>The additional materials. If you have other supporting documents, remark materials, or photos, you can upload them here.</p>
      */
     @NameInMap("OtherFiles")
     public String otherFilesShrink;
@@ -227,7 +227,7 @@ public class UpdateSmsQualificationShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The qualification ID, that is, the ID returned when you <a href="~~SubmitSmsQualification~~">apply for SMS qualification</a>. You can obtain the qualification IDs under the current account by calling <a href="~~QuerySmsQualificationRecord~~">Query Qualification List</a>.</p>
+     * <p>The qualification ID, which is the ID returned when you <a href="~~SubmitSmsQualification~~">apply for an SMS qualification</a>. You can obtain the qualification IDs under the current account by <a href="~~QuerySmsQualificationRecord~~">querying the qualification list</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

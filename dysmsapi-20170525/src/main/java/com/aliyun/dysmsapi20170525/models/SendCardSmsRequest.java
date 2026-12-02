@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendCardSmsRequest extends TeaModel {
     /**
-     * <p>The card message objects.</p>
+     * <p>The card short message objects.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class SendCardSmsRequest extends TeaModel {
     public java.util.List<SendCardSmsRequestCardObjects> cardObjects;
 
     /**
-     * <p>The code of the card message template. On the <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page of the <strong>Card Messages</strong> module in the console, select the code of an approved card message template.</p>
+     * <p>The card short message template code. Select an approved card short message template code on the <a href="https://dysms.console.aliyun.com/domestic/card">Template management</a> page under <strong>Card SMS</strong> in the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,10 @@ public class SendCardSmsRequest extends TeaModel {
     public String cardTemplateCode;
 
     /**
-     * <p>The code of the fallback digital message template. This parameter is required if you set <strong>FallbackType</strong> to <strong>DIGITALSMS</strong>.</p>
-     * <p>You can view the digital message template list on the <a href="https://dysms.console.aliyun.com/domestic/digit">Template Management</a> page of the <strong>Digital Messages</strong> module in the console.</p>
+     * <p>The template code for the fallback digital short message. This parameter is required when <strong>FallbackType</strong> is set to <strong>DIGITALSMS</strong> for falling back to a digital short message.</p>
+     * <p>You can view the digital short message template list on the <a href="https://dysms.console.aliyun.com/domestic/digit">Template management</a> page under <strong>Digital SMS</strong> in the console.</p>
      * <blockquote>
-     * <p>The template must be added and approved.</p>
+     * <p>The template must have been added and passed the review.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,9 +38,9 @@ public class SendCardSmsRequest extends TeaModel {
     public String digitalTemplateCode;
 
     /**
-     * <p>The actual values of the variables in the fallback digital message template. This parameter is required if the digital message template specified by <strong>DigitalTemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the template variables in the fallback digital short message template. This parameter is required when the digital short message template specified by <strong>DigitalTemplateCode</strong> contains variables.</p>
      * <blockquote>
-     * <p>If the JSON value contains line breaks, follow the standard JSON protocol.</p>
+     * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,9 +52,9 @@ public class SendCardSmsRequest extends TeaModel {
     /**
      * <p>The fallback type. Valid values:</p>
      * <ul>
-     * <li><strong>SMS</strong>: Falls back to a text message for phone numbers that do not support card messages.</li>
-     * <li><strong>DIGITALSMS</strong>: Falls back to a digital message for phone numbers that do not support card messages.</li>
-     * <li><strong>NONE</strong>: No fallback is required.</li>
+     * <li><strong>SMS</strong>: falls back to a text short message for phone numbers that do not support card short messages.</li>
+     * <li><strong>DIGITALSMS</strong>: falls back to a digital short message for phone numbers that do not support card short messages.</li>
+     * <li><strong>NONE</strong>: no fallback.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -74,23 +74,23 @@ public class SendCardSmsRequest extends TeaModel {
     public String outId;
 
     /**
-     * <p>The signature name. You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures applied for under the current account or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service (SMS) console</a>.</p>
+     * <p>The SMS signature name. You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that are created for the current account or view the signature list in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">SMS console</a>.</p>
      * <blockquote>
-     * <p>The signature must be approved.</p>
+     * <p>The signature must have passed the review.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>China Telecom.</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The code of the fallback text message template. This parameter is required if you set <strong>FallbackType</strong> to <strong>SMS</strong>.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the templates applied for under the current account or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS console</a>.</p>
+     * <p>The template code for the fallback text short message. This parameter is required when <strong>FallbackType</strong> is set to <strong>SMS</strong> for falling back to a text short message.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to query the templates that are created for the current account or view the template list in the <a href="https://dysms.console.aliyun.com/domestic/text/template">SMS console</a>.</p>
      * <blockquote>
-     * <p>The template must be added and approved.</p>
+     * <p>The template must have been added and passed the review.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -100,21 +100,21 @@ public class SendCardSmsRequest extends TeaModel {
     public String smsTemplateCode;
 
     /**
-     * <p>The actual values of the variables in the fallback text message template. This parameter is required if the text message template specified by <strong>SmsTemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the template variables in the fallback text short message template. This parameter is required when the text short message template specified by <strong>SmsTemplateCode</strong> contains variables.</p>
      * <blockquote>
-     * <p>If the JSON value contains line breaks, follow the standard JSON protocol.</p>
+     * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;jifen&quot;:&quot;积分&quot;}</p>
+     * <p>{&quot;jifen&quot;:&quot;points&quot;}</p>
      */
     @NameInMap("SmsTemplateParam")
     public String smsTemplateParam;
 
     /**
-     * <p>The extension code of the MO message. An MO message is a message sent to the communications service provider to customize a service, perform a query, or handle other business. The message is charged at the standard rate of the carrier.</p>
+     * <p>The uplink short message extension code. Uplink short messages are messages sent to a telecommunications service provider to subscribe to a service, complete a query, or handle a business. Uplink short messages are charged based on the standard SMS rates of the carrier.</p>
      * <blockquote>
-     * <p>If you do not have such requirements, ignore this parameter.</p>
+     * <p>Ignore this field if you do not have the preceding requirements.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -124,12 +124,12 @@ public class SendCardSmsRequest extends TeaModel {
     public String smsUpExtendCode;
 
     /**
-     * <p>The code of the custom content template.</p>
-     * <p>The custom content is sent to the recipient as a text message template combined with a card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS console</a>, choose <strong>Domestic Messages</strong> or <strong>International/HK/MO/TW Messages</strong>, and view the <strong>Template Code</strong> on the <strong>Template Management</strong> tab.</p>
+     * <p>The template code for custom message content.</p>
+     * <p>Custom content is delivered to the terminal in the format of the selected text short message template plus the card parsing link. Log on to the <a href="https://dysms.console.aliyun.com/overview">SMS console</a>, select <strong>Domestic Messages</strong> or <strong>International/Hong Kong, Macao, and Taiwan Messages</strong>, and view the <strong>Template CODE</strong> on the <strong>Template Management</strong> tab.</p>
      * <blockquote>
      * <ul>
-     * <li>The template code must be added and approved. To send international or Hong Kong, Macao, or Taiwan messages, use an international or Hong Kong, Macao, or Taiwan message template.</li>
-     * <li>For example, if the selected text message template is &quot;You have a new message&quot; and the card parsing link is <code>1*.cn/2**d</code>, the final content is <code>You have a new message 1*.cn/2**d</code>. Test the message and control the word count before sending.</li>
+     * <li>The template code must have been added and passed the review. When sending international/Hong Kong, Macao, and Taiwan messages, use the corresponding international/Hong Kong, Macao, and Taiwan SMS template.</li>
+     * <li>Example: If the selected text short message template content is &quot;You have a message to check&quot; and the card parsing link is <code>1*.cn/2**d</code>, the final delivered content is <code>You have a message to check 1*.cn/2**d</code>. Test and control the character count before sending.</li>
      * </ul>
      * </blockquote>
      * 
@@ -140,9 +140,9 @@ public class SendCardSmsRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The actual values of the variables in the custom content template. This parameter is required if the message template specified by <strong>TemplateCode</strong> contains variables.</p>
+     * <p>The actual values of the template variables in the custom message content template. This parameter is required when the SMS template specified by <strong>TemplateCode</strong> contains variables.</p>
      * <blockquote>
-     * <p>If the JSON value contains line breaks, follow the standard JSON protocol.</p>
+     * <p>If the JSON string needs to contain line breaks, follow the standard JSON protocol.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class SendCardSmsRequest extends TeaModel {
 
     public static class SendCardSmsRequestCardObjects extends TeaModel {
         /**
-         * <p>渲染失败后跳转链接。</p>
+         * <p>The redirect URL when rendering fails.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://alibaba.com">https://alibaba.com</a></p>
@@ -265,16 +265,16 @@ public class SendCardSmsRequest extends TeaModel {
         public String customUrl;
 
         /**
-         * <p>动态参数。动参变量不需要${}</p>
+         * <p>The dynamic parameters. Dynamic parameter variables do not require ${}.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;param3&quot;:&quot;李四3&quot;,&quot;param1&quot;:&quot;李四&quot;,&quot;param2&quot;:&quot;李四2&quot;}</p>
+         * <p>{&quot;param3&quot;:&quot;John3&quot;,&quot;param1&quot;:&quot;John&quot;,&quot;param2&quot;:&quot;John2&quot;}</p>
          */
         @NameInMap("dyncParams")
         public String dyncParams;
 
         /**
-         * <p>接收卡片短信的手机号码。</p>
+         * <p>The phone number that receives the card short message.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>

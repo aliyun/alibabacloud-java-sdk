@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetCardSmsLinkRequest extends TeaModel {
     /**
-     * <p>The encoding type of the short URL for the card message. Valid values:</p>
+     * <p>The encoding type of the short link for the card message. Valid values:</p>
      * <ul>
-     * <li>1: bulk sending.</li>
-     * <li>2: personalized.</li>
+     * <li>1: mass messaging</li>
+     * <li>2: personalized messaging</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public Integer cardCodeType;
 
     /**
-     * <p>The type of the short URL for the card message. Valid values:</p>
+     * <p>The type of the short link for the card message. Valid values:</p>
      * <ul>
-     * <li>1: standard short URL.</li>
-     * <li>2: custom short URL.</li>
+     * <li>1: standard generated short code</li>
+     * <li>2: custom generated short code</li>
      * </ul>
      * <blockquote>
-     * <p>If <strong>CardLinkType</strong> is left empty, the default value is standard short URL. To generate a custom short URL, contact Alibaba Cloud operations to register in advance.</p>
+     * <p>If <strong>CardLinkType</strong> is not specified, the default value is the standard generated short code. To generate a custom short code, contact Alibaba Cloud operations personnel for registration.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public Integer cardLinkType;
 
     /**
-     * <p>The code of the card message template. In the console, go to the <a href="https://dysms.console.aliyun.com/domestic/card">Card Messages &gt; Template Management</a> page and select the code of an approved card message template.</p>
+     * <p>The code of the card message template. Select an approved card message template code on the <a href="https://dysms.console.aliyun.com/domestic/card">Card Messages &gt; Template Management</a> page in the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,18 +44,18 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public String cardTemplateCode;
 
     /**
-     * <p>The variables of the card message template.</p>
+     * <p>The dynamic parameters of the card message.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;customUrl\&quot;:\&quot;<a href="https://alibaba.com%5C%5C%22,%5C%5C%22dyncParams%5C%5C">https://alibaba.com\\&quot;,\\&quot;dyncParams\\</a>&quot;: \&quot;{\\\&quot;动参key\\\&quot;:\\\&quot;动参value\\\&quot;}\&quot;},{\&quot;customUrl\&quot;:\&quot;<a href="https://alibaba.com%5C%5C%22,%5C%5C%22dyncParams%5C%5C">https://alibaba.com\\&quot;,\\&quot;dyncParams\\</a>&quot;: \&quot;{\\\&quot;动参key\\\&quot;:\\\&quot;动参value\\\&quot;}\&quot;}]</p>
+     * <p>[{&quot;customUrl&quot;:&quot;<a href="https://alibaba.com%22,%22dyncParams">https://alibaba.com&quot;,&quot;dyncParams</a>&quot;: &quot;{&quot;dynamicParamKey&quot;:&quot;dynamicParamValue&quot;}&quot;},{&quot;customUrl&quot;:&quot;<a href="https://alibaba.com%22,%22dyncParams">https://alibaba.com&quot;,&quot;dyncParams</a>&quot;: &quot;{&quot;dynamicParamKey&quot;:&quot;dynamicParamValue&quot;}&quot;}]</p>
      */
     @NameInMap("CardTemplateParamJson")
     public String cardTemplateParamJson;
 
     /**
-     * <p>The custom short code. The value must be 4 to 8 digits or letters.</p>
+     * <p>The custom short code. The length must be 4 to 8 characters and can contain only digits and letters.</p>
      * <blockquote>
-     * <p>This parameter is required when the generation type is custom short URL.</p>
+     * <p>This parameter is required when the generation type is custom generated short code.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -65,11 +65,11 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public String customShortCodeJson;
 
     /**
-     * <p>The short URL domain assigned to the sending account. The domain must be registered in advance.</p>
+     * <p>The short link domain name assigned to the sending account, which must be registered in advance.</p>
      * <blockquote>
      * <ul>
      * <li>When <strong>CardLinkType</strong> is set to <strong>2</strong>, the <strong>Domain</strong> parameter is required.</li>
-     * <li>If the <strong>Domain</strong> parameter is left empty, the system default domain is used. The value can be up to 100 characters in length.</li>
+     * <li>If the <strong>Domain</strong> parameter is not specified, the system default domain name is used. The length cannot exceed 100 characters.</li>
      * </ul>
      * </blockquote>
      * 
@@ -80,7 +80,7 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The external extension field.</p>
+     * <p>The extended field for the external ID.</p>
      * 
      * <strong>example:</strong>
      * <p>BC20220608102511660860762****</p>
@@ -89,33 +89,33 @@ public class GetCardSmsLinkRequest extends TeaModel {
     public String outId;
 
     /**
-     * <p>The phone number, user ID, or internal system identifier.</p>
+     * <p>The mobile phone number, user ID, or internal system identifier.</p>
      * <blockquote>
      * <ul>
-     * <li>Supports up to 10,000 phone numbers.</li>
-     * <li>You can also specify a custom identifier of up to 60 characters.</li>
-     * <li>For OPPO templates, you can submit up to 10 requests at a time.</li>
+     * <li>A maximum of 10,000 mobile phone numbers are supported.</li>
+     * <li>You can also use a custom identifier, which cannot exceed 60 characters in length.</li>
+     * <li>For OPPO templates, you can apply for a maximum of 10 at a time.</li>
      * </ul>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;1390000****
-     * \&quot;,\&quot;1370000****
-     * \&quot;]</p>
+     * <p>[&quot;1390000****
+     * &quot;,&quot;1370000****
+     * &quot;]</p>
      */
     @NameInMap("PhoneNumberJson")
     public String phoneNumberJson;
 
     /**
-     * <p>The signature name of the SMS message.
-     * In the console, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Messages &gt; Signature Management</a> tab and view the name in the <strong>Signature Name</strong> column. You can also call the <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist">QuerySmsSignList</a> operation to view SMS signature names.</p>
+     * <p>The name of the text message signature.
+     * You can view the signature name in the <strong>Signature Name</strong> column on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Domestic Messages &gt; Signature Management</a> tab in the console. You can also call the <a href="https://www.alibabacloud.com/help/en/sms/developer-reference/api-dysmsapi-2017-05-25-querysmssignlist">QuerySmsSignList</a> operation to query the text message signature name.</p>
      * <blockquote>
-     * <p>The signature must be added and approved. The number of SMS signatures must match the number of phone numbers, and each signature must correspond to a phone number.</p>
+     * <p>The signature must be added and approved. The number of signatures must be the same as the number of mobile phone numbers, and the signatures must correspond to the mobile phone numbers one by one.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;阿里云\&quot;, \&quot;阿里云2\&quot;]</p>
+     * <p>[&quot;Alibaba Cloud&quot;, &quot;Alibaba Cloud 2&quot;]</p>
      */
     @NameInMap("SignNameJson")
     public String signNameJson;

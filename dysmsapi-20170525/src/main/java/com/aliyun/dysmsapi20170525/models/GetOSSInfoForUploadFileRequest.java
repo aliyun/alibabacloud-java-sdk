@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class GetOSSInfoForUploadFileRequest extends TeaModel {
     /**
      * <p>The business type. Default value: <strong>fcMediaSms</strong>.</p>
-     * <p>When you create a signature or template and upload <strong>More Materials</strong>, the value is <strong>fcMediaSms</strong>.</p>
+     * <p>When you create a signature or template and upload <strong>additional materials</strong>, set this parameter to <strong>fcMediaSms</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>fcMediaSms</p>

@@ -4,34 +4,61 @@ package com.aliyun.dysmsapi20170525.models;
 import com.aliyun.tea.*;
 
 public class GetSmsTemplateListResponseBody extends TeaModel {
+    /**
+     * <p>The details about the access denial. This field is returned only when a RAM permission verification fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>None</p>
+     */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
+     * <p>The request status code. Valid values:</p>
+     * <ul>
+     * <li>OK: The request was successful.</li>
+     * <li>For other error codes, refer to the <strong>Error codes</strong> section of this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>SampleValueSampleValue</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public GetSmsTemplateListResponseBodyData data;
 
     /**
+     * <p>The error message. This field is returned only when an error occurs.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>SampleValueSampleValue</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
+     * <p>The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>SampleValue</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
+     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: The call was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The call failed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -93,15 +120,19 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
 
     public static class GetSmsTemplateListResponseBodyDataListTemplateTag extends TeaModel {
         /**
+         * <p>The tag key.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>SampleValue</p>
          */
         @NameInMap("TagKey")
         public String tagKey;
 
         /**
+         * <p>The tag value.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>SampleValueSampleValue</p>
          */
         @NameInMap("TagValue")
         public String tagValue;
@@ -131,7 +162,7 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
 
     public static class GetSmsTemplateListResponseBodyDataList extends TeaModel {
         /**
-         * <p>模板审核状态</p>
+         * <p>The template audit status.</p>
          * 
          * <strong>example:</strong>
          * <p>88</p>
@@ -140,58 +171,58 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         public Long auditStatus;
 
         /**
-         * <p>创建时间</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>SampleValue</p>
          */
         @NameInMap("GmtCreate")
         public String gmtCreate;
 
         /**
-         * <p>签名</p>
+         * <p>The signature.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>SampleValueSampleValue</p>
          */
         @NameInMap("SignName")
         public String signName;
 
         /**
-         * <p>模板code</p>
+         * <p>The template code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>SampleValueSampleValueSampleValue</p>
          */
         @NameInMap("TemplateCode")
         public String templateCode;
 
         /**
-         * <p>模板内容</p>
+         * <p>The template content.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>SampleValueSampleValueSampleValue</p>
          */
         @NameInMap("TemplateContent")
         public String templateContent;
 
         /**
-         * <p>模板名称</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p>SampleValue</p>
          */
         @NameInMap("TemplateName")
         public String templateName;
 
         /**
-         * <p>模板标签</p>
+         * <p>The template tag.</p>
          */
         @NameInMap("TemplateTag")
         public java.util.List<GetSmsTemplateListResponseBodyDataListTemplateTag> templateTag;
 
         /**
-         * <p>模板类型</p>
+         * <p>The templatetype.</p>
          * 
          * <strong>example:</strong>
          * <p>43</p>
@@ -200,16 +231,16 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         public Long templateType;
 
         /**
-         * <p>模板可用状态</p>
+         * <p>The list of template usable statuses.</p>
          */
         @NameInMap("UsableStateList")
         public java.util.List<String> usableStateList;
 
         /**
-         * <p>工单号</p>
+         * <p>The ticket ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>SampleValueSampleValue</p>
          */
         @NameInMap("WorkOrderId")
         public String workOrderId;
@@ -302,10 +333,15 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
     }
 
     public static class GetSmsTemplateListResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of data that meets the filter conditions.</p>
+         */
         @NameInMap("List")
         public java.util.List<GetSmsTemplateListResponseBodyDataList> list;
 
         /**
+         * <p>The current page number.</p>
+         * 
          * <strong>example:</strong>
          * <p>97</p>
          */
@@ -313,6 +349,8 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         public Long pageNo;
 
         /**
+         * <p>The number of entries per page.</p>
+         * 
          * <strong>example:</strong>
          * <p>78</p>
          */
@@ -320,6 +358,8 @@ public class GetSmsTemplateListResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>64</p>
          */

@@ -5,10 +5,11 @@ import com.aliyun.tea.*;
 
 public class QueryRCSTemplateRequest extends TeaModel {
     /**
+     * <p>The template code. Obtained by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>RCS_SMS_10001052</p>
      */
     @NameInMap("TemplateCode")
     public String templateCode;

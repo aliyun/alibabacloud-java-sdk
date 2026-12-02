@@ -14,7 +14,7 @@ public class QuerySmsTrademarkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>A list of trademark IDs.</p>
+     * <p>The list of trademark entity IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TrademarkIdList")

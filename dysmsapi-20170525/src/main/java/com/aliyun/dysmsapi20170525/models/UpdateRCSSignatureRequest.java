@@ -5,118 +5,130 @@ import com.aliyun.tea.*;
 
 public class UpdateRCSSignatureRequest extends TeaModel {
     /**
-     * <p>背景图片ossKey</p>
+     * <p>The industry type code. Valid values:</p>
+     * <ul>
+     * <li>01: Agriculture, forestry, animal husbandry, and fishery.</li>
+     * <li>02: Mining.</li>
+     * <li>03: Manufacturing.</li>
+     * <li>04: Production and supply of electricity, gas, and water.</li>
+     * <li>05: Construction.</li>
+     * <li>06: Transportation, storage, and postal services.</li>
+     * <li>07: Information transmission, software, and information technology services.</li>
+     * <li>08: Wholesale and retail.</li>
+     * <li>09: Accommodation and catering.</li>
+     * <li>10: Finance.</li>
+     * <li>11: Real estate.</li>
+     * <li>12: Leasing and business services.</li>
+     * <li>13: Scientific research and technology services.</li>
+     * <li>14: Water conservancy, environment, and public facilities management.</li>
+     * <li>15: Residential services, repairs, and other services.</li>
+     * <li>16: Education.</li>
+     * <li>17: Health, social security, and social welfare.</li>
+     * <li>18: Culture, sports, and entertainment.</li>
+     * <li>19: Public administration and social organizations.</li>
+     * <li>20: International organizations.</li>
+     * <li>21: National defense.</li>
+     * </ul>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
-     */
-    @NameInMap("BackgroundImage")
-    public String backgroundImage;
-
-    /**
-     * <p>气泡颜色</p>
-     * 
-     * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
-     */
-    @NameInMap("BubbleColor")
-    public String bubbleColor;
-
-    /**
-     * <p>行业类型</p>
-     * 
-     * <strong>example:</strong>
-     * <p>24</p>
+     * <p>01</p>
      */
     @NameInMap("Category")
     public Long category;
 
     /**
-     * <p>描述信息</p>
+     * <p>The description. English double quotation marks, backslashes, and emoji characters are not allowed.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Aliyun official Chatbot</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>纬度</p>
+     * <p>The latitude of the address location. The value must be in numeric format with up to three decimal places.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>30.000</p>
      */
     @NameInMap("Latitude")
     public String latitude;
 
     /**
-     * <p>logo图片ossKey</p>
-     * 
-     * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>The fileKey of the logo image.</p>
+     * <ul>
+     * <li><p>Call the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation to retrieve OSS configuration information. Set the BusinessType parameter to fcMediasms, upload the image to OSS, and then obtain the fileKey. For more information, see <a href="https://www.alibabacloud.com/help/en/sms/upload-files-through-oss">Upload files through OSS</a>.</p>
+     * </li>
+     * <li><p>The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.</p>
+     * </li>
+     * </ul>
+     * <p>This parameter is required.</p>
      */
     @NameInMap("Logo")
     public String logo;
 
     /**
-     * <p>经度</p>
+     * <p>The longitude of the address location. The value must be in numeric format with up to three decimal places.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>120.000</p>
      */
     @NameInMap("Longitude")
     public String longitude;
 
     /**
-     * <p>办公地址</p>
+     * <p>The office address. Chinese or English square brackets are not allowed.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>No.XX, XX Road, Xihu District, Hangzhou</p>
      */
     @NameInMap("OfficeAddress")
     public String officeAddress;
 
     /**
-     * <p>服务邮箱</p>
+     * <p>The service email address. Chinese characters are not allowed.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="mailto:service@example.com">service@example.com</a></p>
      */
     @NameInMap("ServiceEmail")
     public String serviceEmail;
 
     /**
-     * <p>服务电话</p>
+     * <p>The service phone number. Chinese characters are not allowed.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>400-800-****</p>
      */
     @NameInMap("ServicePhone")
     public String servicePhone;
 
     /**
-     * <p>服务条款URL</p>
+     * <p>The URL of the terms of service. The value must start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="https://www.example.com/terms">https://www.example.com/terms</a></p>
      */
     @NameInMap("ServiceTerms")
     public String serviceTerms;
 
     /**
-     * <p>服务官网URL</p>
+     * <p>The URL of the service website. The value must start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="https://www.example.com">https://www.example.com</a></p>
      */
     @NameInMap("ServiceWebsite")
     public String serviceWebsite;
 
     /**
-     * <p>签名名称（用于定位5G签名）</p>
+     * <p>The signature name. The signature name cannot be modified. It is used only to locate the 5G signature to edit. The value must be an existing, active text SMS signature.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;
@@ -124,22 +136,6 @@ public class UpdateRCSSignatureRequest extends TeaModel {
     public static UpdateRCSSignatureRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateRCSSignatureRequest self = new UpdateRCSSignatureRequest();
         return TeaModel.build(map, self);
-    }
-
-    public UpdateRCSSignatureRequest setBackgroundImage(String backgroundImage) {
-        this.backgroundImage = backgroundImage;
-        return this;
-    }
-    public String getBackgroundImage() {
-        return this.backgroundImage;
-    }
-
-    public UpdateRCSSignatureRequest setBubbleColor(String bubbleColor) {
-        this.bubbleColor = bubbleColor;
-        return this;
-    }
-    public String getBubbleColor() {
-        return this.bubbleColor;
     }
 
     public UpdateRCSSignatureRequest setCategory(Long category) {

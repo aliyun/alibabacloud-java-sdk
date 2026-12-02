@@ -14,13 +14,13 @@ public class DeleteSmsTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The SMS template code. You can delete SMS templates that are recalled, rejected, or approved. You cannot delete SMS templates that are being reviewed.</p>
+     * <p>The code of the SMS template. You can delete templates that are withdrawn, rejected, or approved. Templates that are under review cannot be deleted.</p>
      * <ul>
      * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/419288.html">QuerySmsTemplateList</a> operation to obtain the SMS template code.</p>
      * </li>
-     * <li><p>You can also obtain the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page of the Short Message Service (SMS) console.</p>
+     * <li><p>You can also obtain the SMS template code on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the SMS console.</p>
      * <blockquote>
-     * <p>Notice: Deleted SMS templates cannot be recovered and cannot be used to send messages. Proceed with caution..</p>
+     * <p>Notice: Deleted SMS templates cannot be recovered, and the deleted template can no longer be used to send messages. Proceed with caution.</p>
      * </blockquote>
      * </li>
      * </ul>

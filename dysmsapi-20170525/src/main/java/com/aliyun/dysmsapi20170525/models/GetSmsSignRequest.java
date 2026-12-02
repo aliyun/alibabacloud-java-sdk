@@ -14,15 +14,15 @@ public class GetSmsSignRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The signature name. The signature must be applied for by your account.</p>
+     * <p>The name of the signature. The signature must be applied for by using the current account.</p>
      * <ul>
-     * <li>After you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation, obtain the signature name from the response.</li>
-     * <li>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signatures</a> page.</li>
+     * <li>Obtain the name from the response parameters after you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation.</li>
+     * <li>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;

@@ -14,15 +14,15 @@ public class DeleteSmsSignRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The SMS signature. You can delete signatures that are in the Withdrawn, Failed, or Approved state. You cannot delete signatures that are in the Pending Approval state.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that have been applied for under the current account, or view the signature list on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page in the SMS console.</p>
+     * <p>The SMS signature. You can delete signatures that have been withdrawn, failed the review, or passed the review. Signatures that are under review cannot be deleted.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> operation to query the signatures that have been submitted under the current account, or view the signature list on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page in the China Short Message Service console.</p>
      * <blockquote>
-     * <p>Notice: Deleted SMS signatures cannot be recovered, and the signature can no longer be used to send SMS messages. Proceed with caution.</p>
+     * <p>Notice: Deleted SMS signatures cannot be recovered, and the deleted signature can no longer be used to send messages. Proceed with caution.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud.</p>
      */
     @NameInMap("SignName")
     public String signName;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddShortUrlRequest extends TeaModel {
     /**
-     * <p>The validity period of the short URL, in days. The maximum value is 90.</p>
+     * <p>The validity period of the short URL service. Unit: days. The maximum validity period is 90 days.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,21 +24,20 @@ public class AddShortUrlRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The name of the short URL. Maximum length: 13 characters.</p>
+     * <p>Service name of the short URL service. Service name can be up to 13 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里短链测试</p>
+     * <p>Short URL test</p>
      */
     @NameInMap("ShortUrlName")
     public String shortUrlName;
 
     /**
-     * <p>The URL that you want to shorten. Maximum length: 1,000 characters.</p>
+     * <p>The original URL. The URL can be up to 1,000 characters in length.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
      * </blockquote>
-     * <p>Short Message Service does not currently support this API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

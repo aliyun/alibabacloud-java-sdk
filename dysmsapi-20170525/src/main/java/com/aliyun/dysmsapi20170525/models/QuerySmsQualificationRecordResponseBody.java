@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class QuerySmsQualificationRecordResponseBody extends TeaModel {
     /**
-     * <p>访问被拒绝详细信息。</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
-     * <p>请求状态码。</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见本章节的错误码列表或产品<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</li>
+     * <li>A return value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see the error code list in this topic or the <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a> of the service.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,13 +27,13 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>资质审核列表</p>
+     * <p>The qualification verification list.</p>
      */
     @NameInMap("Data")
     public QuerySmsQualificationRecordResponseBodyData data;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -42,7 +42,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>25D5AFDE-8EBC-132E-8909-1FDC071DA</p>
@@ -51,10 +51,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>调用接口是否成功。取值：</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>：调用成功。</li>
-     * <li><strong>false</strong>：调用失败。</li>
+     * <li><strong>true</strong>: The operation was successful.</li>
+     * <li><strong>false</strong>: The operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -118,16 +118,16 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
 
     public static class QuerySmsQualificationRecordResponseBodyDataList extends TeaModel {
         /**
-         * <p>审核备注。</p>
+         * <p>The review remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         @NameInMap("AuditRemark")
         public String auditRemark;
 
         /**
-         * <p>审核时间。</p>
+         * <p>The review time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-26 17:29:04</p>
@@ -136,16 +136,16 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public String auditTime;
 
         /**
-         * <p>企业名称。</p>
+         * <p>The enterprise name.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云云通信有限公司</p>
+         * <p>Alibaba Cloud Communication Co., Ltd</p>
          */
         @NameInMap("CompanyName")
         public String companyName;
 
         /**
-         * <p>资质创建时间。</p>
+         * <p>The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-02-20 11:59:30</p>
@@ -154,7 +154,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public String createDate;
 
         /**
-         * <p>资质ID。</p>
+         * <p>The qualification ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000****</p>
@@ -163,31 +163,31 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public Long groupId;
 
         /**
-         * <p>法人姓名。</p>
+         * <p>The name of the legal representative.</p>
          * 
          * <strong>example:</strong>
-         * <p>李华</p>
+         * <p>Li Hua</p>
          */
         @NameInMap("LegalPersonName")
         public String legalPersonName;
 
         /**
-         * <p>资质名称。</p>
+         * <p>The qualification name.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云云通信有限公司李华</p>
+         * <p>Alibaba Cloud Communication Co., Ltd. Li Hua</p>
          */
         @NameInMap("QualificationGroupName")
         public String qualificationGroupName;
 
         /**
-         * <p>审核状态。取值：</p>
+         * <p>The review status. Valid values:</p>
          * <ul>
-         * <li>INIT：审核中。</li>
-         * <li>NOT_PASS：审核不通过。 </li>
-         * <li>PASS：审核通过。</li>
-         * <li>NOT_FINISH：资料待补充。</li>
-         * <li>CANCEL：已撤回。</li>
+         * <li>INIT: Under review.</li>
+         * <li>NOT_PASS: Review failed. </li>
+         * <li>PASS: Review passed.</li>
+         * <li>NOT_FINISH: Information to be supplemented.</li>
+         * <li>CANCEL: Withdrawn.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,10 +197,10 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public String stateName;
 
         /**
-         * <p>资质申请用途，取值：</p>
+         * <p>The purpose of the qualification application. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>：自用。</li>
-         * <li><strong>false</strong>：他用。</li>
+         * <li><strong>true</strong>: Self-use.</li>
+         * <li><strong>false</strong>: Use by others.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public String useBySelf;
 
         /**
-         * <p>审核工单ID。</p>
+         * <p>The review ticket ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2001****</p>
@@ -307,13 +307,13 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
 
     public static class QuerySmsQualificationRecordResponseBodyData extends TeaModel {
         /**
-         * <p>满足过滤条件的数据列表。</p>
+         * <p>The list of data that meets the filter conditions.</p>
          */
         @NameInMap("List")
         public java.util.List<QuerySmsQualificationRecordResponseBodyDataList> list;
 
         /**
-         * <p>当前页码。</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -322,7 +322,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public Long pageNo;
 
         /**
-         * <p>每页数据条数。</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -331,7 +331,7 @@ public class QuerySmsQualificationRecordResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>总条数。</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>

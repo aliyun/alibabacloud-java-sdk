@@ -8,7 +8,7 @@ public class RequiredPhoneCodeResponseBody extends TeaModel {
      * <p>The details about the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>N/A.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
@@ -27,7 +27,7 @@ public class RequiredPhoneCodeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>This field is not returned and can be ignored.</p>
+     * <p>No data is returned. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <ul>
@@ -56,11 +56,11 @@ public class RequiredPhoneCodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation call is successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call is successful.</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: The call fails.</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 

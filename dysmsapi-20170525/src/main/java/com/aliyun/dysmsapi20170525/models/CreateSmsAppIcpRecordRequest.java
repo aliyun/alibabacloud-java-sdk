@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSmsAppIcpRecordRequest extends TeaModel {
     /**
-     * <p>The ICP filing approval date.</p>
+     * <p>The ICP filing approval date. The format is YYYY-MM-DD.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateSmsAppIcpRecordRequest extends TeaModel {
     public String appApprovalDate;
 
     /**
-     * <p>The ICP record/license number. The number must not exceed 15 characters.</p>
+     * <p>The ICP filing/license number. The length cannot exceed 15 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,31 +25,25 @@ public class CreateSmsAppIcpRecordRequest extends TeaModel {
     public String appIcpLicenseNumber;
 
     /**
-     * <p>The fileKey for the screenshot of your app\&quot;s ICP filing details.</p>
+     * <p>The fileKey of the APP-ICP filing details screenshot.</p>
      * <ol>
-     * <li><p>To look up your ICP filing, go to the <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery">MIIT service platform</a>, search for your filing, and open its details page.</p>
+     * <li><p>ICP filing query method:
+     * Go to the <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery">MIIT Service Platform</a> to query the ICP filing and go to the details page.</p>
      * </li>
-     * <li><p>The ICP filing screenshot must be uploaded to OSS and meet the following requirements:</p>
+     * <li><p>ICP filing file information uploaded to OSS. File upload requirements:</p>
      * </li>
      * </ol>
      * <ul>
-     * <li><p>The filename cannot contain Chinese characters or special characters.</p>
-     * </li>
-     * <li><p>The file must be an image in <code>jpg</code>, <code>png</code>, <code>gif</code>, or <code>jpeg</code> format. The file size cannot exceed 5 MB.</p>
-     * </li>
-     * <li><p>The screenshot must show the full URL.</p>
-     * </li>
-     * <li><p>For <strong>Record Type</strong>, select &quot;APP&quot;.</p>
-     * </li>
-     * <li><p>The <strong>principal unit name</strong> must be identical to the company or institution name on the qualification documents associated with the signature.</p>
-     * </li>
-     * <li><p>The screenshot must clearly show the complete ICP record/license number.</p>
-     * </li>
-     * <li><p>The <strong>service name</strong> must be identical to the <strong>signature name</strong>.</p>
-     * </li>
+     * <li>The name of the file to be uploaded cannot contain Chinese characters or special characters.</li>
+     * <li>Only JPG, PNG, GIF, and JPEG image formats are supported. The image size cannot exceed 5 MB.</li>
+     * <li>The screenshot must contain the complete URL.</li>
+     * <li>Select APP for the filing type in the search.</li>
+     * <li>The name of the sponsoring unit must be exactly the same as the name of the enterprise or institution associated with the signature qualification.</li>
+     * <li>The ICP filing/license number must be complete and clear.</li>
+     * <li>The service name must be exactly the same as the signature name.</li>
      * </ul>
      * <ol start="3">
-     * <li>To obtain the fileKey, see <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</li>
+     * <li>How to obtain the fileKey: <a href="https://help.aliyun.com/document_detail/2833114.html">Upload files through OSS</a>.</li>
      * </ol>
      * <p>This parameter is required.</p>
      * 
@@ -60,54 +54,54 @@ public class CreateSmsAppIcpRecordRequest extends TeaModel {
     public String appIcpRecordPic;
 
     /**
-     * <p>The principal unit name from your ICP filing. The name must not exceed 50 characters.</p>
+     * <p>ICP filing: the name of the sponsoring unit. The length cannot exceed 50 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云计算有限公司</p>
+     * <p>Alibaba Cloud Computing Ltd</p>
      */
     @NameInMap("AppPrincipalUnitName")
     public String appPrincipalUnitName;
 
     /**
-     * <p>APP实际运行截图osskey</p>
+     * <p>The OSS key of the APP actual runtime screenshot.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Sample value sample value sample value</p>
      */
     @NameInMap("AppRuntimePic")
     public String appRuntimePic;
 
     /**
-     * <p>The service name from your ICP filing. The name must not exceed 15 characters.</p>
+     * <p>ICP filing: the service name. The length cannot exceed 15 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("AppServiceName")
     public String appServiceName;
 
     /**
-     * <p>APP应用商店下载截图osskey</p>
+     * <p>The OSS key of the APP app store download screenshot.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Sample value sample value sample value</p>
      */
     @NameInMap("AppStoreDownloadPic")
     public String appStoreDownloadPic;
 
     /**
-     * <p>The app store link.</p>
+     * <p>The APP app store link.</p>
      * <blockquote>
      * <ul>
-     * <li>The link must start with <code>http://</code> or <code>https://</code>.</li>
+     * <li>The link must start with http:// or https://.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p><a href="https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420">https://apps.apple.com/cn/app/阿里云/id981011420</a></p>
+     * <p><a href="https://apps.apple.com/cn/app/alibaba-cloud/id981011420">https://apps.apple.com/cn/app/alibaba-cloud/id981011420</a></p>
      */
     @NameInMap("Domain")
     public String domain;

@@ -5,19 +5,21 @@ import com.aliyun.tea.*;
 
 public class AddRcsSignMenuRequest extends TeaModel {
     /**
+     * <p>The menu content in JSON format. For more information about the menu format, see the MenuContent fixed menu syntax description below.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>{&quot;menu&quot;:{&quot;entries&quot;:[{&quot;reply&quot;:{&quot;displayText&quot;:&quot;reply1&quot;,&quot;postback&quot;:{&quot;data&quot;:&quot;set_by_chatbot_reply1&quot;}}}]}}</p>
      */
     @NameInMap("MenuContent")
     public String menuContent;
 
     /**
+     * <p>The name of the text message signature.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;

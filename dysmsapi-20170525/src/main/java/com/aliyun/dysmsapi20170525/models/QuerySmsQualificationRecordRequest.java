@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QuerySmsQualificationRecordRequest extends TeaModel {
     /**
-     * <p>The company name.</p>
+     * <p>The enterprise name.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云云通信有限公司</p>
+     * <p>Alibaba Cloud Communication Co., Ltd</p>
      */
     @NameInMap("CompanyName")
     public String companyName;
@@ -17,7 +17,7 @@ public class QuerySmsQualificationRecordRequest extends TeaModel {
      * <p>The name of the legal representative.</p>
      * 
      * <strong>example:</strong>
-     * <p>李华</p>
+     * <p>Li Hua</p>
      */
     @NameInMap("LegalPersonName")
     public String legalPersonName;
@@ -26,7 +26,7 @@ public class QuerySmsQualificationRecordRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Default value: 1.</p>
+     * <p>The current page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class QuerySmsQualificationRecordRequest extends TeaModel {
      * <p>The qualification name.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云云通信有限公司李华</p>
+     * <p>Alibaba Cloud Communication Co., Ltd. Li Hua</p>
      */
     @NameInMap("QualificationGroupName")
     public String qualificationGroupName;
@@ -62,9 +62,9 @@ public class QuerySmsQualificationRecordRequest extends TeaModel {
      * <p>The review status. Valid values:</p>
      * <ul>
      * <li>INIT: Under review.</li>
-     * <li>NOT_PASS: Review rejected. </li>
-     * <li>PASS: Review approved.</li>
-     * <li>NOT_FINISH: Additional information required.</li>
+     * <li>NOT_PASS: Review failed. </li>
+     * <li>PASS: Review passed.</li>
+     * <li>NOT_FINISH: Information to be supplemented.</li>
      * <li>CANCEL: Withdrawn.</li>
      * </ul>
      * 
@@ -77,8 +77,8 @@ public class QuerySmsQualificationRecordRequest extends TeaModel {
     /**
      * <p>The purpose of the qualification application. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: For self-use.</li>
-     * <li><strong>false</strong>: For use by others.</li>
+     * <li><strong>true</strong>: Self-use.</li>
+     * <li><strong>false</strong>: Use by others.</li>
      * </ul>
      * 
      * <strong>example:</strong>

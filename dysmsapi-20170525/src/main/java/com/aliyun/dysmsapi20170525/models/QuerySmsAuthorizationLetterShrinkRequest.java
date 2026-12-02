@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySmsAuthorizationLetterShrinkRequest extends TeaModel {
     /**
-     * <p>The list of letter of authorization IDs.</p>
+     * <p>The list of authorization letter IDs.</p>
      */
     @NameInMap("AuthorizationLetterIdList")
     public String authorizationLetterIdListShrink;
@@ -29,19 +29,19 @@ public class QuerySmsAuthorizationLetterShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The signature name. If the authorization scope includes multiple signatures when you create the letter of authorization, the letters of authorization that contain the signature are returned.</p>
+     * <p>The signature name. If the authorization scope includes multiple signatures when you create the authorization letter, the authorization letters that contain this signature are returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>菜鸟网络</p>
+     * <p>Cainiao Network</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The review status of the letter of authorization, which is related to the review status of the signature. Valid values:</p>
+     * <p>The review status of the authorization letter, which is related to the signature review status. Valid values:</p>
      * <ul>
-     * <li><strong>INT</strong>: Pending review. The letter of authorization has been created. After you submit a signature application, it enters the review process.</li>
-     * <li><strong>PASSED</strong>: Review passed. When a signature in the authorized signature scope of the letter of authorization passes the review, the status of the letter of authorization changes to PASSED.</li>
+     * <li><strong>INT</strong>: Pending review. The authorization letter is created and enters the review process after you submit a signature application.</li>
+     * <li><strong>PASSED</strong>: Approved. When a signature in the authorized signature scope of the authorization letter is approved, the status of the authorization letter changes to PASSED.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,10 +51,10 @@ public class QuerySmsAuthorizationLetterShrinkRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The availability status of the letter of authorization, which is related to the validity period of the letter of authorization. Valid values:</p>
+     * <p>The availability status of the authorization letter, which is related to the validity period of the authorization letter. Valid values:</p>
      * <ul>
-     * <li><strong>VALID</strong>: Available. The letter of authorization is within the validity period.</li>
-     * <li><strong>INVALID</strong>: Unavailable. The letter of authorization has expired.</li>
+     * <li><strong>VALID</strong>: Available. The authorization letter is within its validity period.</li>
+     * <li><strong>INVALID</strong>: Unavailable. The authorization letter has expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,118 +5,101 @@ import com.aliyun.tea.*;
 
 public class UpgradeToRCSSignatureRequest extends TeaModel {
     /**
-     * <p>背景图片ossKey</p>
+     * <p>The industry type number.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
-     */
-    @NameInMap("BackgroundImage")
-    public String backgroundImage;
-
-    /**
-     * <p>气泡颜色</p>
-     * 
-     * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
-     */
-    @NameInMap("BubbleColor")
-    public String bubbleColor;
-
-    /**
-     * <p>行业类型</p>
-     * 
-     * <strong>example:</strong>
-     * <p>97</p>
+     * <p>1</p>
      */
     @NameInMap("Category")
     public Long category;
 
     /**
-     * <p>描述信息</p>
+     * <p>The description. Must not contain double quotation marks, backslashes, or emoji.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Aliyun official Chatbot</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>纬度</p>
+     * <p>The latitude of the address location. Must be in numeric format with up to three decimal places.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>30.000</p>
      */
     @NameInMap("Latitude")
     public String latitude;
 
     /**
-     * <p>logo图片ossKey</p>
-     * 
-     * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>The fileKey of the logo image. Obtain this value by uploading the image through the <a href="~~GetOSSInfoForUploadFile~~">GetOSSInfoForUploadFile</a> operation. The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.</p>
+     * <p>This parameter is required.</p>
      */
     @NameInMap("Logo")
     public String logo;
 
     /**
-     * <p>经度</p>
+     * <p>The longitude of the address location. Must be in numeric format with up to three decimal places.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>120.000</p>
      */
     @NameInMap("Longitude")
     public String longitude;
 
     /**
-     * <p>办公地址</p>
+     * <p>The office address. Must not contain square brackets in Chinese or English.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>No.XX, XX Road, Xihu District, Hangzhou</p>
      */
     @NameInMap("OfficeAddress")
     public String officeAddress;
 
     /**
-     * <p>服务邮箱</p>
+     * <p>The service email address. Must not contain Chinese characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="mailto:service@example.com">service@example.com</a></p>
      */
     @NameInMap("ServiceEmail")
     public String serviceEmail;
 
     /**
-     * <p>服务电话</p>
+     * <p>The service phone number. Must not contain Chinese characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>400-800-****</p>
      */
     @NameInMap("ServicePhone")
     public String servicePhone;
 
     /**
-     * <p>服务条款URL</p>
+     * <p>The URL of the terms of service. Must start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="https://www.example.com/terms">https://www.example.com/terms</a></p>
      */
     @NameInMap("ServiceTerms")
     public String serviceTerms;
 
     /**
-     * <p>服务官网URL</p>
+     * <p>The URL of the service website. Must start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p><a href="https://www.example.com">https://www.example.com</a></p>
      */
     @NameInMap("ServiceWebsite")
     public String serviceWebsite;
 
     /**
-     * <p>签名名称</p>
+     * <p>The signature name. Must be an existing, available SMS signature.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;
@@ -124,22 +107,6 @@ public class UpgradeToRCSSignatureRequest extends TeaModel {
     public static UpgradeToRCSSignatureRequest build(java.util.Map<String, ?> map) throws Exception {
         UpgradeToRCSSignatureRequest self = new UpgradeToRCSSignatureRequest();
         return TeaModel.build(map, self);
-    }
-
-    public UpgradeToRCSSignatureRequest setBackgroundImage(String backgroundImage) {
-        this.backgroundImage = backgroundImage;
-        return this;
-    }
-    public String getBackgroundImage() {
-        return this.backgroundImage;
-    }
-
-    public UpgradeToRCSSignatureRequest setBubbleColor(String bubbleColor) {
-        this.bubbleColor = bubbleColor;
-        return this;
-    }
-    public String getBubbleColor() {
-        return this.bubbleColor;
     }
 
     public UpgradeToRCSSignatureRequest setCategory(Long category) {

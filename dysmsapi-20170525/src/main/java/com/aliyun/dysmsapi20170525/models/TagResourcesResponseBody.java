@@ -18,10 +18,10 @@ public class TagResourcesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The result of adding the tags. Valid values:</p>
+     * <p>The execution result of adding tags. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: success.</li>
-     * <li><strong>false</strong>: failure.</li>
+     * <li><strong>true</strong>: Succeeded.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

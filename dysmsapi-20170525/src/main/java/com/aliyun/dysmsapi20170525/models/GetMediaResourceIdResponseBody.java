@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetMediaResourceIdResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class GetMediaResourceIdResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>返回数据。</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public GetMediaResourceIdResponseBodyData data;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F07CF237-F6E3-5F77-B91B-F9B7C5DE84AB</p>
@@ -33,11 +33,11 @@ public class GetMediaResourceIdResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>调用接口是否成功。取值：</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>：调用成功。</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>：调用失败。</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 
@@ -86,7 +86,7 @@ public class GetMediaResourceIdResponseBody extends TeaModel {
 
     public static class GetMediaResourceIdResponseBodyData extends TeaModel {
         /**
-         * <p>资源下载地址。</p>
+         * <p>The resource download URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://test-example.com/download.jpg">http://test-example.com/download.jpg</a></p>
@@ -95,7 +95,7 @@ public class GetMediaResourceIdResponseBody extends TeaModel {
         public String resUrlDownload;
 
         /**
-         * <p>资源ID。</p>
+         * <p>The resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

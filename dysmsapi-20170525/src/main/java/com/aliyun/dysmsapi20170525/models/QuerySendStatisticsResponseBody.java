@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class QuerySendStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The response code. Valid values:</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
-     * <li><p>For other values, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
+     * <li><p>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public QuerySendStatisticsResponseBodyData data;
@@ -82,7 +82,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
 
     public static class QuerySendStatisticsResponseBodyDataTargetList extends TeaModel {
         /**
-         * <p>The number of messages with no delivery receipts.</p>
+         * <p>The number of messages for which no receipts are received.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -91,7 +91,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         public Long noRespondedCount;
 
         /**
-         * <p>The number of messages with failed delivery receipts.</p>
+         * <p>The number of messages for which failed receipts are received.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -100,7 +100,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         public Long respondedFailCount;
 
         /**
-         * <p>The number of messages with successful delivery receipts.</p>
+         * <p>The number of messages for which successful receipts are received.</p>
          * 
          * <strong>example:</strong>
          * <p>17</p>
@@ -109,7 +109,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         public Long respondedSuccessCount;
 
         /**
-         * <p>The date the messages were sent. Format: yyyyMMdd.</p>
+         * <p>The SMS sending date. Format: yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20201010</p>
@@ -118,7 +118,7 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
         public String sendDate;
 
         /**
-         * <p>The number of successfully sent messages (billable message count).</p>
+         * <p>The number of successfully sent messages (billable messages).</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -175,13 +175,13 @@ public class QuerySendStatisticsResponseBody extends TeaModel {
 
     public static class QuerySendStatisticsResponseBodyData extends TeaModel {
         /**
-         * <p>A list of delivery statistics.</p>
+         * <p>The list of returned data.</p>
          */
         @NameInMap("TargetList")
         public java.util.List<QuerySendStatisticsResponseBodyDataTargetList> targetList;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of returned entries.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

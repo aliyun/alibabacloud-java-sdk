@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteSmsTemplateResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The response code.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -27,7 +27,7 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CCA2BCFF-2BA7-427C-90EE-AC6994748607</p>
@@ -36,7 +36,7 @@ public class DeleteSmsTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>已删除的模板Code。</p>
+     * <p>The code of the deleted template.</p>
      * 
      * <strong>example:</strong>
      * <p>SMS_152550****</p>

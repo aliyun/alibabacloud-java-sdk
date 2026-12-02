@@ -5,19 +5,24 @@ import com.aliyun.tea.*;
 
 public class QueryRcsSignMenuByVersionRequest extends TeaModel {
     /**
+     * <p>The menu version.</p>
+     * <blockquote>
+     * <p>You can only query the most recently submitted version, as well as versions that are partially or fully effective.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>RCS_MENU_123410123</p>
      */
     @NameInMap("RcsMenuVersion")
     public String rcsMenuVersion;
 
     /**
+     * <p>The name of the text message signature.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;

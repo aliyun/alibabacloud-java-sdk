@@ -7,10 +7,8 @@ public class QueryShortUrlResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>A successful request returns <code>OK</code>.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The details of the short link.</p>
+     * <p>The details of the short URL.</p>
      */
     @NameInMap("Data")
     public QueryShortUrlResponseBodyData data;
@@ -82,7 +80,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
 
     public static class QueryShortUrlResponseBodyData extends TeaModel {
         /**
-         * <p>The creation date and time of the short link.</p>
+         * <p>The time when the short URL was created in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-08 16:44:13</p>
@@ -91,7 +89,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String createDate;
 
         /**
-         * <p>The expiration date and time of the short link.</p>
+         * <p>The expiration time of the short URL in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-22 11:21:11</p>
@@ -100,7 +98,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String expireDate;
 
         /**
-         * <p>The page view (PV) count for the short link.</p>
+         * <p>The page view (PV) data of the short URL.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -109,7 +107,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String pageViewCount;
 
         /**
-         * <p>The generated short link.</p>
+         * <p>The short URL.</p>
          * 
          * <strong>example:</strong>
          * <p>http://****.cn/6y8uy7</p>
@@ -118,25 +116,21 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String shortUrl;
 
         /**
-         * <p>The name of the service that generated the short link.</p>
+         * <p>The service name of the short URL.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里短链测试</p>
+         * <p>Alibaba short URL test</p>
          */
         @NameInMap("ShortUrlName")
         public String shortUrlName;
 
         /**
-         * <p>The short link status. Valid values:</p>
+         * <p>The status of the short URL. Valid values:</p>
          * <ul>
-         * <li><p><strong>expired</strong>: The short link has expired.</p>
-         * </li>
-         * <li><p><strong>effective</strong>: The short link is active.</p>
-         * </li>
-         * <li><p><strong>audit</strong>: The short link is under review.</p>
-         * </li>
-         * <li><p><strong>reject</strong>: The short link was rejected.</p>
-         * </li>
+         * <li><strong>expired</strong>: Expired.</li>
+         * <li><strong>effective</strong>: Active.</li>
+         * <li><strong>audit</strong>: Under review.</li>
+         * <li><strong>reject</strong>: Rejected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -146,7 +140,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String shortUrlStatus;
 
         /**
-         * <p>The source URL.</p>
+         * <p>The original URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.****.com/product/sms">https://www.****.com/product/sms</a></p>
@@ -155,7 +149,7 @@ public class QueryShortUrlResponseBody extends TeaModel {
         public String sourceUrl;
 
         /**
-         * <p>The unique visitor (UV) count for the short link.</p>
+         * <p>The unique visitor (UV) data of the short URL.</p>
          * 
          * <strong>example:</strong>
          * <p>23</p>

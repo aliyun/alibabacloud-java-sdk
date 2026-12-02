@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCardSmsDetailsRequest extends TeaModel {
     /**
-     * <p>The card SMS sending ID. When you send a card SMS by calling the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation, obtain the BizCardId field from the response.</p>
+     * <p>The card SMS sending ID. You can obtain the value of the BizCardId field from the response when you call the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation to send card SMS messages.</p>
      * 
      * <strong>example:</strong>
      * <p>123456^0</p>
@@ -14,7 +14,7 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public String bizCardId;
 
     /**
-     * <p>The digital SMS sending ID. When you send a card SMS by calling the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation, obtain the BizDigitalId field from the response.</p>
+     * <p>The digital SMS sending ID. You can obtain the value of the BizDigitalId field from the response when you call the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation to send card SMS messages.</p>
      * 
      * <strong>example:</strong>
      * <p>12346^0</p>
@@ -23,7 +23,7 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public String bizDigitId;
 
     /**
-     * <p>The text SMS sending ID. When you send a card SMS by calling the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation, obtain the BizSmsId field from the response.</p>
+     * <p>The text SMS sending ID. You can obtain the value of the BizSmsId field from the response when you call the <a href="https://help.aliyun.com/document_detail/434120.html">SendCardSms</a> or <a href="https://help.aliyun.com/document_detail/434119.html">SendBatchCardSms</a> operation to send card SMS messages.</p>
      * 
      * <strong>example:</strong>
      * <p>1234576^0</p>
@@ -32,7 +32,7 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public String bizSmsId;
 
     /**
-     * <p>The current page number when you paginate sending records.</p>
+     * <p>The current page number when viewing sending records by page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,7 +44,7 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number of card SMS records to display on each page when you paginate sending records.</p>
+     * <p>The number of card SMS records to display per page when viewing sending records by page.</p>
      * <p>Valid values: 1 to 50.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The domestic mobile phone number that received the SMS. Format: an 11-digit mobile phone number. For example, 1390000****.</p>
+     * <p>The China-based mobile phone number that received the SMS message. Format: an 11-digit phone number, such as 1390000****.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,8 +70,8 @@ public class GetCardSmsDetailsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The card SMS sending date. Records from the last 30 days can be queried.</p>
-     * <p>Format: yyyyMMdd. For example, 20240112.</p>
+     * <p>The date on which the card SMS message was sent. You can query records from the last 30 days.</p>
+     * <p>Format: yyyyMMdd. Example: 20240112.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

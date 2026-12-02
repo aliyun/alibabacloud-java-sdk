@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifySmsSignResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The status code of the request.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ModifySmsSignResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -27,7 +27,7 @@ public class ModifySmsSignResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
@@ -36,10 +36,10 @@ public class ModifySmsSignResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>签名名称。</p>
+     * <p>The name of the signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;

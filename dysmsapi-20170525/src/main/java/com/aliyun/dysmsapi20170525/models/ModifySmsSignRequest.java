@@ -9,18 +9,18 @@ public class ModifySmsSignRequest extends TeaModel {
 
     /**
      * <p>The description of the SMS signature application. The description cannot exceed 200 characters in length.</p>
-     * <p>The description is used as a reference for signature review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:</p>
+     * <p>This description provides reference information for the signature review. A comprehensive application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:</p>
      * <ul>
-     * <li>Provide the use case of a service that is already online.</li>
-     * <li>Provide an SMS example from a real scenario to illustrate your business scenario.</li>
-     * <li>Provide the values passed for variables, and describe the business scenario in detail and the reason for choosing the variable attributes.</li>
-     * <li>Provide the website URL of the actual service, a filed domain name, or an app store download link.</li>
-     * <li>For logon scenarios, provide a test account and password.</li>
+     * <li>You can provide the usage scenarios of your launched business.</li>
+     * <li>You can provide SMS message examples in real scenarios to demonstrate your business scenarios.</li>
+     * <li>You can provide the parameter values of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.</li>
+     * <li>You can provide the website URL of your actual business, the filed domain name address, the download URL in the app marketplace, and more.</li>
+     * <li>For logon scenarios, you can provide a test account and password.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>当前的短信签名应用于双11大促推广营销</p>
+     * <p>The current SMS signature is used for Double 11 shopping festival promotion and marketing</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -39,27 +39,27 @@ public class ModifySmsSignRequest extends TeaModel {
     public java.util.List<ModifySmsSignRequestSignFileList> signFileList;
 
     /**
-     * <p>The signature name.</p>
+     * <p>The name of the signature.</p>
      * <blockquote>
-     * <p>You can modify a signature that has been approved, but you cannot change its name. The modified signature must be reviewed and approved before it can be used. The original signature cannot be used until the review is complete.</p>
+     * <p>You can modify approved signatures, but you cannot modify the signature name. A modified signature must pass the review again before it can be used. Before the review of the modified signature is complete, the original signature cannot be used normally.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The signature source. Valid values:</p>
+     * <p>The source of the signature. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: full name or abbreviation of an enterprise or public institution.</li>
-     * <li><strong>1</strong>: full name or abbreviation of a website filed with the Ministry of Industry and Information Technology (MIIT).</li>
-     * <li><strong>2</strong>: full name or abbreviation of an app.</li>
-     * <li><strong>3</strong>: full name or abbreviation of an official account or mini program.</li>
-     * <li><strong>4</strong>: full name or abbreviation of a store on an e-commerce platform.</li>
-     * <li><strong>5</strong>: full name or abbreviation of a trademark.</li>
+     * <li><strong>0</strong>: the full name or abbreviation of an enterprise or institution</li>
+     * <li><strong>1</strong>: the full name or abbreviation of a website that has an ICP filing from the MIIT</li>
+     * <li><strong>2</strong>: the full name or abbreviation of an app</li>
+     * <li><strong>3</strong>: the full name or abbreviation of a WeChat official account or mini program</li>
+     * <li><strong>4</strong>: the full name or abbreviation of an e-commerce platform store name</li>
+     * <li><strong>5</strong>: the full name or abbreviation of a trademark name</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -70,11 +70,11 @@ public class ModifySmsSignRequest extends TeaModel {
     public Integer signSource;
 
     /**
-     * <p>The signature type. Valid values:</p>
+     * <p>The type of the signature. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: verification code.</p>
+     * <li><p><strong>0</strong>: verification code</p>
      * </li>
-     * <li><p><strong>1</strong>: general.</p>
+     * <li><p><strong>1</strong>: general</p>
      * </li>
      * </ul>
      * 
@@ -155,8 +155,8 @@ public class ModifySmsSignRequest extends TeaModel {
 
     public static class ModifySmsSignRequestSignFileList extends TeaModel {
         /**
-         * <p>签名的纸质证明文件经base64编码后的字符串。图片不超过2 MB。</p>
-         * <p>个别场景下，申请签名需要上传证明文件。详细说明，请参见<a href="https://help.aliyun.com/document_detail/108076.html">短信签名规范</a>。</p>
+         * <p>The string of character data obtained after Base64 encoding of the plaintext certificate file for the signature. The image size cannot exceed 2 MB.</p>
+         * <p>In some scenarios, you must upload a certificate file when you apply for a signature. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">SMS signature specifications</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,10 +166,10 @@ public class ModifySmsSignRequest extends TeaModel {
         public String fileContents;
 
         /**
-         * <p>签名的证明文件格式，支持上传多张图片。当前支持JPG、PNG、GIF或JPEG格式的图片。</p>
-         * <p>个别场景下，申请签名需要上传证明文件。详细说明，请参见<a href="https://help.aliyun.com/document_detail/108076.html">短信签名规范</a>。</p>
+         * <p>The format of the supporting documents for the signature. You can upload multiple images. Supported image formats include JPG, PNG, GIF, and JPEG.</p>
+         * <p>In some scenarios, you must upload supporting documents when applying for a signature. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">SMS signature specifications</a>.</p>
          * <blockquote>
-         * <p>如果签名用途为他用或个人认证用户的自用签名来源为企事业单位名时，还需上传证明文件和委托授权书，详情请参见<a href="https://help.aliyun.com/document_detail/108076.html">证明文件</a>和<a href="https://help.aliyun.com/document_detail/56741.html">授权委托书</a>。</p>
+         * <p>If the signature is intended for use by third parties, or if the source of a signature for personal use by an individually authenticated user is an enterprise or institution name, you must also upload supporting documents and a letter of authorization. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">Supporting documents</a> and <a href="https://help.aliyun.com/document_detail/56741.html">Letter of authorization</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

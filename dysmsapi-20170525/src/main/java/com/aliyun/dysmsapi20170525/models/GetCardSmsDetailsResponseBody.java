@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetCardSmsDetailsResponseBody extends TeaModel {
     /**
-     * <p>The access denied details. This parameter is returned only when the RAM check fails.</p>
+     * <p>The details about the access denial. This field is returned only when a RAM permission verification fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
@@ -121,7 +121,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public String outId;
 
         /**
-         * <p>The phone number that received the SMS.</p>
+         * <p>The phone number that received the SMS message.</p>
          * 
          * <strong>example:</strong>
          * <p>156****9080</p>
@@ -130,7 +130,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public String phoneNumber;
 
         /**
-         * <p>The receive time.</p>
+         * <p>The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-27 11:26:35</p>
@@ -139,7 +139,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public String receiveDate;
 
         /**
-         * <p>The SMS receive type.</p>
+         * <p>The type of the received SMS message.</p>
          * 
          * <strong>example:</strong>
          * <p>CARD_SMS</p>
@@ -148,7 +148,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public String receiveType;
 
         /**
-         * <p>The render time.</p>
+         * <p>The rendering time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-27 12:13:39</p>
@@ -157,11 +157,11 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public String renderDate;
 
         /**
-         * <p>The parsing status. Valid values:</p>
+         * <p>The rendering status. Valid values:</p>
          * <ul>
-         * <li>0: not parsed.</li>
-         * <li>1: parsed successfully.</li>
-         * <li>3: not parsed.</li>
+         * <li>0: not rendered.</li>
+         * <li>1: rendered.</li>
+         * <li>3: not rendered.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public Long renderStatus;
 
         /**
-         * <p>The SMS sending time.</p>
+         * <p>The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-27 11:26:32</p>
@@ -182,10 +182,10 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         /**
          * <p>The sending status. Valid values:</p>
          * <ul>
-         * <li>1: sending.</li>
-         * <li>2: sending failed.</li>
-         * <li>3: sending succeeded.</li>
-         * <li>4: addressing failed.</li>
+         * <li>1: Sending.</li>
+         * <li>2: Failed.</li>
+         * <li>3: Sent.</li>
+         * <li>4: Addressing failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,10 +195,10 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public Long sendStatus;
 
         /**
-         * <p>The SMS content. Only text SMS has a value.</p>
+         * <p>The SMS content. This field has a value only for text SMS messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>您收到一条短信消息</p>
+         * <p>You have received an SMS message</p>
          */
         @NameInMap("SmsContent")
         public String smsContent;
@@ -309,7 +309,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
 
     public static class GetCardSmsDetailsResponseBodyCardSendDetailDTO extends TeaModel {
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -318,7 +318,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public Long currentPage;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of records per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -333,7 +333,7 @@ public class GetCardSmsDetailsResponseBody extends TeaModel {
         public java.util.List<GetCardSmsDetailsResponseBodyCardSendDetailDTORecords> records;
 
         /**
-         * <p>The total count.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

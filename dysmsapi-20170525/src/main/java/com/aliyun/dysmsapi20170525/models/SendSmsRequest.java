@@ -20,11 +20,11 @@ public class SendSmsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The recipient\&quot;s mobile number. The format varies based on the destination region:</p>
+     * <p>The recipient&quot;s mobile number. The format varies based on the destination region:</p>
      * <ul>
-     * <li><p>For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000\<em>\</em>\<em>\</em>.</p>
+     * <li><p>For messages to the Chinese mainland: A mobile number, with or without a country code. Valid prefixes are +, +86, 0086, and 86. Example: 1390000****.</p>
      * </li>
-     * <li><p>For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012\<em>\</em>\<em>\</em>.</p>
+     * <li><p>For international messages or messages to Hong Kong, Macao, or Taiwan: Use the format [Country code][Mobile number]. Example: 852000012****.</p>
      * </li>
      * <li><p>To send a test message, bind a test mobile number in the <a href="https://dysms.console.aliyun.com/quickstart">console</a>.</p>
      * </li>
@@ -51,9 +51,9 @@ public class SendSmsRequest extends TeaModel {
      * <p>Call the <a href="https://help.aliyun.com/document_detail/419282.html">QuerySmsSignList</a> API or view your list of signatures in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>. You must use a signature that has been <strong>approved</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li><p>1\. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.</p>
+     * <li><p>1. If a verification code signature and a general-purpose signature share the same name, the general-purpose signature is used by default.</p>
      * </li>
-     * <li><p>2\. The system uses the specified signature to send the message.</p>
+     * <li><p>2. The system uses the specified signature to send the message.</p>
      * </li>
      * </ul>
      * </blockquote>

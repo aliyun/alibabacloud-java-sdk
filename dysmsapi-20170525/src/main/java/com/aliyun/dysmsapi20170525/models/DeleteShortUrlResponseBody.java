@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteShortUrlResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The response code.</p>
      * <ul>
-     * <li><p><code>OK</code> indicates the request was successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DeleteShortUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response message.</p>
+     * <p>The description of the response code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

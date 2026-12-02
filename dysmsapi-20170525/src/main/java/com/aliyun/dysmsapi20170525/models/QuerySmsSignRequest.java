@@ -14,11 +14,11 @@ public class QuerySmsSignRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The name of an existing SMS signature in your account.</p>
+     * <p>The name of the signature. It must be an SMS signature applied for by using the current account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;

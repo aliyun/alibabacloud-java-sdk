@@ -8,24 +8,24 @@ public class AddSmsSignRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The description of the SMS signature scenario. The description cannot exceed 200 characters in length.</p>
-     * <p>This is reference information for signature review. Providing a complete application description helps reviewers understand your business scenario and improves review efficiency. Guidelines for filling in:</p>
+     * <p>The description of the SMS signature scenario. The description can be up to 200 characters in length.</p>
+     * <p>The description serves as reference information for signature review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:</p>
      * <ul>
-     * <li><p>You can provide the use cases of a business that has been launched.</p>
+     * <li><p>Provide the use scenario of your launched business.</p>
      * </li>
-     * <li><p>You can provide real-world SMS message examples to reflect your business scenarios.</p>
+     * <li><p>Provide real-scenario SMS examples that reflect your business scenario.</p>
      * </li>
-     * <li><p>You can provide the parameter values passed to variables and describe the business use cases and the reasons for choosing these variable attributes in detail.</p>
+     * <li><p>Provide the content of variable parameters and describe the business scenario and the reason for selecting the variable attribute in detail.</p>
      * </li>
-     * <li><p>You can provide the website links, registered domain names, or app store download links of your actual business.</p>
+     * <li><p>Provide the website link of your actual business, filed domain name address, or app marketplace download link.</p>
      * </li>
-     * <li><p>For login scenarios, you can provide a test account and password.</p>
+     * <li><p>For logon scenarios, provide a test account and password.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>当前的短信签名应用于双11大促推广营销</p>
+     * <p>The current SMS signature is used for Double 11 promotional marketing.</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -44,17 +44,17 @@ public class AddSmsSignRequest extends TeaModel {
     public java.util.List<AddSmsSignRequestSignFileList> signFileList;
 
     /**
-     * <p>The signature name. The signature name must comply with the <a href="~~108076#section-0p8-qn8-mmy~~">Signature specifications</a>.</p>
+     * <p>The signature name. The signature name must comply with the <a href="~~108076#section-0p8-qn8-mmy~~">signature specifications</a>.</p>
      * <blockquote>
      * <ul>
-     * <li>Signature names are case-insensitive. For example, [Aliyun Communication] and [aliyun communication] are considered the same name.</li>
-     * <li>When your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send SMS messages by default.</li>
+     * <li>Signature names are case-insensitive. For example, <strong>Aliyun Communication</strong> and <strong>aliyun communication</strong> are considered the same name.</li>
+     * <li>If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send messages by default.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>China Chinese Chinese.</p>
      */
     @NameInMap("SignName")
     public String signName;
@@ -62,16 +62,16 @@ public class AddSmsSignRequest extends TeaModel {
     /**
      * <p>The source of the signature. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Full name or abbreviation of an enterprise or public institution.</li>
-     * <li><strong>1</strong>: Full name or abbreviation of a website registered with the Ministry of Industry and Information Technology (MIIT).</li>
-     * <li><strong>2</strong>: Full name or abbreviation of an app.</li>
-     * <li><strong>3</strong>: Full name or abbreviation of an official account or mini program.</li>
-     * <li><strong>4</strong>: Full name or abbreviation of an e-commerce platform store name.</li>
-     * <li><strong>5</strong>: Full name or abbreviation of a trademark name.</li>
+     * <li><strong>0</strong>: the full name or abbreviation of an enterprise or public institution.</li>
+     * <li><strong>1</strong>: the full name or abbreviation of a website that has an Chinese Chinese Chinese Chinese filing.</li>
+     * <li><strong>2</strong>: the full name or abbreviation of an app.</li>
+     * <li><strong>3</strong>: the full name or abbreviation of an official account or mini program.</li>
+     * <li><strong>4</strong>: the full name or abbreviation of an e-commerce store.</li>
+     * <li><strong>5</strong>: the full name or abbreviation of a trademark.</li>
      * </ul>
-     * <p>For detailed descriptions of signature sources, see <a href="https://help.aliyun.com/en/sms/user-guide/signature-specifications-1?spm=a2c4g.11186623.0.0.4f9710fder2gR7#section-xup-k46-yi4">Signature source</a>.</p>
+     * <p>For more information about signature sources, see <a href="https://www.alibabacloud.com/help/en/sms/user-guide/signature-specifications-1#section-xup-k46-yi4">Signature sources</a>.</p>
      * <blockquote>
-     * <p>This API does not support applying for signatures whose signature source is <strong>Test or learning</strong> or <strong>Online trial</strong>. If you need to apply for signatures with these two sources, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign/add/qualification">Short Message Service (SMS) console</a> to submit your application.</p>
+     * <p>This operation does not support applying for signatures whose source is <strong>Testing or Learning</strong> or <strong>Online Trial</strong>. To apply for signatures with these sources, go to the <a href="https://dysms.console.aliyun.com/domestic/text/sign/add/qualification">China Chinese Chinese console</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -82,10 +82,10 @@ public class AddSmsSignRequest extends TeaModel {
     public Integer signSource;
 
     /**
-     * <p>The type of the signature.</p>
+     * <p>The type of the signature. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Verification code</li>
-     * <li><strong>1</strong>: General-purpose</li>
+     * <li><strong>0</strong>: verification code</li>
+     * <li><strong>1</strong>: general-purpose</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -165,8 +165,8 @@ public class AddSmsSignRequest extends TeaModel {
 
     public static class AddSmsSignRequestSignFileList extends TeaModel {
         /**
-         * <p>The Base64-encoded string of the qualification certificate file for the signature. The image size cannot exceed 2 MB. In some scenarios, you need to upload a certificate file when you apply for a signature.</p>
-         * <p>For detailed specifications, see <a href="https://help.aliyun.com/document_detail/463316.html">File upload specifications</a>.</p>
+         * <p>The Base64-encoded string of the qualification certificate file for the signature. The image cannot exceed 2 MB. In some scenarios, you must upload a certificate file when applying for a signature.</p>
+         * <p>For more information, see <a href="https://help.aliyun.com/document_detail/463316.html">File upload specifications</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -176,9 +176,9 @@ public class AddSmsSignRequest extends TeaModel {
         public String fileContents;
 
         /**
-         * <p>The format of the signature certificate file. Multiple images can be uploaded. Currently, JPG, PNG, GIF, and JPEG formats are supported. In some scenarios, you need to upload a certificate file when you apply for a signature.</p>
+         * <p>The format of the certificate file for the signature. You can upload multiple images. Supported plaintext formats are JPG, PNG, GIF, and JPEG. In some scenarios, you must upload a certificate file when applying for a signature.</p>
          * <blockquote>
-         * <p>If the signature is for third-party use or if you are an individual-certified user whose self-use signature source is an enterprise or public institution name, you also need to upload a certificate file and a power of attorney. For more information, see <a href="https://help.aliyun.com/document_detail/108076.html">Certificate file</a> and <a href="https://help.aliyun.com/document_detail/56741.html">Power of attorney</a>.</p>
+         * <p>If the signature is used by others or the signature source of a user who has completed verify your identity - Individual account is an enterprise or public institution name, you must also upload a certificate file and a delegate authorization letter. For details, see <a href="https://help.aliyun.com/document_detail/108076.html">Certificate files</a> and <a href="https://help.aliyun.com/document_detail/56741.html">Letter of authorization</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

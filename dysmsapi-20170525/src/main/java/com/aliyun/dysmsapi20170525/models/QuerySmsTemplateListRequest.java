@@ -17,7 +17,7 @@ public class QuerySmsTemplateListRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of templates displayed per page. Valid values: <strong>1 to 50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of templates to return on each page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -30,6 +30,12 @@ public class QuerySmsTemplateListRequest extends TeaModel {
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
+
+    /**
+     * <p>The specification code of Short Message Service, which is used to filter templates.</p>
+     */
+    @NameInMap("SkuCode")
+    public String skuCode;
 
     public static QuerySmsTemplateListRequest build(java.util.Map<String, ?> map) throws Exception {
         QuerySmsTemplateListRequest self = new QuerySmsTemplateListRequest();
@@ -74,6 +80,14 @@ public class QuerySmsTemplateListRequest extends TeaModel {
     }
     public Long getResourceOwnerId() {
         return this.resourceOwnerId;
+    }
+
+    public QuerySmsTemplateListRequest setSkuCode(String skuCode) {
+        this.skuCode = skuCode;
+        return this;
+    }
+    public String getSkuCode() {
+        return this.skuCode;
     }
 
 }

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySmsAppIcpRecordRequest extends TeaModel {
     /**
-     * <p>A list of icp record entity IDs.</p>
+     * <p>The list of ICP filing entity IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AppIcpRecordIdList")

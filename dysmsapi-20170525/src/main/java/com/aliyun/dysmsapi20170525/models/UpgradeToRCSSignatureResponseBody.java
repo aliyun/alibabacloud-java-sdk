@@ -4,36 +4,57 @@ package com.aliyun.dysmsapi20170525.models;
 import com.aliyun.tea.*;
 
 public class UpgradeToRCSSignatureResponseBody extends TeaModel {
+    /**
+     * <p>The details returned when access is denied.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>None</p>
+     */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
+     * <p>The request status code. A return value of OK indicates that the request was successful.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>OK</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public UpgradeToRCSSignatureResponseBodyData data;
 
     /**
+     * <p>The description of the status code.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>OK</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
+     * <p>Indicates whether the call was successful.</p>
+     * <ul>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
-     * <p>false</p>
+     * <p>true</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -93,15 +114,19 @@ public class UpgradeToRCSSignatureResponseBody extends TeaModel {
 
     public static class UpgradeToRCSSignatureResponseBodyData extends TeaModel {
         /**
+         * <p>The unique identifier of the chatbot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>RCS_CHATBOT_123410123</p>
          */
         @NameInMap("ChatbotCode")
         public String chatbotCode;
 
         /**
+         * <p>The unique identifier of the signature.</p>
+         * 
          * <strong>example:</strong>
-         * <p>14</p>
+         * <p>100000</p>
          */
         @NameInMap("SignId")
         public Long signId;

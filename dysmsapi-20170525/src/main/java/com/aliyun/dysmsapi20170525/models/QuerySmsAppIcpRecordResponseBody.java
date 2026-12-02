@@ -5,21 +5,19 @@ import com.aliyun.tea.*;
 
 public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates a successful request.</p>
-     * </li>
-     * <li><p>For other error codes, see the <a href="https://help.aliyun.com/document_detail/101346.htm">error code list</a>.</p>
-     * </li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.htm">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>A list of APP-ICP record entity details.</p>
+     * <p>The list of app ICP filing entity details.</p>
      */
     @NameInMap("Data")
     public java.util.List<QuerySmsAppIcpRecordResponseBodyData> data;
@@ -53,11 +51,11 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the API call was successful. Valid values:</p>
+     * <p>Specifies whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call was successful.</p>
+     * <li><p><strong>true</strong>: The operation is successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: The call failed.</p>
+     * <li><p><strong>false</strong>: The operation fails.</p>
      * </li>
      * </ul>
      * 
@@ -122,7 +120,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
 
     public static class QuerySmsAppIcpRecordResponseBodyData extends TeaModel {
         /**
-         * <p>The approval date.</p>
+         * <p>The approval date in the YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-01-01</p>
@@ -131,7 +129,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         public String appApprovalDate;
 
         /**
-         * <p>The icp filing/license number.</p>
+         * <p>The ICP filing number or license number.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -140,7 +138,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         public String appIcpLicenseNumber;
 
         /**
-         * <p>The ID of the APP-ICP record material.</p>
+         * <p>The app ICP filing material ID.</p>
          * 
          * <strong>example:</strong>
          * <p>51</p>
@@ -149,7 +147,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         public Long appIcpRecordId;
 
         /**
-         * <p>The OSS fileKey for the APP-ICP record screenshot.</p>
+         * <p>The file key of the app ICP filing screenshot returned by OSS.</p>
          * 
          * <strong>example:</strong>
          * <p>10000025<em><strong><strong>02/ac181696-</strong></strong>-49c6-90dc-50689267aa00_mhsjd8b8_17****</em>662348.jpeg</p>
@@ -158,7 +156,7 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         public String appIcpRecordPic;
 
         /**
-         * <p>The URL of the APP-ICP record screenshot.</p>
+         * <p>The URL of the app ICP filing screenshot.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&OSSAccessKeyId=bypFN****73PsLI&Signature=BygI9X****h7%2FXmFIo****FB2c%3D">https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&amp;OSSAccessKeyId=bypFN****73PsLI&amp;Signature=BygI9X****h7%2FXmFIo****FB2c%3D</a></p>
@@ -167,28 +165,28 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
         public String appIcpRecordPicUrl;
 
         /**
-         * <p>The hosting unit name.</p>
+         * <p>The name of the organizer.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云</p>
+         * <p>Alibaba Cloud</p>
          */
         @NameInMap("AppPrincipalUnitName")
         public String appPrincipalUnitName;
 
         /**
-         * <p>APP实际运行截图Osskey</p>
+         * <p>The OSS key of the app runtime screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         @NameInMap("AppRuntimePic")
         public String appRuntimePic;
 
         /**
-         * <p>APP实际运行截图url地址</p>
+         * <p>The URL of the app runtime screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value</p>
          */
         @NameInMap("AppRuntimePicUrl")
         public String appRuntimePicUrl;
@@ -197,34 +195,34 @@ public class QuerySmsAppIcpRecordResponseBody extends TeaModel {
          * <p>The app service name.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试</p>
+         * <p>Test</p>
          */
         @NameInMap("AppServiceName")
         public String appServiceName;
 
         /**
-         * <p>APP应用商店下载截图Osskey</p>
+         * <p>The OSS key of the app store download screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value</p>
          */
         @NameInMap("AppStoreDownloadPic")
         public String appStoreDownloadPic;
 
         /**
-         * <p>APP应用商店下载截图url地址</p>
+         * <p>The URL of the app store download screenshot.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Sample value</p>
          */
         @NameInMap("AppStoreDownloadPicUrl")
         public String appStoreDownloadPicUrl;
 
         /**
-         * <p>The app store link.</p>
+         * <p>The link to the app in the app store.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420">https://apps.apple.com/cn/app/阿里云/id981011420</a></p>
+         * <p><a href="https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420">https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420</a></p>
          */
         @NameInMap("Domain")
         public String domain;

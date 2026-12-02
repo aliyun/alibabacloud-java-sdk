@@ -11,7 +11,7 @@ public class GetMediaResourceIdRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;img_rate\&quot;:\&quot;oneToOne\&quot;}</p>
+     * <p>{&quot;img_rate&quot;:&quot;oneToOne&quot;}</p>
      */
     @NameInMap("ExtendInfo")
     public String extendInfo;
@@ -30,13 +30,13 @@ public class GetMediaResourceIdRequest extends TeaModel {
      * <p>The description of the uploaded resource.</p>
      * 
      * <strong>example:</strong>
-     * <p>图片信息</p>
+     * <p>Image information.</p>
      */
     @NameInMap("Memo")
     public String memo;
 
     /**
-     * <p>The address of the resource to retrieve.</p>
+     * <p>The resource address to retrieve.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,16 +48,16 @@ public class GetMediaResourceIdRequest extends TeaModel {
     /**
      * <p>The resource type.</p>
      * <ul>
-     * <li><strong>1</strong>: Text</li>
-     * <li><strong>2</strong>: Image. Small images must not exceed 100 KB. Large images must not exceed 2 MB. Images must be clear. Supported formats: JPG, JPEG, PNG.</li>
-     * <li><strong>3</strong>: Audio</li>
-     * <li><strong>4</strong>: Video. Supported format: MP4.<blockquote>
+     * <li><strong>1</strong>: text.</li>
+     * <li><strong>2</strong>: image. Small images are limited to 100 KB, and large images are limited to 2 MB. Images must be clear. Supported image formats: JPG, JPEG, and PNG.</li>
+     * <li><strong>3</strong>: audio.</li>
+     * <li><strong>4</strong>: video. Supported video format: MP4.<blockquote>
      * <ul>
-     * <li>If the resource type is image, <strong>img_rate</strong> is required.</li>
+     * <li>When the resource type is image, <strong>img_rate</strong> is required.</li>
      * <li>1:1 ratio: oneToOne</li>
      * <li>16:9 ratio: sixteenToNine</li>
      * <li>3:1 ratio: threeToOne</li>
-     * <li>48:65 ratio: fortyEightToSixtyFiv.</li>
+     * <li>48:65 ratio: fortyEightToSixtyFiv</li>
      * </ul>
      * </blockquote>
      * </li>

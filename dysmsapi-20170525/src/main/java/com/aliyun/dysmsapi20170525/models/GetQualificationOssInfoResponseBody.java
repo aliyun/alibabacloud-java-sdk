@@ -8,7 +8,7 @@ public class GetQualificationOssInfoResponseBody extends TeaModel {
      * <p>The details about the access denial. This parameter is returned only if the RAM check fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;

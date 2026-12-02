@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryMobilesCardSupportShrinkRequest extends TeaModel {
     /**
-     * <p>The encryption method for the phone number. Valid values:</p>
+     * <p>The encryption method for phone numbers. Valid values:</p>
      * <ul>
      * <li>SHA1: SHA1 encryption.</li>
-     * <li>NORMAL: no encryption. The phone number is transmitted in plaintext.</li>
+     * <li>NORMAL: No encryption. Phone numbers are transmitted in plaintext.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,9 +28,9 @@ public class QueryMobilesCardSupportShrinkRequest extends TeaModel {
     public String mobilesShrink;
 
     /**
-     * <p>The code of the card SMS template. To view the code, log on to the console and choose <strong>Domestic Messages</strong> &gt; <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a>.</p>
+     * <p>The code of the card SMS template. You can view the code on the China Mainland Message &gt; <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page in the console.</p>
      * <blockquote>
-     * <p>The template must be added and approved.</p>
+     * <p>The template must be a card SMS template that has been added and approved.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class QuerySmsTemplateResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
-     * </li>
-     * <li><p>For a list of other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The time when the template was created.</p>
+     * <p>The time when the SMS template was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-06-03 10:02:34</p>
@@ -38,16 +36,14 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The review notes for the template.</p>
+     * <p>The template review remark.</p>
      * <ul>
-     * <li><p>If the review status is <strong>Approved</strong> or <strong>Reviewing</strong>, the message &quot;No review remarks&quot; is returned.</p>
-     * </li>
-     * <li><p>If the review status is <strong>Rejected</strong>, the reason for the rejection is returned.</p>
-     * </li>
+     * <li>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, Reason returns &quot;No review remark&quot;.</li>
+     * <li>If the review status is <strong>Rejected</strong>, Reason returns the specific cause of the rejection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>无审批备注</p>
+     * <p>No review remark</p>
      */
     @NameInMap("Reason")
     public String reason;
@@ -62,7 +58,7 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The template code.</p>
+     * <p>The SMS template code.</p>
      * 
      * <strong>example:</strong>
      * <p>SMS_1525****</p>
@@ -71,34 +67,30 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The template content.</p>
+     * <p>The SMS template content.</p>
      * 
      * <strong>example:</strong>
-     * <p>亲爱的会员！阿里云短信服务祝您新年快乐！</p>
+     * <p>Dear member! Alibaba Cloud SMS wishes you a Happy New Year!</p>
      */
     @NameInMap("TemplateContent")
     public String templateContent;
 
     /**
-     * <p>The template name.</p>
+     * <p>The SMS template name.</p>
      * 
      * <strong>example:</strong>
-     * <p>通知短信</p>
+     * <p>SMS notification</p>
      */
     @NameInMap("TemplateName")
     public String templateName;
 
     /**
-     * <p>The review status of the template. Valid values:</p>
+     * <p>The template review status. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Reviewing.</p>
-     * </li>
-     * <li><p><strong>1</strong>: Approved.</p>
-     * </li>
-     * <li><p><strong>2</strong>: Rejected. The reason for the rejection is returned in the response. For more information, see <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling a failed review</a>. You can then call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API or modify the template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</p>
-     * </li>
-     * <li><p><strong>10</strong>: Canceled.</p>
-     * </li>
+     * <li><strong>0</strong>: Under review.</li>
+     * <li><strong>1</strong>: Approved.</li>
+     * <li><strong>2</strong>: Rejected. The cause of the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/419287.html">ModifySmsTemplate</a> API operation, or modify the SMS template on the <a href="https://dysms.console.aliyun.com/domestic/text/template">Template Management</a> page.</li>
+     * <li><strong>10</strong>: Review canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -108,16 +100,12 @@ public class QuerySmsTemplateResponseBody extends TeaModel {
     public Integer templateStatus;
 
     /**
-     * <p>The message type. Valid values:</p>
+     * <p>The SMS type. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Verification code.</p>
-     * </li>
-     * <li><p><strong>1</strong>: Message notification.</p>
-     * </li>
-     * <li><p><strong>2</strong>: Promotional message.</p>
-     * </li>
-     * <li><p><strong>3</strong>: International message.</p>
-     * </li>
+     * <li><strong>0</strong>: Verification code.</li>
+     * <li><strong>1</strong>: SMS notification.</li>
+     * <li><strong>2</strong>: Promotional message.</li>
+     * <li><strong>3</strong>: International and Hong Kong, Macao, and Taiwan message.</li>
      * </ul>
      * 
      * <strong>example:</strong>

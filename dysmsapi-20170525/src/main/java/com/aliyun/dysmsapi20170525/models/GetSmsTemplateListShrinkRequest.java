@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetSmsTemplateListShrinkRequest extends TeaModel {
     /**
-     * <p>模板审核状态</p>
+     * <p>The template audit status.</p>
      * 
      * <strong>example:</strong>
-     * <p>53</p>
+     * <p>1</p>
      */
     @NameInMap("AuditStatus")
     public Long auditStatus;
@@ -17,19 +17,19 @@ public class GetSmsTemplateListShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>页码, 默认1</p>
+     * <p>The page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
-     * <p>75</p>
+     * <p>1</p>
      */
     @NameInMap("PageIndex")
     public Long pageIndex;
 
     /**
-     * <p>每页数量，默认10</p>
+     * <p>The number of entries per page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
-     * <p>72</p>
+     * <p>10</p>
      */
     @NameInMap("PageSize")
     public Long pageSize;
@@ -41,52 +41,52 @@ public class GetSmsTemplateListShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>签名</p>
+     * <p>The signature name.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>SampleSignature</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>模板code</p>
+     * <p>The template code.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>SMS_1688168</p>
      */
     @NameInMap("TemplateCode")
     public String templateCode;
 
     /**
-     * <p>模板名称</p>
+     * <p>The template name.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>TemplateName</p>
      */
     @NameInMap("TemplateName")
     public String templateName;
 
     /**
-     * <p>模板标签</p>
+     * <p>The template tag.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>[{&quot;TagKey&quot;:&quot;test2&quot;,&quot;TagValue&quot;:&quot;test modification,test22&quot;},{&quot;TagKey&quot;:&quot;book&quot;,&quot;TagValue&quot;:&quot;sanguo&quot;}]</p>
      */
     @NameInMap("TemplateTag")
     public String templateTag;
 
     /**
-     * <p>模板类型</p>
+     * <p>The templatetype.</p>
      * 
      * <strong>example:</strong>
-     * <p>52</p>
+     * <p>0</p>
      */
     @NameInMap("TemplateType")
     public Long templateType;
 
     /**
-     * <p>模板状态</p>
+     * <p>The template status.</p>
      */
     @NameInMap("UsableStateList")
     public String usableStateListShrink;

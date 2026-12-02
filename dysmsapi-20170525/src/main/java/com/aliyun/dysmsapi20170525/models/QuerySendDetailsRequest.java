@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class QuerySendDetailsRequest extends TeaModel {
     /**
-     * <p>The delivery receipt ID. This is the <code>BizId</code> returned in the response when you call the <a href="https://help.aliyun.com/document_detail/419273.html">SendSms</a> or <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> operation.</p>
+     * <p>The ID of the sending receipt, which is the sending serial number. This is the BizId field in the response when you call the <a href="https://help.aliyun.com/document_detail/419273.html">SendSms</a> or <a href="https://help.aliyun.com/document_detail/419274.html">SendBatchSms</a> operation to send an SMS message.</p>
      * <blockquote>
-     * <p>You can specify only one <code>BizId</code>.</p>
+     * <p>You can specify only one BizId value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class QuerySendDetailsRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The current page number for paginated results.</p>
+     * <p>The current page number of the sending records.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class QuerySendDetailsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number of delivery records to return on each page.</p>
+     * <p>The number of SMS records to return on each page.</p>
      * <p>Valid values: 1 to 50.</p>
      * <p>This parameter is required.</p>
      * 
@@ -41,12 +41,10 @@ public class QuerySendDetailsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The phone number to query. The format is as follows:</p>
+     * <p>The phone number to be queried. Format:</p>
      * <ul>
-     * <li><p>For messages to the Chinese mainland, use an 11-digit phone number, such as 1390000\<em>\</em>\<em>\</em>.</p>
-     * </li>
-     * <li><p>For international SMS, use the format: country/region code + phone number, such as 8520000\<em>\</em>\<em>\</em>.</p>
-     * </li>
+     * <li>Domestic SMS: an 11-digit phone number, such as 1390000****.</li>
+     * <li>International or Hong Kong, Macao, and Taiwan SMS: country code + phone number, such as 8520000****.</li>
      * </ul>
      * <blockquote>
      * <p>You can specify only one phone number.</p>
@@ -66,8 +64,8 @@ public class QuerySendDetailsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The date when the SMS message was sent. You can query records from the past 30 days.</p>
-     * <p>Format: <strong>yyyyMMdd</strong>, for example, 20250601.</p>
+     * <p>The date when the SMS message was sent. You can query records from the last 30 days.</p>
+     * <p>Format: <strong>yyyyMMdd</strong>, such as 20250601.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class QuerySmsSignResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p><code>OK</code> indicates that the request was successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,16 +36,14 @@ public class QuerySmsSignResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The review reason.</p>
+     * <p>The review remarks.</p>
      * <ul>
-     * <li><p>If the review status is <strong>Approved</strong> or <strong>Pending Review</strong>, this parameter is empty.</p>
-     * </li>
-     * <li><p>If the review status is <strong>Rejected</strong>, this parameter provides the reason for the rejection.</p>
-     * </li>
+     * <li>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, the Reason parameter displays &quot;No review remarks&quot;.</li>
+     * <li>If the review status is <strong>Rejected</strong>, the Reason parameter displays the specific reason for the rejection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>文件不能证明信息真实性，请重新上传</p>
+     * <p>The file cannot prove the authenticity of the information. Upload it again</p>
      */
     @NameInMap("Reason")
     public String reason;
@@ -65,22 +61,18 @@ public class QuerySmsSignResponseBody extends TeaModel {
      * <p>The SMS signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The review status of the SMS signature. Valid values:</p>
+     * <p>The review status of the signature. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Pending Review.</p>
-     * </li>
-     * <li><p><strong>1</strong>: Approved.</p>
-     * </li>
-     * <li><p><strong>2</strong>: Rejected. For details, see the <code>Reason</code> parameter.</p>
-     * </li>
-     * <li><p><strong>10</strong>: Canceled.</p>
-     * </li>
+     * <li><strong>0</strong>: Under review.</li>
+     * <li><strong>1</strong>: Approved.</li>
+     * <li><strong>2</strong>: Rejected. Check the Reason response parameter for the reason.</li>
+     * <li><strong>10</strong>: Canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,18 +5,18 @@ import com.aliyun.tea.*;
 
 public class CreateSmsTrademarkResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>If OK is returned, the request was successful.</li>
+     * <li>A value of OK indicates that the request is successful.</li>
      * <li>For other error codes, see the error code list in this topic or <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
@@ -54,11 +54,11 @@ public class CreateSmsTrademarkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the API operation is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call was successful.</p>
+     * <li><p><strong>true</strong>: The call is successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: The call failed.</p>
+     * <li><p><strong>false</strong>: The call fails.</p>
      * </li>
      * </ul>
      * 

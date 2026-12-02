@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class AddShortUrlResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p>A value of <code>OK</code> indicates that the request was successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error Code List</a>.</p>
-     * </li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,13 +18,13 @@ public class AddShortUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The details of the short URL.</p>
+     * <p>The short URL details.</p>
      */
     @NameInMap("Data")
     public AddShortUrlResponseBodyData data;
 
     /**
-     * <p>The message that describes the status.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -82,9 +80,9 @@ public class AddShortUrlResponseBody extends TeaModel {
 
     public static class AddShortUrlResponseBodyData extends TeaModel {
         /**
-         * <p>The expiration time of the short URL.</p>
+         * <p>The expiration time of the short URL service. Format: YYYY-MM-DD HH:mm:ss.</p>
          * <blockquote>
-         * <p>The value of <strong>ExpireDate</strong> is always on the hour.</p>
+         * <p>The value of <strong>ExpireDate</strong> is a time frame.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -94,7 +92,7 @@ public class AddShortUrlResponseBody extends TeaModel {
         public String expireDate;
 
         /**
-         * <p>The generated short URL.</p>
+         * <p>The generated short URL service address.</p>
          * 
          * <strong>example:</strong>
          * <p>http://****.cn/6y8uy7</p>
@@ -103,7 +101,7 @@ public class AddShortUrlResponseBody extends TeaModel {
         public String shortUrl;
 
         /**
-         * <p>The source URL that was shortened.</p>
+         * <p>The original URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.****.com/product/sms">https://www.****.com/product/sms</a></p>

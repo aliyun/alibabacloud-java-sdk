@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateSmsSignRequest extends TeaModel {
     /**
-     * <p>The APP-ICP filing entity ID.</p>
+     * <p>The ID of the app ICP filing entity.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is required when SignSource is set to 2.</li>
-     * <li>You can obtain the filing entity ID by calling the <a href="~~CreateSmsAppIcpRecord~~">CreateSmsAppIcpRecord</a> operation.</li>
+     * <li>When SignSource is 2, the ICP filing entity ID is required.</li>
+     * <li>You can obtain the ICP filing entity ID by calling the <a href="~~CreateSmsAppIcpRecord~~">Create an ICP filing entity</a> API operation.</li>
      * </ul>
      * </blockquote>
      * 
@@ -21,8 +21,8 @@ public class CreateSmsSignRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>Notice:  The signature source of launched apps is no longer supported.
-     * The app store link. If the signature source is a launched app, that is, SignSource is set to 2, specify a link that starts with http:// or https:// and make sure the app is already launched.</p>
+     * <p>Notice: Signatures from launched apps are no longer supported.
+     * The app store link. If the signature source is &quot;Launched App&quot;, which means the value of SignSource is 2, enter an app store link starting with http:// or https://, and ensure that the app is launched.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class CreateSmsSignRequest extends TeaModel {
     public String applySceneContent;
 
     /**
-     * <p>The ID of the power of attorney. When the signature is for third-party use, this parameter is required. Otherwise, the signature review will not pass. The unified social credit code in the power of attorney must match the unified social credit code in the qualification information bound to the signature. Otherwise, the signature creation fails.</p>
+     * <p>The ID of the letter of authorization. When the signature is for third-party use, the letter of authorization ID cannot be empty, otherwise the signature review will fail. The unified social credit code in the letter of authorization must be consistent with the unified social credit code field in the qualification information bound to the signature, otherwise the signature creation fails.</p>
      * 
      * <strong>example:</strong>
      * <p>1000********1234</p>
@@ -41,7 +41,7 @@ public class CreateSmsSignRequest extends TeaModel {
     public Long authorizationLetterId;
 
     /**
-     * <p>The supplementary materials. Upload business proof files or business screenshots to help reviewers understand your business details. See <a href="~~108076#section-xup-k46-yi4~~">Signature application materials</a> and upload the relevant materials.</p>
+     * <p>Additional materials. Upload supplementary business proof documents or business screenshots to help reviewers understand your business details. For more information, see <a href="~~108076#section-xup-k46-yi4~~">Signature application materials</a> to upload relevant materials.</p>
      */
     @NameInMap("MoreData")
     public java.util.List<String> moreData;
@@ -53,7 +53,7 @@ public class CreateSmsSignRequest extends TeaModel {
      * <p>The ID of the approved qualification.</p>
      * <blockquote>
      * <ul>
-     * <li>Before applying for an SMS signature, <a href="https://help.aliyun.com/document_detail/2539801.html">apply for a qualification</a>.</li>
+     * <li>Before applying for a text message signature, <a href="https://help.aliyun.com/document_detail/2539801.html">apply for a qualification</a> first.</li>
      * <li>You can view the qualification ID on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page.</li>
      * </ul>
      * </blockquote>
@@ -66,19 +66,19 @@ public class CreateSmsSignRequest extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p>The description of the SMS signature scenario. This is one of the reference materials for signature review. The description can be up to 200 characters in length.</p>
+     * <p>The scenario description of the text message signature. This is one of the reference information for signature review. The length cannot exceed 200 characters.</p>
      * <blockquote>
      * <ul>
-     * <li>You can describe the scenarios of your online service and provide links to the actual business website or marketplace download page.</li>
-     * <li>You can provide a complete SMS example that reflects your business scenario.</li>
-     * <li>You can provide the pass parameter content of variables and describe in detail the business scenario and the reason for selecting the variable property.</li>
-     * <li>If the signature involves a government or public institution, specify the landline phone number of the institution.</li>
+     * <li>You can provide the usage scenarios of launched services and provide website links or app store download links of the actual services.</li>
+     * <li>You can provide a complete text message example to reflect your business scenario.</li>
+     * <li>You can provide the parameter passing content of variables to describe the business usage scenarios and the reasons for choosing this variable attribute in detail.</li>
+     * <li>If the signature involves government or enterprise institutions, note the fixed telephone number of the institution.</li>
      * </ul>
      * </blockquote>
-     * <p>A well-documented application description improves the review efficiency for signatures and templates. Failure to follow the specifications or leaving this field empty may affect the approval of your signature.</p>
+     * <p>Complete application descriptions improve the review efficiency of signatures and templates. Failure to fill in or filling in incorrectly according to the specifications may affect the approval of your signature review.</p>
      * 
      * <strong>example:</strong>
-     * <p>登录场景使用验证码</p>
+     * <p>Use verification codes for logon scenarios</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -90,35 +90,35 @@ public class CreateSmsSignRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The signature name. The signature name must comply with the <a href="~~108076#section-0p8-qn8-mmy~~">signature specifications</a>:</p>
+     * <p>The name of the signature. The signature name must comply with the <a href="~~108076#section-0p8-qn8-mmy~~">Signature specifications</a>:</p>
      * <ul>
-     * <li><p>The name must be 2 to 12 characters in length and cannot contain words such as &quot;test&quot;.</p>
+     * <li><p>The length is limited to 2 to 18 characters. Words such as &quot;test&quot; are not supported.</p>
      * </li>
-     * <li><p>The name cannot contain symbols such as 【】, (), or []. Special characters such as commas, periods, and spaces are not supported.</p>
+     * <li><p>Symbols such as [], (), and [] are not supported. Special characters such as enumeration commas, commas, periods, and spaces are not supported.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Signature names are case-sensitive. For example, 【Aliyun通信】 and 【aliyun通信】 are treated as two different signatures.</li>
-     * <li>If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send SMS messages by default.</li>
+     * <li>The signature name is case-sensitive. For example, [Aliyun Communication] and [aliyun Communication] are considered two different signatures.</li>
+     * <li>If your verification code signature and general signature have the same name, the system uses the general signature to send text messages by default.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云验证码</p>
+     * <p>Alibaba Cloud Verification Code</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The signature source. Valid values:</p>
+     * <p>The source of the signature. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: full name or abbreviation of an enterprise or public institution. <strong>(Recommended)</strong></li>
-     * <li><strong>5</strong>: full name or abbreviation of a trademark.</li>
-     * <li><strong>2</strong>: full name or abbreviation of an app. <strong>(Not recommended)</strong></li>
+     * <li><strong>0</strong>: The full name or abbreviation of an enterprise or institution. <strong>(Recommended)</strong></li>
+     * <li><strong>5</strong>: The full name or abbreviation of a trademark.</li>
+     * <li><strong>2</strong>: The full name or abbreviation of an app. <strong>(Not recommended)</strong></li>
      * </ul>
-     * <p>For more information about signature sources, see <a href="~~108076#section-fow-bfu-wo9~~">Signature sources</a>.</p>
+     * <p>For detailed descriptions of signature sources, see <a href="~~108076#section-fow-bfu-wo9~~">Signature sources</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -128,14 +128,14 @@ public class CreateSmsSignRequest extends TeaModel {
     public Integer signSource;
 
     /**
-     * <p>The signature type. Valid values:</p>
+     * <p>The type of the signature. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: verification code.</p>
+     * <li><p><strong>0</strong>: Verification code.</p>
      * </li>
-     * <li><p><strong>1</strong>: general-purpose (default).</p>
+     * <li><p><strong>1</strong>: General (default).</p>
      * </li>
      * </ul>
-     * <p>We recommend that you use the default value: <strong>general-purpose</strong>.</p>
+     * <p>Use the default value: <strong>General</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -144,13 +144,13 @@ public class CreateSmsSignRequest extends TeaModel {
     public Integer signType;
 
     /**
-     * <p>The signature purpose. Valid values:</p>
+     * <p>The purpose of the signature. Valid values:</p>
      * <ul>
-     * <li><p>false: for personal use (default). The signature is the enterprise name, website, or product name verified under this account.</p>
+     * <li><p>false: Self-use (default). The signature is the enterprise, website, or product name verified under the current account.</p>
      * </li>
-     * <li><p>true: for third-party use. The signature is the enterprise name, website, or product name not verified under this account.</p>
+     * <li><p>true: Third-party use. The signature is an enterprise, website, or product name not verified under the current account.</p>
      * <blockquote>
-     * <p>Notice: If the signature is for personal use, select a qualification ID for personal use. If the signature is for third-party use, select a qualification ID for third-party use..</p>
+     * <p>Notice: When the signature is for self-use, select a self-use qualification ID. When the signature is for third-party use, select a third-party qualification ID.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -162,19 +162,19 @@ public class CreateSmsSignRequest extends TeaModel {
     public Boolean thirdParty;
 
     /**
-     * <p>The trademark entity ID.</p>
+     * <p>The ID of the trademark entity.</p>
      * <blockquote>
      * <ul>
      * <li><ol>
-     * <li>This parameter is required when SignSource is set to 5.</li>
+     * <li>When SignSource is 5, the trademark entity ID is required.</li>
      * </ol>
      * </li>
      * <li><ol start="2">
-     * <li>You can obtain the trademark entity ID by calling the <a href="~~CreateSmsTrademark~~">CreateSmsTrademark</a> operation.</li>
+     * <li>You can obtain the trademark entity ID by calling the <a href="~~CreateSmsTrademark~~">Create a trademark entity</a> API operation.</li>
      * </ol>
      * </li>
      * <li><ol start="3">
-     * <li>Based on carrier real-name registration requirements, provide the relevant field information. Otherwise, the probability of review rejection or carrier registration failure increases significantly.</li>
+     * <li>According to the real-name registration and reporting regulatory requirements of operators, you must transmit the relevant field information. Otherwise, the probability of review failure or operator reporting failure will significantly increase.</li>
      * </ol>
      * </li>
      * </ul>

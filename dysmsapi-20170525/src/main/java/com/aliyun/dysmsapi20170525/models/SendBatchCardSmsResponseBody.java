@@ -7,8 +7,8 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li>If <strong>OK</strong> is returned, the request is successful.</li>
-     * <li>For information about other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,11 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call is successful.</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: The call fails.</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 
@@ -86,7 +86,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
 
     public static class SendBatchCardSmsResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the card SMS sending task.</p>
+         * <p>The sending ID of the card message.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -95,7 +95,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         public String bizCardId;
 
         /**
-         * <p>The ID of the digital SMS sending task.</p>
+         * <p>The sending ID of the digital message.</p>
          * 
          * <strong>example:</strong>
          * <p>3214</p>
@@ -104,7 +104,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         public String bizDigitalId;
 
         /**
-         * <p>The ID of the text SMS sending task.</p>
+         * <p>The sending ID of the text message.</p>
          * 
          * <strong>example:</strong>
          * <p>3256</p>
@@ -113,12 +113,12 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         public String bizSmsId;
 
         /**
-         * <p>The review status of the card SMS template. Valid values:</p>
+         * <p>The review status of the card message template. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Under review.</li>
          * <li><strong>1</strong>: Approved.</li>
          * <li><strong>2</strong>: Rejected.<blockquote>
-         * <p>For SMS messages that are rejected, you can configure the fallback process by using the <strong>FallbackType</strong> parameter.</p>
+         * <p>Messages with rejected templates can be configured with a fallback process by using the <strong>FallbackType</strong> field.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -130,7 +130,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         public Integer cardTmpState;
 
         /**
-         * <p>The mobile phone numbers that receive the card SMS messages.</p>
+         * <p>The phone numbers that received card messages.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>
@@ -139,7 +139,7 @@ public class SendBatchCardSmsResponseBody extends TeaModel {
         public String mediaMobiles;
 
         /**
-         * <p>The fallback phone numbers.</p>
+         * <p>The phone numbers that fell back.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>

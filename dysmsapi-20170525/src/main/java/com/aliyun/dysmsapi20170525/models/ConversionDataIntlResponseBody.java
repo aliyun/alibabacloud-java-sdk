@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ConversionDataIntlResponseBody extends TeaModel {
     /**
-     * <p>状态码。取值：</p>
+     * <p>The status code. Valid values:</p>
      * <ul>
-     * <li><p>OK：代表请求成功。</p>
+     * <li><p>OK: The request was successful.</p>
      * </li>
-     * <li><p>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</p>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class ConversionDataIntlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -29,7 +29,7 @@ public class ConversionDataIntlResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>819BE656-D2E0-4858-8B21-B2E477085AAF</p>

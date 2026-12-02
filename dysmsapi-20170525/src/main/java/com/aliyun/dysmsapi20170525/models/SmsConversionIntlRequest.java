@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class SmsConversionIntlRequest extends TeaModel {
     /**
-     * <p>The timestamp at which the message reached the recipient. Must be a Unix timestamp, expressed as a long integer in milliseconds.</p>
+     * <p>The timestamp when the message reached the target. The value must be a UNIX timestamp in milliseconds (long integer).</p>
      * <ul>
-     * <li><p>If this field is not specified: defaults to the current timestamp.</p>
+     * <li><p>If you do not specify this field: The current timestamp is used by default.</p>
      * </li>
-     * <li><p>If this field is specified: the timestamp must be greater than the send time and less than the current timestamp.</p>
+     * <li><p>If you specify this field: The timestamp must be later than the send time and earlier than the current timestamp.</p>
      * </li>
      * </ul>
      * 
@@ -30,7 +30,7 @@ public class SmsConversionIntlRequest extends TeaModel {
     public Boolean delivered;
 
     /**
-     * <p>Message ID.</p>
+     * <p>The message ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

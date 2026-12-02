@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySmsSignListResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code. Valid values:</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
      * <li><p>OK: The request was successful.</p>
      * </li>
@@ -20,7 +20,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The page number. Default value: <strong>1</strong>.</p>
+     * <p>The current page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The number of signatures to return on each page. Default value: <strong>10</strong>. Valid values: <strong>1 to 50</strong>.</p>
+     * <p>The number of signatures displayed per page. Default value: <strong>10</strong>. Valid values: <strong>1 to 50</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -56,7 +56,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of returned results.</p>
+     * <p>The result list.</p>
      */
     @NameInMap("SmsSignList")
     public java.util.List<QuerySmsSignListResponseBodySmsSignList> smsSignList;
@@ -133,7 +133,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
 
     public static class QuerySmsSignListResponseBodySmsSignListReason extends TeaModel {
         /**
-         * <p>The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-06-04 13:35:10</p>
@@ -145,7 +145,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
          * <p>The reason for the rejection.</p>
          * 
          * <strong>example:</strong>
-         * <p>文件不能证明信息真实性，请重新上传。</p>
+         * <p>The file cannot prove the authenticity of the information. Upload a new file.</p>
          */
         @NameInMap("RejectInfo")
         public String rejectInfo;
@@ -154,7 +154,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
          * <p>The remarks for the rejection.</p>
          * 
          * <strong>example:</strong>
-         * <p>文件不能证明信息真实性，请重新上传。</p>
+         * <p>The file cannot prove the authenticity of the information. Upload a new file.</p>
          */
         @NameInMap("RejectSubInfo")
         public String rejectSubInfo;
@@ -192,7 +192,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
 
     public static class QuerySmsSignListResponseBodySmsSignList extends TeaModel {
         /**
-         * <p>The APP-ICP filing entity ID.</p>
+         * <p>The ID of the APP-ICP filing entity.</p>
          * 
          * <strong>example:</strong>
          * <p>1000001***123</p>
@@ -201,15 +201,15 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public Long appIcpRecordId;
 
         /**
-         * <p>The audit status of the signature. Valid values:</p>
+         * <p>The signature approval status. Valid values:</p>
          * <ul>
-         * <li><p><strong>AUDIT_STATE_INIT</strong>: under review.</p>
+         * <li><p><strong>AUDIT_STATE_INIT</strong>: Under review.</p>
          * </li>
-         * <li><p><strong>AUDIT_STATE_PASS</strong>: approved.</p>
+         * <li><p><strong>AUDIT_STATE_PASS</strong>: Approved.</p>
          * </li>
-         * <li><p><strong>AUDIT_STATE_NOT_PASS</strong>: rejected. You can view the rejection reason in the Reason response parameter.</p>
+         * <li><p><strong>AUDIT_STATE_NOT_PASS</strong>: Rejected. Check the Reason response parameter for the rejection reason.</p>
          * </li>
-         * <li><p><strong>AUDIT_STATE_CANCEL</strong>: review canceled.</p>
+         * <li><p><strong>AUDIT_STATE_CANCEL</strong>: Review canceled.</p>
          * </li>
          * </ul>
          * 
@@ -220,7 +220,7 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public String auditStatus;
 
         /**
-         * <p>The ID of the letter of authorization.</p>
+         * <p>The ID of the authorization letter.</p>
          * 
          * <strong>example:</strong>
          * <p>1000********1234</p>
@@ -229,22 +229,22 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public Long authorizationLetterId;
 
         /**
-         * <p>The scenario type of the signature. Valid values:</p>
+         * <p>The signature scenario type. Valid values:</p>
          * <ul>
-         * <li><p>Verification code.</p>
+         * <li><p>Verification code type.</p>
          * </li>
-         * <li><p>General-purpose.</p>
+         * <li><p>General type.</p>
          * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>验证码类型</p>
+         * <p>Verification code type.</p>
          */
         @NameInMap("BusinessType")
         public String businessType;
 
         /**
-         * <p>The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * <p>The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-06-04 11:42:17</p>
@@ -253,8 +253,8 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public String createDate;
 
         /**
-         * <p>The order ID.</p>
-         * <p>This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.</p>
+         * <p>The ticket number.</p>
+         * <p>Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.</p>
          * 
          * <strong>example:</strong>
          * <p>2005098****</p>
@@ -263,11 +263,11 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public String orderId;
 
         /**
-         * <p>The audit remarks.</p>
+         * <p>The review remarks.</p>
          * <ul>
-         * <li><p>If the audit status is <strong>approved</strong> or <strong>under review</strong>, the Reason parameter is displayed as &quot;No audit remarks&quot;.</p>
+         * <li><p>If the review status is <strong>Approved</strong> or <strong>Under review</strong>, the Reason parameter displays &quot;No review remarks&quot;.</p>
          * </li>
-         * <li><p>If the audit status is <strong>rejected</strong>, the Reason parameter displays the specific reason for the rejection.</p>
+         * <li><p>If the review status is <strong>Rejected</strong>, the Reason parameter displays the specific reason for rejection.</p>
          * </li>
          * </ul>
          */
@@ -278,13 +278,13 @@ public class QuerySmsSignListResponseBody extends TeaModel {
          * <p>The signature name.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云</p>
+         * <p>Alibaba Cloud.</p>
          */
         @NameInMap("SignName")
         public String signName;
 
         /**
-         * <p>The trademark entity ID.</p>
+         * <p>The ID of the trademark entity.</p>
          * 
          * <strong>example:</strong>
          * <p>1000009081***</p>
@@ -293,10 +293,10 @@ public class QuerySmsSignListResponseBody extends TeaModel {
         public Long trademarkId;
 
         /**
-         * <p>The audit status of the letter of authorization. Valid values:</p>
+         * <p>The review status of the authorization letter. Valid values:</p>
          * <ul>
-         * <li>true: approved.</li>
-         * <li>false: not approved (includes all statuses other than approved).</li>
+         * <li>true: Approved.</li>
+         * <li>false: Not approved (includes all statuses other than approved).</li>
          * </ul>
          * 
          * <strong>example:</strong>

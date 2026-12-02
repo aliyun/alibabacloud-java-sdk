@@ -5,42 +5,49 @@ import com.aliyun.tea.*;
 
 public class SendRCSRequest extends TeaModel {
     /**
+     * <p>The external transaction extension field, which is carried in the receipt message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>12391244932857</p>
      */
     @NameInMap("OutId")
     public String outId;
 
     /**
+     * <p>The 11-digit mobile phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>13500001234</p>
      */
     @NameInMap("PhoneNumbers")
     public String phoneNumbers;
 
     /**
+     * <p>The SMS signature name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Alibaba Cloud 5G Message</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
+     * <p>The template code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>RCS_SMS_10001052</p>
      */
     @NameInMap("TemplateCode")
     public String templateCode;
 
     /**
+     * <p>The template parameters in JSON format. Example: {&quot;username&quot;:&quot;Xiao Li&quot;,&quot;account&quot;:&quot;1001112&quot;}.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>{&quot;username&quot;:&quot;Xiao Li&quot;,&quot;account&quot;:&quot;1001112&quot;}</p>
      */
     @NameInMap("TemplateParam")
     public String templateParam;

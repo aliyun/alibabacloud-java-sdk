@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetRCSSignatureRequest extends TeaModel {
     /**
-     * <p>签名名称</p>
+     * <p>The name of the 5G message signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Chinese name example</p>
      */
     @NameInMap("SignName")
     public String signName;

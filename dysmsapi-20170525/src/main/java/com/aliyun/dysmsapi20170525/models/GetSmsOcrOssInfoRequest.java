@@ -16,7 +16,7 @@ public class GetSmsOcrOssInfoRequest extends TeaModel {
     /**
      * <p>The OCR task type. Valid values:</p>
      * <ul>
-     * <li>ICP_DOMAIN: ICP filing screenshot for domain-type links.</li>
+     * <li>ICP_DOMAIN: ICP filing screenshot for domain name type links.</li>
      * </ul>
      * 
      * <strong>example:</strong>

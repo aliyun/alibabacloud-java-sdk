@@ -4,34 +4,55 @@ package com.aliyun.dysmsapi20170525.models;
 import com.aliyun.tea.*;
 
 public class GetRCSSignatureResponseBody extends TeaModel {
+    /**
+     * <p>The details returned when access is denied.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>None</p>
+     */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
+     * <p>The request status code. OK indicates that the request was successful.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>OK</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public GetRCSSignatureResponseBodyData data;
 
     /**
+     * <p>The description of the status code.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>OK</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
+     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -93,12 +114,17 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
     public static class GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons extends TeaModel {
         /**
+         * <p>The reason code of the registration status.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>1001</p>
          */
         @NameInMap("ReasonCode")
         public String reasonCode;
 
+        /**
+         * <p>The list of reason descriptions.</p>
+         */
         @NameInMap("ReasonDescList")
         public java.util.List<String> reasonDescList;
 
@@ -127,33 +153,49 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
     public static class GetRCSSignatureResponseBodyDataRegisterResultList extends TeaModel {
         /**
+         * <p>The carrier code.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>mobile</p>
          */
         @NameInMap("OperatorCode")
         public String operatorCode;
 
         /**
+         * <p>The product type.</p>
+         * 
          * <strong>example:</strong>
-         * <p>46</p>
+         * <p>1</p>
          */
         @NameInMap("ProductType")
         public Long productType;
 
         /**
+         * <p>The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>2026-04-01 00:00:00</p>
          */
         @NameInMap("RegisterCompleteTime")
         public String registerCompleteTime;
 
         /**
+         * <p>The registration status. Valid values:</p>
+         * <ul>
+         * <li><strong>1</strong>: Registration in progress.</li>
+         * <li><strong>2</strong>: Registration failed.</li>
+         * <li><strong>3</strong>: Registration succeeded.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
-         * <p>72</p>
+         * <p>3</p>
          */
         @NameInMap("RegisterStatus")
         public Long registerStatus;
 
+        /**
+         * <p>The list of registration status reasons.</p>
+         */
         @NameInMap("RegisterStatusReasons")
         public java.util.List<GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons> registerStatusReasons;
 
@@ -206,12 +248,17 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
     public static class GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons extends TeaModel {
         /**
+         * <p>The reason code of the listing status.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>1001</p>
          */
         @NameInMap("ReasonCode")
         public String reasonCode;
 
+        /**
+         * <p>The list of reason descriptions.</p>
+         */
         @NameInMap("ReasonDescList")
         public java.util.List<String> reasonDescList;
 
@@ -240,26 +287,40 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
     public static class GetRCSSignatureResponseBodyDataShelfResultList extends TeaModel {
         /**
+         * <p>The carrier code.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>mobile</p>
          */
         @NameInMap("OperatorCode")
         public String operatorCode;
 
         /**
+         * <p>The product type.</p>
+         * 
          * <strong>example:</strong>
-         * <p>81</p>
+         * <p>1</p>
          */
         @NameInMap("ProductType")
         public Long productType;
 
         /**
+         * <p>The listing status. Valid values:</p>
+         * <ul>
+         * <li><strong>1</strong>: Listing in progress.</li>
+         * <li><strong>2</strong>: Listing succeeded.</li>
+         * <li><strong>3</strong>: Listing failed.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
-         * <p>51</p>
+         * <p>2</p>
          */
         @NameInMap("ShelfStatus")
         public Long shelfStatus;
 
+        /**
+         * <p>The list of listing status reasons.</p>
+         */
         @NameInMap("ShelfStatusReasons")
         public java.util.List<GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons> shelfStatusReasons;
 
@@ -304,119 +365,136 @@ public class GetRCSSignatureResponseBody extends TeaModel {
 
     public static class GetRCSSignatureResponseBodyData extends TeaModel {
         /**
+         * <p>The industry type code.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值</p>
-         */
-        @NameInMap("BackgroundImage")
-        public String backgroundImage;
-
-        /**
-         * <strong>example:</strong>
-         * <p>示例值</p>
-         */
-        @NameInMap("BubbleColor")
-        public String bubbleColor;
-
-        /**
-         * <strong>example:</strong>
-         * <p>90</p>
+         * <p>9</p>
          */
         @NameInMap("Category")
         public Long category;
 
         /**
+         * <p>The unique identifier of the Chatbot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>RCS_CHATBOT_123410123</p>
          */
         @NameInMap("ChatbotCode")
         public String chatbotCode;
 
         /**
+         * <p>The name of the Chatbot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Chinese name example</p>
          */
         @NameInMap("ChatbotName")
         public String chatbotName;
 
         /**
+         * <p>The description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Aliyun official Chatbot</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The latitude of the address. The value is in numeric format with up to 3 decimal places.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>30.000</p>
          */
         @NameInMap("Latitude")
         public String latitude;
 
         /**
-         * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>The fileKey of the logo image.</p>
          */
         @NameInMap("Logo")
         public String logo;
 
         /**
+         * <p>The longitude of the address. The value is in numeric format with up to 3 decimal places.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>120.000</p>
          */
         @NameInMap("Longitude")
         public String longitude;
 
         /**
+         * <p>The office address.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>No.XX, XX Road, Xihu District, Hangzhou</p>
          */
         @NameInMap("OfficeAddress")
         public String officeAddress;
 
+        /**
+         * <p>The list of registration results.</p>
+         */
         @NameInMap("RegisterResultList")
         public java.util.List<GetRCSSignatureResponseBodyDataRegisterResultList> registerResultList;
 
         /**
+         * <p>The service email address.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值</p>
+         * <p><a href="mailto:service@example.com">service@example.com</a></p>
          */
         @NameInMap("ServiceEmail")
         public String serviceEmail;
 
         /**
+         * <p>The service phone number.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>400-800-****</p>
          */
         @NameInMap("ServicePhone")
         public String servicePhone;
 
         /**
+         * <p>The URL of the terms of service.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p><a href="https://www.example.com/terms">https://www.example.com/terms</a></p>
          */
         @NameInMap("ServiceTerms")
         public String serviceTerms;
 
         /**
+         * <p>The URL of the official service website.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p><a href="https://www.example.com">https://www.example.com</a></p>
          */
         @NameInMap("ServiceWebsite")
         public String serviceWebsite;
 
+        /**
+         * <p>The list of listing results.</p>
+         */
         @NameInMap("ShelfResultList")
         public java.util.List<GetRCSSignatureResponseBodyDataShelfResultList> shelfResultList;
 
         /**
+         * <p>The unique identifier of the signature.</p>
+         * 
          * <strong>example:</strong>
-         * <p>32</p>
+         * <p>100000</p>
          */
         @NameInMap("SignId")
         public Long signId;
 
         /**
+         * <p>The signature name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Chinese name example</p>
          */
         @NameInMap("SignName")
         public String signName;
@@ -424,22 +502,6 @@ public class GetRCSSignatureResponseBody extends TeaModel {
         public static GetRCSSignatureResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetRCSSignatureResponseBodyData self = new GetRCSSignatureResponseBodyData();
             return TeaModel.build(map, self);
-        }
-
-        public GetRCSSignatureResponseBodyData setBackgroundImage(String backgroundImage) {
-            this.backgroundImage = backgroundImage;
-            return this;
-        }
-        public String getBackgroundImage() {
-            return this.backgroundImage;
-        }
-
-        public GetRCSSignatureResponseBodyData setBubbleColor(String bubbleColor) {
-            this.bubbleColor = bubbleColor;
-            return this;
-        }
-        public String getBubbleColor() {
-            return this.bubbleColor;
         }
 
         public GetRCSSignatureResponseBodyData setCategory(Long category) {

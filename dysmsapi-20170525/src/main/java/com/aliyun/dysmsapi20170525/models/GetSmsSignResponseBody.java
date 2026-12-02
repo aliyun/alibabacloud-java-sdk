@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSmsSignResponseBody extends TeaModel {
     /**
-     * <p>APP-ICP备案实体id。</p>
+     * <p>The ID of the app ICP filing entity.</p>
      * 
      * <strong>example:</strong>
      * <p>1000009***123</p>
@@ -14,7 +14,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Long appIcpRecordId;
 
     /**
-     * <p>应用场景内容。</p>
+     * <p>The common scenarios content.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.aliyun.com/">http://www.aliyun.com/</a></p>
@@ -23,16 +23,16 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String applyScene;
 
     /**
-     * <p>审核信息。</p>
+     * <p>The review information.</p>
      */
     @NameInMap("AuditInfo")
     public GetSmsSignResponseBodyAuditInfo auditInfo;
 
     /**
-     * <p>委托授权书审核状态。取值：</p>
+     * <p>The review status of the letter of authorization. Valid values:</p>
      * <ul>
-     * <li>true：审核通过。</li>
-     * <li>false：审核未通过（包含审核通过外的其他所有状态）。</li>
+     * <li>true: Approved.</li>
+     * <li>false: Rejected. This includes all statuses other than approved.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Boolean authorizationLetterAuditPass;
 
     /**
-     * <p>委托授权书ID。</p>
+     * <p>The ID of the letter of authorization.</p>
      * 
      * <strong>example:</strong>
      * <p>1000********1234</p>
@@ -51,10 +51,10 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Long authorizationLetterId;
 
     /**
-     * <p>请求状态码。取值：</p>
+     * <p>The status code of the request. Valid values:</p>
      * <ul>
-     * <li>OK：代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</li>
+     * <li>OK: The request is successful.</li>
+     * <li>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>短信签名的创建日期和时间。</p>
+     * <p>The date and time when the text message signature was created. The format is yyyy-MM-dd HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-06-03 10:02:34</p>
@@ -73,13 +73,13 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String createDate;
 
     /**
-     * <p>更多资料信息，补充上传业务证明文件或业务截图文件列表。</p>
+     * <p>The list of supplementary files, such as uploaded business proof files or business screenshot files.</p>
      */
     @NameInMap("FileUrlList")
     public java.util.List<String> fileUrlList;
 
     /**
-     * <p>状态码的描述。</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -88,8 +88,8 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>工单号。</p>
-     * <p>审核人员查询审核时会用到此参数。您需要审核加急时需要提供此工单号。</p>
+     * <p>The ticket ID.</p>
+     * <p>Reviewers use this parameter when querying the review. You must provide this ticket ID when you request an expedited review.</p>
      * 
      * <strong>example:</strong>
      * <p>20044156924</p>
@@ -98,7 +98,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>资质ID。申请签名时关联的资质ID。</p>
+     * <p>The qualification ID. This is the ID of the qualification associated with the signature application.</p>
      * 
      * <strong>example:</strong>
      * <p>2004393****</p>
@@ -107,15 +107,15 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p><strong>已废弃，请使用<code>SignIspRegisterDetailList</code>查看各运营商实名报备结果。</strong></p>
-     * <p>签名实名制报备结果。取值：</p>
+     * <p><strong>[Deprecated]</strong> Use <code>SignIspRegisterDetailList</code> to view the real-name registration results of each carrier.</p>
+     * <p>The real-name registration result of the signature. Valid values:</p>
      * <ul>
-     * <li>0：报备失败。</li>
-     * <li>1：报备成功。</li>
-     * <li>2：报备失效。</li>
-     * <li>-1：无状态。</li>
+     * <li>0: Registration failed.</li>
+     * <li>1: Registration successful.</li>
+     * <li>2: Registration expired.</li>
+     * <li>-1: No status.</li>
      * </ul>
-     * <p>建议您单击查看<a href="https://help.aliyun.com/document_detail/2873145.html">更多签名实名制报备内容及建议操作</a>。</p>
+     * <p>For more information about the real-name registration of signatures and recommended operations, see <a href="https://help.aliyun.com/document_detail/2873145.html">Real-name registration of signatures and recommended operations</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -124,16 +124,16 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Integer registerResult;
 
     /**
-     * <p>短信签名场景说明，长度不超过200个字符。</p>
+     * <p>The scenario description of the text message signature. The description cannot exceed 200 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>登录场景验证码</p>
+     * <p>Verification code for logon scenarios</p>
      */
     @NameInMap("Remark")
     public String remark;
 
     /**
-     * <p>本次调用请求的ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。</p>
+     * <p>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
@@ -142,7 +142,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>短信签名Code。</p>
+     * <p>The code of the text message signature.</p>
      * 
      * <strong>example:</strong>
      * <p>SIGN_100000077042023_17174665*****_ZM2kG</p>
@@ -151,27 +151,27 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String signCode;
 
     /**
-     * <p>运营商报备状态列表。获取此参数返回数据需要<a href="https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc">更新SDK</a>至4.1.2版本或以上。</p>
+     * <p>The list of carrier registration statuses. To obtain the data returned for this parameter, you must <a href="https://api.aliyun.com/api-tools/sdk/Dysmsapi?version=2017-05-25&language=java-tea&tab=primer-doc">update the SDK</a> to version 4.1.2 or later.</p>
      */
     @NameInMap("SignIspRegisterDetailList")
     public java.util.List<GetSmsSignResponseBodySignIspRegisterDetailList> signIspRegisterDetailList;
 
     /**
-     * <p>短信签名名称。</p>
+     * <p>The name of the text message signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>登录验证</p>
+     * <p>Logon verification</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>签名审核状态。取值：</p>
+     * <p>The review status of the signature. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>：审核中。</li>
-     * <li><strong>1</strong>：审核通过。</li>
-     * <li><strong>2</strong>：审核失败，请在返回参数<code>AuditInfo.RejectInfo</code>中查看审核失败原因。</li>
-     * <li><strong>10</strong>：取消审核。</li>
+     * <li><strong>0</strong>: Under review.</li>
+     * <li><strong>1</strong>: Approved.</li>
+     * <li><strong>2</strong>: Rejected. Check the <code>AuditInfo.RejectInfo</code> response parameter for the reason.</li>
+     * <li><strong>10</strong>: Review canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -181,12 +181,12 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Long signStatus;
 
     /**
-     * <p>签名标识。取值：</p>
+     * <p>The signature tag. Valid values:</p>
      * <ul>
-     * <li>2：用户自定义创建签名。</li>
-     * <li>3：系统赠送签名。</li>
-     * <li>4：测试签名。</li>
-     * <li>5：试用签名。</li>
+     * <li>2: Custom signature created by the user.</li>
+     * <li>3: Signature provided by the system.</li>
+     * <li>4: Test signature.</li>
+     * <li>5: Trial signature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -196,20 +196,20 @@ public class GetSmsSignResponseBody extends TeaModel {
     public String signTag;
 
     /**
-     * <p>签名使用场景。</p>
+     * <p>The scenarios of the signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>已注册商标名称。</p>
+     * <p>Registered trademark name</p>
      */
     @NameInMap("SignUsage")
     public String signUsage;
 
     /**
-     * <p>签名为自用或他用。</p>
+     * <p>Specifies whether the signature is used by the applicant or a third party.</p>
      * <ul>
-     * <li><p>false：自用（默认值）。</p>
+     * <li><p>false: Used by the applicant. This is the default value.</p>
      * </li>
-     * <li><p>true：他用。</p>
+     * <li><p>true: Used by a third party.</p>
      * </li>
      * </ul>
      * 
@@ -220,7 +220,7 @@ public class GetSmsSignResponseBody extends TeaModel {
     public Boolean thirdParty;
 
     /**
-     * <p>商标实体id。</p>
+     * <p>The ID of the trademark entity.</p>
      * 
      * <strong>example:</strong>
      * <p>1000009081***</p>
@@ -411,7 +411,7 @@ public class GetSmsSignResponseBody extends TeaModel {
 
     public static class GetSmsSignResponseBodyAuditInfo extends TeaModel {
         /**
-         * <p>审核时间。</p>
+         * <p>The review time. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-03 12:02:34</p>
@@ -420,10 +420,10 @@ public class GetSmsSignResponseBody extends TeaModel {
         public String auditDate;
 
         /**
-         * <p>审批未通过的原因。</p>
+         * <p>The reason for rejection.</p>
          * 
          * <strong>example:</strong>
-         * <p>通过资质信息，不能判断是否可以申请此签名。</p>
+         * <p>The qualification information is insufficient to determine whether this signature can be applied for</p>
          */
         @NameInMap("RejectInfo")
         public String rejectInfo;
@@ -453,23 +453,23 @@ public class GetSmsSignResponseBody extends TeaModel {
 
     public static class GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons extends TeaModel {
         /**
-         * <p>报备状态原因码。取值：</p>
+         * <p>The reason code for the registration status. Valid values:</p>
          * <ul>
-         * <li><strong>UNBINDING_QUA</strong>：签名未关联资质；</li>
-         * <li><strong>BINDING_INCOMPLETE_QUA</strong>：关联资质信息不全；</li>
-         * <li><strong>NON_REGISTER</strong>：未发起报备；</li>
-         * <li><strong>REGISTERING</strong>：签名报备中；</li>
-         * <li><strong>DETECTING</strong>：未发起探测或探测中；</li>
-         * <li><strong>DETECT_SUCCESS</strong>：报备成功；</li>
-         * <li><strong>QUALIFICATION_ERROR</strong>：资质原因；</li>
-         * <li><strong>SIGNATURE_ERROR</strong>：签名原因；</li>
-         * <li><strong>SIGNATURE_QUALIFICATION_ERROR</strong>：签名与资质关系不符；</li>
-         * <li><strong>ONE_CODE_MULTIPLE_SIGN</strong>：扩展码原因；</li>
-         * <li><strong>OTHERS_ERROR</strong>：其他原因；</li>
-         * <li><strong>REGISTER_TIMEOUT</strong>：报备超时；</li>
-         * <li><strong>NO_SEND_RECORD</strong>：签名超过6个月无发送记录；</li>
-         * <li><strong>EXT_CODE_RECYCLE</strong>：扩展码收回。</li>
-         * <li><strong>SUBPORT_RECYCLE</strong>：子端口被运营商治理。</li>
+         * <li><strong>UNBINDING_QUA</strong>: The signature is not associated with a qualification.</li>
+         * <li><strong>BINDING_INCOMPLETE_QUA</strong>: The associated qualification information is incomplete.</li>
+         * <li><strong>NON_REGISTER</strong>: No registration is initiated.</li>
+         * <li><strong>REGISTERING</strong>: The signature is being registered.</li>
+         * <li><strong>DETECTING</strong>: No detection is initiated or detection is in progress.</li>
+         * <li><strong>DETECT_SUCCESS</strong>: Registration successful.</li>
+         * <li><strong>QUALIFICATION_ERROR</strong>: Qualification error.</li>
+         * <li><strong>SIGNATURE_ERROR</strong>: Signature error.</li>
+         * <li><strong>SIGNATURE_QUALIFICATION_ERROR</strong>: The signature does not match the qualification.</li>
+         * <li><strong>ONE_CODE_MULTIPLE_SIGN</strong>: Extension code error.</li>
+         * <li><strong>OTHERS_ERROR</strong>: Other errors.</li>
+         * <li><strong>REGISTER_TIMEOUT</strong>: Registration timed out.</li>
+         * <li><strong>NO_SEND_RECORD</strong>: The signature has no sending records for more than 6 months.</li>
+         * <li><strong>EXT_CODE_RECYCLE</strong>: The extension code is reclaimed.</li>
+         * <li><strong>SUBPORT_RECYCLE</strong>: The sub-port is regulated by the carrier.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -479,7 +479,7 @@ public class GetSmsSignResponseBody extends TeaModel {
         public String reasonCode;
 
         /**
-         * <p>原因说明列表。可能返回0个或者多个原因说明，返回原因码不一定会返回原因说明。</p>
+         * <p>The list of reason descriptions. Zero or more reason descriptions may be returned. A reason code does not necessarily have a corresponding reason description.</p>
          */
         @NameInMap("ReasonDescList")
         public java.util.List<String> reasonDescList;
@@ -509,11 +509,11 @@ public class GetSmsSignResponseBody extends TeaModel {
 
     public static class GetSmsSignResponseBodySignIspRegisterDetailList extends TeaModel {
         /**
-         * <p>运营商类型。取值：</p>
+         * <p>The carrier type. Valid values:</p>
          * <ul>
-         * <li><strong>mobile</strong>：中国移动；</li>
-         * <li><strong>unicom</strong>：中国联通；</li>
-         * <li><strong>telecom</strong>：中国电信。</li>
+         * <li><strong>mobile</strong>: China Mobile.</li>
+         * <li><strong>unicom</strong>: China Unicom.</li>
+         * <li><strong>telecom</strong>: China Telecom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -523,7 +523,7 @@ public class GetSmsSignResponseBody extends TeaModel {
         public String operatorCode;
 
         /**
-         * <p>运营商反馈时间，格式为yyyy-MM-dd HH:mm:ss。</p>
+         * <p>The time when the carrier provided feedback. The format is yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-13 15:55:26</p>
@@ -532,16 +532,16 @@ public class GetSmsSignResponseBody extends TeaModel {
         public String operatorCompleteTime;
 
         /**
-         * <p>报备状态。取值：</p>
+         * <p>The registration status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>：报备失败，原因可能为资质信息与工信注册信息不一致或运营商侧无法支持等。建议您登录<a href="https://dysms.console.aliyun.com/domestic/text/sign">短信服务控制台</a>查看具体失败原因，并依据提示进行操作；</li>
-         * <li><strong>1</strong>：已报备待验证，当前至少有一个子端口号运营商已返回报备通过，建议您少量多次向不同运营商手机号发送验证码、通知短信进行验证；</li>
-         * <li><strong>2</strong>：报备失效，签名超过 6 个月无发送记录时，报备结果失效。如您需要重新启用该签名，请在<a href="https://dysms.console.aliyun.com/domestic/text/sign">短信服务控制台</a>重新发起报备；</li>
-         * <li><strong>3</strong>：报备成功，当前至少有一个子端口号运营商已返回报备通过，经验证短信发送成功率符合预期，建议您持续关注发送成功率；</li>
-         * <li><strong>-1</strong>：报备中，当前尚未收到运营商反馈的报备结果，建议您等待签名报备状态变更为“已报备待验证”后再批量发送，当前可少量多次尝试使用该签名发送，观察短信发送效果；</li>
-         * <li><strong>-2</strong>：未报备，原因可能为当前签名未关联实名资质或关联资质信息不全，建议您修改当前资质或编辑签名绑定其他资质以重新发起报备。</li>
+         * <li><strong>0</strong>: Registration failed. The reason may be that the qualification information is inconsistent with the MIIT registration information, or the carrier does not support the registration. Log on to the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a> to view the specific reason and perform operations as prompted.</li>
+         * <li><strong>1</strong>: Registered and pending verification. At least one sub-port carrier has returned a successful registration result. Send verification codes or notification messages to mobile phone numbers of different carriers in small batches and multiple times for verification.</li>
+         * <li><strong>2</strong>: Registration expired. The registration result expires if the signature has no sending records for more than 6 months. To reuse the signature, initiate a new registration in the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Short Message Service console</a>.</li>
+         * <li><strong>3</strong>: Registration successful. At least one sub-port carrier has returned a successful registration result, and the verified message delivery success rate meets expectations. Continue to monitor the delivery success rate.</li>
+         * <li><strong>-1</strong>: Registering. No registration result has been received from the carrier. Wait until the signature registration status changes to Registered and pending verification before sending messages in batches. You can try sending messages by using this signature in small batches and multiple times to observe the delivery effect.</li>
+         * <li><strong>-2</strong>: Not registered. The reason may be that the signature is not associated with a real-name qualification or the associated qualification information is incomplete. Modify the current qualification or edit the signature to bind another qualification, and then initiate a new registration.</li>
          * </ul>
-         * <p>建议您单击查看<a href="https://help.aliyun.com/document_detail/2873145.html">更多签名实名制报备内容及建议操作</a>。</p>
+         * <p>For more information about the real-name registration of signatures and recommended operations, see <a href="https://help.aliyun.com/document_detail/2873145.html">Real-name registration of signatures and recommended operations</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -550,7 +550,7 @@ public class GetSmsSignResponseBody extends TeaModel {
         public Integer registerStatus;
 
         /**
-         * <p>报备状态原因列表。</p>
+         * <p>The list of reasons for the registration status.</p>
          */
         @NameInMap("RegisterStatusReasons")
         public java.util.List<GetSmsSignResponseBodySignIspRegisterDetailListRegisterStatusReasons> registerStatusReasons;

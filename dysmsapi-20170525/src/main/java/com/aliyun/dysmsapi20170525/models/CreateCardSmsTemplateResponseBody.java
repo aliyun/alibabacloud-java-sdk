@@ -7,10 +7,8 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
     /**
      * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
-     * </li>
-     * <li><p>For a list of other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>OK: The request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data returned by the operation.</p>
+     * <p>The response object.</p>
      */
     @NameInMap("Data")
     public CreateCardSmsTemplateResponseBodyData data;
@@ -35,12 +33,10 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call was successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The call failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -88,9 +84,9 @@ public class CreateCardSmsTemplateResponseBody extends TeaModel {
 
     public static class CreateCardSmsTemplateResponseBodyData extends TeaModel {
         /**
-         * <p>The code for the card SMS template. You can view the <strong>Template Code</strong> on the <strong>Card SMS</strong> &gt; <a href="https://dysms.console.aliyun.com/domestic/card">template management</a> page in the console.</p>
+         * <p>The code of the card SMS template. You can view the <strong>Template Code</strong> on the <a href="https://dysms.console.aliyun.com/domestic/card">Template Management</a> page in the <strong>Card SMS</strong> section of the console.</p>
          * <blockquote>
-         * <p>The card SMS template must be approved before it can be used.</p>
+         * <p>The template must be added and approved.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

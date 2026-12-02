@@ -14,10 +14,10 @@ public class QueryDigitalSignByNameRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The name of the digital SMS signature. The signature must belong to your Alibaba Cloud account.</p>
+     * <p>Required. The name of the signature. It must be a digital SMS signature that has been applied for under the current account.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云数字商城</p>
+     * <p>Alibaba Cloud Digital Mall</p>
      */
     @NameInMap("SignName")
     public String signName;

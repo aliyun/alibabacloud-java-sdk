@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySendStatisticsRequest extends TeaModel {
     /**
-     * <p>The end date. The format is yyyyMMdd.</p>
+     * <p>The end date. Format: yyyyMMdd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,11 +15,11 @@ public class QuerySendStatisticsRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The destination scope of the messages. Valid values:</p>
+     * <p>The scope of SMS sending. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: domestic messages.</p>
+     * <li><p><strong>1</strong>: Domestic SMS sending records.</p>
      * </li>
-     * <li><p><strong>2</strong>: international messages.</p>
+     * <li><p><strong>2</strong>: International/Hong Kong, Macao, and Taiwan SMS sending records.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -44,7 +44,7 @@ public class QuerySendStatisticsRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The page size. Valid values: <strong>1 to 50</strong>.</p>
+     * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,16 +60,22 @@ public class QuerySendStatisticsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The signature.</p>
+     * <p>The signature name.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云平台</p>
+     * <p>Alibaba Cloud Platform</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The start date. The format is yyyyMMdd.</p>
+     * <p>The specification code of Short Message Service.</p>
+     */
+    @NameInMap("SkuCode")
+    public String skuCode;
+
+    /**
+     * <p>The start date. Format: yyyyMMdd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,17 +85,17 @@ public class QuerySendStatisticsRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The template type. Valid values:</p>
+     * <p>The templatetype. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: verification code.</p>
+     * <li><p><strong>0</strong>: Authenticate code.</p>
      * </li>
-     * <li><p><strong>1</strong>: notification message.</p>
+     * <li><p><strong>1</strong>: Notification message.</p>
      * </li>
-     * <li><p><strong>2</strong>: promotional message. (Enterprise customers only)</p>
+     * <li><p><strong>2</strong>: Promotional message. Supported only for enterprise customers.</p>
      * </li>
-     * <li><p><strong>3</strong>: international message. (Enterprise customers only)</p>
+     * <li><p><strong>3</strong>: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.</p>
      * </li>
-     * <li><p><strong>7</strong>: digital message.</p>
+     * <li><p><strong>7</strong>: Digital message.</p>
      * </li>
      * </ul>
      * 
@@ -166,6 +172,14 @@ public class QuerySendStatisticsRequest extends TeaModel {
     }
     public String getSignName() {
         return this.signName;
+    }
+
+    public QuerySendStatisticsRequest setSkuCode(String skuCode) {
+        this.skuCode = skuCode;
+        return this;
+    }
+    public String getSkuCode() {
+        return this.skuCode;
     }
 
     public QuerySendStatisticsRequest setStartDate(String startDate) {

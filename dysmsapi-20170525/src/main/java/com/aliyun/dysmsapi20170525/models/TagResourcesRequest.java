@@ -17,7 +17,7 @@ public class TagResourcesRequest extends TeaModel {
     public String prodCode;
 
     /**
-     * <p>The region ID. Default value: <strong>cn-hangzhou</strong>. For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Endpoints</a>.</p>
+     * <p>The region ID. Default value: <strong>cn-hangzhou</strong>. For more region IDs, see <a href="https://help.aliyun.com/document_detail/419270.html">Service registration</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class TagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The SMS template codes. The number of codes cannot exceed 20.</p>
+     * <p>The SMS template code. You can specify up to 20 template codes.</p>
      * 
      * <strong>example:</strong>
      * <p>SMS_23423423</p>

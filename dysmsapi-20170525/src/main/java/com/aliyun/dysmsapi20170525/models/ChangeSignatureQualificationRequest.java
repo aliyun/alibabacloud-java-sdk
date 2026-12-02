@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeSignatureQualificationRequest extends TeaModel {
     /**
-     * <p>The ID of the authorization letter.</p>
+     * <p>The authorization letter ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1000********1234</p>
@@ -17,7 +17,7 @@ public class ChangeSignatureQualificationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the qualification, which is returned when you apply for it. You can also find this ID on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the console for messages to the Chinese mainland.</p>
+     * <p>The qualification ID returned when you applied for the qualification. You can obtain the qualification ID of the current account on the <a href="https://dysms.console.aliyun.com/domestic/text/qualification">Qualification Management</a> page in the China SMS section of the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,11 @@ public class ChangeSignatureQualificationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The signature.</p>
+     * <p>The SMS signature.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud.</p>
      */
     @NameInMap("SignatureName")
     public String signatureName;

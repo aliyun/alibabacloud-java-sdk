@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDigitalSignOrderRequest extends TeaModel {
     /**
-     * <p>Reserved for future use.</p>
+     * <p>Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -14,29 +14,23 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public String extendMessage;
 
     /**
-     * <p>The qualification information. This object is required when you create a signature, or when you update a signature\&quot;s qualification information.</p>
+     * <p>The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and need to change the qualification information.</p>
      * <ul>
-     * <li><p>qualificationCompanyName: Company name. The name can be up to 150 characters long. It cannot consist of only digits or contain symbols other than the middle dot (·), Chinese brackets (【】), Chinese parentheses (（）), English parentheses (()), and spaces.</p>
-     * </li>
-     * <li><p><code>qualificationOrganizationCode</code>: The 18-character Unified Social Credit Identifier (USCI). It must be an 18-digit code or a code that consists of 18 uppercase or lowercase letters and digits.</p>
-     * </li>
-     * <li><p><code>qualificationAdminName</code>: The name of the agent or legal representative. The name must be in Chinese.</p>
-     * </li>
-     * <li><p><code>qualificationAdminIDCard</code>: The 18-digit ID card number of the agent. Only PRC ID cards are supported.</p>
-     * </li>
-     * <li><p><code>qualificationLegalPersonName</code>: The name of the legal representative or agent.</p>
-     * </li>
-     * <li><p><code>qualificationLegalPersonIDCard</code>: The 18-digit ID card number of the legal representative. Only PRC ID cards are supported.</p>
-     * </li>
+     * <li>qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets ([], ()), English parentheses (()), and spaces are supported. Other symbols or pure numbers are not allowed. The length cannot exceed 150 characters.</li>
+     * <li>qualificationOrganizationCode: the unified social credit code of the enterprise (18 digits). Only the 18-digit code consisting of numbers and uppercase or lowercase English letters is supported.</li>
+     * <li>qualificationAdminName: the name of the handler (in Chinese) or the legal representative.</li>
+     * <li>qualificationAdminIDCard: the ID card number of the handler (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).</li>
+     * <li>qualificationLegalPersonName: the name of the legal representative or the handler.</li>
+     * <li>qualificationLegalPersonIDCard: the ID card number (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).</li>
      * </ul>
      * 
      * <strong>example:</strong>
      * <p>{
-     *   &quot;qualificationCompanyName&quot;: &quot;阿里阿巴&quot;,
+     *   &quot;qualificationCompanyName&quot;: &quot;Alibaba&quot;,
      *   &quot;qualificationOrganizationCode&quot;: &quot;91330106MA2A0XABCD&quot;,
-     *   &quot;qualificationLegalPersonName&quot;: &quot;张三&quot;,
+     *   &quot;qualificationLegalPersonName&quot;: &quot;Zhang San&quot;,
      *   &quot;qualificationLegalPersonIDCard&quot;: &quot;110105199001011234&quot;,
-     *   &quot;qualificationAdminName&quot;: &quot;李四&quot;,
+     *   &quot;qualificationAdminName&quot;: &quot;Li Si&quot;,
      *   &quot;qualificationAdminIDCard&quot;: &quot;11010519900101****&quot;
      * }</p>
      */
@@ -44,14 +38,11 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public java.util.Map<String, ?> orderContext;
 
     /**
-     * <p>The operation to perform on the signature. Valid values:</p>
+     * <p>Required. The request type. Specifies the operation to perform on the signature based on the enumerated values. Valid values:</p>
      * <ul>
-     * <li><p><code>UPDATE_DIGITALSMS_SIGN</code>: Update a signature.</p>
-     * </li>
-     * <li><p><code>DELETE_DIGITALSMS_SIGN</code>: Delete a signature.</p>
-     * </li>
-     * <li><p><code>CREATE_DIGITALSMS_SIGN</code>: Create a signature.</p>
-     * </li>
+     * <li>UPDATE_DIGITALSMS_SIGN: Updates the signature.</li>
+     * <li>DELETE_DIGITALSMS_SIGN: Deletes the signature.</li>
+     * <li>CREATE_DIGITALSMS_SIGN: Creates the signature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +55,7 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the qualification.</p>
+     * <p>Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>41</p>
@@ -73,7 +64,7 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p>The version of the qualification.</p>
+     * <p>Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>49</p>
@@ -88,7 +79,7 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The unique ID of the signature.</p>
+     * <p>The signature ID, which is the unique identifier of the signature in the system.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>
@@ -97,12 +88,10 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long signId;
 
     /**
-     * <p>The industry type. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:</p>
+     * <p>The industry type. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:</p>
      * <ul>
-     * <li><p><code>0</code>: General (GENERAL)</p>
-     * </li>
-     * <li><p><code>1</code>: E-commerce and retail (ECOMMERCE)</p>
-     * </li>
+     * <li>0: GENERAL.</li>
+     * <li>1: ECOMMERCE.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -112,37 +101,33 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long signIndustry;
 
     /**
-     * <p>The signature name. This parameter is required for creating, updating, and deleting signatures.</p>
+     * <p>The signature name. This parameter is required when you create, update, or delete a signature.</p>
      * <ol>
-     * <li><p>The name must be 2 to 16 characters in length.</p>
+     * <li><p>Only pure Chinese, Chinese and English, Chinese and numbers, or English and numbers are supported. The length must be 2 to 16 characters.</p>
      * </li>
-     * <li><p>The name can contain Chinese characters, letters, and digits.</p>
+     * <li><p>Input limits:</p>
      * </li>
      * </ol>
      * <ul>
-     * <li><p>Special characters are not allowed, including $, &amp;, %, #, @, !, ^, \*, (, ), _, +, -, =, {, }, [, ], |, ;, :, \&quot;, &quot;, &lt;, &gt;, ,, ., /, ?, \~, and .</p>
-     * </li>
-     * <li><p>The name cannot be only letters.</p>
-     * </li>
-     * <li><p>The name cannot be only digits. Spaces are not allowed.</p>
-     * </li>
-     * <li><p>Emojis are not allowed.</p>
-     * </li>
+     * <li>Special characters are not allowed, including but not limited to &quot;$, &amp;, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, , :, &quot;, &quot;, &lt;, &gt;, ,, ., /, ?, ~, semicolon, and `&quot;.</li>
+     * <li>Pure English letters are not supported.</li>
+     * <li>Pure numbers are not supported. Spaces are strictly prohibited, whether single or multiple consecutive spaces.</li>
+     * <li>Emojis are not allowed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>阿里云商城</p>
+     * <p>Alibaba Cloud Mall</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>The signature source. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:</p>
+     * <p>The signature source. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:</p>
      * <ul>
-     * <li><p><code>0</code>: Enterprises and public institutions</p>
-     * </li>
-     * <li><p><code>2</code>: App</p>
-     * </li>
+     * <li>0: enterprise or institution.</li>
+     * <li>2: app.</li>
+     * <li>4: e-commerce or flagship store.</li>
+     * <li>5: trademark name.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -152,7 +137,7 @@ public class CreateDigitalSignOrderRequest extends TeaModel {
     public Long signSource;
 
     /**
-     * <p>The ID of the user who submits the order.</p>
+     * <p>Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>110000001750080</p>

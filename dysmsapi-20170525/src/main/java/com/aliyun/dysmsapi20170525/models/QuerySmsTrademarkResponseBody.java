@@ -5,21 +5,19 @@ import com.aliyun.tea.*;
 
 public class QuerySmsTrademarkResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The details about the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p><code>OK</code> indicates that the request was successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</p>
-     * </li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>A list of trademark details.</p>
+     * <p>The list of trademark details.</p>
      */
     @NameInMap("Data")
     public java.util.List<QuerySmsTrademarkResponseBodyData> data;
@@ -53,12 +51,10 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The request is successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The request fails.</p>
-     * </li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -125,13 +121,13 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
          * <p>The applicant name.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云</p>
+         * <p>Alibaba Cloud</p>
          */
         @NameInMap("TrademarkApplicantName")
         public String trademarkApplicantName;
 
         /**
-         * <p>The validity period of the trademark.</p>
+         * <p>The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-01~2025-12-19</p>
@@ -140,7 +136,7 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         public String trademarkEffExpDate;
 
         /**
-         * <p>The trademark ID.</p>
+         * <p>The trademark material ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000*******</p>
@@ -149,16 +145,16 @@ public class QuerySmsTrademarkResponseBody extends TeaModel {
         public Long trademarkId;
 
         /**
-         * <p>The name of the trademark.</p>
+         * <p>The trademark name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例商标</p>
+         * <p>SampleTrademark</p>
          */
         @NameInMap("TrademarkName")
         public String trademarkName;
 
         /**
-         * <p>The Object Storage Service (OSS) file key for the trademark image.</p>
+         * <p>The image fileKey returned by OSS for the trademark screenshot.</p>
          * 
          * <strong>example:</strong>
          * <p>100000*<strong><strong>802/afdebd46-</strong></strong>-46e4-899d-b4375826c898_mhk9oz0p_1762****31542.png</p>

@@ -14,11 +14,10 @@ public class DeleteShortUrlRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The source URL. The URL must not exceed 1,000 characters.</p>
+     * <p>The original URL. The URL can be up to 1,000 characters in length.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Short Message Service (SMS) does not currently support this operation.</p>
      * </blockquote>
-     * <p>Short Message Service does not currently support this API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

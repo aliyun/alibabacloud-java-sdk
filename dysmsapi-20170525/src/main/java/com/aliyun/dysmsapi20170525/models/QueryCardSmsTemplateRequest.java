@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class QueryCardSmsTemplateRequest extends TeaModel {
     /**
-     * <p>The code of the card SMS template. Valid values:</p>
+     * <p>The code of the card message template. Valid values:</p>
      * <ul>
-     * <li><p>After you call the <a href="~~CreateCardSmsTemplate~~">CreateCardSmsTemplate</a> operation, the value of the <strong>TemplateCode</strong> response parameter is the code of the newly created card SMS template.</p>
+     * <li><p>The value of the <strong>TemplateCode</strong> response parameter returned after you call the <a href="~~CreateCardSmsTemplate~~">CreateCardSmsTemplate</a> operation is the code of the newly created card message template.</p>
      * </li>
-     * <li><p>You can also log on to the <a href="https://dysms.console.aliyun.com/domestic/card">Domestic Card SMS</a> page in the console and view the card SMS template code on the <strong>Template Management</strong> tab.</p>
+     * <li><p>You can also log on to the console and go to the <a href="https://dysms.console.aliyun.com/domestic/card">China Card Messages</a> page to view the card message template code on the <strong>Template Management</strong> tab.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

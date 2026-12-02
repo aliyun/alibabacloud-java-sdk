@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>OK：代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">API错误码</a>。</li>
+     * <li>OK: The request is successful.</li>
+     * <li>For other error codes, refer to <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>返回数据。</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetOSSInfoForCardTemplateResponseBodyData data;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>A90E4451-FED7-49D2-87C8-00700A8C4D0D</p>
@@ -33,11 +33,11 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>调用接口是否成功。取值：</p>
+     * <p>Indicates whether the API operation was called successfully. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>：调用成功。</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>：调用失败。</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 
@@ -86,7 +86,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
 
     public static class GetOSSInfoForCardTemplateResponseBodyData extends TeaModel {
         /**
-         * <p>签名使用的AccessKey ID。</p>
+         * <p>The AccessKey ID used for signing.</p>
          * 
          * <strong>example:</strong>
          * <p>LTAI************</p>
@@ -95,7 +95,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String accessKeyId;
 
         /**
-         * <p>阿里云账号ID。</p>
+         * <p>The Alibaba Cloud account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>168**********184</p>
@@ -104,7 +104,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String aliUid;
 
         /**
-         * <p>OSS文件保存桶名称。</p>
+         * <p>The name of the OSS bucket where files are stored.</p>
          * 
          * <strong>example:</strong>
          * <p>alicom-cardsms-resources</p>
@@ -113,7 +113,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String bucket;
 
         /**
-         * <p>超时时间戳。单位：秒。</p>
+         * <p>The expiration timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1634209418</p>
@@ -122,7 +122,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>访问地址。</p>
+         * <p>The access address.</p>
          * 
          * <strong>example:</strong>
          * <p>http://***.aliyuncs.com</p>
@@ -131,7 +131,7 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>签名策略。</p>
+         * <p>The signature policy.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0yNlQwMzo0NDoyMy4xNTlaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0sWyJzdGFydHMtd2l0aCIsIiRrZXkiLCIxNDIwNjM0******************</p>
@@ -140,16 +140,16 @@ public class GetOSSInfoForCardTemplateResponseBody extends TeaModel {
         public String policy;
 
         /**
-         * <p>短信签名。</p>
+         * <p>The text message signature.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云</p>
+         * <p>Alibaba Cloud</p>
          */
         @NameInMap("Signature")
         public String signature;
 
         /**
-         * <p>策略路径。</p>
+         * <p>The start path.</p>
          * 
          * <strong>example:</strong>
          * <p>168**********184</p>

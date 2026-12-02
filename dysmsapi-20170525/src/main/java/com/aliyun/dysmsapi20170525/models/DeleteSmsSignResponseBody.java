@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteSmsSignResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The response code.</p>
      * <ul>
-     * <li>The value OK indicates that the request was successful.</li>
-     * <li>For information about other return values, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DeleteSmsSignResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The description of the response code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -39,7 +39,7 @@ public class DeleteSmsSignResponseBody extends TeaModel {
      * <p>The name of the deleted signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云</p>
+     * <p>Alibaba Cloud.</p>
      */
     @NameInMap("SignName")
     public String signName;

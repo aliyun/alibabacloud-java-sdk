@@ -8,11 +8,11 @@ public class CreateDigitalSmsTemplateRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The application description. Describe your business use case for the template.</p>
+     * <p>The application description for the SMS template. Describe your business scenarios in the description.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>***业务需要</p>
+     * <p>Required for *** business</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -27,24 +27,24 @@ public class CreateDigitalSmsTemplateRequest extends TeaModel {
      * <p>The signature.</p>
      * 
      * <strong>example:</strong>
-     * <p>签名</p>
+     * <p>Signature</p>
      */
     @NameInMap("SignName")
     public String signName;
 
     /**
-     * <p>An array of objects that define the template content.</p>
+     * <p>The content array of the SMS template.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TemplateContents")
     public java.util.List<CreateDigitalSmsTemplateRequestTemplateContents> templateContents;
 
     /**
-     * <p>The template name. The name can contain up to 20 characters.</p>
+     * <p>The name of the template. The name cannot exceed 20 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>****模板</p>
+     * <p>****Template</p>
      */
     @NameInMap("TemplateName")
     public String templateName;
@@ -112,16 +112,16 @@ public class CreateDigitalSmsTemplateRequest extends TeaModel {
 
     public static class CreateDigitalSmsTemplateRequestTemplateContents extends TeaModel {
         /**
-         * <p>The file content, converted to a Base64 string. The file must be UTF-8 encoded before the Base64 conversion.</p>
+         * <p>The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.</p>
          * 
          * <strong>example:</strong>
-         * <p>字符</p>
+         * <p>String</p>
          */
         @NameInMap("FileContents")
         public String fileContents;
 
         /**
-         * <p>The file name without the extension.</p>
+         * <p>The name of the file. Do not include the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>file-1</p>
@@ -130,7 +130,7 @@ public class CreateDigitalSmsTemplateRequest extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The file size, in bytes.</p>
+         * <p>The size of the file. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1840901</p>
@@ -139,7 +139,7 @@ public class CreateDigitalSmsTemplateRequest extends TeaModel {
         public Integer fileSize;
 
         /**
-         * <p>The file suffix. Supported formats are <code>txt</code> for text; <code>gif</code>, <code>jpg</code>, and <code>png</code> for images; <code>mp3</code> for audio; and <code>mp4</code> for video. You can upload only one video file per template.</p>
+         * <p>The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.</p>
          * 
          * <strong>example:</strong>
          * <p>txt</p>

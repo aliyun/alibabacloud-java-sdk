@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SendCardSmsResponseBody extends TeaModel {
     /**
-     * <p>请求状态码。</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>返回OK代表请求成功。</li>
-     * <li>其他错误码，请参见<a href="https://help.aliyun.com/document_detail/101346.html">错误码列表</a>。</li>
+     * <li>OK indicates that the request was successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class SendCardSmsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>返回数据。</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public SendCardSmsResponseBodyData data;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8D28D0</p>
@@ -33,11 +33,11 @@ public class SendCardSmsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>调用接口是否成功。取值：</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>：调用成功。</p>
+     * <li><p><strong>true</strong>: The call was successful.</p>
      * </li>
-     * <li><p><strong>false</strong>：调用失败。</p>
+     * <li><p><strong>false</strong>: The call failed.</p>
      * </li>
      * </ul>
      * 
@@ -86,7 +86,7 @@ public class SendCardSmsResponseBody extends TeaModel {
 
     public static class SendCardSmsResponseBodyData extends TeaModel {
         /**
-         * <p>卡片短信发送ID。</p>
+         * <p>The sending ID of the card short message.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -95,7 +95,7 @@ public class SendCardSmsResponseBody extends TeaModel {
         public String bizCardId;
 
         /**
-         * <p>数字短信发送ID。</p>
+         * <p>The sending ID of the digital short message.</p>
          * 
          * <strong>example:</strong>
          * <p>232</p>
@@ -104,7 +104,7 @@ public class SendCardSmsResponseBody extends TeaModel {
         public String bizDigitalId;
 
         /**
-         * <p>文本短信发送ID。</p>
+         * <p>The sending ID of the text short message.</p>
          * 
          * <strong>example:</strong>
          * <p>524</p>
@@ -113,12 +113,12 @@ public class SendCardSmsResponseBody extends TeaModel {
         public String bizSmsId;
 
         /**
-         * <p>卡片短信模板审核状态。取值：</p>
+         * <p>The review status of the card short message template. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>：审核中。</li>
-         * <li><strong>1</strong>：审核通过。</li>
-         * <li><strong>2</strong>：审核不通过。<blockquote>
-         * <p> 审核不通过的短信可通过<strong>FallbackType</strong>字段设置回落流程。</p>
+         * <li><strong>0</strong>: Under review.</li>
+         * <li><strong>1</strong>: Approved.</li>
+         * <li><strong>2</strong>: Rejected.<blockquote>
+         * <p> Short messages that fail the review can be configured with a fallback process through the <strong>FallbackType</strong> field.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -130,7 +130,7 @@ public class SendCardSmsResponseBody extends TeaModel {
         public Integer cardTmpState;
 
         /**
-         * <p>接收卡片短信的手机号。</p>
+         * <p>The phone numbers that received the card short message.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>
@@ -139,7 +139,7 @@ public class SendCardSmsResponseBody extends TeaModel {
         public String mediaMobiles;
 
         /**
-         * <p>回落的手机号。</p>
+         * <p>The phone numbers that fell back.</p>
          * 
          * <strong>example:</strong>
          * <p>1390000****</p>
