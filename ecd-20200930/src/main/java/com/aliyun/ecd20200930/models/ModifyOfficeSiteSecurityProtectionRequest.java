@@ -12,7 +12,7 @@ public class ModifyOfficeSiteSecurityProtectionRequest extends TeaModel {
     public java.util.List<String> officeSiteIds;
 
     /**
-     * <p>The Network Security Protection Settings for the office network.</p>
+     * <p>The Network Security Protection Settings for an office network.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

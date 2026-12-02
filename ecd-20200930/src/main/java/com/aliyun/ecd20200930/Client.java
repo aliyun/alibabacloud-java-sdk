@@ -650,6 +650,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>进行镜像fota升级</p>
+     * 
+     * @param request ApproveFotaImageUpdateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ApproveFotaImageUpdateResponse
+     */
+    public ApproveFotaImageUpdateResponse approveFotaImageUpdateWithOptions(ApproveFotaImageUpdateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.imageId)) {
+            query.put("ImageId", request.imageId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskUid)) {
+            query.put("TaskUid", request.taskUid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ApproveFotaImageUpdate"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ApproveFotaImageUpdateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>进行镜像fota升级</p>
+     * 
+     * @param request ApproveFotaImageUpdateRequest
+     * @return ApproveFotaImageUpdateResponse
+     */
+    public ApproveFotaImageUpdateResponse approveFotaImageUpdate(ApproveFotaImageUpdateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.approveFotaImageUpdateWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>The cloud computer must be in the Running state.</p>
      * 
@@ -1355,6 +1407,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CancelCopyImageResponse cancelCopyImage(CancelCopyImageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.cancelCopyImageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks whether a user\&quot;s instance has the specified tag.</p>
+     * 
+     * @param request CheckUserTagsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CheckUserTagsResponse
+     */
+    public CheckUserTagsResponse checkUserTagsWithOptions(CheckUserTagsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tags)) {
+            query.put("Tags", request.tags);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CheckUserTags"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CheckUserTagsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks whether a user\&quot;s instance has the specified tag.</p>
+     * 
+     * @param request CheckUserTagsRequest
+     * @return CheckUserTagsResponse
+     */
+    public CheckUserTagsResponse checkUserTags(CheckUserTagsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.checkUserTagsWithOptions(request, runtime);
     }
 
     /**
@@ -2253,6 +2353,44 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateBandwidthResourcePackagesResponse createBandwidthResourcePackages(CreateBandwidthResourcePackagesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createBandwidthResourcePackagesWithOptions(request, runtime);
+    }
+
+    /**
+     * @param request CreateBlindWatermarkBucketRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateBlindWatermarkBucketResponse
+     */
+    public CreateBlindWatermarkBucketResponse createBlindWatermarkBucketWithOptions(CreateBlindWatermarkBucketRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateBlindWatermarkBucket"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateBlindWatermarkBucketResponse());
+    }
+
+    /**
+     * @param request CreateBlindWatermarkBucketRequest
+     * @return CreateBlindWatermarkBucketResponse
+     */
+    public CreateBlindWatermarkBucketResponse createBlindWatermarkBucket(CreateBlindWatermarkBucketRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createBlindWatermarkBucketWithOptions(request, runtime);
     }
 
     /**
@@ -5188,6 +5326,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>创建文件传输导出sls配置</p>
+     * 
+     * @param request CreatePostTransferLogToSlsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreatePostTransferLogToSlsResponse
+     */
+    public CreatePostTransferLogToSlsResponse createPostTransferLogToSlsWithOptions(CreatePostTransferLogToSlsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.existedProjectName)) {
+            query.put("ExistedProjectName", request.existedProjectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("ProjectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.slsRegionId)) {
+            query.put("SlsRegionId", request.slsRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ttl)) {
+            query.put("Ttl", request.ttl);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreatePostTransferLogToSls"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreatePostTransferLogToSlsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>创建文件传输导出sls配置</p>
+     * 
+     * @param request CreatePostTransferLogToSlsRequest
+     * @return CreatePostTransferLogToSlsResponse
+     */
+    public CreatePostTransferLogToSlsResponse createPostTransferLogToSls(CreatePostTransferLogToSlsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createPostTransferLogToSlsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Cloud computer templates are divided into system templates and custom templates. System templates are default templates provided by Alibaba Cloud. You can call this operation to create a custom template.</p>
      * 
@@ -5465,6 +5659,44 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateRouteTableResponse createRouteTable(CreateRouteTableRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createRouteTableWithOptions(request, runtime);
+    }
+
+    /**
+     * @param request CreateServiceLinkedRoleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateServiceLinkedRoleResponse
+     */
+    public CreateServiceLinkedRoleResponse createServiceLinkedRoleWithOptions(CreateServiceLinkedRoleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateServiceLinkedRole"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateServiceLinkedRoleResponse());
+    }
+
+    /**
+     * @param request CreateServiceLinkedRoleRequest
+     * @return CreateServiceLinkedRoleResponse
+     */
+    public CreateServiceLinkedRoleResponse createServiceLinkedRole(CreateServiceLinkedRoleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createServiceLinkedRoleWithOptions(request, runtime);
     }
 
     /**
@@ -7260,6 +7492,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>删除录屏文件</p>
+     * 
+     * @param request DeleteRecordFileRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteRecordFileResponse
+     */
+    public DeleteRecordFileResponse deleteRecordFileWithOptions(DeleteRecordFileRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fileNames)) {
+            query.put("FileNames", request.fileNames);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteRecordFile"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteRecordFileResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>删除录屏文件</p>
+     * 
+     * @param request DeleteRecordFileRequest
+     * @return DeleteRecordFileResponse
+     */
+    public DeleteRecordFileResponse deleteRecordFile(DeleteRecordFileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteRecordFileWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>删除路由条目</p>
      * 
      * @param request DeleteRouteEntryRequest
@@ -7572,6 +7852,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteTemplatesResponse deleteTemplates(DeleteTemplatesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteTemplatesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>删除用户标签</p>
+     * 
+     * @param request DeleteUserTagsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteUserTagsResponse
+     */
+    public DeleteUserTagsResponse deleteUserTagsWithOptions(DeleteUserTagsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tags)) {
+            query.put("Tags", request.tags);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteUserTags"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteUserTagsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>删除用户标签</p>
+     * 
+     * @param request DeleteUserTagsRequest
+     * @return DeleteUserTagsResponse
+     */
+    public DeleteUserTagsResponse deleteUserTags(DeleteUserTagsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteUserTagsWithOptions(request, runtime);
     }
 
     /**
@@ -9516,6 +9844,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the status of a cloud desktop.</p>
+     * 
+     * @param request DescribeDesktopStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeDesktopStatusResponse
+     */
+    public DescribeDesktopStatusResponse describeDesktopStatusWithOptions(DescribeDesktopStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopId)) {
+            query.put("DesktopId", request.desktopId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeDesktopStatus"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeDesktopStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the status of a cloud desktop.</p>
+     * 
+     * @param request DescribeDesktopStatusRequest
+     * @return DescribeDesktopStatusResponse
+     */
+    public DescribeDesktopStatusResponse describeDesktopStatus(DescribeDesktopStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeDesktopStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the details of cloud computer specifications.</p>
      * 
      * @param request DescribeDesktopTypesRequest
@@ -10192,6 +10568,44 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeEcdReportTasksResponse describeEcdReportTasks(DescribeEcdReportTasksRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeEcdReportTasksWithOptions(request, runtime);
+    }
+
+    /**
+     * @param request DescribeEndUserApplyCoordinateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeEndUserApplyCoordinateResponse
+     */
+    public DescribeEndUserApplyCoordinateResponse describeEndUserApplyCoordinateWithOptions(DescribeEndUserApplyCoordinateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeEndUserApplyCoordinate"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeEndUserApplyCoordinateResponse());
+    }
+
+    /**
+     * @param request DescribeEndUserApplyCoordinateRequest
+     * @return DescribeEndUserApplyCoordinateResponse
+     */
+    public DescribeEndUserApplyCoordinateResponse describeEndUserApplyCoordinate(DescribeEndUserApplyCoordinateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeEndUserApplyCoordinateWithOptions(request, runtime);
     }
 
     /**
@@ -13735,6 +14149,48 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * @param request DescribeUserSlsProjectRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeUserSlsProjectResponse
+     */
+    public DescribeUserSlsProjectResponse describeUserSlsProjectWithOptions(DescribeUserSlsProjectRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.slsRegionId)) {
+            query.put("SlsRegionId", request.slsRegionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeUserSlsProject"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeUserSlsProjectResponse());
+    }
+
+    /**
+     * @param request DescribeUserSlsProjectRequest
+     * @return DescribeUserSlsProjectResponse
+     */
+    public DescribeUserSlsProjectResponse describeUserSlsProject(DescribeUserSlsProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeUserSlsProjectWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the details of all authorized users of a shared cloud computer, including the username, email address, phone number, and authorized cloud computer ID.</p>
      * 
@@ -14610,6 +15066,44 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DownloadCdsFileResponse downloadCdsFile(DownloadCdsFileRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.downloadCdsFileWithOptions(request, runtime);
+    }
+
+    /**
+     * @param request EnableDeliveryUserLogRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EnableDeliveryUserLogResponse
+     */
+    public EnableDeliveryUserLogResponse enableDeliveryUserLogWithOptions(EnableDeliveryUserLogRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EnableDeliveryUserLog"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EnableDeliveryUserLogResponse());
+    }
+
+    /**
+     * @param request EnableDeliveryUserLogRequest
+     * @return EnableDeliveryUserLogResponse
+     */
+    public EnableDeliveryUserLogResponse enableDeliveryUserLog(EnableDeliveryUserLogRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.enableDeliveryUserLogWithOptions(request, runtime);
     }
 
     /**
@@ -16371,6 +16865,48 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * @param request MigratePolicyGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return MigratePolicyGroupResponse
+     */
+    public MigratePolicyGroupResponse migratePolicyGroupWithOptions(MigratePolicyGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.policyGroupId)) {
+            query.put("PolicyGroupId", request.policyGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "MigratePolicyGroup"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new MigratePolicyGroupResponse());
+    }
+
+    /**
+     * @param request MigratePolicyGroupRequest
+     * @return MigratePolicyGroupResponse
+     */
+    public MigratePolicyGroupResponse migratePolicyGroup(MigratePolicyGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.migratePolicyGroupWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>You can modify the following domain name- and Domain Name System (DNS)-related parameters only for Active Directory (AD) directories that are in the ERROR or REGISTERING state: <code>DomainName</code>, <code>SubDomainName</code>, <code>DnsAddress.N</code>, and <code>SubDomainDnsAddress</code>.</p>
      * 
@@ -17630,12 +18166,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-     * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-     * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.</p>
+     * <p>When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+     * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+     * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.</p>
      * 
      * <b>summary</b> : 
-     * <p>The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.</p>
+     * <p>Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.</p>
      * 
      * @param request ModifyCloudDrivePermissionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17683,12 +18219,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When accessing the file storage within WUYING Workspace, file uploads and downloads between them are always allowed because both reside in a secure environment. However, if the visibility of the file storage on WUYING Terminal has been enabled, end users can directly access the file storage through the WUYING Terminal interface.
-     * To prevent end users from transferring sensitive data from WUYING Workspace to on-premises devices via the file storage, the default policy allows users to upload files from on-premises devices to the enterprise file storage but prohibits downloading files from the enterprise file storage to on-premises devices. This default policy applies to all users of the file storage, and you do not need to configure its scope.
-     * If needed, you can invoke this API to control user permissions for file transfer between the enterprise file storage and on-premises devices. Users added here will be exempt from the default policy.</p>
+     * <p>When you access the cloud disk from a cloud computer, file uploads and downloads between them are always allowed because both are in a secure environment. However, if the visibility of the cloud disk on the Wuying terminal is enabled, terminal users can directly access the cloud disk through the Wuying terminal interface.
+     * To prevent terminal users from transferring sensitive data from the cloud computer to on-premises devices through the cloud disk, the default policy allows users to upload files from on-premises devices to the enterprise cloud disk and prohibits downloading files from the enterprise cloud disk to on-premises devices. This default policy applies to all users of the cloud disk, and you do not need to configure its effective scope.
+     * If necessary, you can call this operation to control the file transfer permissions between the cloud disk and on-premises devices for specific users. The users added by using this operation are exempt from the default policy.</p>
      * 
      * <b>summary</b> : 
-     * <p>The default policy for the enterprise file storage is that all users can upload files from on-premises devices to the enterprise file storage, but cannot download files from the enterprise file storage to on-premises devices. You can invoke this API to add users with exception permissions.</p>
+     * <p>Modifies the file transfer permissions between the enterprise cloud disk and on-premises devices for specific users. By default, all users can upload files from on-premises devices to the enterprise cloud disk but cannot download files from the enterprise cloud disk to on-premises devices. You can call this operation to add users who are exempt from the default policy.</p>
      * 
      * @param request ModifyCloudDrivePermissionRequest
      * @return ModifyCloudDrivePermissionResponse
@@ -18734,13 +19270,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
+     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
      * <blockquote>
      * <p>Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.</p>
+     * <p>Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.</p>
      * 
      * @param request ModifyDiskSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18796,13 +19332,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use ESSDs by default and support disk capacity and performance level settings. You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
+     * <p>When you create a cloud desktop, you can select specifications by creating a custom template. Enterprise Graphics or High-frequency Office cloud desktops use standard SSDs by default and support settings for disk capacity and performance level (PL). You can change the performance level of the system cloud disk or data cloud disk as needed.</p>
      * <blockquote>
      * <p>Only Enterprise Graphics and High-frequency Office cloud desktops support changing the disk performance level.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the performance level of the system cloud disk or data cloud disk of a cloud desktop.</p>
+     * <p>Modifies the performance level of the system cloud disk or data cloud disk for a cloud desktop.</p>
      * 
      * @param request ModifyDiskSpecRequest
      * @return ModifyDiskSpecResponse
@@ -19098,7 +19634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the bandwidth of an Internet access package (to be deprecated).</p>
+     * <p>Updates the bandwidth of an Internet access package (to be deprecated).</p>
      * 
      * @param request ModifyNetworkPackageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19138,7 +19674,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the bandwidth of an Internet access package (to be deprecated).</p>
+     * <p>Updates the bandwidth of an Internet access package (to be deprecated).</p>
      * 
      * @param request ModifyNetworkPackageRequest
      * @return ModifyNetworkPackageResponse
@@ -21470,6 +22006,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>批量重启桌面组桌面</p>
+     * 
+     * @param request RebootDesktopsInGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RebootDesktopsInGroupResponse
+     */
+    public RebootDesktopsInGroupResponse rebootDesktopsInGroupWithOptions(RebootDesktopsInGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopGroupId)) {
+            query.put("DesktopGroupId", request.desktopGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RebootDesktopsInGroup"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RebootDesktopsInGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量重启桌面组桌面</p>
+     * 
+     * @param request RebootDesktopsInGroupRequest
+     * @return RebootDesktopsInGroupResponse
+     */
+    public RebootDesktopsInGroupResponse rebootDesktopsInGroup(RebootDesktopsInGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.rebootDesktopsInGroupWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>The change image operation has the following limits:</p>
      * <ul>
@@ -23009,7 +23593,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the directory blacklists and whitelists for the UPM feature.</p>
+     * <p>Configures the folder blacklists and whitelists settings for the UPM feature.</p>
      * 
      * @param tmpReq SetUserProfilePathRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23059,7 +23643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the directory blacklists and whitelists for the UPM feature.</p>
+     * <p>Configures the folder blacklists and whitelists settings for the UPM feature.</p>
      * 
      * @param request SetUserProfilePathRulesRequest
      * @return SetUserProfilePathRulesResponse
@@ -23121,6 +23705,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public StartDesktopsResponse startDesktops(StartDesktopsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.startDesktopsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量开启桌面组桌面</p>
+     * 
+     * @param request StartDesktopsInGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StartDesktopsInGroupResponse
+     */
+    public StartDesktopsInGroupResponse startDesktopsInGroupWithOptions(StartDesktopsInGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopGroupId)) {
+            query.put("DesktopGroupId", request.desktopGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StartDesktopsInGroup"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StartDesktopsInGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量开启桌面组桌面</p>
+     * 
+     * @param request StartDesktopsInGroupRequest
+     * @return StartDesktopsInGroupResponse
+     */
+    public StartDesktopsInGroupResponse startDesktopsInGroup(StartDesktopsInGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.startDesktopsInGroupWithOptions(request, runtime);
     }
 
     /**
@@ -23194,6 +23826,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>批量关闭桌面组桌面</p>
+     * 
+     * @param request StopDesktopsInGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StopDesktopsInGroupResponse
+     */
+    public StopDesktopsInGroupResponse stopDesktopsInGroupWithOptions(StopDesktopsInGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopGroupId)) {
+            query.put("DesktopGroupId", request.desktopGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StopDesktopsInGroup"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StopDesktopsInGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>批量关闭桌面组桌面</p>
+     * 
+     * @param request StopDesktopsInGroupRequest
+     * @return StopDesktopsInGroupResponse
+     */
+    public StopDesktopsInGroupResponse stopDesktopsInGroup(StopDesktopsInGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.stopDesktopsInGroupWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>When you stop a one-time execution of a command, the command continues to run on the cloud desktops where it has started to run, and will not run on the cloud desktops where it has not started to run.</p>
      * 
@@ -23249,6 +23929,44 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public StopInvocationResponse stopInvocation(StopInvocationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.stopInvocationWithOptions(request, runtime);
+    }
+
+    /**
+     * @param request StopPostUserAuditLogRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StopPostUserAuditLogResponse
+     */
+    public StopPostUserAuditLogResponse stopPostUserAuditLogWithOptions(StopPostUserAuditLogRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.slsRegionId)) {
+            query.put("SlsRegionId", request.slsRegionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StopPostUserAuditLog"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StopPostUserAuditLogResponse());
+    }
+
+    /**
+     * @param request StopPostUserAuditLogRequest
+     * @return StopPostUserAuditLogResponse
+     */
+    public StopPostUserAuditLogResponse stopPostUserAuditLog(StopPostUserAuditLogRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.stopPostUserAuditLogWithOptions(request, runtime);
     }
 
     /**
@@ -23442,6 +24160,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.desktopIds)) {
             query.put("DesktopIds", request.desktopIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            query.put("EndUserId", request.endUserId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.force)) {
@@ -23649,6 +24371,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateFotaTaskResponse updateFotaTask(UpdateFotaTaskRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateFotaTaskWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>设置驱动可用状态</p>
+     * 
+     * @param request UpdatePeripheralDriverSwitchStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdatePeripheralDriverSwitchStatusResponse
+     */
+    public UpdatePeripheralDriverSwitchStatusResponse updatePeripheralDriverSwitchStatusWithOptions(UpdatePeripheralDriverSwitchStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.driverOwnerType)) {
+            query.put("DriverOwnerType", request.driverOwnerType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdatePeripheralDriverSwitchStatus"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdatePeripheralDriverSwitchStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>设置驱动可用状态</p>
+     * 
+     * @param request UpdatePeripheralDriverSwitchStatusRequest
+     * @return UpdatePeripheralDriverSwitchStatusResponse
+     */
+    public UpdatePeripheralDriverSwitchStatusResponse updatePeripheralDriverSwitchStatus(UpdatePeripheralDriverSwitchStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updatePeripheralDriverSwitchStatusWithOptions(request, runtime);
     }
 
     /**

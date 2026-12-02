@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyCloudDrivePermissionRequest extends TeaModel {
     /**
-     * <p>The ID of the cloud disk in Cloud Drive Service.</p>
+     * <p>The ID of the enterprise cloud disk.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,25 +15,25 @@ public class ModifyCloudDrivePermissionRequest extends TeaModel {
     public String cdsId;
 
     /**
-     * <p>The IDs of the users who have the download permissions.</p>
+     * <p>The IDs of the terminal users who have only download permissions. These users can only download files from the enterprise cloud disk to on-premises devices and cannot upload files from on-premises devices to the enterprise cloud disk.</p>
      */
     @NameInMap("DownloadEndUserIds")
     public java.util.List<String> downloadEndUserIds;
 
     /**
-     * <p>The IDs of the users who have the upload and download permissions.</p>
+     * <p>The IDs of the terminal users who have both upload and download permissions. These users can download files from the enterprise cloud disk to on-premises devices and upload files from on-premises devices to the enterprise cloud disk.</p>
      */
     @NameInMap("DownloadUploadEndUserIds")
     public java.util.List<String> downloadUploadEndUserIds;
 
     /**
-     * <p>List of end user IDs with neither upload nor download permissions. These users cannot download files from the enterprise file storage to on-premises devices or upload files from on-premises devices to the enterprise file storage.</p>
+     * <p>The IDs of the terminal users who have neither upload nor download permissions. These users cannot download files from the enterprise cloud disk to on-premises devices or upload files from on-premises devices to the enterprise cloud disk.</p>
      */
     @NameInMap("NoDownloadNoUploadEndUserIds")
     public java.util.List<String> noDownloadNoUploadEndUserIds;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/196646.html">DescribeRegions</a> operation to query the regions supported by Elastic Desktop Service.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

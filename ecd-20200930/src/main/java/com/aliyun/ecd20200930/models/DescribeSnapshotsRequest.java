@@ -31,6 +31,10 @@ public class DescribeSnapshotsRequest extends TeaModel {
     @NameInMap("DesktopName")
     public String desktopName;
 
+    /**
+     * <strong>example:</strong>
+     * <p>office</p>
+     */
     @NameInMap("DesktopScenario")
     public String desktopScenario;
 

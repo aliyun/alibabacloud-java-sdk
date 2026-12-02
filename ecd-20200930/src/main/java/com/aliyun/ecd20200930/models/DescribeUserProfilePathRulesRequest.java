@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUserProfilePathRulesRequest extends TeaModel {
     /**
-     * <p>The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.</p>
+     * <p>The desktop group ID. This parameter is required when RuleType is set to DesktopGroup.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>

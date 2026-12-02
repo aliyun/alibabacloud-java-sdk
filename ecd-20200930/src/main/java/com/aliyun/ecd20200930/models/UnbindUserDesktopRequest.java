@@ -13,6 +13,9 @@ public class UnbindUserDesktopRequest extends TeaModel {
     @NameInMap("DesktopIds")
     public java.util.List<String> desktopIds;
 
+    @NameInMap("EndUserId")
+    public String endUserId;
+
     @NameInMap("Force")
     public Boolean force;
 
@@ -49,6 +52,14 @@ public class UnbindUserDesktopRequest extends TeaModel {
     }
     public java.util.List<String> getDesktopIds() {
         return this.desktopIds;
+    }
+
+    public UnbindUserDesktopRequest setEndUserId(String endUserId) {
+        this.endUserId = endUserId;
+        return this;
+    }
+    public String getEndUserId() {
+        return this.endUserId;
     }
 
     public UnbindUserDesktopRequest setForce(Boolean force) {

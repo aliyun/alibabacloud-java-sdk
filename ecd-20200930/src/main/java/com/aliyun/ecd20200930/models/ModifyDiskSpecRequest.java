@@ -18,7 +18,7 @@ public class ModifyDiskSpecRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>The cloud desktop ID.</p>
+     * <p>The ID of the cloud desktop.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class ModifyDiskSpecRequest extends TeaModel {
     public String desktopId;
 
     /**
-     * <p>The ID of the promotion. You can call the pricing API operation to obtain the list of matched promotion IDs.</p>
+     * <p>The ID of the promotional event. You can obtain the list of matched event IDs by calling the pricing API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -37,7 +37,7 @@ public class ModifyDiskSpecRequest extends TeaModel {
     public String promotionId;
 
     /**
-     * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by cloud desktops.</p>
+     * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the regions supported by Wuying Workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ModifyDiskSpecRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the resource owner in the reseller model. This parameter is not required in the non-reseller model.</p>
+     * <p>The ID of the user to whom the resource belongs in reseller mode. You do not need to specify this parameter in non-reseller mode.</p>
      * 
      * <strong>example:</strong>
      * <p>1422724566551XXX</p>

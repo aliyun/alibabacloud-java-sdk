@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetUserProfilePathRulesRequest extends TeaModel {
     /**
-     * <p>The desktop group ID.</p>
+     * <p>The ID of the desktop group.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>
@@ -24,13 +24,13 @@ public class SetUserProfilePathRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of folder blacklists and whitelists configurations.</p>
+     * <p>The list of folder blacklists and whitelists settings.</p>
      */
     @NameInMap("UserProfilePathRule")
     public java.util.List<SetUserProfilePathRulesRequestUserProfilePathRule> userProfilePathRule;
 
     /**
-     * <p>The directory type to be configured.</p>
+     * <p>The directory type to configure.</p>
      * 
      * <strong>example:</strong>
      * <p>DesktopGroup</p>

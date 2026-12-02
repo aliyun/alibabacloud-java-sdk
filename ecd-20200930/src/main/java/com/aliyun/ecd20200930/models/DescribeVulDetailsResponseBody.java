@@ -63,7 +63,7 @@ public class DescribeVulDetailsResponseBody extends TeaModel {
          * <p>The vulnerability description.</p>
          * 
          * <strong>example:</strong>
-         * <p>This update makes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates</p>
+         * <p>This update includes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates</p>
          */
         @NameInMap("Summary")
         public String summary;
