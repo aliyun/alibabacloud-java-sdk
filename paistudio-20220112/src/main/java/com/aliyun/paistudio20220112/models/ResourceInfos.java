@@ -24,6 +24,9 @@ public class ResourceInfos extends TeaModel {
 
     /**
      * <p>The GPU card type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>V100</p>
      */
     @NameInMap("GpuCardType")
     public String gpuCardType;
@@ -50,7 +53,7 @@ public class ResourceInfos extends TeaModel {
     public String networkPodId;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

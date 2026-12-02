@@ -81,6 +81,9 @@ public class SpotBidPreviewItem extends TeaModel {
 
     /**
      * <p>The phase.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Pending</p>
      */
     @NameInMap("phase")
     public String phase;

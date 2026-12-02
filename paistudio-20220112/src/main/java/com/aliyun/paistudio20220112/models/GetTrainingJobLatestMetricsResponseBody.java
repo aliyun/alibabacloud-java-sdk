@@ -42,7 +42,7 @@ public class GetTrainingJobLatestMetricsResponseBody extends TeaModel {
 
     public static class GetTrainingJobLatestMetricsResponseBodyMetrics extends TeaModel {
         /**
-         * <p>The name of the metric.</p>
+         * <p>The names of the metrics.</p>
          * 
          * <strong>example:</strong>
          * <p>loss</p>
@@ -61,7 +61,7 @@ public class GetTrainingJobLatestMetricsResponseBody extends TeaModel {
         public String timestamp;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.97</p>

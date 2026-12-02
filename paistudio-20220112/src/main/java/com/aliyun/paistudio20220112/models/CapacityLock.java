@@ -102,6 +102,9 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The ID of the private pool.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pp-c6-6</p>
      */
     @NameInMap("privatePoolId")
     public String privatePoolId;

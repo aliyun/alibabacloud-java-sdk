@@ -11,7 +11,7 @@ public class ListTrainingJobLogsResponseBody extends TeaModel {
     public java.util.List<String> logs;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CBF05F13-B24C-5129-9048-4FA684DCD579</p>
@@ -20,7 +20,7 @@ public class ListTrainingJobLogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of logs that match the filter condition.</p>
+     * <p>The total number of logs that match the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>23</p>

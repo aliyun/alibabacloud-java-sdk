@@ -41,7 +41,7 @@ public class GetQuotaResponseBody extends TeaModel {
     public String GPUType;
 
     /**
-     * <p>The time when the quota was created, in ISO 8601 format and UTC time zone.</p>
+     * <p>The time when the quota was created, in ISO 8601 format and UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -50,7 +50,7 @@ public class GetQuotaResponseBody extends TeaModel {
     public String gmtCreatedTime;
 
     /**
-     * <p>The time when the quota was last modified, in ISO 8601 format and UTC time zone.</p>
+     * <p>The time when the quota was last modified, in ISO 8601 format and UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -104,7 +104,7 @@ public class GetQuotaResponseBody extends TeaModel {
     public String queueStrategy;
 
     /**
-     * <p>The specifications and status of the cluster composed of resources in the quota.</p>
+     * <p>The specifications and status of the cluster composed of resources within the quota.</p>
      */
     @NameInMap("QuotaCluster")
     public QuotaCluster quotaCluster;
@@ -175,7 +175,7 @@ public class GetQuotaResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource group information corresponding to the resource quota.</p>
+     * <p>The resource groups associated with the resource quota.</p>
      */
     @NameInMap("ResourceGroupIds")
     public java.util.List<String> resourceGroupIds;
@@ -199,13 +199,13 @@ public class GetQuotaResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The list of sub-quotas of the quota.</p>
+     * <p>The list of sub-quotas under the quota.</p>
      */
     @NameInMap("SubQuotas")
     public java.util.List<QuotaIdName> subQuotas;
 
     /**
-     * <p>The version information. This parameter takes effect when the resource type is ECS.</p>
+     * <p>The version information. This takes effect when the resource type is ECS.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0</p>

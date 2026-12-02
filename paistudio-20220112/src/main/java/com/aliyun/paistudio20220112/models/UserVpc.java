@@ -14,7 +14,7 @@ public class UserVpc extends TeaModel {
      * <p>The default routing. Valid values:</p>
      * <ul>
      * <li>eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
-     * <li>eth1: uses the user\&quot;s elastic network interfaces (ENIs) to access external networks through the private gateway.</li>
+     * <li>eth1: uses the user&quot;s elastic network interfaces (ENIs) to access external networks through the private gateway.</li>
      * </ul>
      * 
      * <strong>example:</strong>

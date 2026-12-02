@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTrainingJobEventsRequest extends TeaModel {
     /**
-     * <p>End UTC time (ISO8601 format). If empty, it is the current time.</p>
+     * <p>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListTrainingJobEventsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Page number (default is 1).</p>
+     * <p>The page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class ListTrainingJobEventsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>Page size (default is 100).</p>
+     * <p>The page size. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -33,7 +33,7 @@ public class ListTrainingJobEventsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>Start UTC time (ISO8601 format). If empty, it is the task start time.</p>
+     * <p>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the training job is used.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>

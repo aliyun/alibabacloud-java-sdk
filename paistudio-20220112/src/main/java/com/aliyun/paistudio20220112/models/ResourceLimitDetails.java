@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class ResourceLimitDetails extends TeaModel {
     /**
      * <p>The GC level.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>GC3</p>
      */
     @NameInMap("GCLevel")
     public String GCLevel;
@@ -17,7 +20,7 @@ public class ResourceLimitDetails extends TeaModel {
     public java.util.Map<String, ?> resourceLimit;
 
     /**
-     * <p>Specifies whether to ignore the resource check.</p>
+     * <p>Specifies whether to ignore resource checks.</p>
      */
     @NameInMap("ShouldIgnoreResourceCheck")
     public Boolean shouldIgnoreResourceCheck;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTrainingJobInstanceMetricsRequest extends TeaModel {
     /**
-     * <p>The end UTC time in ISO 8601 format. If left empty, the current time is used.</p>
+     * <p>The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -26,14 +26,14 @@ public class ListTrainingJobInstanceMetricsRequest extends TeaModel {
     /**
      * <p>The metric type. Valid values:</p>
      * <ul>
-     * <li>GpuCoreUsage: POD GPU utilization.</li>
-     * <li>GpuMemoryUsage: POD GPU memory utilization.</li>
-     * <li>CpuCoreUsage: POD CPU utilization.</li>
-     * <li>MemoryUsage: POD memory utilization.</li>
-     * <li>NetworkInputRate: POD network write rate (TCP/IP) (MB/s).</li>
-     * <li>NetworkOutputRate: POD network read rate (TCP/IP) (MB/s).</li>
-     * <li>DiskReadRate: POD disk read rate (MB/s).</li>
-     * <li>DiskWriteRate: POD disk write rate (MB/s).</li>
+     * <li>GpuCoreUsage: the GPU utilization of the pod.</li>
+     * <li>GpuMemoryUsage: the GPU memory utilization of the pod.</li>
+     * <li>CpuCoreUsage: the CPU utilization of the pod.</li>
+     * <li>MemoryUsage: the memory utilization of the pod.</li>
+     * <li>NetworkInputRate: the network inbound rate (TCP/IP) of the pod (MB/s).</li>
+     * <li>NetworkOutputRate: the network outbound rate (TCP/IP) of the pod (MB/s).</li>
+     * <li>DiskReadRate: the disk read rate of the pod (MB/s).</li>
+     * <li>DiskWriteRate: the disk write rate of the pod (MB/s).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -44,7 +44,7 @@ public class ListTrainingJobInstanceMetricsRequest extends TeaModel {
     public String metricType;
 
     /**
-     * <p>The start UTC time in ISO 8601 format. If left empty, the job start time is used.</p>
+     * <p>The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>

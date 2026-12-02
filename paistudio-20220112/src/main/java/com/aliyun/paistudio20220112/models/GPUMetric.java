@@ -23,10 +23,23 @@ public class GPUMetric extends TeaModel {
     public String model;
 
     /**
-     * <p>The card status.</p>
+     * <p>The number of pods on the node.</p>
      * 
      * <strong>example:</strong>
-     * <p>0：异常；1：正常</p>
+     * <p>1</p>
+     */
+    @NameInMap("PodNum")
+    public Integer podNum;
+
+    /**
+     * <p>The GPU status. Valid values:</p>
+     * <ul>
+     * <li>0: Abnormal.</li>
+     * <li>1: Normal.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("Status")
     public Long status;
@@ -59,6 +72,14 @@ public class GPUMetric extends TeaModel {
     }
     public String getModel() {
         return this.model;
+    }
+
+    public GPUMetric setPodNum(Integer podNum) {
+        this.podNum = podNum;
+        return this;
+    }
+    public Integer getPodNum() {
+        return this.podNum;
     }
 
     public GPUMetric setStatus(Long status) {

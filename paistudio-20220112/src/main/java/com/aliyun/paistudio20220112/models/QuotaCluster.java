@@ -20,7 +20,10 @@ public class QuotaCluster extends TeaModel {
     public java.util.List<DataSource> dataSources;
 
     /**
-     * <p>The service access endpoints.</p>
+     * <p>The service endpoints.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;dlc16u8sndvcmu74-dashboard.cn-wulanchabu.aliyuncs.com&quot;}</p>
      */
     @NameInMap("Endpoints")
     public java.util.Map<String, String> endpoints;

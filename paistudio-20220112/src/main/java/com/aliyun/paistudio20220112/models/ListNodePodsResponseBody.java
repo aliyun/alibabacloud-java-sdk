@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNodePodsResponseBody extends TeaModel {
     /**
-     * <p>The node pod information.</p>
+     * <p><strong>Node pod information</strong></p>
      */
     @NameInMap("NodePodInfos")
     public java.util.List<NodePodInfo> nodePodInfos;

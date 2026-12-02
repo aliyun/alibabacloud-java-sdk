@@ -26,7 +26,7 @@ public class ListQuotaActiveUserUsagesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of instances that match the filter conditions.</p>
+     * <p>The number of instances that meet the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

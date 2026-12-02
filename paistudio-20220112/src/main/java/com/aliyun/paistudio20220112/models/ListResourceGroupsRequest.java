@@ -31,8 +31,8 @@ public class ListResourceGroupsRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>desc: descending order.</li>
-     * <li>asc: ascending order.</li>
+     * <li>desc: descending order</li>
+     * <li>asc: ascending order</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,8 +71,8 @@ public class ListResourceGroupsRequest extends TeaModel {
     /**
      * <p>The list of resource types. Valid values:</p>
      * <ul>
-     * <li>ECS: general compute resources.</li>
-     * <li>Lingjun: Lingjun AI compute resources.</li>
+     * <li>ECS: general compute resources</li>
+     * <li>Lingjun: Lingjun AI compute resources</li>
      * </ul>
      * 
      * <strong>example:</strong>

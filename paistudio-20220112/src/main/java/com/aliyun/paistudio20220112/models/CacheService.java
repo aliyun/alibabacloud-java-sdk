@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CacheService extends TeaModel {
     /**
-     * <p>The list of connected data source cache information for the cache service, where each element corresponds to a data source and its access port.</p>
+     * <p>The list of cache information for data sources connected to the cache service. Each element corresponds to a data source and its access port.</p>
      */
     @NameInMap("CacheInfos")
     public java.util.List<CacheInfo> cacheInfos;
 
     /**
-     * <p>The ID of the cache service, which is the unique identifier of the cache service.</p>
+     * <p>The ID of the cache service, which uniquely identifies the cache service.</p>
      * 
      * <strong>example:</strong>
      * <p>cachea1b2c3d4e5f</p>
@@ -20,7 +20,7 @@ public class CacheService extends TeaModel {
     public String cacheServiceId;
 
     /**
-     * <p>The ID of the cluster where the cache service is located.</p>
+     * <p>The ID of the cluster where the cache service is deployed.</p>
      * 
      * <strong>example:</strong>
      * <p>c1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</p>
@@ -38,7 +38,7 @@ public class CacheService extends TeaModel {
     public String createdBy;
 
     /**
-     * <p>The time when the cache service was created, in UTC and ISO 8601 format.</p>
+     * <p>The creation time of the cache service, in UTC and ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-10T03:17:31Z</p>
@@ -47,13 +47,13 @@ public class CacheService extends TeaModel {
     public String gmtCreated;
 
     /**
-     * <p>Indicates whether the service discovery of the cache service uses the shard mode.</p>
+     * <p>Indicates whether the service discovery of the cache service is in shard mode.</p>
      */
     @NameInMap("IsSharded")
     public Boolean isSharded;
 
     /**
-     * <p>The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic: EIC NIC. mlx: Mellanox NIC. If RDMA is not enabled, this parameter is empty.</p>
+     * <p>The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic for EIC NIC, and mlx for Mellanox NIC. If RDMA is disabled, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>eic</p>
@@ -71,6 +71,12 @@ public class CacheService extends TeaModel {
     public String quotaId;
 
     /**
+     * <p>The cache service configuration.</p>
+     */
+    @NameInMap("Settings")
+    public CacheServiceSettings settings;
+
+    /**
      * <p>The current status of the cache service.</p>
      * 
      * <strong>example:</strong>
@@ -86,7 +92,7 @@ public class CacheService extends TeaModel {
      * <p>true</p>
      */
     @NameInMap("SupportRDMA")
-    public String supportRDMA;
+    public Boolean supportRDMA;
 
     /**
      * <p>The list of client quota IDs that are allowed to access the cache service.</p>
@@ -113,7 +119,7 @@ public class CacheService extends TeaModel {
     public String userId;
 
     /**
-     * <p>The user VPC network information of the cache service, including configurations such as the VPC, vSwitch, and security group.</p>
+     * <p>The user VPC network information where the cache service is deployed, including configurations such as the VPC, vSwitch, and security group.</p>
      */
     @NameInMap("UserVpc")
     public UserVpc userVpc;
@@ -187,6 +193,14 @@ public class CacheService extends TeaModel {
         return this.quotaId;
     }
 
+    public CacheService setSettings(CacheServiceSettings settings) {
+        this.settings = settings;
+        return this;
+    }
+    public CacheServiceSettings getSettings() {
+        return this.settings;
+    }
+
     public CacheService setStatus(String status) {
         this.status = status;
         return this;
@@ -195,11 +209,11 @@ public class CacheService extends TeaModel {
         return this.status;
     }
 
-    public CacheService setSupportRDMA(String supportRDMA) {
+    public CacheService setSupportRDMA(Boolean supportRDMA) {
         this.supportRDMA = supportRDMA;
         return this;
     }
-    public String getSupportRDMA() {
+    public Boolean getSupportRDMA() {
         return this.supportRDMA;
     }
 
@@ -233,6 +247,28 @@ public class CacheService extends TeaModel {
     }
     public UserVpc getUserVpc() {
         return this.userVpc;
+    }
+
+    public static class CacheServiceSettings extends TeaModel {
+        /**
+         * <p>Specifies whether the distributed metadata cache is enabled. Default value: false.</p>
+         */
+        @NameInMap("SupportMetadataCache")
+        public Boolean supportMetadataCache;
+
+        public static CacheServiceSettings build(java.util.Map<String, ?> map) throws Exception {
+            CacheServiceSettings self = new CacheServiceSettings();
+            return TeaModel.build(map, self);
+        }
+
+        public CacheServiceSettings setSupportMetadataCache(Boolean supportMetadataCache) {
+            this.supportMetadataCache = supportMetadataCache;
+            return this;
+        }
+        public Boolean getSupportMetadataCache() {
+            return this.supportMetadataCache;
+        }
+
     }
 
 }

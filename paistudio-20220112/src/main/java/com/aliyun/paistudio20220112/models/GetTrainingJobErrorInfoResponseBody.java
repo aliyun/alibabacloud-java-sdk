@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTrainingJobErrorInfoResponseBody extends TeaModel {
     /**
-     * <p>The fault error message.</p>
+     * <p>The error message.</p>
      */
     @NameInMap("ErrorInfo")
     public GetTrainingJobErrorInfoResponseBodyErrorInfo errorInfo;
@@ -60,7 +60,7 @@ public class GetTrainingJobErrorInfoResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The fault error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

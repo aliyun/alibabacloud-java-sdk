@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "PaiStudio";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-beijing", "pai.cn-beijing.aliyuncs.com"),
@@ -250,7 +253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a resource quota by calling the CreateQuota operation.</p>
+     * <p>Creates a resource quota.</p>
      * 
      * @param request CreateQuotaRequest
      * @param headers map
@@ -324,7 +327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a resource quota by calling the CreateQuota operation.</p>
+     * <p>Creates a resource quota.</p>
      * 
      * @param request CreateQuotaRequest
      * @return CreateQuotaResponse
@@ -781,7 +784,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a training task.</p>
+     * <p>Deletes a training job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -807,7 +810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a training task.</p>
+     * <p>Deletes a training job.</p>
      * @return DeleteTrainingJobResponse
      */
     public DeleteTrainingJobResponse deleteTrainingJob(String TrainingJobId) throws Exception {
@@ -1481,7 +1484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the runtime fault error message of a training node.</p>
+     * <p>Retrieves the error message for a runtime fault of a training node.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1507,7 +1510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the runtime fault error message of a training node.</p>
+     * <p>Retrieves the error message for a runtime fault of a training node.</p>
      * @return GetTrainingJobErrorInfoResponse
      */
     public GetTrainingJobErrorInfoResponse getTrainingJobErrorInfo(String TrainingJobId) throws Exception {
@@ -1518,7 +1521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the latest metrics for a training task.</p>
+     * <p>Retrieves the latest metrics of a training job.</p>
      * 
      * @param request GetTrainingJobLatestMetricsRequest
      * @param headers map
@@ -1552,7 +1555,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the latest metrics for a training task.</p>
+     * <p>Retrieves the latest metrics of a training job.</p>
      * 
      * @param request GetTrainingJobLatestMetricsRequest
      * @return GetTrainingJobLatestMetricsResponse
@@ -1762,15 +1765,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</li>
-     * <li>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</li>
-     * <li>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</li>
+     * <li>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</li>
+     * <li><code>NodeName</code> and <code>ResourceGroupId</code> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</li>
+     * <li>Optional parameters include <code>OversoldTypes</code> and <code>GPUIndexes</code>, which are used to further filter or specify conditions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves detailed information about all pods on a specified node.</p>
+     * <p>Queries the details of all pods on a specified node.</p>
      * 
      * @param request ListNodePodsRequest
      * @param headers map
@@ -1812,15 +1815,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.</li>
-     * <li>NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.</li>
-     * <li>Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.</li>
+     * <li>This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.</li>
+     * <li><code>NodeName</code> and <code>ResourceGroupId</code> are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.</li>
+     * <li>Optional parameters include <code>OversoldTypes</code> and <code>GPUIndexes</code>, which are used to further filter or specify conditions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves detailed information about all pods on a specified node.</p>
+     * <p>Queries the details of all pods on a specified node.</p>
      * 
      * @param request ListNodePodsRequest
      * @return ListNodePodsResponse
@@ -1833,16 +1836,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Lists the node types that match the specified filter criteria.</li>
-     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</li>
-     * <li>You can filter the results by using parameters such as accelerator type and GPU type.</li>
-     * <li>The response includes details and statistics for each node type, indicating the availability of your resources.</li>
+     * <li>This API retrieves a list of resource node specifications that meet specific conditional filters.</li>
+     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</li>
+     * <li>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</li>
+     * <li>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the available node types.</p>
+     * <p>Retrieves a list of node specifications.</p>
      * 
      * @param request ListNodeTypesRequest
      * @param headers map
@@ -1892,16 +1895,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Lists the node types that match the specified filter criteria.</li>
-     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. The specified resource group IDs or quota ID must belong to the requesting user.</li>
-     * <li>You can filter the results by using parameters such as accelerator type and GPU type.</li>
-     * <li>The response includes details and statistics for each node type, indicating the availability of your resources.</li>
+     * <li>This API retrieves a list of resource node specifications that meet specific conditional filters.</li>
+     * <li>You must specify either the <code>ResourceGroupIds</code> or <code>QuotaId</code> parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.</li>
+     * <li>You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.</li>
+     * <li>The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the available node types.</p>
+     * <p>Retrieves a list of node specifications.</p>
      * 
      * @param request ListNodeTypesRequest
      * @return ListNodeTypesResponse
@@ -1914,7 +1917,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
+     * <p>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of resource nodes.</p>
@@ -2081,7 +2084,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
+     * <p>You can use ListNodes to retrieve resource nodes that meet specified filter conditions.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of resource nodes.</p>
@@ -2097,10 +2100,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the resource usage of users for the specified QuotaId.</p>
+     * <p>Retrieves the resource usage of users for a specified quota ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of users in the current resource quota and the resources that they use.</p>
+     * <p>Retrieves the list of users for the current resource quota and their resource usage.</p>
      * 
      * @param request ListQuotaActiveUserUsagesRequest
      * @param headers map
@@ -2166,10 +2169,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the resource usage of users for the specified QuotaId.</p>
+     * <p>Retrieves the resource usage of users for a specified quota ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of users in the current resource quota and the resources that they use.</p>
+     * <p>Retrieves the list of users for the current resource quota and their resource usage.</p>
      * 
      * @param request ListQuotaActiveUserUsagesRequest
      * @return ListQuotaActiveUserUsagesResponse
@@ -2321,7 +2324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of resource quotas.</p>
+     * <p>Queries a list of resource quotas.</p>
      * 
      * @param request ListQuotasRequest
      * @param headers map
@@ -2423,7 +2426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of resource quotas.</p>
+     * <p>Queries a list of resource quotas.</p>
      * 
      * @param request ListQuotasRequest
      * @return ListQuotasResponse
@@ -2723,7 +2726,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve events for a specific training task to gain detailed insight into the training process.</p>
+     * <p>Retrieves the events of a specified training job to provide detailed information about the training process.</p>
      * 
      * @param request ListTrainingJobEventsRequest
      * @param headers map
@@ -2769,7 +2772,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve events for a specific training task to gain detailed insight into the training process.</p>
+     * <p>Retrieves the events of a specified training job to provide detailed information about the training process.</p>
      * 
      * @param request ListTrainingJobEventsRequest
      * @return ListTrainingJobEventsResponse
@@ -2782,7 +2785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve events for a training job instance.</p>
+     * <p>Retrieves the events of a training job instance.</p>
      * 
      * @param request ListTrainingJobInstanceEventsRequest
      * @param headers map
@@ -2828,7 +2831,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve events for a training job instance.</p>
+     * <p>Retrieves the events of a training job instance.</p>
      * 
      * @param request ListTrainingJobInstanceEventsRequest
      * @return ListTrainingJobInstanceEventsResponse
@@ -2904,7 +2907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the logs for a training task.</p>
+     * <p>Retrieves the logs of a training job.</p>
      * 
      * @param request ListTrainingJobLogsRequest
      * @param headers map
@@ -2958,7 +2961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the logs for a training task.</p>
+     * <p>Retrieves the logs of a training job.</p>
      * 
      * @param request ListTrainingJobLogsRequest
      * @return ListTrainingJobLogsResponse
@@ -3038,7 +3041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about the output models of a training job.</p>
+     * <p>Retrieves the model information generated by a training job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3064,7 +3067,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about the output models of a training job.</p>
+     * <p>Retrieves the model information generated by a training job.</p>
      * @return ListTrainingJobOutputModelsResponse
      */
     public ListTrainingJobOutputModelsResponse listTrainingJobOutputModels(String TrainingJobId) throws Exception {
@@ -3075,7 +3078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of training jobs.</p>
+     * <p>Lists training jobs.</p>
      * 
      * @param tmpReq ListTrainingJobsRequest
      * @param headers map
@@ -3167,7 +3170,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of training jobs.</p>
+     * <p>Lists training jobs.</p>
      * 
      * @param request ListTrainingJobsRequest
      * @return ListTrainingJobsResponse

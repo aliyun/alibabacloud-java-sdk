@@ -26,7 +26,7 @@ public class QuotaConfig extends TeaModel {
     public String controlPlaneClusterId;
 
     /**
-     * <p>The default driver version of the resource quota.</p>
+     * <p>The default driver version for the resource quota.</p>
      * 
      * <strong>example:</strong>
      * <p>470.199.02</p>
@@ -41,7 +41,7 @@ public class QuotaConfig extends TeaModel {
     public Boolean enableGPUShare;
 
     /**
-     * <p>Specifies whether sub-quota resources can be preempted.</p>
+     * <p>Specifies whether subquota resources can be preempted.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -50,13 +50,13 @@ public class QuotaConfig extends TeaModel {
     public Boolean enablePreemptSubquotaWorkloads;
 
     /**
-     * <p>Specifies whether guaranteed resource preemption for the current quota is enabled.</p>
+     * <p>Specifies whether guaranteed resource preemption within the quota is enabled.</p>
      */
     @NameInMap("EnableSelfQuotaPreemption")
     public Boolean enableSelfQuotaPreemption;
 
     /**
-     * <p>Specifies whether sub-quota resources can be preempted.</p>
+     * <p>Specifies whether subquota resources can be preempted.</p>
      */
     @NameInMap("EnableSubQuotaPreemption")
     public Boolean enableSubQuotaPreemption;
@@ -92,13 +92,13 @@ public class QuotaConfig extends TeaModel {
     public SandboxCacheConfig sandboxCacheConfig;
 
     /**
-     * <p>The self-quota preemption configuration.</p>
+     * <p>The preemption configuration for the current quota.</p>
      */
     @NameInMap("SelfQuotaPreemptionConfig")
     public SelfQuotaPreemptionConfig selfQuotaPreemptionConfig;
 
     /**
-     * <p>The sub-quota task preemption configuration.</p>
+     * <p>The subquota workload preemption configuration.</p>
      */
     @NameInMap("SubQuotaPreemptionConfig")
     public SubQuotaPreemptionConfig subQuotaPreemptionConfig;
@@ -119,7 +119,7 @@ public class QuotaConfig extends TeaModel {
     public Boolean supportRDMA;
 
     /**
-     * <p>The scenarios of the resource quota.</p>
+     * <p>The scenarios for the resource quota.</p>
      */
     @NameInMap("UseCase")
     public String useCase;

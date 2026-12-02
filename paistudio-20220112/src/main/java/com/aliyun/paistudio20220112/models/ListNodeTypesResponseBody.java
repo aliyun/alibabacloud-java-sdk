@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListNodeTypesResponseBody extends TeaModel {
     /**
-     * <p>A collection of node types.</p>
+     * <p>The collection of resource hypernode specifications.</p>
+     */
+    @NameInMap("HyperNodeTypes")
+    public java.util.List<NodeType> hyperNodeTypes;
+
+    /**
+     * <p>The collection of resource node specifications.</p>
      */
     @NameInMap("NodeTypes")
     public java.util.List<NodeType> nodeTypes;
@@ -20,7 +26,7 @@ public class ListNodeTypesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Statistics for the node types that match the filter criteria.</p>
+     * <p>The node statistics information for the specification under the specified filter conditions.</p>
      */
     @NameInMap("Statistics")
     public java.util.List<NodeTypeStatistic> statistics;
@@ -28,6 +34,14 @@ public class ListNodeTypesResponseBody extends TeaModel {
     public static ListNodeTypesResponseBody build(java.util.Map<String, ?> map) throws Exception {
         ListNodeTypesResponseBody self = new ListNodeTypesResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public ListNodeTypesResponseBody setHyperNodeTypes(java.util.List<NodeType> hyperNodeTypes) {
+        this.hyperNodeTypes = hyperNodeTypes;
+        return this;
+    }
+    public java.util.List<NodeType> getHyperNodeTypes() {
+        return this.hyperNodeTypes;
     }
 
     public ListNodeTypesResponseBody setNodeTypes(java.util.List<NodeType> nodeTypes) {

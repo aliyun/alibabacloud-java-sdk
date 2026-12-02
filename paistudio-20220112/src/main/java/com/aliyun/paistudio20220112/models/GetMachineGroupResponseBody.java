@@ -87,6 +87,9 @@ public class GetMachineGroupResponseBody extends TeaModel {
 
     /**
      * <p>The order ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890</p>
      */
     @NameInMap("OrderID")
     public String orderID;
@@ -102,12 +105,15 @@ public class GetMachineGroupResponseBody extends TeaModel {
 
     /**
      * <p>The PAI resource ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pai-resource-example</p>
      */
     @NameInMap("PAIResourceID")
     public String PAIResourceID;
 
     /**
-     * <p>The billing type.</p>
+     * <p>The billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>PrePay</p>
@@ -116,7 +122,7 @@ public class GetMachineGroupResponseBody extends TeaModel {
     public String payType;
 
     /**
-     * <p>The pricing cycle.</p>
+     * <p>The billing cycle.</p>
      * 
      * <strong>example:</strong>
      * <p>Monthly</p>

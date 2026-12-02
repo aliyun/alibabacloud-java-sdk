@@ -17,7 +17,7 @@ public class ListResourceGroupsResponseBody extends TeaModel {
      * <p>The list of resource groups.</p>
      * 
      * <strong>example:</strong>
-     * <p>RG1</p>
+     * <p>[{&quot;Name&quot;:&quot;RG1&quot;}]</p>
      */
     @NameInMap("ResourceGroups")
     public java.util.List<ResourceGroup> resourceGroups;

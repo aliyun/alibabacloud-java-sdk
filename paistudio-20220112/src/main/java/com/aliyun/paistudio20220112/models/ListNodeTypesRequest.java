@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNodeTypesRequest extends TeaModel {
     /**
-     * <p>The accelerator type used to filter the results. Valid values: <code>CPU</code> and <code>GPU</code>.</p>
+     * <p>The accelerator type, such as CPU or GPU.</p>
      * 
      * <strong>example:</strong>
      * <p>GPU</p>
@@ -14,7 +14,7 @@ public class ListNodeTypesRequest extends TeaModel {
     public String acceleratorType;
 
     /**
-     * <p>The GPU type used to filter the results. Fuzzy matching is supported.</p>
+     * <p>The GPU type. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>A10</p>
@@ -23,7 +23,7 @@ public class ListNodeTypesRequest extends TeaModel {
     public String GPUType;
 
     /**
-     * <p>A comma-separated list of node types. If omitted, all node types are returned.</p>
+     * <p>The list of resource node specifications, separated by commas. If this parameter is not specified, a list of machines for all resource node specifications is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.large,ecs.gn7i-c32g1.8xlarge</p>
@@ -32,7 +32,7 @@ public class ListNodeTypesRequest extends TeaModel {
     public String nodeTypes;
 
     /**
-     * <p>The quota ID. You must specify either this parameter or <code>ResourceGroupIds</code>.</p>
+     * <p>The resource quota ID. You must specify either this parameter or the <code>ResourceGroupIds</code> parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>quota123</p>
@@ -41,7 +41,7 @@ public class ListNodeTypesRequest extends TeaModel {
     public String quotaId;
 
     /**
-     * <p>A comma-separated list of resource group IDs. You must specify either this parameter or <code>QuotaId</code>. The <code>UserId</code> for the specified <code>ResourceGroupId</code> must match the <code>UserId</code> of the requesting user. All specified <code>resource group</code> instances must be of the same type and associated with the same Virtual Private Cloud (VPC).</p>
+     * <p>The list of resource group IDs, separated by commas. You must specify either this parameter or the <code>QuotaIds</code> parameter. Constraints: The <code>UserId</code> of the specified <code>ResourceGroupId</code> must match the <code>UserId</code> of the request. The types of the specified resource groups must be consistent. The VPCs recorded for the specified resource groups must be consistent.</p>
      * 
      * <strong>example:</strong>
      * <p>rg123,rg456</p>

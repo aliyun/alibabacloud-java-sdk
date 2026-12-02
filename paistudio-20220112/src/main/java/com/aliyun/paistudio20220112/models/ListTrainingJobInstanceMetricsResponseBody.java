@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListTrainingJobInstanceMetricsResponseBody extends TeaModel {
     /**
-     * <p>The list of all monitoring metrics that match the filter conditions.</p>
+     * <p>The list of all monitoring metrics that meet the filter conditions.</p>
      */
     @NameInMap("InstanceMetrics")
     public java.util.List<ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics> instanceMetrics;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F082BD0D-21E1-5F9B-81A0-AB07485B03CD</p>
@@ -42,7 +42,7 @@ public class ListTrainingJobInstanceMetricsResponseBody extends TeaModel {
 
     public static class ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics extends TeaModel {
         /**
-         * <p>The UTC time in ISO 8601 format.</p>
+         * <p>The time in UTC. The time is in the ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-08T16:00:00Z</p>
@@ -99,7 +99,7 @@ public class ListTrainingJobInstanceMetricsResponseBody extends TeaModel {
         public java.util.List<ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics> metrics;
 
         /**
-         * <p>The node name.</p>
+         * <p>The name of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>trains930928remn-master-0</p>

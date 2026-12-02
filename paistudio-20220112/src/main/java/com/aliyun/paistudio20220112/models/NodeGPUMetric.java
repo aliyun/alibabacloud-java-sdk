@@ -14,7 +14,7 @@ public class NodeGPUMetric extends TeaModel {
     public String acceleratorType;
 
     /**
-     * <p>The GPU count.</p>
+     * <p>The number of GPUs.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,6 +38,24 @@ public class NodeGPUMetric extends TeaModel {
     public String GPUType;
 
     /**
+     * <p>The hypernode name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lingjrev4snwupny-mggap81z7lkpz11q-hyper</p>
+     */
+    @NameInMap("HyperNodeName")
+    public String hyperNodeName;
+
+    /**
+     * <p>The hypernode specifications.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ml.abc.def</p>
+     */
+    @NameInMap("HyperNodeType")
+    public String hyperNodeType;
+
+    /**
      * <p>The memory utilization.</p>
      * 
      * <strong>example:</strong>
@@ -56,6 +74,15 @@ public class NodeGPUMetric extends TeaModel {
     public String nodeId;
 
     /**
+     * <p>The node name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lingjrev4snwupny-mggap81z7lkpz11q-33</p>
+     */
+    @NameInMap("NodeName")
+    public String nodeName;
+
+    /**
      * <p>The node type.</p>
      * 
      * <strong>example:</strong>
@@ -63,6 +90,15 @@ public class NodeGPUMetric extends TeaModel {
      */
     @NameInMap("NodeType")
     public String nodeType;
+
+    /**
+     * <p>The number of pods on the node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("PodNum")
+    public Integer podNum;
 
     /**
      * <p>The total memory.</p>
@@ -116,6 +152,22 @@ public class NodeGPUMetric extends TeaModel {
         return this.GPUType;
     }
 
+    public NodeGPUMetric setHyperNodeName(String hyperNodeName) {
+        this.hyperNodeName = hyperNodeName;
+        return this;
+    }
+    public String getHyperNodeName() {
+        return this.hyperNodeName;
+    }
+
+    public NodeGPUMetric setHyperNodeType(String hyperNodeType) {
+        this.hyperNodeType = hyperNodeType;
+        return this;
+    }
+    public String getHyperNodeType() {
+        return this.hyperNodeType;
+    }
+
     public NodeGPUMetric setMemoryUtil(Float memoryUtil) {
         this.memoryUtil = memoryUtil;
         return this;
@@ -132,12 +184,28 @@ public class NodeGPUMetric extends TeaModel {
         return this.nodeId;
     }
 
+    public NodeGPUMetric setNodeName(String nodeName) {
+        this.nodeName = nodeName;
+        return this;
+    }
+    public String getNodeName() {
+        return this.nodeName;
+    }
+
     public NodeGPUMetric setNodeType(String nodeType) {
         this.nodeType = nodeType;
         return this;
     }
     public String getNodeType() {
         return this.nodeType;
+    }
+
+    public NodeGPUMetric setPodNum(Integer podNum) {
+        this.podNum = podNum;
+        return this;
+    }
+    public Integer getPodNum() {
+        return this.podNum;
     }
 
     public NodeGPUMetric setTotalMemory(Float totalMemory) {

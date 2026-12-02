@@ -59,7 +59,7 @@ public class ListQuotasRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The number of the page to return. Minimum value: 1.</p>
+     * <p>The page number. Minimum value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -79,11 +79,11 @@ public class ListQuotasRequest extends TeaModel {
     /**
      * <p>Filters the results by ParentQuotaId.</p>
      * <ul>
-     * <li><p>If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.</p>
+     * <li><p>If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.</p>
      * </li>
-     * <li><p>If this parameter is left empty, all root quotas are listed.</p>
+     * <li><p>If this parameter is left empty, all root quotas are returned.</p>
      * </li>
-     * <li><p>If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.</p>
+     * <li><p>If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.</p>
      * </li>
      * </ul>
      * 
@@ -94,7 +94,7 @@ public class ListQuotasRequest extends TeaModel {
     public String parentQuotaId;
 
     /**
-     * <p>Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.</p>
+     * <p>Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>quota1ci8g793pgm,quotajradxh43rgb</p>
@@ -103,7 +103,7 @@ public class ListQuotasRequest extends TeaModel {
     public String quotaIds;
 
     /**
-     * <p>Filters the results by QuotaName. Fuzzy matching is supported.</p>
+     * <p>Filters the results by QuotaName. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>quotajradxh43rgb</p>
@@ -146,7 +146,7 @@ public class ListQuotasRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.</p>
+     * <p>Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>Creating</p>
@@ -177,7 +177,7 @@ public class ListQuotasRequest extends TeaModel {
     public String versions;
 
     /**
-     * <p>Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.</p>
+     * <p>Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>21345,38727</p>

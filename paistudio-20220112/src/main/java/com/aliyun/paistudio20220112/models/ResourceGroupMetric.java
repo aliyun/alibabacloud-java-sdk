@@ -17,7 +17,7 @@ public class ResourceGroupMetric extends TeaModel {
      * <p>The performance metrics.</p>
      * 
      * <strong>example:</strong>
-     * <p>23000</p>
+     * <p>[{&quot;Value&quot;:&quot;23000&quot;}]</p>
      */
     @NameInMap("Metrics")
     public java.util.List<Metric> metrics;

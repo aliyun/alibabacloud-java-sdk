@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class JobSettings extends TeaModel {
     /**
      * <p>The additional advanced parameter settings.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
      */
     @NameInMap("AdvancedSettings")
     public java.util.Map<String, ?> advancedSettings;
@@ -47,7 +50,7 @@ public class JobSettings extends TeaModel {
     public Boolean enableErrorMonitoringInAIMaster;
 
     /**
-     * <p>Specifies whether to enable OSS append writing.</p>
+     * <p>Specifies whether to run OSS append writes.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -92,7 +95,7 @@ public class JobSettings extends TeaModel {
     public String errorMonitoringArgs;
 
     /**
-     * <p>The retention duration after the job ends, in minutes.</p>
+     * <p>The retention duration in minutes after the job is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -101,7 +104,7 @@ public class JobSettings extends TeaModel {
     public Integer jobReservedMinutes;
 
     /**
-     * <p>The retention policy after the job ends.</p>
+     * <p>The retention policy after the job is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>Always</p>
@@ -110,7 +113,7 @@ public class JobSettings extends TeaModel {
     public String jobReservedPolicy;
 
     /**
-     * <p>The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.</p>
+     * <p>The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.</p>
      * 
      * <strong>example:</strong>
      * <p>AcceptQuotaOverSold</p>
@@ -119,7 +122,7 @@ public class JobSettings extends TeaModel {
     public String oversoldType;
 
     /**
-     * <p>The pipeline ID.</p>
+     * <p>The workflow ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pid-123456</p>
@@ -138,6 +141,9 @@ public class JobSettings extends TeaModel {
 
     /**
      * <p>The custom labels.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;example&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("Tags")
     public java.util.Map<String, String> tags;

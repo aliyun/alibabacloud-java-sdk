@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class WorkloadInfo extends TeaModel {
     /**
-     * <p>Specifies whether the task is scheduled.</p>
+     * <p>The scheduling status of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("IsScheduled")
     public String isScheduled;
 
     /**
-     * <p>The task priority.</p>
+     * <p>The priority of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -20,13 +23,13 @@ public class WorkloadInfo extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The information about the queue where the task resides.</p>
+     * <p>The information about the queue to which the task belongs.</p>
      */
     @NameInMap("QueueMetas")
     public java.util.List<QueueMeta> queueMetas;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that created the task.</p>
+     * <p>The Alibaba Cloud account ID of the task creator.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -35,7 +38,7 @@ public class WorkloadInfo extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The ID of the RAM user that created the task.</p>
+     * <p>The RAM user ID of the task creator.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -53,7 +56,7 @@ public class WorkloadInfo extends TeaModel {
     public String userName;
 
     /**
-     * <p>The time when the task was created.</p>
+     * <p>The creation time of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -62,7 +65,7 @@ public class WorkloadInfo extends TeaModel {
     public String workloadCreatedTime;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxx</p>
@@ -71,7 +74,7 @@ public class WorkloadInfo extends TeaModel {
     public String workloadId;
 
     /**
-     * <p>The task name.</p>
+     * <p>The name of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>test-job</p>
@@ -80,7 +83,7 @@ public class WorkloadInfo extends TeaModel {
     public String workloadName;
 
     /**
-     * <p>The task status.</p>
+     * <p>The status of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
@@ -89,7 +92,7 @@ public class WorkloadInfo extends TeaModel {
     public String workloadStatus;
 
     /**
-     * <p>The task type.</p>
+     * <p>The type of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>dlc</p>
@@ -98,7 +101,7 @@ public class WorkloadInfo extends TeaModel {
     public String workloadType;
 
     /**
-     * <p>The ID of the workspace where the task resides.</p>
+     * <p>The ID of the workspace to which the task belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>12345</p>
@@ -107,7 +110,7 @@ public class WorkloadInfo extends TeaModel {
     public String workspaceId;
 
     /**
-     * <p>The name of the workspace where the task resides.</p>
+     * <p>The name of the workspace to which the task belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>myshellprod</p>

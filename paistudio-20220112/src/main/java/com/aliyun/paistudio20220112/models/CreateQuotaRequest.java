@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateQuotaRequest extends TeaModel {
     /**
-     * <p>The quota allocation strategy. Currently, only ByNodeSpecs is supported.</p>
+     * <p>The allocation strategy of the quota. Currently, only ByNodeSpecs is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>ByNodeSpecs</p>
@@ -20,7 +20,7 @@ public class CreateQuotaRequest extends TeaModel {
     public ClusterSpec clusterSpec;
 
     /**
-     * <p>The quota description.</p>
+     * <p>The description of the quota.</p>
      * 
      * <strong>example:</strong>
      * <p>this is a test quota</p>
@@ -29,33 +29,31 @@ public class CreateQuotaRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The quota labels.</p>
+     * <p>The labels of the quota.</p>
      */
     @NameInMap("Labels")
     public java.util.List<Label> labels;
 
     /**
-     * <p>The minimum quota configuration. Valid options:</p>
+     * <p>The minimum quota configuration. Details:</p>
      * <ul>
-     * <li>ResourceAmount: specifies CPU, memory, or GPU details.</li>
-     * <li>NodeSpecs: specifies the instance type and quantity.</li>
-     * </ul>
-     * <p>Constraints:</p>
-     * <ul>
+     * <li>ResourceAmount: specifies the CPU, memory, and GPU details.</li>
+     * <li>NodeSpecs: specifies the machine specifications and quantity.
+     * Constraints:</li>
      * <li>If the quota allocates resources from a dedicated resource group, only the NodeSpecs strategy is allowed.</li>
      * <li>If the quota allocates resources from a parent quota, both strategies are allowed, but all child quotas must use the same strategy.</li>
-     * <li>All GPU specifications within a quota must use the same GPU type.</li>
-     * <li>Resource quotas with the ECS or Lingjun resource type can only use the NodeSpecs strategy.</li>
+     * <li>All GPU specifications within a quota must use the same GPU model.</li>
+     * <li>Resource quotas of the ECS or Lingjun resource type can only use the NodeSpecs strategy.</li>
      * </ul>
      */
     @NameInMap("Min")
     public ResourceSpec min;
 
     /**
-     * <p>The parent QuotaId:</p>
+     * <p>The ID of the parent quota.</p>
      * <ul>
-     * <li>If ParentQuotaId is empty, a root quota is created and machines are allocated from the dedicated resource group.</li>
-     * <li>If ParentQuotaId is not empty, a child quota is created and resources are allocated from the nodes bound to the root quota.</li>
+     * <li>If this parameter is left empty, a root quota is created, and machines are allocated from the dedicated resource group.</li>
+     * <li>If this parameter is specified, a child quota is created, and resources are allocated from the nodes bound to the root quota.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,11 +63,11 @@ public class CreateQuotaRequest extends TeaModel {
     public String parentQuotaId;
 
     /**
-     * <p>Four queuing policies are supported for quotas.</p>
+     * <p>Four queuing policies are supported for the quota. Valid values:</p>
      * <ul>
      * <li>PaiStrategyIntelligent: intelligent policies.</li>
      * <li>PaiStrategyBalance: balanced policy.</li>
-     * <li>PaiStrategyRoundRobin: resource-priority policy.</li>
+     * <li>PaiStrategyRoundRobin: resource-first policy.</li>
      * <li>PaiStrategyStrictFIFO: FIFO policy.</li>
      * </ul>
      * 
@@ -83,7 +81,7 @@ public class CreateQuotaRequest extends TeaModel {
     public String queueStrategy;
 
     /**
-     * <p>QuotaConfig configuration constraints:</p>
+     * <p>The quota configuration constraints:</p>
      * <ul>
      * <li>This configuration does not take effect when the ECS or Lingjun resource type is used.</li>
      * <li>When the ACS resource type is used, the user VPC information and ACS configuration take effect.</li>
@@ -93,7 +91,7 @@ public class CreateQuotaRequest extends TeaModel {
     public QuotaConfig quotaConfig;
 
     /**
-     * <p>The quota name.</p>
+     * <p>The name of the quota.</p>
      * 
      * <strong>example:</strong>
      * <p>test-quota</p>
@@ -104,7 +102,7 @@ public class CreateQuotaRequest extends TeaModel {
     /**
      * <p>The list of dedicated resource groups. Constraints:</p>
      * <ul>
-     * <li>Only root quotas (where ParentQuotaId is empty) can allocate machines from resource groups.</li>
+     * <li>Only root quotas (where the parent quota ID is empty) can allocate machines from resource groups.</li>
      * <li>The VPC configurations in the specified resource groups must be consistent.</li>
      * </ul>
      */
@@ -112,7 +110,7 @@ public class CreateQuotaRequest extends TeaModel {
     public java.util.List<String> resourceGroupIds;
 
     /**
-     * <p>The quota resource type (Lingjun/ECS/ACS). Default value: ECS.</p>
+     * <p>The resource type of the quota. Valid values: Lingjun, ECS, and ACS. Default value: ECS.</p>
      * 
      * <strong>example:</strong>
      * <p>ECS</p>

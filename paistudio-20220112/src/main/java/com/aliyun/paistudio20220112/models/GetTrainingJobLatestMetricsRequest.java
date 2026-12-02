@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTrainingJobLatestMetricsRequest extends TeaModel {
     /**
-     * <p>The name of the metric.</p>
+     * <p>The names of the metrics.</p>
      * 
      * <strong>example:</strong>
      * <p>loss</p>

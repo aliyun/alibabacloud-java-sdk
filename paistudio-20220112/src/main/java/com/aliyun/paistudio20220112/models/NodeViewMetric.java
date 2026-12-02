@@ -113,7 +113,7 @@ public class NodeViewMetric extends TeaModel {
     public String nodeType;
 
     /**
-     * <p>The used CPU.</p>
+     * <p>The requested CPU.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -122,7 +122,7 @@ public class NodeViewMetric extends TeaModel {
     public Long requestCPU;
 
     /**
-     * <p>The used GPU.</p>
+     * <p>The requested GPU.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -131,7 +131,7 @@ public class NodeViewMetric extends TeaModel {
     public Long requestGPU;
 
     /**
-     * <p>The used memory.</p>
+     * <p>The requested memory.</p>
      * 
      * <strong>example:</strong>
      * <p>102400000</p>
@@ -141,6 +141,9 @@ public class NodeViewMetric extends TeaModel {
 
     /**
      * <p>The node tasks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;dlc&quot;:[&quot;dlcbt6j2b52k8b7v&quot;,&quot;dlc9ua96ri1kzj54&quot;],&quot;dsw&quot;:[&quot;dsw-16132&quot;]}</p>
      */
     @NameInMap("TaskIdMap")
     public java.util.Map<String, ?> taskIdMap;

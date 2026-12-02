@@ -14,7 +14,7 @@ public class ListTrainingJobsRequest extends TeaModel {
     public String algorithmName;
 
     /**
-     * <p>The algorithm provider.</p>
+     * <p>The provider of the algorithm.</p>
      * 
      * <strong>example:</strong>
      * <p>pai</p>
@@ -23,7 +23,7 @@ public class ListTrainingJobsRequest extends TeaModel {
     public String algorithmProvider;
 
     /**
-     * <p>The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.</p>
+     * <p>The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-12-27T02:10:00Z</p>
@@ -32,7 +32,7 @@ public class ListTrainingJobsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether the algorithm is temporary.</p>
+     * <p>Specifies whether the algorithm is a temporary algorithm.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -60,7 +60,7 @@ public class ListTrainingJobsRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>DESC</p>
+     * <p>desc</p>
      */
     @NameInMap("Order")
     public String order;
@@ -93,7 +93,7 @@ public class ListTrainingJobsRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.</p>
+     * <p>The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-06-22T01:00:00Z</p>

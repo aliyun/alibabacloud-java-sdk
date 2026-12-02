@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Node extends TeaModel {
     /**
-     * <p>The accelerator type of the node specifications (CPU/GPU).</p>
+     * <p>The accelerator type of the resource node specifications (CPU/GPU).</p>
      * 
      * <strong>example:</strong>
      * <p>CPU</p>
@@ -65,7 +65,7 @@ public class Node extends TeaModel {
     public String CPU;
 
     /**
-     * <p>The ID of the creator of the resource node.</p>
+     * <p>The creator ID of the resource node.</p>
      * 
      * <strong>example:</strong>
      * <p>281044699048527748</p>
@@ -92,7 +92,7 @@ public class Node extends TeaModel {
     public Long diskCapacity;
 
     /**
-     * <p>The data cloud disk performance level.</p>
+     * <p>The data cloud disk specification.</p>
      * 
      * <strong>example:</strong>
      * <p>PL2</p>
@@ -128,7 +128,7 @@ public class Node extends TeaModel {
     public String GPUType;
 
     /**
-     * <p>The creation time of the resource node.</p>
+     * <p>The time when the resource node was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-07-10T11:49:47Z</p>
@@ -138,7 +138,7 @@ public class Node extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The creation time of the resource node.</p>
+     * <p>The time when the resource node was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -147,7 +147,7 @@ public class Node extends TeaModel {
     public String gmtCreatedTime;
 
     /**
-     * <p>The expiration time of the resource node.</p>
+     * <p>The time when the resource node expires.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-06-22T00:00:00Z</p>
@@ -156,7 +156,7 @@ public class Node extends TeaModel {
     public String gmtExpiredTime;
 
     /**
-     * <p>The update time of the resource node.</p>
+     * <p>The time when the resource node was updated.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-07-10T11:49:47Z</p>
@@ -174,7 +174,7 @@ public class Node extends TeaModel {
     public String hyperZone;
 
     /**
-     * <p>Indicates whether a quota is bound.</p>
+     * <p>Specifies whether a quota is bound.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -192,7 +192,7 @@ public class Node extends TeaModel {
     public String limitCPU;
 
     /**
-     * <p>The limit on the number of GPU cores.</p>
+     * <p>The limit on the number of GPUs.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -264,7 +264,7 @@ public class Node extends TeaModel {
     public String nodeStatus;
 
     /**
-     * <p>The type of node specifications of the resource node.</p>
+     * <p>The type of the resource node specifications.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c8i.xlarge</p>
@@ -318,7 +318,7 @@ public class Node extends TeaModel {
     public String requestCPU;
 
     /**
-     * <p>The number of requested GPU cores.</p>
+     * <p>The number of requested GPUs.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -354,7 +354,7 @@ public class Node extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The number of workloads that use this quota.</p>
+     * <p>The number of workloads that use the current quota.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -369,7 +369,7 @@ public class Node extends TeaModel {
     public java.util.List<String> subNodes;
 
     /**
-     * <p>The number of system-reserved CPU cores.</p>
+     * <p>The number of CPU cores reserved for the system.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

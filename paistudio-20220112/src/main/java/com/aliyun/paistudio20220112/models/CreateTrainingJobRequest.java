@@ -63,6 +63,9 @@ public class CreateTrainingJobRequest extends TeaModel {
 
     /**
      * <p>The environment variables for the training job.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;debug=true&quot;}</p>
      */
     @NameInMap("Environments")
     public java.util.Map<String, String> environments;
@@ -74,7 +77,7 @@ public class CreateTrainingJobRequest extends TeaModel {
     public CreateTrainingJobRequestExperimentConfig experimentConfig;
 
     /**
-     * <p>The training hyperparameter settings.</p>
+     * <p>The hyperparameter settings for training.</p>
      */
     @NameInMap("HyperParameters")
     public java.util.List<CreateTrainingJobRequestHyperParameters> hyperParameters;
@@ -452,7 +455,7 @@ public class CreateTrainingJobRequest extends TeaModel {
 
     public static class CreateTrainingJobRequestComputeResourceSpotSpec extends TeaModel {
         /**
-         * <p>Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
+         * <p>Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -464,7 +467,7 @@ public class CreateTrainingJobRequest extends TeaModel {
          * <p>The preemption policy for the instance. Valid values:</p>
          * <ul>
          * <li>SpotWithPriceLimit: Sets a maximum price for the spot instance.</li>
-         * <li>SpotAsPriceGo: The system automatically bids and follows the actual market price.</li>
+         * <li>SpotAsPriceGo: The system automatically bids based on the current market price.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -973,7 +976,7 @@ public class CreateTrainingJobRequest extends TeaModel {
 
     public static class CreateTrainingJobRequestUserVpc extends TeaModel {
         /**
-         * <p>The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.</p>
+         * <p>The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.</p>
          * 
          * <strong>example:</strong>
          * <p>eth0</p>
