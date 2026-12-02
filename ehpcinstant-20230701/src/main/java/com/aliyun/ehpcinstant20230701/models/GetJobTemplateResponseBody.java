@@ -29,7 +29,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String jobTemplateDescription;
 
     /**
-     * <p>The job template ID.</p>
+     * <p>The ID of the job template.</p>
      * 
      * <strong>example:</strong>
      * <p>jt-xxxx</p>
@@ -144,13 +144,22 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork extends TeaModel {
         /**
-         * <p>Specifies whether to create a public IP address for the job. Default value: false.</p>
+         * <p>Specifies whether to assign a public IP address to the job. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
          */
         @NameInMap("EnableExternalIpAddress")
         public Boolean enableExternalIpAddress;
+
+        /**
+         * <p>The network connectivity ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vc-xxx</p>
+         */
+        @NameInMap("VpcConnectionId")
+        public String vpcConnectionId;
 
         /**
          * <p>The vSwitches.</p>
@@ -172,6 +181,14 @@ public class GetJobTemplateResponseBody extends TeaModel {
         }
         public Boolean getEnableExternalIpAddress() {
             return this.enableExternalIpAddress;
+        }
+
+        public GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork setVpcConnectionId(String vpcConnectionId) {
+            this.vpcConnectionId = vpcConnectionId;
+            return this;
+        }
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
         }
 
         public GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork setVswitch(java.util.List<String> vswitch) {
@@ -237,11 +254,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String allocationSpec;
 
         /**
-         * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
-         * <ul>
-         * <li>General: general-purpose.</li>
-         * <li>Performance: compute-optimized.</li>
-         * </ul>
+         * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.</p>
          * 
          * <strong>example:</strong>
          * <p>General</p>
@@ -334,6 +347,28 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     }
 
+    public static class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy extends TeaModel {
+        /**
+         * <p>The firewall policy IDs.</p>
+         */
+        @NameInMap("FirewallPolicyIds")
+        public java.util.List<String> firewallPolicyIds;
+
+        public static GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy build(java.util.Map<String, ?> map) throws Exception {
+            GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy self = new GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy setFirewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+            this.firewallPolicyIds = firewallPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+    }
+
     public static class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup extends TeaModel {
         /**
          * <p>The security group IDs.</p>
@@ -361,6 +396,12 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy extends TeaModel {
         /**
+         * <p>The firewall policy.</p>
+         */
+        @NameInMap("FireWallPolicy")
+        public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy fireWallPolicy;
+
+        /**
          * <p>The security group.</p>
          */
         @NameInMap("SecurityGroup")
@@ -369,6 +410,14 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public static GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy build(java.util.Map<String, ?> map) throws Exception {
             GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy self = new GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy();
             return TeaModel.build(map, self);
+        }
+
+        public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy setFireWallPolicy(GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy fireWallPolicy) {
+            this.fireWallPolicy = fireWallPolicy;
+            return this;
+        }
+        public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
         }
 
         public GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy setSecurityGroup(GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup securityGroup) {
@@ -538,7 +587,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public java.util.List<GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks> disks;
 
         /**
-         * <p>Indicates whether hyper-threading is enabled in the runtime environment.</p>
+         * <p>Specifies whether hyper-threading is enabled in the runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -630,7 +679,11 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions extends TeaModel {
         /**
-         * <p>The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.</p>
+         * <p>The next action for the task. Valid values:</p>
+         * <ul>
+         * <li>Retry: Retries the task.</li>
+         * <li>Exit: Exits the task.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Retry</p>
@@ -639,7 +692,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String action;
 
         /**
-         * <p>The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.</p>
+         * <p>The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -720,7 +773,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The value of the environment variable.</p>
+         * <p>The environment variable value.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/local/bin</p>
@@ -753,7 +806,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer extends TeaModel {
         /**
-         * <p>The application ID of the container.</p>
+         * <p>The container application ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ci-vm-32k6LXAi3cOG</p>
@@ -771,7 +824,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public java.util.List<String> arg;
 
         /**
-         * <p>The startup commands of the container.</p>
+         * <p>The container startup commands.</p>
          * 
          * <strong>example:</strong>
          * <p>sleep</p>
@@ -804,7 +857,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.</p>
+         * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -911,7 +964,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM extends TeaModel {
         /**
-         * <p>The VM application ID.</p>
+         * <p>The virtual machine application ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ci-vm-9jc58Pm5Leky</p>
@@ -929,7 +982,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>The logon password for the VM environment.</p>
+         * <p>The logon password for the virtual machine environment.</p>
          * 
          * <strong>example:</strong>
          * <p>EHPC@1234</p>
@@ -938,7 +991,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String password;
 
         /**
-         * <p>The prolog script. It must be Base64-encoded.</p>
+         * <p>The prolog script. The script must be Base64-encoded.</p>
          * 
          * <strong>example:</strong>
          * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -947,7 +1000,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String prologScript;
 
         /**
-         * <p>The job script. It must be Base64-encoded.</p>
+         * <p>The job execution script. The script must be Base64-encoded.</p>
          * 
          * <strong>example:</strong>
          * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1040,7 +1093,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount extends TeaModel {
         /**
-         * <p>The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.</p>
+         * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
@@ -1049,7 +1102,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String mountOptions;
 
         /**
-         * <p>The mount path of the data volume for the task.</p>
+         * <p>The directory where the data volume is mounted to the task.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt</p>
@@ -1058,7 +1111,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>Indicates whether the data volume is read-only.</p>
+         * <p>Specifies whether the data volume is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1067,7 +1120,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The type of the data volume.</p>
+         * <p>The supported data volume type.</p>
          * 
          * <strong>example:</strong>
          * <p>alicloud/nas</p>
@@ -1180,7 +1233,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
 
     public static class GetJobTemplateResponseBodyJobTemplateConfigTasks extends TeaModel {
         /**
-         * <p>The execution policy of the task.</p>
+         * <p>The execution policy for the task.</p>
          */
         @NameInMap("ExecutorPolicy")
         public GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicy executorPolicy;
@@ -1201,7 +1254,12 @@ public class GetJobTemplateResponseBody extends TeaModel {
         public GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec taskSpec;
 
         /**
-         * <p>Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.</p>
+         * <p>Specifies whether the job is a long-running job. Valid values:</p>
+         * <ul>
+         * <li>true: The job is a background service job.</li>
+         * <li>false: The job is a batch job.
+         * Default value: false.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>

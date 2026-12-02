@@ -23,7 +23,7 @@ public class CreateJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of tasks.</p>
+     * <p>The task list.</p>
      */
     @NameInMap("Tasks")
     public java.util.List<CreateJobResponseBodyTasks> tasks;

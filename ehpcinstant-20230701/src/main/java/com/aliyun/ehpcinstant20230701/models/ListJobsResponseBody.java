@@ -138,7 +138,7 @@ public class ListJobsResponseBody extends TeaModel {
          * <p>The additional information about the application.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;xxx\&quot;: \&quot;xxxxx\&quot;}</p>
+         * <p>{&quot;xxx&quot;: &quot;xxxxx&quot;}</p>
          */
         @NameInMap("AppExtraInfo")
         public String appExtraInfo;

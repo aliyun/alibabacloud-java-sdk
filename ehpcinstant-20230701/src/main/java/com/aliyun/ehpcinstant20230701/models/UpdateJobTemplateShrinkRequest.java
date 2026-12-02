@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateJobTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>The template configuration.</p>
+     * <p>The configuration of the template.</p>
      */
     @NameInMap("JobTemplateConfig")
     public String jobTemplateConfigShrink;
 
     /**
-     * <p>The template description.</p>
+     * <p>The description of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>Demo</p>
@@ -20,7 +20,7 @@ public class UpdateJobTemplateShrinkRequest extends TeaModel {
     public String jobTemplateDescription;
 
     /**
-     * <p>The job template ID.</p>
+     * <p>The ID of the job template.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class UpdateJobTemplateShrinkRequest extends TeaModel {
     public String jobTemplateId;
 
     /**
-     * <p>The template name.</p>
+     * <p>The name of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>my-template</p>

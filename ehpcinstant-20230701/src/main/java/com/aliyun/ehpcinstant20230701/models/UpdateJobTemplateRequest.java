@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateJobTemplateRequest extends TeaModel {
     /**
-     * <p>The template configuration.</p>
+     * <p>The configuration of the template.</p>
      */
     @NameInMap("JobTemplateConfig")
     public UpdateJobTemplateRequestJobTemplateConfig jobTemplateConfig;
 
     /**
-     * <p>The template description.</p>
+     * <p>The description of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>Demo</p>
@@ -20,7 +20,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
     public String jobTemplateDescription;
 
     /**
-     * <p>The job template ID.</p>
+     * <p>The ID of the job template.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
     public String jobTemplateId;
 
     /**
-     * <p>The template name.</p>
+     * <p>The name of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>my-template</p>
@@ -86,6 +86,15 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public Boolean enableExternalIpAddress;
 
         /**
+         * <p>The network connectivity ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vc-xxx</p>
+         */
+        @NameInMap("VpcConnectionId")
+        public String vpcConnectionId;
+
+        /**
          * <p>The vSwitches.</p>
          * 
          * <strong>example:</strong>
@@ -107,6 +116,14 @@ public class UpdateJobTemplateRequest extends TeaModel {
             return this.enableExternalIpAddress;
         }
 
+        public UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork setVpcConnectionId(String vpcConnectionId) {
+            this.vpcConnectionId = vpcConnectionId;
+            return this;
+        }
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
         public UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork setVswitch(java.util.List<String> vswitch) {
             this.vswitch = vswitch;
             return this;
@@ -119,7 +136,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags extends TeaModel {
         /**
-         * <p>The job tag key.</p>
+         * <p>The key of the tag.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +146,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The job tag value.</p>
+         * <p>The value of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>
@@ -171,7 +188,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String allocationSpec;
 
         /**
-         * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: performance-enhanced.</p>
+         * <p>The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General: general-purpose. Performance: compute-optimized.</p>
          * 
          * <strong>example:</strong>
          * <p>General</p>
@@ -186,7 +203,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork network;
 
         /**
-         * <p>The job resource pool.</p>
+         * <p>The resource pool of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>my-pool</p>
@@ -195,7 +212,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String pool;
 
         /**
-         * <p>The job priority. A larger value indicates a higher scheduling priority for the job.</p>
+         * <p>The priority of the job. A larger value indicates a higher scheduling priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -204,7 +221,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The job tags.</p>
+         * <p>The tags of the job.</p>
          */
         @NameInMap("Tags")
         public java.util.List<UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags> tags;
@@ -264,9 +281,31 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     }
 
+    public static class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy extends TeaModel {
+        /**
+         * <p>The firewall policy array.</p>
+         */
+        @NameInMap("FirewallPolicyIds")
+        public java.util.List<String> firewallPolicyIds;
+
+        public static UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy build(java.util.Map<String, ?> map) throws Exception {
+            UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy self = new UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy setFirewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+            this.firewallPolicyIds = firewallPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+    }
+
     public static class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup extends TeaModel {
         /**
-         * <p>The security group IDs.</p>
+         * <p>The IDs of the security groups.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-xxxx</p>
@@ -291,6 +330,12 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy extends TeaModel {
         /**
+         * <p>The firewall policy.</p>
+         */
+        @NameInMap("FireWallPolicy")
+        public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy fireWallPolicy;
+
+        /**
          * <p>The security group.</p>
          */
         @NameInMap("SecurityGroup")
@@ -299,6 +344,14 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public static UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy build(java.util.Map<String, ?> map) throws Exception {
             UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy self = new UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy setFireWallPolicy(UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy fireWallPolicy) {
+            this.fireWallPolicy = fireWallPolicy;
+            return this;
+        }
+        public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
         }
 
         public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy setSecurityGroup(UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup securityGroup) {
@@ -313,7 +366,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec extends TeaModel {
         /**
-         * <p>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</p>
+         * <p>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -322,7 +375,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public Integer indexEnd;
 
         /**
-         * <p>The start value of the array job index. Valid values: 0 to 4999.</p>
+         * <p>The start index of the array job. Valid values: 0 to 4999.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -331,7 +384,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public Integer indexStart;
 
         /**
-         * <p>The step size of the array job index.</p>
+         * <p>The index step of the array job.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -372,13 +425,13 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy extends TeaModel {
         /**
-         * <p>The array job details.</p>
+         * <p>The details of the array job.</p>
          */
         @NameInMap("ArraySpec")
         public UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec arraySpec;
 
         /**
-         * <p>The maximum number of nodes for job execution.</p>
+         * <p>The maximum number of nodes on which the job can run.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -420,7 +473,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The type of the cloud disk.</p>
+         * <p>The cloud disk type.</p>
          * 
          * <strong>example:</strong>
          * <p>System</p>
@@ -453,7 +506,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource extends TeaModel {
         /**
-         * <p>The number of CPUs in the runtime environment.</p>
+         * <p>The number of CPU cores in the runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -573,7 +626,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String action;
 
         /**
-         * <p>The task exit code. This parameter is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
+         * <p>The exit code of the task. This code is used with Action to define the retry rules for the job. Valid values: 0 to 255.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -696,7 +749,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String appId;
 
         /**
-         * <p>The arguments for the container startup command.</p>
+         * <p>The arguments for the container startup commands.</p>
          * 
          * <strong>example:</strong>
          * <p>60s</p>
@@ -738,7 +791,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String image;
 
         /**
-         * <p>The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.</p>
+         * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -872,7 +925,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>The preprocessing script. The script must be Base64-encoded.</p>
+         * <p>The prolog script. The script must be Base64-encoded.</p>
          * 
          * <strong>example:</strong>
          * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -974,7 +1027,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
 
     public static class UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount extends TeaModel {
         /**
-         * <p>The list of mount options for the data volume. The options are passed as key-value pairs in JSON format.</p>
+         * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
@@ -983,7 +1036,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String mountOptions;
 
         /**
-         * <p>The directory where the data volume is mounted for the task.</p>
+         * <p>The directory where the data volume is mounted to the task.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt</p>
@@ -1068,7 +1121,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public java.util.List<UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor> taskExecutor;
 
         /**
-         * <p>The list of data volumes mounted to the task. You can mount up to 10 data volumes.</p>
+         * <p>The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.</p>
          */
         @NameInMap("VolumeMount")
         public java.util.List<UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount> volumeMount;
@@ -1135,7 +1188,12 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec taskSpec;
 
         /**
-         * <p>Specifies whether the job is long-running. Valid values: true: Background service job. false: Batch job. Default value: false.</p>
+         * <p>Specifies whether the job is a long-running job. Valid values:</p>
+         * <ul>
+         * <li>true: The job is a background service job.</li>
+         * <li>false: The job is a batch job.
+         * Default value: false.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1190,7 +1248,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy deploymentPolicy;
 
         /**
-         * <p>The job description.</p>
+         * <p>The description of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>Demo</p>
@@ -1199,7 +1257,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String jobDescription;
 
         /**
-         * <p>The job name.</p>
+         * <p>The name of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>test-job</p>
@@ -1208,7 +1266,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public String jobName;
 
         /**
-         * <p>The job scheduler type.</p>
+         * <p>The type of the job scheduler.</p>
          * 
          * <strong>example:</strong>
          * <p>HPC</p>
@@ -1223,7 +1281,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
         public UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy securityPolicy;
 
         /**
-         * <p>The task list. A maximum of five tasks are supported.</p>
+         * <p>The list of tasks. A maximum of 5 tasks are supported.</p>
          */
         @NameInMap("Tasks")
         public java.util.List<UpdateJobTemplateRequestJobTemplateConfigTasks> tasks;

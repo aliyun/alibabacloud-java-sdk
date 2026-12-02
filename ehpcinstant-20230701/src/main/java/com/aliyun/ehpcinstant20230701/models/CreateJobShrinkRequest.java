@@ -17,7 +17,7 @@ public class CreateJobShrinkRequest extends TeaModel {
     public String deploymentPolicyShrink;
 
     /**
-     * <p>The job description.</p>
+     * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>Demo</p>
@@ -26,7 +26,7 @@ public class CreateJobShrinkRequest extends TeaModel {
     public String jobDescription;
 
     /**
-     * <p>The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</p>
+     * <p>The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

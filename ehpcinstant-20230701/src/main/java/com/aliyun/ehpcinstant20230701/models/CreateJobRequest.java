@@ -17,7 +17,7 @@ public class CreateJobRequest extends TeaModel {
     public CreateJobRequestDeploymentPolicy deploymentPolicy;
 
     /**
-     * <p>The job description.</p>
+     * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>Demo</p>
@@ -26,7 +26,7 @@ public class CreateJobRequest extends TeaModel {
     public String jobDescription;
 
     /**
-     * <p>The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</p>
+     * <p>The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class CreateJobRequest extends TeaModel {
          * <ul>
          * <li>AfterSucceeded: All child jobs of the dependent job or array job run successfully (the exit code is 0).</li>
          * <li>AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).</li>
-         * <li>AfterAny: The dependent job finishes running, regardless of success or failure.</li>
+         * <li>AfterAny: The dependent job finishes running (succeeds or fails).</li>
          * <li>AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).</li>
          * </ul>
          * <p>Default value: AfterSucceeded.</p>
@@ -203,7 +203,7 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestDeploymentPolicyNetwork extends TeaModel {
         /**
-         * <p>Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.</p>
+         * <p>Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -212,10 +212,10 @@ public class CreateJobRequest extends TeaModel {
         public Boolean enableENIMapping;
 
         /**
-         * <p>Specifies whether to create a public IP address for the job. Valid values:</p>
+         * <p>Specifies whether to assign a public IP address to the job. Valid values:</p>
          * <ul>
-         * <li>true: A public IP address is created.</li>
-         * <li>false: No public IP address is created.</li>
+         * <li>true: Assigns a public IP address.</li>
+         * <li>false: Does not assign a public IP address.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -224,6 +224,15 @@ public class CreateJobRequest extends TeaModel {
          */
         @NameInMap("EnableExternalIpAddress")
         public Boolean enableExternalIpAddress;
+
+        /**
+         * <p>The VPC connection ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vc-xxx</p>
+         */
+        @NameInMap("VpcConnectionId")
+        public String vpcConnectionId;
 
         /**
          * <p>The vSwitch array.</p>
@@ -252,6 +261,14 @@ public class CreateJobRequest extends TeaModel {
             return this.enableExternalIpAddress;
         }
 
+        public CreateJobRequestDeploymentPolicyNetwork setVpcConnectionId(String vpcConnectionId) {
+            this.vpcConnectionId = vpcConnectionId;
+            return this;
+        }
+        public String getVpcConnectionId() {
+            return this.vpcConnectionId;
+        }
+
         public CreateJobRequestDeploymentPolicyNetwork setVswitch(java.util.List<String> vswitch) {
             this.vswitch = vswitch;
             return this;
@@ -264,7 +281,7 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestDeploymentPolicyTag extends TeaModel {
         /**
-         * <p>The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.</p>
+         * <p>The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,7 +291,7 @@ public class CreateJobRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
+         * <p>The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>
@@ -309,9 +326,9 @@ public class CreateJobRequest extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>Standard: standard.</li>
-         * <li>Dedicated: dedicated. You must be added to the whitelist to use this type.</li>
-         * <li>Economic: economic. You must be added to the whitelist to use this type.</li>
+         * <li>Standard: Standard.</li>
+         * <li>Dedicated: Dedicated. You must be added to the whitelist to use this type.</li>
+         * <li>Economic: Economic. You must be added to the whitelist to use this type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -323,8 +340,8 @@ public class CreateJobRequest extends TeaModel {
         /**
          * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
          * <ul>
-         * <li>General: general-purpose.</li>
-         * <li>Performance: compute-optimized.</li>
+         * <li>General: General-purpose.</li>
+         * <li>Performance: Performance.</li>
          * </ul>
          * <p>Default value: General.</p>
          * 
@@ -419,6 +436,28 @@ public class CreateJobRequest extends TeaModel {
 
     }
 
+    public static class CreateJobRequestSecurityPolicyFireWallPolicy extends TeaModel {
+        /**
+         * <p>The firewall policy array.</p>
+         */
+        @NameInMap("FirewallPolicyIds")
+        public java.util.List<String> firewallPolicyIds;
+
+        public static CreateJobRequestSecurityPolicyFireWallPolicy build(java.util.Map<String, ?> map) throws Exception {
+            CreateJobRequestSecurityPolicyFireWallPolicy self = new CreateJobRequestSecurityPolicyFireWallPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateJobRequestSecurityPolicyFireWallPolicy setFirewallPolicyIds(java.util.List<String> firewallPolicyIds) {
+            this.firewallPolicyIds = firewallPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getFirewallPolicyIds() {
+            return this.firewallPolicyIds;
+        }
+
+    }
+
     public static class CreateJobRequestSecurityPolicySecurityGroup extends TeaModel {
         /**
          * <p>The array of security group IDs.</p>
@@ -443,6 +482,12 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestSecurityPolicy extends TeaModel {
         /**
+         * <p>The firewall policy.</p>
+         */
+        @NameInMap("FireWallPolicy")
+        public CreateJobRequestSecurityPolicyFireWallPolicy fireWallPolicy;
+
+        /**
          * <p>The security group.</p>
          */
         @NameInMap("SecurityGroup")
@@ -451,6 +496,14 @@ public class CreateJobRequest extends TeaModel {
         public static CreateJobRequestSecurityPolicy build(java.util.Map<String, ?> map) throws Exception {
             CreateJobRequestSecurityPolicy self = new CreateJobRequestSecurityPolicy();
             return TeaModel.build(map, self);
+        }
+
+        public CreateJobRequestSecurityPolicy setFireWallPolicy(CreateJobRequestSecurityPolicyFireWallPolicy fireWallPolicy) {
+            this.fireWallPolicy = fireWallPolicy;
+            return this;
+        }
+        public CreateJobRequestSecurityPolicyFireWallPolicy getFireWallPolicy() {
+            return this.fireWallPolicy;
         }
 
         public CreateJobRequestSecurityPolicy setSecurityGroup(CreateJobRequestSecurityPolicySecurityGroup securityGroup) {
@@ -527,17 +580,17 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestTasksExecutorPolicy extends TeaModel {
         /**
-         * <p>The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</p>
+         * <p>The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:</p>
          * <ul>
-         * <li>EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.</li>
-         * <li>EHPC_JOB_ID: the job ID.</li>
-         * <li>EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.</li>
-         * <li>EHPC_EXECUTOR_ID: the executor ID.</li>
-         * <li>EHPC_ARRAY_TASK_ID: the index value of the sub-job.</li>
-         * <li>EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.</li>
-         * <li>EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.</li>
-         * <li>EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.</li>
-         * <li>EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.</li>
+         * <li>EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.</li>
+         * <li>EHPC_JOB_ID: The ID of the job.</li>
+         * <li>EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.</li>
+         * <li>EHPC_EXECUTOR_ID: The ID of the execution unit.</li>
+         * <li>EHPC_ARRAY_TASK_ID: The index value of the sub-job.</li>
+         * <li>EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.</li>
+         * <li>EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.</li>
+         * <li>EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.</li>
+         * <li>EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.</li>
          * </ul>
          */
         @NameInMap("ArraySpec")
@@ -546,7 +599,7 @@ public class CreateJobRequest extends TeaModel {
         /**
          * <p>The maximum number of nodes for the job execution.</p>
          * <blockquote>
-         * <p>The value must follow the formula: <code>MaxCount = (IndexEnd - IndexStart) / IndexStep + 1</code>.</p>
+         * <p>The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -589,7 +642,7 @@ public class CreateJobRequest extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The cloud disk type. Only System is supported, which indicates a system cloud disk.</p>
+         * <p>The type of the cloud disk. Only System is supported, which indicates a system cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>System</p>
@@ -648,9 +701,9 @@ public class CreateJobRequest extends TeaModel {
         /**
          * <p>The hostname prefix of the runtime environment. Limits:</p>
          * <ul>
-         * <li>The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
-         * <li>Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
-         * <li>Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+         * <li>Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.</li>
+         * <li>Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+         * <li>Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -747,7 +800,7 @@ public class CreateJobRequest extends TeaModel {
         public String action;
 
         /**
-         * <p>The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
+         * <p>The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -877,7 +930,7 @@ public class CreateJobRequest extends TeaModel {
         public java.util.List<String> arg;
 
         /**
-         * <p>The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </p>
+         * <p>The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.    </p>
          * <blockquote>
          * <ol>
          * <li>If a startup command contains spaces (for example, <code>sleep 60s</code>), pass the parameter in JSON format as <code>[&quot;sleep&quot;, &quot;60s&quot;]</code>.</li>
@@ -914,7 +967,7 @@ public class CreateJobRequest extends TeaModel {
         public String image;
 
         /**
-         * <p>The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.</p>
+         * <p>The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.</p>
          * <ul>
          * <li>Sample format: {&quot;ImageRegistryType&quot;:&quot;https&quot;,&quot;ImageRegistryServer&quot;:&quot;xxx&quot;,&quot;ImageRegistryUserName&quot;:&quot;xxx&quot;,&quot;ImageRegistryPassword&quot;:&quot;xxx&quot;}</li>
          * </ul>
@@ -1066,7 +1119,7 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestTasksTaskSpecTaskExecutorVM extends TeaModel {
         /**
-         * <p>The ID of the virtual machine application.</p>
+         * <p>The ID of the VM application.</p>
          * 
          * <strong>example:</strong>
          * <p>ci-vm-9jc58Pm5Leky</p>
@@ -1075,13 +1128,13 @@ public class CreateJobRequest extends TeaModel {
         public String appId;
 
         /**
-         * <p>The environment variables of the virtual machine.</p>
+         * <p>The environment variables of the VM.</p>
          */
         @NameInMap("EnvironmentVars")
         public java.util.List<CreateJobRequestTasksTaskSpecTaskExecutorVMEnvironmentVars> environmentVars;
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1091,9 +1144,9 @@ public class CreateJobRequest extends TeaModel {
         public String image;
 
         /**
-         * <p>The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
-         * <p>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
-         * The password for a Windows environment cannot start with a forward slash (/).</p>
+         * <p>The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
+         * <p>`~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/
+         * In a Windows environment, the password cannot start with a forward slash (/).</p>
          * <blockquote>
          * <p>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
          * </blockquote>
@@ -1185,7 +1238,7 @@ public class CreateJobRequest extends TeaModel {
         public CreateJobRequestTasksTaskSpecTaskExecutorContainer container;
 
         /**
-         * <p>The virtual machine environment.</p>
+         * <p>The virtual machine (VM) environment.</p>
          */
         @NameInMap("VM")
         public CreateJobRequestTasksTaskSpecTaskExecutorVM VM;
@@ -1215,16 +1268,16 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestTasksTaskSpecVolumeMount extends TeaModel {
         /**
-         * <p>The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.</p>
+         * <p>The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.</p>
          * <ul>
          * <li><p>Sample format for mounting a NAS file system: {&quot;server&quot;:&quot;xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com&quot;,&quot;vers&quot;:&quot;3&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;options&quot;:&quot;nolock,tcp,noresvport&quot;}</p>
          * <blockquote>
-         * <p>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
+         * <p>server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of &quot;xxx,xxx,xxx&quot;.</p>
          * </blockquote>
          * </li>
          * <li><p>Sample format for mounting an OSS bucket: {&quot;bucket&quot;:&quot;xxxxx&quot;, &quot;url&quot;:&quot;oss-cn-heyuan-internal.aliyuncs.com&quot;,&quot;path&quot;:&quot;/data&quot;,&quot;akId&quot;:&quot;xxxxx&quot;,&quot;akSecret&quot;:&quot;xxxxx&quot;}</p>
          * <blockquote>
-         * <p>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</p>
+         * <p>bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -1236,9 +1289,9 @@ public class CreateJobRequest extends TeaModel {
         public String mountOptions;
 
         /**
-         * <p>The directory to which the data volume is mounted.</p>
+         * <p>The directory where the data volume is mounted to the task.</p>
          * <blockquote>
-         * <p>The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.</p>
+         * <p>The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1259,8 +1312,8 @@ public class CreateJobRequest extends TeaModel {
         /**
          * <p>The type of the data volume. Valid values:</p>
          * <ul>
-         * <li>alicloud/nas: mounts a NAS file system.</li>
-         * <li>alicloud/oss: mounts an OSS bucket.</li>
+         * <li>alicloud/nas: Mounts a NAS file system.</li>
+         * <li>alicloud/oss: Mounts an OSS bucket.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1316,13 +1369,13 @@ public class CreateJobRequest extends TeaModel {
         public CreateJobRequestTasksTaskSpecResource resource;
 
         /**
-         * <p>The task retry policy.</p>
+         * <p>The retry policy of the task.</p>
          */
         @NameInMap("RetryPolicy")
         public CreateJobRequestTasksTaskSpecRetryPolicy retryPolicy;
 
         /**
-         * <p>The task execution configuration.</p>
+         * <p>The execution configuration of the task.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("TaskExecutor")
@@ -1375,13 +1428,13 @@ public class CreateJobRequest extends TeaModel {
 
     public static class CreateJobRequestTasks extends TeaModel {
         /**
-         * <p>The task execution policy.</p>
+         * <p>The execution policy of the task.</p>
          */
         @NameInMap("ExecutorPolicy")
         public CreateJobRequestTasksExecutorPolicy executorPolicy;
 
         /**
-         * <p>The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).</p>
+         * <p>The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>task0</p>
@@ -1390,7 +1443,7 @@ public class CreateJobRequest extends TeaModel {
         public String taskName;
 
         /**
-         * <p>The task specification details.</p>
+         * <p>The details of the task specifications.</p>
          */
         @NameInMap("TaskSpec")
         public CreateJobRequestTasksTaskSpec taskSpec;

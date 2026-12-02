@@ -15,7 +15,7 @@ public class SynchronizeAppShrinkRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The list of target region IDs. If the list includes \&quot;all\&quot;, the application is synchronized to all other unsynchronized regions by default.</p>
+     * <p>The list of target region IDs. If the list includes &quot;all&quot;, the application is synchronized to all other unsynchronized regions by default.</p>
      */
     @NameInMap("TargetRegionIds")
     public String targetRegionIdsShrink;
