@@ -32,7 +32,7 @@ public class CreateC2paSignTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID returned when you invoke this OpenAPI operation.</p>
+     * <p>The request ID generated when you invoke this OpenAPI.</p>
      * 
      * <strong>example:</strong>
      * <p>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</p>

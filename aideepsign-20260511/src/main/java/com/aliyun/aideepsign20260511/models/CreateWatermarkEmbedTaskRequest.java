@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWatermarkEmbedTaskRequest extends TeaModel {
     /**
-     * <p>A reserved idempotency field. This field is not supported. Passing a value does not cause an error, but it does not produce an idempotency effect.</p>
+     * <p>The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.</p>
      * 
      * <strong>example:</strong>
      * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</p>
@@ -14,12 +14,7 @@ public class CreateWatermarkEmbedTaskRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The file type. Valid values:</p>
-     * <ul>
-     * <li>image: image.</li>
-     * <li>video: video.</li>
-     * </ul>
-     * <p>The value must match the actual file type.</p>
+     * <p>The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,7 +24,7 @@ public class CreateWatermarkEmbedTaskRequest extends TeaModel {
     public String fileType;
 
     /**
-     * <p>The URL of the file to be processed. Images and videos are supported. Only the HTTP and HTTPS protocols are supported. Videos must be no longer than 10 minutes and no larger than 100 MB.</p>
+     * <p>The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1). For more information, see the request description.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/demo.mp4">https://example.com/demo.mp4</a></p>
@@ -38,26 +33,28 @@ public class CreateWatermarkEmbedTaskRequest extends TeaModel {
     public String fileUrl;
 
     /**
-     * <p>The embedding strength. Valid values: 0 to 5. A higher strength provides better robustness but lower visual quality.</p>
+     * <p>The embedding strength. Valid values: integers from 0 to 3. A higher strength indicates better robustness but lower visual quality.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;2&quot;</p>
+     * <p>&quot;1&quot;</p>
      */
     @NameInMap("Level")
     public String level;
 
     /**
-     * <p>A reserved field. No valid values are available. Do not specify this parameter.</p>
+     * <p>The reserved field, which currently has no valid values. Do not pass this field when calling the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
      */
     @NameInMap("Reserved")
+    @Deprecated
     public String reserved;
 
     /**
-     * <p>The watermark content. The embedded content can be restored to the original text by calling the extraction operation.</p>
+     * <p>The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.</p>
+     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>wm-e2e-85970647</p>
@@ -102,6 +99,7 @@ public class CreateWatermarkEmbedTaskRequest extends TeaModel {
         return this.level;
     }
 
+    @Deprecated
     public CreateWatermarkEmbedTaskRequest setReserved(String reserved) {
         this.reserved = reserved;
         return this;

@@ -14,7 +14,7 @@ public class CreateImageIncomeTaxDetectionTaskRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The URL of the income tax screenshot to detect. Only HTTP/HTTPS URLs are supported. The image size cannot exceed 10 MB. External images are not supported. Only URLs accessible from the Chinese mainland public network are supported.</p>
+     * <p>The URL of the individual income tax screenshot to be detected. Only HTTP and HTTPS protocols are supported, and the image size cannot exceed 10 MB. Images from outside the Chinese mainland are not supported. Only URLs accessible from the public network within the Chinese mainland are supported.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/incometax.png">https://example.com/incometax.png</a></p>

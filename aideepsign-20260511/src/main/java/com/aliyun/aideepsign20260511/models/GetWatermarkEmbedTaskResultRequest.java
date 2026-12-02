@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWatermarkEmbedTaskResultRequest extends TeaModel {
     /**
-     * <p>A reserved idempotency field. This field is not supported. Passing a value does not cause an error, but it does not produce an idempotency effect.</p>
+     * <p>The reserved idempotency field, which is not currently supported. Passing this field does not cause an error, but it does not produce an idempotent effect.</p>
      * 
      * <strong>example:</strong>
      * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF3898</p>
@@ -14,7 +14,7 @@ public class GetWatermarkEmbedTaskResultRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The invisible watermark task ID returned by the CreateWatermarkEmbedTask operation.</p>
+     * <p>The ID of the invisible watermark task, which is returned by the CreateWatermarkEmbedTask operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

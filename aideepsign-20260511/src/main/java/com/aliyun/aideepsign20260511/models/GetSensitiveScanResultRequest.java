@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSensitiveScanResultRequest extends TeaModel {
     /**
-     * <p>The task ID returned by <code>CreateSensitiveScanTask</code>.</p>
+     * <p>The task ID, which is returned by <code>CreateSensitiveScanTask</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

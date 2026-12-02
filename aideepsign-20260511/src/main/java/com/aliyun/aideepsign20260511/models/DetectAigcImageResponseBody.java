@@ -11,7 +11,7 @@ public class DetectAigcImageResponseBody extends TeaModel {
     public java.util.List<DetectAigcImageResponseBodyBody> body;
 
     /**
-     * <p>The business error code. The value <code>OK</code> is returned if the request is successful.</p>
+     * <p>The business error code. If the request is successful, OK is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -20,7 +20,7 @@ public class DetectAigcImageResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code. The value <code>200</code> is returned if the request is successful.</p>
+     * <p>The HTTP status code. If the request is successful, 200 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class DetectAigcImageResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The additional information. The value <code>success</code> is returned if the request is successful.</p>
+     * <p>The additional information. If the request is successful, success is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -49,8 +49,8 @@ public class DetectAigcImageResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      */
     @NameInMap("Success")
@@ -111,7 +111,7 @@ public class DetectAigcImageResponseBody extends TeaModel {
 
     public static class DetectAigcImageResponseBodyBody extends TeaModel {
         /**
-         * <p>The confidence score. Value range: 0 to 1. A higher value indicates a higher probability.</p>
+         * <p><strong>Confidence score</strong>. Valid values: 0 to 1. A larger value indicates a higher probability.</p>
          * 
          * <strong>example:</strong>
          * <p>0.51</p>
@@ -120,10 +120,10 @@ public class DetectAigcImageResponseBody extends TeaModel {
         public String confidence;
 
         /**
-         * <p>The detection label. Valid values:</p>
+         * <p><strong>Detection label</strong>. Valid values:</p>
          * <ul>
-         * <li><code>ai_generated</code>: AI-generated.</li>
-         * <li><code>non_ai_generated</code>: Not AI-generated.</li>
+         * <li>ai_generated: AI-generated.</li>
+         * <li>non_ai_generated: Non-AI-generated.</li>
          * </ul>
          * 
          * <strong>example:</strong>

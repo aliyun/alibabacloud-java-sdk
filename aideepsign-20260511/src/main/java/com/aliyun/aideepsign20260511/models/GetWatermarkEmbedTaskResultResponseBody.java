@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     /**
-     * <p><strong>The business error code.</strong> The value OK is returned if the request is successful.</p>
+     * <p><strong>The business error code.</strong> OK is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p><strong>The HTTP status code.</strong> The value 200 is returned if the request is successful.</p>
+     * <p><strong>The HTTP status code.</strong> 200 is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The failure reason when the task fails. This parameter is returned only when Status is failed.</p>
+     * <p>The cause of the task failure. This parameter is returned only when Status is failed.</p>
      * 
      * <strong>example:</strong>
      * <p>poll timeout: no result within 10m0s</p>
@@ -41,13 +41,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task status. The processing time is approximately equal to the media duration. Valid values:</p>
-     * <ul>
-     * <li>pending: The task is waiting.</li>
-     * <li>running: The task is running.</li>
-     * <li>succeeded: The task succeeded.</li>
-     * <li>failed: The task failed.</li>
-     * </ul>
+     * <p>The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.</p>
      * 
      * <strong>example:</strong>
      * <p>succeeded</p>
@@ -56,7 +50,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -65,7 +59,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The invisible watermark embedding task ID.</p>
+     * <p>The ID of the invisible watermark embedding task.</p>
      * 
      * <strong>example:</strong>
      * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>
@@ -74,7 +68,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The pre-signed URL for accessing the watermarked file. This parameter is returned only when Status is succeeded.</p>
+     * <p>The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://oss-bucket.example.com/aideepsign/">https://oss-bucket.example.com/aideepsign/</a>...</p>

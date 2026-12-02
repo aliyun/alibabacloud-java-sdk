@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWatermarkExtractTaskResponseBody extends TeaModel {
     /**
-     * <p>The business error code. OK is returned if the request is successful.</p>
+     * <p>The business error code. If the request is successful, OK is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class CreateWatermarkExtractTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code. <code>200</code> is returned if the request is successful.</p>
+     * <p>The <strong>HTTP status code</strong>. If the request is successful, <code>200</code> is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class CreateWatermarkExtractTaskResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>The additional information. &quot;success&quot; is returned if the request is successful.</p>
+     * <p>The additional information. If the request is successful, &quot;success&quot; is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -50,7 +50,7 @@ public class CreateWatermarkExtractTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The dark watermark extraction task ID, which is used to call GetWatermarkExtractTaskResult to query the result.</p>
+     * <p>The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.</p>
      * 
      * <strong>example:</strong>
      * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>
