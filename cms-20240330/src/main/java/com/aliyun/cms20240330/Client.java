@@ -3304,6 +3304,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an architecture document from the entity portrait.</p>
+     * 
+     * @param request DeleteEntityPortraitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteEntityPortraitResponse
+     */
+    public DeleteEntityPortraitResponse deleteEntityPortraitWithOptions(String workspace, String entityType, String entityId, String dimension, String docSlug, DeleteEntityPortraitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteEntityPortrait"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait/" + com.aliyun.openapiutil.Client.getEncodeParam(dimension) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(docSlug) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteEntityPortraitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an architecture document from the entity portrait.</p>
+     * 
+     * @param request DeleteEntityPortraitRequest
+     * @return DeleteEntityPortraitResponse
+     */
+    public DeleteEntityPortraitResponse deleteEntityPortrait(String workspace, String entityType, String entityId, String dimension, String docSlug, DeleteEntityPortraitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteEntityPortraitWithOptions(workspace, entityType, entityId, dimension, docSlug, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes an EntityStore.</p>
      * 
@@ -3879,7 +3926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes RUM symbol files.</p>
+     * <p>Deletes the RUM symbol files.</p>
      * 
      * @param request DeleteRumSymbolFilesRequest
      * @param headers map
@@ -3921,7 +3968,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes RUM symbol files.</p>
+     * <p>Deletes the RUM symbol files.</p>
      * 
      * @param request DeleteRumSymbolFilesRequest
      * @return DeleteRumSymbolFilesResponse
@@ -5642,6 +5689,171 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the cognitive profile of an entity.</p>
+     * 
+     * @param request GetEntityPortraitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetEntityPortraitResponse
+     */
+    public GetEntityPortraitResponse getEntityPortraitWithOptions(String workspace, String entityType, String entityId, GetEntityPortraitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dims)) {
+            query.put("dims", request.dims);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetEntityPortrait"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetEntityPortraitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the cognitive profile of an entity.</p>
+     * 
+     * @param request GetEntityPortraitRequest
+     * @return GetEntityPortraitResponse
+     */
+    public GetEntityPortraitResponse getEntityPortrait(String workspace, String entityType, String entityId, GetEntityPortraitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the fact graph of an entity portrait.</p>
+     * 
+     * @param request GetEntityPortraitGraphRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetEntityPortraitGraphResponse
+     */
+    public GetEntityPortraitGraphResponse getEntityPortraitGraphWithOptions(String workspace, String entityType, String entityId, GetEntityPortraitGraphRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dimension)) {
+            query.put("dimension", request.dimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.factType)) {
+            query.put("factType", request.factType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.q)) {
+            query.put("q", request.q);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetEntityPortraitGraph"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait/graph"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetEntityPortraitGraphResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the fact graph of an entity portrait.</p>
+     * 
+     * @param request GetEntityPortraitGraphRequest
+     * @return GetEntityPortraitGraphResponse
+     */
+    public GetEntityPortraitGraphResponse getEntityPortraitGraph(String workspace, String entityType, String entityId, GetEntityPortraitGraphRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getEntityPortraitGraphWithOptions(workspace, entityType, entityId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the status of an entity portrait.</p>
+     * 
+     * @param request GetEntityPortraitStatusRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetEntityPortraitStatusResponse
+     */
+    public GetEntityPortraitStatusResponse getEntityPortraitStatusWithOptions(String workspace, String entityType, String entityId, GetEntityPortraitStatusRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetEntityPortraitStatus"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait/status"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetEntityPortraitStatusResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the status of an entity portrait.</p>
+     * 
+     * @param request GetEntityPortraitStatusRequest
+     * @return GetEntityPortraitStatusResponse
+     */
+    public GetEntityPortraitStatusResponse getEntityPortraitStatus(String workspace, String entityType, String entityId, GetEntityPortraitStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getEntityPortraitStatusWithOptions(workspace, entityType, entityId, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Retrieves the storage information of an EntityStore.</p>
      * 
@@ -6476,7 +6688,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</p>
+     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</p>
      * 
      * @param request GetRumSymbolFilesRequest
      * @param headers map
@@ -6538,7 +6750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.</p>
+     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</p>
      * 
      * @param request GetRumSymbolFilesRequest
      * @return GetRumSymbolFilesResponse
@@ -6551,7 +6763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the symbolicated stack for RUM.</p>
+     * <p>Retrieves the RUM symbolicated stack.</p>
      * 
      * @param request GetRumSymbolicStackRequest
      * @param headers map
@@ -6613,7 +6825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the symbolicated stack for RUM.</p>
+     * <p>Retrieves the RUM symbolicated stack.</p>
      * 
      * @param request GetRumSymbolicStackRequest
      * @return GetRumSymbolicStackResponse
@@ -10371,7 +10583,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
+     * <p>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries alert rules.</p>
@@ -10432,7 +10644,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
+     * <p>This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: <code>ECS_Template1</code> and <code>ECS_Template2</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries alert rules.</p>
@@ -10444,6 +10656,144 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.queryAlertRulesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries evidence for an entity profile.</p>
+     * 
+     * @param request QueryEntityPortraitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryEntityPortraitResponse
+     */
+    public QueryEntityPortraitResponse queryEntityPortraitWithOptions(String workspace, String entityType, String entityId, QueryEntityPortraitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dimension)) {
+            body.put("dimension", request.dimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lookbackDays)) {
+            body.put("lookbackDays", request.lookbackDays);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.needRawEvidence)) {
+            body.put("needRawEvidence", request.needRawEvidence);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.strictTimeFilter)) {
+            body.put("strictTimeFilter", request.strictTimeFilter);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.symptom)) {
+            body.put("symptom", request.symptom);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tokenBudget)) {
+            body.put("tokenBudget", request.tokenBudget);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryEntityPortrait"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait/query"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryEntityPortraitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries evidence for an entity profile.</p>
+     * 
+     * @param request QueryEntityPortraitRequest
+     * @return QueryEntityPortraitResponse
+     */
+    public QueryEntityPortraitResponse queryEntityPortrait(String workspace, String entityType, String entityId, QueryEntityPortraitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs inference based on an entity portrait.</p>
+     * 
+     * @param request ReflectEntityPortraitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ReflectEntityPortraitResponse
+     */
+    public ReflectEntityPortraitResponse reflectEntityPortraitWithOptions(String workspace, String entityType, String entityId, ReflectEntityPortraitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dimension)) {
+            body.put("dimension", request.dimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxTokens)) {
+            body.put("maxTokens", request.maxTokens);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.question)) {
+            body.put("question", request.question);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseSchema)) {
+            body.put("responseSchema", request.responseSchema);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ReflectEntityPortrait"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait/reflect"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ReflectEntityPortraitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs inference based on an entity portrait.</p>
+     * 
+     * @param request ReflectEntityPortraitRequest
+     * @return ReflectEntityPortraitResponse
+     */
+    public ReflectEntityPortraitResponse reflectEntityPortrait(String workspace, String entityType, String entityId, ReflectEntityPortraitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.reflectEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
     }
 
     /**
@@ -12844,5 +13194,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.viewOncallScheduleWithOptions(oncallScheduleId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Writes entity profile materials.</p>
+     * 
+     * @param request WriteEntityPortraitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return WriteEntityPortraitResponse
+     */
+    public WriteEntityPortraitResponse writeEntityPortraitWithOptions(String workspace, String entityType, String entityId, WriteEntityPortraitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            body.put("content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dimension)) {
+            body.put("dimension", request.dimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.docSlug)) {
+            body.put("docSlug", request.docSlug);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.kind)) {
+            body.put("kind", request.kind);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.occurredAt)) {
+            body.put("occurredAt", request.occurredAt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            body.put("source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.syncIngest)) {
+            body.put("syncIngest", request.syncIngest);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "WriteEntityPortrait"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/entities/" + com.aliyun.openapiutil.Client.getEncodeParam(entityType) + "/" + com.aliyun.openapiutil.Client.getEncodeParam(entityId) + "/portrait"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new WriteEntityPortraitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Writes entity profile materials.</p>
+     * 
+     * @param request WriteEntityPortraitRequest
+     * @return WriteEntityPortraitResponse
+     */
+    public WriteEntityPortraitResponse writeEntityPortrait(String workspace, String entityType, String entityId, WriteEntityPortraitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.writeEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
     }
 }

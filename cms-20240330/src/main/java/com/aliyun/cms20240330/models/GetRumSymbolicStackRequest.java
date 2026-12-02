@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRumSymbolicStackRequest extends TeaModel {
     /**
-     * <p>The symbol file matching information, which varies based on stackType. For js, jvm, and android-native, it is a JSON string (js and jvm must contain both version and fileName, and optionally uuid/debugId; android-native supports a single module, a modules array, and il2cppMapping). For cocoa, it is a non-JSON format (module:objectKey;...) for historical compatibility only, and it is recommended to pass it through images in the new version. If matching information is missing, the symbol is not found, or parsing fails for js, an empty result is returned. If fileInfo is missing or the symbol is not found for jvm, an empty result is returned, and it falls back to the original stack only when downstream symbolication fails.</p>
+     * <p>The symbol file matching information, which varies based on stackType. For js, jvm, and android-native, it is a JSON string (js and jvm must contain both version and fileName, and optionally uuid/debugId; android-native supports a single module, a modules array, and il2cppMapping). For cocoa, it is a non-JSON format (module:objectKey;...) for historical compatibility only, and the new version recommends passing it through images. If matching information is missing, the symbol is not found, or parsing fails for js, an empty result is returned. If fileInfo is missing or the symbol is not found for jvm, an empty result is returned, and it falls back to the original stack only when downstream symbolication fails.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;version&quot;:&quot;1.0.0&quot;,&quot;fileName&quot;:&quot;mapping.txt&quot;}</p>
@@ -14,7 +14,7 @@ public class GetRumSymbolicStackRequest extends TeaModel {
     public String fileInfo;
 
     /**
-     * <p>The binary image information associated with Native/Cocoa crashes. The format varies based on stackType (only electron-native uses a JSON array). For cocoa, it is a line-by-line string (each line is module:arch;uuid;loadAddress). For electron-native, it is a JSON array string (elements contain name, debug_id/debugId, or code_id/codeId, and optionally load_address/loadAddress and arch). For windows-native, it is a semicolon-separated string of debugId and debugFile (.pdb file name). For macos-native, it is a semicolon-separated string of uuid and name. If matching information is missing, the symbol file is not found, or symbolication fails, Native/Cocoa types fall back to returning the original stack lines. The following example applies only to scenarios where stackType is electron-native and cannot be directly combined with stackType=jvm in a request.</p>
+     * <p>The binary image information associated with Native/Cocoa crashes. The format varies based on stackType (only electron-native uses a JSON array). For cocoa, it is a line-by-line string (each line is module:arch;uuid;loadAddress). For electron-native, it is a JSON array string (elements contain name, debug_id/debugId or code_id/codeId, and optionally load_address/loadAddress and arch). For windows-native, it is a semicolon-separated string of debugId and debugFile (.pdb file name). For macos-native, it is a semicolon-separated string of uuid and name. If matching information is missing, the symbol file is not found, or symbolication fails, Native/Cocoa types fall back to returning the original stack lines. The following example applies only to scenarios where stackType is electron-native and cannot be directly combined with stackType=jvm in a request.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;name&quot;:&quot;Electron Framework&quot;,&quot;debug_id&quot;:&quot;ABCDEF01-2345-6789-ABCD-EF0123456789&quot;,&quot;code_id&quot;:&quot;CODE-1&quot;,&quot;load_address&quot;:&quot;0x0000000100000000&quot;,&quot;arch&quot;:&quot;arm64&quot;}]</p>
@@ -23,7 +23,7 @@ public class GetRumSymbolicStackRequest extends TeaModel {
     public String images;
 
     /**
-     * <p>The application PID. <strong>[Deprecated]</strong> The server automatically resolves this value based on the workspace and serviceId.</p>
+     * <p>The application PID. <strong>[Deprecated]</strong> The server automatically resolves the application PID based on the workspace and serviceId.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxojw@e3hd38hxxxx11</p>
@@ -43,7 +43,7 @@ public class GetRumSymbolicStackRequest extends TeaModel {
     public String serviceId;
 
     /**
-     * <p>The original exception stack content to be symbolicated. This parameter is required and cannot be an empty string. If stackType is js, the format is &quot;line,column,rows&quot;. For other types, pass the original stack text of the corresponding platform.</p>
+     * <p>The content of the original exception stack to be symbolicated. This parameter is required and cannot be an empty string. When stackType is js, the format is &quot;line,column,rows&quot;. For other types, pass the original stack text of the corresponding platform.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class GetRumSymbolicStackRequest extends TeaModel {
     public String stack;
 
     /**
-     * <p>The stack type. This parameter is required and cannot be an empty string. Valid values: js, jvm, android-native, cocoa, electron-native, windows-native, and macos-native.</p>
+     * <p>The type of the stack. This parameter is required and cannot be an empty string. Valid values: js, jvm, android-native, cocoa, electron-native, windows-native, and macos-native.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

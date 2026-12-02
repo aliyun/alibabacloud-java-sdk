@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRumSymbolFilesRequest extends TeaModel {
     /**
-     * <p>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and differs from the fileKind dimension in the upload API GetRumSymbolFileParams: uploading dsym (.dSYM.zip) corresponds to artifactType=dsym; standard symbol-zip (.zip) is not currently supported for filtering by artifactType.</p>
+     * <p>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</p>
      * 
      * <strong>example:</strong>
      * <p>txt</p>
@@ -23,7 +23,7 @@ public class GetRumSymbolFilesRequest extends TeaModel {
     public java.util.List<String> keywords;
 
     /**
-     * <p>The paging token. To query the next page, specify the nextToken value returned in the previous response. The example is for illustration purposes only and cannot be used for actual queries.</p>
+     * <p>The paged query token. When paging to the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</p>
      * 
      * <strong>example:</strong>
      * <p>next</p>

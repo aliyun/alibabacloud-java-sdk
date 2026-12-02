@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteRumSymbolFilesResponseBody extends TeaModel {
     /**
-     * <p>The actual number of objects that were successfully deleted.</p>
+     * <p>The number of objects that are successfully deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DeleteRumSymbolFilesResponseBody extends TeaModel {
     public Integer deletedObjectCount;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>request-1</p>
@@ -41,7 +41,7 @@ public class DeleteRumSymbolFilesResponseBody extends TeaModel {
     public Integer requestedObjectCount;
 
     /**
-     * <p>Indicates whether all delete operations succeeded. The value is true only if all deduplicated objects to be deleted are successfully deleted. If a partial deletion failure or exception occurs, the API directly returns an error.</p>
+     * <p>Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

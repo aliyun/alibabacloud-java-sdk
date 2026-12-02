@@ -20,7 +20,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
     public Boolean hasMore;
 
     /**
-     * <p>The pagination token for the next page. The example is for illustration purposes only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</p>
+     * <p>The token for querying the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>next</p>
@@ -129,7 +129,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
         public java.util.List<String> matchedKeywords;
 
         /**
-         * <p>The platform type to which the file belongs.</p>
+         * <p>The platform type to which the symbol file belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>web</p>
@@ -147,7 +147,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The source of the symbol file. This query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for internal system symbols of the platform.</p>
+         * <p>The source of the symbol file. The current query API only returns symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -156,7 +156,7 @@ public class GetRumSymbolFilesResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The timestamp of the last time the file was updated, in milliseconds.</p>
+         * <p>The timestamp when the file was last updated, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1778806923000</p>
