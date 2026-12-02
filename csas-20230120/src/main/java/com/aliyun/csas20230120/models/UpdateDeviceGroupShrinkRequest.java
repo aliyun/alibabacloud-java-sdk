@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDeviceGroupShrinkRequest extends TeaModel {
     /**
-     * <p>The description of the device label. Set this parameter to an empty string to clear the description. The description can contain letters, digits, Chinese characters, spaces, periods (.), underscores (_), and hyphens (-).</p>
+     * <p>The description of the device tag. If you pass an empty string, the description is cleared. The description can contain Chinese characters, uppercase and lowercase letters, digits, spaces, periods (.), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>Test device group description</p>
@@ -14,7 +14,7 @@ public class UpdateDeviceGroupShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the device label.</p>
+     * <p>The ID of the device tag.</p>
      * 
      * <strong>example:</strong>
      * <p>device-group-5191cf830a5e****</p>
@@ -33,13 +33,13 @@ public class UpdateDeviceGroupShrinkRequest extends TeaModel {
     public String dynamicOperator;
 
     /**
-     * <p>The matching rule of the dynamic device label.</p>
+     * <p>The matching rule for the dynamic device tag.</p>
      */
     @NameInMap("DynamicRule")
     public String dynamicRuleShrink;
 
     /**
-     * <p>The name of the device label. The name must be 1 to 128 characters in length and can contain letters, digits, Chinese characters, periods (.), underscores (_), and hyphens (-). Spaces are not supported.</p>
+     * <p>The name of the device tag. The name must be 1 to 128 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). Spaces are not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

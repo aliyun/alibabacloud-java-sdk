@@ -78,7 +78,7 @@ public class GetDeviceGroupResponseBody extends TeaModel {
         /**
          * <p>The type of the device group. Valid values:</p>
          * <ul>
-         * <li><strong>static</strong>: A static device group. Members are terminal devices that are manually added.</li>
+         * <li><strong>static</strong>: A static device group. Its members are terminal devices that are manually added.</li>
          * <li><strong>dynamic</strong>: A dynamic device group.</li>
          * </ul>
          * 
@@ -102,7 +102,7 @@ public class GetDeviceGroupResponseBody extends TeaModel {
         public String isDefault;
 
         /**
-         * <p>The IDs of the devices associated with the device group.</p>
+         * <p>The IDs of the terminal devices associated with the device group.</p>
          */
         @NameInMap("MatchDevTags")
         public java.util.List<String> matchDevTags;

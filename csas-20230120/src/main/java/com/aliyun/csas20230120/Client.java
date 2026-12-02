@@ -10753,7 +10753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a device label.</p>
+     * <p>Updates a device tag.</p>
      * 
      * @param tmpReq UpdateDeviceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10807,7 +10807,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a device label.</p>
+     * <p>Updates a device tag.</p>
      * 
      * @param request UpdateDeviceGroupRequest
      * @return UpdateDeviceGroupResponse

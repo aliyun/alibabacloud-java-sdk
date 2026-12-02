@@ -1,3 +1,6 @@
+2026-12-02 Version: 1.31.2
+- Generated java 2023-01-20 for csas.
+
 2026-11-26 Version: 1.31.1
 - Update API ListDeviceBelongIdentifiers: add request parameters IdentifierValues.
 

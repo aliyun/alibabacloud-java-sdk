@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TypedAIAsset extends TeaModel {
     /**
-     * <p>The access method for the MCP. Valid values: local_process for local processes, remote_service for remote services, and unknown for undetermined methods.</p>
+     * <p>The MCP access type. Valid values: local_process for local processes, remote_service for remote services, and unknown for undetermined.</p>
      * 
      * <strong>example:</strong>
      * <p>local_process</p>
@@ -14,7 +14,7 @@ public class TypedAIAsset extends TeaModel {
     public String accessType;
 
     /**
-     * <p>The database primary key of the agent instance associated with the leaf asset, returned as a decimal numeric string. The value can be 0 when no agent is associated, and it can also be 0 in the details of the agent itself. This field is not returned in aggregated lists.</p>
+     * <p>The database primary key of the agent instance associated with the leaf asset, returned as a decimal string. This value can be 0 when not associated, and can also be 0 in the agent&quot;s own details. This field is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456789</p>
@@ -23,7 +23,7 @@ public class TypedAIAsset extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The configuration path where the LLM, MCP, or tool declaration is located. This is not a skill package identifier. It is returned in instance details but not in aggregated lists.</p>
+     * <p>The configuration path where the LLM, MCP, or tool declaration is located. This is not a skill package identifier. This field may be returned in instance details but is not returned in aggregated lists.</p>
      * 
      * <strong>example:</strong>
      * <p>/home/example/.config/example-agent/config.json</p>
@@ -32,16 +32,16 @@ public class TypedAIAsset extends TeaModel {
     public String configPath;
 
     /**
-     * <p>The description text collected for an MCP, tool, or skill. This is not returned if missing. Aggregated lists only return descriptions that are consistent within the group.</p>
+     * <p>The description text collected for the MCP, tool, or skill. This field is not returned if missing, and aggregated lists only return descriptions that are consistent within the group.</p>
      * 
      * <strong>example:</strong>
-     * <p>Read and organize the documents in the specified directory.</p>
+     * <p>Read and organize documents in the specified directory</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The configured service endpoint for an LLM model service or remote MCP. Local stdio MCPs may not have this field. Its presence does not indicate a successful connection or actual invocation.</p>
+     * <p>The configured service endpoint for the LLM model service or remote MCP. This field may be absent for local stdio MCP and does not indicate a successful connection or actual invocation.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://api.example.com/v1">https://api.example.com/v1</a></p>
@@ -50,7 +50,7 @@ public class TypedAIAsset extends TeaModel {
     public String endpoint;
 
     /**
-     * <p>The classification of the LLM service endpoint. Valid values: official for official services, third_party for third-party services, and unknown for undetermined services. This classification does not represent a security detection conclusion.</p>
+     * <p>The classification of the LLM service endpoint. Valid values: official for official services, third_party for third-party services, and unknown for undetermined. This classification does not represent a security detection conclusion.</p>
      * 
      * <strong>example:</strong>
      * <p>official</p>
@@ -59,7 +59,7 @@ public class TypedAIAsset extends TeaModel {
     public String endpointType;
 
     /**
-     * <p>The time when the asset instance was first observed. The value is a database datetime string that may include six decimal places for seconds, without a unified time zone indicator. This field is not returned in aggregated lists.</p>
+     * <p>The time when the asset instance was first observed. The value is a database datetime string that may include six decimal places for seconds. The returned value does not include a unified time zone indicator. This field is not returned in aggregated lists.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16 10:30:00.000000</p>
@@ -68,7 +68,7 @@ public class TypedAIAsset extends TeaModel {
     public String firstSeen;
 
     /**
-     * <p>The installation form of the agent, such as desktop_app, ide_extension, cli, or sdk. This is not the endpoint operating system such as Windows or macOS. The specific value is subject to the instance recognition result.</p>
+     * <p>The installation form of the agent, such as desktop_app, ide_extension, cli, or sdk. This does not refer to endpoint operating systems like Windows or macOS. The specific value depends on the instance identification result.</p>
      * 
      * <strong>example:</strong>
      * <p>cli</p>
@@ -77,7 +77,7 @@ public class TypedAIAsset extends TeaModel {
     public String form;
 
     /**
-     * <p>The database primary key of the table where the asset instance is located, returned as a decimal numeric string to prevent precision loss of large integers. This is not the asset aggregation key AssetKey, and this instance field is not returned in aggregated lists.</p>
+     * <p>The database primary key of the table where the asset instance is located, returned as a decimal string to prevent precision loss for large integers. This is not the asset aggregation key AssetKey, and this instance field is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456789</p>
@@ -86,7 +86,7 @@ public class TypedAIAsset extends TeaModel {
     public String id;
 
     /**
-     * <p>The collected product identity clues and their categorization by identifier type. These are used for auxiliary identification and do not indicate that signatures, publishers, or file contents have been authenticated through security authentication.</p>
+     * <p>The collected product identity clues, grouped by identifier type. These are used to assist identification and do not authenticate signatures, publishers, or file contents for security.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;macos_bundle_id&quot;:[&quot;com.example.agent&quot;],&quot;npm_package&quot;:[&quot;@example/agent-cli&quot;]}</p>
@@ -95,7 +95,7 @@ public class TypedAIAsset extends TeaModel {
     public TypedAIAssetIdentityIdentifiers identityIdentifiers;
 
     /**
-     * <p>The installation path of the agent instance. This field is used only for instance details and is not returned in aggregated lists. It is not applicable to other asset types.</p>
+     * <p>The installation path of the agent instance. This field is used only for instance details, is not returned in aggregation lists, and is not applicable to other asset types.</p>
      * 
      * <strong>example:</strong>
      * <p>/opt/example-agent</p>
@@ -104,7 +104,7 @@ public class TypedAIAsset extends TeaModel {
     public String installPath;
 
     /**
-     * <p>The instance identity installed or declared within the endpoint, calculated by the script based on the asset type, ownership, and location. The identity scope must still include the tenant and endpoint, and it cannot be used as a globally unique ID across endpoints. This field is not returned in aggregation lists.</p>
+     * <p>The instance identity installed or declared within the endpoint, calculated by the script based on asset type, ownership, and location. The identity scope must still include the tenant and endpoint, and it cannot serve as a globally unique ID across endpoints. This field is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>sha256:70e28ce51d55863f2ac5bb81efcee54026ff9fdde9b52346c659f4e24017e7f6</p>
@@ -113,7 +113,7 @@ public class TypedAIAsset extends TeaModel {
     public String instanceLocalId;
 
     /**
-     * <p>The time of the last successful detection for the current skill content. This field is empty or not returned if no saved successful detection record exists. The value is a database datetime string without a unified time zone indicator. This field is not returned in aggregated lists.</p>
+     * <p>The latest successful inspection time of the current skill content. This field is empty or not returned when there are no saved successful inspection records. The value is a database datetime string without a unified time zone indicator. This field is not returned in aggregated lists.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16 10:30:00.000000</p>
@@ -122,7 +122,7 @@ public class TypedAIAsset extends TeaModel {
     public String lastCheckTime;
 
     /**
-     * <p>The database ID of the latest detection task associated with the current skill content, returned as a decimal numeric string. The value can be 0 if no task is associated. The presence of a task ID does not indicate that the detection is complete. This field is not returned in aggregated lists.</p>
+     * <p>The database ID of the latest inspection task associated with the current skill content, returned as a decimal numeric string. This can be 0 if no task is associated. The presence of a task ID does not indicate that the inspection is complete. This field is not returned in aggregated lists.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456791</p>
@@ -131,7 +131,7 @@ public class TypedAIAsset extends TeaModel {
     public String lastDetectTaskId;
 
     /**
-     * <p>The time when the asset instance was last actually observed. The value is a database datetime string that may include six decimal places for seconds. This is not the page query time. This field is not returned in aggregated lists.</p>
+     * <p>The time when the asset instance was most recently observed. The value is a database datetime string that may include six decimal places for seconds. This is not the page query time. This field is not returned in aggregated lists.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16 11:30:00.000000</p>
@@ -140,7 +140,7 @@ public class TypedAIAsset extends TeaModel {
     public String lastSeen;
 
     /**
-     * <p>The array of static recognition basis tags matched by the agent, which can include model_call, tool_call, autonomous_execution, state_management, and agent_declaration. This does not indicate that the agent was actually executed or passed security certification.</p>
+     * <p>The array of static identification evidence tags matched by the agent, which may include model_call, tool_call, autonomous_execution, state_management, and agent_declaration. This does not indicate actual execution or security certification.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;model_call&quot;,&quot;tool_call&quot;]</p>
@@ -149,7 +149,7 @@ public class TypedAIAsset extends TeaModel {
     public java.util.List<String> matchedRules;
 
     /**
-     * <p>The database primary key of the MCP instance associated with the tool, returned as a decimal numeric string. The value can be 0 when no MCP is associated, and this field is not applicable to other asset types. This field is not returned in aggregated lists.</p>
+     * <p>The database primary key of the MCP instance associated with the tool, returned as a decimal string. This value can be 0 when not associated with an MCP, and is not applicable to other asset types. This field is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456790</p>
@@ -158,7 +158,7 @@ public class TypedAIAsset extends TeaModel {
     public String mcpId;
 
     /**
-     * <p>The product code of the agent. The specific value is subject to the product catalog in the recognition rules. This field is not returned when it is not applicable, unidentified, or inconsistent across aggregated attributes.</p>
+     * <p>The agent product code. Refer to the identification rule product catalog for specific values. This field is not returned when not applicable, unidentified, or when aggregation properties are inconsistent.</p>
      * 
      * <strong>example:</strong>
      * <p>example_agent</p>
@@ -167,7 +167,7 @@ public class TypedAIAsset extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The provider identifier matched based on the service endpoint and provider directory. This may not be returned if no match is found and is not the product code of the associated agent.</p>
+     * <p>The provider identifier matched by the service endpoint and provider directory. This may not be returned if no match is found and is not the product code of the associated agent.</p>
      * 
      * <strong>example:</strong>
      * <p>example_provider</p>
@@ -176,7 +176,7 @@ public class TypedAIAsset extends TeaModel {
     public String providerId;
 
     /**
-     * <p>The provider display name of the tool. This is generated from the associated MCP, agent, or declaration source and is not a proof of security or trust.</p>
+     * <p>The provider display name of the tool, which is generated from the associated MCP, agent, or declaration source. This is not a proof of security or trust.</p>
      * 
      * <strong>example:</strong>
      * <p>Example MCP</p>
@@ -185,16 +185,16 @@ public class TypedAIAsset extends TeaModel {
     public String providerName;
 
     /**
-     * <p>The Chinese display name of the service provider. The directory name is prioritized. The name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</p>
+     * <p>The Chinese display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例模型服务商</p>
+     * <p>Sample model service provider</p>
      */
     @NameInMap("ProviderNameCn")
     public String providerNameCn;
 
     /**
-     * <p>The English display name of the service provider. The directory name is prioritized. The name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</p>
+     * <p>The English display name of the service provider. The directory name is preferred, but a name parsed from the service endpoint may be used if no match is found. The presence of this field does not indicate that the service provider is identified.</p>
      * 
      * <strong>example:</strong>
      * <p>Example Model Provider</p>
@@ -212,7 +212,7 @@ public class TypedAIAsset extends TeaModel {
     public String providerType;
 
     /**
-     * <p>The static recognition basis of the agent, which lists the source paths and evidence text grouped by recognition tags. This is not a runtime audit record, and instance-level evidence is not returned in aggregated lists.</p>
+     * <p>The static identification evidence for the agent, listing source locations and evidence text grouped by identification tags. This is not a runtime audit record, and instance-level evidence is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;model_call&quot;:[{&quot;source_path&quot;:&quot;/opt/example-agent/model.py&quot;}]}</p>
@@ -221,7 +221,7 @@ public class TypedAIAsset extends TeaModel {
     public TypedAIAssetRecognitionEvidence recognitionEvidence;
 
     /**
-     * <p>The product recognition status of the agent. identified indicates recognized, unidentified indicates pending recognition, and conflict indicates a recognition conflict. This status does not indicate whether the asset is secure.</p>
+     * <p>The product recognition status of the agent: identified means recognized, unidentified means pending recognition, and conflict means recognition conflict. This does not indicate whether the asset is secure.</p>
      * 
      * <strong>example:</strong>
      * <p>identified</p>
@@ -230,7 +230,7 @@ public class TypedAIAsset extends TeaModel {
     public String recognitionStatus;
 
     /**
-     * <p>The counts of high, medium, and low-risk items saved for the current skill content. This may be empty or not returned when no detection results are available. A missing value cannot be interpreted as a zero risk count or an indication of security.</p>
+     * <p>The saved counts of high, medium, and low risk items for the current skill content. This field may be empty or not returned when there are no detection results. The absence of this field cannot be interpreted as a zero risk count or a secure status.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;highRiskCnt&quot;:1,&quot;mediumRiskCnt&quot;:0,&quot;lowRiskCnt&quot;:0}</p>
@@ -239,7 +239,7 @@ public class TypedAIAsset extends TeaModel {
     public TypedAIAssetRiskInfo riskInfo;
 
     /**
-     * <p>The final risk level saved for the current skill content. This is not returned when no detection conclusion is available. The value high is provided only as a format example and does not serve as a new enumeration constraint.</p>
+     * <p>The saved final risk level of the current skill content. This field is not returned when there is no detection conclusion. The value high is provided only as a format example and does not serve as a new enumeration constraint.</p>
      * 
      * <strong>example:</strong>
      * <p>high</p>
@@ -248,7 +248,7 @@ public class TypedAIAsset extends TeaModel {
     public String riskLevel;
 
     /**
-     * <p>The scan batch identifier of the most recent scan where the instance was actually observed. This is not a database primary key or asset content hash. This field is not returned in aggregated lists.</p>
+     * <p>The scan batch identifier when this instance was last actually observed. This is not a database primary key or asset content hash. This field is not returned in aggregation lists.</p>
      * 
      * <strong>example:</strong>
      * <p>scan-0123456789abcdef0123456789abcdef</p>
@@ -266,7 +266,7 @@ public class TypedAIAsset extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The SHA-256 hash of the complete skill package bytes. The format is a 64-character lowercase hexadecimal string without the sha256: prefix. The current script uses the skill-canonical-zip-v1 specification for compression. This is not equivalent to the installation instance ID and does not indicate that the package has been inspected or is secure.</p>
+     * <p>The SHA-256 hash of the complete skill package bytes, formatted as a 64-character lowercase hexadecimal string without the sha256: prefix. The current script uses the skill-canonical-zip-v1 specification for compression. This is not equivalent to the installation instance ID and does not indicate that the package has been inspected or is secure.</p>
      * 
      * <strong>example:</strong>
      * <p>60d3292dd23fe7d2760d6a228123d1e4eb3d91bdb511089015e854d68ea9e460</p>
@@ -275,7 +275,7 @@ public class TypedAIAsset extends TeaModel {
     public String standardSha256;
 
     /**
-     * <p>The transport protocol declared in the MCP configuration. The collected value is retained as-is, such as stdio, sse, or streamable_http. This cannot be used to determine whether the service is running or has been invoked.</p>
+     * <p>The transport protocol declared in the MCP configuration. The collected value is preserved as-is, such as stdio, sse, or streamable_http. This cannot be used to determine whether the service is running or has been invoked.</p>
      * 
      * <strong>example:</strong>
      * <p>stdio</p>
@@ -284,7 +284,7 @@ public class TypedAIAsset extends TeaModel {
     public String transport;
 
     /**
-     * <p>The vendor code for the collected and stored skill. The current default value is 1000. This cannot be used to infer a specific vendor or security status.</p>
+     * <p>The vendor code for skill collection and storage. The current default value is 1000. This cannot be used to infer a specific vendor or security status.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -293,7 +293,7 @@ public class TypedAIAsset extends TeaModel {
     public Integer vendor;
 
     /**
-     * <p>The collected installation version of the agent. This field is not returned when the version is not collected. In aggregated lists, this field is returned only when the versions of all instances in the group are identical and not empty.</p>
+     * <p>The collected installation version of the agent. This field is not returned if not collected. In aggregation lists, it is only returned when all instances in the group have the same non-empty version.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.3</p>
@@ -572,7 +572,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetIdentityIdentifiersPeProductIdentity extends TeaModel {
         /**
-         * <p>The CompanyName field in a Windows PE version resource. This is not a certified vendor identity.</p>
+         * <p>The CompanyName field of the Windows PE version resource. This is not a certified vendor identity.</p>
          * 
          * <strong>example:</strong>
          * <p>Example Corp</p>
@@ -581,7 +581,7 @@ public class TypedAIAsset extends TeaModel {
         public String companyName;
 
         /**
-         * <p>The ProductName field in a Windows PE version resource.</p>
+         * <p>The ProductName field of the Windows PE version resource.</p>
          * 
          * <strong>example:</strong>
          * <p>Example Agent</p>
@@ -614,7 +614,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetIdentityIdentifiersWindowsAppxIdentity extends TeaModel {
         /**
-         * <p>The original package name of the Identity.Name in a Windows AppX/MSIX manifest.</p>
+         * <p>The original package name of the Windows AppX/MSIX manifest Identity.Name.</p>
          * 
          * <strong>example:</strong>
          * <p>Example.Agent</p>
@@ -623,7 +623,7 @@ public class TypedAIAsset extends TeaModel {
         public String name;
 
         /**
-         * <p>The publisher string of the Identity.Publisher in a Windows AppX/MSIX manifest. This is not equivalent to the signature verification result.</p>
+         * <p>The publisher string of the Windows AppX/MSIX manifest Identity.Publisher. This is not equivalent to the signature verification result.</p>
          * 
          * <strong>example:</strong>
          * <p>CN=Example Corp, O=Example Corp, C=US</p>
@@ -656,7 +656,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetIdentityIdentifiers extends TeaModel {
         /**
-         * <p>The array of application names declared in desktop application manifests.</p>
+         * <p>The array of application names declared in the desktop application manifest.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Example Agent&quot;]</p>
@@ -665,7 +665,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<String> desktopManifestName;
 
         /**
-         * <p>The array of plugin IDs declared in JetBrains plugin manifests.</p>
+         * <p>The array of plugin IDs declared in the JetBrains plugin manifest.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;com.example.agent.plugin&quot;]</p>
@@ -674,7 +674,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<String> jetbrainsPluginId;
 
         /**
-         * <p>The array of macOS application bundle identifiers. These describe collected product identity clues and do not indicate that signatures are verified.</p>
+         * <p>The array of macOS application bundle identifiers. This describes the collected product identity clues and does not indicate that the signature has been verified.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;com.example.agent&quot;]</p>
@@ -692,7 +692,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<String> npmPackage;
 
         /**
-         * <p>The array of product name and company name combinations in Windows PE version resources. These are not file hashes or verified signature identities.</p>
+         * <p>The array of product name and company name combinations in Windows PE version resources. This is not a file hash or a verified signature identity.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;product_name&quot;:&quot;Example Agent&quot;,&quot;company_name&quot;:&quot;Example Corp&quot;}]</p>
@@ -701,7 +701,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<TypedAIAssetIdentityIdentifiersPeProductIdentity> peProductIdentity;
 
         /**
-         * <p>The array of Python package distribution names. These are used for product identity identification and are not a list of import module names.</p>
+         * <p>The array of Python package distribution names. This is used for product identity recognition and is not a list of imported module names.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example-agent-sdk&quot;]</p>
@@ -710,7 +710,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<String> pypiPackage;
 
         /**
-         * <p>The array of VS Code extension identifiers. Each is typically the publisher name and extension name connected by a dot.</p>
+         * <p>The array of VS Code extension identifiers, typically the publisher name and extension name connected by a dot.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example.agent-assistant&quot;]</p>
@@ -719,7 +719,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<String> vscodeExtensionId;
 
         /**
-         * <p>The array of Windows AppX/MSIX manifest identities. Each item provides both the package name and publisher. This does not indicate that the publisher signature is verified.</p>
+         * <p>The array of Windows AppX/MSIX manifest identities, where each item provides both the package name and publisher. This does not indicate that the publisher signature is verified.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;Example.Agent&quot;,&quot;publisher&quot;:&quot;CN=Example Corp, O=Example Corp, C=US&quot;}]</p>
@@ -728,7 +728,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<TypedAIAssetIdentityIdentifiersWindowsAppxIdentity> windowsAppxIdentity;
 
         /**
-         * <p>The array of Windows application package family names. Each includes the package name and publisher identifier suffix and is not the application installation path.</p>
+         * <p>The array of Windows app package family names, which includes the package name and publisher ID suffix. This is not the application installation path.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Example.Agent_123456789abcd&quot;]</p>
@@ -817,7 +817,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRecognitionEvidenceAgentDeclaration extends TeaModel {
         /**
-         * <p>The collected declaration text related to the recognition basis. This is currently used mainly for agent_declaration, and other recognition evidence may not return content. This should not be interpreted as an actual execution log.</p>
+         * <p>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</p>
          * 
          * <strong>example:</strong>
          * <p>An AI agent that plans tasks and uses configured tools.</p>
@@ -826,7 +826,7 @@ public class TypedAIAsset extends TeaModel {
         public String content;
 
         /**
-         * <p>The local file or configuration path where the recognition evidence is located. This is used to display and locate static clues, and is not a server-side downloadable URL.</p>
+         * <p>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</p>
          * 
          * <strong>example:</strong>
          * <p>/opt/example-agent/package.json</p>
@@ -859,7 +859,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRecognitionEvidenceAutonomousExecution extends TeaModel {
         /**
-         * <p>The collected declaration text related to the recognition basis. This is currently used mainly for agent_declaration, and other recognition evidence may not return content. This should not be interpreted as an actual execution log.</p>
+         * <p>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</p>
          * 
          * <strong>example:</strong>
          * <p>An AI agent that plans tasks and uses configured tools.</p>
@@ -868,7 +868,7 @@ public class TypedAIAsset extends TeaModel {
         public String content;
 
         /**
-         * <p>The local file or configuration path where the recognition evidence is located. This is used to display and locate static clues, and is not a server-side downloadable URL.</p>
+         * <p>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</p>
          * 
          * <strong>example:</strong>
          * <p>/opt/example-agent/package.json</p>
@@ -901,7 +901,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRecognitionEvidenceModelCall extends TeaModel {
         /**
-         * <p>The collected declaration text related to the recognition basis. This is currently used mainly for agent_declaration, and other recognition evidence may not return content. This should not be interpreted as an actual execution log.</p>
+         * <p>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</p>
          * 
          * <strong>example:</strong>
          * <p>An AI agent that plans tasks and uses configured tools.</p>
@@ -910,7 +910,7 @@ public class TypedAIAsset extends TeaModel {
         public String content;
 
         /**
-         * <p>The local file or configuration path where the recognition evidence is located. This is used to display and locate static clues, and is not a server-side downloadable URL.</p>
+         * <p>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</p>
          * 
          * <strong>example:</strong>
          * <p>/opt/example-agent/package.json</p>
@@ -943,7 +943,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRecognitionEvidenceStateManagement extends TeaModel {
         /**
-         * <p>The collected declaration text related to the recognition basis. This is currently used mainly for agent_declaration, and other recognition evidence may not return content. This should not be interpreted as an actual execution log.</p>
+         * <p>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</p>
          * 
          * <strong>example:</strong>
          * <p>An AI agent that plans tasks and uses configured tools.</p>
@@ -952,7 +952,7 @@ public class TypedAIAsset extends TeaModel {
         public String content;
 
         /**
-         * <p>The local file or configuration path where the recognition evidence is located. This is used to display and locate static clues, and is not a server-side downloadable URL.</p>
+         * <p>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</p>
          * 
          * <strong>example:</strong>
          * <p>/opt/example-agent/package.json</p>
@@ -985,7 +985,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRecognitionEvidenceToolCall extends TeaModel {
         /**
-         * <p>The collected declaration text related to the recognition basis. This is currently used mainly for agent_declaration, and other recognition evidence may not return content. This should not be interpreted as an actual execution log.</p>
+         * <p>The collected declaration text related to the identification evidence, currently used mainly for agent_declaration. Other identification evidence may not return content. This should not be interpreted as an actual execution log.</p>
          * 
          * <strong>example:</strong>
          * <p>An AI agent that plans tasks and uses configured tools.</p>
@@ -994,7 +994,7 @@ public class TypedAIAsset extends TeaModel {
         public String content;
 
         /**
-         * <p>The local file or configuration path where the recognition evidence is located. This is used to display and locate static clues, and is not a server-side downloadable URL.</p>
+         * <p>The local file or configuration location where the identification evidence is found. This is used to display and locate static clues, and is not a server-downloadable address.</p>
          * 
          * <strong>example:</strong>
          * <p>/opt/example-agent/package.json</p>
@@ -1063,7 +1063,7 @@ public class TypedAIAsset extends TeaModel {
         public java.util.List<TypedAIAssetRecognitionEvidenceStateManagement> stateManagement;
 
         /**
-         * <p>The array of static evidence related to tool declarations or code to invoke tools. This does not indicate that the tools were actually executed.</p>
+         * <p>The array of static evidence related to tool declarations or code to invoke tools. This does not indicate that the tool was actually executed.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;source_path&quot;:&quot;/opt/example-agent/tools.py&quot;}]</p>
@@ -1120,7 +1120,7 @@ public class TypedAIAsset extends TeaModel {
 
     public static class TypedAIAssetRiskInfo extends TeaModel {
         /**
-         * <p>The number of high-risk items in the currently saved detection results. This is interpreted as an actual count only when detection results are available.</p>
+         * <p>The number of high-risk items in the current saved detection results. This is interpreted as an actual count only when detection results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1129,7 +1129,7 @@ public class TypedAIAsset extends TeaModel {
         public Long highRiskCnt;
 
         /**
-         * <p>The number of low-risk items in the currently saved detection results. A value of zero indicates no low-risk items in the results but does not indicate overall security.</p>
+         * <p>The number of low-risk items in the current saved detection results. A value of zero indicates no low-risk items in the results, but does not indicate overall security.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1138,7 +1138,7 @@ public class TypedAIAsset extends TeaModel {
         public Long lowRiskCnt;
 
         /**
-         * <p>The number of medium-risk items in the currently saved detection results. A value of zero indicates no medium-risk items in the results but does not indicate the absence of other risks.</p>
+         * <p>The number of medium-risk items in the current saved detection results. A value of zero indicates no medium-risk items in the results, but does not indicate the absence of other risks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
