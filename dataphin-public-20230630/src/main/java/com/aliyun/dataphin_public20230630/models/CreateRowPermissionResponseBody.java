@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRowPermissionResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is successful.</p>
+     * <p>The error code. A value of OK indicates that the request is normal.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -17,7 +17,7 @@ public class CreateRowPermissionResponseBody extends TeaModel {
      * <p>The creation result.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>482706153</p>
      */
     @NameInMap("Data")
     public Long data;

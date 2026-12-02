@@ -70,7 +70,7 @@ public class CreatePipelineNodeRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The full path of the parent directory of the file. If this parameter is left empty, the root directory \&quot;/\&quot; is used.</p>
+         * <p>The full path of the parent directory of the file. If this parameter is left empty, the root directory &quot;/&quot; is used.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

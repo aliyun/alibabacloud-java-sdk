@@ -7,9 +7,6 @@ public class ListAuthorizedDataServiceApiDetailsRequest extends TeaModel {
     /**
      * <p>The query request.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>30001011</p>
      */
     @NameInMap("ListQuery")
     public ListAuthorizedDataServiceApiDetailsRequestListQuery listQuery;
@@ -66,7 +63,7 @@ public class ListAuthorizedDataServiceApiDetailsRequest extends TeaModel {
         /**
          * <p>The application key.</p>
          * <blockquote>
-         * <p>Notice: Deprecated. Use AppKeyStr.</notice></p>
+         * <p>Notice: Deprecated. Use AppKeyStr instead.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

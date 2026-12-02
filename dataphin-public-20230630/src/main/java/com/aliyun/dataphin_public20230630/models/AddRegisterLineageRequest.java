@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddRegisterLineageRequest extends TeaModel {
     /**
-     * <p>The command to register data lineage.</p>
+     * <p>The command for registering lineage.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AddRegisterLineageCommand")
@@ -22,7 +22,7 @@ public class AddRegisterLineageRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator ID.</p>
+     * <p>The operator user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,7 +61,7 @@ public class AddRegisterLineageRequest extends TeaModel {
 
     public static class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource extends TeaModel {
         /**
-         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>dataphin</p>
@@ -80,6 +80,9 @@ public class AddRegisterLineageRequest extends TeaModel {
 
         /**
          * <p>The extended properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         @NameInMap("ExtProperties")
         public java.util.Map<String, ?> extProperties;
@@ -94,7 +97,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String guid;
 
         /**
-         * <p>The asset type. Specify this parameter based on the actual scenario.</p>
+         * <p>The asset type. Specify this parameter based on the actual situation.</p>
          * 
          * <strong>example:</strong>
          * <p>COLUMN</p>
@@ -112,7 +115,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.</p>
+         * <p>The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>odps.300000001.project1.table1</p>
@@ -121,7 +124,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String parentGuid;
 
         /**
-         * <p>The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.</p>
+         * <p>The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.</p>
          * 
          * <strong>example:</strong>
          * <p>BY_GUID, BY_PROPERTY</p>
@@ -130,7 +133,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String referenceType;
 
         /**
-         * <p>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>project1, bizUnit1</p>
@@ -219,7 +222,7 @@ public class AddRegisterLineageRequest extends TeaModel {
 
     public static class AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget extends TeaModel {
         /**
-         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>dataphin</p>
@@ -238,6 +241,9 @@ public class AddRegisterLineageRequest extends TeaModel {
 
         /**
          * <p>The extended properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         @NameInMap("ExtProperties")
         public java.util.Map<String, ?> extProperties;
@@ -252,7 +258,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String guid;
 
         /**
-         * <p>The asset type. Specify this parameter based on the actual scenario.</p>
+         * <p>The asset type. Specify this parameter based on the actual situation.</p>
          * 
          * <strong>example:</strong>
          * <p>COLUMN</p>
@@ -270,7 +276,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.</p>
+         * <p>The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>odps.300000001.project1.table1</p>
@@ -279,7 +285,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String parentGuid;
 
         /**
-         * <p>The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.</p>
+         * <p>The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.</p>
          * 
          * <strong>example:</strong>
          * <p>BY_GUID, BY_PROPERTY</p>
@@ -288,7 +294,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String referenceType;
 
         /**
-         * <p>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>project1, bizUnit1</p>
@@ -429,7 +435,7 @@ public class AddRegisterLineageRequest extends TeaModel {
 
     public static class AddRegisterLineageRequestAddRegisterLineageCommandSource extends TeaModel {
         /**
-         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>dataphin</p>
@@ -448,6 +454,9 @@ public class AddRegisterLineageRequest extends TeaModel {
 
         /**
          * <p>The extended properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         @NameInMap("ExtProperties")
         public java.util.Map<String, ?> extProperties;
@@ -471,7 +480,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String metadataSubType;
 
         /**
-         * <p>The Asset Type. Specify this parameter as needed.</p>
+         * <p>The Asset Type. Specify this parameter based on actual conditions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -500,7 +509,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String referenceType;
 
         /**
-         * <p>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>project1, bizUnit1</p>
@@ -589,7 +598,7 @@ public class AddRegisterLineageRequest extends TeaModel {
 
     public static class AddRegisterLineageRequestAddRegisterLineageCommandTarget extends TeaModel {
         /**
-         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>dataphin</p>
@@ -608,6 +617,9 @@ public class AddRegisterLineageRequest extends TeaModel {
 
         /**
          * <p>The extended properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         @NameInMap("ExtProperties")
         public java.util.Map<String, ?> extProperties;
@@ -631,7 +643,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String metadataSubType;
 
         /**
-         * <p>The Asset Type. Specify this parameter as needed.</p>
+         * <p>The Asset Type. Specify this parameter based on actual conditions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -660,7 +672,7 @@ public class AddRegisterLineageRequest extends TeaModel {
         public String referenceType;
 
         /**
-         * <p>The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
+         * <p>The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.</p>
          * 
          * <strong>example:</strong>
          * <p>project1, bizUnit1</p>
@@ -749,19 +761,22 @@ public class AddRegisterLineageRequest extends TeaModel {
 
     public static class AddRegisterLineageRequestAddRegisterLineageCommand extends TeaModel {
         /**
-         * <p>Specifies whether to check the existence of the asset itself. Default value: false.</p>
+         * <p>Specifies whether to verify the existence of the asset. By default, the existence is not verified.</p>
          */
         @NameInMap("CheckAssetExist")
         public Boolean checkAssetExist;
 
         /**
-         * <p>The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.</p>
+         * <p>The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.</p>
          */
         @NameInMap("DetailedLineages")
         public java.util.List<AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineages> detailedLineages;
 
         /**
          * <p>The lineage relationship properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;:&quot;value&quot;}</p>
          */
         @NameInMap("RelationProperties")
         public java.util.Map<String, ?> relationProperties;

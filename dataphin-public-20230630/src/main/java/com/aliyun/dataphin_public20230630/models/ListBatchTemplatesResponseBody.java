@@ -387,7 +387,7 @@ public class ListBatchTemplatesResponseBody extends TeaModel {
          * 
          * <strong>example:</strong>
          * <p>#!/bin/bash
-         * echo \&quot;hello world\&quot;</p>
+         * echo &quot;hello world&quot;</p>
          */
         @NameInMap("Content")
         public String content;

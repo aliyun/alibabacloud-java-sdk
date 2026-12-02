@@ -82,7 +82,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The default value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>default</p>
          */
         @NameInMap("DefaultValue")
         public String defaultValue;
@@ -91,7 +91,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>test value</p>
          */
         @NameInMap("Descr")
         public String descr;
@@ -104,6 +104,9 @@ public class UpdateDatasetRequest extends TeaModel {
 
         /**
          * <p>Specifies whether the parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("Must")
         public Boolean must;
@@ -112,7 +115,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The name of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>test</p>
          */
         @NameInMap("ParamName")
         public String paramName;
@@ -121,16 +124,16 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The type of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>int</p>
+         * <p>STRING</p>
          */
         @NameInMap("ParamType")
         public String paramType;
 
         /**
-         * <p>The example value.</p>
+         * <p>The sample value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>test</p>
          */
         @NameInMap("Sample")
         public String sample;
@@ -203,13 +206,16 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>test value</p>
          */
         @NameInMap("Descr")
         public String descr;
 
         /**
          * <p>Specifies whether the parameter is a URL parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("IsUrl")
         public Boolean isUrl;
@@ -218,7 +224,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The name of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>test</p>
          */
         @NameInMap("ParamName")
         public String paramName;
@@ -227,16 +233,16 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The type of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>int</p>
+         * <p>STRING</p>
          */
         @NameInMap("ParamType")
         public String paramType;
 
         /**
-         * <p>The example value.</p>
+         * <p>The sample value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>test</p>
          */
         @NameInMap("Sample")
         public String sample;
@@ -299,7 +305,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public Integer execTimeout;
 
         /**
-         * <p>The execution mode. Valid values: 1: synchronous, 2: asynchronous.</p>
+         * <p>The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -311,7 +317,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The data service API group.</p>
          * 
          * <strong>example:</strong>
-         * <p>1011</p>
+         * <p>216</p>
          */
         @NameInMap("OsApiGroup")
         public Integer osApiGroup;
@@ -320,7 +326,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The data service project.</p>
          * 
          * <strong>example:</strong>
-         * <p>1012</p>
+         * <p>61</p>
          */
         @NameInMap("OsProject")
         public Integer osProject;
@@ -338,7 +344,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The request method. Valid values: 1: GET, 2: LIST.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>2</p>
          */
         @NameInMap("RequestMethod")
         public Integer requestMethod;
@@ -545,7 +551,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance:mongodb</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -564,7 +570,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
          * 
          * <strong>example:</strong>
-         * <p>{M:30, efConstruction:360}</p>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
@@ -647,7 +653,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String comment;
 
         /**
-         * <p><strong>The subtype of the array element. This parameter is valid only when the column type is ARRAY.</strong></p>
+         * <p><strong>The array element subtype. This parameter is valid only when the type is ARRAY.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>INT64</p>
@@ -656,7 +662,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String elementType;
 
         /**
-         * <p>The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.</p>
+         * <p>The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.</p>
          * 
          * <strong>example:</strong>
          * <p>250</p>
@@ -781,7 +787,7 @@ public class UpdateDatasetRequest extends TeaModel {
 
     public static class UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchema extends TeaModel {
         /**
-         * <p>The list of columns.</p>
+         * <p>The column list.</p>
          */
         @NameInMap("Columns")
         public java.util.List<UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchemaColumns> columns;
@@ -831,7 +837,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String devSchema;
 
         /**
-         * <p>Specifies whether to store the metadata in a new table or an existing table.</p>
+         * <p>The metadata storage mode.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -952,7 +958,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -971,7 +977,7 @@ public class UpdateDatasetRequest extends TeaModel {
          * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
          * 
          * <strong>example:</strong>
-         * <p>{M:30, efConstruction:360}</p>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
@@ -1054,7 +1060,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String comment;
 
         /**
-         * <p><strong>The subtype of the array element. This parameter is valid only when the column type is ARRAY.</strong></p>
+         * <p><strong>The array element subtype. This parameter is valid only when the type is ARRAY.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>INT64</p>
@@ -1110,7 +1116,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public Boolean url;
 
         /**
-         * <p>The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.</p>
+         * <p>The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.</p>
          */
         @NameInMap("VectorIndexConfig")
         public UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig vectorIndexConfig;
@@ -1188,7 +1194,7 @@ public class UpdateDatasetRequest extends TeaModel {
 
     public static class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchema extends TeaModel {
         /**
-         * <p><strong>The list of columns.</strong></p>
+         * <p><strong>The column list.</strong></p>
          */
         @NameInMap("Columns")
         public java.util.List<UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumns> columns;
@@ -1210,7 +1216,7 @@ public class UpdateDatasetRequest extends TeaModel {
 
     public static class UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig extends TeaModel {
         /**
-         * <p>The data source type of the metadata table. Only KAFKA is supported in the current version.</p>
+         * <p>The data source type of the meta table. Only KAFKA is supported in the current phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1220,17 +1226,17 @@ public class UpdateDatasetRequest extends TeaModel {
         public String datasourceType;
 
         /**
-         * <p>The name of the metadata table.</p>
+         * <p>The meta table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test metadata table</p>
+         * <p>Test meta table</p>
          */
         @NameInMap("MetaTableName")
         public String metaTableName;
 
         /**
-         * <p>The ID of the project to which the metadata table belongs. Cross-project access is supported.</p>
+         * <p>The ID of the project to which the meta table belongs. Cross-project access is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1298,7 +1304,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig metadataStorageConfig;
 
         /**
-         * <p>The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
+         * <p>The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.</p>
          */
         @NameInMap("RealtimeMetaTableConfig")
         public UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig realtimeMetaTableConfig;
@@ -1359,7 +1365,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public UpdateDatasetRequestUpdateCommandApiInfo apiInfo;
 
         /**
-         * <p>The <strong>content type</strong>.</p>
+         * <p>The content type.</p>
          * 
          * <strong>example:</strong>
          * <p>GENERAL</p>
@@ -1377,7 +1383,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String dataCellId;
 
         /**
-         * <p>The <strong>description</strong>.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>Test dataset</p>
@@ -1386,7 +1392,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The file ID, which is the file ID used during creation.</p>
+         * <p>The file ID used during creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1406,7 +1412,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public Long id;
 
         /**
-         * <p>The <strong>metastore type</strong>.</p>
+         * <p>The metastore type.</p>
          * 
          * <strong>example:</strong>
          * <p>POSTGRESQL</p>
@@ -1433,7 +1439,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String owner;
 
         /**
-         * <p><strong>Dataset Scenarios:</strong> <code>OFFLINE</code> (offline, default) / <code>REALTIME</code> (real-time).</p>
+         * <p>The dataset scenarios. Valid values: <code>OFFLINE</code> (offline, default) and <code>REALTIME</code> (real-time).</p>
          * 
          * <strong>example:</strong>
          * <p>OFFLINE</p>
@@ -1442,7 +1448,7 @@ public class UpdateDatasetRequest extends TeaModel {
         public String scenario;
 
         /**
-         * <p>The <strong>storage type</strong>.</p>
+         * <p>The storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>

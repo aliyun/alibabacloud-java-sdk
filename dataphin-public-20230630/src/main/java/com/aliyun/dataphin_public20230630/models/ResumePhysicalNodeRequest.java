@@ -7,8 +7,8 @@ public class ResumePhysicalNodeRequest extends TeaModel {
     /**
      * <p>The environment identifier. Valid values:</p>
      * <ul>
-     * <li>DEV: development environment </li>
-     * <li>PROD: production environment. This is the default value.</li>
+     * <li>DEV: Development environment. </li>
+     * <li>PROD: Production environment. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class ResumePhysicalNodeRequest extends TeaModel {
     public String opUserId;
 
     /**
-     * <p>The request to resume scheduling.</p>
+     * <p>The resume scheduling request.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ResumeCommand")

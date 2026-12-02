@@ -549,7 +549,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public Integer execTimeout;
 
         /**
-         * <p>The execution mode: 1-synchronous, 2-asynchronous.</p>
+         * <p>The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -597,7 +597,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String osProjectName;
 
         /**
-         * <p>The protocol type: 1. HTTPS, 2. HTTP, 3. HTTP and HTTPS.</p>
+         * <p>The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -607,7 +607,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public Integer protocol;
 
         /**
-         * <p>The request method: 1-GET, 2-LIST.</p>
+         * <p>The request method. Valid values: 1: GET. 2: LIST.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -844,7 +844,7 @@ public class ListDatasetsResponseBody extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance:mongodb</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -861,6 +861,9 @@ public class ListDatasetsResponseBody extends TeaModel {
 
         /**
          * <p>The index build parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
@@ -943,7 +946,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The subtype of array elements. Valid only when type=ARRAY.</p>
+         * <p>The subtype of the array element. This parameter is valid only when the type is ARRAY.</p>
          * 
          * <strong>example:</strong>
          * <p>INT64</p>
@@ -952,7 +955,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String elementType;
 
         /**
-         * <p>The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.</p>
+         * <p>The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -971,7 +974,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Indicates whether the column is a primary key.</p>
+         * <p>Specifies whether the column is a primary key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -991,7 +994,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Indicates whether the column is a URL.</p>
+         * <p>Specifies whether the column is a URL.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1078,7 +1081,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchema extends TeaModel {
         /**
-         * <p>The column list.</p>
+         * <p>The list of columns.</p>
          */
         @NameInMap("Columns")
         public java.util.List<ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumns> columns;
@@ -1119,7 +1122,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String dataSourceName;
 
         /**
-         * <p>The development database/schema.</p>
+         * <p>The development database or schema.</p>
          * 
          * <strong>example:</strong>
          * <p>HTML content extraction/test423/</p>
@@ -1128,7 +1131,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String devSchema;
 
         /**
-         * <p>The storage destination (new table or existing table).</p>
+         * <p>The storage destination, such as a new table or an existing table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1147,7 +1150,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String metadataStorageType;
 
         /**
-         * <p>The production database/schema.</p>
+         * <p>The production database or schema.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1249,7 +1252,7 @@ public class ListDatasetsResponseBody extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -1266,6 +1269,9 @@ public class ListDatasetsResponseBody extends TeaModel {
 
         /**
          * <p>The index build parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
@@ -1339,7 +1345,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns extends TeaModel {
         /**
-         * <p><strong>Field description</strong></p>
+         * <p><strong>The field description.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Entry time</p>
@@ -1348,7 +1354,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p><strong>The subtype of array elements. Valid only when type=ARRAY.</strong></p>
+         * <p><strong>The subtype of the array element. This parameter is valid only when the type is ARRAY.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>INT64</p>
@@ -1357,7 +1363,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String elementType;
 
         /**
-         * <p><strong>The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.</strong></p>
+         * <p><strong>The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -1376,7 +1382,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Indicates whether the column is a primary key.</p>
+         * <p>Specifies whether the column is a primary key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1396,7 +1402,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Indicates whether the column is a URL.</p>
+         * <p>Specifies whether the column is a URL.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1483,7 +1489,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema extends TeaModel {
         /**
-         * <p>The column list.</p>
+         * <p>The list of columns.</p>
          */
         @NameInMap("Columns")
         public java.util.List<ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns> columns;
@@ -1505,7 +1511,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig extends TeaModel {
         /**
-         * <p>The data source type of the metatable. Only KAFKA is currently supported.</p>
+         * <p>The data source type of the metatable. Only KAFKA is supported in the current phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1525,7 +1531,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String metaTableName;
 
         /**
-         * <p>The project ID of the metatable. Cross-project access is supported.</p>
+         * <p>The ID of the project to which the metatable belongs. Cross-project access is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1535,7 +1541,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The table schema configuration. Reuses <code>MetadataStorageConfigDTO.TableSchemaDTO</code>.</p>
+         * <p>The table schema configuration. This configuration reuses <code>MetadataStorageConfigDTO.TableSchemaDTO</code>.</p>
          */
         @NameInMap("TableSchema")
         public ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema tableSchema;
@@ -1593,7 +1599,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfig metadataStorageConfig;
 
         /**
-         * <p>The real-time metatable configuration. Effective only when <code>metadataStorageType=REALTIME_META_TABLE</code>.</p>
+         * <p>The real-time metatable configuration. This configuration takes effect only when <code>metadataStorageType</code> is set to <code>REALTIME_META_TABLE</code>.</p>
          */
         @NameInMap("RealtimeMetaTableConfig")
         public ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig realtimeMetaTableConfig;
@@ -1648,7 +1654,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyPageResultResultDataVersionList extends TeaModel {
         /**
-         * <p>The API information for the online dataset.</p>
+         * <p>The API information of the online dataset.</p>
          */
         @NameInMap("ApiInfo")
         public ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo apiInfo;
@@ -1813,7 +1819,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The subject area ID.</p>
+         * <p>The data domain ID.</p>
          * 
          * <strong>example:</strong>
          * <p>74280</p>
@@ -1822,10 +1828,10 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String dataCellId;
 
         /**
-         * <p><strong>The subject area name.</strong></p>
+         * <p><strong>The data domain name.</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>Offline data subject area</p>
+         * <p>Offline data domain</p>
          */
         @NameInMap("DataCellName")
         public String dataCellName;
@@ -1894,7 +1900,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String lockOwner;
 
         /**
-         * <p>The name of the development owner (Displayed Fields on the interface).</p>
+         * <p>The name of the development owner (Displayed Fields in the interface).</p>
          * 
          * <strong>example:</strong>
          * <p>Zhang San</p>
@@ -1945,7 +1951,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
+         * <p>The dataset scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
          * 
          * <strong>example:</strong>
          * <p>OFFLINE</p>
@@ -2188,7 +2194,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The objects.</p>
+         * <p>The object.</p>
          */
         @NameInMap("ResultData")
         public java.util.List<ListDatasetsResponseBodyPageResultResultData> resultData;

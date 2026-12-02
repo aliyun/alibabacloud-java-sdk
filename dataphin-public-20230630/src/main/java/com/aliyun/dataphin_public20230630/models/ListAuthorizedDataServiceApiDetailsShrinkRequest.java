@@ -7,9 +7,6 @@ public class ListAuthorizedDataServiceApiDetailsShrinkRequest extends TeaModel {
     /**
      * <p>The query request.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>30001011</p>
      */
     @NameInMap("ListQuery")
     public String listQueryShrink;

@@ -61,7 +61,7 @@ public class CreateRowPermissionRequest extends TeaModel {
 
     public static class CreateRowPermissionRequestCreateRowPermissionCommandMappingColumns extends TeaModel {
         /**
-         * <p>The description of the mapping column.</p>
+         * <p>The description of the mapped column.</p>
          * 
          * <strong>example:</strong>
          * <p>Control the business ID field</p>
@@ -70,7 +70,7 @@ public class CreateRowPermissionRequest extends TeaModel {
         public String columnDesc;
 
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class CreateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The type of the mapping column.</p>
+         * <p>The type of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class CreateRowPermissionRequest extends TeaModel {
 
     public static class CreateRowPermissionRequestCreateRowPermissionCommandRulesExpressions extends TeaModel {
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class CreateRowPermissionRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The operation values of the expression.</p>
+         * <p>The operand values of the expression.</p>
          */
         @NameInMap("Values")
         public java.util.List<String> values;
@@ -251,9 +251,6 @@ public class CreateRowPermissionRequest extends TeaModel {
         /**
          * <p>The accounts bound to the rule.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PERSONAL</p>
          */
         @NameInMap("Accounts")
         public java.util.List<CreateRowPermissionRequestCreateRowPermissionCommandRulesUserMappingListAccounts> accounts;
@@ -290,10 +287,10 @@ public class CreateRowPermissionRequest extends TeaModel {
         public java.util.List<CreateRowPermissionRequestCreateRowPermissionCommandRulesExpressions> expressions;
 
         /**
-         * <p>Specifies whether to delete the rule.</p>
+         * <p>Specifies whether the rule is deleted.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>true</p>
          */
         @NameInMap("IsDelete")
         public Boolean isDelete;
@@ -390,7 +387,7 @@ public class CreateRowPermissionRequest extends TeaModel {
 
     public static class CreateRowPermissionRequestCreateRowPermissionCommandTables extends TeaModel {
         /**
-         * <p>The table column.</p>
+         * <p>The column of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -400,7 +397,7 @@ public class CreateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -452,7 +449,7 @@ public class CreateRowPermissionRequest extends TeaModel {
 
     public static class CreateRowPermissionRequestCreateRowPermissionCommand extends TeaModel {
         /**
-         * <p>The mapping columns.</p>
+         * <p>The mapped columns.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("MappingColumns")

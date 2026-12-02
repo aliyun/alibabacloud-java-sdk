@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResumePhysicalNodeResponseBody extends TeaModel {
     /**
-     * <p>The error code. A value of OK indicates that the request is normal.</p>
+     * <p>The error code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class ResumePhysicalNodeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code returned by the backend.</p>
+     * <p>The HTTP status code of the backend response.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -113,7 +113,7 @@ public class ResumePhysicalNodeResponseBody extends TeaModel {
          * <p>The error message returned when the operation fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Failed to resume node scheduling</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;

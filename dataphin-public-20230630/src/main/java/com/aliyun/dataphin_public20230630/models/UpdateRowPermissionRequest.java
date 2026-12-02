@@ -15,7 +15,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator user ID.</p>
+     * <p>The ID of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,7 +61,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns extends TeaModel {
         /**
-         * <p>The mapping column description.</p>
+         * <p>The description of the mapping column.</p>
          * 
          * <strong>example:</strong>
          * <p>Business ID</p>
@@ -70,7 +70,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnDesc;
 
         /**
-         * <p>The mapping column name.</p>
+         * <p>The name of the mapping column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The mapping column type.</p>
+         * <p>The type of the mapping column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions extends TeaModel {
         /**
-         * <p>The mapping column name.</p>
+         * <p>The name of the mapping column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The expression operand value.</p>
+         * <p>The operand values of the expression.</p>
          */
         @NameInMap("Values")
         public java.util.List<String> values;
@@ -280,7 +280,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandRules extends TeaModel {
         /**
-         * <p>The rule expression.</p>
+         * <p>The rule expressions.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Expressions")
@@ -290,7 +290,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
          * <p>Specifies whether to delete the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>true</p>
          */
         @NameInMap("IsDelete")
         public Boolean isDelete;
@@ -397,7 +397,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The mapping column name.</p>
+         * <p>The name of the mapping column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -407,7 +407,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String mappingColumnName;
 
         /**
-         * <p>The table GUID.</p>
+         * <p>The GUID of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

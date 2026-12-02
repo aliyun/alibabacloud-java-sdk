@@ -9,7 +9,7 @@ public class DeleteDataServiceAppRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>-535093682933</p>
+     * <p>12345</p>
      */
     @NameInMap("AppId")
     public Integer appId;

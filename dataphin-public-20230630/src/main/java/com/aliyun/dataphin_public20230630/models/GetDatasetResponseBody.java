@@ -155,7 +155,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The date format.</p>
          * 
          * <strong>example:</strong>
-         * <p>yyyyMMdd</p>
+         * <p>yyyy-mm-dd</p>
          */
         @NameInMap("DateFormat")
         public String dateFormat;
@@ -164,22 +164,25 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The default value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>text</p>
          */
         @NameInMap("DefaultValue")
         public String defaultValue;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the dataset.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>test value</p>
          */
         @NameInMap("Descr")
         public String descr;
 
         /**
          * <p>Specifies whether the parameter is a URL parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("IsUrl")
         public Boolean isUrl;
@@ -188,13 +191,16 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The mapping column.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>mapping-col</p>
          */
         @NameInMap("MappingColumn")
         public String mappingColumn;
 
         /**
          * <p>Specifies whether the parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("Must")
         public Boolean must;
@@ -203,13 +209,16 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The operator.</p>
          * 
          * <strong>example:</strong>
-         * <p>=</p>
+         * <p>equal</p>
          */
         @NameInMap("Operator")
         public String operator;
 
         /**
          * <p>Specifies whether the parameter is optional.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("Optional")
         public Boolean optional;
@@ -227,7 +236,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The parameter name.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>text</p>
          */
         @NameInMap("ParamName")
         public String paramName;
@@ -236,7 +245,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The parameter type.</p>
          * 
          * <strong>example:</strong>
-         * <p>int</p>
+         * <p>STRING</p>
          */
         @NameInMap("ParamType")
         public String paramType;
@@ -245,7 +254,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The sample value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>text</p>
          */
         @NameInMap("Sample")
         public String sample;
@@ -375,22 +384,25 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The date format.</p>
          * 
          * <strong>example:</strong>
-         * <p>yyyyMMdd</p>
+         * <p>yyyy-mm-dd</p>
          */
         @NameInMap("DateFormat")
         public String dateFormat;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the dataset.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>test value</p>
          */
         @NameInMap("Descr")
         public String descr;
 
         /**
          * <p>Specifies whether the parameter is a URL parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("IsUrl")
         public Boolean isUrl;
@@ -399,7 +411,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The mapping column.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>map-col</p>
          */
         @NameInMap("MappingColumn")
         public String mappingColumn;
@@ -408,7 +420,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The original column name.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>original-col</p>
          */
         @NameInMap("OriginalColumn")
         public String originalColumn;
@@ -417,7 +429,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The parameter name.</p>
          * 
          * <strong>example:</strong>
-         * <p>col01</p>
+         * <p>text</p>
          */
         @NameInMap("ParamName")
         public String paramName;
@@ -426,7 +438,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The parameter type.</p>
          * 
          * <strong>example:</strong>
-         * <p>int</p>
+         * <p>string</p>
          */
         @NameInMap("ParamType")
         public String paramType;
@@ -435,7 +447,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The sample value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>text</p>
          */
         @NameInMap("Sample")
         public String sample;
@@ -533,7 +545,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The business ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>1011</p>
+         * <p>17234352</p>
          */
         @NameInMap("ApiNo")
         public Long apiNo;
@@ -549,7 +561,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public Integer execTimeout;
 
         /**
-         * <p>The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.</p>
+         * <p>The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -563,7 +575,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1011</p>
+         * <p>216</p>
          */
         @NameInMap("OsApiGroup")
         public Integer osApiGroup;
@@ -572,7 +584,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The name of the data service API group.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>default-group</p>
          */
         @NameInMap("OsApiGroupName")
         public String osApiGroupName;
@@ -582,7 +594,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>1060</p>
+         * <p>67</p>
          */
         @NameInMap("OsProject")
         public Integer osProject;
@@ -591,13 +603,13 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The name of the data service project.</p>
          * 
          * <strong>example:</strong>
-         * <p>1012</p>
+         * <p>wm-project</p>
          */
         @NameInMap("OsProjectName")
         public String osProjectName;
 
         /**
-         * <p>The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.</p>
+         * <p>The protocol type. Valid values: 1: HTTPS, 2: HTTP, 3: HTTP and HTTPS.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -607,7 +619,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public Integer protocol;
 
         /**
-         * <p>The request method. Valid values: 1: GET. 2: LIST.</p>
+         * <p>The request method. Valid values: 1: GET, 2: LIST.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -617,14 +629,14 @@ public class GetDatasetResponseBody extends TeaModel {
         public Integer requestMethod;
 
         /**
-         * <p>The list of request parameters.</p>
+         * <p>The request parameter list.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("RequestParamList")
         public java.util.List<GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList> requestParamList;
 
         /**
-         * <p>The list of response parameters.</p>
+         * <p>The response parameter list.</p>
          */
         @NameInMap("ResponseParamList")
         public java.util.List<GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList> responseParamList;
@@ -840,11 +852,11 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumnsVectorIndexConfig extends TeaModel {
         /**
-         * <p>The vector dimension.</p>
+         * <p>The embedding dimension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance:mongodb</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -860,16 +872,16 @@ public class GetDatasetResponseBody extends TeaModel {
         public String embeddingModel;
 
         /**
-         * <p>The index build parameters. Specify different parameters based on the index type. For example, HNSW requires {M:30, efConstruction:360}, and IVF_FLAT requires {nlist:128}.</p>
+         * <p>The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.</p>
          * 
          * <strong>example:</strong>
-         * <p>{M:30, efConstruction:360}</p>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
 
         /**
-         * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all types.</p>
+         * <p>The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -946,7 +958,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The subtype of the array element. Valid only when the type is ARRAY.</p>
+         * <p>The subtype of the array element. This parameter is valid only when the type is ARRAY.</p>
          * 
          * <strong>example:</strong>
          * <p>INT64</p>
@@ -955,7 +967,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public String elementType;
 
         /**
-         * <p>The maximum capacity of the array. Valid only when the type is ARRAY. Default value: 4096.</p>
+         * <p>The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.</p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -1131,7 +1143,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public String devSchema;
 
         /**
-         * <p>The storage destination (new table or existing table).</p>
+         * <p>The storage destination, which can be a new table or an existing table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1248,11 +1260,11 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig extends TeaModel {
         /**
-         * <p>The vector dimension.</p>
+         * <p>The embedding dimension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance</p>
+         * <p>0</p>
          */
         @NameInMap("Dimension")
         public Long dimension;
@@ -1268,7 +1280,10 @@ public class GetDatasetResponseBody extends TeaModel {
         public String embeddingModel;
 
         /**
-         * <p>The index construction parameters.</p>
+         * <p>The index building parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
          */
         @NameInMap("IndexParams")
         public java.util.Map<String, ?> indexParams;
@@ -1508,7 +1523,7 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static class GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig extends TeaModel {
         /**
-         * <p>The data source type of the metadata table. Only KAFKA is available in the current phase.</p>
+         * <p>The data source type of the meta table. Only KAFKA is supported in the current phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1518,17 +1533,17 @@ public class GetDatasetResponseBody extends TeaModel {
         public String datasourceType;
 
         /**
-         * <p>The metadata table name.</p>
+         * <p>The meta table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test metadata table</p>
+         * <p>Test meta table</p>
          */
         @NameInMap("MetaTableName")
         public String metaTableName;
 
         /**
-         * <p>The ID of the project to which the metadata table belongs. Cross-project access is supported.</p>
+         * <p>The ID of the project to which the meta table belongs. Cross-project access is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1538,7 +1553,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The table schema configuration. Reuses MetadataStorageConfigDTO.TableSchemaDTO.</p>
+         * <p>The table schema configuration. This configuration reuses MetadataStorageConfigDTO.TableSchemaDTO.</p>
          */
         @NameInMap("TableSchema")
         public GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema tableSchema;
@@ -1596,7 +1611,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfig metadataStorageConfig;
 
         /**
-         * <p>The real-time metadata table configuration. Valid only when metadataStorageType is REALTIME_META_TABLE.</p>
+         * <p>The real-time meta table configuration. This configuration takes effect only when the metadataStorageType is REALTIME_META_TABLE.</p>
          */
         @NameInMap("RealtimeMetaTableConfig")
         public GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig realtimeMetaTableConfig;
@@ -1651,7 +1666,7 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static class GetDatasetResponseBodyDatasetDTOVersionList extends TeaModel {
         /**
-         * <p>The API information of the online dataset.</p>
+         * <p>The API information for the online dataset.</p>
          */
         @NameInMap("ApiInfo")
         public GetDatasetResponseBodyDatasetDTOVersionListApiInfo apiInfo;
@@ -1660,7 +1675,7 @@ public class GetDatasetResponseBody extends TeaModel {
          * <p>The ID of the creator.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>300001391</p>
          */
         @NameInMap("Creator")
         public String creator;
@@ -1816,7 +1831,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The subject area ID.</p>
+         * <p>The data domain ID.</p>
          * 
          * <strong>example:</strong>
          * <p>78201</p>
@@ -1825,16 +1840,16 @@ public class GetDatasetResponseBody extends TeaModel {
         public String dataCellId;
 
         /**
-         * <p>The subject area name.</p>
+         * <p>The data domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Offline data subject area</p>
+         * <p>Offline data domain</p>
          */
         @NameInMap("DataCellName")
         public String dataCellName;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>Test dataset</p>
@@ -1948,7 +1963,7 @@ public class GetDatasetResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The scenarios of the dataset. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
+         * <p>The scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).</p>
          * 
          * <strong>example:</strong>
          * <p>OFFLINE</p>

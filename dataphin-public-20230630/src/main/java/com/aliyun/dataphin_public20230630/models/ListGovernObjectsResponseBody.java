@@ -23,7 +23,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The backend response exception details.</p>
+     * <p>The details of the backend response exception.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
@@ -119,7 +119,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The user ID.</p>
+         * <p>The ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -152,7 +152,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
 
     public static class ListGovernObjectsResponseBodyPageResultDataProblem extends TeaModel {
         /**
-         * <p>The object ID.</p>
+         * <p>The ID of the object.</p>
          * 
          * <strong>example:</strong>
          * <p>9223058119411358258</p>
@@ -170,7 +170,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String parentObjectId;
 
         /**
-         * <p>The contact email for governance issues.</p>
+         * <p>The contact email for the governance issue.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:126983612986391@gamail.com">126983612986391@gamail.com</a></p>
@@ -179,7 +179,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemContactMail;
 
         /**
-         * <p>Other contact information for the governance problem.</p>
+         * <p>The other contact information for the governance issue.</p>
          * 
          * <strong>example:</strong>
          * <p>Li Si</p>
@@ -188,7 +188,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemContactOther;
 
         /**
-         * <p>The contact phone number for the governance problem.</p>
+         * <p>The contact phone number for the governance issue.</p>
          * 
          * <strong>example:</strong>
          * <p>16278902467</p>
@@ -197,16 +197,16 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemContactPhone;
 
         /**
-         * <p>The description of the governance problem.</p>
+         * <p>The description of the governance issue.</p>
          * 
          * <strong>example:</strong>
-         * <p>Governance problem description</p>
+         * <p>Governance issue description</p>
          */
         @NameInMap("ProblemDesc")
         public String problemDesc;
 
         /**
-         * <p>The submission method of the problem.</p>
+         * <p>The method used to submit the issue.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM</p>
@@ -215,7 +215,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemSubmitType;
 
         /**
-         * <p>The user who submitted the problem.</p>
+         * <p>The user who submitted the issue.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -224,7 +224,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemSubmitter;
 
         /**
-         * <p>The username of the user who submitted the problem.</p>
+         * <p>The username of the user who submitted the issue.</p>
          * 
          * <strong>example:</strong>
          * <p>Zhang San</p>
@@ -233,7 +233,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String problemSubmitterUserName;
 
         /**
-         * <p>The type of the governance problem.</p>
+         * <p>The type of the governance issue.</p>
          */
         @NameInMap("ProblemTypes")
         public java.util.List<String> problemTypes;
@@ -327,10 +327,10 @@ public class ListGovernObjectsResponseBody extends TeaModel {
 
     public static class ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge extends TeaModel {
         /**
-         * <p>The cause of the problem.</p>
+         * <p>The cause of the issue.</p>
          * 
          * <strong>example:</strong>
-         * <p>Host exception, lossy instance migration</p>
+         * <p>Host exception, instance migrated with data loss</p>
          */
         @NameInMap("Cause")
         public String cause;
@@ -339,13 +339,13 @@ public class ListGovernObjectsResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Canary release list for the scheduled startup and shutdown business domain of stores\n</p>
+         * <p>Store scheduled power-on and power-off business domain grayscale list\n</p>
          */
         @NameInMap("Desc")
         public String desc;
 
         /**
-         * <p>The knowledge ID.</p>
+         * <p>The ID of the knowledge.</p>
          * 
          * <strong>example:</strong>
          * <p>-341426256859</p>
@@ -363,7 +363,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The owner name.</p>
+         * <p>The name of the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>buc_459782</p>
@@ -454,7 +454,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
 
     public static class ListGovernObjectsResponseBodyPageResultData extends TeaModel {
         /**
-         * <p>The submission time.</p>
+         * <p>The time when the report was submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-31 10:10:59</p>
@@ -463,7 +463,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String commitTime;
 
         /**
-         * <p>The governance object ID.</p>
+         * <p>The ID of the governance object.</p>
          * 
          * <strong>example:</strong>
          * <p>139487419630</p>
@@ -472,7 +472,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public Long governItemId;
 
         /**
-         * <p>The governance object ID.</p>
+         * <p>The ID of the governance object.</p>
          * 
          * <strong>example:</strong>
          * <p>-643545112181</p>
@@ -493,7 +493,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public java.util.List<ListGovernObjectsResponseBodyPageResultDataOwners> owners;
 
         /**
-         * <p>The governance problem object.</p>
+         * <p>The governance issue object.</p>
          */
         @NameInMap("Problem")
         public ListGovernObjectsResponseBodyPageResultDataProblem problem;
@@ -502,103 +502,13 @@ public class ListGovernObjectsResponseBody extends TeaModel {
          * <p>The property values.</p>
          * 
          * <strong>example:</strong>
-         * <p>{
-         *                     &quot;gmt_create&quot;: &quot;2026-08-31 06:00:22.296&quot;,
-         *                     &quot;index_compute_type&quot;: &quot;&quot;,
-         *                     &quot;table_env&quot;: &quot;PROD&quot;,
-         *                     &quot;table_datasource_id&quot;: &quot;1&quot;,
-         *                     &quot;owner_id&quot;: &quot;300006218&quot;,
-         *                     &quot;index_catalog&quot;: &quot;&quot;,
-         *                     &quot;qd_feature_owner&quot;: &quot;&quot;,
-         *                     &quot;rule_task_start_time&quot;: &quot;2026-08-31 06:00:00&quot;,
-         *                     &quot;table_id&quot;: &quot;odps.300023201.fashion_ads.api2mysql_demo&quot;,
-         *                     &quot;rule_strength&quot;: &quot;WEAK&quot;,
-         *                     &quot;table_biz_unit_name&quot;: &quot;LD_Fashion&quot;,
-         *                     &quot;table_name&quot;: &quot;fashion_ads.api2mysql_demo&quot;,
-         *                     &quot;index_type&quot;: &quot;&quot;,
-         *                     &quot;table_datasource_from&quot;: &quot;META_DATA&quot;,
-         *                     &quot;datasource_type&quot;: &quot;MaxCompute&quot;,
-         *                     &quot;datasource_scope&quot;: &quot;OFFLINE&quot;,
-         *                     &quot;template_zh_tw_name&quot;: &quot;欄位空值校正&quot;,
-         *                     &quot;problem_submit_type&quot;: &quot;SYSTEM&quot;,
-         *                     &quot;template_type&quot;: &quot;FIELD_NULL_VALUE_VALIDATE&quot;,
-         *                     &quot;index_name_cn&quot;: &quot;&quot;,
-         *                     &quot;datasource_name&quot;: &quot;Dataphin&quot;,
-         *                     &quot;id&quot;: &quot;918363&quot;,
-         *                     &quot;index_id&quot;: &quot;&quot;,
-         *                     &quot;validate_partition&quot;: &quot;ds=\&quot;20260831\&quot;&quot;,
-         *                     &quot;index_owner_id&quot;: &quot;&quot;,
-         *                     &quot;datasource_owner&quot;: &quot;300006218&quot;,
-         *                     &quot;rule_name&quot;: &quot;date_odps_test_2025-09-22 20:32:07&quot;,
-         *                     &quot;watch_type&quot;: &quot;TABLE&quot;,
-         *                     &quot;validate_status&quot;: &quot;NOT_PASS&quot;,
-         *                     &quot;qd_feature_id&quot;: &quot;&quot;,
-         *                     &quot;table_desc&quot;: &quot;api2mysql_demo&quot;,
-         *                     &quot;is_ignore&quot;: &quot;false&quot;,
-         *                     &quot;rule_desc&quot;: &quot;&quot;,
-         *                     &quot;table_partitioned&quot;: &quot;true&quot;,
-         *                     &quot;template_owner&quot;: &quot;300006218&quot;,
-         *                     &quot;index_biz_unit_id&quot;: &quot;&quot;,
-         *                     &quot;table_biz_unit_id&quot;: &quot;6865277495315392&quot;,
-         *                     &quot;index_biz_unit_name&quot;: &quot;&quot;,
-         *                     &quot;watch_env&quot;: &quot;PROD&quot;,
-         *                     &quot;problem_contact_other&quot;: &quot;&quot;,
-         *                     &quot;status&quot;: &quot;NEW&quot;,
-         *                     &quot;datasource_from&quot;: &quot;META_DATA&quot;,
-         *                     &quot;table_project_name&quot;: &quot;fashion_ads&quot;,
-         *                     &quot;tenant_id&quot;: &quot;300023201&quot;,
-         *                     &quot;datasource_env&quot;: &quot;PROD&quot;,
-         *                     &quot;template_en_name&quot;: &quot;Verify Field Null Values&quot;,
-         *                     &quot;commit_time&quot;: &quot;2026-08-31 06:00:21.135&quot;,
-         *                     &quot;gmt_modified&quot;: &quot;2026-08-31 06:00:22.296&quot;,
-         *                     &quot;qd_feature_name&quot;: &quot;&quot;,
-         *                     &quot;table_catalog&quot;: &quot;fashion_ads&quot;,
-         *                     &quot;rule_status&quot;: &quot;ENABLE&quot;,
-         *                     &quot;problem_contact_mail&quot;: &quot;&quot;,
-         *                     &quot;rule_task_status&quot;: &quot;SUCCESS&quot;,
-         *                     &quot;rule_validate_object_type&quot;: &quot;COLUMN&quot;,
-         *                     &quot;watch_status&quot;: &quot;ENABLE&quot;,
-         *                     &quot;index_guid&quot;: &quot;&quot;,
-         *                     &quot;system_template&quot;: &quot;true&quot;,
-         *                     &quot;quality_owners&quot;: &quot;300006218&quot;,
-         *                     &quot;index_name&quot;: &quot;&quot;,
-         *                     &quot;problem_contact_phone&quot;: &quot;&quot;,
-         *                     &quot;watch_task_id&quot;: &quot;8325922&quot;,
-         *                     &quot;rule_task_id&quot;: &quot;8328383&quot;,
-         *                     &quot;index_desc&quot;: &quot;&quot;,
-         *                     &quot;table_type&quot;: &quot;PHYSICAL_TABLE&quot;,
-         *                     &quot;table_project_id&quot;: &quot;6865331520706176&quot;,
-         *                     &quot;trace_id&quot;: &quot;time:4326023&quot;,
-         *                     &quot;datasource_id&quot;: &quot;1&quot;,
-         *                     &quot;qd_feature_code&quot;: &quot;&quot;,
-         *                     &quot;rule_validate_object_name&quot;: &quot;date_odps&quot;,
-         *                     &quot;problem_desc&quot;: &quot;date_odps_test_2025-09-22 20:32:07&quot;,
-         *                     &quot;table_owner&quot;: &quot;300006218&quot;,
-         *                     &quot;quality_owner_groups&quot;: &quot;&quot;,
-         *                     &quot;govern_item_id&quot;: &quot;100&quot;,
-         *                     &quot;rule_catalogs&quot;: &quot;COMPLETENESS&quot;,
-         *                     &quot;table_datasource_type&quot;: &quot;MAX_COMPUTE&quot;,
-         *                     &quot;template_zh_cn_name&quot;: &quot;字段空值校验&quot;,
-         *                     &quot;rule_task_biz_date&quot;: &quot;20260831 06:00:00&quot;,
-         *                     &quot;problem_types&quot;: &quot;[{\&quot;value\&quot;:\&quot;COMPLETENESS\&quot;}]&quot;,
-         *                     &quot;rule_id&quot;: &quot;4322944&quot;,
-         *                     &quot;problem_attachment_file_ids&quot;: &quot;null&quot;,
-         *                     &quot;watch_name&quot;: &quot;&quot;,
-         *                     &quot;template_name&quot;: &quot;&quot;,
-         *                     &quot;schedule_params&quot;: &quot;&quot;,
-         *                     &quot;is_rectify&quot;: &quot;false&quot;,
-         *                     &quot;rule_task_end_time&quot;: &quot;&quot;,
-         *                     &quot;watch_id&quot;: &quot;3841908&quot;,
-         *                     &quot;validate_result&quot;: &quot;false&quot;,
-         *                     &quot;qd_feature_guid&quot;: &quot;&quot;,
-         *                     &quot;govern_object_id&quot;: &quot;913836&quot;,
-         *                     &quot;template_id&quot;: &quot;100&quot;</p>
+         * <p>{&quot;status&quot;:&quot;NEW&quot;,&quot;govern_object_id&quot;:&quot;913836&quot;}</p>
          */
         @NameInMap("Properties")
         public java.util.Map<String, ?> properties;
 
         /**
-         * <p>The rectification ID.</p>
+         * <p>The ID of the rectification.</p>
          * 
          * <strong>example:</strong>
          * <p>-787032739353</p>
@@ -607,7 +517,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public Long rectifyId;
 
         /**
-         * <p>The rectification name.</p>
+         * <p>The name of the rectification.</p>
          * 
          * <strong>example:</strong>
          * <p>Test rectification</p>
@@ -616,7 +526,7 @@ public class ListGovernObjectsResponseBody extends TeaModel {
         public String rectifyName;
 
         /**
-         * <p>The rectification status.</p>
+         * <p>The remediation status.</p>
          * 
          * <strong>example:</strong>
          * <p>NEW</p>

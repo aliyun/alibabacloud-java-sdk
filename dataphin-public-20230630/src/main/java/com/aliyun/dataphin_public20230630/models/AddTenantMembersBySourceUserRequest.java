@@ -52,7 +52,7 @@ public class AddTenantMembersBySourceUserRequest extends TeaModel {
         public String accountName;
 
         /**
-         * <p>The DingTalk number.</p>
+         * <p>The DingTalk ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123@dingding</p>
@@ -64,7 +64,7 @@ public class AddTenantMembersBySourceUserRequest extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxTest</p>
+         * <p>xx test</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
@@ -96,6 +96,12 @@ public class AddTenantMembersBySourceUserRequest extends TeaModel {
         @NameInMap("SourceId")
         public String sourceId;
 
+        /**
+         * <p>The source type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun</p>
+         */
         @NameInMap("SourceType")
         public String sourceType;
 

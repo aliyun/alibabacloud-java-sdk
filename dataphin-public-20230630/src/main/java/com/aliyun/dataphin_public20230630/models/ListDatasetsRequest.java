@@ -21,7 +21,7 @@ public class ListDatasetsRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator user ID.</p>
+     * <p>The operator ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -111,7 +111,7 @@ public class ListDatasetsRequest extends TeaModel {
         public Integer page;
 
         /**
-         * <p>The number of items per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -157,7 +157,7 @@ public class ListDatasetsRequest extends TeaModel {
         public Long tenantId;
 
         /**
-         * <p>The dataset type. If this parameter is left empty, all types are queried.</p>
+         * <p>The dataset types. If this parameter is left empty, all types are queried.</p>
          */
         @NameInMap("TypeList")
         public java.util.List<String> typeList;

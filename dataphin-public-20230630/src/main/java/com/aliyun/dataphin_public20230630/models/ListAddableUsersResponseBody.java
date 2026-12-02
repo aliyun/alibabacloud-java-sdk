@@ -128,16 +128,16 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The display name of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Sample user</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
 
         /**
-         * <p>The display name of the user without the status.</p>
+         * <p>The display name of the user, excluding the status.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Sample user</p>
          */
         @NameInMap("DisplayNameWithoutStatus")
         public String displayNameWithoutStatus;
@@ -155,7 +155,7 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The Lark bot.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p><a href="https://example.com/webhook/feishu">https://example.com/webhook/feishu</a></p>
          */
         @NameInMap("FeiShuRobot")
         public String feiShuRobot;
@@ -170,7 +170,7 @@ public class ListAddableUsersResponseBody extends TeaModel {
         public Long gmtCreate;
 
         /**
-         * <p>The time when the user was modified.</p>
+         * <p>The modification time.</p>
          * 
          * <strong>example:</strong>
          * <p>1717343597000</p>
@@ -209,7 +209,7 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The username.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>example-user</p>
          */
         @NameInMap("Name")
         public String name;
@@ -218,13 +218,13 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The nickname of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Sample nickname</p>
          */
         @NameInMap("NickName")
         public String nickName;
 
         /**
-         * <p>The ID of the parent Alibaba Cloud account to which the user belongs.</p>
+         * <p>The ID of the primary account to which the user belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>231313</p>
@@ -236,13 +236,13 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The real name of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>John Doe</p>
          */
         @NameInMap("RealName")
         public String realName;
 
         /**
-         * <p>The ID of the user source.</p>
+         * <p>The source ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:123@xx.com">123@xx.com</a></p>
@@ -263,18 +263,16 @@ public class ListAddableUsersResponseBody extends TeaModel {
          * <p>The WeCom bot.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p><a href="https://example.com/webhook/wecom">https://example.com/webhook/wecom</a></p>
          */
         @NameInMap("WeChatRobot")
         public String weChatRobot;
 
         /**
-         * <p>The IP address whitelist.</p>
+         * <p>The IP whitelist.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>192.168.0.1</p>
          */
         @NameInMap("WhiteIp")
         public String whiteIp;

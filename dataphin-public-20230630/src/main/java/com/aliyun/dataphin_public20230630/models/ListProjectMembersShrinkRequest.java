@@ -19,7 +19,7 @@ public class ListProjectMembersShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>1030111021</p>
+     * <p>{&quot;Env&quot;:&quot;DEV&quot;,&quot;PageNo&quot;:1,&quot;PageSize&quot;:20}</p>
      */
     @NameInMap("ListQuery")
     public String listQueryShrink;

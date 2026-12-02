@@ -211,7 +211,7 @@ public class UpdateBizMetricRequest extends TeaModel {
         public java.util.List<String> associatedTechMetricFullNames;
 
         /**
-         * <p>The business owner. Enter the username of the owner\&quot;s account.</p>
+         * <p>The business owner. Enter the username of the owner&quot;s account.</p>
          * 
          * <strong>example:</strong>
          * <p>SuperAdmin</p>

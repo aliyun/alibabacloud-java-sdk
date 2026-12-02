@@ -221,7 +221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers data lineage. Released in version 5.4.0.</p>
+     * <p>Registers lineage. Available since version 5.4.0.</p>
      * 
      * @param tmpReq AddRegisterLineageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -269,7 +269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers data lineage. Released in version 5.4.0.</p>
+     * <p>Registers lineage. Available since version 5.4.0.</p>
      * 
      * @param request AddRegisterLineageRequest
      * @return AddRegisterLineageResponse
@@ -341,7 +341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tenant members by using source users.</p>
+     * <p>Adds members to a tenant by using source users.</p>
      * 
      * @param tmpReq AddTenantMembersBySourceUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -385,7 +385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tenant members by using source users.</p>
+     * <p>Adds members to a tenant by using source users.</p>
      * 
      * @param request AddTenantMembersBySourceUserRequest
      * @return AddTenantMembersBySourceUserResponse
@@ -2190,16 +2190,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation creates a dataset in a specified project.</li>
-     * <li>ProjectId is a required parameter that specifies the ID of the project in which to create the dataset.</li>
-     * <li>CreateCommand is a complex object that contains various configuration information required to create the dataset.</li>
-     * <li>Name, Type, ContentType, and Scenario are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
-     * <li>You can configure FileStorageConfig and MetadataStorageConfig in VersionConfig as needed.</li>
-     * <li>If real-time metatable configuration is required, provide the RealtimeMetaTableConfig information.</li>
-     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request will be failed.</li>
+     * <li><code>ProjectId</code> is a required parameter that specifies the ID of the project in which to create the dataset.</li>
+     * <li><code>CreateCommand</code> is a complex object that contains various configuration information required to create the dataset.</li>
+     * <li><code>Name</code>, <code>Type</code>, <code>ContentType</code>, and <code>Scenario</code> are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
+     * <li>You can configure <code>FileStorageConfig</code> and <code>MetadataStorageConfig</code> in <code>VersionConfig</code> based on your actual requirements.</li>
+     * <li>If real-time metadata table configuration is required, provide the <code>RealtimeMetaTableConfig</code> information.</li>
+     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request is failed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a dataset in a specified project. Available since v6.2.0.</p>
+     * <p>Creates a dataset in a specified project. Released in version 6.2.0.</p>
      * 
      * @param tmpReq CreateDatasetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2254,16 +2254,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation creates a dataset in a specified project.</li>
-     * <li>ProjectId is a required parameter that specifies the ID of the project in which to create the dataset.</li>
-     * <li>CreateCommand is a complex object that contains various configuration information required to create the dataset.</li>
-     * <li>Name, Type, ContentType, and Scenario are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
-     * <li>You can configure FileStorageConfig and MetadataStorageConfig in VersionConfig as needed.</li>
-     * <li>If real-time metatable configuration is required, provide the RealtimeMetaTableConfig information.</li>
-     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request will be failed.</li>
+     * <li><code>ProjectId</code> is a required parameter that specifies the ID of the project in which to create the dataset.</li>
+     * <li><code>CreateCommand</code> is a complex object that contains various configuration information required to create the dataset.</li>
+     * <li><code>Name</code>, <code>Type</code>, <code>ContentType</code>, and <code>Scenario</code> are required fields that specify the dataset name, type, content type, and Scenarios, respectively.</li>
+     * <li>You can configure <code>FileStorageConfig</code> and <code>MetadataStorageConfig</code> in <code>VersionConfig</code> based on your actual requirements.</li>
+     * <li>If real-time metadata table configuration is required, provide the <code>RealtimeMetaTableConfig</code> information.</li>
+     * <li>Make sure that all required fields are correctly filled in. Otherwise, the request is failed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a dataset in a specified project. Available since v6.2.0.</p>
+     * <p>Creates a dataset in a specified project. Released in version 6.2.0.</p>
      * 
      * @param request CreateDatasetRequest
      * @return CreateDatasetResponse
@@ -2523,7 +2523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Backfills data in list mode or massive mode. Take note of the following items: 1. Data backfill instances are generated and run, which affects the data output of related tables. 2. Nodes are run, which incurs computing and storage costs.</p>
+     * <p>Creates a general data backfill task that supports list mode and massive mode. This operation generates data backfill instances that may affect the data output of related tables and runs nodes that incur computing and storage costs.</p>
      * 
      * @param tmpReq CreateNodeSupplementRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2575,7 +2575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Backfills data in list mode or massive mode. Take note of the following items: 1. Data backfill instances are generated and run, which affects the data output of related tables. 2. Nodes are run, which incurs computing and storage costs.</p>
+     * <p>Creates a general data backfill task that supports list mode and massive mode. This operation generates data backfill instances that may affect the data output of related tables and runs nodes that incur computing and storage costs.</p>
      * 
      * @param request CreateNodeSupplementRequest
      * @return CreateNodeSupplementResponse
@@ -4385,7 +4385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Release version: v6.0.0.</p>
+     * <p>Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Online version: v6.0.0.</p>
      * 
      * @param request DeleteDataServiceAppRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4425,7 +4425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Release version: v6.0.0.</p>
+     * <p>Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Online version: v6.0.0.</p>
      * 
      * @param request DeleteDataServiceAppRequest
      * @return DeleteDataServiceAppResponse
@@ -13937,7 +13937,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the users that can be added to a tenant. Only super administrators and system administrators can invoke this operation. The users must be added to the member list of the Dataphin instance but have not yet been added to the tenant member list.</p>
+     * <p>Queries the users that can be added to a tenant. Only super administrators and system administrators can call this operation. The users must be added to the user member list of the Dataphin instance but have not yet been added to the tenant member list.</p>
      * 
      * @param tmpReq ListAddableUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13985,7 +13985,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the users that can be added to a tenant. Only super administrators and system administrators can invoke this operation. The users must be added to the member list of the Dataphin instance but have not yet been added to the tenant member list.</p>
+     * <p>Queries the users that can be added to a tenant. Only super administrators and system administrators can call this operation. The users must be added to the user member list of the Dataphin instance but have not yet been added to the tenant member list.</p>
      * 
      * @param request ListAddableUsersRequest
      * @return ListAddableUsersResponse
@@ -14364,10 +14364,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword of the application name. Pagination is supported. The returned data includes the API ID, name, project, authorization validity period (for development and production environments), permission type, and field lists for production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
+     * <p>This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the specific field list of the APIs that an application has applied for.</p>
+     * <p>Queries the specific field list of the APIs applied for by an application.</p>
      * 
      * @param tmpReq ListAuthorizedDataServiceApiDetailsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14416,10 +14416,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword of the application name. Pagination is supported. The returned data includes the API ID, name, project, authorization validity period (for development and production environments), permission type, and field lists for production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
+     * <p>This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the specific field list of the APIs that an application has applied for.</p>
+     * <p>Queries the specific field list of the APIs applied for by an application.</p>
      * 
      * @param request ListAuthorizedDataServiceApiDetailsRequest
      * @return ListAuthorizedDataServiceApiDetailsResponse
@@ -15490,10 +15490,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paging is supported for paged query. The returned data packets include the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are options, and you can configure the Settings as needed to filter the results.</p>
+     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paged query is supported, and the returned data includes the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are optional and can be set as needed to filter the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a conditional query to retrieve the list of datasets in a project. Online version: v6.2.0.</p>
+     * <p>Queries a list of datasets in a project based on specified conditions. Online version: v6.2.0.</p>
      * 
      * @param tmpReq ListDatasetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15542,10 +15542,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paging is supported for paged query. The returned data packets include the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are options, and you can configure the Settings as needed to filter the results.</p>
+     * <p>This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paged query is supported, and the returned data includes the basic information of the datasets and their version details. Note that <code>ProjectId</code> is required, while other parameters are optional and can be set as needed to filter the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a conditional query to retrieve the list of datasets in a project. Online version: v6.2.0.</p>
+     * <p>Queries a list of datasets in a project based on specified conditions. Online version: v6.2.0.</p>
      * 
      * @param request ListDatasetsRequest
      * @return ListDatasetsResponse
@@ -15618,10 +15618,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation allows you to retrieve dataset information for a specific project by providing the tenant ID, project ID, and other options such as keywords and type lists. It supports paging and paged query. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required. Other parameters are options and can be configured in Settings to filter the results as needed.</p>
+     * <p>This API operation allows you to retrieve dataset information in a specific project by providing a tenant ID, a project ID, and other options such as keywords and type lists. Paged query and paging are supported. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required, while other parameters are options and can be specified in the Settings to filter results as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the issue list based on governance types and filter conditions. Available since v6.3.0.</p>
+     * <p>Queries the issue list based on the governance type and filter conditions. Release version: v6.3.0.</p>
      * 
      * @param tmpReq ListGovernObjectsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15670,10 +15670,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation allows you to retrieve dataset information for a specific project by providing the tenant ID, project ID, and other options such as keywords and type lists. It supports paging and paged query. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required. Other parameters are options and can be configured in Settings to filter the results as needed.</p>
+     * <p>This API operation allows you to retrieve dataset information in a specific project by providing a tenant ID, a project ID, and other options such as keywords and type lists. Paged query and paging are supported. The returned data packet includes the basic information and version details of the datasets. Note that <code>ProjectId</code> is required, while other parameters are options and can be specified in the Settings to filter results as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the issue list based on governance types and filter conditions. Available since v6.3.0.</p>
+     * <p>Queries the issue list based on the governance type and filter conditions. Release version: v6.3.0.</p>
      * 
      * @param request ListGovernObjectsRequest
      * @return ListGovernObjectsResponse
@@ -16121,7 +16121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows (data ingestion, offline workflows, and real-time workflows). Supports multi-dimensional filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator, and returns paginated results.</p>
+     * <p>Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows such as data ingestion, offline workflows, and real-time workflows. Supports filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator. Returns paginated results.</p>
      * 
      * @param tmpReq ListPipelinesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16177,7 +16177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows (data ingestion, offline workflows, and real-time workflows). Supports multi-dimensional filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator, and returns paginated results.</p>
+     * <p>Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows such as data ingestion, offline workflows, and real-time workflows. Supports filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator. Returns paginated results.</p>
      * 
      * @param request ListPipelinesRequest
      * @return ListPipelinesResponse
@@ -17093,7 +17093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the row-level permissions of a specified user.</p>
+     * <p>Performs a paging query to retrieve the row-level permissions of a specified user.</p>
      * 
      * @param tmpReq ListRowPermissionByUserIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17141,7 +17141,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the row-level permissions of a specified user.</p>
+     * <p>Performs a paging query to retrieve the row-level permissions of a specified user.</p>
      * 
      * @param request ListRowPermissionByUserIdRequest
      * @return ListRowPermissionByUserIdResponse
@@ -18249,7 +18249,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for paging the user list. Online version: v6.4.0.</p>
+     * <p>Performs a paging query on the user list. Online version: v6.4.0.</p>
      * 
      * @param tmpReq ListUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18297,7 +18297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for paging the user list. Online version: v6.4.0.</p>
+     * <p>Performs a paging query on the user list. Online version: v6.4.0.</p>
      * 
      * @param request ListUsersRequest
      * @return ListUsersResponse
@@ -18809,7 +18809,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pauses the scheduling of physical nodes. This pauses node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.</p>
+     * <p>Pauses the scheduling of physical nodes. This suspends node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.</p>
      * 
      * @param tmpReq PausePhysicalNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18861,7 +18861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pauses the scheduling of physical nodes. This pauses node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.</p>
+     * <p>Pauses the scheduling of physical nodes. This suspends node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.</p>
      * 
      * @param request PausePhysicalNodeRequest
      * @return PausePhysicalNodeResponse
@@ -22094,8 +22094,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>This API operation updates the details of an existing dataset in a specific project.</li>
      * <li>You must specify the <code>ProjectId</code> and <code>UpdateCommand</code> parameters. The <code>UpdateCommand</code> parameter contains the specific fields of the dataset to be updated.</li>
      * <li>The <code>Id</code> field in <code>UpdateCommand</code> is required to identify the dataset to be updated.</li>
-     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them based on your actual requirements.</li>
-     * <li>Version configuration (<code>VersionConfig</code>) and real-time metatable configuration (<code>RealtimeMetaTableConfig</code>) provide more detailed setting options, including storage paths and table schemas. These are also optional.</li>
+     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them as needed.</li>
+     * <li><code>VersionConfig</code> and <code>RealtimeMetaTableConfig</code> provide more detailed configuration options, such as storage paths and table schemas. These are also optional.</li>
      * <li>Make sure that all provided ID values, such as <code>ProjectId</code>, <code>Id</code>, and <code>DataSourceId</code>, are valid and correctly associated in the system.</li>
      * </ul>
      * 
@@ -22157,8 +22157,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>This API operation updates the details of an existing dataset in a specific project.</li>
      * <li>You must specify the <code>ProjectId</code> and <code>UpdateCommand</code> parameters. The <code>UpdateCommand</code> parameter contains the specific fields of the dataset to be updated.</li>
      * <li>The <code>Id</code> field in <code>UpdateCommand</code> is required to identify the dataset to be updated.</li>
-     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them based on your actual requirements.</li>
-     * <li>Version configuration (<code>VersionConfig</code>) and real-time metatable configuration (<code>RealtimeMetaTableConfig</code>) provide more detailed setting options, including storage paths and table schemas. These are also optional.</li>
+     * <li>Other fields such as <code>Name</code>, <code>Type</code>, and <code>DataCellId</code> are optional. Specify them as needed.</li>
+     * <li><code>VersionConfig</code> and <code>RealtimeMetaTableConfig</code> provide more detailed configuration options, such as storage paths and table schemas. These are also optional.</li>
      * <li>Make sure that all provided ID values, such as <code>ProjectId</code>, <code>Id</code>, and <code>DataSourceId</code>, are valid and correctly associated in the system.</li>
      * </ul>
      * 

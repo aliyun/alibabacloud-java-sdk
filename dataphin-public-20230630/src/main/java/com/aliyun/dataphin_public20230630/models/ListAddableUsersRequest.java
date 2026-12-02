@@ -82,7 +82,7 @@ public class ListAddableUsersRequest extends TeaModel {
          * <p>The search keyword.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Sample user</p>
          */
         @NameInMap("SearchText")
         public String searchText;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUsersShrinkRequest extends TeaModel {
     /**
-     * <p>The paged query for paging.</p>
+     * <p>The paging query.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ListQuery")

@@ -19,7 +19,7 @@ public class ListProjectMembersRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>1030111021</p>
+     * <p>{&quot;Env&quot;:&quot;DEV&quot;,&quot;PageNo&quot;:1,&quot;PageSize&quot;:20}</p>
      */
     @NameInMap("ListQuery")
     public ListProjectMembersRequestListQuery listQuery;
@@ -82,7 +82,7 @@ public class ListProjectMembersRequest extends TeaModel {
 
     public static class ListProjectMembersRequestListQuery extends TeaModel {
         /**
-         * <p>The project environment.</p>
+         * <p>The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class ListProjectMembersRequest extends TeaModel {
         public Integer pageNo;
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

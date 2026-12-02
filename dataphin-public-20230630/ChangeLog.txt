@@ -1,3 +1,6 @@
+2026-12-02 Version: 2.15.2
+- Generated java 2023-06-30 for dataphin-public.
+
 2026-11-19 Version: 2.15.1
 - Update API BatchCreateKgEntity: add request parameters CreateCommand.EntityList.$.BizId.
 - Update API BatchCreateKgEntity: add response parameters Body.CreateResult.SuccessEntityList.$.BizId.

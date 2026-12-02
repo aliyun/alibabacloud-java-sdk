@@ -15,7 +15,7 @@ public class PublishObjectListRequest extends TeaModel {
     public Long opTenantId;
 
     /**
-     * <p>The operator ID.</p>
+     * <p>The ID of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>30001011</p>
@@ -61,7 +61,7 @@ public class PublishObjectListRequest extends TeaModel {
 
     public static class PublishObjectListRequestPublishCommand extends TeaModel {
         /**
-         * <p>The publish comment. The maximum length is 1,024 characters.</p>
+         * <p>The publish message. The maximum string length is 1,024 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -69,6 +69,15 @@ public class PublishObjectListRequest extends TeaModel {
          */
         @NameInMap("Comment")
         public String comment;
+
+        /**
+         * <p>Specifies whether to enable publish approval. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true/false</p>
+         */
+        @NameInMap("OpenPublishApprove")
+        public Boolean openPublishApprove;
 
         /**
          * <p>The project ID.</p>
@@ -81,7 +90,7 @@ public class PublishObjectListRequest extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.</p>
+         * <p>The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("SubmitIdList")
@@ -98,6 +107,14 @@ public class PublishObjectListRequest extends TeaModel {
         }
         public String getComment() {
             return this.comment;
+        }
+
+        public PublishObjectListRequestPublishCommand setOpenPublishApprove(Boolean openPublishApprove) {
+            this.openPublishApprove = openPublishApprove;
+            return this;
+        }
+        public Boolean getOpenPublishApprove() {
+            return this.openPublishApprove;
         }
 
         public PublishObjectListRequestPublishCommand setProjectId(Long projectId) {

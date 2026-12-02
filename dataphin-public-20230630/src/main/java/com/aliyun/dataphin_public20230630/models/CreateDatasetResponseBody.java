@@ -14,7 +14,7 @@ public class CreateDatasetResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the newly created dataset, which is the business primary key.</p>
+     * <p>The dataset ID, which is the business primary key.</p>
      * 
      * <strong>example:</strong>
      * <p>7280832407583104</p>
@@ -32,7 +32,7 @@ public class CreateDatasetResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The details of the backend exception.</p>
+     * <p>The backend exception details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>

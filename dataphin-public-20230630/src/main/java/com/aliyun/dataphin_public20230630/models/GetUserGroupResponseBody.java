@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUserGroupResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is normal.</p>
+     * <p>The error code. OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -113,7 +113,7 @@ public class GetUserGroupResponseBody extends TeaModel {
          * <p>The user account name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>example-user</p>
          */
         @NameInMap("AccountName")
         public String accountName;
@@ -184,10 +184,10 @@ public class GetUserGroupResponseBody extends TeaModel {
         public java.util.List<GetUserGroupResponseBodyUserGroupInfoAdminList> adminList;
 
         /**
-         * <p>The user group description.</p>
+         * <p>The description of the user group.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>Sample user group description</p>
          */
         @NameInMap("Description")
         public String description;
@@ -205,13 +205,13 @@ public class GetUserGroupResponseBody extends TeaModel {
          * <p>The role of the current user in the user group.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>SECURITY_ADMIN</p>
          */
         @NameInMap("MyRole")
         public String myRole;
 
         /**
-         * <p>The user group name.</p>
+         * <p>The name of the user group.</p>
          * 
          * <strong>example:</strong>
          * <p>xx test</p>

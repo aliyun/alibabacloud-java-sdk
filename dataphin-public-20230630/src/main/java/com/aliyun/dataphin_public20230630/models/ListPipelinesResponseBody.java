@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPipelinesResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is successful.</p>
+     * <p>The request error code. OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -29,7 +29,7 @@ public class ListPipelinesResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error message of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -110,7 +110,7 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyDataList extends TeaModel {
         /**
-         * <p>The list of user IDs of the development owners.</p>
+         * <p>The list of user IDs of the developers.</p>
          */
         @NameInMap("DevelopOwners")
         public java.util.List<String> developOwners;
@@ -119,7 +119,7 @@ public class ListPipelinesResponseBody extends TeaModel {
          * <p>The directory.</p>
          * 
          * <strong>example:</strong>
-         * <p>/dwd/Financial domain/</p>
+         * <p>/dwd/Finance domain/</p>
          */
         @NameInMap("Directory")
         public String directory;
@@ -314,7 +314,7 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of task information on the current page.</p>
+         * <p>The list of tasks on the current page.</p>
          */
         @NameInMap("List")
         public java.util.List<ListPipelinesResponseBodyDataList> list;
@@ -347,7 +347,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of records that meet the query conditions.</p>
+         * <p>The total number of records that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>105</p>

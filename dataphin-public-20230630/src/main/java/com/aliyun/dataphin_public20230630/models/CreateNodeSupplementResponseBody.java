@@ -43,8 +43,8 @@ public class CreateNodeSupplementResponseBody extends TeaModel {
     /**
      * <p>The submit ID.</p>
      * <ul>
-     * <li>Normal mode: The flow ID is returned.</li>
-     * <li>Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.</li>
+     * <li>Normal mode: the flow ID.</li>
+     * <li>Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class CreateNodeSupplementResponseBody extends TeaModel {
      * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
-     * <p>true/false</p>
+     * <p>true</p>
      */
     @NameInMap("Success")
     public Boolean success;

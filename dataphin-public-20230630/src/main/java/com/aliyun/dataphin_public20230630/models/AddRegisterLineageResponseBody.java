@@ -23,7 +23,7 @@ public class AddRegisterLineageResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The backend response exception details.</p>
+     * <p>The backend response error details.</p>
      * 
      * <strong>example:</strong>
      * <p>internal error</p>
