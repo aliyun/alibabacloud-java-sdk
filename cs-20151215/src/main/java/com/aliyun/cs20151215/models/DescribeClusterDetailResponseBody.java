@@ -170,7 +170,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
      * <p>The access endpoint of the cluster, including the internal network access endpoint and the public network access endpoint.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;intranet_api_server_endpoint\&quot;:\&quot;<a href="https://192.168.xx.xx:6443%5C%5C%22***%7D">https://192.168.xx.xx:6443\\&quot;***}</a></p>
+     * <p>{&quot;intranet_api_server_endpoint&quot;:&quot;<a href="https://192.168.xx.xx:6443%5C%22***%7D">https://192.168.xx.xx:6443\&quot;***}</a></p>
      */
     @NameInMap("master_url")
     public String masterUrl;
@@ -179,7 +179,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
      * <p>The metadata of the cluster.</p>
      * 
      * <strong>example:</strong>
-     * <p>\&quot;Addons\&quot;:***</p>
+     * <p>&quot;Addons&quot;:***</p>
      */
     @NameInMap("meta_data")
     public String metaData;

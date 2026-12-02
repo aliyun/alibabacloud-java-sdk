@@ -655,7 +655,7 @@ public class InvokeAgentRequest extends TeaModel {
          * <p>The optional JSON Schema for tool parameters. This parameter cannot be null. The internal structure is defined by the tool.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;region\&quot;: \&quot;cn-shanghai\&quot;, \&quot;vpcId\&quot;: \&quot;vpc-uf6bnhlxne8enjurxxjv4\&quot;, \&quot;functionName\&quot;: \&quot;filemgr-cn-shanghai-334a349cd2\&quot;, \&quot;mountPointsServerAddr\&quot;: \&quot;334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\&quot;}</p>
+         * <p>{&quot;region&quot;: &quot;cn-shanghai&quot;, &quot;vpcId&quot;: &quot;vpc-uf6bnhlxne8enjurxxjv4&quot;, &quot;functionName&quot;: &quot;filemgr-cn-shanghai-334a349cd2&quot;, &quot;mountPointsServerAddr&quot;: &quot;334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com&quot;}</p>
          */
         @NameInMap("parameters")
         public Object parameters;

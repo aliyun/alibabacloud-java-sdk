@@ -11,7 +11,7 @@ public class ListNodePoolComponentsResponseBody extends TeaModel {
     public java.util.List<ListNodePoolComponentsResponseBodyComponents> components;
 
     /**
-     * <p>The maximum number of results to return. Default value: 200.</p>
+     * <p>The maximum number of results per page. Default value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,7 +20,7 @@ public class ListNodePoolComponentsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next token for pagination.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>5c0a1c0f91c14c6****</p>
@@ -59,10 +59,10 @@ public class ListNodePoolComponentsResponseBody extends TeaModel {
 
     public static class ListNodePoolComponentsResponseBodyComponents extends TeaModel {
         /**
-         * <p>The configuration schema of the node component, including custom parameters and system parameters.</p>
+         * <p>The parameter schema of the node component, including custom parameters and system parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;$schema\&quot;: \&quot;\&quot;,\&quot;properties\&quot;: {}&quot;</p>
+         * <p>&quot;{&quot;$schema&quot;: &quot;&quot;,&quot;properties&quot;: {}&quot;</p>
          */
         @NameInMap("config_schema")
         public String configSchema;

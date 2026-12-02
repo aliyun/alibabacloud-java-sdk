@@ -25,7 +25,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode extends TeaModel {
         /**
-         * <p>Specifies whether auto mode is enabled.</p>
+         * <p>Specifies whether to enable intelligent hosting.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -48,9 +48,85 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig extends TeaModel {
+        /**
+         * <p>The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-gpu-utilization-threshold setting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.3</p>
+         */
+        @NameInMap("gpu_utilization_threshold")
+        public String gpuUtilizationThreshold;
+
+        /**
+         * <p>Specifies whether to allow scale-down for this node pool. If not specified, it inherits the global --scale-down-enabled setting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scale_down_enabled")
+        public Boolean scaleDownEnabled;
+
+        /**
+         * <p>The duration of continuous low utilization before a node can be scaled down. Uses Go duration syntax, such as 10m or 1h. If not specified, it inherits the global --scale-down-unneeded-time setting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10m</p>
+         */
+        @NameInMap("unneeded_duration")
+        public String unneededDuration;
+
+        /**
+         * <p>The low utilization threshold for standard nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-utilization-threshold setting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.5</p>
+         */
+        @NameInMap("utilization_threshold")
+        public String utilizationThreshold;
+
+        public static DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig build(java.util.Map<String, ?> map) throws Exception {
+            DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig self = new DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig setGpuUtilizationThreshold(String gpuUtilizationThreshold) {
+            this.gpuUtilizationThreshold = gpuUtilizationThreshold;
+            return this;
+        }
+        public String getGpuUtilizationThreshold() {
+            return this.gpuUtilizationThreshold;
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig setScaleDownEnabled(Boolean scaleDownEnabled) {
+            this.scaleDownEnabled = scaleDownEnabled;
+            return this;
+        }
+        public Boolean getScaleDownEnabled() {
+            return this.scaleDownEnabled;
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig setUnneededDuration(String unneededDuration) {
+            this.unneededDuration = unneededDuration;
+            return this;
+        }
+        public String getUnneededDuration() {
+            return this.unneededDuration;
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig setUtilizationThreshold(String utilizationThreshold) {
+            this.utilizationThreshold = utilizationThreshold;
+            return this;
+        }
+        public String getUtilizationThreshold() {
+            return this.utilizationThreshold;
+        }
+
+    }
+
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling extends TeaModel {
         /**
-         * <p>The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.</p>
+         * <p>The peak bandwidth of the EIP. Valid values: [1,100]. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -61,8 +137,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>The billing method of the EIP. Valid values:</p>
          * <ul>
-         * <li>PayByBandwidth: pay-by-bandwidth</li>
-         * <li>PayByTraffic: pay-by-data-transfer</li>
+         * <li><code>PayByBandwidth</code>: pay-by-bandwidth</li>
+         * <li><code>PayByTraffic</code>: pay-by-data-transfer</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -72,11 +148,11 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String eipInternetChargeType;
 
         /**
-         * <p>Specifies whether auto scaling is enabled. Valid values:</p>
+         * <p>Specifies whether to enable auto scaling. Valid values:</p>
          * <ul>
-         * <li>true: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</li>
-         * <li>false: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected number.
-         * When this parameter is set to false, other configuration parameters in auto_scaling do not take effect.</li>
+         * <li><code>true</code>: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling of application pods, ACK automatically scales the node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than version 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</li>
+         * <li><code>false</code>: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes, and always maintains the number of nodes at the expected value.
+         * When this parameter is set to false, other configuration parameters in <code>auto_scaling</code> do not take effect.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -88,8 +164,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to bind an EIP. Valid values:</p>
          * <ul>
-         * <li>true: binds an EIP.</li>
-         * <li>false: does not bind an EIP.</li>
+         * <li><code>true</code>: binds an EIP.</li>
+         * <li><code>false</code>: does not bind an EIP.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -117,12 +193,36 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long minInstances;
 
         /**
-         * <p>The auto scaling type, which is categorized by the auto scaling instance type. Valid values:</p>
+         * <p>The priority policy for scale-out within the pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher rank indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher rank indicates a higher priority), and none (no priority sorting, the auto scaling component selects instances on demand). An empty value or none indicates no priority sorting, and the auto scaling component selects instances on demand.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>byInstanceType</p>
+         */
+        @NameInMap("priority_policy")
+        public String priorityPolicy;
+
+        /**
+         * <p>The node pool-level scale-down configuration. This configuration takes effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configuration of the auto scaling component.</p>
+         */
+        @NameInMap("scaling_config")
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig scalingConfig;
+
+        /**
+         * <p>Specifies whether to enable the node pool-level scaling configuration. This parameter only applies to scaling_config.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scaling_config_enabled")
+        public Boolean scalingConfigEnabled;
+
+        /**
+         * <p>The auto scaling type, which is classified by the auto scaling instance type. Valid values:</p>
          * <ul>
-         * <li>cpu: regular instance.</li>
-         * <li>gpu: GPU-accelerated instance.</li>
-         * <li>gpushare: shared GPU instance.</li>
-         * <li>spot: spot instance.</li>
+         * <li><code>cpu</code>: standard instance</li>
+         * <li><code>gpu</code>: GPU-accelerated instance</li>
+         * <li><code>gpushare</code>: shared GPU instance</li>
+         * <li><code>spot</code>: spot instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,6 +284,30 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
             return this.minInstances;
         }
 
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling setPriorityPolicy(String priorityPolicy) {
+            this.priorityPolicy = priorityPolicy;
+            return this;
+        }
+        public String getPriorityPolicy() {
+            return this.priorityPolicy;
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling setScalingConfig(DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig scalingConfig) {
+            this.scalingConfig = scalingConfig;
+            return this;
+        }
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScalingScalingConfig getScalingConfig() {
+            return this.scalingConfig;
+        }
+
+        public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling setScalingConfigEnabled(Boolean scalingConfigEnabled) {
+            this.scalingConfigEnabled = scalingConfigEnabled;
+            return this;
+        }
+        public Boolean getScalingConfigEnabled() {
+            return this.scalingConfigEnabled;
+        }
+
         public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling setType(String type) {
             this.type = type;
             return this;
@@ -196,7 +320,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup extends TeaModel {
         /**
-         * <p>Specifies whether to enable auto-attach for the Lingjun node pool. This parameter does not take effect.</p>
+         * <p>Specifies whether to enable automatic attachment for the Lingjun node pool. This parameter does not take effect.</p>
          */
         @NameInMap("auto_attach_enabled")
         public Boolean autoAttachEnabled;
@@ -220,7 +344,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The name of the worker RAM role used by the Lingjun node pool.</p>
+         * <p>The worker RAM role used by the Lingjun node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-c000a00a00aa000a00a00a00a000a0000-Role</p>
@@ -269,7 +393,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig extends TeaModel {
         /**
-         * <p><strong>[Deprecated]</strong> The network bandwidth of the edge-optimized node pool. Unit: Mbit/s.</p>
+         * <p><strong>[Deprecated]</strong> The network bandwidth of the edge-enhanced node pool. Unit: Mbps.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -278,7 +402,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long bandwidth;
 
         /**
-         * <p><strong>[Deprecated]</strong> The Cloud Connect Network (CCN) instance ID attached to the edge-optimized node pool.</p>
+         * <p><strong>[Deprecated]</strong> The Cloud Connect Network (CCN) instance ID attached to the edge-enhanced node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>ccn-qm5i0i0q9yi*******</p>
@@ -287,7 +411,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String ccnId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The region of the CCN instance bound to the edge-optimized node pool.</p>
+         * <p><strong>[Deprecated]</strong> The region of the CCN instance bound to the edge-enhanced node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -296,7 +420,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String ccnRegionId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The Cloud Enterprise Network (CEN) instance ID attached to the edge-optimized node pool.</p>
+         * <p><strong>[Deprecated]</strong> The Cloud Enterprise Network (CEN) instance ID attached to the edge-enhanced node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>cen-ey9k9nfhz0f*******</p>
@@ -305,7 +429,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String cenId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The subscription duration of the edge-optimized node pool. Unit: months.</p>
+         * <p><strong>[Deprecated]</strong> The subscription duration of the edge-enhanced node pool. Unit: months.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -362,10 +486,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig extends TeaModel {
         /**
-         * <p>Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enable this feature. Valid values:</p>
+         * <p>Specifies whether to install CloudMonitor on ECS nodes. After CloudMonitor is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enabling this feature is recommended. Valid values:</p>
          * <ul>
-         * <li>true: installs CloudMonitor on ECS nodes.</li>
-         * <li>false: does not install CloudMonitor on ECS nodes.</li>
+         * <li>true: CloudMonitor is installed on ECS nodes.</li>
+         * <li>false: CloudMonitor is not installed on ECS nodes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -375,10 +499,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean cmsEnabled;
 
         /**
-         * <p>The CPU management policy for nodes. When the cluster version is 1.12.6 or later, the following two policies are supported:</p>
+         * <p>The CPU management policy of the node. The following two policies are supported when the cluster version is 1.12.6 or later:</p>
          * <ul>
-         * <li>static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
-         * <li>none: enables the existing default CPU affinity scheme.</li>
+         * <li>static: Allows pods with specific resource characteristics on the node to have enhanced CPU affinity and exclusivity.</li>
+         * <li>none: Uses the existing default CPU affinity scheme.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -388,17 +512,17 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String cpuPolicy;
 
         /**
-         * <p>The node labels.</p>
+         * <p>The tag of the node.</p>
          */
         @NameInMap("labels")
         public java.util.List<Tag> labels;
 
         /**
          * <p>The custom node name.
-         * A node name consists of three parts: prefix + node IP address substring + suffix:</p>
+         * The node name consists of three parts: prefix + node IP address substring + suffix:</p>
          * <ul>
-         * <li>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or digit.</li>
-         * <li>The IP address substring length refers to the number of digits intercepted from the end of the node IP address. Valid values: 5 to 12.
+         * <li>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.</li>
+         * <li>The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.
          * For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.</li>
          * </ul>
          * 
@@ -409,7 +533,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String nodeNameMode;
 
         /**
-         * <p>The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
+         * <p>The pre-custom data of the node pool, which is the script that runs before the node is initialized. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD</p>
@@ -420,9 +544,9 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>The name of the container runtime. ACK supports the following three container runtimes:</p>
          * <ul>
-         * <li>containerd: recommended. Supports all cluster versions.</li>
-         * <li>Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supports clusters of version 1.31 and earlier.</li>
-         * <li>docker: deprecated. Supports clusters of version 1.22 and earlier.</li>
+         * <li>containerd: Recommended. Supported by all cluster versions.</li>
+         * <li>Sandboxed-Container.runv: Sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.</li>
+         * <li>docker: No longer maintained. Supported by clusters of version 1.22 and earlier.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -441,16 +565,16 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String runtimeVersion;
 
         /**
-         * <p>The node taint information. Taints and tolerations work together to prevent pods from being scheduled to inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taints and Tolerations</a>.</p>
+         * <p>The taint information of the node. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taints and tolerations</a>.</p>
          */
         @NameInMap("taints")
         public java.util.List<Taint> taints;
 
         /**
-         * <p>Specifies whether the nodes are unschedulable after scale-out. Valid values:</p>
+         * <p>Specifies whether the nodes added by scale-out are unschedulable. Valid values:</p>
          * <ul>
-         * <li>true: unschedulable.</li>
-         * <li>false: schedulable.</li>
+         * <li>true: Unschedulable.</li>
+         * <li>false: Schedulable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -460,7 +584,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean unschedulable;
 
         /**
-         * <p>The custom data of the node pool, which is the script that runs after node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
+         * <p>The custom data of the node pool, which is the script that runs after the node is initialized. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFD****</p>
@@ -584,7 +708,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String maxParallelRepairingNodes;
 
         /**
-         * <p>The auto-healing circuit breaker condition. When the number or percentage of faulty nodes exceeds this threshold, auto-healing enters the circuit breaker state and stops initiating new auto-healing repair actions.</p>
+         * <p>The circuit breaker threshold for auto-repair. When the number or percentage of faulty nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new auto-repair actions.</p>
          * 
          * <strong>example:</strong>
          * <p>10%</p>
@@ -593,7 +717,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String maxUnhealthyNodesThreshold;
 
         /**
-         * <p>Specifies whether to allow node restarts. This parameter takes effect only when <code>auto_repair=true</code>. Valid values:</p>
+         * <p>Specifies whether node restarts are allowed. This parameter takes effect only when <code>auto_repair</code> is set to <code>true</code>. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Node restarts are allowed.</li>
          * <li><code>false</code>: Node restarts are not allowed.</li>
@@ -654,7 +778,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy extends TeaModel {
         /**
-         * <p>Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when <code>auto_upgrade=true</code>. Valid values:</p>
+         * <p>Specifies whether automatic kubelet upgrades are allowed. This parameter takes effect only when <code>auto_upgrade</code> is set to <code>true</code>. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Automatic kubelet upgrades are allowed.</li>
          * <li><code>false</code>: Automatic kubelet upgrades are not allowed.</li>
@@ -683,7 +807,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy extends TeaModel {
         /**
-         * <p>The packages to exclude during the vulnerability fix process.</p>
+         * <p>The packages to be excluded during vulnerability repair.</p>
          * 
          * <strong>example:</strong>
          * <p>kernel</p>
@@ -692,7 +816,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String excludePackages;
 
         /**
-         * <p>Specifies whether to allow node restarts. This parameter takes effect only when <code>auto_vul_fix=true</code>. Valid values:</p>
+         * <p>Specifies whether node restarts are allowed. This parameter takes effect only when <code>auto_vul_fix</code> is set to <code>true</code>. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Node restarts are allowed.</li>
          * <li><code>false</code>: Node restarts are not allowed.</li>
@@ -705,11 +829,11 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean restartNode;
 
         /**
-         * <p>The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:</p>
+         * <p>The vulnerability levels that are allowed for automatic repair, separated by commas. Valid values:</p>
          * <ul>
-         * <li><code>asap</code>: high</li>
-         * <li><code>later</code>: medium</li>
-         * <li><code>nntf</code>: low</li>
+         * <li><code>asap</code>: High.</li>
+         * <li><code>later</code>: Medium.</li>
+         * <li><code>nntf</code>: Low.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -751,10 +875,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable auto-upgrade. Valid values:</p>
+         * <p>Specifies whether to enable automatic upgrades. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Auto-upgrade is enabled.</li>
-         * <li><code>false</code>: Auto-upgrade is disabled.</li>
+         * <li><code>true</code>: Automatic upgrades are enabled.</li>
+         * <li><code>false</code>: Automatic upgrades are disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -773,7 +897,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long maxUnavailable;
 
         /**
-         * <p>The number of surge nodes. This parameter and <code>surge_percentage</code> are mutually exclusive.</p>
+         * <p>The number of extra nodes. This parameter and <code>surge_percentage</code> are mutually exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -782,7 +906,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long surge;
 
         /**
-         * <p>The percentage of surge nodes. This parameter and <code>surge</code> are mutually exclusive. The number of surge nodes is calculated by multiplying the percentage by the total number of nodes. For example, if the percentage is set to 50% and the total number of nodes is 6, the number of surge nodes is 50% × 6, which results in 3 surge nodes.</p>
+         * <p>The percentage of extra nodes. This parameter and <code>surge</code> are mutually exclusive. The number of extra nodes is calculated by multiplying the percentage of extra nodes by the total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -831,16 +955,16 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsManagement extends TeaModel {
         /**
-         * <p>Specifies whether to enable ECS fault detection for node self-healing.</p>
+         * <p>Specifies whether to enable ECS fault detection for node auto-repair.</p>
          */
         @NameInMap("auto_fault_diagnosis")
         public Boolean autoFaultDiagnosis;
 
         /**
-         * <p>The auto repair feature. This feature takes effect only when enable is set to true. Valid values:</p>
+         * <p>Specifies whether to enable auto repair. This parameter takes effect only when <code>enable</code> is set to true. Valid values:</p>
          * <ul>
-         * <li>true: enables auto repair.</li>
-         * <li>false: disables auto repair.</li>
+         * <li><code>true</code>: enables auto repair.</li>
+         * <li><code>false</code>: disables auto repair.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -856,10 +980,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoRepairPolicy autoRepairPolicy;
 
         /**
-         * <p>Specifies whether to automatically upgrade nodes. This parameter takes effect only when <code>enable=true</code>. Valid values:</p>
+         * <p>Specifies whether to automatically upgrade nodes. This parameter takes effect only when <code>enable</code> is set to <code>true</code>. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Auto-upgrade is enabled.</li>
-         * <li><code>false</code>: Auto-upgrade is disabled.</li>
+         * <li><code>true</code>: Automatic upgrade is enabled.</li>
+         * <li><code>false</code>: Automatic upgrade is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -869,16 +993,16 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean autoUpgrade;
 
         /**
-         * <p>The auto-upgrade policy.</p>
+         * <p>The automatic upgrade policy.</p>
          */
         @NameInMap("auto_upgrade_policy")
         public DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoUpgradePolicy autoUpgradePolicy;
 
         /**
-         * <p>Specifies whether to automatically fix CVEs. This parameter takes effect only when <code>enable=true</code>. Valid values:</p>
+         * <p>Specifies whether to automatically repair CVE vulnerabilities. This parameter takes effect only when <code>enable</code> is set to <code>true</code>. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Automatic CVE fixes are allowed.</li>
-         * <li><code>false</code>: Automatic CVE fixes are not allowed.</li>
+         * <li><code>true</code>: Automatic CVE repair is allowed.</li>
+         * <li><code>false</code>: Automatic CVE repair is not allowed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -888,13 +1012,13 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean autoVulFix;
 
         /**
-         * <p>The automatic CVE fix policy.</p>
+         * <p>The automatic CVE repair policy.</p>
          */
         @NameInMap("auto_vul_fix_policy")
         public DescribeClusterNodePoolsResponseBodyNodepoolsManagementAutoVulFixPolicy autoVulFixPolicy;
 
         /**
-         * <p>Specifies whether to enable the node rotation capability. This capability is supported only by smart managed node pools and is enabled by default. Standard node pools do not support this capability.</p>
+         * <p>Specifies whether to enable node rotation. This feature is supported only by intelligent managed node pools and is enabled by default. It is not supported by regular node pools.</p>
          */
         @NameInMap("drift_enabled")
         public Boolean driftEnabled;
@@ -902,8 +1026,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to enable the managed node pool. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: The managed node pool is enabled.</li>
-         * <li><code>false</code>: The managed node pool is disabled. Other related configurations take effect only when <code>enable=true</code>.</li>
+         * <li><code>true</code>: enables the managed node pool.</li>
+         * <li><code>false</code>: disables the managed node pool. Other related configurations take effect only when this parameter is set to true.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -913,7 +1037,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The auto-upgrade configuration. This configuration takes effect only when <code>enable=true</code>.</p>
+         * <p>The automatic upgrade configuration. This parameter takes effect only when <code>enable</code> is set to <code>true</code>.</p>
          */
         @NameInMap("upgrade_config")
         public DescribeClusterNodePoolsResponseBodyNodepoolsManagementUpgradeConfig upgradeConfig;
@@ -1094,7 +1218,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsNodeComponentsConfig config;
 
         /**
-         * <p>The version number of the custom configuration for the node component.</p>
+         * <p>The version number of the custom configuration of the node component.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1264,7 +1388,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The node pool ID.</p>
+         * <p>The ID of the node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>np615c0e0966124216a0412e10afe0****</p>
@@ -1282,7 +1406,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmyvw3wjm****</p>
@@ -1291,11 +1415,11 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The node pool type. Valid values:</p>
+         * <p>The type of the node pool. Valid values:</p>
          * <ul>
-         * <li><code>ess</code>: standard node pool (includes managed features and elastic scaling features).</li>
-         * <li><code>edge</code>: edge node pool.</li>
-         * <li><code>lingjun</code>: Lingjun node pool.</li>
+         * <li><code>ess</code>: standard node pool (includes managed and elastic scaling features)</li>
+         * <li><code>edge</code>: edge node pool</li>
+         * <li><code>lingjun</code>: Lingjun node pool</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1415,7 +1539,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions extends TeaModel {
         /**
-         * <p>The private pool ID, which is the ID of the elasticity assurance or capacity reservation.</p>
+         * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.</p>
          * 
          * <strong>example:</strong>
          * <p>eap-bp67acfmxazb4****</p>
@@ -1424,11 +1548,14 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:</p>
+         * <p>The type of the private node pool and the private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:</p>
          * <ul>
-         * <li><code>Open</code>: Open mode. The system automatically matches the private pool capacity of the open type. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</li>
-         * <li><code>Target</code>: Specified mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.</li>
-         * <li><code>None</code>: No private pool mode. The system does not use private pool capacity to start the instance.</li>
+         * <li><p><code>Open</code>: Open mode. The system automatically matches the open private pool capacity. If no eligible private pool capacity is available, the system uses public pool resources to start the instance.</p>
+         * </li>
+         * <li><p><code>Target</code>: Target mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start.</p>
+         * </li>
+         * <li><p><code>None</code>: None mode. The system does not use private pool capacity to start the instance.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1468,11 +1595,11 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public java.util.List<String> privatePoolIds;
 
         /**
-         * <p>The resource pool strategy used when creating instances. Valid values:</p>
+         * <p>The resource pool strategy used to create instances. Valid values:</p>
          * <ul>
-         * <li>PrivatePoolFirst: Private pools take priority.</li>
-         * <li>PrivatePoolOnly: Only private pools are used.</li>
-         * <li>None: No resource pool strategy is used.</li>
+         * <li>PrivatePoolFirst: Prioritizes private pools.</li>
+         * <li>PrivatePoolOnly: Uses only private pools.</li>
+         * <li>None: Does not use a resource pool strategy.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1515,7 +1642,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The market price range for a single instance.</p>
+         * <p>The market price range per instance.</p>
          * <p>&lt;props=&quot;china&quot;&gt;Unit: CNY/hour.</p>
          * <p>&lt;props=&quot;intl&quot;&gt;Unit: USD/hour.</p>
          * 
@@ -1550,10 +1677,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup extends TeaModel {
         /**
-         * <p>Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when instance_charge_type is set to PrePaid. Valid values:</p>
+         * <p>Specifies whether to enable auto-renewal for nodes. This parameter takes effect only when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Enables auto-renewal.</li>
-         * <li><code>false</code>: Disables auto-renewal.</li>
+         * <li><code>true</code>: Auto-renewal is enabled.</li>
+         * <li><code>false</code>: Auto-renewal is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1563,10 +1690,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean autoRenew;
 
         /**
-         * <p>The auto-renewal duration. Valid values:</p>
+         * <p>The auto-renewal period. Valid values:</p>
          * <ul>
-         * <li>If PeriodUnit is set to Week: 1, 2, and 3.</li>
-         * <li>If PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</li>
+         * <li>When PeriodUnit is set to Week, valid values are 1, 2, and 3.</li>
+         * <li>When PeriodUnit is set to Month, valid values are 1, 2, 3, 6, 12, 24, 36, 48, and 60.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1576,7 +1703,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long autoRenewPeriod;
 
         /**
-         * <p><strong>[Deprecated]</strong> Use the security_hardening_os parameter instead.</p>
+         * <p><strong>[Deprecated]</strong></p>
+         * <p>Use the <code>security_hardening_os</code> parameter instead.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1586,7 +1714,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean cisEnabled;
 
         /**
-         * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the multi_az_policy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory issues. Valid values:</p>
+         * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances if sufficient spot instances cannot be created due to price, inventory, or other reasons when <code>multi_az_policy</code> is set to <code>COST_OPTIMIZED</code>. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Allows the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.</li>
          * <li><code>false</code>: Does not allow the system to automatically create pay-as-you-go instances to meet the required number of ECS instances.</li>
@@ -1599,19 +1727,19 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean compensateWithOnDemand;
 
         /**
-         * <p>The CPU options.</p>
+         * <p>The CPU-related configuration options.</p>
          */
         @NameInMap("cpu_options")
         public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupCpuOptions cpuOptions;
 
         /**
-         * <p>The configurations of the data disks for nodes, such as the disk category and size.</p>
+         * <p>The combination of configurations such as the type and size of the data cloud disks for the node.</p>
          */
         @NameInMap("data_disks")
         public java.util.List<DataDisk> dataDisks;
 
         /**
-         * <p>The deployment set ID.</p>
+         * <p>The ID of the deployment set.</p>
          * 
          * <strong>example:</strong>
          * <p>ds-bp1d19mmbsv3jf6xxxxx</p>
@@ -1635,7 +1763,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public java.util.List<DiskInit> diskInit;
 
         /**
-         * <p>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</p>
+         * <p>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. When enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1644,7 +1772,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean enableHighDensityMode;
 
         /**
-         * <p>The custom image ID. You can call the DescribeKubernetesVersionMetadata operation to query the images supported by the system.</p>
+         * <p>The ID of the custom image. You can call the <code>DescribeKubernetesVersionMetadata</code> operation to query the images supported by the system.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun_3_x64_20G_alibase_20241218.vhd</p>
@@ -1653,7 +1781,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The operating system image type. Valid values:</p>
+         * <p>The type of the operating system image. Valid values:</p>
          * <ul>
          * <li><code>AliyunLinux</code>: Alinux2 image.</li>
          * <li><code>AliyunLinuxSecurity</code>: Alinux2 UEFI image.</li>
@@ -1663,7 +1791,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
          * <li><code>CentOS</code>: CentOS image.</li>
          * <li><code>Windows</code>: Windows image.</li>
          * <li><code>WindowsCore</code>: Windows Core image.</li>
-         * <li><code>ContainerOS</code>: container-optimized image.</li>
+         * <li><code>ContainerOS</code>: Container-optimized image.</li>
          * <li><code>AliyunLinux3ContainerOptimized</code>: Alinux3 container-optimized image.</li>
          * </ul>
          * 
@@ -1674,7 +1802,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String imageType;
 
         /**
-         * <p>The billing method of nodes in the node pool. Valid values:</p>
+         * <p>The billing method of the nodes in the node pool. Valid values:</p>
          * <ul>
          * <li><code>PrePaid</code>: Subscription.</li>
          * <li><code>PostPaid</code>: Pay-as-you-go.</li>
@@ -1687,25 +1815,22 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String instanceChargeType;
 
         /**
-         * <p>The instance property configurations.</p>
+         * <p>The instance attribute configurations.</p>
          */
         @NameInMap("instance_patterns")
         public java.util.List<InstancePatterns> instancePatterns;
 
         /**
-         * <p>The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase an instance of the first instance type in the list. If the purchase fails, the system tries the next instance type until the node is created. The actual instance type purchased may vary based on inventory.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ecs.n4.large</p>
+         * <p>The list of instance types for nodes. You can select multiple instance types as backups. When a node is created, the system attempts to purchase the first instance type in the list and proceeds to the next until the creation succeeds. The final purchased instance type may vary depending on inventory.</p>
          */
         @NameInMap("instance_types")
         public java.util.List<String> instanceTypes;
 
         /**
-         * <p>The billing method of the public IP address for nodes. Valid values:</p>
+         * <p>The billing method for the public IP address of the node. Valid values:</p>
          * <ul>
          * <li>PayByBandwidth: Pay-by-bandwidth.</li>
-         * <li>PayByTraffic: Pay-by-traffic.</li>
+         * <li>PayByTraffic: Pay-by-data-transfer.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1715,7 +1840,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String internetChargeType;
 
         /**
-         * <p>The maximum outbound public bandwidth of the node. Unit: Mbit/s. Valid values: 1 to 100.</p>
+         * <p>The maximum outbound bandwidth for the public IP address of the node. Unit: Mbit/s. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1724,8 +1849,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long internetMaxBandwidthOut;
 
         /**
-         * <p>The name of the key pair. You must specify this parameter or the login_password parameter.
-         * If the node pool is a managed node pool, only key_pair is supported.</p>
+         * <p>The name of the key pair. You must specify either this parameter or <code>login_password</code>.</p>
+         * <p>If the node pool is a managed node pool, only <code>key_pair</code> is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>pro-nodepool</p>
@@ -1736,8 +1861,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to log on to the created ECS instances as a non-root user. Valid values:</p>
          * <ul>
-         * <li>true: Logs on as a non-root user (ecs-user).</li>
-         * <li>false: Logs on as the root user.</li>
+         * <li><p>true: Logs on as a non-root user (ecs-user).</p>
+         * </li>
+         * <li><p>false: Logs on as the root user.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1747,8 +1874,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean loginAsNonRoot;
 
         /**
-         * <p>The SSH logon password. You must specify this parameter or the key_pair parameter. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-         * For security reasons, the password is encrypted in the query result.</p>
+         * <p>The SSH logon password. You must specify either this parameter or <code>key_pair</code>. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</p>
+         * <p>For security reasons, the password in the query result is encrypted.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -1757,16 +1884,16 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String loginPassword;
 
         /**
-         * <p>The elastic scaling policy for ECS instances in a multi-zone scaling group. Valid values:</p>
+         * <p>The scaling policy for ECS instances in a multi-zone scaling group. Valid values:</p>
          * <ul>
-         * <li><p><code>PRIORITY</code>: Scales ECS instances based on the vSwitches specified by VSwitchIds.N. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</p>
+         * <li><p><code>PRIORITY</code>: Scales ECS instances based on the priorities of the vSwitches that you specify in VSwitchIds.N. If ECS instances cannot be created in the active zone of the highest-priority vSwitch, the system automatically uses the next highest-priority vSwitch to create ECS instances.</p>
          * </li>
-         * <li><p><code>COST_OPTIMIZED</code>: Creates ECS instances based on the vCPU unit price in ascending order. When the scaling configuration settings specify multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the <code>CompensateWithOnDemand</code> parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to inventory issues.</p>
+         * <li><p><code>COST_OPTIMIZED</code>: Creates ECS instances based on the unit prices of vCPUs in ascending order. If the scaling configuration specifies multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the <code>CompensateWithOnDemand</code> parameter to specify whether to automatically create pay-as-you-go instances if spot instances cannot be created due to insufficient inventory or other reasons.</p>
          * <blockquote>
-         * <p>The <code>COST_OPTIMIZED</code> value is active only when the scaling configuration settings specify multiple instance types or use spot instances.</p>
+         * <p><code>COST_OPTIMIZED</code> takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.</p>
          * </blockquote>
          * </li>
-         * <li><p><code>BALANCE</code>: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to inventory shortages, you can call the <code>RebalanceInstances</code> operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.</p>
+         * <li><p><code>BALANCE</code>: Evenly allocates ECS instances across the zones specified in the scaling group. If the instances are unevenly distributed across zones due to insufficient inventory or other reasons, you can call the <code>RebalanceInstances</code> operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.</p>
          * </li>
          * </ul>
          * 
@@ -1777,7 +1904,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String multiAzPolicy;
 
         /**
-         * <p>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</p>
+         * <p>The minimum number of pay-as-you-go instances required in the scaling group. Valid values: [0,1000]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1786,7 +1913,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long onDemandBaseCapacity;
 
         /**
-         * <p>The percentage of pay-as-you-go instances among the extra instances that exceed the minimum number of pay-as-you-go instances specified by on_demand_base_capacity. Valid values: 0 to 100.</p>
+         * <p>The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (<code>on_demand_base_capacity</code>) in the scaling group. Valid values: [0,100].</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -1795,10 +1922,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long onDemandPercentageAboveBaseCapacity;
 
         /**
-         * <p>The subscription duration of the node. This parameter takes effect and is required only when instance_charge_type is set to PrePaid. Valid values:</p>
+         * <p>The subscription duration of the nodes. This parameter is required and takes effect only when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
          * <ul>
-         * <li>If period_unit is set to Week: 1, 2, 3, and 4.</li>
-         * <li>If period_unit is set to Month: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</li>
+         * <li>When <code>period_unit</code> is set to <code>Week</code>, valid values are 1, 2, 3, and 4.</li>
+         * <li>When <code>period_unit</code> is set to <code>Month</code>, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1808,10 +1935,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long period;
 
         /**
-         * <p>The billing cycle of the node. This parameter is required when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
+         * <p>The billing cycle of the nodes. This parameter is required when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
          * <ul>
-         * <li><code>Month</code>: Month.</li>
-         * <li><code>Week</code>: Week.</li>
+         * <li><code>Month</code>: Month is used as the billing cycle unit.</li>
+         * <li><code>Week</code>: Week is used as the billing cycle unit.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1821,7 +1948,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String periodUnit;
 
         /**
-         * <p><strong>[Deprecated]</strong> The operating system distribution. Valid values:</p>
+         * <p><strong>[Deprecated]</strong></p>
+         * <p>The operating system distribution. Valid values:</p>
          * <ul>
          * <li><code>CentOS</code></li>
          * <li><code>AliyunLinux</code></li>
@@ -1842,7 +1970,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupPrivatePoolOptions privatePoolOptions;
 
         /**
-         * <p><strong>[Deprecated]</strong> Use the ram_role_name parameter instead.</p>
+         * <p><strong>[Deprecated]</strong> Use <code>ram_role_name</code> instead.</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****</p>
@@ -1851,7 +1979,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String ramPolicy;
 
         /**
-         * <p>The name of the Resource Access Management (RAM) role for worker nodes.</p>
+         * <p>The name of the RAM role for worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****</p>
@@ -1860,19 +1988,19 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String ramRoleName;
 
         /**
-         * <p>The list of ApsaraDB RDS instances. If this list is specified, the ECS instances of the cluster nodes are automatically added to the RDS access whitelist.</p>
+         * <p>If ApsaraDB RDS instances are specified, the ECS instances in the cluster nodes are automatically added to the whitelists of the ApsaraDB RDS instances.</p>
          */
         @NameInMap("rds_instances")
         public java.util.List<String> rdsInstances;
 
         /**
-         * <p>The resource pool and resource pool policy used when creating instances.</p>
+         * <p>The resource pool and resource pool policy used to create instances.</p>
          */
         @NameInMap("resource_pool_options")
         public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupResourcePoolOptions resourcePoolOptions;
 
         /**
-         * <p>The scaling group ID.</p>
+         * <p>The ID of the scaling group.</p>
          * 
          * <strong>example:</strong>
          * <p>asg-2ze8n5qw4atggut8****</p>
@@ -1881,10 +2009,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String scalingGroupId;
 
         /**
-         * <p>The scaling group mode. Valid values:</p>
+         * <p>The scaling pattern of the scaling group. Valid values:</p>
          * <ul>
-         * <li><code>release</code>: Standard mode. Scales by creating and releasing ECS instances based on the requested resource usage.</li>
-         * <li><code>recycle</code>: Swift mode. Scales by creating, stopping, and starting instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.</li>
+         * <li><code>release</code>: Standard pattern. The scaling group scales instances by creating and releasing ECS instances based on the requested resource usage.</li>
+         * <li><code>recycle</code>: Swift pattern. The scaling group scales instances by creating, stopping, and starting ECS instances to accelerate subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources. This does not apply to instances with local disks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1895,7 +2023,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
         /**
          * <p><strong>[Deprecated]</strong></p>
-         * <p>The security group ID of the node pool. If the node pool is associated with multiple security groups, this value is the first ID in <code>security_group_ids</code>.</p>
+         * <p>The ID of the security group for the node pool. If the node pool is associated with multiple security groups, this value is the first value in <code>security_group_ids</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-2ze1iuk12m2sb4c4****</p>
@@ -1913,9 +2041,9 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
          * <p>Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Enables Alibaba Cloud OS security hardening.</li>
-         * <li><code>false</code>: Disables Alibaba Cloud OS security hardening.
-         * Default value: <code>false</code>.</li>
+         * <li><code>false</code>: Disables Alibaba Cloud OS security hardening.</li>
          * </ul>
+         * <p>Default value: <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1924,7 +2052,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean securityHardeningOs;
 
         /**
-         * <p>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.</p>
+         * <p>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for the Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1933,7 +2061,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean socEnabled;
 
         /**
-         * <p>The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest costs. Valid values: [1,10].</p>
+         * <p>The number of available instance types. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: [1,10].</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -1942,7 +2070,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long spotInstancePools;
 
         /**
-         * <p>Specifies whether to enable spot instance replenishment. After this feature is enabled, when the scaling group receives a system message that a spot instance will be reclaimed, it attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</p>
+         * <p>Specifies whether to enable spot instance replenishment. When enabled, if the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Enables spot instance replenishment.</li>
          * <li><code>false</code>: Disables spot instance replenishment.</li>
@@ -1961,13 +2089,13 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public java.util.List<DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroupSpotPriceLimit> spotPriceLimit;
 
         /**
-         * <p>The spot instance type. Valid values:</p>
+         * <p>The bidding strategy for spot instances. Valid values:</p>
          * <ul>
          * <li>NoSpot: Non-spot instance.</li>
          * <li>SpotWithPriceLimit: Sets a maximum price for the spot instance.</li>
-         * <li>SpotAsPriceGo: The system automatically places bids based on the current market price.</li>
+         * <li>SpotAsPriceGo: The system automatically bids based on the current market price.
+         * For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</li>
          * </ul>
-         * <p>For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>NoSpot</p>
@@ -1976,10 +2104,10 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String spotStrategy;
 
         /**
-         * <p>Specifies whether to enable the burst mode (performance burst) for the system cloud disk of the node. Valid values:</p>
+         * <p>Specifies whether to enable performance burst for the system cloud disk of the node. Valid values:</p>
          * <ul>
-         * <li>true: Enables the burst mode. When a volatile workload faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual workload conditions until the workload returns to a steady state.</li>
-         * <li>false: Disables the burst mode.</li>
+         * <li>true: Enables performance burst. When enabled, if a fluctuating workload faces sudden data read/write pressure, the cloud disk temporarily boosts its performance based on the actual workload until the workload returns to a steady state.</li>
+         * <li>false: Disables performance burst.</li>
          * </ul>
          * <p>This parameter is supported only when <code>system_disk_category</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
@@ -1990,13 +2118,13 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean systemDiskBurstingEnabled;
 
         /**
-         * <p>The categories of the system cloud disk. If a disk category with a higher priority is unavailable, the system automatically attempts to use the next priority disk category to create the system cloud disk.</p>
+         * <p>The multiple types of system cloud disks. If a high-priority disk type is unavailable, the system automatically attempts to use the next priority disk type to create the system cloud disk.</p>
          */
         @NameInMap("system_disk_categories")
         public java.util.List<String> systemDiskCategories;
 
         /**
-         * <p>The category of the system cloud disk. Valid values:</p>
+         * <p>The type of the system cloud disk. Valid values:</p>
          * <ul>
          * <li><code>cloud_efficiency</code>: Ultra disk.</li>
          * <li><code>cloud_ssd</code>: Standard SSD.</li>
@@ -2012,7 +2140,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String systemDiskCategory;
 
         /**
-         * <p>The encryption algorithm used for the system cloud disk. Valid values: aes-256.</p>
+         * <p>The encryption algorithm used for the system cloud disk. Valid value: aes-256.</p>
          * 
          * <strong>example:</strong>
          * <p>aes-256</p>
@@ -2034,7 +2162,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Boolean systemDiskEncrypted;
 
         /**
-         * <p>The ID of the KMS key used for the system cloud disk.</p>
+         * <p>The ID of the Key Management Service (KMS) key used for the system cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -2043,12 +2171,12 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String systemDiskKmsKeyId;
 
         /**
-         * <p>The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD standard SSD</a>. Valid values:</p>
+         * <p>The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD standard SSD</a>. Valid values:</p>
          * <ul>
          * <li>PL0: Medium concurrent I/O performance and relatively stable read/write latency.</li>
          * <li>PL1: Medium concurrent I/O performance and relatively stable read/write latency.</li>
          * <li>PL2: High concurrent I/O performance and stable read/write latency.</li>
-         * <li>PL3: Extremely high concurrent I/O performance and highly stable read/write latency.</li>
+         * <li>PL3: Ultra-high concurrent I/O performance and extremely stable read/write latency.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2058,7 +2186,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String systemDiskPerformanceLevel;
 
         /**
-         * <p>The provisioned read/write IOPS for the system cloud disk. This parameter is configured when the disk category is <code>cloud_auto</code>.</p>
+         * <p>The provisioned read/write IOPS for the system cloud disk of the node. This parameter is configured when the disk type is cloud_auto.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2067,8 +2195,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long systemDiskProvisionedIops;
 
         /**
-         * <p>The size of the system cloud disk. Unit: GiB.</p>
-         * <p>Valid values: [20,2048].</p>
+         * <p>The size of the system cloud disk for the node. Unit: GiB. Valid values: [20,2048].</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -2549,7 +2676,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long healthyNodes;
 
         /**
-         * <p>The number of nodes being created.</p>
+         * <p>The number of nodes that are being created.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2567,7 +2694,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long offlineNodes;
 
         /**
-         * <p>The number of nodes being removed.</p>
+         * <p>The number of nodes that are being removed.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2576,7 +2703,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public Long removingNodes;
 
         /**
-         * <p>The number of nodes in the serving state.</p>
+         * <p>The number of working nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -2587,11 +2714,11 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>The state of the node pool. Valid values:</p>
          * <ul>
-         * <li><code>active</code>: Activated.</li>
-         * <li><code>scaling</code>: Scaling.</li>
-         * <li><code>removing</code>: Removing nodes.</li>
-         * <li><code>deleting</code>: Deleting.</li>
-         * <li><code>updating</code>: Updating.</li>
+         * <li><code>active</code>: active</li>
+         * <li><code>scaling</code>: scaling</li>
+         * <li><code>removing</code>: removing</li>
+         * <li><code>deleting</code>: deleting</li>
+         * <li><code>updating</code>: updating</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2601,7 +2728,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The number of nodes in the node pool.</p>
+         * <p>The total number of nodes in the node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -2684,8 +2811,8 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to enable the confidential computing cluster. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Enabled.</li>
-         * <li><code>false</code>: Disabled.</li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2711,7 +2838,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolsResponseBodyNodepools extends TeaModel {
         /**
-         * <p>The auto mode configuration.</p>
+         * <p>The intelligent hosting configuration.</p>
          */
         @NameInMap("auto_mode")
         public DescribeClusterNodePoolsResponseBodyNodepoolsAutoMode autoMode;
@@ -2723,22 +2850,22 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsAutoScaling autoScaling;
 
         /**
-         * <p>The Lingjun node group information.</p>
+         * <p>The information about the Lingjun node group.</p>
          */
         @NameInMap("eflo_node_group")
         public DescribeClusterNodePoolsResponseBodyNodepoolsEfloNodeGroup efloNodeGroup;
 
         /**
-         * <p><strong>[Deprecated]</strong> The network configuration of the edge node pool. This parameter is valid only for node pools of the edge type.</p>
+         * <p><strong>[Deprecated]</strong> The network-related configuration of the edge node pool. This value is valid only for node pools of the edge type.</p>
          */
         @NameInMap("interconnect_config")
         public DescribeClusterNodePoolsResponseBodyNodepoolsInterconnectConfig interconnectConfig;
 
         /**
-         * <p>The network type of the edge node pool. This parameter takes effect only when type is set to edge. Valid values:</p>
+         * <p>The network type of the edge node pool. This parameter takes effect only for node pools whose type is edge. Valid values:</p>
          * <ul>
-         * <li>basic: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</li>
-         * <li>private: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN, which provides higher cloud-edge communication quality and more effective security assurance.</li>
+         * <li>basic: Public network. Nodes in cloud node pool interact with cloud nodes over the public network. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</li>
+         * <li>private: Private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security assurance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2748,7 +2875,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public String interconnectMode;
 
         /**
-         * <p>The cluster-related configurations.</p>
+         * <p>The cluster-related configuration.</p>
          */
         @NameInMap("kubernetes_config")
         public DescribeClusterNodePoolsResponseBodyNodepoolsKubernetesConfig kubernetesConfig;
@@ -2760,7 +2887,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsManagement management;
 
         /**
-         * <p>The maximum number of nodes that the node pool can accommodate. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the node pool is only limited by the maximum number of nodes that the entire cluster can accommodate. For edge node pools, this value is typically greater than 0. For ESS node pools and default edge node pools, this value is 0.</p>
+         * <p>The maximum number of nodes allowed in the edge node pool. The value must be greater than or equal to 0. A value of 0 indicates no additional limit, meaning the limit is only subject to the maximum number of nodes the entire cluster can accommodate. For edge node pools, this value is usually greater than 0. For node pools of the ess type and default edge type, this value is 0.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -2787,7 +2914,7 @@ public class DescribeClusterNodePoolsResponseBody extends TeaModel {
         public DescribeClusterNodePoolsResponseBodyNodepoolsNodepoolInfo nodepoolInfo;
 
         /**
-         * <p>The scaling group configurations of the node pool.</p>
+         * <p>The scaling group configuration of the node pool.</p>
          */
         @NameInMap("scaling_group")
         public DescribeClusterNodePoolsResponseBodyNodepoolsScalingGroup scalingGroup;

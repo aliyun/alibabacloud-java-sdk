@@ -5,28 +5,28 @@ import com.aliyun.tea.*;
 
 public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
     /**
-     * <p>The auto mode configuration.</p>
+     * <p>インテリジェント管理構成。</p>
      */
     @NameInMap("auto_mode")
     public DescribeClusterNodePoolDetailResponseBodyAutoMode autoMode;
 
     /**
-     * <p>The auto scaling configuration of the node pool.</p>
+     * <p>ノードプールの auto scaling 構成。</p>
      */
     @NameInMap("auto_scaling")
     public DescribeClusterNodePoolDetailResponseBodyAutoScaling autoScaling;
 
     /**
-     * <p>The Lingjun node group information.</p>
+     * <p>Lingjun ノードグループ情報 (フォーマット)。</p>
      */
     @NameInMap("eflo_node_group")
     public DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup efloNodeGroup;
 
     /**
-     * <p>Specifies whether pods in the node pool use the host network mode. Valid values:</p>
+     * <p>Pod ネットワークモードでホストネットワークモードを使用するかどうかを指定します。</p>
      * <ul>
-     * <li><code>true</code>: host network. Pods directly use the network stack of the host and share the IP address and ports with the host.</li>
-     * <li><code>false</code>: container network. Pods have independent network stacks and do not occupy host network ports.</li>
+     * <li>true: ホストネットワーク。Pod はホストのネットワークスタックを直接使用し、ホストと IP アドレスおよびポートを共有します。</li>
+     * <li>false: コンテナネットワーク。Pod は独立したネットワークスタックを持ち、ホストのネットワークポートを占有しません。</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,16 +36,17 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
     public Boolean hostNetwork;
 
     /**
-     * <p><strong>[Deprecated]</strong> The network configuration related to the edge node pool. This parameter is valid only for node pools whose type is edge.</p>
+     * <p><strong>[非推奨]</strong></p>
+     * <p>エッジノードプールのネットワーク関連の構成。この値は、タイプが edge のノードプールに対してのみ意味を持ちます。</p>
      */
     @NameInMap("interconnect_config")
     public DescribeClusterNodePoolDetailResponseBodyInterconnectConfig interconnectConfig;
 
     /**
-     * <p>The network type of the edge node pool. This parameter takes effect only when <code>type</code> is set to <code>edge</code>. Valid values:</p>
+     * <p>エッジノードプールのネットワークタイプ。このパラメーターは、タイプが edge のノードプールに対してのみ有効です。有効な値:</p>
      * <ul>
-     * <li><code>basic</code>: Internet. Nodes in cloud node pool interact with cloud nodes over the Internet. Applications in cloud node pool cannot directly access the internal network of the cloud VPC.</li>
-     * <li><code>private</code>: private network. Nodes in cloud node pool connect the cloud and on-premises networks through Express Connect circuits, VPNs, or CEN. This provides higher cloud-edge communication quality and more effective security protection.</li>
+     * <li>basic: パブリックネットワーク。クラウドノードプール内のノードは、パブリックネットワーク経由でクラウドノードと対話します。クラウドノードプール内のアプリケーションは、クラウド VPC の内部ネットワークに直接アクセスできません。</li>
+     * <li>private: 非公開ネットワーク。クラウドノードプール内のノードは、Express Connect 回線、VPN、または CEN を介してクラウドとオンプレミスネットワークを接続します。これにより、クラウドエッジ間の通信品質が向上し、より効果的なセキュリティ保証が提供されます。</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,10 +56,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
     public String interconnectMode;
 
     /**
-     * <p>Specifies whether Layer 3 network connectivity is enabled among nodes in the edge node pool. Valid values:</p>
+     * <p>エッジノードプール内のノードがレイヤー 3 ネットワーク経由で相互に通信する作業ができるかどうかを示します。</p>
      * <ul>
-     * <li><code>true</code>: enabled. Layer 3 network connectivity is enabled among all nodes in the node pool.</li>
-     * <li><code>false</code>: disabled. Layer 3 network connectivity is disabled among all hosts in the node pool.</li>
+     * <li>true: 接続済み。ノードプール内のすべてのノードがレイヤー 3 ネットワーク経由で相互に通信できます。</li>
+     * <li>false: 切断済み。ノードプール内のすべてのノードはレイヤー 3 ネットワーク経由で相互に通信できません。</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,19 +69,20 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
     public Boolean intranet;
 
     /**
-     * <p>The cluster-related configurations.</p>
+     * <p>クラスター関連の構成。</p>
      */
     @NameInMap("kubernetes_config")
     public DescribeClusterNodePoolDetailResponseBodyKubernetesConfig kubernetesConfig;
 
     /**
-     * <p>The managed node pool configuration.</p>
+     * <p>マネージドノードプールの構成。</p>
      */
     @NameInMap("management")
     public DescribeClusterNodePoolDetailResponseBodyManagement management;
 
     /**
-     * <p><strong>[Deprecated]</strong> The maximum number of nodes that an edge node pool can accommodate.</p>
+     * <p><strong>[非推奨]</strong></p>
+     * <p>エッジノードプールで許可されるノードの最大値。</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -89,37 +91,37 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
     public Long maxNodes;
 
     /**
-     * <p>The list of node components.</p>
+     * <p>ノードコンポーネントのリスト。</p>
      */
     @NameInMap("node_components")
     public java.util.List<DescribeClusterNodePoolDetailResponseBodyNodeComponents> nodeComponents;
 
     /**
-     * <p>The node configuration.</p>
+     * <p>ノード構成。</p>
      */
     @NameInMap("node_config")
     public DescribeClusterNodePoolDetailResponseBodyNodeConfig nodeConfig;
 
     /**
-     * <p>The node pool configuration.</p>
+     * <p>ノードプールの構成。</p>
      */
     @NameInMap("nodepool_info")
     public DescribeClusterNodePoolDetailResponseBodyNodepoolInfo nodepoolInfo;
 
     /**
-     * <p>The scaling group configurations of the node pool.</p>
+     * <p>ノードプールのスケーリンググループ構成。</p>
      */
     @NameInMap("scaling_group")
     public DescribeClusterNodePoolDetailResponseBodyScalingGroup scalingGroup;
 
     /**
-     * <p>The status of the node pool.</p>
+     * <p>ノードプールのステータス。</p>
      */
     @NameInMap("status")
     public DescribeClusterNodePoolDetailResponseBodyStatus status;
 
     /**
-     * <p>The TEE cluster configuration.</p>
+     * <p>機密コンピューティングクラスターの構成。</p>
      */
     @NameInMap("tee_config")
     public DescribeClusterNodePoolDetailResponseBodyTeeConfig teeConfig;
@@ -259,7 +261,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyAutoMode extends TeaModel {
         /**
-         * <p>Specifies whether auto mode is enabled.</p>
+         * <p>インテリジェント管理が有効かどうかを示します。</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -282,9 +284,85 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig extends TeaModel {
+        /**
+         * <p>GPU ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-gpu-utilization-threshold 値が継承されます。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.3</p>
+         */
+        @NameInMap("gpu_utilization_threshold")
+        public String gpuUtilizationThreshold;
+
+        /**
+         * <p>このノードプールのスケールダウンを有効にするかどうかを指定します。指定されていない場合、グローバルの --scale-down-enabled 値が継承されます。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scale_down_enabled")
+        public Boolean scaleDownEnabled;
+
+        /**
+         * <p>ノードがスケールダウンされるまでに継続的に低使用率である持続時間。10m や 1h などの Go の duration 構文を使用します。指定されていない場合、グローバルの --scale-down-unneeded-time 値が継承されます。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10m</p>
+         */
+        @NameInMap("unneeded_duration")
+        public String unneededDuration;
+
+        /**
+         * <p>標準ノードの低使用率しきい値。有効な値: [0,1]。指定されていない場合、グローバルの --scale-down-utilization-threshold 値が継承されます。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.5</p>
+         */
+        @NameInMap("utilization_threshold")
+        public String utilizationThreshold;
+
+        public static DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig build(java.util.Map<String, ?> map) throws Exception {
+            DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig self = new DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig setGpuUtilizationThreshold(String gpuUtilizationThreshold) {
+            this.gpuUtilizationThreshold = gpuUtilizationThreshold;
+            return this;
+        }
+        public String getGpuUtilizationThreshold() {
+            return this.gpuUtilizationThreshold;
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig setScaleDownEnabled(Boolean scaleDownEnabled) {
+            this.scaleDownEnabled = scaleDownEnabled;
+            return this;
+        }
+        public Boolean getScaleDownEnabled() {
+            return this.scaleDownEnabled;
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig setUnneededDuration(String unneededDuration) {
+            this.unneededDuration = unneededDuration;
+            return this;
+        }
+        public String getUnneededDuration() {
+            return this.unneededDuration;
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig setUtilizationThreshold(String utilizationThreshold) {
+            this.utilizationThreshold = utilizationThreshold;
+            return this;
+        }
+        public String getUtilizationThreshold() {
+            return this.utilizationThreshold;
+        }
+
+    }
+
     public static class DescribeClusterNodePoolDetailResponseBodyAutoScaling extends TeaModel {
         /**
-         * <p>The peak bandwidth of the elastic IP address (EIP). Valid values: 1 to 100. Unit: Mbit/s.</p>
+         * <p>Elastic IP (EIP) のピーク帯域幅。有効な値: 1～100。単位: Mbit/s。</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -293,10 +371,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long eipBandwidth;
 
         /**
-         * <p>The billing method of the EIP. Valid values:</p>
+         * <p>EIP の課金方法。有効な値:</p>
          * <ul>
-         * <li><code>PayByBandwidth</code>: pay-by-bandwidth</li>
-         * <li><code>PayByTraffic</code>: pay-by-data-transfer</li>
+         * <li><code>PayByBandwidth</code>: 帯域幅課金。</li>
+         * <li><code>PayByTraffic</code>: データ転送量課金。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -306,14 +384,12 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String eipInternetChargeType;
 
         /**
-         * <p>Specifies whether auto scaling is enabled. Valid values:</p>
+         * <p>auto scaling を有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><p><code>true</code>: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales the node resources based on the configured minimum and maximum numbers of instances. For clusters of Kubernetes 1.24 and later, node instant elasticity is enabled by default. For clusters earlier than Kubernetes 1.24, node auto scaling is enabled by default. For more information, see <a href="https://help.aliyun.com/document_detail/2746785.html">Node scaling</a>.</p>
-         * </li>
-         * <li><p><code>false</code>: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes and always maintains the number of nodes at the expected value.</p>
-         * </li>
+         * <li><code>true</code>: ノードプールの auto scaling を有効にします。クラスターの容量計画がアプリケーション Pod のスケジューリング要件を満たせない場合、ACK は設定されたインスタンスの最小値と最大値に基づいてノードリソースを自動的にスケーリングします。Kubernetes 1.24 以降のクラスターでは、ジャストインタイム弾力性がデフォルトで有効になります。Kubernetes 1.24 より前のクラスターでは、auto scaling がデフォルトで有効になります。詳細については、「<a href="https://help.aliyun.com/document_detail/2746785.html">ノードの auto scaling</a>」を参照してください。</li>
+         * <li><code>false</code>: auto scaling を無効にします。ACK は、設定された期待ノード数に基づいてノードプール内のノード数を調整し、常にノード数を期待値に維持します。
+         * このパラメーターが false にセットされている場合、<code>auto_scaling</code> 内の他の構成パラメーターは効果を発揮しません。</li>
          * </ul>
-         * <p>If this parameter is set to false, other configuration parameters in <code>auto_scaling</code> do not take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -322,10 +398,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>Specifies whether to associate an EIP. Valid values:</p>
+         * <p>EIP をバインドするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: associates an EIP.</li>
-         * <li><code>false</code>: does not associate an EIP.</li>
+         * <li><code>true</code>: EIP をバインドします。</li>
+         * <li><code>false</code>: EIP をバインドしません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -335,7 +411,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean isBondEip;
 
         /**
-         * <p>The maximum number of scalable instances in the node pool, excluding existing instances.</p>
+         * <p>既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最大値。</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -344,7 +420,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long maxInstances;
 
         /**
-         * <p>The minimum number of scalable instances in the node pool, excluding existing instances.</p>
+         * <p>既存のインスタンスを除く、ノードプール内のスケーラブルなインスタンスの最小値。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -353,12 +429,36 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long minInstances;
 
         /**
-         * <p>The auto scaling type, which is classified by the type of auto scaling instances. Valid values:</p>
+         * <p>ノードプール内でのスケールアウトの優先ポリシー。有効な値: byInstanceType (ノードプールに渡されたインスタンスタイプの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、byInstanceTypeFamily (ノードプールに渡されたインスタンスファミリーの注文に基づいてスケールアウトします。ランクが高いほど優先度が高くなります)、および none (優先ソートは実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択します)。空の値または none は、優先ソートが実行されず、auto scaling コンポーネントがオンデマンドでインスタンスを選択することを示します。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>byInstanceType</p>
+         */
+        @NameInMap("priority_policy")
+        public String priorityPolicy;
+
+        /**
+         * <p>ノードプールレベルのスケールダウン構成。この構成は scaling_config_enabled が true にセットされている場合にのみ効果を発揮します。指定されていないサブフィールドは、auto scaling コンポーネントのグローバル構成を継承します。</p>
+         */
+        @NameInMap("scaling_config")
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig scalingConfig;
+
+        /**
+         * <p>ノードプールレベルのスケーリング構成を有効にするかどうかを指定します。このパラメーターは scaling_config にのみ適用されます。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scaling_config_enabled")
+        public Boolean scalingConfigEnabled;
+
+        /**
+         * <p>auto scaling タイプ。auto scaling インスタンスタイプによって分類されます。有効な値:</p>
          * <ul>
-         * <li><code>cpu</code>: regular instance</li>
-         * <li><code>gpu</code>: GPU-accelerated instance</li>
-         * <li><code>gpushare</code>: shared GPU-accelerated instance</li>
-         * <li><code>spot</code>: spot instance</li>
+         * <li><code>cpu</code>: スタンダードインスタンス。</li>
+         * <li><code>gpu</code>: GPU アクセラレーションインスタンス。</li>
+         * <li><code>gpushare</code>: 共有 GPU インスタンス。</li>
+         * <li><code>spot</code>: スポットインスタンス。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,6 +520,30 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
             return this.minInstances;
         }
 
+        public DescribeClusterNodePoolDetailResponseBodyAutoScaling setPriorityPolicy(String priorityPolicy) {
+            this.priorityPolicy = priorityPolicy;
+            return this;
+        }
+        public String getPriorityPolicy() {
+            return this.priorityPolicy;
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScaling setScalingConfig(DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig scalingConfig) {
+            this.scalingConfig = scalingConfig;
+            return this;
+        }
+        public DescribeClusterNodePoolDetailResponseBodyAutoScalingScalingConfig getScalingConfig() {
+            return this.scalingConfig;
+        }
+
+        public DescribeClusterNodePoolDetailResponseBodyAutoScaling setScalingConfigEnabled(Boolean scalingConfigEnabled) {
+            this.scalingConfigEnabled = scalingConfigEnabled;
+            return this;
+        }
+        public Boolean getScalingConfigEnabled() {
+            return this.scalingConfigEnabled;
+        }
+
         public DescribeClusterNodePoolDetailResponseBodyAutoScaling setType(String type) {
             this.type = type;
             return this;
@@ -432,13 +556,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyEfloNodeGroup extends TeaModel {
         /**
-         * <p>Specifies whether to enable automatic addition to the Lingjun node pool.</p>
+         * <p>Lingjun ノードプールで自動追加が有効かどうかを示します。</p>
          */
         @NameInMap("auto_attach_enabled")
         public Boolean autoAttachEnabled;
 
         /**
-         * <p>The ID of the Lingjun cluster.</p>
+         * <p>Lingjun クラスターの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>i113790071760688002461</p>
@@ -447,7 +571,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The ID of the Lingjun group.</p>
+         * <p>Lingjun グループの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>i128147721760688002463</p>
@@ -456,7 +580,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The name of the worker RAM role used by the Lingjun node pool.</p>
+         * <p>Lingjun ノードプールで使用される作業 RAM ロール。</p>
          */
         @NameInMap("worker_ram_role_name")
         public String workerRamRoleName;
@@ -502,7 +626,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyInterconnectConfig extends TeaModel {
         /**
-         * <p><strong>[Deprecated]</strong> The network bandwidth of the edge-enhanced node pool. Unit: Mbit/s.</p>
+         * <p><strong>[非推奨]</strong></p>
+         * <p>エッジ最適化ノードプールのネットワーク帯域幅 (Mbit/s)。</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -511,7 +636,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long bandwidth;
 
         /**
-         * <p><strong>[Deprecated]</strong> The instance ID of the Cloud Connect Network (CCN) attached to the edge-enhanced node pool.</p>
+         * <p><strong>[非推奨]</strong></p>
+         * <p>エッジ最適化ノードプールにアタッチされた Cloud Connect Network (CCN) のインスタンス ID。</p>
          * 
          * <strong>example:</strong>
          * <p>ccn-qm5i0i0q9yi*******</p>
@@ -520,7 +646,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String ccnId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The region of the CCN instance associated with the edge-enhanced node pool.</p>
+         * <p><strong>[非推奨]</strong></p>
+         * <p>エッジ最適化ノードプールにバインドされた CCN インスタンスのリージョン。</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -529,7 +656,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String ccnRegionId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The instance ID of the Cloud Enterprise Network (CEN) attached to the edge-enhanced node pool.</p>
+         * <p><strong>[非推奨]</strong></p>
+         * <p>エッジ最適化ノードプールにアタッチされた Cloud Enterprise Network (CEN) のインスタンス ID。</p>
          * 
          * <strong>example:</strong>
          * <p>cen-ey9k9nfhz0f*******</p>
@@ -538,7 +666,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String cenId;
 
         /**
-         * <p><strong>[Deprecated]</strong> The subscription duration of the edge-enhanced node pool. Unit: months.</p>
+         * <p><strong>[非推奨]</strong></p>
+         * <p>エッジ最適化ノードプールのサブスクリプション期間 (月)。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -595,10 +724,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyKubernetesConfig extends TeaModel {
         /**
-         * <p>Specifies whether to install the CloudMonitor agent on ECS nodes. After the agent is installed, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Valid values:</p>
+         * <p>ECS ノードに CloudMonitor をインストールするかどうかを指定します。インストール後、CloudMonitor コンソールで作成された ECS インスタンスのモニタリング情報のビューを確認できます。推奨。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: installs the CloudMonitor agent on ECS nodes.</li>
-         * <li><code>false</code>: does not install the CloudMonitor agent on ECS nodes.</li>
+         * <li>true: ECS ノードに CloudMonitor をインストールします。</li>
+         * <li>false: ECS ノードに CloudMonitor をインストールしません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -608,10 +737,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean cmsEnabled;
 
         /**
-         * <p>The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:</p>
+         * <p>ノードの CPU 管理ポリシー。クラスターバージョンが 1.12.6 以降の場合、次の 2 つのポリシーがサポートされています。</p>
          * <ul>
-         * <li><code>static</code>: allows you to enhance the CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
-         * <li><code>none</code>: indicates that the existing default CPU affinity scheme is used.</li>
+         * <li>static: 静的ポリシー。ノード上の特定のリソース特性を持つ Pod の CPU アフィニティと排他性を強化できます。</li>
+         * <li>none: 既存のデフォルト CPU アフィニティスキームが有効であることを示します。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -621,19 +750,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String cpuPolicy;
 
         /**
-         * <p>The node labels.</p>
+         * <p>ノードのタグ。</p>
          */
         @NameInMap("labels")
         public java.util.List<Tag> labels;
 
         /**
-         * <p>The custom node name.</p>
-         * <p>A node name consists of three parts: prefix + node IP address substring + suffix:</p>
+         * <p>カスタムノード名。</p>
+         * <p>ノード名は、プレフィックス + ノード IP アドレスの部分文字列 + サフィックスの 3 つの部分で構成されます。</p>
          * <ul>
-         * <li>The prefix and suffix can each consist of one or more parts separated by periods (.). Each part can contain lowercase letters, digits, and hyphens (-). The node name must start and end with a lowercase letter or a digit.</li>
-         * <li>The IP address substring length refers to the number of digits truncated from the end of the node IP address. Valid values: 5 to 12.</li>
+         * <li>プレフィックスとサフィックスは、ドット (.) で区切られた 1 つ以上の部分で構成できます。各部分には、小文字、数字、ハイフン (-) を含めることができます。ノード名は、小文字または数字で始まり、小文字または数字で終わる必要があります。</li>
+         * <li>IP アドレスの部分文字列の長さは、ノード IP アドレスの末尾から切り捨てられる桁数を指します。有効な値: 5 ～ 12。</li>
          * </ul>
-         * <p>For example, if the node IP address is 192.168.0.55, the specified prefix is aliyun.com, the IP address substring length is 5, and the suffix is test, the node name is aliyun.com00055test.</p>
+         * <p>たとえば、ノード IP アドレスが 192.168.0.55 で、指定されたプレフィックスが aliyun.com、IP アドレスの部分文字列の長さが 5、サフィックスが test の場合、ノード名は aliyun.com00055test になります。</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun.com192.XX.YY.55test</p>
@@ -642,7 +771,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String nodeNameMode;
 
         /**
-         * <p>The pre-custom data of the node pool, which is the script that runs before node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
+         * <p>ノードプールの事前カスタムデータ。ノードの初期化前に実行されるスクリプトを指します。詳細については、「<a href="https://help.aliyun.com/document_detail/49121.html">インスタンスユーザーデータの生成</a>」を参照してください。</p>
          * 
          * <strong>example:</strong>
          * <p>dGhpcyBpcyBhIGV4YW1wbGU</p>
@@ -651,11 +780,11 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String preUserData;
 
         /**
-         * <p>The name of the container runtime. ACK supports the following three container runtimes:</p>
+         * <p>コンテナランタイムの名前。ACK は次の 3 つのコンテナランタイムをサポートしています。</p>
          * <ul>
-         * <li>containerd: recommended. Supported by all cluster versions.</li>
-         * <li>Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.</li>
-         * <li>docker: no longer maintained. Supported by clusters of version 1.22 and earlier.</li>
+         * <li>containerd: 推奨。すべてのクラスターバージョンでサポートされています。</li>
+         * <li>Sandboxed-Container.runv: より高い隔離を提供するサンドボックスコンテナ。バージョン 1.31 以前のクラスターでサポートされています。</li>
+         * <li>docker: 保守終了。バージョン 1.22 以前のクラスターでサポートされています。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -665,7 +794,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String runtime;
 
         /**
-         * <p>The container runtime version.</p>
+         * <p>コンテナランタイムのバージョン。</p>
          * 
          * <strong>example:</strong>
          * <p>1.6.38</p>
@@ -674,17 +803,17 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String runtimeVersion;
 
         /**
-         * <p>The node taint information. Taints and tolerations work together to prevent pods from being scheduled onto inappropriate nodes. For more information, see <a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">taint-and-toleration</a>.</p>
+         * <p>ノードの Taint 情報。Taint と Toleration は連携して機能し、Pod が不適切なノードにスケジューリングされたりエビクションされたりするのを防ぎます。詳細については、「<a href="https://kubernetes.io/zh/docs/concepts/scheduling-eviction/taint-and-toleration/">Taint と Toleration</a>」を参照してください。</p>
          */
         @NameInMap("taints")
         public java.util.List<Taint> taints;
 
         /**
-         * <p>Specifies whether nodes are unschedulable after a scale-out. Valid values:</p>
+         * <p>スケールアウト後にノードがスケジュール不可になるかどうかを指定します。</p>
          * <ul>
-         * <li><p>true: The nodes are unschedulable.</p>
+         * <li><p>true: スケジュール不可。</p>
          * </li>
-         * <li><p>false: The nodes are schedulable.</p>
+         * <li><p>false: スケジュール可能。</p>
          * </li>
          * </ul>
          * 
@@ -695,7 +824,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean unschedulable;
 
         /**
-         * <p>The custom data of the node pool, which is the script that runs after node initialization. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
+         * <p>ノードプールのカスタムデータ。ノードの初期化後に実行されるスクリプトを指します。詳細については、「<a href="https://help.aliyun.com/document_detail/49121.html">インスタンスユーザーデータの生成</a>」を参照してください。</p>
          * 
          * <strong>example:</strong>
          * <p>IyEvYmluL3NoCmVjaG8gIkhlbGxvIEFDSyEi</p>
@@ -792,7 +921,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy extends TeaModel {
         /**
-         * <p>Specifies whether manual approval is required for node repair.</p>
+         * <p>ノードの修復に手動での承認が必要かどうかを指定します。</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -801,7 +930,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean approvalRequired;
 
         /**
-         * <p>The ID of the auto-repair policy.</p>
+         * <p>自動修復ポリシーの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>r-xxxxxxxxxx</p>
@@ -810,7 +939,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String autoRepairPolicyId;
 
         /**
-         * <p>The maximum number or percentage of nodes that can be repaired simultaneously when a large number of abnormal nodes exist in the node pool.</p>
+         * <p>ノードプール内に多数の異常なノードが存在する場合に同時に修復できるノードの最大数または割合。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -819,7 +948,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String maxParallelRepairingNodes;
 
         /**
-         * <p>The circuit breaker threshold for auto-repair. When the number or percentage of failed nodes exceeds this threshold, the auto-repair process enters the circuit breaker state and stops initiating new repair actions.</p>
+         * <p>自動修復のサーキットブレーカーしきい値。失敗したノードの数または割合がこのしきい値を超えると、自動修復プロセスはサーキットブレーカー状態に入り、新しい自動修復アクションの開始を停止します。</p>
          * 
          * <strong>example:</strong>
          * <p>10%</p>
@@ -828,10 +957,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String maxUnhealthyNodesThreshold;
 
         /**
-         * <p>Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:</p>
+         * <p>ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_repair が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>true: Node restarts are allowed.</li>
-         * <li>false: Node restarts are not allowed.</li>
+         * <li>true: ノードの再起動を許可します。</li>
+         * <li>false: ノードの再起動を許可しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -889,10 +1018,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy extends TeaModel {
         /**
-         * <p>Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:</p>
+         * <p>kubelet の自動スペックアップを許可するかどうかを指定します。このパラメーターは、auto_upgrade が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>true: Automatic kubelet upgrades are allowed.</li>
-         * <li>false: Automatic kubelet upgrades are not allowed.</li>
+         * <li>true: kubelet の自動スペックアップを許可します。</li>
+         * <li>false: kubelet の自動スペックアップを許可しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -918,7 +1047,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy extends TeaModel {
         /**
-         * <p>The packages to be excluded during vulnerability fixes.</p>
+         * <p>脆弱性修復中に除外するパッケージ。</p>
          * 
          * <strong>example:</strong>
          * <p>kernel</p>
@@ -927,10 +1056,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String excludePackages;
 
         /**
-         * <p>Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:</p>
+         * <p>ノードの再起動を許可するかどうかを指定します。このパラメーターは、auto_vul_fix が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>true: Node restarts are allowed.</li>
-         * <li>false: Node restarts are not allowed.</li>
+         * <li>true: ノードの再起動を許可します。</li>
+         * <li>false: ノードの再起動を許可しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -940,11 +1069,11 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean restartNode;
 
         /**
-         * <p>The vulnerability levels that are allowed for automatic fixes, separated by commas. Valid values:</p>
+         * <p>自動修復が許可される脆弱性レベル。カンマで区切ります。有効な値:</p>
          * <ul>
-         * <li>asap: high</li>
-         * <li>later: medium</li>
-         * <li>nntf: low</li>
+         * <li>asap: 高</li>
+         * <li>later: 中間</li>
+         * <li>nntf: 低</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -986,10 +1115,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable auto-upgrade. Valid values:</p>
+         * <p>自動スペックアップを有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li>true: Auto-upgrade is enabled.</li>
-         * <li>false: Auto-upgrade is disabled.</li>
+         * <li>true: 自動スペックアップを有効にします。</li>
+         * <li>false: 自動スペックアップを無効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -999,8 +1128,8 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean autoUpgrade;
 
         /**
-         * <p>The maximum number of unavailable nodes. Valid values: 1 to 1000.</p>
-         * <p>Default value: 1.</p>
+         * <p>使用不可ノードの最大数。有効な値: 1～1000。</p>
+         * <p>デフォルト値: 1。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1009,7 +1138,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long maxUnavailable;
 
         /**
-         * <p>The number of surge nodes. This parameter and surge_percentage are mutually exclusive.</p>
+         * <p>追加ノードの数。このパラメーターまたは surge_percentage のいずれかを指定する必要があります。</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -1018,8 +1147,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long surge;
 
         /**
-         * <p>The percentage of surge nodes. This parameter and surge are mutually exclusive.</p>
-         * <p>The number of surge nodes is calculated by multiplying the surge node percentage by the total number of nodes. For example, if the surge node percentage is set to 50% and the total number of nodes is 6, the number of surge nodes generated is 50% × 6 = 3.</p>
+         * <p>追加ノードの割合。このパラメーターまたは surge のいずれかを指定する必要があります。追加ノードの数は、追加ノードの割合にノードの総数を乗じて計算されます。たとえば、追加ノードの割合が 50% に設定され、ノードの総数が 6 の場合、生成される追加ノードの数は 3 (50% × 6) になります。</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -1068,16 +1196,16 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyManagement extends TeaModel {
         /**
-         * <p>Specifies whether to enable ECS fault detection for node self-healing.</p>
+         * <p>ノードの自動修復のために Elastic Compute Service (ECS) の障害検出を有効にするかどうかを指定します。</p>
          */
         @NameInMap("auto_fault_diagnosis")
         public Boolean autoFaultDiagnosis;
 
         /**
-         * <p>The auto repair feature. This feature takes effect only when <code>enable</code> is set to <code>true</code>. Valid values:</p>
+         * <p>自動修復を有効にするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: enables auto repair.</li>
-         * <li><code>false</code>: disables auto repair.</li>
+         * <li>true: 自動修復を有効にします。</li>
+         * <li>false: 自動修復を無効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1087,16 +1215,16 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean autoRepair;
 
         /**
-         * <p>The auto-repair policy for nodes.</p>
+         * <p>ノードの自動修復ポリシー。</p>
          */
         @NameInMap("auto_repair_policy")
         public DescribeClusterNodePoolDetailResponseBodyManagementAutoRepairPolicy autoRepairPolicy;
 
         /**
-         * <p>Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:</p>
+         * <p>ノードを自動的にスペックアップするかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>true: Auto-upgrade is enabled.</li>
-         * <li>false: Auto-upgrade is disabled.</li>
+         * <li>true: 自動スペックアップを有効にします。</li>
+         * <li>false: 自動スペックアップを無効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1106,16 +1234,16 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean autoUpgrade;
 
         /**
-         * <p>The auto-upgrade policy.</p>
+         * <p>自動スペックアップポリシー。</p>
          */
         @NameInMap("auto_upgrade_policy")
         public DescribeClusterNodePoolDetailResponseBodyManagementAutoUpgradePolicy autoUpgradePolicy;
 
         /**
-         * <p>Specifies whether to automatically fix CVEs. This parameter takes effect only when enable is set to true. Valid values:</p>
+         * <p>Common Vulnerabilities and Exposures (CVE) を自動的に修復するかどうかを指定します。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>true: Automatic CVE fixes are allowed.</li>
-         * <li>false: Automatic CVE fixes are not allowed.</li>
+         * <li>true: CVE を自動的に修復します。</li>
+         * <li>false: CVE を自動的に修復しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1125,22 +1253,22 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean autoVulFix;
 
         /**
-         * <p>The automatic CVE fix policy.</p>
+         * <p>CVE を自動的に修復するためのポリシー。</p>
          */
         @NameInMap("auto_vul_fix_policy")
         public DescribeClusterNodePoolDetailResponseBodyManagementAutoVulFixPolicy autoVulFixPolicy;
 
         /**
-         * <p>Specifies whether to enable the node rotation capability. This feature is supported only by intelligent managed node pools and is enabled by default. Common node pools do not support this feature.</p>
+         * <p>ノードローテーションを有効にするかどうかを指定します。この特徴はインテリジェントマネージドノードプールでのみサポートされており、デフォルトで有効になっています。通常のノードプールではサポートされていません。</p>
          */
         @NameInMap("drift_enabled")
         public Boolean driftEnabled;
 
         /**
-         * <p>Specifies whether to enable the managed node pool. Valid values:</p>
+         * <p>マネージドノードプールを有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li>true: The managed node pool is enabled.</li>
-         * <li>false: The managed node pool is disabled. Other related configurations take effect only when enable is set to true.</li>
+         * <li>true: マネージドノードプールを有効にします。</li>
+         * <li>false: マネージドノードプールを有効にしません。その他の関連構成は、enable が true に設定されている場合にのみ効果を発揮します。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1150,7 +1278,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The auto-upgrade configuration. This parameter takes effect only when enable is set to true.</p>
+         * <p>自動スペックアップの構成。このパラメーターは、enable が true に設定されている場合にのみ効果を発揮します。</p>
          */
         @NameInMap("upgrade_config")
         public DescribeClusterNodePoolDetailResponseBodyManagementUpgradeConfig upgradeConfig;
@@ -1244,7 +1372,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs extends TeaModel {
         /**
-         * <p>The name of the environment variable.</p>
+         * <p>環境変数の名前。</p>
          * 
          * <strong>example:</strong>
          * <p>LOG_LEVEL</p>
@@ -1253,7 +1381,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The value of the environment variable.</p>
+         * <p>環境変数の値。</p>
          * 
          * <strong>example:</strong>
          * <p>info</p>
@@ -1286,7 +1414,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig extends TeaModel {
         /**
-         * <p>The custom configuration of the node component.</p>
+         * <p>ノードコンポーネントのカスタム構成。</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cpuManagerPolicy&quot;:&quot;static&quot;}</p>
@@ -1295,7 +1423,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public java.util.Map<String, ?> customConfig;
 
         /**
-         * <p>The environment variables of the node component.</p>
+         * <p>ノードコンポーネントの環境変数。</p>
          */
         @NameInMap("envs")
         public java.util.List<DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfigEnvs> envs;
@@ -1325,13 +1453,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodeComponents extends TeaModel {
         /**
-         * <p>The configuration of the node component.</p>
+         * <p>ノードコンポーネントの構成。</p>
          */
         @NameInMap("config")
         public DescribeClusterNodePoolDetailResponseBodyNodeComponentsConfig config;
 
         /**
-         * <p>The version number of the custom configuration for the node component.</p>
+         * <p>ノードコンポーネントのカスタム構成のバージョン番号。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1340,7 +1468,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String configRevision;
 
         /**
-         * <p>The name of the node component.</p>
+         * <p>ノードコンポーネントの名前。</p>
          * 
          * <strong>example:</strong>
          * <p>kubelet</p>
@@ -1349,7 +1477,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The version of the node component.</p>
+         * <p>ノードコンポーネントのバージョン。</p>
          * 
          * <strong>example:</strong>
          * <p>1.33.3-aliyun.1</p>
@@ -1398,13 +1526,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig extends TeaModel {
         /**
-         * <p>The huge page configuration.</p>
+         * <p>Hugepage 構成。</p>
          */
         @NameInMap("hugepage")
         public Hugepage hugepage;
 
         /**
-         * <p>The sysctl kernel parameter settings.</p>
+         * <p>sysctl カーネルパラメーター設定。</p>
          */
         @NameInMap("sysctl")
         public java.util.Map<String, ?> sysctl;
@@ -1434,13 +1562,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodeConfig extends TeaModel {
         /**
-         * <p>The kubelet parameter settings.</p>
+         * <p>Kubelet のパラメータ設定。</p>
          */
         @NameInMap("kubelet_configuration")
         public KubeletConfig kubeletConfiguration;
 
         /**
-         * <p>The node operating system configuration.</p>
+         * <p>ノードのオペレーティングシステム構成。</p>
          */
         @NameInMap("node_os_config")
         public DescribeClusterNodePoolDetailResponseBodyNodeConfigNodeOsConfig nodeOsConfig;
@@ -1470,7 +1598,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyNodepoolInfo extends TeaModel {
         /**
-         * <p>The time when the node pool was created.</p>
+         * <p>ノードプールが作成された時間。</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-10T14:25:37.285530433+08:00</p>
@@ -1479,10 +1607,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String created;
 
         /**
-         * <p>Specifies whether the node pool is the default node pool. Typically, a cluster has only one default node pool. Valid values:</p>
+         * <p>ノードプールがデフォルトノードプールであるかどうかを示します。通常、クラスターにはデフォルトノードプールが 1 つだけ存在します。有効な値:</p>
          * <ul>
-         * <li>true: The node pool is the default node pool.</li>
-         * <li>false: The node pool is not the default node pool.</li>
+         * <li><code>true</code>: ノードプールはデフォルトノードプールです。</li>
+         * <li><code>false</code>: ノードプールはデフォルトノードプールではありません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1492,7 +1620,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean isDefault;
 
         /**
-         * <p>The name of the node pool.</p>
+         * <p>ノードプールの名前。</p>
          * 
          * <strong>example:</strong>
          * <p>default-nodepool</p>
@@ -1501,7 +1629,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The node pool ID.</p>
+         * <p>ノードプールの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>np615c0e0966124216a0412e10afe0****</p>
@@ -1510,7 +1638,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String nodepoolId;
 
         /**
-         * <p>The region ID.</p>
+         * <p>リージョン ID。</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -1519,7 +1647,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>リソースグループの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmyvw3wjmb****</p>
@@ -1528,11 +1656,11 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The node pool type. Valid values:</p>
+         * <p>ノードプールのタイプ。有効な値:</p>
          * <ul>
-         * <li><code>ess</code>: standard node pool (includes managed and automatic scaling features).</li>
-         * <li><code>edge</code>: edge node pool.</li>
-         * <li><code>lingjun</code>: Lingjun node pool.</li>
+         * <li><code>ess</code>: 標準ノードプール。マネージドおよび弾力的スケーリングの特徴が含まれます。</li>
+         * <li><code>edge</code>: エッジノードプール。</li>
+         * <li><code>lingjun</code>: Lingjun ノードプール。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1542,7 +1670,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The time when the node pool was updated.</p>
+         * <p>ノードプールが更新された時間。</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-15T15:39:45.41+08:00</p>
@@ -1623,10 +1751,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions extends TeaModel {
         /**
-         * <p>Specifies whether to enable nested virtualization. Valid values:</p>
+         * <p>入れ子になった仮想化を有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li>disabled: disables nested virtualization.</li>
-         * <li>enabled: enables nested virtualization.</li>
+         * <li>disabled: 入れ子になった仮想化を無効にします。</li>
+         * <li>enabled: 入れ子になった仮想化を有効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1652,7 +1780,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions extends TeaModel {
         /**
-         * <p>The private node pool ID.</p>
+         * <p>ノードプールの非公開プールの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>eap-bp67acfmxazb4****</p>
@@ -1661,11 +1789,11 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The private pool capacity matching criteria for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:</p>
+         * <p>ノードプールの非公開プールのタイプ。このパラメーターは、インスタンス起動時の非公開プール容量の一致条件を指定します。エラスティシティ保証または容量予約が効果を発揮すると、インスタンスを起動するための非公開プールが生成されます。有効な値:</p>
          * <ul>
-         * <li><code>Open</code>: open mode. The system automatically matches the capacity of an open private pool. If no matching private pool capacity is available, the system uses public pool resources to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</li>
-         * <li><code>Target</code>: specified mode. The system uses the capacity of the specified private pool to start the instance. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify the private pool ID by setting the PrivatePoolOptions.Id parameter.</li>
-         * <li><code>None</code>: no private pool mode. The system does not use private pool capacity to start the instance.</li>
+         * <li>Open: オープンモード。システムは自動的にオープンの非公開プールの容量に一致させます。条件を満たす非公開プール容量がない場合、システムはパブリックプールリソースを使用してインスタンスを起動します。このモードでは、PrivatePoolOptions.Id パラメーターを指定する必要はありません。</li>
+         * <li>Target: 指定モード。システムは指定された非公開プールの容量を使用してインスタンスを起動します。指定された非公開プール容量が利用できない場合、インスタンスの起動は失敗します。このモードでは、非公開プール ID を指定する必要があるため、PrivatePoolOptions.Id パラメーターが必須です。</li>
+         * <li>None: 非公開プールなし。システムは非公開プール容量を使用してインスタンスを起動しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1699,16 +1827,18 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions extends TeaModel {
         /**
-         * <p>The list of private pool IDs.</p>
+         * <p>非公開プール ID のリスト。</p>
          */
         @NameInMap("private_pool_ids")
         public java.util.List<String> privatePoolIds;
 
         /**
-         * <p>The resource pool strategy used to create instances. Valid values:
-         * PrivatePoolFirst: Private pools are prioritized.
-         * PrivatePoolOnly: Only private pools are used.
-         * None: No resource pool strategy is used.</p>
+         * <p>インスタンス作成時に使用されるリソースプール戦略。有効な値:</p>
+         * <ul>
+         * <li>PrivatePoolFirst: 非公開プールが優先されます。</li>
+         * <li>PrivatePoolOnly: 非公開プールのみが使用されます。</li>
+         * <li>None: リソースプール戦略は使用されません。</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PrivatePoolFirst</p>
@@ -1741,7 +1871,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit extends TeaModel {
         /**
-         * <p>The instance type of the spot instance.</p>
+         * <p>スポットインスタンスのインスタンスタイプ。</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.large</p>
@@ -1750,9 +1880,9 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The market price of a single instance.</p>
-         * <p>&lt;props=&quot;china&quot;&gt;Unit: CNY/hour.</p>
-         * <p>&lt;props=&quot;intl&quot;&gt;Unit: USD/hour.</p>
+         * <p>インスタンスあたりの市場価格。</p>
+         * <p>&lt;props=&quot;china&quot;&gt;単位: CNY/時間。</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;単位: USD/時間。</p>
          * 
          * <strong>example:</strong>
          * <p>0.39</p>
@@ -1785,10 +1915,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyScalingGroup extends TeaModel {
         /**
-         * <p>Specifies whether auto-renewal is enabled for nodes. This parameter takes effect only when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
+         * <p>ノードの自動更新を有効にするかどうかを指定します。このパラメーターは、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: enables auto-renewal.</li>
-         * <li><code>false</code>: disables auto-renewal.</li>
+         * <li>true: 自動更新を有効にします。</li>
+         * <li>false: 自動更新を無効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1798,10 +1928,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean autoRenew;
 
         /**
-         * <p>The auto-renewal duration for a single renewal. Valid values:</p>
+         * <p>自動更新期間。有効な値:</p>
          * <ul>
-         * <li>When PeriodUnit is set to Week: 1, 2, and 3.</li>
-         * <li>When PeriodUnit is set to Month: 1, 2, 3, 6, 12, 24, 36, 48, and 60.</li>
+         * <li>PeriodUnit が Week に設定されている場合、有効な値は 1、2、3 です。</li>
+         * <li>PeriodUnit が Month に設定されている場合、有効な値は 1、2、3、6、12、24、36、48、60 です。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1811,7 +1941,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long autoRenewPeriod;
 
         /**
-         * <p><strong>[Deprecated]</strong> Use the security_hardening_os parameter instead.</p>
+         * <p><strong>[非推奨]</strong> 代わりに security_hardening_os パラメーターを使用してください。</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1821,10 +1951,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean cisEnabled;
 
         /**
-         * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when <code>multi_az_policy</code> is set to <code>COST_OPTIMIZED</code> and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:</p>
+         * <p>multi_az_policy が COST_OPTIMIZED にセットされている場合に、価格または在庫の制約により十分なスポットインスタンスを作成できない場合、必須の ECS インスタンス数を満たすために従量課金インスタンスを自動的に作成するかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: automatically creates pay-as-you-go instances to meet the required number of ECS instances.</li>
-         * <li><code>false</code>: does not automatically create pay-as-you-go instances.</li>
+         * <li>true: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可します。</li>
+         * <li>false: 必須の ECS インスタンス数を満たすために、システムが従量課金インスタンスを自動的に作成することを許可しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1834,19 +1964,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean compensateWithOnDemand;
 
         /**
-         * <p>The CPU options.</p>
+         * <p>CPU 関連の構成オプション。</p>
          */
         @NameInMap("cpu_options")
         public DescribeClusterNodePoolDetailResponseBodyScalingGroupCpuOptions cpuOptions;
 
         /**
-         * <p>The combination of configurations such as the type and size of data cloud disks for nodes.</p>
+         * <p>ノードのデータディスクのカテゴリやサイズなどの構成の組み合わせ。</p>
          */
         @NameInMap("data_disks")
         public java.util.List<DataDisk> dataDisks;
 
         /**
-         * <p>The deployment set ID.</p>
+         * <p>デプロイメントセットの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>ds-bp1d19mmbsv3jf6xxxxx</p>
@@ -1855,7 +1985,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String deploymentsetId;
 
         /**
-         * <p>The expected number of nodes in the node pool.</p>
+         * <p>ノードプール内の予想ノード数。</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1864,13 +1994,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long desiredSize;
 
         /**
-         * <p>The block device initialization configurations.</p>
+         * <p>ブロックデバイスの初期化構成。</p>
          */
         @NameInMap("disk_init")
         public java.util.List<DiskInit> diskInit;
 
         /**
-         * <p>Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.</p>
+         * <p>高密度クラウドディスクモードを有効にするかどうかを指定します。このモードは、ノードプールが特定のインスタンスタイプを使用している場合にのみサポートされます。このモードを有効にすると、システムディスクとデータディスクの合計数は、インスタンスタイプでサポートされる高密度クラウドディスクの最大値を超えません。</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1879,7 +2009,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean enableHighDensityMode;
 
         /**
-         * <p>The custom image ID.</p>
+         * <p>カスタムイメージの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun_3_x64_20G_alibase_20241218.vhd</p>
@@ -1888,18 +2018,18 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The operating system image type. We recommend that you use this field to specify the node operating system. Valid values:</p>
+         * <p>オペレーティングシステムイメージのタイプ。このフィールドを使用してノードのオペレーティングシステムを指定することを推奨します。有効な値:</p>
          * <ul>
-         * <li><code>AliyunLinux</code>: Alinux2 image.</li>
-         * <li><code>AliyunLinuxSecurity</code>: Alinux2 UEFI image.</li>
-         * <li><code>AliyunLinux3</code>: Alinux3 image.</li>
-         * <li><code>AliyunLinux3Arm64</code>: Alinux3 ARM image.</li>
-         * <li><code>AliyunLinux3Security</code>: Alinux3 UEFI image.</li>
-         * <li><code>CentOS</code>: CentOS image.</li>
-         * <li><code>Windows</code>: Windows image.</li>
-         * <li><code>WindowsCore</code>: Windows Core image.</li>
-         * <li><code>ContainerOS</code>: container-optimized image.</li>
-         * <li><code>AliyunLinux3ContainerOptimized</code>: Alinux3 container-optimized image.</li>
+         * <li>AliyunLinux: Alinux2 イメージ</li>
+         * <li>AliyunLinuxSecurity: Alinux2 UEFI イメージ</li>
+         * <li>AliyunLinux3: Alinux3 イメージ</li>
+         * <li>AliyunLinux3Arm64: Alinux3 ARM イメージ</li>
+         * <li>AliyunLinux3Security: Alinux3 UEFI イメージ</li>
+         * <li>CentOS: CentOS イメージ</li>
+         * <li>Windows: Windows イメージ</li>
+         * <li>WindowsCore: Windows Core イメージ</li>
+         * <li>ContainerOS: コンテナ最適化イメージ</li>
+         * <li>AliyunLinux3ContainerOptimized: Alinux3 コンテナ最適化イメージ</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1909,10 +2039,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String imageType;
 
         /**
-         * <p>The billing method of nodes in the node pool. Valid values:</p>
+         * <p>ノードプール内のノードの課金方法。有効な値:</p>
          * <ul>
-         * <li><code>PrePaid</code>: subscription.</li>
-         * <li><code>PostPaid</code>: pay-as-you-go.</li>
+         * <li>PrePaid: サブスクリプション</li>
+         * <li>PostPaid: 従量課金</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1922,28 +2052,28 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String instanceChargeType;
 
         /**
-         * <p>The metadata access configurations for ECS instances.</p>
+         * <p>Elastic Compute Service (ECS) インスタンスのメタデータアクセス構成。</p>
          */
         @NameInMap("instance_metadata_options")
         public InstanceMetadataOptions instanceMetadataOptions;
 
         /**
-         * <p>The instance property configurations.</p>
+         * <p>インスタンスプロパティの構成。</p>
          */
         @NameInMap("instance_patterns")
         public java.util.List<InstancePatterns> instancePatterns;
 
         /**
-         * <p>The list of instance types for nodes.</p>
+         * <p>ノードのインスタンスタイプのリスト。</p>
          */
         @NameInMap("instance_types")
         public java.util.List<String> instanceTypes;
 
         /**
-         * <p>The billing method for public IP addresses of nodes. Valid values:</p>
+         * <p>ノードのパブリック IP アドレスの課金方法。有効な値:</p>
          * <ul>
-         * <li>PayByBandwidth: pay-by-bandwidth.</li>
-         * <li>PayByTraffic: pay-by-traffic.</li>
+         * <li>PayByBandwidth: 帯域幅課金。</li>
+         * <li>PayByTraffic: データ転送量課金。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1953,7 +2083,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String internetChargeType;
 
         /**
-         * <p>The maximum outbound bandwidth for public IP addresses of nodes. Unit: Mbit/s. Valid values: 1 to 100.</p>
+         * <p>パブリック IP アドレスのアウトバウンド帯域幅の最大値。単位: Mbit/s。有効な値: 1 ~ 100。</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1962,7 +2092,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long internetMaxBandwidthOut;
 
         /**
-         * <p>The key pair name. You must specify either this parameter or <code>login_password</code>. If the node pool is a managed node pool, only <code>key_pair</code> is supported.</p>
+         * <p>キーペアの名前。このパラメーターまたは login_password のいずれかを指定する必要があります。ノードプールがマネージドノードプールである場合、key_pair のみがサポートされます。</p>
          * 
          * <strong>example:</strong>
          * <p>pro-nodepool</p>
@@ -1971,10 +2101,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String keyPair;
 
         /**
-         * <p>Specifies whether to log on to the created ECS instances as a non-root user. Valid values:</p>
+         * <p>作成された ECS インスタンスに非ルートユーザーとしてログインするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li>true: logs on as a non-root user (ecs-user).</li>
-         * <li>false: logs on as the root user.</li>
+         * <li>true: 非ルートユーザー (ecs-user) としてログインします。</li>
+         * <li>false: ルートユーザーとしてログインします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1984,8 +2114,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean loginAsNonRoot;
 
         /**
-         * <p>The SSH logon password. You must specify either this parameter or <code>key_pair</code>. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
-         * For security reasons, the password is encrypted in the query result.</p>
+         * <p>SSH ログインパスワード。このパラメーターまたは key_pair のいずれかを指定する必要があります。パスワードは 8 ~ 30 文字の長さで、大文字、小文字、数字、特殊文字のうち少なくとも 3 種類を含む必要があります。セキュリティ上の理由から、クエリ結果ではパスワードを暗号化します。</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -1994,16 +2123,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String loginPassword;
 
         /**
-         * <p>The scaling policy for ECS instances in a multi-zone scaling group. Valid values:</p>
+         * <p>マルチゾーンスケーリンググループ内の ECS インスタンスのスケーリングポリシー。有効な値:</p>
          * <ul>
-         * <li><code>PRIORITY</code>: scales ECS instances based on the vSwitches (VSwitchIds.N) that you specify. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.</li>
-         * <li><code>COST_OPTIMIZED</code>: creates ECS instances based on the unit price of vCPUs in ascending order. If the scaling configuration settings specify multiple instance types and the billing method is set to preemptible, the system preferentially creates spot instances. You can use the <code>CompensateWithOnDemand</code> parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory.<blockquote>
-         * <p><code>COST_OPTIMIZED</code> takes effect only when the scaling configuration settings specify multiple instance types or use spot instances.</p>
+         * <li><p>PRIORITY: 指定した vSwitch (VSwitchIds.N) に基づいて ECS インスタンスをスケーリングします。最も優先度の高い vSwitch が存在するアクティブなゾーンで ECS インスタンスを作成できない場合、システムは自動的に次に優先度の高い vSwitch を使用して ECS インスタンスを作成します。</p>
+         * </li>
+         * <li><p>COST_OPTIMIZED: vCPU の単位価格の昇順で ECS インスタンスを作成します。スケーリング設定で複数のインスタンスタイプが指定されており、課金方法にスポットインスタンスが含まれている場合、システムは優先的にスポットインスタンスを作成します。CompensateWithOnDemand パラメーターを使用して、在庫不足によりスポットインスタンスを作成できない場合に、従量課金インスタンスを自動的に作成するかどうかを指定できます。</p>
+         * <blockquote>
+         * <p>COST_OPTIMIZED は、スケーリング設定で複数のインスタンスタイプが指定されているか、スポットインスタンスが使用されている場合にのみ効果を発揮します。</p>
          * </blockquote>
          * </li>
-         * <li><code>BALANCE</code>: evenly allocates ECS instances across the zones specified in the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstances operation to balance the resources. For more information, see <a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>.
-         * Default value: <code>PRIORITY</code>.</li>
+         * <li><p>BALANCE: システムは、スケーリンググループで指定されたゾーン全体に ECS インスタンスを均等に割り当てるよう構成されます。在庫不足によりインスタンスがゾーン間に不均等に分散されている場合は、RebalanceInstances 操作を呼び出してリソースのバランスを調整できます。詳細については、「<a href="https://help.aliyun.com/document_detail/71516.html">RebalanceInstances</a>」を参照してください。</p>
+         * </li>
          * </ul>
+         * <p>デフォルト値: PRIORITY。</p>
          * 
          * <strong>example:</strong>
          * <p>BALANCE</p>
@@ -2012,7 +2144,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String multiAzPolicy;
 
         /**
-         * <p>The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.</p>
+         * <p>スケーリンググループで必須の従量課金インスタンスの最小値。有効な値: 0 ~ 1000。従量課金インスタンスの数がこの値未満の場合、システムは優先的に従量課金インスタンスを作成します。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2021,7 +2153,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long onDemandBaseCapacity;
 
         /**
-         * <p>The percentage of pay-as-you-go instances among the instances that exceed the minimum number of pay-as-you-go instances (<code>on_demand_base_capacity</code>) required by the scaling group. Valid values: [0,100\].</p>
+         * <p>スケーリンググループが従量課金インスタンスの最小値 (on_demand_base_capacity) を満たした後の超過インスタンスにおける従量課金インスタンスの割合。有効な値: 0 ~ 100。</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -2030,10 +2162,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long onDemandPercentageAboveBaseCapacity;
 
         /**
-         * <p>The subscription duration of nodes. This parameter takes effect and is required only when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
+         * <p>ノードのサブスクリプション期間。このパラメーターは必須であり、instance_charge_type が PrePaid に設定されている場合にのみ効果を発揮します。有効な値:</p>
          * <ul>
-         * <li>When <code>period_unit</code> is set to <code>Week</code>: 1, 2, 3, and 4.</li>
-         * <li>When <code>period_unit</code> is set to <code>Month</code>: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</li>
+         * <li>period_unit が Week に設定されている場合、有効な値は 1、2、3、4 です。</li>
+         * <li>period_unit が Month に設定されている場合、有効な値は 1、2、3、4、5、6、7、8、9、12、24、36、48、60 です。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2043,10 +2175,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long period;
 
         /**
-         * <p>The subscription epoch of nodes. This parameter is required when <code>instance_charge_type</code> is set to <code>PrePaid</code>. Valid values:</p>
+         * <p>ノードの課金エポック。instance_charge_type が PrePaid に設定されている場合は、エポックを指定する必要があります。有効な値:</p>
          * <ul>
-         * <li><code>Month</code>: uses month as the compute unit (CU).</li>
-         * <li><code>Week</code>: uses week as the compute unit (CU).</li>
+         * <li>Month: 月。</li>
+         * <li>Week: 計算ユニット (CU) としての週。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2056,12 +2188,12 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String periodUnit;
 
         /**
-         * <p>The operating system distribution. Valid values:</p>
+         * <p>オペレーティングシステムのディストリビューション。有効な値:</p>
          * <ul>
-         * <li><code>CentOS</code></li>
-         * <li><code>AliyunLinux</code></li>
-         * <li><code>Windows</code></li>
-         * <li><code>WindowsCore</code></li>
+         * <li>CentOS</li>
+         * <li>AliyunLinux</li>
+         * <li>Windows</li>
+         * <li>WindowsCore</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2071,13 +2203,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String platform;
 
         /**
-         * <p>The private node pool configurations.</p>
+         * <p>ノードプールの非公開プール構成。</p>
          */
         @NameInMap("private_pool_options")
         public DescribeClusterNodePoolDetailResponseBodyScalingGroupPrivatePoolOptions privatePoolOptions;
 
         /**
-         * <p><strong>[Deprecated]</strong> Use the ram_role_name parameter instead.</p>
+         * <p><strong>[非推奨]</strong> 代わりに RAM ロール名 (ram_role_name) を使用します。</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-021dc54f-929b-437a-8ae0-34c24d3e****</p>
@@ -2086,7 +2218,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String ramPolicy;
 
         /**
-         * <p>The name of the RAM role for worker nodes.</p>
+         * <p>ワーカー RAM ロールの名前。</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-4a4fa089-80c1-48a5-b3c6-9349311f****</p>
@@ -2095,19 +2227,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String ramRoleName;
 
         /**
-         * <p>If ApsaraDB RDS instances are specified, the ECS instances in the cluster are automatically added to the whitelist of the RDS instances.</p>
+         * <p>ApsaraDB RDS インスタンスを指定すると、クラスター内の ECS インスタンスが自動的に ApsaraDB RDS インスタンスのホワイトリストに追加されます。</p>
          */
         @NameInMap("rds_instances")
         public java.util.List<String> rdsInstances;
 
         /**
-         * <p>The resource pool and resource pool policy used when creating instances.</p>
+         * <p>インスタンス作成時に使用されるリソースプールおよびリソースプールポリシー。</p>
          */
         @NameInMap("resource_pool_options")
         public DescribeClusterNodePoolDetailResponseBodyScalingGroupResourcePoolOptions resourcePoolOptions;
 
         /**
-         * <p>The scaling group ID.</p>
+         * <p>スケーリンググループの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>asg-2zeieod8giqmov7z****</p>
@@ -2116,10 +2248,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String scalingGroupId;
 
         /**
-         * <p>The scaling group pattern. Valid values:</p>
+         * <p>スケーリンググループのスケーリングモード。有効な値:</p>
          * <ul>
-         * <li><code>release</code>: standard pattern. Scales by creating and releasing ECS instances based on the requested resource usage.</li>
-         * <li><code>recycle</code>: extreme pattern. Scales by creating, stopping, and starting instances to improve scaling speed. When an instance is stopped, compute resources are not billed, but storage resources are billed, except for instances with local disks.</li>
+         * <li>release: 標準モード。スケーリンググループは、リクエストされたリソースに基づいて ECS インスタンスを作成およびリリースすることでインスタンスをスケーリングします。</li>
+         * <li>recycle: 高速モード。スケーリンググループは、ECS インスタンスの作成、停止、起動を行うことでインスタンスをスケーリングし、後続のスケーリング操作を高速化します。インスタンスが停止されている場合、コンピューティングリソースに対しては課金されませんが、ローカルディスクを持つインスタンスを除き、ストレージリソースに対しては引き続き課金されます。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2129,7 +2261,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String scalingPolicy;
 
         /**
-         * <p>The security group ID of the node pool. If multiple security groups are bound to the node pool, this is the first value in <code>security_group_ids</code>.</p>
+         * <p>ノードプールのセキュリティグループ ID。ノードプールが複数のセキュリティグループに関連付けられている場合、この値は security_group_ids の最初の ID です。</p>
          * 
          * <strong>example:</strong>
          * <p>sg-2ze60ockeekspl3d****</p>
@@ -2138,18 +2270,18 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The list of security group IDs for the node pool.</p>
+         * <p>ノードプールのセキュリティグループ ID のリスト。</p>
          */
         @NameInMap("security_group_ids")
         public java.util.List<String> securityGroupIds;
 
         /**
-         * <p>Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:</p>
+         * <p>Alibaba Cloud OS セキュリティ強化を有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: enables Alibaba Cloud OS security hardening.</li>
-         * <li><code>false</code>: does not enable Alibaba Cloud OS security hardening.</li>
+         * <li>true: Alibaba Cloud OS セキュリティ強化を有効にします。</li>
+         * <li>false: Alibaba Cloud OS セキュリティ強化を無効にします。
+         * デフォルト値: false。</li>
          * </ul>
-         * <p>Default value: <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -2158,7 +2290,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean securityHardeningOs;
 
         /**
-         * <p>Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for the MLPS 2.0 Level 3 images of Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3.</p>
+         * <p>MLPS 2.0 セキュリティ強化を有効にするかどうかを指定します。この特徴は、システムイメージが Alibaba Cloud Linux 2 または Alibaba Cloud Linux 3 の場合にのみノードに対して有効にできます。Alibaba Cloud は、MLPS 2.0 Level 3 エディションの Alibaba Cloud Linux 2 および Alibaba Cloud Linux 3 イメージに対して、等級保護コンプライアンスベースラインチェック標準およびスキャンプログラムを提供しています。</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -2167,7 +2299,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean socEnabled;
 
         /**
-         * <p>The number of available instance types. The scaling group evenly creates spot instances across multiple instance types with the lowest cost. Valid values: [1, 10].</p>
+         * <p>使用可能なインスタンスタイプの数。スケーリンググループは、最も費用対効果の高いインスタンスタイプに基づいてスポットインスタンスを均等に作成します。有効な値: 1 ~ 10。</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -2176,10 +2308,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long spotInstancePools;
 
         /**
-         * <p>Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</p>
+         * <p>スポットインスタンスの補充を有効にするかどうかを指定します。この特徴を有効にすると、スポットインスタンスが回収されるというシステムメッセージをスケーリンググループが受信した際に、回収されるスポットインスタンスを置き換える新しいインスタンスの作成を試みます。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: enables spot instance replenishment.</li>
-         * <li><code>false</code>: disables spot instance replenishment.</li>
+         * <li>true: スポットインスタンスの補充を有効にします。</li>
+         * <li>false: スポットインスタンスの補充を無効にします。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2189,19 +2321,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean spotInstanceRemedy;
 
         /**
-         * <p>The market price range configuration for spot instances.</p>
+         * <p>スポットインスタンスの市場価格範囲の構成。</p>
          */
         @NameInMap("spot_price_limit")
         public java.util.List<DescribeClusterNodePoolDetailResponseBodyScalingGroupSpotPriceLimit> spotPriceLimit;
 
         /**
-         * <p>The spot instance strategy. Valid values:</p>
+         * <p>スポットインスタンスの入札戦略。有効な値:</p>
          * <ul>
-         * <li>NoSpot: non-spot instance.</li>
-         * <li>SpotWithPriceLimit: sets a maximum price for spot instances.</li>
-         * <li>SpotAsPriceGo: uses automatic system bidding, which follows the actual market price.</li>
+         * <li>NoSpot: 非スポットインスタンス</li>
+         * <li>SpotWithPriceLimit: スポットインスタンスの最大値価格を設定します</li>
+         * <li>SpotAsPriceGo: 実際の市場価格に従うシステムの自動入札戦略を使用します</li>
          * </ul>
-         * <p>For more information, see <a href="https://help.aliyun.com/document_detail/157759.html">Spot instances</a>.</p>
+         * <p>詳細については、「<a href="https://help.aliyun.com/document_detail/157759.html">スポットインスタンス</a>」を参照してください。</p>
          * 
          * <strong>example:</strong>
          * <p>NoSpot</p>
@@ -2210,12 +2342,12 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String spotStrategy;
 
         /**
-         * <p>Specifies whether to enable the burst mode (performance burst) for the system disk of the node. Valid values:</p>
+         * <p>システムディスクのバースト機能を有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li>true: enables the burst mode. After this feature is enabled, when a volatile business faces sudden data read and write pressure, the cloud disk temporarily improves its performance based on the actual business conditions until the business returns to a stable state.</li>
-         * <li>false: disables the burst mode.</li>
+         * <li>true: バースト機能を有効にします。この特徴を有効にすると、ワークロードでデータの読み取りおよび書き込みリクエストが急増した場合、クラウドディスクはワークロードが安定するまで、実際のワークロード条件に基づいて一時的にパフォーマンスを向上させます。</li>
+         * <li>false: バースト機能を無効にします。
+         * このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「<a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL ディスク</a>」を参照してください。</li>
          * </ul>
-         * <p>This parameter is supported only when <code>system_disk_category</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -2224,19 +2356,19 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean systemDiskBurstingEnabled;
 
         /**
-         * <p>The categories of the system disk. If a high-priority disk category is unavailable, the system automatically attempts to use the next priority disk category to create the system disk.</p>
+         * <p>システムディスクのカテゴリ。優先度の高いディスクカテゴリが利用できない場合、システムは自動的に優先度リスト内の次のディスクカテゴリを使用してシステムディスクを作成します。</p>
          */
         @NameInMap("system_disk_categories")
         public java.util.List<String> systemDiskCategories;
 
         /**
-         * <p>The category of the node system disk. Valid values:</p>
+         * <p>ノードのシステムディスクカテゴリ。有効な値:</p>
          * <ul>
-         * <li><code>cloud_efficiency</code>: ultra disk.</li>
-         * <li><code>cloud_ssd</code>: standard SSD.</li>
-         * <li><code>cloud_essd</code>: ESSD.</li>
-         * <li><code>cloud_auto</code>: ESSD AutoPL cloud disk.</li>
-         * <li><code>cloud_essd_entry</code>: ESSD Entry cloud disk.</li>
+         * <li>cloud_efficiency: Ultra ディスク。</li>
+         * <li>cloud_ssd: 標準 SSD。</li>
+         * <li>cloud_essd: ESSD。</li>
+         * <li>cloud_auto: ESSD AutoPL。</li>
+         * <li>cloud_essd_entry: ESSD Entry。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2246,7 +2378,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String systemDiskCategory;
 
         /**
-         * <p>The encryption algorithm used for the system disk. Valid value: aes-256.</p>
+         * <p>システムディスクに使用される暗号化アルゴリズム。有効な値: aes-256。</p>
          * 
          * <strong>example:</strong>
          * <p>aes-256</p>
@@ -2255,10 +2387,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String systemDiskEncryptAlgorithm;
 
         /**
-         * <p>Specifies whether to encrypt the system disk. Valid values:</p>
+         * <p>システムディスクを暗号化するかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: encrypts the system disk.</li>
-         * <li><code>false</code>: does not encrypt the system disk.</li>
+         * <li>true: システムディスクを暗号化します。</li>
+         * <li>false: システムディスクを暗号化しません。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2268,7 +2400,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Boolean systemDiskEncrypted;
 
         /**
-         * <p>The ID of the KMS key used for the system disk.</p>
+         * <p>システムディスクに使用されるキー管理サービス (KMS) キーの ID。</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -2277,12 +2409,12 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String systemDiskKmsKeyId;
 
         /**
-         * <p>The performance level of the node system disk. This parameter takes effect only for ESSD. The performance level is related to the disk size. For more information, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</p>
+         * <p>システムディスクのパフォーマンスレベル。このパラメーターは ESSD に対してのみ効果を発揮します。パフォーマンスレベルはディスクサイズに関連しています。詳細については、「<a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>」を参照してください。有効な値:</p>
          * <ul>
-         * <li>PL0: provides medium concurrent I/O performance and relatively stable read/write latency.</li>
-         * <li>PL1: provides medium concurrent I/O performance and relatively stable read/write latency.</li>
-         * <li>PL2: provides high concurrent I/O performance and stable read/write latency.</li>
-         * <li>PL3: provides extremely high concurrent I/O performance and highly stable read/write latency.</li>
+         * <li>PL0: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。</li>
+         * <li>PL1: 中間の同時 I/O パフォーマンスと、比較的安定した読み取り/書き込み待機時間。</li>
+         * <li>PL2: 高い同時 I/O パフォーマンスと、安定した読み取り/書き込み待機時間。</li>
+         * <li>PL3: 非常に高い同時 I/O パフォーマンスと、非常に安定した読み取り/書き込み待機時間。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2292,9 +2424,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String systemDiskPerformanceLevel;
 
         /**
-         * <p>The provisioned read/write IOPS for the node system disk.</p>
-         * <p>Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.</p>
-         * <p>This parameter is supported only when <code>system_disk_category</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
+         * <p>システムディスクのプロビジョニング済み読み取りおよび書き込み IOPS。有効な値: 0 ~ min(50,000, 1000 × Capacity - Baseline performance)。Baseline performance = min(1,800 + 50 × Capacity, 50,000)。このパラメーターは、system_disk_category が cloud_auto にセットされている場合にのみサポートされます。詳細については、「<a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL ディスク</a>」を参照してください。</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2303,8 +2433,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long systemDiskProvisionedIops;
 
         /**
-         * <p>The size of the node system disk. Unit: GiB.</p>
-         * <p>Valid values: [20, 2048].</p>
+         * <p>システムディスクのサイズ。単位: GiB。有効な値: 20 ~ 2048。</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -2313,7 +2442,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long systemDiskSize;
 
         /**
-         * <p>The snapshot policy for the system disk.</p>
+         * <p>システムクラウドディスクのスナップショットポリシー。</p>
          * 
          * <strong>example:</strong>
          * <p>sp-bp11g8z59rawcud9****</p>
@@ -2322,13 +2451,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String systemDiskSnapshotPolicyId;
 
         /**
-         * <p>The ECS instance labels.</p>
+         * <p>ECS インスタンスのタグ。</p>
          */
         @NameInMap("tags")
         public java.util.List<Tag> tags;
 
         /**
-         * <p>The list of vSwitch IDs.</p>
+         * <p>vSwitch ID のリスト。</p>
          */
         @NameInMap("vswitch_ids")
         public java.util.List<String> vswitchIds;
@@ -2775,7 +2904,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyStatusConditions extends TeaModel {
         /**
-         * <p>The time of the last status transition, in ISO 8601 format with time zone information.</p>
+         * <p>最後のステータストランジションの時間。ISO 8601 フォーマットで、タイムゾーン情報を含みます。</p>
          * 
          * <strong>example:</strong>
          * <p>20**-**-30T10:39:00+08:00</p>
@@ -2784,7 +2913,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String lastTransitionTime;
 
         /**
-         * <p>The detailed information.</p>
+         * <p>条件の詳細情報。</p>
          * 
          * <strong>example:</strong>
          * <p>AutoUpgradeDisabled</p>
@@ -2793,7 +2922,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The reason.</p>
+         * <p>条件の理由。</p>
          * 
          * <strong>example:</strong>
          * <p>UpgradeDisabled</p>
@@ -2802,7 +2931,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>The status.</p>
+         * <p>条件のステータス。</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -2811,7 +2940,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type.</p>
+         * <p>条件のタイプ。</p>
          * 
          * <strong>example:</strong>
          * <p>ImageUpgradeReady</p>
@@ -2868,13 +2997,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyStatus extends TeaModel {
         /**
-         * <p>The current conditions of the node pool, which indicate the status information of the node pool in different dimensions.</p>
+         * <p>ノードプールの現在の条件。ノードプールのさまざまな次元におけるステータス情報を表します。</p>
          */
         @NameInMap("conditions")
         public java.util.List<DescribeClusterNodePoolDetailResponseBodyStatusConditions> conditions;
 
         /**
-         * <p>The number of failed nodes.</p>
+         * <p>失敗したノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2883,7 +3012,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long failedNodes;
 
         /**
-         * <p>The number of healthy nodes.</p>
+         * <p>正常なノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -2892,7 +3021,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long healthyNodes;
 
         /**
-         * <p>The number of nodes being created.</p>
+         * <p>作成中のノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2901,7 +3030,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long initialNodes;
 
         /**
-         * <p>The number of offline nodes.</p>
+         * <p>オフラインノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2910,7 +3039,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long offlineNodes;
 
         /**
-         * <p>The number of nodes being removed.</p>
+         * <p>削除中のノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2919,7 +3048,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long removingNodes;
 
         /**
-         * <p>The number of serving nodes.</p>
+         * <p>作業中のノードの数。</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -2928,13 +3057,13 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public Long servingNodes;
 
         /**
-         * <p>The state of the node pool. Valid values:</p>
+         * <p>ノードプールの状態。有効な値:</p>
          * <ul>
-         * <li><code>active</code>: Activated.</li>
-         * <li><code>scaling</code>: Scaling.</li>
-         * <li><code>removing</code>: Removing nodes.</li>
-         * <li><code>deleting</code>: Deleting.</li>
-         * <li><code>updating</code>: Updating.</li>
+         * <li><code>active</code>: ノードプールはアクティブな状態です。</li>
+         * <li><code>scaling</code>: ノードプールはスケーリング中です。</li>
+         * <li><code>removing</code>: ノードプールからノードが削除されています。</li>
+         * <li><code>deleting</code>: ノードプールは削除中です。</li>
+         * <li><code>updating</code>: ノードプールは更新中です。</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2944,7 +3073,7 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The total number of nodes in the node pool.</p>
+         * <p>ノードプール内のノードの総数。</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -3033,10 +3162,10 @@ public class DescribeClusterNodePoolDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterNodePoolDetailResponseBodyTeeConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable the TEE cluster. Valid values:</p>
+         * <p>機密コンピューティングクラスターを有効にするかどうかを指定します。有効な値:</p>
          * <ul>
-         * <li><code>true</code>: Enabled.</li>
-         * <li><code>false</code>: Disabled.</li>
+         * <li>true: 有効。</li>
+         * <li>false: 無効。</li>
          * </ul>
          * 
          * <strong>example:</strong>

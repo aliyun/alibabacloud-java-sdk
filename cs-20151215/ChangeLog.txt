@@ -1,3 +1,6 @@
+2026-12-02 Version: 7.4.2
+- Generated java 2015-12-15 for CS.
+
 2026-11-24 Version: 7.4.1
 - Update API AttachInstances: add request parameters body.format_disk_option.
 - Update API AttachInstancesToNodePool: add request parameters body.format_disk_option.

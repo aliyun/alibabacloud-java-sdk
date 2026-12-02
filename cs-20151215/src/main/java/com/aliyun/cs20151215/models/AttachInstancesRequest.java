@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class AttachInstancesRequest extends TeaModel {
     /**
-     * <p>The CPU management policy for the node. The following policies are supported if the cluster version is 1.12.6 or later. Valid values:</p>
+     * <p>The CPU management policy for the node. The following two policies are supported when the cluster version is 1.12.6 or later:</p>
      * <ul>
-     * <li>static: allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
-     * <li>none: uses the existing default CPU affinity policy.</li>
+     * <li><code>static</code>: Allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
+     * <li><code>none</code>: Enables the existing default CPU affinity scheme.</li>
      * </ul>
-     * <p>Default value: none.</p>
+     * <p>Default value: <code>none</code>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -22,19 +22,10 @@ public class AttachInstancesRequest extends TeaModel {
     public String cpuPolicy;
 
     /**
-     * <p>Specifies whether to store container data and images on a data cloud disk. Valid values:</p>
+     * <p><strong>[Deprecated]</strong> Use <code>format_disk_option</code> instead.</p>
      * <ul>
-     * <li>true: stores container data and images on a data cloud disk.</li>
-     * <li>false: does not store container data and images on a data cloud disk.</li>
-     * </ul>
-     * <p>Default value: false.</p>
-     * <p>Data cloud disk mounting rules:</p>
-     * <ul>
-     * <li>If the ECS instance has data cloud disks attached and the file system of the last data cloud disk is not initialized, the system automatically formats the data cloud disk to EXT4 to store the /var/lib/docker and /var/lib/kubelet directories, which are the default data directories for the Docker container runtime and kubelet component.</li>
-     * <li>If the ECS instance does not have data cloud disks attached, no new data cloud disk is attached.<blockquote>
-     * <p>If you choose to store data on a data cloud disk and the ECS instance already has data cloud disks attached, the existing data on the data cloud disks will be lost. Back up your data in advance.</p>
-     * </blockquote>
-     * </li>
+     * <li><code>true</code>: Equivalent to setting <code>format_disk_option</code> to <code>DataDisk</code>.</li>
+     * <li><code>false</code>: Equivalent to setting <code>format_disk_option</code> to <code>SystemDisk</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +36,17 @@ public class AttachInstancesRequest extends TeaModel {
     public Boolean formatDisk;
 
     /**
-     * <p>The disk formatting method. This parameter is mutually exclusive with format_disk.</p>
+     * <p>The disk formatting method. This parameter is mutually exclusive with <code>format_disk</code> set to <code>true</code>. Valid values:</p>
+     * <ul>
+     * <li><code>SystemDisk</code>: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.</li>
+     * <li><code>DataDisk</code>: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.</li>
+     * <li><code>NodePoolDiskConfig</code>: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the <code>disk_name</code> field of the node pool and the <code>DiskName</code> field of the block storage. Local disks are matched sequentially based on the PCI address order. Node pool configurations that do not match any disk are ignored. You must specify <code>nodepool_id</code> when you use this option.</li>
+     * </ul>
+     * <blockquote>
+     * <p>Warning: The <code>DataDisk</code> option is retained only for historical compatibility and is strongly discouraged.
+     * This option uses the last disk in lexicographical order of device names under <code>/dev</code> (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.</p>
+     * </blockquote>
+     * <p>Disks with recognizable file systems during import skip the formatting step and are directly mounted.</p>
      * 
      * <strong>example:</strong>
      * <p>NodePoolDiskConfig</p>
@@ -56,11 +57,13 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The custom image ID.</p>
      * <ul>
-     * <li>If you specify a custom image ID, the system cloud disk image of the instance is replaced with the custom image.</li>
-     * <li>If you do not specify this parameter, the default system image is used.</li>
+     * <li><p>If you specify a custom image ID, the system cloud disk image of the instance is replaced with the custom image.</p>
+     * </li>
+     * <li><p>If you do not specify this parameter, the default system image is used.</p>
+     * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -77,14 +80,16 @@ public class AttachInstancesRequest extends TeaModel {
     public java.util.List<String> instances;
 
     /**
-     * <p>Specifies whether the node to be added is an edge node, namely an ENS node. Valid values:</p>
+     * <p>Specifies whether the node to be added is an edge node, which is an ENS node. Valid values:</p>
      * <ul>
-     * <li>true: The node to be added is an edge node.</li>
-     * <li>false: The node to be added is not an edge node.</li>
+     * <li><p><code>true</code>: The node to be added is an edge node.</p>
+     * </li>
+     * <li><p><code>false</code>: The node to be added is not an edge node.</p>
+     * </li>
      * </ul>
-     * <p>Default value: false.</p>
+     * <p>Default value: <code>false</code>.</p>
      * <blockquote>
-     * <p>If the node is an edge node, you must set this parameter to true to identify the node type as an ENS node.</p>
+     * <p>If the node is an edge node, you must set this parameter to <code>true</code> to identify the node type as an ENS node.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -96,10 +101,12 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to retain the original instance name. Valid values:</p>
      * <ul>
-     * <li>true: retains the instance name.</li>
-     * <li>false: does not retain the instance name.</li>
+     * <li><p><code>true</code>: Retains the instance name.</p>
+     * </li>
+     * <li><p><code>false</code>: Does not retain the instance name.</p>
+     * </li>
      * </ul>
-     * <p>Default value: false.</p>
+     * <p>Default value: <code>false</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -108,9 +115,9 @@ public class AttachInstancesRequest extends TeaModel {
     public Boolean keepInstanceName;
 
     /**
-     * <p>The name of the key pair for the instances to be added. You can specify either key_pair or password, or leave both empty.</p>
+     * <p>The name of the key pair for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.</p>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -129,12 +136,12 @@ public class AttachInstancesRequest extends TeaModel {
     public String nodepoolId;
 
     /**
-     * <p>The SSH logon password for the instances to be added. You can specify either key_pair or password, or leave both empty.</p>
+     * <p>The SSH logon password for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.</p>
      * <p>The password must meet the following requirements:</p>
      * <ul>
      * <li>The password is 8 to 30 characters in length.</li>
      * <li>The password contains uppercase letters, lowercase letters, digits, and special characters.</li>
-     * <li>The password cannot contain backslashes (\) or double quotation marks (&quot;).</li>
+     * <li>The password does not contain backslashes () or double quotation marks (&quot;).</li>
      * </ul>
      * <p>For security purposes, the password is encrypted during transmission.</p>
      * 
@@ -145,7 +152,7 @@ public class AttachInstancesRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The list of ApsaraDB RDS instances.</p>
+     * <p>The list of RDS instances.</p>
      */
     @NameInMap("rds_instances")
     public java.util.List<String> rdsInstances;
@@ -153,16 +160,16 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The container runtime.</p>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
-     * <p>name: the name of the container runtime. ACK supports the following three container runtimes:</p>
+     * <p>name: The name of the container runtime. ACK supports the following three container runtimes:</p>
      * <ul>
-     * <li>containerd: recommended. Supported by all cluster versions.</li>
-     * <li>Sandboxed-Container.runv: sandboxed container. Provides higher isolation. Supported by clusters runtime version 1.24 and earlier.</li>
-     * <li>docker: supported by clusters runtime version 1.22 and earlier.</li>
+     * <li>containerd: Recommended. Supported by all cluster versions.</li>
+     * <li>Sandboxed-Container.runv: Sandboxed containers that provide higher isolation. Supported by clusters runtime version 1.24 and earlier.</li>
+     * <li>docker: Supported by clusters runtime version 1.22 and earlier.</li>
      * </ul>
      * <p>Default value: containerd.</p>
-     * <p>containerd: the version of the container runtime. The default value is the latest version.</p>
+     * <p>version: The version of the container runtime. The default value is the latest version.</p>
      * <p>For more information about the changes to the sandboxed container runtime, see <a href="https://help.aliyun.com/document_detail/160312.html">Sandboxed container runtime release notes</a>.</p>
      */
     @NameInMap("runtime")
@@ -174,11 +181,11 @@ public class AttachInstancesRequest extends TeaModel {
      * <li>A label is a case-sensitive key-value pair. You can configure up to 20 labels.</li>
      * <li>Label keys must be unique and can be up to 64 characters in length.</li>
      * <li>Label values can be empty and can be up to 128 characters in length.</li>
-     * <li>Label keys and values cannot start with aliyun, acs:, https://, or http://.</li>
+     * <li>Label keys and values cannot start with <code>aliyun</code>, <code>acs:</code>, <code>https://</code>, or <code>http://</code>.</li>
      * </ul>
      * <p>For more information, see <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set">Labels and Selectors</a>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
      */
     @NameInMap("tags")
@@ -187,7 +194,7 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The custom data for the node. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if nodepool_id is specified.</p>
+     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -66,7 +66,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before calling this operation, read <a href="https://help.aliyun.com/document_detail/86919.html">Limits</a> to ensure that the ECS instances to be added meet the requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</p>
+     * <p>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
      * 
      * @deprecated OpenAPI AttachInstances is deprecated
      * 
@@ -159,7 +159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before calling this operation, read <a href="https://help.aliyun.com/document_detail/86919.html">Limits</a> to ensure that the ECS instances to be added meet the requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.</p>
+     * <p>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
      * 
      * @deprecated OpenAPI AttachInstances is deprecated
      * 
@@ -1398,7 +1398,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</p>
+     * <p>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</p>
      * 
      * @param request CreateClusterNodePoolRequest
      * @param headers map
@@ -1492,7 +1492,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.</p>
+     * <p>Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&amp;M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&amp;M capabilities of node pools to reduce O&amp;M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.</p>
      * 
      * @param request CreateClusterNodePoolRequest
      * @return CreateClusterNodePoolResponse
@@ -2849,7 +2849,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all installed components in a cluster by cluster ID.</p>
+     * <p>Queries the details of all installed components in a cluster based on the cluster ID.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      * 
@@ -2879,7 +2879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all installed components in a cluster by cluster ID.</p>
+     * <p>Queries the details of all installed components in a cluster based on the cluster ID.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      * @return DescribeClusterAddonsVersionResponse
@@ -3110,7 +3110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration of a specified node pool in a cluster.</p>
+     * <p>クラスター内の指定されたノードプールの構成を照会します。</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3136,7 +3136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration of a specified node pool in a cluster.</p>
+     * <p>クラスター内の指定されたノードプールの構成を照会します。</p>
      * @return DescribeClusterNodePoolDetailResponse
      */
     public DescribeClusterNodePoolDetailResponse describeClusterNodePoolDetail(String ClusterId, String NodepoolId) throws Exception {
@@ -3148,12 +3148,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
-     * <li>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
-     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</li>
-     * <li>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
-     * <li>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
-     * <li>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</li>
+     * <li>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
+     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
+     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</li>
+     * <li>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
+     * <li>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
+     * <li>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3192,12 +3192,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When you remove a node, perform standard operations by using this API operation or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
-     * <li>Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
-     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.</li>
-     * <li>Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
-     * <li>When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
-     * <li>Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.</li>
+     * <li>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
+     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
+     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</li>
+     * <li>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
+     * <li>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
+     * <li>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3896,7 +3896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information about cluster registration, see <a href="https://help.aliyun.com/document_detail/121053.html">Register an external Kubernetes cluster</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agent configuration of a registered cluster based on the cluster ID.</p>
+     * <p>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</p>
      * 
      * @deprecated OpenAPI DescribeExternalAgent is deprecated
      * 
@@ -3941,7 +3941,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information about cluster registration, see <a href="https://help.aliyun.com/document_detail/121053.html">Register an external Kubernetes cluster</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agent configuration of a registered cluster based on the cluster ID.</p>
+     * <p>Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.</p>
      * 
      * @deprecated OpenAPI DescribeExternalAgent is deprecated
      * 
@@ -6033,7 +6033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the node components that can be installed in a node pool.</p>
+     * <p>Queries the installable node components for a node pool.</p>
      * 
      * @param tmpReq ListNodePoolComponentsRequest
      * @param headers map
@@ -6097,7 +6097,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the node components that can be installed in a node pool.</p>
+     * <p>Queries the installable node components for a node pool.</p>
      * 
      * @param request ListNodePoolComponentsRequest
      * @return ListNodePoolComponentsResponse
@@ -6668,10 +6668,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></p>
+     * <p><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a specified node pool.</p>
+     * <p>Updates the configurations of a specified node pool based on the node pool ID.</p>
      * 
      * @param request ModifyClusterNodePoolRequest
      * @param headers map
@@ -6737,10 +6737,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation</a>.</notice></p>
+     * <p><notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation</a>.</notice></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a specified node pool.</p>
+     * <p>Updates the configurations of a specified node pool based on the node pool ID.</p>
      * 
      * @param request ModifyClusterNodePoolRequest
      * @return ModifyClusterNodePoolResponse

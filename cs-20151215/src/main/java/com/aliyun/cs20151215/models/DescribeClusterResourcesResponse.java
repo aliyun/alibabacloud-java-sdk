@@ -246,7 +246,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
          * <p>The resource metadata. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Id\&quot;:\&quot;KubernetesWorkerRole\&quot;,\&quot;Name\&quot;:\&quot;KubernetesWorkerRole\&quot;,\&quot;Type\&quot;:\&quot;ALIYUN::RAM::Role\&quot;,\&quot;Status\&quot;:\&quot;CREATE_COMPLETE\&quot;,\&quot;StatusReason\&quot;:\&quot;state changed\&quot;,\&quot;Updated\&quot;:\&quot;2025-04-10T06:21:17\&quot;,\&quot;PhysicalId\&quot;:\&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******\&quot;}</p>
+         * <p>{&quot;Id&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Name&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Type&quot;:&quot;ALIYUN::RAM::Role&quot;,&quot;Status&quot;:&quot;CREATE_COMPLETE&quot;,&quot;StatusReason&quot;:&quot;state changed&quot;,&quot;Updated&quot;:&quot;2025-04-10T06:21:17&quot;,&quot;PhysicalId&quot;:&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******&quot;}</p>
          */
         @NameInMap("resource_info")
         public String resourceInfo;

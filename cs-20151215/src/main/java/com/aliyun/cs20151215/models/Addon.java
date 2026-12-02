@@ -8,7 +8,7 @@ public class Addon extends TeaModel {
      * <p>The component configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;IngressSlbNetworkType\&quot;:\&quot;internet\&quot;}</p>
+     * <p>{&quot;IngressSlbNetworkType&quot;:&quot;internet&quot;}</p>
      */
     @NameInMap("config")
     public String config;
