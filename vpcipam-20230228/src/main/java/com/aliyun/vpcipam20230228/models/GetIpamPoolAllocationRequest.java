@@ -5,13 +5,24 @@ import com.aliyun.tea.*;
 
 public class GetIpamPoolAllocationRequest extends TeaModel {
     /**
+     * <p>The instance ID used to allocate the IPAM pool CIDR.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-pool-alloc-112za33e4****</p>
      */
     @NameInMap("IpamPoolAllocationId")
     public String ipamPoolAllocationId;
 
     /**
+     * <p>The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.</p>
+     * <blockquote>
+     * <p>If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

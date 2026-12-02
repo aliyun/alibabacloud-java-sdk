@@ -4,19 +4,51 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class CreateIpamResourceDiscoveryRequest extends TeaModel {
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <blockquote>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: sends a check request. No custom resource discovery instance is created. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+     * <li><strong>false</strong> (default): sends a regular request. If the check succeeds, an HTTP 2xx status code is returned and a custom resource discovery instance is created.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
+    /**
+     * <p>The description of the resource discovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>description</p>
+     */
     @NameInMap("IpamResourceDiscoveryDescription")
     public String ipamResourceDiscoveryDescription;
 
+    /**
+     * <p>The name of the resource discovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>name</p>
+     */
     @NameInMap("IpamResourceDiscoveryName")
     public String ipamResourceDiscoveryName;
 
     /**
+     * <p>The list of operating regions for the resource discovery.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OperatingRegionList")
@@ -29,11 +61,24 @@ public class CreateIpamResourceDiscoveryRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The region ID.</p>
+     * <blockquote>
+     * <p>The region specified in the request is the hosted region of the resource discovery instance.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-aek2sermdd6****</p>
+     */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
@@ -43,6 +88,9 @@ public class CreateIpamResourceDiscoveryRequest extends TeaModel {
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
+    /**
+     * <p>The list of tags.</p>
+     */
     @NameInMap("Tag")
     public java.util.List<CreateIpamResourceDiscoveryRequestTag> tag;
 
@@ -148,9 +196,23 @@ public class CreateIpamResourceDiscoveryRequest extends TeaModel {
     }
 
     public static class CreateIpamResourceDiscoveryRequestTag extends TeaModel {
+        /**
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceDept</p>
+         */
         @NameInMap("Key")
         public String key;
 
+        /**
+         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceJoshua</p>
+         */
         @NameInMap("Value")
         public String value;
 

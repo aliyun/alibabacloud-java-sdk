@@ -4,21 +4,58 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class ListIpamMembersResponseBody extends TeaModel {
+    /**
+     * <p>The number of entries returned in the paginated query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>6</p>
+     */
     @NameInMap("Count")
     public Long count;
 
+    /**
+     * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
+    /**
+     * <p>The information about the members managed by the IPAM trusted service.</p>
+     */
     @NameInMap("MemberInfos")
     public java.util.List<ListIpamMembersResponseBodyMemberInfos> memberInfos;
 
+    /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>B90776C8-F703-51D5-893A-AD1CA699D535</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The total number of entries queried.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("TotalCount")
     public Long totalCount;
 
@@ -76,15 +113,55 @@ public class ListIpamMembersResponseBody extends TeaModel {
     }
 
     public static class ListIpamMembersResponseBodyMemberInfos extends TeaModel {
+        /**
+         * <p>The time when the member was added. The time is in the ISO 8601 format and the UTC time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-07-11T07:18:07Z</p>
+         */
         @NameInMap("CreationTime")
         public String creationTime;
 
+        /**
+         * <p>The ID of the member.</p>
+         * <ul>
+         * <li><p><strong>Folder ID</strong>: the ID of the folder.</p>
+         * </li>
+         * <li><p><strong>Account UID</strong>: the UID of member accounts in the resource directory.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>fd-ccccncASqa</p>
+         */
         @NameInMap("MemberId")
         public String memberId;
 
+        /**
+         * <p>The type of the member. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Folder</strong>: folder.</p>
+         * </li>
+         * <li><p><strong>Account</strong>: member accounts in the resource directory.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Folder</p>
+         */
         @NameInMap("MemberType")
         public String memberType;
 
+        /**
+         * <p>The status of the member managed by the IPAM trusted service. Valid values:</p>
+         * <ul>
+         * <li><strong>Created</strong>: The member is managed.</li>
+         * <li><strong>Deleted</strong>: The member is removed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Created</p>
+         */
         @NameInMap("Status")
         public String status;
 

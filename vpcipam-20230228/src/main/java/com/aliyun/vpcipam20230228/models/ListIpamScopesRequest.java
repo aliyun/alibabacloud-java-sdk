@@ -4,21 +4,63 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class ListIpamScopesRequest extends TeaModel {
+    /**
+     * <p>The instance ID of the IPAM.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-ccxbnsbhew0d6t****</p>
+     */
     @NameInMap("IpamId")
     public String ipamId;
 
+    /**
+     * <p>The list of instance IDs of IPAM scopes.</p>
+     */
     @NameInMap("IpamScopeIds")
     public java.util.List<String> ipamScopeIds;
 
+    /**
+     * <p>The name of the IPAM scope.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("IpamScopeName")
     public String ipamScopeName;
 
+    /**
+     * <p>The scope type of the IPAM scope. Valid values:</p>
+     * <ul>
+     * <li><strong>public</strong>: Indicates the public network type.</li>
+     * <li><strong>private</strong>: Indicates the private network type.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>private</p>
+     */
     @NameInMap("IpamScopeType")
     public String ipamScopeType;
 
+    /**
+     * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("MaxResults")
     public Long maxResults;
 
+    /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>If this is the first query or no next query is required, you do not need to specify this parameter.</li>
+     * <li>If a next query is required, the value is the NextToken value returned from the previous API call.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
@@ -29,11 +71,21 @@ public class ListIpamScopesRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the hosted region for IPAM. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the resource group to which the IPAM scope belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-aek2sermdd6****</p>
+     */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
@@ -43,6 +95,9 @@ public class ListIpamScopesRequest extends TeaModel {
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
+    /**
+     * <p>The list of tags.</p>
+     */
     @NameInMap("Tags")
     public java.util.List<ListIpamScopesRequestTags> tags;
 
@@ -156,9 +211,23 @@ public class ListIpamScopesRequest extends TeaModel {
     }
 
     public static class ListIpamScopesRequestTags extends TeaModel {
+        /**
+         * <p>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceDept</p>
+         */
         @NameInMap("Key")
         public String key;
 
+        /**
+         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>A tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceJoshua</p>
+         */
         @NameInMap("Value")
         public String value;
 

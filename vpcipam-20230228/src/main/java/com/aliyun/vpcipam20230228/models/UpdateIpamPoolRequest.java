@@ -4,36 +4,114 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class UpdateIpamPoolRequest extends TeaModel {
+    /**
+     * <p>The new default network mask for the IPAM pool.</p>
+     * <p>Valid values: <strong>0 to 32</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>28</p>
+     */
     @NameInMap("AllocationDefaultCidrMask")
     public Integer allocationDefaultCidrMask;
 
+    /**
+     * <p>The new maximum network mask for the IPAM pool.</p>
+     * <p>Valid values: <strong>0 to 32</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>32</p>
+     */
     @NameInMap("AllocationMaxCidrMask")
     public Integer allocationMaxCidrMask;
 
+    /**
+     * <p>The new minimum network mask for the IPAM pool.</p>
+     * <p>Valid values: <strong>0 to 32</strong>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8</p>
+     */
     @NameInMap("AllocationMinCidrMask")
     public Integer allocationMinCidrMask;
 
+    /**
+     * <p>Specifies whether to enable the auto import feature for the address pool.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("AutoImport")
     public Boolean autoImport;
 
+    /**
+     * <p>Specifies whether to clear the default network mask of the IPAM pool. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: Yes.</p>
+     * </li>
+     * <li><p><strong>false</strong>: No.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("ClearAllocationDefaultCidrMask")
     public Boolean clearAllocationDefaultCidrMask;
 
+    /**
+     * <p>A client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain only ASCII characters.</p>
+     * <blockquote>
+     * <p>If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID of each API request is different.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: Sends a check request without modifying the IPAM pool. The system checks for required parameters, request format, and service limits. If the check fails, an error message is returned. If the check succeeds, the `DryRunOperation` error code is returned.</p>
+     * </li>
+     * <li><p><strong>false</strong> (default): Sends a normal request. After the request passes the check, a 2xx HTTP status code is returned and the IPAM pool is modified.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
+    /**
+     * <p>The new description of the IPAM pool.</p>
+     * <p>The description must be 1 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the value is not changed. By default, the value is empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test description</p>
+     */
     @NameInMap("IpamPoolDescription")
     public String ipamPoolDescription;
 
     /**
+     * <p>The instance ID of the IPAM pool.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-pool-6rcq3tobayc20t****</p>
      */
     @NameInMap("IpamPoolId")
     public String ipamPoolId;
 
+    /**
+     * <p>The new name of the IPAM pool.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("IpamPoolName")
     public String ipamPoolName;
 
@@ -44,7 +122,11 @@ public class UpdateIpamPoolRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the hosted region of the IPAM. Call <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> to get the region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

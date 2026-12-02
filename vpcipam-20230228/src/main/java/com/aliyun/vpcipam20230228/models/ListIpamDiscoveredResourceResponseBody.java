@@ -4,21 +4,58 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
+    /**
+     * <p>The number of entries returned in the current response.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("Count")
     public Integer count;
 
+    /**
+     * <p>The list of resources.</p>
+     */
     @NameInMap("IpamDiscoveredResources")
     public java.util.List<ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources> ipamDiscoveredResources;
 
+    /**
+     * <p>The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
+    /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
+     * <li>If <strong>NextToken</strong> is returned, the value is the token for the next query.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3748DEFF-68BE-5EED-9937-7C1D0C21BAB4</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The total number of entries that meet the query conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1000</p>
+     */
     @NameInMap("TotalCount")
     public Long totalCount;
 
@@ -76,12 +113,30 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
     }
 
     public static class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail extends TeaModel {
+        /**
+         * <p>The number of available IP addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>252</p>
+         */
         @NameInMap("FreeIpCount")
         public String freeIpCount;
 
+        /**
+         * <p>The total number of IP addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>256</p>
+         */
         @NameInMap("TotalIpCount")
         public String totalIpCount;
 
+        /**
+         * <p>The number of assigned IP addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
         @NameInMap("UsedIpCount")
         public String usedIpCount;
 
@@ -117,42 +172,126 @@ public class ListIpamDiscoveredResourceResponseBody extends TeaModel {
     }
 
     public static class ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources extends TeaModel {
+        /**
+         * <p>The ID of the Alibaba Cloud account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>132193271328****</p>
+         */
         @NameInMap("AliUid")
         public Long aliUid;
 
+        /**
+         * <p>The CIDR block of the resource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.0/32</p>
+         */
         @NameInMap("Cidr")
         public String cidr;
 
+        /**
+         * <p>The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <blockquote>
+         * <p>If the resource has not been modified since it was created, the discovery time remains unchanged.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-01-01 00:00:00</p>
+         */
         @NameInMap("DiscoveryTime")
         public String discoveryTime;
 
+        /**
+         * <p>The details about the IP address count of the resource.</p>
+         */
         @NameInMap("IpCountDetail")
         public ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail ipCountDetail;
 
+        /**
+         * <p>The IP address utilization, in decimal format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("IpUsage")
         public String ipUsage;
 
+        /**
+         * <p>The instance ID of the resource discovery.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
+         */
         @NameInMap("IpamResourceDiscoveryId")
         public String ipamResourceDiscoveryId;
 
+        /**
+         * <p>The ID of the resource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-uf611fp465c7dyb4z****</p>
+         */
         @NameInMap("ResourceId")
         public String resourceId;
 
+        /**
+         * <p>The name of the resource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Vpc-1</p>
+         */
         @NameInMap("ResourceName")
         public String resourceName;
 
+        /**
+         * <p>The Alibaba Cloud account ID for resource ownership.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>132193271328****</p>
+         */
         @NameInMap("ResourceOwnerId")
         public Long resourceOwnerId;
 
+        /**
+         * <p>The region ID for resource ownership.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
         @NameInMap("ResourceRegionId")
         public String resourceRegionId;
 
+        /**
+         * <p>The resource type. Valid values:</p>
+         * <ul>
+         * <li><p><strong>VPC</strong>: VPC</p>
+         * </li>
+         * <li><p><strong>VSwitch</strong>: vSwitch</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>VPC</p>
+         */
         @NameInMap("ResourceType")
         public String resourceType;
 
+        /**
+         * <p>The source CIDR block.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.0/24</p>
+         */
         @NameInMap("SourceCidr")
         public String sourceCidr;
 
+        /**
+         * <p>The instance ID of the VPC-connected instance to which the resource belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-uf611fp465c7dyb4z****</p>
+         */
         @NameInMap("VpcId")
         public String vpcId;
 

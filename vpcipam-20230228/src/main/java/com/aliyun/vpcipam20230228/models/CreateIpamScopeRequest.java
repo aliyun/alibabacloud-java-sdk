@@ -4,24 +4,73 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class CreateIpamScopeRequest extends TeaModel {
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <blockquote>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+     * </li>
+     * <li><p><strong>false</strong> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
+     * <p>The instance ID of the IPAM.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-ccxbnsbhew0d6t****</p>
      */
     @NameInMap("IpamId")
     public String ipamId;
 
+    /**
+     * <p>The description of the IPAM scope.</p>
+     * <p>The description must be 1 to 256 characters in length and must start with a letter. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty. The default value is empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test description</p>
+     */
     @NameInMap("IpamScopeDescription")
     public String ipamScopeDescription;
 
+    /**
+     * <p>The name of the IPAM scope.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("IpamScopeName")
     public String ipamScopeName;
 
+    /**
+     * <p>The type of the IPAM scope. Valid value:</p>
+     * <p><strong>private</strong>.</p>
+     * <blockquote>
+     * <p>Only private scopes can be created.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>private</p>
+     */
     @NameInMap("IpamScopeType")
     public String ipamScopeType;
 
@@ -32,11 +81,21 @@ public class CreateIpamScopeRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the region where the IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the resource group to which the IPAM scope belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acfmxazb4ph6aiy****</p>
+     */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
@@ -46,8 +105,20 @@ public class CreateIpamScopeRequest extends TeaModel {
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
+    /**
+     * <p>The tags.</p>
+     */
     @NameInMap("Tag")
     public java.util.List<CreateIpamScopeRequestTag> tag;
+
+    /**
+     * <p>Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("VSwitchConflictDetection")
+    public Boolean vSwitchConflictDetection;
 
     public static CreateIpamScopeRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateIpamScopeRequest self = new CreateIpamScopeRequest();
@@ -158,10 +229,32 @@ public class CreateIpamScopeRequest extends TeaModel {
         return this.tag;
     }
 
+    public CreateIpamScopeRequest setVSwitchConflictDetection(Boolean vSwitchConflictDetection) {
+        this.vSwitchConflictDetection = vSwitchConflictDetection;
+        return this;
+    }
+    public Boolean getVSwitchConflictDetection() {
+        return this.vSwitchConflictDetection;
+    }
+
     public static class CreateIpamScopeRequestTag extends TeaModel {
+        /**
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceDept</p>
+         */
         @NameInMap("Key")
         public String key;
 
+        /**
+         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FinanceJoshua</p>
+         */
         @NameInMap("Value")
         public String value;
 

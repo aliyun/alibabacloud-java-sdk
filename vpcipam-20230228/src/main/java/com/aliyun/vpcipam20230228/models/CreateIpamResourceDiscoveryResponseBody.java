@@ -4,9 +4,21 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class CreateIpamResourceDiscoveryResponseBody extends TeaModel {
+    /**
+     * <p>The instance ID of the resource discovery.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
+     */
     @NameInMap("IpamResourceDiscoveryId")
     public String ipamResourceDiscoveryId;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BB2C39DE-CEB8-595A-981A-F2EFCBE7324E</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 

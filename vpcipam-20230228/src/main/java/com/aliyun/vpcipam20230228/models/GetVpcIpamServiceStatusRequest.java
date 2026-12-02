@@ -4,6 +4,16 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class GetVpcIpamServiceStatusRequest extends TeaModel {
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can generate the parameter value from your client and ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
+     * <blockquote>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>123e4567-e89b-12d3-a456-426655440000</p>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 
@@ -14,7 +24,11 @@ public class GetVpcIpamServiceStatusRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the IPAM hosted region.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

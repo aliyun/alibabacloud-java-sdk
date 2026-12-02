@@ -4,12 +4,31 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class ListIpamMembersRequest extends TeaModel {
+    /**
+     * <p>The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
+    /**
+     * <p>The IDs of the members managed by the IPAM trusted service.</p>
+     */
     @NameInMap("MemberIds")
     public java.util.List<String> memberIds;
 
+    /**
+     * <p>The token for the next query. Valid values:</p>
+     * <ul>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
@@ -20,7 +39,11 @@ public class ListIpamMembersRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the region where IPAM is hosted. You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

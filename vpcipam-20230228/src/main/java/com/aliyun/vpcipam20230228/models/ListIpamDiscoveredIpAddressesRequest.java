@@ -4,33 +4,95 @@ package com.aliyun.vpcipam20230228.models;
 import com.aliyun.tea.*;
 
 public class ListIpamDiscoveredIpAddressesRequest extends TeaModel {
+    /**
+     * <p>The CIDR block to search for used IP addresses in a VPC or vSwitch. To query a specific IP address, use a /32 prefix length.</p>
+     * <blockquote>
+     * <p>Only IPv4 CIDR blocks are supported.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.1.0/24</p>
+     */
     @NameInMap("Cidr")
     public String cidr;
 
+    /**
+     * <p>The IP protocol version. Valid value:</p>
+     * <ul>
+     * <li><strong>IPv4</strong></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>IPv4</p>
+     */
     @NameInMap("IpVersion")
     public String ipVersion;
 
     /**
+     * <p>The ID of the resource discovery instance.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-res-disco-jt5f2af2u6nk2z321****</p>
      */
     @NameInMap("IpamResourceDiscoveryId")
     public String ipamResourceDiscoveryId;
 
+    /**
+     * <p>The maximum number of entries to return per page. Valid values: 1 to 200. Default value: 100.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
+    /**
+     * <p>The token used to retrieve the next page of results. Valid values:</p>
+     * <ul>
+     * <li><p>Do not specify this parameter for your first request.</p>
+     * </li>
+     * <li><p>If a next page exists, set this parameter to the value of <strong>NextToken</strong> returned in the previous response.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
     @NameInMap("NextToken")
     public String nextToken;
 
     /**
+     * <p>The ID of the region where the resource discovery instance is hosted.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of a discovered VSwitch.</p>
+     * <blockquote>
+     * <p>You must specify at least one of VpcId and VSwitchId.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1bmwg5u07e1l3q0is4w</p>
+     */
     @NameInMap("VSwitchId")
     public String vSwitchId;
 
+    /**
+     * <p>The ID of a discovered VPC.</p>
+     * <blockquote>
+     * <p>You must specify at least one of VpcId and VSwitchId.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-bp1fjfnrg3av6zb9e****</p>
+     */
     @NameInMap("VpcId")
     public String vpcId;
 

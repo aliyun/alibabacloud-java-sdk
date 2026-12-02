@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class ChangeResourceGroupRequest extends TeaModel {
     /**
+     * <p>The ID of the new resource group.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-aek3ctkufaw****</p>
      */
     @NameInMap("NewResourceGroupId")
     public String newResourceGroupId;
@@ -17,13 +21,21 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The ID of the hosted region for IPAM. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
     /**
+     * <p>The instance ID of the resource whose resource group you want to modify.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipam-uq5dcfc2eqhpf4****</p>
      */
     @NameInMap("ResourceId")
     public String resourceId;
@@ -35,7 +47,21 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
+     * <p>The resource type. Valid values:</p>
+     * <ul>
+     * <li><p>Ipam: IPAM instance</p>
+     * </li>
+     * <li><p>IpamScope: IPAM scope</p>
+     * </li>
+     * <li><p>IpamPool: IPAM pool</p>
+     * </li>
+     * <li><p>IpamResourceDiscovery: IPAM resource discovery</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Ipam</p>
      */
     @NameInMap("ResourceType")
     public String resourceType;
