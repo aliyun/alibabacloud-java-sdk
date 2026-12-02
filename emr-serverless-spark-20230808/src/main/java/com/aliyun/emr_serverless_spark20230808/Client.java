@@ -1588,7 +1588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a ciphertext.</p>
+     * <p>Deletes the ciphertext.</p>
      * 
      * @param request DeleteSecretValueRequest
      * @param headers map
@@ -1616,7 +1616,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a ciphertext.</p>
+     * <p>Deletes the ciphertext.</p>
      * 
      * @param request DeleteSecretValueRequest
      * @return DeleteSecretValueResponse
@@ -2002,7 +2002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a job run.</p>
+     * <p>Queries the details of a job run.</p>
      * 
      * @param request GetJobRunRequest
      * @param headers map
@@ -2036,7 +2036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a job run.</p>
+     * <p>Queries the details of a job run.</p>
      * 
      * @param request GetJobRunRequest
      * @return GetJobRunResponse
@@ -2264,7 +2264,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves Ray Job information.</p>
+     * <p>Retrieves Ray job information.</p>
      * 
      * @param request GetRayJobRequest
      * @param headers map
@@ -2292,7 +2292,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves Ray Job information.</p>
+     * <p>Retrieves Ray job information.</p>
      * 
      * @param request GetRayJobRequest
      * @return GetRayJobResponse
@@ -4323,6 +4323,114 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.refreshLivyComputeTokenWithOptions(workspaceBizId, livyComputeId, tokenId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a user.</p>
+     * 
+     * @param request RemoveMemberRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveMemberResponse
+     */
+    public RemoveMemberResponse removeMemberWithOptions(RemoveMemberRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.memberArn)) {
+            query.put("memberArn", request.memberArn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("regionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveMember"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/auth/member"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveMemberResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a user.</p>
+     * 
+     * @param request RemoveMemberRequest
+     * @return RemoveMemberResponse
+     */
+    public RemoveMemberResponse removeMember(RemoveMemberRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.removeMemberWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Revokes a list of roles from a user.</p>
+     * 
+     * @param request RevokeRoleFromUsersRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RevokeRoleFromUsersResponse
+     */
+    public RevokeRoleFromUsersResponse revokeRoleFromUsersWithOptions(RevokeRoleFromUsersRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("regionId", request.regionId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.roleArn)) {
+            body.put("roleArn", request.roleArn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userArns)) {
+            body.put("userArns", request.userArns);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RevokeRoleFromUsers"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/auth/roles/revoke"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RevokeRoleFromUsersResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Revokes a list of roles from a user.</p>
+     * 
+     * @param request RevokeRoleFromUsersRequest
+     * @return RevokeRoleFromUsersResponse
+     */
+    public RevokeRoleFromUsersResponse revokeRoleFromUsers(RevokeRoleFromUsersRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.revokeRoleFromUsersWithOptions(request, headers, runtime);
     }
 
     /**

@@ -51,7 +51,7 @@ public class ListSecretValueResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The secret content.</p>
+         * <p>The content of the secret.</p>
          * 
          * <strong>example:</strong>
          * <p>password</p>
@@ -87,7 +87,7 @@ public class ListSecretValueResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The secret name.</p>
+         * <p>The name of the secret.</p>
          * 
          * <strong>example:</strong>
          * <p>mysecret</p>
@@ -105,7 +105,7 @@ public class ListSecretValueResponseBody extends TeaModel {
         public String secretId;
 
         /**
-         * <p>The secret type. The value is fixed to secret.</p>
+         * <p>The type of the secret. The value is fixed to secret.</p>
          * 
          * <strong>example:</strong>
          * <p>secret</p>

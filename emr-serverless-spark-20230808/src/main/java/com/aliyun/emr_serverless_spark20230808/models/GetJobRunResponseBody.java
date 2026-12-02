@@ -118,15 +118,13 @@ public class GetJobRunResponseBody extends TeaModel {
          * <p>The input modality.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>text</p>
          */
         @NameInMap("inputModality")
         public String inputModality;
 
         /**
-         * <p>The model name.</p>
+         * <p>The name of the model.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-plus</p>
@@ -135,7 +133,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The input token range.</p>
+         * <p>The range of input tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>0&lt;Token≤256K</p>
@@ -235,7 +233,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String codeType;
 
         /**
-         * <p>The configuration overrides for the Spark job run.</p>
+         * <p>The Spark job configurations.</p>
          */
         @NameInMap("configurationOverrides")
         public GetJobRunResponseBodyJobRunConfigurationOverrides configurationOverrides;
@@ -250,7 +248,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String displayReleaseVersion;
 
         /**
-         * <p>The end time of the job run. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the job run ended. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1684122914000</p>
@@ -277,7 +275,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Integer executionTimeoutSeconds;
 
         /**
-         * <p>The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.</p>
+         * <p>The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1684119314000</p>
@@ -286,7 +284,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Long firstReportTime;
 
         /**
-         * <p>Specifies whether the Fusion engine acceleration is enabled.</p>
+         * <p>Specifies whether Fusion engine acceleration is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -310,13 +308,13 @@ public class GetJobRunResponseBody extends TeaModel {
         public String jobRunId;
 
         /**
-         * <p>The execution log path.</p>
+         * <p>The path to the execution log.</p>
          */
         @NameInMap("log")
         public RunLog log;
 
         /**
-         * <p>The job run name.</p>
+         * <p>The name of the job run.</p>
          * 
          * <strong>example:</strong>
          * <p>jobName</p>
@@ -343,7 +341,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String priority;
 
         /**
-         * <p>The database engine version of the Spark DPI engine for the node.</p>
+         * <p>The database engine version of the Spark DPI engine used to run the node.</p>
          * 
          * <strong>example:</strong>
          * <p>esr-3.3.1</p>
@@ -361,7 +359,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String resourceOwnerId;
 
         /**
-         * <p>The name of the resource queue for the job run.</p>
+         * <p>The name of the queue used to run the job.</p>
          * 
          * <strong>example:</strong>
          * <p>root_queue</p>
@@ -370,7 +368,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String resourceQueueId;
 
         /**
-         * <p>The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.</p>
+         * <p>The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
          * 
          * <strong>example:</strong>
          * <p>60000</p>
@@ -379,7 +377,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Long resourceStartupDurationMs;
 
         /**
-         * <p>The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.</p>
+         * <p>The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
          * 
          * <strong>example:</strong>
          * <p>120000</p>
@@ -403,7 +401,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public GetJobRunResponseBodyJobRunStateChangeReason stateChangeReason;
 
         /**
-         * <p>The submission time of the job run. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1684119314000</p>
@@ -418,7 +416,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public java.util.List<Tag> tags;
 
         /**
-         * <p>The details of the tokens consumed.</p>
+         * <p>The details of the number of tokens consumed.</p>
          */
         @NameInMap("tokenDetails")
         public java.util.List<GetJobRunResponseBodyJobRunTokenDetails> tokenDetails;
@@ -433,7 +431,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Long totalTokens;
 
         /**
-         * <p>The Web UI of the job run.</p>
+         * <p>The web UI of the job run.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://spark-ui">http://spark-ui</a></p>

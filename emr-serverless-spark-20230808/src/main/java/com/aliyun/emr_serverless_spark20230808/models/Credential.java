@@ -7,6 +7,9 @@ public class Credential extends TeaModel {
     /**
      * <p>sts ak</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>STS.NTdbdgE5****</p>
      */
     @NameInMap("accessId")
     public String accessId;
@@ -14,6 +17,9 @@ public class Credential extends TeaModel {
     /**
      * <p>The OSS path.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>uploads/spark/</p>
      */
     @NameInMap("dir")
     public String dir;
@@ -21,6 +27,9 @@ public class Credential extends TeaModel {
     /**
      * <p>The timeout period.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1893456000000</p>
      */
     @NameInMap("expire")
     public String expire;
@@ -28,6 +37,9 @@ public class Credential extends TeaModel {
     /**
      * <p>The OSS domain name.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example-bucket.oss-cn-hangzhou.aliyuncs.com</p>
      */
     @NameInMap("host")
     public String host;
@@ -35,6 +47,9 @@ public class Credential extends TeaModel {
     /**
      * <p>The OSS access policy.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>eyJleHBpcmF0aW9uIjoiMjAzMC0wMS0wMVQwMDowMDowMFoiLCJjb25kaXRpb25zIjpbWyJzdGFydHMtd2l0aCIsIiRrZXkiLCJ1cGxvYWRzL3NwYXJrLyJdXX0=</p>
      */
     @NameInMap("policy")
     public String policy;
@@ -42,6 +57,9 @@ public class Credential extends TeaModel {
     /**
      * <p>sts token</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CAIS7AF1q6Ft5B2y****</p>
      */
     @NameInMap("securityToken")
     public String securityToken;
@@ -49,6 +67,9 @@ public class Credential extends TeaModel {
     /**
      * <p>The OSS access signature.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>d6Hf7Gq4WnE2****</p>
      */
     @NameInMap("signature")
     public String signature;

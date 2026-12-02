@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWorkspaceResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -42,10 +42,16 @@ public class GetWorkspaceResponseBody extends TeaModel {
 
     public static class GetWorkspaceResponseBodyWorkspaceFeatures extends TeaModel {
         /**
-         * <p>Specifies whether fine-grained permissions are enabled for the workspace.</p>
+         * <p>Specifies whether fine-grained access control is enabled for the workspace.</p>
          */
         @NameInMap("fineGrainedAuthz")
         public Boolean fineGrainedAuthz;
+
+        /**
+         * <p>Specifies whether system components are metered at a fixed 2 CUs.</p>
+         */
+        @NameInMap("systemComponentMetering")
+        public Boolean systemComponentMetering;
 
         public static GetWorkspaceResponseBodyWorkspaceFeatures build(java.util.Map<String, ?> map) throws Exception {
             GetWorkspaceResponseBodyWorkspaceFeatures self = new GetWorkspaceResponseBodyWorkspaceFeatures();
@@ -58,6 +64,14 @@ public class GetWorkspaceResponseBody extends TeaModel {
         }
         public Boolean getFineGrainedAuthz() {
             return this.fineGrainedAuthz;
+        }
+
+        public GetWorkspaceResponseBodyWorkspaceFeatures setSystemComponentMetering(Boolean systemComponentMetering) {
+            this.systemComponentMetering = systemComponentMetering;
+            return this;
+        }
+        public Boolean getSystemComponentMetering() {
+            return this.systemComponentMetering;
         }
 
     }
@@ -73,7 +87,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String allocatedResource;
 
         /**
-         * <p>Specifies whether auto-renewal is enabled for the resource. Valid values:</p>
+         * <p>Specifies whether auto-renewal is enabled for the resource.</p>
          * <ul>
          * <li>true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.</li>
          * <li>false: Auto-renewal is disabled. The resource is stopped upon expiration.</li>
@@ -301,7 +315,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public Integer gpuNum;
 
         /**
-         * <p>The GPU model.</p>
+         * <p>The GPU instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.gn7i-c8g1.2xlarge</p>
@@ -537,7 +551,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
          * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;COST\&quot;]</p>
+         * <p>[&quot;COST&quot;]</p>
          */
         @NameInMap("tagKey")
         public String tagKey;
@@ -594,7 +608,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public Integer autoRenewPeriod;
 
         /**
-         * <p>The auto-renewal cycle. This parameter is required for subscription resources.</p>
+         * <p>The auto-renewal epoch. This parameter is required for subscription resources.</p>
          * 
          * <strong>example:</strong>
          * <p>YEAR, MONTH, WEEK, DAY, HOUR, MINUTE</p>
@@ -621,7 +635,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String dlfCatalogId;
 
         /**
-         * <p>The type of the associated DLF.</p>
+         * <p>The type of the bound DLF.</p>
          * 
          * <strong>example:</strong>
          * <p>DLF-NEXT</p>
@@ -630,7 +644,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String dlfType;
 
         /**
-         * <p>The duration of the subscription period. This parameter is required for subscription resources.</p>
+         * <p>The subscription duration. This parameter is required for subscription resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -657,7 +671,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String failReason;
 
         /**
-         * <p>The features of the workspace.</p>
+         * <p>The workspace features.</p>
          */
         @NameInMap("features")
         public GetWorkspaceResponseBodyWorkspaceFeatures features;
@@ -702,7 +716,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String paymentType;
 
         /**
-         * <p>The information about the subscription resource quota.</p>
+         * <p>The information about the upfront resource quota.</p>
          */
         @NameInMap("prePaidQuota")
         public GetWorkspaceResponseBodyWorkspacePrePaidQuota prePaidQuota;
@@ -732,7 +746,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The reason for the workspace release.</p>
+         * <p>The reason why the workspace was released.</p>
          * 
          * <strong>example:</strong>
          * <p>stable</p>
@@ -741,7 +755,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String releaseType;
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek4f7uj74wdthi</p>
@@ -759,7 +773,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String resourceOwnerId;
 
         /**
-         * <p>The resource specification.</p>
+         * <p>The resource specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cu&quot;: 100}</p>
@@ -801,7 +815,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
          * <p>The name of the workspace.</p>
          * 
          * <strong>example:</strong>
-         * <p>Spark batch job workspace-1</p>
+         * <p>SparkBatchJobWorkspace-1</p>
          */
         @NameInMap("workspaceName")
         public String workspaceName;

@@ -13,11 +13,17 @@ public class GetTemplateRequest extends TeaModel {
     @NameInMap("regionId")
     public String regionId;
 
+    /**
+     * <p>The business ID of the Spark task template.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>TPL-xxxxxxx</p>
+     */
     @NameInMap("templateBizId")
     public String templateBizId;
 
     /**
-     * <p>The template type.</p>
+     * <p>The templatetype.</p>
      * 
      * <strong>example:</strong>
      * <p>TASK</p>

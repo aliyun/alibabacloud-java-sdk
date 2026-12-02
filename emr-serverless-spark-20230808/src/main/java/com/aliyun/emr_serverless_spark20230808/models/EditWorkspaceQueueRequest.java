@@ -14,7 +14,7 @@ public class EditWorkspaceQueueRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The queue environment type.</p>
+     * <p>The environment type of the queue.</p>
      */
     @NameInMap("environments")
     public java.util.List<String> environments;
@@ -27,6 +27,9 @@ public class EditWorkspaceQueueRequest extends TeaModel {
 
     /**
      * <p>The ID of the subscription GPU quota instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp1gpuexample****</p>
      */
     @NameInMap("instanceId")
     public String instanceId;
@@ -135,7 +138,7 @@ public class EditWorkspaceQueueRequest extends TeaModel {
 
     public static class EditWorkspaceQueueRequestResourceSpec extends TeaModel {
         /**
-         * <p>The resource limit for the workspace queue.</p>
+         * <p>The maximum resource limit for the workspace queue.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -154,6 +157,9 @@ public class EditWorkspaceQueueRequest extends TeaModel {
 
         /**
          * <p>The number of GPU machines.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         @NameInMap("gpuMachineNum")
         public Integer gpuMachineNum;

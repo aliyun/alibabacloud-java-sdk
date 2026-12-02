@@ -8,7 +8,7 @@ public class ListJobRunsRequest extends TeaModel {
      * <p>The Spark configurations.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;key\&quot;:\&quot;spark.app.name\&quot;,\&quot;value\&quot;:\&quot;test\&quot;}]</p>
+     * <p>[{&quot;key&quot;:&quot;spark.app.name&quot;,&quot;value&quot;:&quot;test&quot;}]</p>
      */
     @NameInMap("applicationConfigs")
     public String applicationConfigs;
@@ -119,7 +119,7 @@ public class ListJobRunsRequest extends TeaModel {
      * <p>The runtime configurations.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;key\&quot;:\&quot;mainClass\&quot;,\&quot;value\&quot;:\&quot;yourClass\&quot;}]</p>
+     * <p>[{&quot;key&quot;:&quot;mainClass&quot;,&quot;value&quot;:&quot;yourClass&quot;}]</p>
      */
     @NameInMap("runtimeConfigs")
     public String runtimeConfigs;

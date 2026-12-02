@@ -118,7 +118,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
          * <p>The amount of resources currently allocated.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;cpu\&quot;:\&quot;1\&quot;,\&quot;memory\&quot;:\&quot;4Gi\&quot;,\&quot;cu\&quot;:\&quot;1\&quot;}</p>
+         * <p>{&quot;cpu&quot;:&quot;1&quot;,&quot;memory&quot;:&quot;4Gi&quot;,&quot;cu&quot;:&quot;1&quot;}</p>
          */
         @NameInMap("allocatedResource")
         public String allocatedResource;
@@ -167,7 +167,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
          * <p>The maximum amount of resources that can be used.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;cpu\&quot;:\&quot;1\&quot;,\&quot;memory\&quot;:\&quot;4Gi\&quot;,\&quot;cu\&quot;:\&quot;1\&quot;}</p>
+         * <p>{&quot;cpu&quot;:&quot;1&quot;,&quot;memory&quot;:&quot;4Gi&quot;,&quot;cu&quot;:&quot;1&quot;}</p>
          */
         @NameInMap("maxResource")
         public String maxResource;
@@ -199,7 +199,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
          * <p>The amount of resources currently used.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;cpu\&quot;:\&quot;0\&quot;,\&quot;memory\&quot;:\&quot;0Gi\&quot;,\&quot;cu\&quot;:\&quot;0\&quot;}</p>
+         * <p>{&quot;cpu&quot;:&quot;0&quot;,&quot;memory&quot;:&quot;0Gi&quot;,&quot;cu&quot;:&quot;0&quot;}</p>
          */
         @NameInMap("usedResource")
         public String usedResource;
@@ -593,7 +593,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
          * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;COST\&quot;]</p>
+         * <p>[&quot;COST&quot;]</p>
          */
         @NameInMap("tagKey")
         public String tagKey;

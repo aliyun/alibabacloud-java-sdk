@@ -17,7 +17,7 @@ public class CreateKyuubiServiceRequest extends TeaModel {
      * <p>The Kyuubi service configurations.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;key\&quot;:\&quot;kyuubi.engine.share.level\&quot;,\&quot;value\&quot;:\&quot;USER\&quot;}]</p>
+     * <p>[{&quot;key&quot;:&quot;kyuubi.engine.share.level&quot;,&quot;value&quot;:&quot;USER&quot;}]</p>
      */
     @NameInMap("kyuubiConfigs")
     public String kyuubiConfigs;
@@ -80,7 +80,7 @@ public class CreateKyuubiServiceRequest extends TeaModel {
      * <p>The Spark configurations.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;key\&quot;:\&quot;spark.app.name\&quot;,\&quot;value\&quot;:\&quot;test\&quot;}]</p>
+     * <p>[{&quot;key&quot;:&quot;spark.app.name&quot;,&quot;value&quot;:&quot;test&quot;}]</p>
      */
     @NameInMap("sparkConfigs")
     public String sparkConfigs;

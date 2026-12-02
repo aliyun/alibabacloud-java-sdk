@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TaskInstance extends TeaModel {
     /**
-     * <p>The ID of the folder.</p>
+     * <p>The folder business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>w-d8********</p>
@@ -14,7 +14,7 @@ public class TaskInstance extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The ID of the user who creates the job.</p>
+     * <p>The creator UID.</p>
      * 
      * <strong>example:</strong>
      * <p>150978934701****</p>
@@ -23,7 +23,7 @@ public class TaskInstance extends TeaModel {
     public Long creator;
 
     /**
-     * <p>The job run ID.</p>
+     * <p>The node run ID.</p>
      * 
      * <strong>example:</strong>
      * <p>jr-93d98d2f7061****</p>
@@ -32,7 +32,7 @@ public class TaskInstance extends TeaModel {
     public String fenixRunId;
 
     /**
-     * <p>The time when the job was created.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-09-05T02:03:19Z</p>
@@ -41,7 +41,7 @@ public class TaskInstance extends TeaModel {
     public String gmtCreated;
 
     /**
-     * <p>The ID of the data development job.</p>
+     * <p>The data development node ID.</p>
      * 
      * <strong>example:</strong>
      * <p>TSK-d87******************</p>
@@ -50,13 +50,13 @@ public class TaskInstance extends TeaModel {
     public String taskBizId;
 
     /**
-     * <p>The details of the job.</p>
+     * <p>The node details.</p>
      */
     @NameInMap("taskInfo")
     public Task taskInfo;
 
     /**
-     * <p>The job run ID.</p>
+     * <p>The node instance status.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>

@@ -14,7 +14,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public Integer activeDeadlineSeconds;
 
     /**
-     * <p>The number of failure retries. Currently fixed at 0.</p>
+     * <p>The number of retries after a failure. The value is fixed to 0.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -23,12 +23,12 @@ public class GetRayJobResponseBody extends TeaModel {
     public Integer backoffLimit;
 
     /**
-     * <p>The status of the corresponding Ray cluster. Valid values:</p>
+     * <p>The state of the corresponding Ray cluster. Valid values:</p>
      * <ul>
-     * <li>Deleted: Deleted.</li>
-     * <li>Submitted: Submitted but creation has not started.</li>
-     * <li>Pending: Being created.</li>
-     * <li>Running: Running.</li>
+     * <li>Deleted: The cluster is deleted.</li>
+     * <li>Submitted: The cluster is submitted but creation has not started.</li>
+     * <li>Pending: The cluster is being created.</li>
+     * <li>Running: The cluster is running.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String creatorName;
 
     /**
-     * <p>The consumed CU resources. This value is returned 10 minutes after the cluster is released.</p>
+     * <p>The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.</p>
      * 
      * <strong>example:</strong>
      * <p>1899</p>
@@ -56,7 +56,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public Double cuHours;
 
     /**
-     * <p>The dashboard URL of the Ray cluster. When the Ray cluster is in the Running state, this is the Runtime UI. After the cluster enters the Deleted state, this is the History UI. History UI is supported only in err-1.2.0 and later versions.</p>
+     * <p>The URL of the Ray cluster dashboard. When the Ray cluster is in the Running state, this is the Runtime UI. When the cluster is in the Deleted state, this is the History UI. The History UI is supported only in err-1.2.0 and later.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx">https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx</a></p>
@@ -65,7 +65,12 @@ public class GetRayJobResponseBody extends TeaModel {
     public String dashboardUrl;
 
     /**
-     * <p>The extra dashboard UI URLs. This field is currently empty.</p>
+     * <p>The additional dashboard UI URLs. This field is currently empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
      */
     @NameInMap("dashboardUrlExtra")
     public java.util.List<String> dashboardUrlExtra;
@@ -80,7 +85,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String displayReleaseVersion;
 
     /**
-     * <p>The task duration, in seconds.</p>
+     * <p>The task duration in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>2459764</p>
@@ -89,7 +94,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public Long duration;
 
     /**
-     * <p>The task end time. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The task end time. It is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1762949372000</p>
@@ -134,7 +139,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String entrypointNumGpus;
 
     /**
-     * <p>The custom resource request JSON string for the entrypoint task.</p>
+     * <p>The JSON string of custom resource requests for the entrypoint task.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;fpu&quot;: 1}</p>
@@ -143,7 +148,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String entrypointResources;
 
     /**
-     * <p>The extra parameters in JSON format.</p>
+     * <p>The additional parameters in JSON format.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;userDefinedFiles&quot;: &quot;oss://mybucket/artifact/config.json,oss://mybucket/artifact/config2.json&quot;, &quot;userRequirementsFile&quot;: &quot;oss://mybucket/requirements.txt&quot;}</p>
@@ -158,7 +163,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public GetRayJobResponseBodyGuHours guHours;
 
     /**
-     * <p>The parameters of the Ray cluster head node.</p>
+     * <p>The parameters of the head node in the Ray cluster.</p>
      */
     @NameInMap("headSpec")
     public GetRayJobResponseBodyHeadSpec headSpec;
@@ -182,7 +187,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String logPath;
 
     /**
-     * <p>The execution information.</p>
+     * <p>The execution message.</p>
      * 
      * <strong>example:</strong>
      * <p>Job finished successfully.</p>
@@ -191,7 +196,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The task metadata JSON string.</p>
+     * <p>The JSON string of the task metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;owner&quot;: &quot;alice&quot;}</p>
@@ -209,7 +214,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The network connectivity name.</p>
+     * <p>The name of the network connectivity.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc</p>
@@ -227,7 +232,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Ray runtime environment JSON string.</p>
+     * <p>The JSON string of the Ray runtime environment.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;pip&quot;:[&quot;requests==2.26.0&quot;,&quot;pendulum==2.1.2&quot;],&quot;env_vars&quot;:{&quot;KEY&quot;:&quot;VALUE&quot;}}</p>
@@ -245,7 +250,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public Boolean shutdownAfterJobFinishes;
 
     /**
-     * <p>The start time. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time. It is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1750327083303</p>
@@ -261,9 +266,9 @@ public class GetRayJobResponseBody extends TeaModel {
      * <li>Running: The task is running.</li>
      * <li>Succeeded: The task succeeded.</li>
      * <li>Failed: The task failed.</li>
-     * <li>Cancelling: The task is being canceled.</li>
-     * <li>Cancelled: The task is canceled.</li>
-     * <li>Timeout: The task timed out and was canceled.</li>
+     * <li>Cancelling: The task is being cancelled.</li>
+     * <li>Cancelled: The task is cancelled.</li>
+     * <li>Timeout: The task is cancelled due to a timeout.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -273,7 +278,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The ID of the Ray Job.</p>
+     * <p>The ID of the Ray job.</p>
      * 
      * <strong>example:</strong>
      * <p>rj-xxxxxxxxxx</p>
@@ -282,7 +287,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String submissionId;
 
     /**
-     * <p>The job submission mode.</p>
+     * <p>The job submission method.</p>
      * 
      * <strong>example:</strong>
      * <p>HTTPMode</p>
@@ -291,7 +296,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String submissionMode;
 
     /**
-     * <p>The task submission time. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The task submission time. It is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1750327082303</p>
@@ -306,7 +311,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public java.util.List<Tag> tags;
 
     /**
-     * <p>The ID of the data development node.</p>
+     * <p>The ID of the data development task.</p>
      * 
      * <strong>example:</strong>
      * <p>TSK-682e0112f6f24d9f9305b92174846985</p>
@@ -315,7 +320,7 @@ public class GetRayJobResponseBody extends TeaModel {
     public String taskBizId;
 
     /**
-     * <p>The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.</p>
+     * <p>The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -330,13 +335,13 @@ public class GetRayJobResponseBody extends TeaModel {
     public java.util.List<String> volumeIds;
 
     /**
-     * <p>The Ray cluster worker node information.</p>
+     * <p>The information about worker nodes in the Ray cluster.</p>
      */
     @NameInMap("workerSpecs")
     public java.util.List<GetRayJobResponseBodyWorkerSpecs> workerSpecs;
 
     /**
-     * <p>The URL of the task code working directory.</p>
+     * <p>The URL of the working directory for the task code.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://mybucket/hello.zip</p>
@@ -664,7 +669,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public Double gpuHours;
 
         /**
-         * <p>The GPU type.</p>
+         * <p>The GPU instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.gn6i-c4g1.xlarge</p>
@@ -715,7 +720,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String displayReleaseVersion;
 
         /**
-         * <p>Indicates whether automatic scaling is enabled for worker nodes.</p>
+         * <p>Specifies whether to enable auto-scaling for worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -724,7 +729,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public Boolean enableAutoScaling;
 
         /**
-         * <p>The GPU type.</p>
+         * <p>The GPU instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.gn6i-c4g1.xlarge</p>
@@ -733,7 +738,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String gpuSpec;
 
         /**
-         * <p>The idle timeout for worker nodes when automatic scaling is enabled.</p>
+         * <p>The idle time of worker nodes after auto-scaling is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -742,7 +747,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public Integer idleTimeoutSeconds;
 
         /**
-         * <p>The memory size, in GiB.</p>
+         * <p>The memory size in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>8Gi</p>
@@ -751,7 +756,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String memory;
 
         /**
-         * <p>The queue name.</p>
+         * <p>The name of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>root_queue</p>
@@ -859,7 +864,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String displayReleaseVersion;
 
         /**
-         * <p>The GPU type.</p>
+         * <p>The GPU instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.gn6i-c4g1.xlarge</p>
@@ -868,7 +873,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String gpuSpec;
 
         /**
-         * <p>The worker node group name.</p>
+         * <p>The name of the worker node group.</p>
          * 
          * <strong>example:</strong>
          * <p>WorkerGroup1</p>
@@ -877,7 +882,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The maximum number of workers.</p>
+         * <p>The maximum number of worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -886,7 +891,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public Integer maxReplica;
 
         /**
-         * <p>The memory size, in GiB.</p>
+         * <p>The memory size in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>8Gi</p>
@@ -895,7 +900,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public String memory;
 
         /**
-         * <p>The minimum number of workers.</p>
+         * <p>The minimum number of worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -904,7 +909,7 @@ public class GetRayJobResponseBody extends TeaModel {
         public Integer minReplica;
 
         /**
-         * <p>The queue name.</p>
+         * <p>The name of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>root_queue</p>
