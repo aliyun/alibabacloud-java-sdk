@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetrieveResponseBody extends TeaModel {
     /**
-     * <p>The error code.</p>
+     * <p>The error status code.</p>
      * 
      * <strong>example:</strong>
      * <p>Index.InvalidParameter</p>
@@ -14,7 +14,7 @@ public class RetrieveResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data field returned by the operation.</p>
+     * <p>The business data field of the operation.</p>
      */
     @NameInMap("Data")
     public RetrieveResponseBodyData data;
@@ -38,7 +38,7 @@ public class RetrieveResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code returned.</p>
+     * <p>The status code returned by the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,10 +47,10 @@ public class RetrieveResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation call was successful. Valid values:</p>
      * <ul>
-     * <li>true: The operation was successful.</li>
-     * <li>false: The operation failed.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -117,24 +117,24 @@ public class RetrieveResponseBody extends TeaModel {
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <p>The metadata map of the text chunk.</p>
          * <blockquote>
-         * <p>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
+         * <p>The <code>file_path</code> field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.</p>
+         * <p>When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the <code>image_url</code> field in the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When you retrieve an audio and video search knowledge base, if a chunk contains audio, the audio is returned in the audio_url field of the metadata map, along with an expiration time.</p>
+         * <p>When retrieving an audio and video search knowledge base, if a chunk contains audio, the audio is exposed through the <code>audio_url</code> field in the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When you retrieve an audio and video search knowledge base, if a chunk contains a video, the video is returned in the video_url field of the metadata map, along with an expiration time.</p>
+         * <p>When retrieving an audio and video search knowledge base, if a chunk contains a video, the video is exposed through the <code>video_url</code> field in the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <p>The metadata map of the text chunk.</p>
          * <blockquote>
-         * <p>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
+         * <p>The <code>file_path</code> field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.</p>
+         * <p>When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the <code>image_url</code> field in the metadata map, along with an expiration time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class RetrieveResponseBody extends TeaModel {
          *   &quot;nid&quot;: &quot;<em><strong>&quot;,
          *   &quot;title&quot;: &quot;Alibaba Cloud Model Studio Documentation&quot;,
          *   &quot;doc_id&quot;: &quot;doc_</strong></em>&quot;,
-         *   &quot;content&quot;: &quot;Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.&quot;,
+         *   &quot;content&quot;: &quot;Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.&quot;,
          *   &quot;workspace_id&quot;: &quot;ws_***&quot;,
          *   &quot;hier_title&quot;: &quot;Alibaba Cloud Model Studio Documentation&quot;,
          *   &quot;doc_name&quot;: &quot;Introduction to Alibaba Cloud Model Studio Documentation.pdpf&quot;,
@@ -171,7 +171,7 @@ public class RetrieveResponseBody extends TeaModel {
          * <p>The content of the text chunk.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications</p>
+         * <p>Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications</p>
          */
         @NameInMap("Text")
         public String text;

@@ -8,7 +8,7 @@ public class GetMemoryResponseBody extends TeaModel {
      * <p>The description of the long-term memory.</p>
      * 
      * <strong>example:</strong>
-     * <p>我的大模型应用$APP_ID关于A用户的长期记忆体</p>
+     * <p>Long-term memory for User A in my large language model application $APP_ID</p>
      */
     @NameInMap("description")
     public String description;
@@ -23,7 +23,7 @@ public class GetMemoryResponseBody extends TeaModel {
     public String memoryId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6a71f2d9-f1c9-913b-818b-11402910xxxx</p>

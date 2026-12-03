@@ -14,7 +14,7 @@ public class SubmitIndexAddDocumentsJobResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data returned by the operation.</p>
+     * <p>The business fields returned in the response.</p>
      */
     @NameInMap("Data")
     public SubmitIndexAddDocumentsJobResponseBodyData data;
@@ -38,7 +38,7 @@ public class SubmitIndexAddDocumentsJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code returned by the operation.</p>
+     * <p>The status code returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,10 +47,10 @@ public class SubmitIndexAddDocumentsJobResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class SubmitIndexAddDocumentsJobResponseBody extends TeaModel {
 
     public static class SubmitIndexAddDocumentsJobResponseBodyData extends TeaModel {
         /**
-         * <p>The task ID, also known as <code>JobId</code>.</p>
+         * <p>The task ID, also known as JobId.</p>
          * 
          * <strong>example:</strong>
          * <p>42687eb254a34802bed398357f5498ae</p>

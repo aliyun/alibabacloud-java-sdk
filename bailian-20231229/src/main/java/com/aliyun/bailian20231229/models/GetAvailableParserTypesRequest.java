@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAvailableParserTypesRequest extends TeaModel {
     /**
-     * <p>The file type (extension) for which to retrieve supported parsers. Valid values: </p>
+     * <p>The file type (extension) used to retrieve the parsers that support this file type. Valid values: </p>
      * <ul>
      * <li>doc</li>
      * <li>docx</li>

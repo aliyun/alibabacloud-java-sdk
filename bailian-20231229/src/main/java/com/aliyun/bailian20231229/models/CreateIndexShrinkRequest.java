@@ -167,7 +167,7 @@ public class CreateIndexShrinkRequest extends TeaModel {
     public String rerankMode;
 
     /**
-     * <p>The reranking model used by the knowledge base. The reranking model is a scoring system external to the knowledge base. It calculates the similarity score between the user\&quot;s question and each text chunk in the knowledge base, sorts the chunks in descending order of the scores, and returns the top K text chunks with the highest scores. Valid values:</p>
+     * <p>The reranking model used by the knowledge base. The reranking model is a scoring system external to the knowledge base. It calculates the similarity score between the user&quot;s question and each text chunk in the knowledge base, sorts the chunks in descending order of the scores, and returns the top K text chunks with the highest scores. Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.</li>

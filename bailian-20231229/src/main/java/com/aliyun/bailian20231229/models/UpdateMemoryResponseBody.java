@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemoryResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6a71f2d9-f1c9-913b-818b-11402910xxxx</p>

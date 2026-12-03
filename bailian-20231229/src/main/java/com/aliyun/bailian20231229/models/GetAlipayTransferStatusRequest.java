@@ -14,7 +14,7 @@ public class GetAlipayTransferStatusRequest extends TeaModel {
     public String code;
 
     /**
-     * <p>The Bailian workspace ID.</p>
+     * <p>The ID of the Model Studio workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>llm-cxxxxxxb8d47ks</p>

@@ -51,7 +51,7 @@ public class GetAlipayUrlResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The generated tipping URL.</p>
+         * <p>The generated tipping link.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxxxxx.aliyun-inc.com">https://xxxxxx.aliyun-inc.com</a></p>

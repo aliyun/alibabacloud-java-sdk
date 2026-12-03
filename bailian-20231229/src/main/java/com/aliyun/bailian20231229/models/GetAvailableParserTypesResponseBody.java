@@ -14,7 +14,7 @@ public class GetAvailableParserTypesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data returned upon a successful request.</p>
+     * <p>The business data returned when the request succeeds.</p>
      */
     @NameInMap("Data")
     public GetAvailableParserTypesResponseBodyData data;
@@ -117,7 +117,7 @@ public class GetAvailableParserTypesResponseBody extends TeaModel {
          * <p>The display name of the parsing method.</p>
          * 
          * <strong>example:</strong>
-         * <p>Intelligent Document Parsing</p>
+         * <p>Intelligent document parsing</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
@@ -125,10 +125,10 @@ public class GetAvailableParserTypesResponseBody extends TeaModel {
         /**
          * <p>The parser code. Valid values:</p>
          * <ul>
-         * <li>DOCMIND: Intelligent Document Parsing.</li>
-         * <li>DOCMIND_DIGITAL: Electronic Document Parsing.</li>
-         * <li>DOCMIND_LLM_VERSION: LLM-based Document Parsing.</li>
-         * <li>DASH_QWEN_VL_PARSER: Qwen-VL Parsing.</li>
+         * <li>DOCMIND: Intelligent document parsing.</li>
+         * <li>DOCMIND_DIGITAL: Electronic document parsing.</li>
+         * <li>DOCMIND_LLM_VERSION: LLM-based document parsing.</li>
+         * <li>DASH_QWEN_VL_PARSER: Qwen-VL parsing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class GetAvailableParserTypesResponseBody extends TeaModel {
         public String fileType;
 
         /**
-         * <p>The list of parsers supported for the specified file type.</p>
+         * <p>The list of parsers supported by the current file type.</p>
          */
         @NameInMap("ParserList")
         public java.util.List<GetAvailableParserTypesResponseBodyDataParserList> parserList;

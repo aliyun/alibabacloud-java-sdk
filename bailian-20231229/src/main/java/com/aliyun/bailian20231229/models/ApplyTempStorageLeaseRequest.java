@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ApplyTempStorageLeaseRequest extends TeaModel {
     /**
-     * <p>The file name, including the file extension.</p>
+     * <p>The name of the file, which must include the file name extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

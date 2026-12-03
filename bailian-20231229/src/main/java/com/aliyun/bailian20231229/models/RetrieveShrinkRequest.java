@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class RetrieveShrinkRequest extends TeaModel {
     /**
-     * <p>The top K value for AISearch. The system generates a vector for the input text and retrieves the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
-     * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</p>
+     * <p>The top K value for AISearch. The system generates a vector for the input text to retrieve the top K text chunks in the knowledge base that are most similar to the vector representation. Valid values: 0 to 100.
+     * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
      * <p>Default value: 100.</p>
      * 
      * <strong>example:</strong>
@@ -30,8 +30,7 @@ public class RetrieveShrinkRequest extends TeaModel {
     public Boolean enableReranking;
 
     /**
-     * <p>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>.
-     * Valid values:</p>
+     * <p>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">multi-turn conversation rewriting</a>. Valid values:</p>
      * <ul>
      * <li>true: Enabled.</li>
      * <li>false: Disabled.</li>
@@ -44,17 +43,20 @@ public class RetrieveShrinkRequest extends TeaModel {
     @NameInMap("EnableRewrite")
     public Boolean enableRewrite;
 
+    /**
+     * <p>The optional extended information, which includes the uniqueId string field.</p>
+     */
     @NameInMap("Extra")
     public String extraShrink;
 
     /**
-     * <p>The URLs of the images passed in the query.</p>
+     * <p>Supports passing image URLs when asking a question.</p>
      */
     @NameInMap("Images")
     public String imagesShrink;
 
     /**
-     * <p>The ID of the knowledge base, which is the Data.Id returned by the CreateIndex operation.</p>
+     * <p>The ID of the knowledge base, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
      * <blockquote>
      * <ul>
      * <li>Make sure that the corresponding knowledge base is created and not deleted.</li>
@@ -78,7 +80,7 @@ public class RetrieveShrinkRequest extends TeaModel {
     public String query;
 
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This parameter takes effect only when EnableRewrite is set to <strong>true</strong>. Otherwise, it does not take effect even if you specify it.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji">Multi-turn conversation rewriting</a> allows you to pass in your own managed conversation history. This takes effect only when EnableRewrite is set to <strong>true</strong>. Otherwise, it does not take effect even if it is passed.</p>
      */
     @NameInMap("QueryHistory")
     public String queryHistoryShrink;
@@ -90,7 +92,7 @@ public class RetrieveShrinkRequest extends TeaModel {
     public String rerankShrink;
 
     /**
-     * <p>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks and is used to filter the text chunks returned by the ranking model. Only text chunks with a score greater than this value are recalled. Valid values: 0.01 to 1.00. This parameter has a higher priority than the similarity threshold configured for the knowledge base.</p>
+     * <p>The similarity threshold. This threshold specifies the minimum similarity score allowed for recalled text chunks. It is used to filter the text chunks returned by the ranking model, meaning that only text chunks with a score exceeding this value are recalled. Valid values: 0.01 to 1.00. This parameter takes precedence over the similarity threshold configured for the knowledge base.</p>
      * <p>If no specific value is specified, the similarity threshold configured for the knowledge base is used by default.</p>
      * 
      * <strong>example:</strong>
@@ -100,7 +102,7 @@ public class RetrieveShrinkRequest extends TeaModel {
     public Float rerankMinScore;
 
     /**
-     * <p>The top N text chunks to return after reranking. Valid values: 1 to 20. Default value: 5.</p>
+     * <p>The top N returned data after reranking. Valid values: 1 to 20. Default value: 5.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -129,16 +131,15 @@ public class RetrieveShrinkRequest extends TeaModel {
     public Boolean saveRetrieverHistory;
 
     /**
-     * <p>The personalized retrieval conditions, such as tags, configured by using SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
-     * The filtering logic takes effect when the is_displayed_chunk_content parameter is set to true. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</p>
+     * <p>Supports setting personalized retrieval conditions (such as tags) through SearchFilter to filter semantic retrieval results and exclude information irrelevant to the query.
+     * Set the is_displayed_chunk_content parameter to true to enable the filtering logic. For more information, see <a href="https://help.aliyun.com/document_detail/2869641.html">Knowledge base SearchFilters</a>.</p>
      */
     @NameInMap("SearchFilters")
     public String searchFiltersShrink;
 
     /**
-     * <p>The top K value for keyword retrieval. The system retrieves chunks from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provides more accurate results.
-     * Valid values: 0 to 100.
-     * The sum of DenseSimilarityTopK and SparseSimilarityTopK must be less than or equal to 200.</p>
+     * <p>The top K value to retrieve by keyword, which searches the knowledge base to retrieve chunks that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
+     * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
      * <p>Default value: 100.</p>
      * 
      * <strong>example:</strong>

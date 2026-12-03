@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetConnectorResponseBody extends TeaModel {
     /**
-     * <p>The result code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class GetConnectorResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The business data field.</p>
      */
     @NameInMap("Data")
     public GetConnectorResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetConnectorResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>7BA8ADD9-53D6-53F0-918F-A1E776AD230E</p>
@@ -38,7 +38,7 @@ public class GetConnectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code of the response.</p>
+     * <p>The status code returned by the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,12 +47,10 @@ public class GetConnectorResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful. The valid values are:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The call was successful.</p>
-     * </li>
-     * <li><p><code>false</code>: The call failed.</p>
-     * </li>
+     * <li>true: Successful. </li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteIndexRequest extends TeaModel {
     /**
-     * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+     * <p>The knowledge base ID, which is the Data.Id returned by the <strong>CreateIndex</strong> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

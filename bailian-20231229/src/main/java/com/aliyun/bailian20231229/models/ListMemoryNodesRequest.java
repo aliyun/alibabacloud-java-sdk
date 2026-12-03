@@ -14,7 +14,7 @@ public class ListMemoryNodesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token returned from a previous request. If specified, the query results are paginated based on the previous request.</p>
+     * <p>The pagination token returned by the previous request. If you specify this parameter, the current query results are paginated based on the results of the previous request.</p>
      * 
      * <strong>example:</strong>
      * <p>dc270401186b433f975d7e1faaa34e0e</p>

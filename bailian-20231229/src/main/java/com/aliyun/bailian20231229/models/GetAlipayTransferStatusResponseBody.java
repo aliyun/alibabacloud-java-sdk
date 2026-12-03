@@ -42,7 +42,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
 
     public static class GetAlipayTransferStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The sub-account ID (ignored by the API).</p>
+         * <p>The ID of the sub-account. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>1348393307144609</p>
@@ -51,7 +51,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>The payment details (ignored by the API).</p>
+         * <p>The payment details. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -60,7 +60,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String alipayOrderDetail;
 
         /**
-         * <p>The Alipay order ID.</p>
+         * <p>The ID of the Alipay order.</p>
          * 
          * <strong>example:</strong>
          * <p>1234234</p>
@@ -69,7 +69,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String alipayOrderId;
 
         /**
-         * <p>The code associated with the tipping.</p>
+         * <p>The code corresponding to the tipping.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -78,7 +78,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The creator (ignored by the API).</p>
+         * <p>The creator. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>234234</p>
@@ -87,7 +87,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The primary account ID (ignored by the API).</p>
+         * <p>The ID of the primary account. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>1007576424487905</p>
@@ -96,7 +96,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String mainAccountId;
 
         /**
-         * <p>The modifier (ignored by the API).</p>
+         * <p>The modifier. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p>234234</p>
@@ -105,7 +105,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String modifier;
 
         /**
-         * <p>The tipping link (ignored by the API).</p>
+         * <p>The tipping link. This field is ignored by the API.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxx.aliyun.com">https://xxx.aliyun.com</a></p>
@@ -114,7 +114,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String qrURL;
 
         /**
-         * <p>The ownership status of the tipping application.</p>
+         * <p>The ownership status of the tipped application.</p>
          * 
          * <strong>example:</strong>
          * <p>publish</p>
@@ -125,9 +125,9 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         /**
          * <p>The tipping status. Valid values:</p>
          * <ul>
-         * <li>1: Succeeded.</li>
+         * <li>1: Success.</li>
          * <li>0: Deleted.</li>
-         * <li>2: Pending tipping.</li>
+         * <li>2: Pending.</li>
          * <li>3: Canceled.</li>
          * <li>4: Refunded.</li>
          * <li>5: Closed.</li>
@@ -142,7 +142,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public Long status;
 
         /**
-         * <p>The transfer title.</p>
+         * <p>The title of the transfer.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -151,7 +151,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The total order amount. Unit: CNY.</p>
+         * <p>The total amount of the order, in CNY.</p>
          * 
          * <strong>example:</strong>
          * <p>0.22</p>
@@ -160,7 +160,7 @@ public class GetAlipayTransferStatusResponseBody extends TeaModel {
         public String transAmount;
 
         /**
-         * <p>The Alipay product wallet code.</p>
+         * <p>The code of the Alipay commodity wallet.</p>
          * 
          * <strong>example:</strong>
          * <p>xsdfsdf</p>

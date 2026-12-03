@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListChunksResponseBody extends TeaModel {
     /**
-     * <p>The error status code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>Index.InvalidParameter</p>
@@ -14,7 +14,7 @@ public class ListChunksResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data returned by the operation.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public ListChunksResponseBodyData data;
@@ -47,10 +47,10 @@ public class ListChunksResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
+     * <li>true: The operation is successful.</li>
+     * <li>false: The operation fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -117,31 +117,30 @@ public class ListChunksResponseBody extends TeaModel {
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <p>The metadata map of the text chunk.</p>
          * <blockquote>
-         * <p>The <code>file_path</code> field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.</p>
+         * <p>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the <code>image_url</code> field in the metadata map, along with an expiration time.</p>
+         * <p>When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When retrieving an audio/video search knowledge base, if a chunk contains audio, the audio is returned through the <code>audio_url</code> field in the metadata map, along with an expiration time.</p>
+         * <p>When you retrieve an audio/video search knowledge base, if a chunk contains audio, the audio URL is returned in the audio_url field of the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When retrieving an audio/video search knowledge base, if a chunk contains video, the video is returned through the <code>video_url</code> field in the metadata map, along with an expiration time.</p>
+         * <p>When you retrieve an audio/video search knowledge base, if a chunk contains a video, the video URL is returned in the video_url field of the metadata map, along with an expiration time.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <p>The metadata map of the text chunk.</p>
          * <blockquote>
-         * <p>The <code>file_path</code> field in the metadata map of document search knowledge bases is meaningless. Do not use it in your business code.</p>
+         * <p>The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.</p>
          * </blockquote>
          * <blockquote>
-         * <p>When retrieving a document search knowledge base, if a chunk contains an image, the image is returned through the <code>image_url</code> field in the metadata map, along with an expiration time.</p>
+         * <p>When you retrieve a document search knowledge base, if a chunk contains an image, the image URL is returned in the image_url field of the metadata map, along with an expiration time.</p>
          * </blockquote>
-         * <p>.</p>
          * 
          * <strong>example:</strong>
          * <p>{
          *   &quot;file_path&quot;: &quot;<a href="https://bailian-">https://bailian-</a><em><strong>&quot;,
-         *   &quot;parent&quot;: &quot;阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。&quot;,
+         *   &quot;parent&quot;: &quot;Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation.&quot;,
          *   &quot;is_displayed_chunk_content&quot;: &quot;true&quot;,
          *   &quot;image_url&quot;: [],
          *   &quot;nid&quot;: &quot;83</strong></em>&quot;,
@@ -149,11 +148,11 @@ public class ListChunksResponseBody extends TeaModel {
          *   &quot;_score&quot;: 0,
          *   &quot;title&quot;: &quot;&quot;,
          *   &quot;doc_id&quot;: &quot;file_24e***&quot;,
-         *   &quot;content&quot;: &quot;阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。&quot;,
+         *   &quot;content&quot;: &quot;Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation.&quot;,
          *   &quot;_rc_score&quot;: 0,
          *   &quot;workspace_id&quot;: &quot;llm-zna***&quot;,
          *   &quot;hier_title&quot;: &quot;&quot;,
-         *   &quot;doc_name&quot;: &quot;什么是阿里云百炼&quot;,
+         *   &quot;doc_name&quot;: &quot;What is Alibaba Cloud Model Studio&quot;,
          *   &quot;pipeline_id&quot;: &quot;j6b***&quot;,
          *   &quot;_id&quot;: &quot;llm-zna5***&quot;
          * }</p>
@@ -174,7 +173,7 @@ public class ListChunksResponseBody extends TeaModel {
          * <p>The content of the text chunk.</p>
          * 
          * <strong>example:</strong>
-         * <p>阿里云百炼是一站式的大模型开发及应用构建平台。不论是开发者还是业务人员，都能深入参与大模型应用的设计和构建。您可以通过简单的界面操作，在 5分钟内开发出一款大模型应用，或在几小时内训练出一个专属模型，从而将更多精力专注于应用创新。</p>
+         * <p>Alibaba Cloud Model Studio is a one-stop platform for large model development and application building. Both developers and business personnel can deeply participate in the design and building of large model applications. Through simple interface operations, you can develop a large model application in 5 minutes or train a dedicated model in a few hours, allowing you to focus more on application innovation</p>
          */
         @NameInMap("Text")
         public String text;

@@ -12,7 +12,7 @@ public class DeleteIndexDocumentRequest extends TeaModel {
     public java.util.List<String> documentIds;
 
     /**
-     * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+     * <p>The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateIndexRequest extends TeaModel {
     /**
-     * <p>The top K value for AISearch. The system generates a vector for the input text and retrieves the K text chunks with the most similar vector representations from the knowledge base. Valid values: 0 to 100.
+     * <p>The top K value for AISearch. This parameter specifies the number of text chunks retrieved from the knowledge base that are most similar to the vector representation of the input text. Valid values: 0 to 100.
      * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
      * <p>Default value: 100.</p>
      * 
@@ -16,7 +16,7 @@ public class UpdateIndexRequest extends TeaModel {
     public Integer denseSimilarityTopK;
 
     /**
-     * <p>The knowledge base description.</p>
+     * <p>The description of the knowledge base.</p>
      * 
      * <strong>example:</strong>
      * <p>Enterprise knowledge base</p>
@@ -35,7 +35,7 @@ public class UpdateIndexRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The knowledge base name.</p>
+     * <p>The name of the knowledge base.</p>
      * 
      * <strong>example:</strong>
      * <p>Enterprise help documentation library</p>
@@ -44,7 +44,7 @@ public class UpdateIndexRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of RCUs for an Ultimate Edition knowledge base. This parameter is required only when pipelineCommercialType is set to enterprise.</p>
+     * <p>The number of RCUs for the Ultimate Edition knowledge base. This parameter is required only when PipelineCommercialType is set to enterprise.</p>
      * <p>Valid values: 1 to 200.</p>
      * 
      * <strong>example:</strong>
@@ -54,11 +54,11 @@ public class UpdateIndexRequest extends TeaModel {
     public Integer pipelineCommercialCu;
 
     /**
-     * <p>The specification type of the knowledge base. Valid values:</p>
+     * <p>The edition of the knowledge base. Valid values:</p>
      * <ul>
-     * <li><p>standard: Standard Edition.</p>
+     * <li><p>standard: Standard Edition</p>
      * </li>
-     * <li><p>enterprise: Ultimate Edition.</p>
+     * <li><p>enterprise: Ultimate Edition</p>
      * </li>
      * </ul>
      * 
@@ -78,8 +78,7 @@ public class UpdateIndexRequest extends TeaModel {
     public String rerankMinScore;
 
     /**
-     * <p>The top K value for keyword retrieval. The system retrieves text chunks in the knowledge base that are an exact match for the keywords of the input text. This helps filter out irrelevant text chunks and provides more accurate results.
-     * Valid values: 0 to 100.
+     * <p>The top K value for keyword search. This parameter specifies the number of text chunks retrieved from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
      * The sum of <code>DenseSimilarityTopK</code> and <code>SparseSimilarityTopK</code> must be less than or equal to 200.</p>
      * <p>Default value: 100.</p>
      * 

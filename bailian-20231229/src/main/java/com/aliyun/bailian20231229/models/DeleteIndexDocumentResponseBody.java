@@ -14,7 +14,7 @@ public class DeleteIndexDocumentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data field returned by the operation.</p>
+     * <p>The business data field.</p>
      */
     @NameInMap("Data")
     public DeleteIndexDocumentResponseBodyData data;
@@ -47,10 +47,10 @@ public class DeleteIndexDocumentResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li>true: The operation was successful.</li>
-     * <li>false: The operation failed.</li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class DeleteIndexDocumentResponseBody extends TeaModel {
 
     public static class DeleteIndexDocumentResponseBodyData extends TeaModel {
         /**
-         * <p>The list of successfully deleted file IDs.</p>
+         * <p>The list of IDs of the files that were successfully deleted.</p>
          */
         @NameInMap("DeletedDocument")
         public java.util.List<String> deletedDocument;

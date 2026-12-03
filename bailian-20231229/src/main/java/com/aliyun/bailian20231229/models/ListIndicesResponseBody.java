@@ -345,8 +345,7 @@ public class ListIndicesResponseBody extends TeaModel {
         /**
          * <p>The sentence separator. If multiple separators are used, they are separated by |. Valid values:</p>
          * <ul>
-         * <li>\
-         * : line break</li>
+         * <li><br>: line break</li>
          * <li>，: Chinese comma</li>
          * <li>,: English comma</li>
          * <li>。: Chinese period</li>

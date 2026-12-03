@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMemoryNodesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results returned.</p>
+     * <p>The maximum number of results requested.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The array of memory nodes.</p>
+     * <p>The array of memory fragments.</p>
      */
     @NameInMap("memoryNodes")
     public java.util.List<ListMemoryNodesResponseBodyMemoryNodes> memoryNodes;
@@ -38,7 +38,7 @@ public class ListMemoryNodesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of memory nodes.</p>
+     * <p>The total number of memory fragments.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -93,16 +93,16 @@ public class ListMemoryNodesResponseBody extends TeaModel {
 
     public static class ListMemoryNodesResponseBodyMemoryNodes extends TeaModel {
         /**
-         * <p>The content of the memory node.</p>
+         * <p>The content of the memory fragment.</p>
          * 
          * <strong>example:</strong>
-         * <p>用户喜欢吃西红柿炒鸡蛋</p>
+         * <p>The user likes scrambled eggs with tomatoes</p>
          */
         @NameInMap("content")
         public String content;
 
         /**
-         * <p>The memory node ID.</p>
+         * <p>The memory fragment ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68de06c95368463a8be4a84efc872cc5</p>

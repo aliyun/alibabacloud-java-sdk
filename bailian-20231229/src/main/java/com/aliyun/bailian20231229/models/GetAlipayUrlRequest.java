@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAlipayUrlRequest extends TeaModel {
     /**
-     * <p>The ID of the Bailian application.</p>
+     * <p>The ID of the Model Studio application.</p>
      * 
      * <strong>example:</strong>
      * <p>asfasdfxxasdf</p>
@@ -14,7 +14,7 @@ public class GetAlipayUrlRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The ID of the Bailian workspace.</p>
+     * <p>The ID of the Model Studio workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxllm-czb8d47ks</p>

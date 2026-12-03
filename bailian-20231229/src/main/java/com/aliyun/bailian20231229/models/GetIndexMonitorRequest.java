@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetIndexMonitorRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. The end time can be a maximum of 30 days after the start time. This is a UNIX timestamp in seconds.</p>
+     * <p>The end time of the query. The maximum supported value is the start time plus 30 days. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetIndexMonitorRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The unique ID of the target knowledge base.</p>
+     * <p>The unique ID of the knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetIndexMonitorRequest extends TeaModel {
     public String indexId;
 
     /**
-     * <p>The start of the time range to query. This is a UNIX timestamp in seconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

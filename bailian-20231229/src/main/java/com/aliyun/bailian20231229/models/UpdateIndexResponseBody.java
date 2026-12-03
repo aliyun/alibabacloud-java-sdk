@@ -14,7 +14,7 @@ public class UpdateIndexResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data field returned by the operation.</p>
+     * <p>The business data field.</p>
      */
     @NameInMap("Data")
     public UpdateIndexResponseBodyData data;
@@ -47,9 +47,13 @@ public class UpdateIndexResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
-     * <p>true: The call was successful.</p>
-     * <p>false: The call failed.</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: Successful.</p>
+     * </li>
+     * <li><p>false: Failed.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>

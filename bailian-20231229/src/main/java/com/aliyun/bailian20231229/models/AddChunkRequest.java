@@ -24,13 +24,13 @@ public class AddChunkRequest extends TeaModel {
     public String dataId;
 
     /**
-     * <p>The chunk content to insert, passed as key-value pairs. For document search knowledge bases, use the following fixed key list:</p>
+     * <p>The content information of the inserted chunks, passed in as key-value pairs. Document search knowledge bases use a fixed list of keys:</p>
      * <ul>
-     * <li>content (<strong>String</strong>): <strong>Required</strong>. The body content of the chunk.</li>
+     * <li>content (<strong>String</strong>): <strong>Required</strong>. The text content of the chunk.</li>
      * <li>title (<strong>String</strong>): <strong>Optional</strong>. The title of the chunk.</li>
-     * <li>image_urls (<strong>Array</strong>): <strong>Optional</strong>. Image URLs included in the chunk. A maximum of 10 images are supported.</li>
+     * <li>image_urls (<strong>Array</strong>): <strong>Optional</strong>. The image URLs included in the chunk. A maximum of 10 images are supported.</li>
      * </ul>
-     * <p>For data query and image Q&amp;A knowledge bases, the keys are not fixed and are determined by the data source spreadsheet of the knowledge base. The key is the Excel column header, and the value is the corresponding column value.</p>
+     * <p>For data query and image question answering knowledge bases, the keys are not fixed and are determined by the data source table of the knowledge base. The key is the Excel column header, and the value is the value of the corresponding column.</p>
      * 
      * <strong>example:</strong>
      * <p>{

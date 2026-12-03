@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetConnectorRequest extends TeaModel {
     /**
-     * <p>The ID of the connector. You can find this ID in the <a href="https://bailian.console.aliyun.com/cn-beijing/?tab=app#/connector/list">Model Studio console</a>.</p>
+     * <p>The ID of the connector. You can obtain the ID in the <a href="https://bailian.console.aliyun.com/cn-beijing/?tab=app#/connector/list">Model Studio console</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>conn_file_xxxx</p>
@@ -14,10 +14,10 @@ public class GetConnectorRequest extends TeaModel {
     public String connectorId;
 
     /**
-     * <p>The name of the connector to query. An exact match is required.</p>
+     * <p>The exact name of the connector to query.</p>
      * 
      * <strong>example:</strong>
-     * <p>连接器名称</p>
+     * <p>SampleConnector</p>
      */
     @NameInMap("ConnectorName")
     public String connectorName;
