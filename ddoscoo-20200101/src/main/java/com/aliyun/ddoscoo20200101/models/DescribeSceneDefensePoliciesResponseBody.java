@@ -11,7 +11,7 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
     public java.util.List<DescribeSceneDefensePoliciesResponseBodyPolicies> policies;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F65DF043-E0EB-4796-9467-23DDCDF92C1D</p>
@@ -22,8 +22,8 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,9 +63,9 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
 
     public static class DescribeSceneDefensePoliciesResponseBodyPoliciesRuntimePolicies extends TeaModel {
         /**
-         * <p>The protection rule when the policy takes effect.</p>
-         * <p>If <strong>PolicyType</strong> is <strong>1</strong>, the value is <strong>{&quot;cc_rule_enable&quot;: false }</strong>, which indicates that frequency control is disabled.</p>
-         * <p>If <strong>PolicyType</strong> is <strong>2</strong>, the value is <strong>{&quot;ai_rule_enable&quot;: 0}</strong>, which indicates that AI-based intelligent analysis is disabled.</p>
+         * <p>The protection rules when the policy takes effect.</p>
+         * <p>If <strong>PolicyType</strong> is set to <strong>1</strong>, the value is <strong>{&quot;cc_rule_enable&quot;: false }</strong>, which indicates that frequency control is disabled.</p>
+         * <p>If <strong>PolicyType</strong> is set to <strong>2</strong>, the value is <strong>{&quot;ai_rule_enable&quot;: 0}</strong>, which indicates that AI-based intelligent protection is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cc_rule_enable&quot;: false }</p>
@@ -76,8 +76,8 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         /**
          * <p>The type of protection feature change triggered when the policy takes effect. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: frequency control feature change.</li>
-         * <li><strong>2</strong>: AI-based intelligent analysis feature change.</li>
+         * <li><strong>1</strong>: Frequency control feature change.</li>
+         * <li><strong>2</strong>: AI-based intelligent protection feature change.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,13 +89,13 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         /**
          * <p>The runtime status of the policy. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: not delivered or policy restored successfully.</li>
-         * <li><strong>1</strong>: active (policy takes effect).</li>
-         * <li><strong>2</strong>: being restored (policy restoration).</li>
-         * <li><strong>3</strong>: policy took effect successfully.</li>
-         * <li><strong>4</strong>: policy failed to take effect.</li>
-         * <li><strong>5</strong>: policy restoration failed.</li>
-         * <li><strong>6</strong>: the configuration of the object associated with the policy does not exist (may have been deleted).</li>
+         * <li><strong>0</strong>: Not delivered or the policy was restored successfully.</li>
+         * <li><strong>1</strong>: Taking effect.</li>
+         * <li><strong>2</strong>: Restoring.</li>
+         * <li><strong>3</strong>: The policy took effect successfully.</li>
+         * <li><strong>4</strong>: The policy failed to take effect.</li>
+         * <li><strong>5</strong>: The policy restoration failed.</li>
+         * <li><strong>6</strong>: The configuration of the object corresponding to the policy does not exist. The object may have been deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -105,9 +105,9 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The protection rule before the policy takes effect.</p>
-         * <p>If <strong>PolicyType</strong> is <strong>1</strong>, the value is <strong>{&quot;cc_rule_enable&quot;: true}</strong>, which indicates that frequency control is enabled.</p>
-         * <p>If <strong>PolicyType</strong> is <strong>2</strong>, the value is <strong>{&quot;ai_rule_enable&quot;: 1}</strong>, which indicates that AI-based intelligent analysis is enabled.</p>
+         * <p>The protection rules before the policy takes effect.</p>
+         * <p>If <strong>PolicyType</strong> is set to <strong>1</strong>, the value is <strong>{&quot;cc_rule_enable&quot;: true}</strong>, which indicates that frequency control is enabled.</p>
+         * <p>If <strong>PolicyType</strong> is set to <strong>2</strong>, the value is <strong>{&quot;ai_rule_enable&quot;: 1}</strong>, which indicates that AI-based intelligent protection is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cc_rule_enable&quot;: true}</p>
@@ -158,9 +158,9 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         /**
          * <p>The execution status of the policy. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: not executed or execution completed.</li>
-         * <li><strong>0</strong>: being executed.</li>
-         * <li><strong>-1</strong>: execution failed.</li>
+         * <li><strong>1</strong>: Not executed or execution completed.</li>
+         * <li><strong>0</strong>: Executing.</li>
+         * <li><strong>-1</strong>: Execution failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public Integer done;
 
         /**
-         * <p>The time when the policy stops taking effect. The value is a timestamp. Unit: milliseconds.</p>
+         * <p>The time when the policy stops taking effect. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1586016000000</p>
@@ -188,7 +188,7 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The number of protected objects in the policy.</p>
+         * <p>The number of protected objects for the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -197,7 +197,7 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public Integer objectCount;
 
         /**
-         * <p>The policy ID.</p>
+         * <p>The ID of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>321a-fd31-df51-****</p>
@@ -212,7 +212,7 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public java.util.List<DescribeSceneDefensePoliciesResponseBodyPoliciesRuntimePolicies> runtimePolicies;
 
         /**
-         * <p>The time when the policy starts to take effect. The value is a timestamp. Unit: milliseconds.</p>
+         * <p>The time when the policy starts taking effect. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1585670400000</p>
@@ -221,12 +221,12 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The status of the policy. Valid values:</p>
+         * <p>The effective status of the policy. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled.</li>
-         * <li><strong>1</strong>: pending activation.</li>
-         * <li><strong>2</strong>: active.</li>
-         * <li><strong>3</strong>: expired.</li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Pending to take effect.</li>
+         * <li><strong>2</strong>: In effect.</li>
+         * <li><strong>3</strong>: Expired.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,10 +236,10 @@ public class DescribeSceneDefensePoliciesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The templatetype used by the policy. Valid values:</p>
+         * <p>The template type used by the policy. Valid values:</p>
          * <ul>
          * <li><strong>promotion</strong>: Important Activity template.</li>
-         * <li><strong>bypass</strong>: full forwarding template.</li>
+         * <li><strong>bypass</strong>: Full forwarding template.</li>
          * </ul>
          * 
          * <strong>example:</strong>

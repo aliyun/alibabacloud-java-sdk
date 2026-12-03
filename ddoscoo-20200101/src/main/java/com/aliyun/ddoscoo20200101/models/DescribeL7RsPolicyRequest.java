@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeL7RsPolicyRequest extends TeaModel {
     /**
-     * <p>The domain name of the website to query.</p>
+     * <p>The domain name of the website service to query.</p>
      * <blockquote>
-     * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query the domain names for which forwarding rules are configured.</p>
+     * <p>The domain name must have a forwarding rule configured for the website service. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names that have forwarding rules configured for website services.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,16 +18,13 @@ public class DescribeL7RsPolicyRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>An array that consists of N addresses of origin servers to query. The maximum value of N is 200. You can specify up to 200 addresses.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1.<em><strong>.</strong></em>.1</p>
+     * <p>The list of origin server addresses to query. Maximum value of N: 200, which means you can configure up to 200 origin server addresses.</p>
      */
     @NameInMap("RealServers")
     public java.util.List<String> realServers;
 
     /**
-     * <p>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
      * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
      * 
      * <strong>example:</strong>

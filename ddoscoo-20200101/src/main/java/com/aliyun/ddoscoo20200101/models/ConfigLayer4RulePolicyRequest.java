@@ -42,7 +42,7 @@ public class ConfigLayer4RulePolicyRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;InstanceId\&quot;:\&quot;ddosDip-sg-4hr2b3l****\&quot;,\&quot;Protocol\&quot;:\&quot;udp\&quot;,\&quot;FrontendPort\&quot;:2020,\&quot;BackendPort\&quot;:2022,\&quot;PriRealServers\&quot;:[{\&quot;RealServer\&quot;:\&quot;192.0.2.1\&quot;},{\&quot;RealServer\&quot;:\&quot;192.0.2.2\&quot;}],\&quot;SecRealServers\&quot;:[{\&quot;RealServer\&quot;:\&quot;192.0.2.3\&quot;},{\&quot;RealServer\&quot;:\&quot;192.0.2.4\&quot;}],\&quot;CurrentRsIndex\&quot;:1}]</p>
+     * <p>[{&quot;InstanceId&quot;:&quot;ddosDip-sg-4hr2b3l****&quot;,&quot;Protocol&quot;:&quot;udp&quot;,&quot;FrontendPort&quot;:2020,&quot;BackendPort&quot;:2022,&quot;PriRealServers&quot;:[{&quot;RealServer&quot;:&quot;192.0.2.1&quot;},{&quot;RealServer&quot;:&quot;192.0.2.2&quot;}],&quot;SecRealServers&quot;:[{&quot;RealServer&quot;:&quot;192.0.2.3&quot;},{&quot;RealServer&quot;:&quot;192.0.2.4&quot;}],&quot;CurrentRsIndex&quot;:1}]</p>
      */
     @NameInMap("Listeners")
     public String listeners;

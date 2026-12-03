@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePortAutoCcStatusResponseBody extends TeaModel {
     /**
-     * <p>An array that consists of the configurations of the Intelligent Protection policy.</p>
+     * <p>The configuration information of AI-based intelligent protection for non-website services.</p>
      */
     @NameInMap("PortAutoCcStatus")
     public java.util.List<DescribePortAutoCcStatusResponseBodyPortAutoCcStatus> portAutoCcStatus;
@@ -42,11 +42,11 @@ public class DescribePortAutoCcStatusResponseBody extends TeaModel {
 
     public static class DescribePortAutoCcStatusResponseBodyPortAutoCcStatus extends TeaModel {
         /**
-         * <p>The mode of the Intelligent Protection policy. Valid values:</p>
+         * <p>The mode of AI-based intelligent protection. Valid values:</p>
          * <ul>
-         * <li><strong>normal</strong></li>
-         * <li><strong>loose</strong></li>
-         * <li><strong>strict</strong></li>
+         * <li><strong>normal</strong>: Normal.</li>
+         * <li><strong>loose</strong>: Loose.</li>
+         * <li><strong>strict</strong>: Strict.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -56,10 +56,10 @@ public class DescribePortAutoCcStatusResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The status of the Intelligent Protection policy. Valid values:</p>
+         * <p>The status of the AI-based intelligent protection switch. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: enabled</li>
-         * <li><strong>off</strong>: disabled</li>
+         * <li><strong>on</strong>: Enabled.</li>
+         * <li><strong>off</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -69,11 +69,11 @@ public class DescribePortAutoCcStatusResponseBody extends TeaModel {
         public String _switch;
 
         /**
-         * <p>The protection mode for ports 80 and 443. Valid values:</p>
+         * <p>The protection pattern for ports 80 and 443. Valid values:</p>
          * <ul>
-         * <li><strong>normal</strong></li>
-         * <li><strong>loose</strong></li>
-         * <li><strong>strict</strong></li>
+         * <li><strong>normal</strong>: Normal.</li>
+         * <li><strong>loose</strong>: Loose.</li>
+         * <li><strong>strict</strong>: Strict.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -83,10 +83,10 @@ public class DescribePortAutoCcStatusResponseBody extends TeaModel {
         public String webMode;
 
         /**
-         * <p>The status of the Intelligent Protection policy for ports 80 and 443. Valid values:</p>
+         * <p>The status of the protection switch for ports 80 and 443. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: enabled</li>
-         * <li><strong>off</strong>: disabled</li>
+         * <li><strong>on</strong>: Enabled.</li>
+         * <li><strong>off</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

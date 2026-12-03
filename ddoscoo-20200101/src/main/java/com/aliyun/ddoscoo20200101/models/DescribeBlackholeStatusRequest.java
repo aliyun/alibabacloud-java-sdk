@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeBlackholeStatusRequest extends TeaModel {
     /**
-     * <p>The ID of the Anti-DDoS Proxy instance.</p>
+     * <p>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

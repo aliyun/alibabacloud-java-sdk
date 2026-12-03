@@ -42,7 +42,7 @@ public class DescribeCertsResponseBody extends TeaModel {
 
     public static class DescribeCertsResponseBodyCerts extends TeaModel {
         /**
-         * <p>The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is \<code>123\\</code> and the region is \<code>cn-hangzhou\\</code>, the value of \<code>CertIdentifier\\</code> is \<code>123-cn-hangzhou\\</code>.</p>
+         * <p>The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is `123` and the region is `cn-hangzhou`, the value of `CertIdentifier` is `123-cn-hangzhou`.</p>
          * 
          * <strong>example:</strong>
          * <p>126345-ap-southeast-1</p>

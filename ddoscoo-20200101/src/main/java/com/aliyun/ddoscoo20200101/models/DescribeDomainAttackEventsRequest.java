@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainAttackEventsRequest extends TeaModel {
     /**
-     * <p>The domain name of the website.</p>
+     * <p>The domain name of the website service.</p>
      * <blockquote>
-     * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
+     * <p>A traffic forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class DescribeDomainAttackEventsRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be an exact minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +30,7 @@ public class DescribeDomainAttackEventsRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The number of the page to return. For example, to query the returned results on the first page, set the value to <strong>1</strong>.</p>
+     * <p>The page number returned for a paged query. For example, to query the first page, set the value to <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class DescribeDomainAttackEventsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro and Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is left empty, which indicates the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -59,9 +59,9 @@ public class DescribeDomainAttackEventsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be an exact minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

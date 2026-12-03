@@ -18,7 +18,7 @@ public class ModifyInstanceRequest extends TeaModel {
     public String addressType;
 
     /**
-     * <p>The burstable protection bandwidth (the Chinese mainland). Unit: Gbit/s.</p>
+     * <p>The burstable protection bandwidth in the Chinese mainland. Unit: Gbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -27,7 +27,7 @@ public class ModifyInstanceRequest extends TeaModel {
     public String bandwidth;
 
     /**
-     * <p>The basic protection bandwidth (the Chinese mainland). Unit: Gbit/s.</p>
+     * <p>The basic protection bandwidth in the Chinese mainland. Unit: Gbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -45,10 +45,10 @@ public class ModifyInstanceRequest extends TeaModel {
     public String domainCount;
 
     /**
-     * <p>The mitigation plan (the Chinese mainland). Valid values:</p>
+     * <p>The mitigation plan in the Chinese mainland. Valid values:</p>
      * <ul>
-     * <li><strong>coop</strong>: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</li>
-     * <li><strong>advance</strong>: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</li>
+     * <li><strong>coop</strong>: indicates the Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</li>
+     * <li><strong>advance</strong>: indicates the Premium Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,10 +58,10 @@ public class ModifyInstanceRequest extends TeaModel {
     public String editionSale;
 
     /**
-     * <p>The function version. Valid values:</p>
+     * <p>The feature edition. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: standard features.</li>
-     * <li><strong>1</strong>: enhanced features.</li>
+     * <li><strong>0</strong>: Standard features.</li>
+     * <li><strong>1</strong>: Enhanced features.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class ModifyInstanceRequest extends TeaModel {
     /**
      * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * <blockquote>
-     * <p>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -92,13 +92,13 @@ public class ModifyInstanceRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Upgrade</p>
+     * <p>UPGRADE</p>
      */
     @NameInMap("ModifyType")
     public String modifyType;
 
     /**
-     * <p>The clean bandwidth (outside the Chinese mainland). Unit: Mbit/s.</p>
+     * <p>The clean bandwidth outside the Chinese mainland. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -125,12 +125,12 @@ public class ModifyInstanceRequest extends TeaModel {
     public String portCount;
 
     /**
-     * <p>The mitigation plan (outside the Chinese mainland). Valid values:</p>
+     * <p>The mitigation plan outside the Chinese mainland. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Insurance mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</li>
-     * <li><strong>1</strong>: Unlimited mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</li>
-     * <li><strong>2</strong>: acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</li>
-     * <li><strong>3</strong>: secure acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).</li>
+     * <li><strong>0</strong>: indicates the Insurance mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</li>
+     * <li><strong>1</strong>: indicates the Unlimited mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</li>
+     * <li><strong>2</strong>: indicates the acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</li>
+     * <li><strong>3</strong>: indicates the secure acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -140,12 +140,11 @@ public class ModifyInstanceRequest extends TeaModel {
     public String productPlan;
 
     /**
-     * <p>The product type.</p>
-     * <p>Valid values:</p>
+     * <p>The product type. Valid values:</p>
      * <ul>
-     * <li><strong>ddoscoo</strong>: indicates that the China site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.</li>
-     * <li><strong>ddoscoo_intl</strong>: indicates that the international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.</li>
-     * <li><strong>ddosDip</strong>: indicates that the China site account or international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) instance.</li>
+     * <li><strong>ddoscoo</strong>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the China site.</li>
+     * <li><strong>ddoscoo_intl</strong>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the International site.</li>
+     * <li><strong>ddosDip</strong>: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance outside the Chinese mainland by using an Alibaba Cloud account on the China site or International site.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -156,7 +155,7 @@ public class ModifyInstanceRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The clean bandwidth (the Chinese mainland). Unit: Mbit/s.</p>
+     * <p>The clean bandwidth in the Chinese mainland. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -165,9 +164,9 @@ public class ModifyInstanceRequest extends TeaModel {
     public String serviceBandwidth;
 
     /**
-     * <p>The line resource of the instance (the Chinese mainland). Valid values:</p>
+     * <p>The line resource of the instance in the Chinese mainland. Valid values:</p>
      * <ul>
-     * <li><strong>coop-line-001</strong>: eight-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).</li>
+     * <li><strong>coop-line-001</strong>: indicates the 8-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

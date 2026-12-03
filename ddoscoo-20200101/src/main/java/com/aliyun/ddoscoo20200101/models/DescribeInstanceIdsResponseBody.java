@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceIdsResponseBody extends TeaModel {
     /**
-     * <p>The IDs, editions, remarks, and IP types of the Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>The IDs, editions, remarks, and IP address types of the Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<DescribeInstanceIdsResponseBodyInstanceIds> instanceIds;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>310A41FD-0990-5610-92E0-A6A55D7C6444</p>
@@ -46,8 +46,8 @@ public class DescribeInstanceIdsResponseBody extends TeaModel {
          * <ul>
          * <li><strong>0</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Insurance Edition.</li>
          * <li><strong>1</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Unlimited Edition.</li>
-         * <li><strong>2</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Acceleration Line.</li>
-         * <li><strong>3</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Secure Acceleration Line.</li>
+         * <li><strong>2</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) acceleration line.</li>
+         * <li><strong>3</strong>: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) secure acceleration line.</li>
          * <li><strong>9</strong>: Anti-DDoS Pro or Anti-DDoS Premium (the Chinese mainland) Professional Edition.</li>
          * </ul>
          * 
@@ -67,10 +67,10 @@ public class DescribeInstanceIdsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The IP forwarding mode of the instance. Valid values:</p>
+         * <p>The IP address forwarding mode of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>fnat</strong>: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to the IPv4 origin server, and IPv6 client requests are forwarded to the IPv6 origin server.</li>
-         * <li><strong>v6tov4</strong>: Both IPv6 and IPv4 client requests are forwarded to the IPv4 origin server.</li>
+         * <li><strong>fnat</strong>: The IP version of the origin server is the same as that of the client. Requests from IPv4 clients are forwarded to IPv4 origin servers, and requests from IPv6 clients are forwarded to IPv6 origin servers.</li>
+         * <li><strong>v6tov4</strong>: Requests from both IPv6 and IPv4 clients are forwarded to IPv4 origin servers.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -82,8 +82,8 @@ public class DescribeInstanceIdsResponseBody extends TeaModel {
         /**
          * <p>The IP protocol version of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>Ipv4</strong>: IPv4.</li>
-         * <li><strong>Ipv6</strong>: IPv6.</li>
+         * <li><strong>Ipv4</strong>: IPv4</li>
+         * <li><strong>Ipv6</strong>: IPv6</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeHeadersRequest extends TeaModel {
     /**
-     * <p>The domain name for which to query custom headers.</p>
+     * <p>The domain name for which you want to query custom headers.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names that are added to Anti-DDoS Pro or Anti-DDoS Premium.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class DescribeHeadersRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The ID of the resource group in Resource Management to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aek3cmuvpia****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWebAccessModeResponseBody extends TeaModel {
     /**
-     * <p>The access mode information of website businesses.</p>
+     * <p>The access mode information of the website services.</p>
      */
     @NameInMap("DomainModes")
     public java.util.List<DescribeWebAccessModeResponseBodyDomainModes> domainModes;
@@ -44,12 +44,9 @@ public class DescribeWebAccessModeResponseBody extends TeaModel {
         /**
          * <p>The access mode. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: A record access</p>
-         * </li>
-         * <li><p><strong>1</strong>: Anti-DDoS Proxy mode</p>
-         * </li>
-         * <li><p><strong>2</strong>: Back-to-origin mode</p>
-         * </li>
+         * <li><strong>0</strong>: A record</li>
+         * <li><strong>1</strong>: Anti-DDoS mode</li>
+         * <li><strong>2</strong>: back-to-origin mode</li>
          * </ul>
          * 
          * <strong>example:</strong>

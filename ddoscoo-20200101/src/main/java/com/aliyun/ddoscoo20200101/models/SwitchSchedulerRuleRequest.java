@@ -52,7 +52,7 @@ public class SwitchSchedulerRuleRequest extends TeaModel {
      * </li>
      * <li><p><strong>Interval</strong>: optional. The waiting time that is required before the service traffic is switched back. Unit: minutes. Data type: integer. Usage notes:</p>
      * <ul>
-     * <li><p>If the <strong>State</strong> parameter is set to <strong>0</strong>, you must set this parameter to \<em>\</em>-1\<em>\</em>. Otherwise, the call fails.</p>
+     * <li><p>If the <strong>State</strong> parameter is set to <strong>0</strong>, you must set this parameter to **-1**. Otherwise, the call fails.</p>
      * </li>
      * <li><p>If the <strong>State</strong> parameter is set to <strong>1</strong>, you do not need to set this parameter.</p>
      * </li>

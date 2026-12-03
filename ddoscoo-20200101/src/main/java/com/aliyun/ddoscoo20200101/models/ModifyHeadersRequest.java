@@ -47,8 +47,8 @@ public class ModifyHeadersRequest extends TeaModel {
     /**
      * <p>The forwarding configuration for request headers. This parameter is a JSON string of key-value pairs where the key is the header field name and the value is a boolean. Set the value to <code>true</code> to enable forwarding or <code>false</code> to disable it.</p>
      * <p>Field description:</p>
-     * <p><code>X-Client-IP</code>: Forwards the client\&quot;s real IP address.</p>
-     * <p><code>X-True-IP</code>: Forwards the client\&quot;s connection IP address.</p>
+     * <p><code>X-Client-IP</code>: Forwards the client&quot;s real IP address.</p>
+     * <p><code>X-True-IP</code>: Forwards the client&quot;s connection IP address.</p>
      * <p><code>Web-Server-Type</code>: Informs the back-end server about the type of front-end web server or proxy that is handling the request.</p>
      * <p><code>WL-Proxy-Client-IP</code>: A request header specific to Oracle WebLogic Server that provides the same functionality as <code>X-Client-IP</code>.</p>
      * <p><code>X-Forwarded-Proto</code>: Indicates the protocol used for the connection between the client and the first proxy.</p>

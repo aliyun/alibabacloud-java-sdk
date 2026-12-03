@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConfigDomainSecurityProfileRequest extends TeaModel {
     /**
-     * <p>Not in use.</p>
+     * <p>This parameter is not used.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -14,25 +14,25 @@ public class ConfigDomainSecurityProfileRequest extends TeaModel {
     public String cluster;
 
     /**
-     * <p>The Anti-DDoS Global Mitigation Policy for Protection for Website Services. The structure is as follows:</p>
+     * <p>The configuration of the Anti-DDoS Global Mitigation Policy for website services. The structure is as follows:</p>
      * <ul>
-     * <li><strong>global_rule_mode</strong>: String type. Optional. The protection level of the DDoS global mitigation feature. Valid values:<ul>
-     * <li><strong>weak</strong>: Loose.</li>
-     * <li><strong>default</strong>: Normal.</li>
-     * <li><strong>hard</strong>: Strict.</li>
+     * <li><strong>global_rule_mode</strong>: the protection level of the global mitigation policy. Data type: String. This parameter is optional. Valid values:<ul>
+     * <li><strong>weak</strong>: Loose</li>
+     * <li><strong>default</strong>: Normal</li>
+     * <li><strong>hard</strong>: Strict</li>
      * </ul>
      * </li>
-     * <li><strong>global_rule_enable</strong>: Integer type. Optional. The switch of the DDoS global mitigation feature. Valid values:<ul>
-     * <li><strong>0</strong>: Shutdown.</li>
-     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>global_rule_enable</strong>: the enabling status of the global mitigation policy. Data type: Integer. This parameter is optional. Valid values:<ul>
+     * <li><strong>0</strong>: disabled</li>
+     * <li><strong>1</strong>: enabled</li>
      * </ul>
      * </li>
      * </ul>
-     * <p>The Blacklist/Whitelist feature of the custom mitigation policies for Protection for Website Services. The structure is as follows:</p>
+     * <p>The configuration of the custom mitigation policies and blacklist/whitelist protection policies for website services. The structure is as follows:</p>
      * <ul>
-     * <li><strong>bwlist_enable</strong>: Integer type. Optional. The switch of the custom mitigation policy blacklist/whitelist. Valid values:<ul>
-     * <li><strong>0</strong>: Shutdown.</li>
-     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>bwlist_enable</strong>: the enabling status of the blacklist/whitelist for custom mitigation policies. Data type: Integer. This parameter is optional. Valid values:<ul>
+     * <li><strong>0</strong>: disabled</li>
+     * <li><strong>1</strong>: enabled</li>
      * </ul>
      * </li>
      * </ul>
@@ -47,7 +47,7 @@ public class ConfigDomainSecurityProfileRequest extends TeaModel {
     /**
      * <p>The domain name of the website service.</p>
      * <blockquote>
-     * <p>The domain name must have a website forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>The domain name must be configured with a traffic forwarding rule for website services. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

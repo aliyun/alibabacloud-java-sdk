@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateWebRuleRequest extends TeaModel {
     /**
-     * <p>The ID of the protection rule to associate. This parameter is used when an Alibaba Cloud service, such as Object Storage Service (OSS), is integrated with an Anti-DDoS instance.</p>
+     * <p>The protection ID to be associated. This parameter applies to scenarios where other cloud services, such as Object Storage Service (OSS), are integrated with Anti-DDoS Pro and Anti-DDoS Premium.</p>
      * <blockquote>
-     * <p>This parameter is for internal use. Do not use this parameter.</p>
+     * <p>This parameter is in internal testing. Do not use it for now.</p>
      * </blockquote>
-     * <p>For example, if your OSS is integrated with an Anti-DDoS Proxy instance, the instance allocates a resource pool of IP addresses to the OSS tenant account. Each IP address has a unique protection ID. The protection ID is a CNAME that resolves to the IP address of the Anti-DDoS instance by default. You can resolve the CNAME to an IP address. This lets you reuse the IP address for flexible scheduling.</p>
+     * <p>Example: If your OSS service is integrated with Anti-DDoS Pro and Anti-DDoS Premium, Anti-DDoS Pro and Anti-DDoS Premium allocates an IP resource pool to the OSS production account. Each IP resource corresponds to a unique protection ID. A protection ID is a CNAME address that is parsed to the corresponding IP Address of Anti-DDoS Proxy instance by default. Protection IDs, which are CNAME addresses, can be parsed to reuse the same IP address for flexible scheduling.</p>
      * <blockquote>
-     * <p>You cannot specify both <strong>InstanceIds</strong> and <strong>DefenseId</strong>.</p>
+     * <p>You cannot specify both <strong>InstanceIds</strong> and <strong>DefenseId</strong> at the same time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class CreateWebRuleRequest extends TeaModel {
     public String defenseId;
 
     /**
-     * <p>The domain name of the website to add to the Anti-DDoS Proxy instance for protection.</p>
+     * <p>The domain name of the website that you want to add to Anti-DDoS Pro and Anti-DDoS Premium for protection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,16 +31,16 @@ public class CreateWebRuleRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The advanced HTTPS settings. This parameter takes effect only when the value of <strong>ProxyType</strong> includes <strong>https</strong>. This parameter is a JSON string. The value is a JSON object that contains the following fields:</p>
+     * <p>The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS, which means <strong>ProxyType</strong> includes <strong>https</strong>. The value is a string that represents a JSON struct. The JSON struct contains the following fields:</p>
      * <ul>
-     * <li><p><strong>Http2https</strong>: This field is an integer. Optional. Specifies whether to forcibly redirect HTTP requests to HTTPS requests. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). The default value is 0.</p>
-     * <p>This setting is available when your website supports both HTTP and HTTPS. If you enable this setting, all HTTP requests are redirected to HTTPS requests over port 443.</p>
+     * <li><p><strong>Http2https</strong>: Integer | Optional | Specifies whether to enable the forcible redirect feature for HTTPS. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). Default value: <strong>0</strong>.</p>
+     * <p>  This setting applies when your website supports both HTTP and HTTPS. After you enable this setting, all HTTP requests are forcibly redirected to HTTPS requests, and the default redirect port is 443.</p>
      * </li>
-     * <li><p><strong>Https2http</strong>: This field is an integer. Optional. Specifies whether to enable HTTP back-to-origin. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). The default value is 0.</p>
-     * <p>This setting applies to websites that do not support HTTPS back-to-origin. If you enable this setting, all HTTPS requests are sent to the origin server over HTTP on port 80 by default. All WebSockets requests are sent to the origin server over WebSocket.</p>
+     * <li><p><strong>Https2http</strong>: Integer | Optional | Specifies whether to enable the HTTP back-to-origin feature. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). Default value: <strong>0</strong>.</p>
+     * <p>  This setting applies when your website does not support HTTPS back-to-origin. After you enable this setting, all HTTPS requests are forwarded to the origin server over HTTP (WebSocket requests are forwarded over WebSocket), and the default back-to-origin port is 80.</p>
      * </li>
-     * <li><p><strong>Http2</strong>: This field is an integer. Optional. Specifies whether to enable HTTP/2. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). The default value is 0.</p>
-     * <p>If you enable this setting, HTTP/2 is used.</p>
+     * <li><p><strong>Http2</strong>: Integer | Optional | Specifies whether to enable HTTP/2. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled). Default value: <strong>0</strong>.</p>
+     * <p>  After you enable this setting, the protocol version is HTTP/2.</p>
      * </li>
      * </ul>
      * 
@@ -51,16 +51,13 @@ public class CreateWebRuleRequest extends TeaModel {
     public String httpsExt;
 
     /**
-     * <p>The IDs of the Anti-DDoS Proxy instances to associate.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>ddoscoo-cn-mp91j1ao****</p>
+     * <p>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to be associated.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The ID of the resource group to which the Anti-DDoS Proxy instance belongs in Resource Management. If you leave this parameter empty, the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: null, which indicates the default resource group.</p>
      * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
      * 
      * <strong>example:</strong>
@@ -72,10 +69,8 @@ public class CreateWebRuleRequest extends TeaModel {
     /**
      * <p>The address type of the origin server. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: IP address.</p>
-     * </li>
-     * <li><p><strong>1</strong>: domain name. This value is typically used when a proxy service, such as Web Application Firewall (WAF), is deployed between the origin server and the Anti-DDoS Proxy instance. The domain name is the back-to-origin address of the proxy service, such as the canonical name (CNAME) of WAF.</p>
-     * </li>
+     * <li><strong>0</strong>: the IP address of the origin server.</li>
+     * <li><strong>1</strong>: the domain name of the origin server. This value is typically used when other proxy services, such as WAF, are deployed between the origin server and Anti-DDoS Pro or Anti-DDoS Premium. It specifically refers to the redirect address of the proxy service, such as the CNAME address of WAF.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -86,17 +81,15 @@ public class CreateWebRuleRequest extends TeaModel {
     public Integer rsType;
 
     /**
-     * <p>The details of the forwarding rule, in a JSON string format. The value is an array of objects. Each object contains the following fields:</p>
+     * <p>The detailed configuration of the forwarding rule for website services. The value is a string that represents a JSON array. Each element in the JSON array is a JSON struct that contains the following fields:</p>
      * <ul>
-     * <li><p><strong>ProxyRules</strong>: This field is a JSON array. Required. The information about the origin server, including the port number and server address. Each object in the array contains the following fields:</p>
+     * <li><p><strong>ProxyRules</strong>: JSON array | Required | The information about the origin server, including the port number and server address. Each element in the array is a JSON struct that contains the following fields:</p>
      * <ul>
-     * <li><p><strong>ProxyPort</strong>: This field is an integer. Required. The port number that is used by the protocol.</p>
-     * </li>
-     * <li><p><strong>RealServers</strong>: This field is a string array. Required. The addresses of the origin servers.</p>
-     * </li>
+     * <li><strong>ProxyPort</strong>: Integer | Required | The port number corresponding to the protocol.</li>
+     * <li><strong>RealServers</strong>: String array | Required | The server addresses.</li>
      * </ul>
      * </li>
-     * <li><p><strong>ProxyType</strong>: This field is a string. Required. The protocol of the website. Valid values: <strong>http</strong>, <strong>https</strong>, <strong>websocket</strong>, and <strong>websockets</strong>.</p>
+     * <li><p><strong>ProxyType</strong>: String | Required | The protocol type of the website. Valid values: <strong>http</strong>, <strong>https</strong>, <strong>websocket</strong>, and <strong>websockets</strong>.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

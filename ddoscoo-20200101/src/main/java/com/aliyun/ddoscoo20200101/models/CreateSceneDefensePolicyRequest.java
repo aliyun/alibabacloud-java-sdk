@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSceneDefensePolicyRequest extends TeaModel {
     /**
-     * <p>The end time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the policy stops taking effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CreateSceneDefensePolicyRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The start time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the policy takes effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,11 +35,7 @@ public class CreateSceneDefensePolicyRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The policy template. Valid values:</p>
-     * <ul>
-     * <li><strong>promotion</strong>: Important Activity template.</li>
-     * <li><strong>bypass</strong>: full forwarding.</li>
-     * </ul>
+     * <p>The policy template type. Set the value to <strong>promotion</strong>, which indicates an important activity.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

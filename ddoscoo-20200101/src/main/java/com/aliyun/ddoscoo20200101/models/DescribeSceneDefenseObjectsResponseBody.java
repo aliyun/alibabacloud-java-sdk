@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSceneDefenseObjectsResponseBody extends TeaModel {
     /**
-     * <p>The information about the protected assets.</p>
+     * <p>The information about the protected objects of the scenario-specific policy.</p>
      */
     @NameInMap("Objects")
     public java.util.List<DescribeSceneDefenseObjectsResponseBodyObjects> objects;
@@ -20,10 +20,10 @@ public class DescribeSceneDefenseObjectsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes</li>
-     * <li><strong>false</strong>: no</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class DescribeSceneDefenseObjectsResponseBody extends TeaModel {
 
     public static class DescribeSceneDefenseObjectsResponseBodyObjects extends TeaModel {
         /**
-         * <p>The domain name that is protected by the policy.</p>
+         * <p>The domain name protected by the policy.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
@@ -72,7 +72,7 @@ public class DescribeSceneDefenseObjectsResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The ID of the policy.</p>
+         * <p>The ID of the scenario-specific policy.</p>
          * 
          * <strong>example:</strong>
          * <p>47e07ebd-0ba5-4afc-957b-59d15b90****</p>
@@ -81,7 +81,7 @@ public class DescribeSceneDefenseObjectsResponseBody extends TeaModel {
         public String policyId;
 
         /**
-         * <p>The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance that is protected by the policy.</p>
+         * <p>The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>203.XX.XX.119</p>

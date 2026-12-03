@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeCdnLinkageRulesRequest extends TeaModel {
     /**
-     * <p>The domain name of your website.</p>
+     * <p>The domain name of the website service.</p>
      * <blockquote>
-     * <p>The domain name must be added to your Anti-DDoS instance. Call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>The domain name must have a website traffic forwarding rule configured. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DescribeCdnLinkageRulesRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The number of the page to return for a paged query.</p>
+     * <p>The page number Settings for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeCdnLinkageRulesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query.</p>
+     * <p>The number of records to return on each page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class DescribeCdnLinkageRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the resource group to which the Anti-DDoS instance belongs in Resource Management. If you leave this parameter empty, the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>

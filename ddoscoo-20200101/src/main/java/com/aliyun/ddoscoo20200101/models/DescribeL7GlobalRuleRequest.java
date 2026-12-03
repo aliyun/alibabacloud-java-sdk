@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeL7GlobalRuleRequest extends TeaModel {
     /**
-     * <p>The domain name of the website service to operate on.</p>
+     * <p>The domain name of the website service.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class DescribeL7GlobalRuleRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The language type for the request and response messages. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese.</li>
-     * <li>en: English.</li>
+     * <li>zh: Chinese</li>
+     * <li>en: English</li>
      * </ul>
      * 
      * <strong>example:</strong>

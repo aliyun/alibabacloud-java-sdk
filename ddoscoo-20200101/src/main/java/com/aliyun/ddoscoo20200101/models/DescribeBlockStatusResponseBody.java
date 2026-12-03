@@ -66,8 +66,8 @@ public class DescribeBlockStatusResponseBody extends TeaModel {
         /**
          * <p>The type of the blocked line. Valid values:</p>
          * <ul>
-         * <li><strong>ct</strong>: China Telecom international line.</li>
-         * <li><strong>cut</strong>: China Unicom international line.</li>
+         * <li><strong>ct</strong>: China Telecom overseas line.</li>
+         * <li><strong>cut</strong>: China Unicom overseas line.</li>
          * </ul>
          * 
          * <strong>example:</strong>

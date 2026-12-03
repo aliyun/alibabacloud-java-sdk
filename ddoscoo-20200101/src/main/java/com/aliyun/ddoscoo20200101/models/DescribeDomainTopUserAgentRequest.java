@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainTopUserAgentRequest extends TeaModel {
     /**
-     * <p>The domain name of the website service.</p>
+     * <p>The domain name of the website.</p>
      * <blockquote>
-     * <p>The domain name must have a website traffic forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>A traffic forwarding rule for website services must be configured for the domain name. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class DescribeDomainTopUserAgentRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end time of the query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>The value must be on the hour or half hour.</p>
+     * <p>The time must be exact to the minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -39,11 +39,21 @@ public class DescribeDomainTopUserAgentRequest extends TeaModel {
     @NameInMap("Limit")
     public Long limit;
 
+    /**
+     * <p>The source of the queried data. Valid values:</p>
+     * <ul>
+     * <li><strong>block</strong>: statistics on blocked access sources</li>
+     * <li><strong>visit</strong>: statistics on normal access sources</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>block</p>
+     */
     @NameInMap("QueryType")
     public String queryType;
 
     /**
-     * <p>The region of the service. Valid values:</p>
+     * <p>The service region. Valid values:</p>
      * <ul>
      * <li><strong>cn</strong>: the Chinese mainland.</li>
      * <li><strong>cn-hongkong</strong>: outside the Chinese mainland.</li>
@@ -57,9 +67,9 @@ public class DescribeDomainTopUserAgentRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The start time of the query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>The value must be on the hour or half hour.</p>
+     * <p>The time must be exact to the minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

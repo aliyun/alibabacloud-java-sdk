@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
     /**
-     * <p>The precise access control rules for the website.</p>
+     * <p>The accurate access control rules for website services.</p>
      */
     @NameInMap("PreciseAccessConfigList")
     public java.util.List<DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigList> preciseAccessConfigList;
@@ -51,21 +51,21 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The match conditions of the rule. The value is a JSON string. The value contains the following fields:</p>
+         * <p>The match conditions of the rule. The structure is as follows:</p>
          * <blockquote>
-         * <p>If you specify multiple match conditions, the logical relation between these conditions is AND.</p>
+         * <p>If multiple match conditions are configured, the conditions are connected by the AND logical operator.</p>
          * </blockquote>
          * <ul>
-         * <li><p><strong>field</strong>: The match field. This parameter is of the string type.</p>
+         * <li><p><strong>field</strong>: String. The match field.</p>
          * </li>
-         * <li><p><strong>match_method</strong>: The match method. This parameter is of the string type.</p>
+         * <li><p><strong>match_method</strong>: String. The match method.</p>
          * <blockquote>
-         * <p>For more information about the valid values of <strong>field</strong> and <strong>match_method</strong>, see the &quot;Additional information about field and match_method&quot; section in this topic.</p>
+         * <p>For more information about the valid values of <strong>field</strong> and <strong>match_method</strong>, see the supplementary description below the request parameter table.</p>
          * </blockquote>
          * </li>
-         * <li><p><strong>content</strong>: The match content. This parameter is of the string type.</p>
+         * <li><p><strong>content</strong>: String. The match content.</p>
          * </li>
-         * <li><p><strong>header_name</strong>: The name of the header field. This parameter is of the string type. This parameter is required only when <strong>field</strong> is set to <strong>header</strong>.</p>
+         * <li><p><strong>header_name</strong>: String. The name of the header field. This parameter takes effect only when <strong>field</strong> is set to <strong>header</strong>.</p>
          * </li>
          * </ul>
          */
@@ -84,7 +84,7 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         /**
          * <p>The name of the custom HTTP header field.</p>
          * <blockquote>
-         * <p>This parameter is required only when <strong>Field</strong> is set to <strong>header</strong>.</p>
+         * <p>This parameter takes effect only when <strong>Field</strong> is set to <strong>header</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -151,14 +151,11 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
 
     public static class DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList extends TeaModel {
         /**
-         * <p>The action that is performed on requests that match the rule. Valid values:</p>
+         * <p>The action performed on matched requests. Valid values:</p>
          * <ul>
-         * <li><p><strong>accept</strong>: allows the requests.</p>
-         * </li>
-         * <li><p><strong>block</strong>: blocks the requests.</p>
-         * </li>
-         * <li><p><strong>challenge</strong>: triggers a JavaScript Challenge for the requests.</p>
-         * </li>
+         * <li><strong>accept</strong>: allow</li>
+         * <li><strong>block</strong>: block</li>
+         * <li><strong>challenge</strong>: challenge</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,6 +164,9 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         @NameInMap("Action")
         public String action;
 
+        @NameInMap("CaseInsensitive")
+        public Boolean caseInsensitive;
+
         /**
          * <p>The list of match conditions.</p>
          */
@@ -174,7 +174,7 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         public java.util.List<DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListConditionList> conditionList;
 
         /**
-         * <p>The validity period of the rule. This value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The expiration timestamp of the rule. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1598889600</p>
@@ -183,7 +183,7 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         public Long expirePeriod;
 
         /**
-         * <p>The validity period of the rule. Unit: seconds. This parameter is required only when the <strong>action</strong> of the rule is <strong>block</strong>. Requests that match the rule are blocked within the validity period. A value of <strong>0</strong> indicates that the rule is permanently valid.</p>
+         * <p>The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action of the rule is block (<strong>action</strong> is <strong>block</strong>). Access requests are blocked within the validity period. A value of <strong>0</strong> indicates that the rule permanently takes effect.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -203,10 +203,8 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         /**
          * <p>The source of the rule. Valid values:</p>
          * <ul>
-         * <li><p><strong>manual</strong> (default): The rule is manually created.</p>
-         * </li>
-         * <li><p><strong>clover</strong>: The rule is automatically generated.</p>
-         * </li>
+         * <li><strong>manual</strong>: manually added (default)</li>
+         * <li><strong>clover</strong>: automatically generated</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,6 +224,14 @@ public class DescribeWebPreciseAccessRuleResponseBody extends TeaModel {
         }
         public String getAction() {
             return this.action;
+        }
+
+        public DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList setCaseInsensitive(Boolean caseInsensitive) {
+            this.caseInsensitive = caseInsensitive;
+            return this;
+        }
+        public Boolean getCaseInsensitive() {
+            return this.caseInsensitive;
         }
 
         public DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList setConditionList(java.util.List<DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListConditionList> conditionList) {

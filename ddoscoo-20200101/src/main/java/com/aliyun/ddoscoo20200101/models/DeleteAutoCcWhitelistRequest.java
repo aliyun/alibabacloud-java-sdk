@@ -7,7 +7,7 @@ public class DeleteAutoCcWhitelistRequest extends TeaModel {
     /**
      * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class DeleteAutoCcWhitelistRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The details of the whitelist IP, expressed as a JSON string with the following structure.</p>
+     * <p>The details of the whitelisted IP addresses. The value is a JSON string with the following structure:</p>
      * <ul>
-     * <li><strong>src: String</strong> type, required, the whitelist IP.</li>
+     * <li><strong>src</strong>: String. Required. The whitelisted IP address.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

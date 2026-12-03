@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteWebCCRuleV2Request extends TeaModel {
     /**
-     * <p>The domain name of the website.</p>
-     * <blockquote>
-     * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
-     * </blockquote>
+     * <p>The domain name of the website service. The domain name must have a forwarding rule configured for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,12 +15,10 @@ public class DeleteWebCCRuleV2Request extends TeaModel {
     public String domain;
 
     /**
-     * <p>The source of the rule. Valid values:</p>
+     * <p>The source of the rules. Valid values:</p>
      * <ul>
-     * <li><p><strong>manual</strong> (default): manually created.</p>
-     * </li>
-     * <li><p><strong>clover</strong>: automatically created. Specify this value when you want to delete intelligent protection rules.</p>
-     * </li>
+     * <li><strong>manual</strong>: Manually added. This is the default value.</li>
+     * <li><strong>clover</strong>: Automatically generated. Specify this value to delete intelligent rules.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,10 +28,10 @@ public class DeleteWebCCRuleV2Request extends TeaModel {
     public String owner;
 
     /**
-     * <p>The names of the rules that you want to delete.</p>
+     * <p>The names of the rules to delete.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;trdsss\&quot;]</p>
+     * <p>[&quot;trdsss&quot;]</p>
      */
     @NameInMap("RuleNames")
     public String ruleNames;

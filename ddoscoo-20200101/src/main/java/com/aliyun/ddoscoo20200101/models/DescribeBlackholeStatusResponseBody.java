@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBlackholeStatusResponseBody extends TeaModel {
     /**
-     * <p>The blackhole filtering status information of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>The blackhole filtering status of the Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      */
     @NameInMap("BlackholeStatus")
     public java.util.List<DescribeBlackholeStatusResponseBodyBlackholeStatus> blackholeStatus;
@@ -44,10 +44,8 @@ public class DescribeBlackholeStatusResponseBody extends TeaModel {
         /**
          * <p>The blackhole filtering status. Valid values:</p>
          * <ul>
-         * <li><p><strong>blackhole</strong>: Black Hole Activated</p>
-         * </li>
-         * <li><p><strong>normal</strong>: Normal</p>
-         * </li>
+         * <li><strong>blackhole</strong>: Black Hole Activated.</li>
+         * <li><strong>normal</strong>: Normal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -57,7 +55,7 @@ public class DescribeBlackholeStatusResponseBody extends TeaModel {
         public String blackStatus;
 
         /**
-         * <p>The end time of blackhole filtering. This value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The end time of blackhole filtering. The value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1540196323</p>
@@ -66,7 +64,7 @@ public class DescribeBlackholeStatusResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The IP address of the Anti-DDoS Proxy instance.</p>
+         * <p>The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
          * 
          * <strong>example:</strong>
          * <p>203.<em><strong>.</strong></em>.132</p>
@@ -75,7 +73,7 @@ public class DescribeBlackholeStatusResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The start time of blackhole filtering. This value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The start time of blackhole filtering. The value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1540195323</p>

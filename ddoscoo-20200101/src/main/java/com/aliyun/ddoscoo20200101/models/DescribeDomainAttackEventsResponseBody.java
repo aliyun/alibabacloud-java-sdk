@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainAttackEventsResponseBody extends TeaModel {
     /**
-     * <p>An array that consists of the details of the DDoS attack event.</p>
+     * <p>The information about DDoS attack events against website services.</p>
      */
     @NameInMap("DomainAttackEvents")
     public java.util.List<DescribeDomainAttackEventsResponseBodyDomainAttackEvents> domainAttackEvents;
@@ -20,7 +20,7 @@ public class DescribeDomainAttackEventsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of returned DDoS attack events.</p>
+     * <p>The total number of attack events.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class DescribeDomainAttackEventsResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The time when the DDoS attack stopped. The value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The end time of the attack. Specify a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1560320160</p>
@@ -77,7 +77,7 @@ public class DescribeDomainAttackEventsResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The peak attack QPS.</p>
+         * <p>The Peak Attack Throughput in queries per second (QPS).</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -86,7 +86,7 @@ public class DescribeDomainAttackEventsResponseBody extends TeaModel {
         public Long maxQps;
 
         /**
-         * <p>The time when the DDoS attack started. The value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The start time of the attack. Specify a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1560312900</p>

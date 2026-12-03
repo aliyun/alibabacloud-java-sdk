@@ -29,7 +29,7 @@ public class ConfigUdpReflectRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;UdpSports\&quot;:[17,19]}</p>
+     * <p>{&quot;UdpSports&quot;:[17,19]}</p>
      */
     @NameInMap("Config")
     public String config;

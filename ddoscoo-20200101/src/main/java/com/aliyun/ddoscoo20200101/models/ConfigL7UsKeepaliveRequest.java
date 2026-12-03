@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ConfigL7UsKeepaliveRequest extends TeaModel {
     /**
-     * <p>The domain name of the website service.</p>
+     * <p>The domain name of the website.</p>
      * <blockquote>
-     * <p>The domain name must have a website service forwarding rule configured. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>A traffic forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class ConfigL7UsKeepaliveRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The idle timeout period of the persistent connection between the client and Anti-DDoS Proxy.</p>
+     * <p>The idle timeout period for the keep-alive connection between the client and Anti-DDoS Proxy.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -26,11 +26,11 @@ public class ConfigL7UsKeepaliveRequest extends TeaModel {
     public String downstreamKeepalive;
 
     /**
-     * <p>The persistent connection settings for back-to-origin requests of Anti-DDoS Proxy. The value is a string that represents a JSON struct. The JSON struct contains the following fields:</p>
+     * <p>The back-to-origin keep-alive settings for Anti-DDoS Proxy. The settings are specified as a JSON string. The JSON struct contains the following fields:</p>
      * <ul>
-     * <li><strong>enabled</strong>: Boolean | Required | Specifies whether to enable persistent connections for back-to-origin requests.</li>
-     * <li><strong>keepalive_requests</strong>: Integer | Required | The number of requests that can be sent over a persistent connection.</li>
-     * <li><strong>keepalive_timeout</strong>: Integer | Required | The idle timeout period of a persistent connection.</li>
+     * <li><strong>enabled</strong>: Boolean | Required | Specifies whether to enable the back-to-origin keep-alive feature.</li>
+     * <li><strong>keepalive_requests</strong>: Integer | Required | The number of requests that can be reused over a keep-alive connection.</li>
+     * <li><strong>keepalive_timeout</strong>: Integer | Required | The idle timeout period for a keep-alive connection.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainQPSListResponseBody extends TeaModel {
     /**
-     * <p>An array that consists of the statistics on the QPS of the website.</p>
+     * <p>The QPS statistics for website services.</p>
      */
     @NameInMap("DomainQPSList")
     public java.util.List<DescribeDomainQPSListResponseBodyDomainQPSList> domainQPSList;
@@ -42,7 +42,7 @@ public class DescribeDomainQPSListResponseBody extends TeaModel {
 
     public static class DescribeDomainQPSListResponseBodyDomainQPSList extends TeaModel {
         /**
-         * <p>The attack QPS.</p>
+         * <p>The QPS of attacks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -69,7 +69,7 @@ public class DescribeDomainQPSListResponseBody extends TeaModel {
         public Long index;
 
         /**
-         * <p>The peak attack QPS.</p>
+         * <p>The peak QPS of attacks.</p>
          * 
          * <strong>example:</strong>
          * <p>37</p>
@@ -78,7 +78,7 @@ public class DescribeDomainQPSListResponseBody extends TeaModel {
         public Long maxAttackQps;
 
         /**
-         * <p>The peak of normal QPS.</p>
+         * <p>The peak normal QPS.</p>
          * 
          * <strong>example:</strong>
          * <p>93</p>
@@ -87,7 +87,7 @@ public class DescribeDomainQPSListResponseBody extends TeaModel {
         public Long maxNormalQps;
 
         /**
-         * <p>The peak of total QPS.</p>
+         * <p>The peak total QPS.</p>
          * 
          * <strong>example:</strong>
          * <p>130</p>
@@ -96,7 +96,7 @@ public class DescribeDomainQPSListResponseBody extends TeaModel {
         public Long maxQps;
 
         /**
-         * <p>The time when the data was collected. The value is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The statistical time. The time is in the UNIX timestamp format. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1582992000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePortRequest extends TeaModel {
     /**
-     * <p>The forward port to query. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
+     * <p>The forwarding port to query. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>55</p>
@@ -14,10 +14,10 @@ public class DescribePortRequest extends TeaModel {
     public Integer frontendPort;
 
     /**
-     * <p>The Forwarding Protocol type to query. Valid values:</p>
+     * <p>The forwarding protocol type to query. Valid values:</p>
      * <ul>
-     * <li><strong>tcp</strong>: TCP protocol.</li>
-     * <li><strong>udp</strong>: UDP protocol.</li>
+     * <li><strong>tcp</strong>: TCP.</li>
+     * <li><strong>udp</strong>: UDP.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class DescribePortRequest extends TeaModel {
     /**
      * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to query.</p>
      * <blockquote>
-     * <p>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -40,7 +40,7 @@ public class DescribePortRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number to return in a paged query. For example, set this parameter to <strong>1</strong> to return the first page of results.</p>
+     * <p>The page number to return in a paged query. For example, to query the first page of results, set the value to <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -49,7 +49,7 @@ public class DescribePortRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records on each page in a paged query.</p>
+     * <p>The number of records to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConfigWebIpSetRequest extends TeaModel {
     /**
-     * <p>The list of IP addresses or address segments to add to the blacklist. You can add up to 200 IP addresses or address segments.</p>
+     * <p>The list of IP addresses or CIDR blocks in the blacklist. Maximum value of N: 200. You can add up to 200 IP addresses or CIDR blocks to the blacklist.</p>
      * 
      * <strong>example:</strong>
      * <p>1.1.1.1</p>
@@ -14,9 +14,9 @@ public class ConfigWebIpSetRequest extends TeaModel {
     public java.util.List<String> blackList;
 
     /**
-     * <p>The domain name of the website.</p>
+     * <p>The domain name of the website service.</p>
      * <blockquote>
-     * <p>A website forwarding rule must be configured for the domain name. Call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>The domain name must be configured with a forwarding rule for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -27,7 +27,7 @@ public class ConfigWebIpSetRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The ID of the resource group in Resource Management to which the Anti-DDoS instance belongs. If you leave this parameter empty, the instance is added to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -36,7 +36,7 @@ public class ConfigWebIpSetRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The IP addresses or CIDR blocks for the whitelist. You can add up to 200 IP addresses or CIDR blocks.</p>
+     * <p>The list of IP addresses or CIDR blocks in the whitelist. Maximum value of N: 200. You can add up to 200 IP addresses or CIDR blocks to the whitelist.</p>
      * 
      * <strong>example:</strong>
      * <p>2.2.2.2/24</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySceneDefensePolicyRequest extends TeaModel {
     /**
-     * <p>The end time of the policy. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the policy stops taking effect. Specify the time as a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifySceneDefensePolicyRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The name of the policy.</p>
+     * <p>The policy name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,9 +25,9 @@ public class ModifySceneDefensePolicyRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The ID of the policy that you want to modify.</p>
+     * <p>The ID of the policy to be modified.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> operation to query the IDs of all policies.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> operation to query all policy IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -38,7 +38,7 @@ public class ModifySceneDefensePolicyRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>The start time of the policy. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the policy starts to take effect. Specify the time as a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,11 +48,7 @@ public class ModifySceneDefensePolicyRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The template of the policy. Valid values:</p>
-     * <ul>
-     * <li><strong>promotion</strong>: important activity.</li>
-     * <li><strong>bypass</strong>: all traffic forwarded.</li>
-     * </ul>
+     * <p>The policy templatetype. Set the value to <strong>promotion</strong>, which indicates an important activity.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

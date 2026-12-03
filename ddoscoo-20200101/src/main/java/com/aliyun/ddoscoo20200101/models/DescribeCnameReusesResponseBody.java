@@ -42,7 +42,7 @@ public class DescribeCnameReusesResponseBody extends TeaModel {
 
     public static class DescribeCnameReusesResponseBodyCnameReuses extends TeaModel {
         /**
-         * <p>The reused canonical name value.</p>
+         * <p>The reused CNAME value.</p>
          * 
          * <strong>example:</strong>
          * <p>4o6ep6q217k9****.aliyunddos0004.com</p>
@@ -62,10 +62,8 @@ public class DescribeCnameReusesResponseBody extends TeaModel {
         /**
          * <p>Indicates whether CNAME reuse is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

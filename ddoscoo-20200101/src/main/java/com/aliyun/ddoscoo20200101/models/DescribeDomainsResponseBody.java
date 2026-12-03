@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainsResponseBody extends TeaModel {
     /**
-     * <p>An array consisting of details of the domain name for which the forwarding rules are configured.</p>
+     * <p>The domain names for which website service forwarding rules are configured.</p>
      */
     @NameInMap("Domains")
     public java.util.List<String> domains;

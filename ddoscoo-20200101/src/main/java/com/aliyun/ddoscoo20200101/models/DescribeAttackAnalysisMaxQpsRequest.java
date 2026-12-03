@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAttackAnalysisMaxQpsRequest extends TeaModel {
     /**
-     * <p>The end time of the query. Use the UNIX timestamp format. Unit: seconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,11 +14,17 @@ public class DescribeAttackAnalysisMaxQpsRequest extends TeaModel {
     @NameInMap("EndTime")
     public Long endTime;
 
+    /**
+     * <p>The IP address of the Anti-DDoS Proxy instance to query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>203.107.XX.XX</p>
+     */
     @NameInMap("Ip")
     public String ip;
 
     /**
-     * <p>The start time of the query. Use the UNIX timestamp format. Unit: seconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

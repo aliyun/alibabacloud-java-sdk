@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddAutoCcWhitelistRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
+     * <p><strong>[Deprecated]</strong></p>
      * <blockquote>
-     * <p>This parameter specifies the validity period of blacklist IP addresses. Whitelist IP addresses are permanently valid by default. You do not need to set this parameter.</p>
+     * <p>This parameter specifies the validity period of a blacklisted IP address. Whitelisted IP addresses are permanently valid by default. You do not need to specify this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class AddAutoCcWhitelistRequest extends TeaModel {
     public Integer expireTime;
 
     /**
-     * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance for which you want to add whitelist IP addresses.</p>
+     * <p>The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which you want to add the whitelisted IP address.</p>
      * <blockquote>
-     * <p>You can invoke <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/157459.html">DescribeInstanceIds</a> operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,9 +30,9 @@ public class AddAutoCcWhitelistRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The configuration of the whitelist IP addresses to add. This parameter is a string that is converted from a JSON array. Each element in the JSON array is a whitelist IP struct that contains the following field:</p>
+     * <p>The configuration of the IP address to be added to the whitelist. The value is a string that represents a JSON array. Each element in the JSON array is a whitelist IP address struct that contains the following parameters:</p>
      * <ul>
-     * <li><strong>src</strong>: String | Required | The IP address to add to the whitelist.</li>
+     * <li><strong>src</strong>: String | Required | The IP address to be added to the whitelist.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

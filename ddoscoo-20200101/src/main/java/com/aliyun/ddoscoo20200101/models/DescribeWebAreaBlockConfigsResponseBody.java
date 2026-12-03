@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWebAreaBlockConfigsResponseBody extends TeaModel {
     /**
-     * <p>The configuration information of the Location Blacklist feature (for domain names).</p>
+     * <p>The Location Blacklist configurations for website services by domain name.</p>
      */
     @NameInMap("AreaBlockConfigs")
     public java.util.List<DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs> areaBlockConfigs;
@@ -44,10 +44,8 @@ public class DescribeWebAreaBlockConfigsResponseBody extends TeaModel {
         /**
          * <p>The blocking status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: not blocked</p>
-         * </li>
-         * <li><p><strong>1</strong>: blocked</p>
-         * </li>
+         * <li><strong>0</strong>: Not blocked.</li>
+         * <li><strong>1</strong>: Blocked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -99,7 +97,7 @@ public class DescribeWebAreaBlockConfigsResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The information about the blocked regions.</p>
+         * <p>The blocked regions.</p>
          */
         @NameInMap("RegionList")
         public java.util.List<DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigsRegionList> regionList;

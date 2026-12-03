@@ -5,14 +5,18 @@ import com.aliyun.tea.*;
 
 public class CreateSchedulerRuleRequest extends TeaModel {
     /**
-     * <p>The details of the CDN interaction rule. This parameter is a JSON format character string. The following list describes the structure:</p>
+     * <p>The details of the CDN interaction rule. The value is a character string in JSON format. The structure is as follows:</p>
      * <ul>
-     * <li><strong>ParamType</strong>: Required. String type. The type of CDN interaction. Valid values: <strong>cdn</strong>, which indicates CDN interaction.</li>
-     * <li><strong>ParamData</strong>: Required. Map type. The CDN interaction parameters. The following list describes the structure:<ul>
-     * <li><strong>Domain</strong>: Required. String type. The CDN-accelerated domain name.</li>
-     * <li><strong>Cname</strong>: Required. String type. The CNAME of the accelerated domain name.</li>
-     * <li><strong>AccessQps</strong>: Required. Integer type. The access QPS threshold. If the QPS exceeds this threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.</li>
-     * <li><strong>UpstreamQps</strong>: Optional. Integer type. The back-to-origin QPS threshold. If the QPS is lower than this threshold, traffic is switched to CDN.</li>
+     * <li><strong>ParamType</strong>: the type of CDN interaction. This parameter is required and must be a character string. Valid values:<ul>
+     * <li><strong>cdn</strong>: CDN interaction </li>
+     * <li><strong>dcdn</strong>: DCDN interaction</li>
+     * </ul>
+     * </li>
+     * <li><strong>ParamData</strong>: the parameters for CDN interaction. This parameter is required and must be a map. The structure is as follows:<ul>
+     * <li><strong>Domain</strong>: the accelerated domain name in CDN. This parameter is required and must be a character string.</li>
+     * <li><strong>Cname</strong>: the CNAME of the accelerated domain name. This parameter is required and must be a character string.</li>
+     * <li><strong>AccessQps</strong>: the threshold for access QPS. This parameter is required and must be an integer. If the QPS exceeds the threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.</li>
+     * <li><strong>UpstreamQps</strong>: the threshold for back-to-origin QPS. This parameter is optional and must be an integer. If the QPS is lower than the threshold, traffic is switched to CDN.</li>
      * </ul>
      * </li>
      * </ul>
@@ -24,7 +28,7 @@ public class CreateSchedulerRuleRequest extends TeaModel {
     public String param;
 
     /**
-     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -46,8 +50,8 @@ public class CreateSchedulerRuleRequest extends TeaModel {
      * <p>The type of the rule. Valid values:</p>
      * <ul>
      * <li><strong>2</strong>: tiered protection</li>
-     * <li><strong>3</strong>: acceleration for China-to-global traffic</li>
-     * <li><strong>5</strong>: CDN interaction</li>
+     * <li><strong>3</strong>: cross-border acceleration</li>
+     * <li><strong>5</strong>: CDN or DCDN interaction</li>
      * <li><strong>6</strong>: cloud service interaction</li>
      * <li><strong>8</strong>: secure acceleration</li>
      * </ul>
@@ -60,24 +64,24 @@ public class CreateSchedulerRuleRequest extends TeaModel {
     public Integer ruleType;
 
     /**
-     * <p>The details of the general interaction rule. This parameter is a JSON string that consists of the following characters. The following list describes the structure:</p>
+     * <p>The details of the general interaction rule. The value is a character string in JSON format. The structure is as follows:</p>
      * <ul>
-     * <li><strong>Type</strong>: String type. Required. The format of the Resource for Interaction address. Valid values:<ul>
+     * <li><strong>Type</strong>: the address format of the resource for interaction. This parameter is required and must be a character string. Valid values:<ul>
      * <li><strong>A</strong>: IP address</li>
      * <li><strong>CNAME</strong>: domain name</li>
      * </ul>
      * </li>
-     * <li><strong>Value</strong>: String type. Required. The address of the Resource for Interaction.</li>
-     * <li><strong>Priority</strong>: Integer type. Required. The priority of the rule. Valid values: <strong>0</strong> to <strong>100</strong>. A larger value indicates a higher priority.</li>
-     * <li><strong>ValueType</strong>: Integer type. Required. The type of the Resource for Interaction. Valid values:<ul>
-     * <li><strong>1</strong>: IP Address of Anti-DDoS Proxy instance </li>
-     * <li><strong>2</strong>: (Tiered protection) IP addresses of cloud resources</li>
-     * <li><strong>3</strong>: (Sec-acceleration for China-to-global traffic) acceleration line IP address</li>
-     * <li><strong>5</strong>: (CDN interaction) acceleration domain name</li>
-     * <li><strong>6</strong>: (Cloud service interaction) IP addresses of cloud resources</li>
+     * <li><strong>Value</strong>: the address of the resource for interaction. This parameter is required and must be a character string.</li>
+     * <li><strong>Priority</strong>: the priority of the rule. This parameter is required and must be an integer. Valid values: <strong>0</strong> to <strong>100</strong>. A larger value indicates a higher priority.</li>
+     * <li><strong>ValueType</strong>: the type of the resource for interaction. This parameter is required and must be an integer. Valid values:<ul>
+     * <li><strong>1</strong>: IP address of Anti-DDoS Pro and Anti-DDoS Premium</li>
+     * <li><strong>2</strong>: IP addresses of cloud resources (tiered protection)</li>
+     * <li><strong>3</strong>: IP address of an acceleration line (cross-border acceleration)</li>
+     * <li><strong>5</strong>: accelerated domain name (CDN interaction)</li>
+     * <li><strong>6</strong>: IP addresses of cloud resources (cloud service interaction)</li>
      * </ul>
      * </li>
-     * <li><strong>RegionId</strong>: String type. Optional (required when <strong>ValueType</strong> is <strong>2</strong>). The region ID.</li>
+     * <li><strong>RegionId</strong>: the region ID. This parameter is optional and must be a character string. It is required when <strong>ValueType</strong> is set to <strong>2</strong>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

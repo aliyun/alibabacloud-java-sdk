@@ -7,7 +7,7 @@ public class DescribeDomainBpsRequest extends TeaModel {
     /**
      * <p>The domain name of the website.</p>
      * <blockquote>
-     * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
+     * <p>A traffic forwarding rule for websites must be configured for the domain name. You can call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class DescribeDomainBpsRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the request data to query. The time is expressed as a UNIX timestamp in seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be specified in whole minutes.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +30,7 @@ public class DescribeDomainBpsRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The interval for returning data. Unit: seconds. Valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is less than 3 days, valid values are 300, 3600, and 86400. If the time span between StartTime and EndTime is from 3 to 30 days, valid values are 3600 and 86400. If the time span between StartTime and EndTime is 31 days or longer, the valid value is 86400. If you leave this parameter empty or specify an invalid value, the default value is used.</p>
+     * <p>The time granularity of the queried data. Unit: seconds. Valid values: 300, 3600, and 86400. If the time range is less than 3 days, valid values are 300, 3600, and 86400. If the time range is 3 to 31 days, valid values are 3600 and 86400. If the time range is more than 31 days, the valid value is 86400. If this parameter is not specified or an unsupported value is specified, the default value is used.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,12 +40,10 @@ public class DescribeDomainBpsRequest extends TeaModel {
     public Long interval;
 
     /**
-     * <p>The region in which your service is deployed. Valid values:</p>
+     * <p>The service region. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn</strong>: a region in the Chinese mainland.</p>
-     * </li>
-     * <li><p><strong>cn-hongkong</strong>: a region outside the Chinese mainland.</p>
-     * </li>
+     * <li><strong>cn</strong>: the Chinese mainland.</li>
+     * <li><strong>cn-hongkong</strong>: outside the Chinese mainland.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -56,9 +54,9 @@ public class DescribeDomainBpsRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The beginning of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the request data to query. The time is expressed as a UNIX timestamp in seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be specified in whole minutes.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

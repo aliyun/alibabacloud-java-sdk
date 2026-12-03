@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainH2FingerprintRequest extends TeaModel {
     /**
-     * <p>The domain name of the website.</p>
+     * <p>The domain name of the website service.</p>
      * <blockquote>
-     * <p>You can invoke <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query the domain names of all websites that are protected by Anti-DDoS Pro and Anti-DDoS Premium.</p>
+     * <p>You can invoke <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query the domain names of all website services that are added to Anti-DDoS Pro and Anti-DDoS Premium.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class DescribeDomainH2FingerprintRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>The value must be on the hour or half hour.</p>
+     * <p>The time must be specified in whole minutes.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,13 +38,23 @@ public class DescribeDomainH2FingerprintRequest extends TeaModel {
     @NameInMap("Limit")
     public Long limit;
 
+    /**
+     * <p>The source of the queried data. Valid values:</p>
+     * <ul>
+     * <li><strong>block</strong>: statistics on blocked access sources.</li>
+     * <li><strong>visit</strong>: statistics on normal access sources.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>block</p>
+     */
     @NameInMap("QueryType")
     public String queryType;
 
     /**
-     * <p>The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>The value must be on the hour or half hour.</p>
+     * <p>The time must be specified in whole minutes.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

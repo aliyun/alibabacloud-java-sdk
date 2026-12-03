@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainResourceResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>39499F01-19D9-4EA4-A0E9-C6014BA5CDBE</p>
@@ -14,7 +14,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of web rules returned.</p>
+     * <p>The total number of forwarding rules for website services returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
     public Long totalCount;
 
     /**
-     * <p>An array of web rule configurations.</p>
+     * <p>The configurations of the forwarding rules for website services.</p>
      */
     @NameInMap("WebRules")
     public java.util.List<DescribeDomainResourceResponseBodyWebRules> webRules;
@@ -59,22 +59,18 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
 
     public static class DescribeDomainResourceResponseBodyWebRulesProxyTypes extends TeaModel {
         /**
-         * <p>The array of ports associated with the protocol.</p>
+         * <p>The ports used by the website to provide external services.</p>
          */
         @NameInMap("ProxyPorts")
         public java.util.List<String> proxyPorts;
 
         /**
-         * <p>The proxy protocol. Valid values:</p>
+         * <p>The protocol type used by the website to provide external services. Valid values:</p>
          * <ul>
-         * <li><p><strong>http</strong>: HTTP</p>
-         * </li>
-         * <li><p><strong>https</strong>: HTTPS</p>
-         * </li>
-         * <li><p><strong>websocket</strong>: WebSocket</p>
-         * </li>
-         * <li><p><strong>websockets</strong>: WebSockets</p>
-         * </li>
+         * <li><strong>http</strong>: HTTP.</li>
+         * <li><strong>https</strong>: HTTPS.</li>
+         * <li><strong>websocket</strong>: WebSocket.</li>
+         * <li><strong>websockets</strong>: WebSockets.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,18 +104,16 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
 
     public static class DescribeDomainResourceResponseBodyWebRules extends TeaModel {
         /**
-         * <p>An array of IP addresses on the blocklist for the domain.</p>
+         * <p>The IP addresses in the blacklist for the domain name.</p>
          */
         @NameInMap("BlackList")
         public java.util.List<String> blackList;
 
         /**
-         * <p>Whether CC protection is enabled. Valid values:</p>
+         * <p>Indicates whether Frequency Control protection is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -129,12 +123,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean ccEnabled;
 
         /**
-         * <p>Whether custom CC protection rules are enabled. Valid values:</p>
+         * <p>Indicates whether custom Frequency Control protection is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -144,16 +136,12 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean ccRuleEnabled;
 
         /**
-         * <p>The CC protection mode. Valid values:</p>
+         * <p>The mode of Frequency Control protection. Valid values:</p>
          * <ul>
-         * <li><p><strong>default</strong>: normal mode</p>
-         * </li>
-         * <li><p><strong>gf_under_attack</strong>: Emergency mode</p>
-         * </li>
-         * <li><p><strong>gf_sos_verify</strong>: Strict mode</p>
-         * </li>
-         * <li><p><strong>gf_sos_enhance</strong>: Super Strict mode</p>
-         * </li>
+         * <li><strong>default</strong>: Normal mode.</li>
+         * <li><strong>gf_under_attack</strong>: Emergency mode.</li>
+         * <li><strong>gf_sos_verify</strong>: Strict mode.</li>
+         * <li><strong>gf_sos_enhance</strong>: Super Strict mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,7 +151,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String ccTemplate;
 
         /**
-         * <p>The name of the SSL certificate used by the domain.</p>
+         * <p>The name of the SSL certificate used by the domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>49944XX.pem</p>
@@ -172,7 +160,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String certName;
 
         /**
-         * <p>The CNAME assigned to the domain by Anti-DDoS Pro.</p>
+         * <p>The CNAME record assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>0ekb69x3j9wvXXXX.aliyunddosXXXX.com</p>
@@ -181,13 +169,13 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String cname;
 
         /**
-         * <p>An array of custom cipher suites.</p>
+         * <p>The custom cipher suites.</p>
          */
         @NameInMap("CustomCiphers")
         public java.util.List<String> customCiphers;
 
         /**
-         * <p>The domain name.</p>
+         * <p>The domain name of the website service.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -196,12 +184,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>Whether HTTP/2 is enabled. Valid values:</p>
+         * <p>Indicates whether HTTP/2 is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,12 +197,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean http2Enable;
 
         /**
-         * <p>Whether forced HTTPS redirect is enabled. Valid values:</p>
+         * <p>Indicates whether HTTPS force redirect is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,12 +210,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean http2HttpsEnable;
 
         /**
-         * <p>Whether HTTP back-to-source is enabled. Valid values:</p>
+         * <p>Indicates whether HTTP back-to-origin is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -241,14 +223,11 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean https2HttpEnable;
 
         /**
-         * <p>The advanced HTTPS settings, formatted as a JSON string. These settings apply only when the domain uses HTTPS (the <code>ProxyType</code> value includes <code>https</code>). The string contains the following fields:</p>
+         * <p>The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (the value of <strong>ProxyType</strong> includes <strong>https</strong>). The value is a JSON string that contains the following fields:</p>
          * <ul>
-         * <li><p><strong>Http2https</strong>: integer. Specifies whether to enable forced HTTPS redirect. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</p>
-         * </li>
-         * <li><p><strong>Https2http</strong>: integer. Specifies whether to enable HTTP back-to-source. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</p>
-         * </li>
-         * <li><p><strong>Http2</strong>: integer. Specifies whether to enable HTTP/2. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</p>
-         * </li>
+         * <li><strong>Http2https</strong>: Integer type | Indicates whether HTTPS force redirect is enabled. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</li>
+         * <li><strong>Https2http</strong>: Integer type | Indicates whether HTTP back-to-origin is enabled. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</li>
+         * <li><strong>Http2</strong>: Integer type | Indicates whether HTTP/2 is enabled. Valid values: <strong>0</strong> (disabled) and <strong>1</strong> (enabled).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,18 +237,16 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String httpsExt;
 
         /**
-         * <p>An array of IDs for the Anti-DDoS Pro instances associated with the domain.</p>
+         * <p>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances associated with the domain name.</p>
          */
         @NameInMap("InstanceIds")
         public java.util.List<String> instanceIds;
 
         /**
-         * <p>Whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:</p>
+         * <p>Indicates whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -279,14 +256,11 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean ocspEnabled;
 
         /**
-         * <p>The back-to-source load balancing algorithm. This algorithm determines how traffic is distributed to origin servers. Valid values:</p>
+         * <p>The type of the back-to-origin load balancing algorithm. Valid values:</p>
          * <ul>
-         * <li><p><strong>ip_hash</strong>: IP Hash. This algorithm hashes the source IP address and routes all requests from the same IP address to the same origin server.</p>
-         * </li>
-         * <li><p><strong>rr</strong>: Round Robin. This algorithm distributes requests across origin servers in turn.</p>
-         * </li>
-         * <li><p><strong>least_time</strong>: Least Time. This algorithm uses intelligent DNS resolution to minimize end-to-end latency from the protection node to the origin server.</p>
-         * </li>
+         * <li><strong>ip_hash</strong>: IP hash algorithm. This algorithm maps requests based on the source IP addresses and directs all requests from the same IP address to the same origin server.</li>
+         * <li><strong>rr</strong>: Round-robin algorithm. This algorithm is used to allocate requests to different origin servers in turn.</li>
+         * <li><strong>least_time</strong>: Least-time algorithm. This algorithm uses intelligent DNS resolution capability to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server when you forward the traffic back.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -296,12 +270,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String policyMode;
 
         /**
-         * <p>Whether Anti-DDoS Pro forwards traffic for the domain. Valid values:</p>
+         * <p>Indicates whether Anti-DDoS Pro or Anti-DDoS Premium forwards traffic for the website service. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Forwarding is enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Forwarding is disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: Traffic is forwarded.</li>
+         * <li><strong>false</strong>: Traffic forwarding is stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -311,20 +283,18 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean proxyEnabled;
 
         /**
-         * <p>An array of proxy configurations for the domain, each specifying a protocol and its associated ports.</p>
+         * <p>The protocol and port configurations of the website.</p>
          */
         @NameInMap("ProxyTypes")
         public java.util.List<DescribeDomainResourceResponseBodyWebRulesProxyTypes> proxyTypes;
 
         /**
-         * <p>The reason the domain is penalized. Valid values:</p>
+         * <p>The reason why the domain name is penalized for violations. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: The domain does not have an ICP filing.</p>
-         * </li>
-         * <li><p><strong>2</strong>: The business hosted on the domain does not meet regulatory requirements.</p>
-         * </li>
+         * <li><strong>1</strong>: The domain name does not have an ICP filing.</li>
+         * <li><strong>2</strong>: The business operated by the domain name does not meet regulatory requirements.</li>
          * </ul>
-         * <p>If both reasons apply, this parameter returns <strong>2</strong>.</p>
+         * <p>If both reasons <strong>1</strong> and <strong>2</strong> apply, this parameter returns <strong>2</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -333,12 +303,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Integer punishReason;
 
         /**
-         * <p>Whether the domain is penalized. Valid values:</p>
+         * <p>Indicates whether the domain name is penalized for violations. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: The domain is penalized. For more information, see the <code>PunishReason</code> parameter.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The domain is not penalized.</p>
-         * </li>
+         * <li><strong>true</strong>: The domain name is penalized. You can check the <strong>PunishReason</strong> parameter for the specific reason.</li>
+         * <li><strong>false</strong>: The domain name is not penalized.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -348,7 +316,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean punishStatus;
 
         /**
-         * <p>An array of origin server addresses.</p>
+         * <p>The addresses of the origin servers.</p>
          */
         @NameInMap("RealServers")
         public java.util.List<String> realServers;
@@ -356,10 +324,8 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         /**
          * <p>The address type of the origin server. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: IP address</p>
-         * </li>
-         * <li><p><strong>1</strong>: domain</p>
-         * </li>
+         * <li><strong>0</strong>: IP address.</li>
+         * <li><strong>1</strong>: domain name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -369,12 +335,10 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Integer rsType;
 
         /**
-         * <p>Whether TLS 1.3 is enabled. Valid values:</p>
+         * <p>Indicates whether TLS 1.3 is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: enabled.</li>
+         * <li><strong>false</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -384,16 +348,12 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public Boolean ssl13Enabled;
 
         /**
-         * <p>The cipher suite configuration type. Valid values:</p>
+         * <p>The type of the cipher suite. Valid values:</p>
          * <ul>
-         * <li><p><strong>default</strong>: Custom</p>
-         * </li>
-         * <li><p><strong>all</strong>: All</p>
-         * </li>
-         * <li><p><strong>strong</strong>: Strong</p>
-         * </li>
-         * <li><p><strong>improved</strong>: Improved</p>
-         * </li>
+         * <li><strong>default</strong>: custom cipher suite.</li>
+         * <li><strong>all</strong>: all cipher suites.</li>
+         * <li><strong>strong</strong>: strong cipher suite.</li>
+         * <li><strong>improved</strong>: enhanced cipher suite.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -403,14 +363,11 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String sslCiphers;
 
         /**
-         * <p>The minimum TLS protocol version. Valid values:</p>
+         * <p>The TLS version. Valid values:</p>
          * <ul>
-         * <li><p><strong>tls1.0</strong>: TLS 1.0 and later versions.</p>
-         * </li>
-         * <li><p><strong>tls1.1</strong>: TLS 1.1 and later versions.</p>
-         * </li>
-         * <li><p><strong>tls1.2</strong>: TLS 1.2 and later versions.</p>
-         * </li>
+         * <li><strong>tls1.0</strong>: TLS 1.0 and later.</li>
+         * <li><strong>tls1.1</strong>: TLS 1.1 and later.</li>
+         * <li><strong>tls1.2</strong>: TLS 1.2 and later.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,7 +377,7 @@ public class DescribeDomainResourceResponseBody extends TeaModel {
         public String sslProtocols;
 
         /**
-         * <p>An array of IP addresses on the allowlist for the domain.</p>
+         * <p>The IP addresses in the whitelist for the domain name.</p>
          */
         @NameInMap("WhiteList")
         public java.util.List<String> whiteList;

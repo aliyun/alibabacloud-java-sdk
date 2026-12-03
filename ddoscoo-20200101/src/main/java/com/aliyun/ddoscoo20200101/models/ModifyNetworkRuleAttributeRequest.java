@@ -6,22 +6,22 @@ import com.aliyun.tea.*;
 public class ModifyNetworkRuleAttributeRequest extends TeaModel {
     /**
      * <p>The advanced settings for the port forwarding rule. Specify the settings as a JSON string. The structure is described below.
-     * The structure of \<code>TcpConfig\\</code> is as follows:</p>
+     * The structure of `TcpConfig` is as follows:</p>
      * <ul>
      * <li><p><strong>PersistenceTimeout</strong>: An integer. This parameter is required. The timeout period for session persistence. Unit: seconds. Valid values: <strong>30</strong> to <strong>3600</strong>. The default value is <strong>0</strong>, which disables session persistence.</p>
      * </li>
-     * <li><p><strong>Synproxy</strong>: A string. This parameter is required. The status of the False Source setting for the DDoS mitigation policy. Valid values: \<code>off\\</code> and \<code>on\\</code>.</p>
+     * <li><p><strong>Synproxy</strong>: A string. This parameter is required. The status of the False Source setting for the DDoS mitigation policy. Valid values: `off` and `on`.</p>
      * </li>
-     * <li><p><strong>NodataConn</strong>: A string. This parameter is required. The status of the Empty Connection setting for the DDoS mitigation policy. Valid values: \<code>off\\</code> and \<code>on\\</code>.</p>
+     * <li><p><strong>NodataConn</strong>: A string. This parameter is required. The status of the Empty Connection setting for the DDoS mitigation policy. Valid values: `off` and `on`.</p>
      * </li>
-     * <li><p><strong>Sla</strong>: A struct. This parameter is required. The configuration for destination rate limiting. For more information, see the \<code>Sla\\</code> section below.</p>
+     * <li><p><strong>Sla</strong>: A struct. This parameter is required. The configuration for destination rate limiting. For more information, see the `Sla` section below.</p>
      * </li>
-     * <li><p><strong>Slimit</strong>: A struct. This parameter is required. The configuration for source rate limiting. For more information, see the \<code>Slimit\\</code> section below.</p>
+     * <li><p><strong>Slimit</strong>: A struct. This parameter is required. The configuration for source rate limiting. For more information, see the `Slimit` section below.</p>
      * </li>
-     * <li><p><strong>PayloadLen</strong>: A struct. This parameter is required. The packet length filter configuration. For more information, see the \<code>PayloadLen\\</code> section below.</p>
+     * <li><p><strong>PayloadLen</strong>: A struct. This parameter is required. The packet length filter configuration. For more information, see the `PayloadLen` section below.</p>
      * </li>
      * </ul>
-     * <p>The structure of \<code>Sla\\</code> is as follows:</p>
+     * <p>The structure of `Sla` is as follows:</p>
      * <ul>
      * <li><p><strong>Cps</strong>: An integer. This parameter is required. The maximum number of new connections per second to a destination IP address. Valid values: 100 to 100,000.</p>
      * </li>
@@ -32,7 +32,7 @@ public class ModifyNetworkRuleAttributeRequest extends TeaModel {
      * <li><p><strong>MaxconnEnable</strong>: An integer. This parameter is required. Specifies whether to enable the limit on concurrent connections. Valid values: 0 (disabled) and 1 (enabled). The default value is 1.</p>
      * </li>
      * </ul>
-     * <p>The structure of \<code>Slimit\\</code> is as follows:</p>
+     * <p>The structure of `Slimit` is as follows:</p>
      * <ul>
      * <li><p><strong>Cps</strong>: An integer. This parameter is required. The maximum number of new connections per second from a source IP address. Valid values: 1 to 50,000.</p>
      * </li>
@@ -45,7 +45,7 @@ public class ModifyNetworkRuleAttributeRequest extends TeaModel {
      * <li><p><strong>CpsMode</strong>: An integer. This parameter is required. The mode for the new connection rate limit from a source IP address. Valid values: 1 (off) and 2 (auto).</p>
      * </li>
      * </ul>
-     * <p>The structure of \<code>PayloadLen\\</code> is as follows:</p>
+     * <p>The structure of `PayloadLen` is as follows:</p>
      * <ul>
      * <li><p><strong>Min</strong>: An integer. This parameter is required. The minimum packet length. Valid values: 0 to 1,500.</p>
      * </li>

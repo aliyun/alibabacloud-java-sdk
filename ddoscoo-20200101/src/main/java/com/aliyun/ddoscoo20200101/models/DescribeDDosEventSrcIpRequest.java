@@ -23,7 +23,7 @@ public class DescribeDDosEventSrcIpRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>203.<em><strong>.</strong></em>.199</p>
+     * <p>203.XX.XX.199</p>
      */
     @NameInMap("Ip")
     public String ip;

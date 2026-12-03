@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainQPSListRequest extends TeaModel {
     /**
-     * <p>The domain name of the website. If you do not specify this parameter, the statistics on the QPS of all domain names are queried.</p>
+     * <p>The domain name of the website service to query. If you do not specify this parameter, the data of all domain names is queried.</p>
      * <blockquote>
-     * <p>A forwarding rule must be configured for the domain name. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
+     * <p>The domain name must be added to Anti-DDoS Pro and Anti-DDoS Premium. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names that are added to Anti-DDoS Pro and Anti-DDoS Premium.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class DescribeDomainQPSListRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be accurate to the minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +30,7 @@ public class DescribeDomainQPSListRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The interval for returning data. Unit: seconds.</p>
+     * <p>The time interval of the returned data. Unit: seconds. This parameter specifies the interval at which data points are returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,18 +40,19 @@ public class DescribeDomainQPSListRequest extends TeaModel {
     public Long interval;
 
     /**
-     * <p>The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
+     * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>default</p>
+     * <p>rg-acfm2pz25js****</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
     /**
-     * <p>The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the query. Specify a UNIX timestamp. Unit: seconds.</p>
      * <blockquote>
-     * <p>This UNIX timestamp must indicate a point in time that is accurate to the minute.</p>
+     * <p>The time must be accurate to the minute.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSceneDefensePolicyResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F65DF043-E0EB-4796-9467-23DDCDF92C1D</p>
@@ -17,7 +17,7 @@ public class CreateSceneDefensePolicyResponseBody extends TeaModel {
      * <p>Indicates whether the policy is created. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The policy is created.</li>
-     * <li><strong>false</strong>: The policy failed to be created.</li>
+     * <li><strong>false</strong>: The policy is not created.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainResourceRequest extends TeaModel {
     /**
-     * <p>The domain name to query.</p>
+     * <p>The domain name of the website to query.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -14,13 +14,13 @@ public class DescribeDomainResourceRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The IDs of the Anti-DDoS Pro instances to query.</p>
+     * <p>The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The number of the page to return. The default value is <strong>1</strong>.</p>
+     * <p>The page number of the page to return in a paged query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeDomainResourceRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of forwarding rules per page.</p>
+     * <p>The number of forwarding rules to return on each page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -38,12 +38,10 @@ public class DescribeDomainResourceRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The matching pattern for the query. Valid values:</p>
+     * <p>The matching mode for the query. Valid values:</p>
      * <ul>
-     * <li><p><strong>fuzzy</strong> (default): Specifies a fuzzy search.</p>
-     * </li>
-     * <li><p><strong>exact</strong>: Specifies an exact match.</p>
-     * </li>
+     * <li><strong>fuzzy</strong> (default): fuzzy match.</li>
+     * <li><strong>exact</strong>: exact match.</li>
      * </ul>
      * 
      * <strong>example:</strong>

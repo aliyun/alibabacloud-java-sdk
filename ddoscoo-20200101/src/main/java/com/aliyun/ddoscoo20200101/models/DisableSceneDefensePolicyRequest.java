@@ -7,7 +7,7 @@ public class DisableSceneDefensePolicyRequest extends TeaModel {
     /**
      * <p>The ID of the policy to disable.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> to query all policy IDs.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/159382.html">DescribeSceneDefensePolicies</a> to query all policy IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

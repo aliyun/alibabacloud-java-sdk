@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAttackAnalysisMaxQpsResponseBody extends TeaModel {
     /**
-     * <p>The peak value of the DDoS attack. Unit: QPS.</p>
+     * <p>The peak QPS of DDoS attacks. Unit: QPS.</p>
      * 
      * <strong>example:</strong>
      * <p>41652</p>
@@ -14,7 +14,7 @@ public class DescribeAttackAnalysisMaxQpsResponseBody extends TeaModel {
     public Long qps;
 
     /**
-     * <p>The ID of this request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>8DFB602D-1AAC-46C4-90F2-C84086E7A6E4</p>

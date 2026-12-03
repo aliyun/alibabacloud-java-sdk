@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConfigL7GlobalRuleResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request. Alibaba Cloud generates a unique identifier for each request that can be used for troubleshooting.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CF33B4C3-196E-4015-AADD-5CAD00057B80</p>

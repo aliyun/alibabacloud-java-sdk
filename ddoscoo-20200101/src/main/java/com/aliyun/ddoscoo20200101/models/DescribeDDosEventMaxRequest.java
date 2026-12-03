@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDDosEventMaxRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end timestamp of the query. Unit: seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,11 +14,17 @@ public class DescribeDDosEventMaxRequest extends TeaModel {
     @NameInMap("EndTime")
     public Long endTime;
 
+    /**
+     * <p>The IP address of the Anti-DDoS Proxy instance that is under attack.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>203.XX.XX.199</p>
+     */
     @NameInMap("Ip")
     public String ip;
 
     /**
-     * <p>The start of the time range to query. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start timestamp of the query. Unit: seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

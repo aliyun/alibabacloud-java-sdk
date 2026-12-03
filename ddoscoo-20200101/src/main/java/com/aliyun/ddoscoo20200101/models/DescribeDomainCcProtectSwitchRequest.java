@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainCcProtectSwitchRequest extends TeaModel {
     /**
-     * <p>The domain names of the websites. You can specify up to five domain names.</p>
+     * <p>The domain names of the website services. You can query up to five domain names at a time.</p>
      * <blockquote>
-     * <p>A website forwarding rule must be configured for the domain name. Call <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> to query all domain names.</p>
+     * <p>The domain names must be configured with forwarding rules for website services. You can call the <a href="https://help.aliyun.com/document_detail/91724.html">DescribeDomains</a> operation to query all domain names.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -15,7 +15,7 @@ public class DescribeDomainCcProtectSwitchRequest extends TeaModel {
     public java.util.List<String> domains;
 
     /**
-     * <p>The ID of the resource group to which the Anti-DDoS Pro instance belongs in Resource Management. If you do not specify this parameter, the instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm2pz25js****</p>

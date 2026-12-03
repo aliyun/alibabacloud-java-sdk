@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDefenseCountStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The statistics on the number of advanced mitigation sessions.</p>
+     * <p>The statistics on advanced mitigation sessions.</p>
      */
     @NameInMap("DefenseCountStatistics")
     public DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics defenseCountStatistics;
@@ -42,7 +42,7 @@ public class DescribeDefenseCountStatisticsResponseBody extends TeaModel {
 
     public static class DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics extends TeaModel {
         /**
-         * <p>The number of advanced mitigation sessions that are used within the current calendar month.</p>
+         * <p>The total number of advanced mitigation sessions used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -51,7 +51,7 @@ public class DescribeDefenseCountStatisticsResponseBody extends TeaModel {
         public Integer defenseCountTotalUsageOfCurrentMonth;
 
         /**
-         * <p>The number of available global advanced mitigation sessions for the Insurance mitigation plan.</p>
+         * <p>The number of remaining advanced mitigation sessions of the Insurance mitigation plan in the global advanced mitigation session.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -60,7 +60,7 @@ public class DescribeDefenseCountStatisticsResponseBody extends TeaModel {
         public Integer flowPackCountRemain;
 
         /**
-         * <p>The maximum number of advanced mitigation sessions available for the current calendar month. The advanced mitigation sessions include the advanced mitigation sessions that are provided free of charge and the global advanced mitigation sessions that you purchase.</p>
+         * <p>The maximum number of advanced mitigation sessions that can be used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -69,7 +69,7 @@ public class DescribeDefenseCountStatisticsResponseBody extends TeaModel {
         public Integer maxUsableDefenseCountCurrentMonth;
 
         /**
-         * <p>The number of available global advanced mitigation sessions for the Secure Chinese Mainland Acceleration (Sec-CMA) mitigation plan.</p>
+         * <p>The number of remaining advanced mitigation sessions for secure acceleration in the global advanced mitigation session.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

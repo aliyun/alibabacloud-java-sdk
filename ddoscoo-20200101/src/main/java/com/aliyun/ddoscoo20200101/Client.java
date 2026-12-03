@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ddoscoo";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("ddoscoo", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,11 +31,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</p>
+     * <p>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request AddAutoCcBlacklistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -72,11 +75,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.</p>
+     * <p>Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request AddAutoCcBlacklistRequest
      * @return AddAutoCcBlacklistResponse
@@ -88,13 +91,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-     * After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</p>
+     * <p>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+     * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request AddAutoCcWhitelistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -134,13 +137,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
-     * After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> to clear the whitelist IP address list.</p>
+     * <p>This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
+     * By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the <a href="https://help.aliyun.com/document_detail/157505.html">EmptyAutoCcWhitelist</a> operation to clear the whitelist.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request AddAutoCcWhitelistRequest
      * @return AddAutoCcWhitelistResponse
@@ -272,7 +275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</p>
+     * <p>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</p>
      * 
      * @param request ConfigDomainSecurityProfileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -312,7 +315,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.</p>
+     * <p>Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.</p>
      * 
      * @param request ConfigDomainSecurityProfileRequest
      * @return ConfigDomainSecurityProfileResponse
@@ -324,7 +327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures an Anti-DDoS Global Mitigation Policy.</p>
+     * <p>Configures the Anti-DDoS Global Mitigation Policy.</p>
      * 
      * @param request ConfigL7GlobalRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -360,7 +363,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures an Anti-DDoS Global Mitigation Policy.</p>
+     * <p>Configures the Anti-DDoS Global Mitigation Policy.</p>
      * 
      * @param request ConfigL7GlobalRuleRequest
      * @return ConfigL7GlobalRuleResponse
@@ -434,7 +437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the persistent connection settings for back-to-origin requests of a domain name.</p>
+     * <p>Configures the back-to-origin keep-alive settings for a domain name.</p>
      * 
      * @param request ConfigL7UsKeepaliveRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -474,7 +477,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the persistent connection settings for back-to-origin requests of a domain name.</p>
+     * <p>Configures the back-to-origin keep-alive settings for a domain name.</p>
      * 
      * @param request ConfigL7UsKeepaliveRequest
      * @return ConfigL7UsKeepaliveResponse
@@ -824,7 +827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</p>
+     * <p>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</p>
      * 
      * @param request ConfigWebCCRuleV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -864,7 +867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.</p>
+     * <p>Creates or modifies a custom rule for Frequency Control (CC protection) of website services.</p>
      * 
      * @param request ConfigWebCCRuleV2Request
      * @return ConfigWebCCRuleV2Response
@@ -928,7 +931,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the IP blacklist and whitelist for a website.</p>
+     * <p>Configures IP address blacklists and whitelists for website services.</p>
      * 
      * @param request ConfigWebIpSetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -972,7 +975,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the IP blacklist and whitelist for a website.</p>
+     * <p>Configures IP address blacklists and whitelists for website services.</p>
      * 
      * @param request ConfigWebIpSetRequest
      * @return ConfigWebIpSetResponse
@@ -1278,7 +1281,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Sec-Traffic Manager rule.</p>
+     * <p>Creates a scheduling rule for Sec-Traffic Manager.</p>
      * 
      * @param request CreateSchedulerRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1326,7 +1329,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Sec-Traffic Manager rule.</p>
+     * <p>Creates a scheduling rule for Sec-Traffic Manager.</p>
      * 
      * @param request CreateSchedulerRuleRequest
      * @return CreateSchedulerRuleResponse
@@ -1492,7 +1495,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a forwarding rule for a website.</p>
+     * <p>Creates a forwarding rule for website services.</p>
      * 
      * @param request CreateWebRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1548,7 +1551,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a forwarding rule for a website.</p>
+     * <p>Creates a forwarding rule for website services.</p>
      * 
      * @param request CreateWebRuleRequest
      * @return CreateWebRuleResponse
@@ -1608,7 +1611,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DeleteAutoCcBlacklistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1648,7 +1651,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DeleteAutoCcBlacklistRequest
      * @return DeleteAutoCcBlacklistResponse
@@ -1660,7 +1663,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request DeleteAutoCcWhitelistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1696,7 +1699,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request DeleteAutoCcWhitelistRequest
      * @return DeleteAutoCcWhitelistResponse
@@ -1868,7 +1871,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a scenario-specific custom policy.</p>
+     * <p>Deletes a scenario-specific policy.</p>
      * 
      * @param request DeleteSceneDefensePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1900,7 +1903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a scenario-specific custom policy.</p>
+     * <p>Deletes a scenario-specific policy.</p>
      * 
      * @param request DeleteSceneDefensePolicyRequest
      * @return DeleteSceneDefensePolicyResponse
@@ -1912,7 +1915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a scheduling rule of Sec-Traffic Manager.</p>
+     * <p>Deletes a Sec-Traffic Manager scheduling rule.</p>
      * 
      * @param request DeleteSchedulerRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1948,7 +1951,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a scheduling rule of Sec-Traffic Manager.</p>
+     * <p>Deletes a Sec-Traffic Manager scheduling rule.</p>
      * 
      * @param request DeleteSchedulerRuleRequest
      * @return DeleteSchedulerRuleResponse
@@ -2100,7 +2103,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes custom frequency control rules of a website.</p>
+     * <p>Deletes custom Frequency Control (CC protection) rules for website services.</p>
      * 
      * @param request DeleteWebCCRuleV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -2140,7 +2143,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes custom frequency control rules of a website.</p>
+     * <p>Deletes custom Frequency Control (CC protection) rules for website services.</p>
      * 
      * @param request DeleteWebCCRuleV2Request
      * @return DeleteWebCCRuleV2Response
@@ -2152,12 +2155,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation deletes custom rules for the static page caching feature of websites in batches.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the custom rules of the Static Page Caching policy for a website.</p>
+     * <p>Deletes custom rules for the static page caching feature of websites.</p>
      * 
      * @param request DeleteWebCacheCustomRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2197,12 +2200,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation deletes custom rules for the static page caching feature of websites in batches.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the custom rules of the Static Page Caching policy for a website.</p>
+     * <p>Deletes custom rules for the static page caching feature of websites.</p>
      * 
      * @param request DeleteWebCacheCustomRuleRequest
      * @return DeleteWebCacheCustomRuleResponse
@@ -2214,7 +2217,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the accurate access control rules that are created for a website.</p>
+     * <p>Deletes accurate access control rules for website services.</p>
      * 
      * @param request DeleteWebPreciseAccessRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2254,7 +2257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the accurate access control rules that are created for a website.</p>
+     * <p>Deletes accurate access control rules for website services.</p>
      * 
      * @param request DeleteWebPreciseAccessRuleRequest
      * @return DeleteWebPreciseAccessRuleResponse
@@ -2376,7 +2379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak value (QPS) of DDoS attacks within a specified time period.</p>
+     * <p>Queries the peak QPS of DDoS attacks within a specified time period.</p>
      * 
      * @param request DescribeAttackAnalysisMaxQpsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2416,7 +2419,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak value (QPS) of DDoS attacks within a specified time period.</p>
+     * <p>Queries the peak QPS of DDoS attacks within a specified time period.</p>
      * 
      * @param request DescribeAttackAnalysisMaxQpsRequest
      * @return DescribeAttackAnalysisMaxQpsResponse
@@ -2428,7 +2431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeAutoCcBlacklistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2476,7 +2479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeAutoCcBlacklistRequest
      * @return DescribeAutoCcBlacklistResponse
@@ -2644,7 +2647,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</p>
+     * <p>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeBlackholeStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2676,7 +2679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the blackhole filtering status of an Anti-DDoS Proxy instance.</p>
+     * <p>Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeBlackholeStatusRequest
      * @return DescribeBlackholeStatusResponse
@@ -2688,15 +2691,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
+     * <p>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</p>
      * <blockquote>
-     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</p>
+     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</p>
      * </blockquote>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
+     * <p>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</p>
      * 
      * @param request DescribeBlockStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2732,15 +2735,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
+     * <p>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</p>
      * <blockquote>
-     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).</p>
+     * <p>This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.</p>
      * </blockquote>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
+     * <p>Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.</p>
      * 
      * @param request DescribeBlockStatusRequest
      * @return DescribeBlockStatusResponse
@@ -2752,7 +2755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the CDN interaction rule configurations for a specified domain name.</p>
+     * <p>Queries the CDN interaction rule configurations for a specified domain name.</p>
      * 
      * @param request DescribeCdnLinkageRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2796,7 +2799,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the CDN interaction rule configurations for a specified domain name.</p>
+     * <p>Queries the CDN interaction rule configurations for a specified domain name.</p>
      * 
      * @param request DescribeCdnLinkageRulesRequest
      * @return DescribeCdnLinkageRulesResponse
@@ -2868,10 +2871,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the CNAME reuse information about websites.</p>
+     * <p>Queries the CNAME reuse information for website services.</p>
      * 
      * @param request DescribeCnameReusesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2907,10 +2910,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the CNAME reuse information about websites.</p>
+     * <p>Queries the CNAME reuse information for website services.</p>
      * 
      * @param request DescribeCnameReusesRequest
      * @return DescribeCnameReusesResponse
@@ -3254,7 +3257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</p>
+     * <p>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</p>
      * 
      * @param request DescribeDDosEventMaxRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3294,7 +3297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).</p>
+     * <p>Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).</p>
      * 
      * @param request DescribeDDosEventMaxRequest
      * @return DescribeDDosEventMaxResponse
@@ -3372,15 +3375,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</p>
+     * <p>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</p>
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</p>
      * </blockquote>
-     * <h3><a href="#qps-"></a>QPS limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</p>
+     * <p>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</p>
      * 
      * @param request DescribeDefenseCountStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3412,15 +3415,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.</p>
+     * <p>This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.</p>
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).</p>
+     * <p>Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</p>
      * </blockquote>
-     * <h3><a href="#qps-"></a>QPS limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.</p>
+     * <p>Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).</p>
      * 
      * @param request DescribeDefenseCountStatisticsRequest
      * @return DescribeDefenseCountStatisticsResponse
@@ -3506,7 +3509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</p>
+     * <p>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</p>
      * 
      * @param request DescribeDestinationPortEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3554,7 +3557,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.</p>
+     * <p>Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.</p>
      * 
      * @param request DescribeDestinationPortEventRequest
      * @return DescribeDestinationPortEventResponse
@@ -3566,7 +3569,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attack events launched against a website.</p>
+     * <p>Queries attack events against website services.</p>
      * 
      * @param request DescribeDomainAttackEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3618,7 +3621,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attack events launched against a website.</p>
+     * <p>Queries attack events against website services.</p>
      * 
      * @param request DescribeDomainAttackEventsRequest
      * @return DescribeDomainAttackEventsResponse
@@ -3630,7 +3633,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the bandwidths of a website.</p>
+     * <p>Queries the bandwidth and traffic of a website.</p>
      * 
      * @param request DescribeDomainBpsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3678,7 +3681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the bandwidths of a website.</p>
+     * <p>Queries the bandwidth and traffic of a website.</p>
      * 
      * @param request DescribeDomainBpsRequest
      * @return DescribeDomainBpsResponse
@@ -3690,7 +3693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of the CC protection feature for the specified domain names.</p>
+     * <p>Queries the enabling status of the HTTP flood protection feature for specified domain names.</p>
      * 
      * @param request DescribeDomainCcProtectSwitchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3726,7 +3729,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of the CC protection feature for the specified domain names.</p>
+     * <p>Queries the enabling status of the HTTP flood protection feature for specified domain names.</p>
      * 
      * @param request DescribeDomainCcProtectSwitchRequest
      * @return DescribeDomainCcProtectSwitchResponse
@@ -3854,7 +3857,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics on the queries per second (QPS) of a website.</p>
+     * <p>Queries the QPS statistics for website services.</p>
      * 
      * @param request DescribeDomainQPSListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3902,7 +3905,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics on the queries per second (QPS) of a website.</p>
+     * <p>Queries the QPS statistics for website services.</p>
      * 
      * @param request DescribeDomainQPSListRequest
      * @return DescribeDomainQPSListResponse
@@ -3914,13 +3917,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-     * This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+     * This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
      * <h3>QPS limit</h3>
-     * <p>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</p>
+     * <p>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the forwarding rule configuration for a web service.</p>
+     * <p>Queries the configurations of forwarding rules for website services.</p>
      * 
      * @param request DescribeDomainResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3968,13 +3971,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
-     * This API integrates with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
+     * This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
      * <h3>QPS limit</h3>
-     * <p>The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.</p>
+     * <p>The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the forwarding rule configuration for a web service.</p>
+     * <p>Queries the configurations of forwarding rules for website services.</p>
      * 
      * @param request DescribeDomainResourceRequest
      * @return DescribeDomainResourceResponse
@@ -4206,7 +4209,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N client fingerprints for a website.</p>
+     * <p>Queries the top N client fingerprints for websites.</p>
      * 
      * @param request DescribeDomainTopFingerprintRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4262,7 +4265,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N client fingerprints for a website.</p>
+     * <p>Queries the top N client fingerprints for websites.</p>
      * 
      * @param request DescribeDomainTopFingerprintRequest
      * @return DescribeDomainTopFingerprintResponse
@@ -4274,7 +4277,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N HTTP methods for a website.</p>
+     * <p>Queries the top N HTTP methods for websites.</p>
      * 
      * @param request DescribeDomainTopHttpMethodRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4326,7 +4329,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N HTTP methods for a website.</p>
+     * <p>Queries the top N HTTP methods for websites.</p>
      * 
      * @param request DescribeDomainTopHttpMethodRequest
      * @return DescribeDomainTopHttpMethodResponse
@@ -4338,7 +4341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N referers of a website.</p>
+     * <p>Queries the top N referers for a website.</p>
      * 
      * @param request DescribeDomainTopRefererRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4390,7 +4393,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top N referers of a website.</p>
+     * <p>Queries the top N referers for a website.</p>
      * 
      * @param request DescribeDomainTopRefererRequest
      * @return DescribeDomainTopRefererResponse
@@ -4402,7 +4405,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top User-Agents for a website.</p>
+     * <p>Queries the top user agents for a website.</p>
      * 
      * @param request DescribeDomainTopUserAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4454,7 +4457,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the top User-Agents for a website.</p>
+     * <p>Queries the top user agents for a website.</p>
      * 
      * @param request DescribeDomainTopUserAgentRequest
      * @return DescribeDomainTopUserAgentResponse
@@ -4702,7 +4705,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries domain names for which forwarding rules are created.</p>
+     * <p>Queries the domain names for which website service forwarding rules are configured.</p>
      * 
      * @param request DescribeDomainsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4738,7 +4741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries domain names for which forwarding rules are created.</p>
+     * <p>Queries the domain names for which website service forwarding rules are configured.</p>
      * 
      * @param request DescribeDomainsRequest
      * @return DescribeDomainsResponse
@@ -4916,7 +4919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the custom headers for a domain name.</p>
+     * <p>Queries the custom headers of a domain name.</p>
      * 
      * @param request DescribeHeadersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4952,7 +4955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the custom headers for a domain name.</p>
+     * <p>Queries the custom headers of a domain name.</p>
      * 
      * @param request DescribeHeadersRequest
      * @return DescribeHeadersResponse
@@ -5158,12 +5161,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
-     * <h3>QPS limit</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</p>
+     * <p>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeInstanceIdsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5203,12 +5206,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
-     * <h3>QPS limit</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.</p>
+     * <p>Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
+     * <p>Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.</p>
      * 
      * @param request DescribeInstanceIdsRequest
      * @return DescribeInstanceIdsResponse
@@ -5274,7 +5277,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</p>
+     * <p>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</p>
      * 
      * @param request DescribeInstanceStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5306,7 +5309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.</p>
+     * <p>Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.</p>
      * 
      * @param request DescribeInstanceStatisticsRequest
      * @return DescribeInstanceStatisticsResponse
@@ -5512,7 +5515,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the back-to-origin policies for the forwarding rule of a website.</p>
+     * <p>Queries the back-to-origin policies of forwarding rules for website services.</p>
      * 
      * @param request DescribeL7RsPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5552,7 +5555,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the back-to-origin policies for the forwarding rule of a website.</p>
+     * <p>Queries the back-to-origin policies of forwarding rules for website services.</p>
      * 
      * @param request DescribeL7RsPolicyRequest
      * @return DescribeL7RsPolicyResponse
@@ -5564,7 +5567,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the persistent connection settings for back-to-origin requests of a domain name.</p>
+     * <p>Queries the back-to-origin keep-alive connection settings for a domain name.</p>
      * 
      * @param request DescribeL7UsKeepaliveRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5596,7 +5599,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the persistent connection settings for back-to-origin requests of a domain name.</p>
+     * <p>Queries the back-to-origin keep-alive connection settings for a domain name.</p>
      * 
      * @param request DescribeL7UsKeepaliveRequest
      * @return DescribeL7UsKeepaliveResponse
@@ -5924,7 +5927,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
@@ -5975,7 +5978,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform?</a>.</p>
+     * <p>This operation supports integration with Terraform. For more information about Terraform, see <a href="https://help.aliyun.com/document_detail/95820.html">What is Terraform</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the port forwarding rules created for an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
@@ -6056,7 +6059,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations of the Intelligent Protection policy for non-website services.</p>
+     * <p>Queries the configuration information of AI-based intelligent protection for non-website services.</p>
      * 
      * @param request DescribePortAutoCcStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6088,7 +6091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations of the Intelligent Protection policy for non-website services.</p>
+     * <p>Queries the configuration information of AI-based intelligent protection for non-website services.</p>
      * 
      * @param request DescribePortAutoCcStatusRequest
      * @return DescribePortAutoCcStatusResponse
@@ -6574,13 +6577,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-     * Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the protected objects of a scenario-specific policy.
+     * Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the protected objects of a scenario-specific custom policy.</p>
+     * <p>Queries the protected objects of a scenario-specific policy.</p>
      * 
      * @param request DescribeSceneDefenseObjectsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6616,13 +6619,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
-     * Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> operation.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the protected objects of a scenario-specific policy.
+     * Before you call this operation, you must call <a href="https://help.aliyun.com/document_detail/159779.html">CreateSceneDefensePolicy</a> to create a scenario-specific policy.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the protected objects of a scenario-specific custom policy.</p>
+     * <p>Queries the protected objects of a scenario-specific policy.</p>
      * 
      * @param request DescribeSceneDefenseObjectsRequest
      * @return DescribeSceneDefenseObjectsResponse
@@ -6636,7 +6639,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</p>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the detailed configurations of scenario-specific policies.</p>
@@ -6681,7 +6684,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation queries the detailed configurations of created scenario-specific policies, such as the policy status, protected objects, and protection rules.</p>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the detailed configurations of scenario-specific policies.</p>
@@ -6696,7 +6699,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the scheduling rules of Sec-Traffic Manager.</p>
+     * <p>Queries the scheduling rules of a traffic scheduler.</p>
      * 
      * @param request DescribeSchedulerRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6740,7 +6743,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the scheduling rules of Sec-Traffic Manager.</p>
+     * <p>Queries the scheduling rules of a traffic scheduler.</p>
      * 
      * @param request DescribeSchedulerRulesRequest
      * @return DescribeSchedulerRulesResponse
@@ -7594,7 +7597,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access mode of website businesses.</p>
+     * <p>Queries the access modes for website services.</p>
      * 
      * @param request DescribeWebAccessModeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7626,7 +7629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access mode of website businesses.</p>
+     * <p>Queries the access modes for website services.</p>
      * 
      * @param request DescribeWebAccessModeRequest
      * @return DescribeWebAccessModeResponse
@@ -7638,7 +7641,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</p>
+     * <p>Queries the Location Blacklist configurations for website services by domain name.</p>
      * 
      * @param request DescribeWebAreaBlockConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7674,7 +7677,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information of the Location Blacklist feature (for domain names) in website services.</p>
+     * <p>Queries the Location Blacklist configurations for website services by domain name.</p>
      * 
      * @param request DescribeWebAreaBlockConfigsRequest
      * @return DescribeWebAreaBlockConfigsResponse
@@ -7750,7 +7753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</p>
+     * <p>Queries the custom rules for Frequency Control (CC) protection for website services.</p>
      * 
      * @param request DescribeWebCCRulesV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -7794,7 +7797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the custom rules of frequency control (HTTP flood mitigation) for website services.</p>
+     * <p>Queries the custom rules for Frequency Control (CC) protection for website services.</p>
      * 
      * @param request DescribeWebCCRulesV2Request
      * @return DescribeWebCCRulesV2Response
@@ -7806,12 +7809,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the Static Page Caching configuration of websites.</p>
+     * <p>Queries the configurations of the static page caching feature for website services.</p>
      * 
      * @param request DescribeWebCacheConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7847,12 +7850,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.</p>
-     * <h3>Limits</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the Static Page Caching configuration of websites.</p>
+     * <p>Queries the configurations of the static page caching feature for website services.</p>
      * 
      * @param request DescribeWebCacheConfigsRequest
      * @return DescribeWebCacheConfigsResponse
@@ -7864,7 +7867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of protection features for website services.</p>
+     * <p>Queries the enabling status of each protection feature for website services.</p>
      * 
      * @param request DescribeWebCcProtectSwitchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7900,7 +7903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of protection features for website services.</p>
+     * <p>Queries the enabling status of each protection feature for website services.</p>
      * 
      * @param request DescribeWebCcProtectSwitchRequest
      * @return DescribeWebCcProtectSwitchResponse
@@ -8004,7 +8007,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the precise access control rules configured for a website.</p>
+     * <p>Queries the accurate access control rules for website services.</p>
      * 
      * @param request DescribeWebPreciseAccessRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8044,7 +8047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the precise access control rules configured for a website.</p>
+     * <p>Queries the accurate access control rules for website services.</p>
      * 
      * @param request DescribeWebPreciseAccessRuleRequest
      * @return DescribeWebPreciseAccessRuleResponse
@@ -8120,10 +8123,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-     * Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</p>
+     * <p>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+     * Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the configurations of website forwarding rules.</p>
@@ -8182,10 +8185,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
-     * Before you invoke this operation, you must have invoked <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create website forwarding rules.</p>
+     * <p>This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+     * Before you invoke this operation, you must invoke <a href="https://help.aliyun.com/document_detail/157463.html">CreateWebRule</a> to create a forwarding rule for a website service.</p>
      * <h3>QPS limit</h3>
-     * <p>You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.</p>
+     * <p>The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the configurations of website forwarding rules.</p>
@@ -8252,7 +8255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables a scenario-specific policy.</p>
+     * <p>Disables scenario-specific policies.</p>
      * 
      * @param request DisableSceneDefensePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8284,7 +8287,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables a scenario-specific policy.</p>
+     * <p>Disables scenario-specific policies.</p>
      * 
      * @param request DisableSceneDefensePolicyRequest
      * @return DisableSceneDefensePolicyResponse
@@ -8572,7 +8575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables a scenario-specific custom policy.</p>
+     * <p>Enables scenario-specific policies.</p>
      * 
      * @param request EnableSceneDefensePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8604,7 +8607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables a scenario-specific custom policy.</p>
+     * <p>Enables scenario-specific policies.</p>
      * 
      * @param request EnableSceneDefensePolicyRequest
      * @return EnableSceneDefensePolicyResponse
@@ -8857,11 +8860,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</p>
+     * <p>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</p>
+     * <p>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
      * 
      * @param request ModifyBlockStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8906,11 +8909,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).</p>
+     * <p>This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.</p>
+     * <p>Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.</p>
      * 
      * @param request ModifyBlockStatusRequest
      * @return ModifyBlockStatusResponse
@@ -9442,7 +9445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request ModifyInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9530,7 +9533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
      * 
      * @param request ModifyInstanceRequest
      * @return ModifyInstanceResponse
@@ -9874,7 +9877,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a scenario-specific custom policy.</p>
+     * <p>Modifies a scenario-specific policy.</p>
      * 
      * @param request ModifySceneDefensePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9922,7 +9925,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a scenario-specific custom policy.</p>
+     * <p>Modifies a scenario-specific policy.</p>
      * 
      * @param request ModifySceneDefensePolicyRequest
      * @return ModifySceneDefensePolicyResponse
@@ -10198,7 +10201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</p>
+     * <p>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</p>
      * 
      * @param request ModifyWebAreaBlockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10238,7 +10241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the blocked regions for Location Blacklist (domain-specific) of website services.</p>
+     * <p>Configures the blocked regions for the Location Blacklist (for domain names) for website services.</p>
      * 
      * @param request ModifyWebAreaBlockRequest
      * @return ModifyWebAreaBlockResponse
@@ -10770,7 +10773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies an existing website forwarding rule.</p>
+     * <p>Modifies the forwarding rules for an existing website service.</p>
      * 
      * @param request ModifyWebRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10826,7 +10829,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies an existing website forwarding rule.</p>
+     * <p>Modifies the forwarding rules for an existing website service.</p>
      * 
      * @param request ModifyWebRuleRequest
      * @return ModifyWebRuleResponse
