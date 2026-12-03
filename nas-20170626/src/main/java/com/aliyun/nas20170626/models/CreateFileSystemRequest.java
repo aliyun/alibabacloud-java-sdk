@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateFileSystemRequest extends TeaModel {
     /**
-     * <p>The maximum throughput of the file system. Unit: MB/s. For available values, refer to the specifications on the buy page.
+     * <p>The maximum throughput of the file system. Unit: MB/s.
+     * For valid values, refer to the specifications on the buy page.
      * &lt;props=&quot;china&quot;&gt;
      * <a href="https://common-buy.aliyun.com/?commodityCode=nas_cpfs_post#/buy">Buy page for pay-as-you-go Parallel file systems</a></p>
      * <p>&lt;props=&quot;intl&quot;&gt;
@@ -18,7 +19,9 @@ public class CreateFileSystemRequest extends TeaModel {
     public Long bandwidth;
 
     /**
-     * <p>The capacity of the file system. Unit: GiB. This parameter is required and valid only when FileSystemType is set to extreme, cpfs, or cpfsse. For available values, refer to the specifications on the buy page:
+     * <p>The capacity of the file system. Unit: GiB.
+     * This parameter is required and takes effect only when FileSystemType is set to extreme, cpfs, or cpfsse.
+     * For valid values, refer to the specifications on the buy page:
      * &lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li><a href="https://common-buy.aliyun.com/?commodityCode=nas_extreme_post#/buy">Buy page for pay-as-you-go Extreme NAS file systems</a></li>
@@ -50,9 +53,9 @@ public class CreateFileSystemRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,7 +65,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the file system. Limits:</p>
+     * <p>The description of the file system.
+     * Limits:</p>
      * <ul>
      * <li>The description must be 2 to 128 characters in length.</li>
      * <li>The description must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</li>
@@ -76,9 +80,10 @@ public class CreateFileSystemRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to perform a dry run on the creation request. A dry run helps you check parameter validity and inventory, but does not actually create the instance or incur fees. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the creation request.
+     * A dry run helps you check parameter validity and inventory, but does not actually create the instance or incur fees. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run without creating the instance. The system checks whether required parameters are specified, the request format, business limits, and NAS inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the HTTP status code 200 is returned and FileSystemId is empty.</li>
+     * <li>true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format, service limits, and NAS inventory. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the 200 HTTP status code is returned, but FileSystemId is empty.</li>
      * <li>false: performs a normal request and creates the instance directly after the request passes the check. This is the default value.</li>
      * </ul>
      * 
@@ -89,7 +94,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The subscription duration. Unit: months. This parameter is required and valid only when ChargeType is set to Subscription. When a subscription instance expires and is not renewed, the instance is automatically released.</p>
+     * <p>The subscription duration. Unit: months. This parameter is required and takes effect only when ChargeType is set to Subscription.
+     * If no renewal is performed when the subscription instance expires, the instance is automatically released.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -98,9 +104,10 @@ public class CreateFileSystemRequest extends TeaModel {
     public Integer duration;
 
     /**
-     * <p>Specifies whether to encrypt the file system. Key Management Service (KMS) is used to manage keys and encrypt data at rest in the file system. You do not need to decrypt the data when you read or write the encrypted data. Valid values:</p>
+     * <p>Specifies whether to encrypt the file system.
+     * You can use a key managed by Key Management Service (KMS) to encrypt data stored on the file system. You do not need to decrypt the data when you read or write the encrypted data. Valid values:</p>
      * <ul>
-     * <li>0: not encrypted. This is the default value.</li>
+     * <li>0: Not encrypted. This is the default value.</li>
      * <li>1: NAS-managed key. NAS-managed keys are supported when FileSystemType is set to standard or extreme.</li>
      * <li>2: custom key. Custom keys are supported when FileSystemType is set to standard or extreme.<blockquote>
      * <ul>
@@ -122,8 +129,9 @@ public class CreateFileSystemRequest extends TeaModel {
      * <ul>
      * <li>standard: General-purpose NAS file system. This is the default value.</li>
      * <li>extreme: Extreme NAS file system.</li>
-     * <li>cpfs: Cloud Parallel File Storage (locally redundant version).</li>
-     * <li>cpfsse: Cloud Parallel File Storage SE (zone-redundant version).</li>
+     * <li>cpfs: Cloud Parallel File Storage (CPFS) (locally redundant storage (LRS) version).</li>
+     * <li>cpfsse: Cloud Parallel File Storage (CPFS) SE (zone-redundant storage (ZRS) version).</li>
+     * <li>bmcpfs: CPFS for Lingjun.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,7 +141,7 @@ public class CreateFileSystemRequest extends TeaModel {
     public String fileSystemType;
 
     /**
-     * <p>The cluster ID in the high-performance network zone. This parameter is required when FileSystemType is set to bmcpfs and cannot be modified after creation. You can call the DescribeSpecifications operation to query available values. Example: B1.</p>
+     * <p>The cluster ID of the high-performance network zone. This parameter is required when FileSystemType is set to bmcpfs and cannot be modified after creation. You can call the DescribeSpecifications operation to query available values. Example value: B1.</p>
      * 
      * <strong>example:</strong>
      * <p>B1</p>
@@ -142,7 +150,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>The ID of the KMS key. This parameter is required only when EncryptType is set to 2.</p>
+     * <p>The ID of the KMS key.
+     * This parameter is required only when EncryptType is set to 2.</p>
      * 
      * <strong>example:</strong>
      * <p>fcbd****-62**-4a**-b605-c58cc1d5****</p>
@@ -151,12 +160,12 @@ public class CreateFileSystemRequest extends TeaModel {
     public String kmsKeyId;
 
     /**
-     * <p>The file transfer protocol type. Valid values:</p>
+     * <p>The file transfer protocol type.</p>
      * <ul>
-     * <li>When FileSystemType is set to standard: NFS or SMB.</li>
-     * <li>When FileSystemType is set to extreme: NFS.</li>
-     * <li>When FileSystemType is set to cpfs: cpfs.</li>
-     * <li>When FileSystemType is set to cpfsse: cpfs.</li>
+     * <li>When FileSystemType is set to standard, valid values are NFS and SMB.</li>
+     * <li>When FileSystemType is set to extreme, the valid value is NFS.</li>
+     * <li>When FileSystemType is set to cpfs, the valid value is cpfs.</li>
+     * <li>When FileSystemType is set to cpfsse, the valid value is cpfs.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -167,7 +176,7 @@ public class CreateFileSystemRequest extends TeaModel {
     public String protocolType;
 
     /**
-     * <p>The storage redundancy type. This parameter takes effect only for CPFS with ZRS. Valid value: ZRS.</p>
+     * <p>The storage redundancy type. This parameter takes effect only for CPFS SE. Valid value: ZRS.</p>
      * 
      * <strong>example:</strong>
      * <p>ZRS</p>
@@ -179,7 +188,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public String redundancyType;
 
     /**
-     * <p>The zone-redundant vSwitch IDs. When RedundancyType is set to ZRS, this parameter is required. You must specify three vSwitch IDs, and the vSwitches must reside in three different zones.</p>
+     * <p>The zone-redundant vSwitch IDs.
+     * When RedundancyType is set to ZRS, this parameter is required. You must specify three vSwitch IDs, and the vSwitches must reside in three different zones.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -188,7 +198,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public java.util.List<String> redundancyVSwitchIds;
 
     /**
-     * <p>The resource group ID. You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups?">Resource Management console</a>.</p>
+     * <p>The resource group ID.
+     * You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups?">Resource Management console</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmwavnfdf****</p>
@@ -197,9 +208,10 @@ public class CreateFileSystemRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The snapshot ID. This parameter is supported only for Extreme NAS file systems with the Premium storage type.</p>
+     * <p>The snapshot ID.
+     * This parameter is supported only for Extreme NAS file systems whose storage type is Advanced.</p>
      * <blockquote>
-     * <p>When you create a file system from a snapshot, the version of the created file system is the same as the version of the source file system of the snapshot. For example, if the source file system of the snapshot is of version 1 and you want to create a file system of version 2, you can first create File System A from the snapshot, and then create File System B that meets the version 2 configurations. After you copy the data from File System A to File System B, migrate your workloads to File System B.</p>
+     * <p>When you create a file system from a snapshot, the version of the created file system is the same as the version of the source file system of the snapshot. For example, if the source file system of the snapshot is of version 1 and you want to create a file system of version 2, you can first create File System A from the snapshot, and then create File System B that meets the configurations of version 2. After you copy the data from File System A to File System B, migrate your business to File System B.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -209,12 +221,13 @@ public class CreateFileSystemRequest extends TeaModel {
     public String snapshotId;
 
     /**
-     * <p>The storage type. Valid values:</p>
+     * <p>The storage type.</p>
      * <ul>
-     * <li>If FileSystemType is set to standard: Performance (performance type), Capacity (capacity type), Premium (premium type), and Agentic (AgenticFS).</li>
-     * <li>If FileSystemType is set to extreme: standard (standard type) and advance (advanced type).</li>
-     * <li>If FileSystemType is set to cpfs: advance_100 (100 MB/s/TiB baseline), advance_200 (200 MB/s/TiB baseline), and economic (economy type).</li>
-     * <li>If FileSystemType is set to cpfsse: advance_100 (100 MB/s/TiB baseline).</li>
+     * <li>When FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and Agentic (AgenticFS).</li>
+     * <li>When FileSystemType is set to extreme, valid values are standard (Standard) and advance (Advanced).</li>
+     * <li>When FileSystemType is set to cpfs, valid values are advance_100 (100 MB/s/TiB baseline), advance_200 (200 MB/s/TiB baseline), and economic (Economy).</li>
+     * <li>When FileSystemType is set to cpfsse, the valid value is advance_100 (100 MB/s/TiB baseline).</li>
+     * <li>When FileSystemType is set to bmcpfs, valid values are bm_advance_100 (100 MB/s/TiB baseline), bm_advance_400 (400 MB/s/TiB baseline), bm_advance_400_large (400 MB/s/TiB large capacity), bm_advance_new (compute-optimized small capacity), bm_advance_new_large (compute-optimized large capacity), cpfslight_100 (Lite), bm_p100_stepsize_300 (P100_300TiB step size), bm_p400_stepsize_1 (P400_1TiB step size), and bm_p400_stepsize_300 (P400_300TiB step size).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -225,7 +238,8 @@ public class CreateFileSystemRequest extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The tags. The array length is 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.</p>
+     * <p>The tags.
+     * Array length: 1 to 20. If the array contains multiple tag objects, the tag keys cannot be duplicate.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateFileSystemRequestTag> tag;
@@ -257,11 +271,14 @@ public class CreateFileSystemRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The zone ID. A zone is a physical area with independent power grids and networks within a region. When FileSystemType is set to standard, this parameter is optional. By default, an active zone that meets the conditional requirements is randomly selected based on the ProtocolType and StorageType settings. When FileSystemType is set to extreme or cpfs, this parameter is required.</p>
+     * <p>The zone ID.
+     * A zone is a physical area with independent power grids and networks in a region.
+     * When FileSystemType is set to standard, this parameter is optional. By default, a conditional active zone is randomly selected based on the ProtocolType and StorageType settings.
+     * When FileSystemType is set to extreme or cpfs, this parameter is required.</p>
      * <blockquote>
      * <ul>
-     * <li>File systems and Elastic Computing Service (ECS) servers in different zones of the same region can communicate with each other.</li>
-     * <li>Deploy the file system and the ECS server in the same zone to avoid cross-zone latency.</li>
+     * <li>File systems and Elastic Compute Service (ECS) instances in different zones of the same region can communicate with each other.</li>
+     * <li>Deploy the file system and the ECS instance in the same zone to avoid cross-zone latency.</li>
      * </ul>
      * </blockquote>
      * 
@@ -446,7 +463,8 @@ public class CreateFileSystemRequest extends TeaModel {
 
     public static class CreateFileSystemRequestTag extends TeaModel {
         /**
-         * <p>The tag key. Limits:</p>
+         * <p>The tag key.
+         * Limits:</p>
          * <ul>
          * <li>The tag key cannot be empty or an empty string.</li>
          * <li>The tag key can be up to 128 characters in length.</li>
@@ -464,7 +482,8 @@ public class CreateFileSystemRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. Limits:</p>
+         * <p>The tag value.
+         * Limits:</p>
          * <ul>
          * <li>The tag value cannot be empty or an empty string.</li>
          * <li>The tag value can be up to 128 characters in length.</li>

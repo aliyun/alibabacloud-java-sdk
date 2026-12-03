@@ -14,7 +14,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of regions per page.</p>
+     * <p>The number of regions returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

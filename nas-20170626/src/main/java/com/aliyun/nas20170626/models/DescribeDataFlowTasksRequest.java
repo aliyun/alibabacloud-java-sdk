@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataFlowTasksRequest extends TeaModel {
     /**
-     * <p>The file system ID.</p>
+     * <p>The ID of the file system.</p>
      * <ul>
      * <li><p>General-purpose CPFS: must start with <code>cpfs-</code>, for example, cpfs-099394bd928c****.</p>
      * </li>
@@ -30,7 +30,7 @@ public class DescribeDataFlowTasksRequest extends TeaModel {
     public java.util.List<DescribeDataFlowTasksRequestFilters> filters;
 
     /**
-     * <p>The maximum number of entries to return for a single request.</p>
+     * <p>The maximum number of results to return per query.</p>
      * <p>Valid values: 10 to 100.</p>
      * <p>Default value: 20.</p>
      * 
@@ -41,7 +41,7 @@ public class DescribeDataFlowTasksRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.</p>
+     * <p>The token used to retrieve the next page of results when the returned results are truncated.</p>
      * 
      * <strong>example:</strong>
      * <p>TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=</p>
@@ -51,15 +51,14 @@ public class DescribeDataFlowTasksRequest extends TeaModel {
 
     /**
      * <p>Specifies whether to query report information.</p>
-     * <p>Valid values:</p>
      * <ul>
      * <li>True: Queries reports. This is the default value.</li>
      * <li>False: Does not query reports.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Setting this parameter to false can accelerate the query speed.</li>
-     * <li>Only CPFS for Lingjun supports this parameter.</li>
+     * <li>Setting this parameter to false can speed up the query.</li>
+     * <li>This parameter is supported only by CPFS for Lingjun.</li>
      * </ul>
      * </blockquote>
      * 
@@ -142,9 +141,9 @@ public class DescribeDataFlowTasksRequest extends TeaModel {
         /**
          * <p>The value of the filter key. This parameter does not support wildcards.</p>
          * <ul>
-         * <li>When Key is set to DataFlowIds, Value is set to the data flow ID or a part of the data flow ID. It can be a single DataFlowId or a list of DataFlowIds. You can specify up to 10 data flow IDs. Example: <code>df-194433a5be31****</code> or <code>df-194433a512a2****,df-234533a5be31****</code>.</li>
-         * <li>When Key is set to TaskIds, Value is set to the data flow task ID or a part of the data flow task ID. It can be a single task ID or a list of task IDs. You can specify up to 10 data flow task IDs. Example: <code>task-38aa8e890f45****</code> or <code>task-38aa8e890f45****,task-29ae8e890f45****</code>.</li>
-         * <li>When Key is set to TaskActions, Value is set to the task type of the data flow. Valid values: <strong>Import</strong>, <strong>Export</strong>, <strong>Evict</strong>, <strong>Inventory</strong>, <strong>StreamImport</strong>, and <strong>StreamExport</strong>. Combined queries are supported. Currently, CPFS for Lingjun only supports Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.</li>
+         * <li>When Key is set to DataFlowIds, Value is set to a data flow ID or a part of a data flow ID. You can specify one or more data flow IDs. A maximum of 10 data flow IDs can be specified. Example: <code>df-194433a5be31****</code> or <code>df-194433a512a2****,df-234533a5be31****</code>.</li>
+         * <li>When Key is set to TaskId, Value is set to a data flow task ID or a part of a data flow task ID. You can specify one or more data flow task IDs. A maximum of 10 data flow task IDs can be specified. Example: <code>task-38aa8e890f45****</code> or <code>task-38aa8e890f45****,task-29ae8e890f45****</code>.</li>
+         * <li>When Key is set to TaskActions, Value is set to the type of the data flow task. Valid values: <strong>Import</strong>, <strong>Export</strong>, <strong>Evict</strong>, <strong>Inventory</strong>, <strong>StreamImport</strong>, and <strong>StreamExport</strong>. Combined queries are supported. Currently, CPFS for Lingjun supports only Import, Export, StreamImport, and StreamExport. StreamImport and StreamExport are supported only in CPFS for Lingjun 2.6.0 and later.</li>
          * <li>When Key is set to DataTypes, Value is set to the data type of the data flow task. Valid values: MetaAndData, Metadata, and Data. Combined queries are supported.</li>
          * <li>When Key is set to Originator, Value is set to the originator of the data flow task. Valid values: User and System.</li>
          * <li>When Key is set to Status, Value is set to the status of the data flow task. Valid values: Pending, Executing, Failed, Completed, Canceling, and Canceled. Combined queries are supported.</li>

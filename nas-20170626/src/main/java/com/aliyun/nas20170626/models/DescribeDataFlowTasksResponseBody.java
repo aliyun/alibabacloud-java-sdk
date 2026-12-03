@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataFlowTasksResponseBody extends TeaModel {
     /**
-     * <p>The next token. If the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.</p>
+     * <p>The token used to retrieve the next page of results when the returned results are truncated.</p>
      * 
      * <strong>example:</strong>
      * <p>TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=</p>
@@ -14,7 +14,7 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2D69A58F-345C-4FDE-88E4-BF518948****</p>
@@ -78,6 +78,9 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
 
         @NameInMap("RemainTime")
         public Long remainTime;
+
+        @NameInMap("ScanFinished")
+        public Boolean scanFinished;
 
         public static DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats build(java.util.Map<String, ?> map) throws Exception {
             DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats self = new DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats();
@@ -146,6 +149,14 @@ public class DescribeDataFlowTasksResponseBody extends TeaModel {
         }
         public Long getRemainTime() {
             return this.remainTime;
+        }
+
+        public DescribeDataFlowTasksResponseBodyTaskInfoTaskProgressStats setScanFinished(Boolean scanFinished) {
+            this.scanFinished = scanFinished;
+            return this;
+        }
+        public Boolean getScanFinished() {
+            return this.scanFinished;
         }
 
     }
