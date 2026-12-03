@@ -44,7 +44,7 @@ public class DescribeScalingGroupDiagnoseDetailsResponseBody extends TeaModel {
         /**
          * <p>Item type for diagnostics. Possible values:</p>
          * <ul>
-         * <li>AccountArrearage: Checks if the user\&quot;s account is in arrears.</li>
+         * <li>AccountArrearage: Checks if the user&quot;s account is in arrears.</li>
          * <li>AccountNotEnoughBalance: Checks the account balance.</li>
          * <li>ElasticStrength: Checks the inventory health of instance types corresponding to the scaling group configuration.</li>
          * <li>VSwitch: Checks if the switch is available, for example, whether it has been deleted.</li>

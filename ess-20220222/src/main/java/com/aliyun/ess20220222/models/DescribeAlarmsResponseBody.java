@@ -661,7 +661,7 @@ public class DescribeAlarmsResponseBody extends TeaModel {
          * <p>The PromQL query statement for Hybrid Cloud Monitoring.</p>
          * 
          * <strong>example:</strong>
-         * <p>(avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\&quot;cn-hangzhou\&quot;,userId=\&quot;123456****\&quot;,queue=\&quot;testQueue\&quot;}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\&quot;asg-bp1****\&quot;}[900s])) by (userId) != 0)</p>
+         * <p>(avg(last_over_time(AliyunMnsnew_ActiveMessages{region=&quot;cn-hangzhou&quot;,userId=&quot;123456****&quot;,queue=&quot;testQueue&quot;}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=&quot;asg-bp1****&quot;}[900s])) by (userId) != 0)</p>
          */
         @NameInMap("PromQL")
         public String promQL;

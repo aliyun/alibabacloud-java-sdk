@@ -56,9 +56,9 @@ public class DescribeScalingGroupsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the scaling groups to query belong.</p>
+     * <p>The ID of the resource group to which the scaling groups belong.</p>
      * <blockquote>
-     * <p>If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.</p>
+     * <p>If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,8 +74,8 @@ public class DescribeScalingGroupsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The IDs of the scaling groups to query.</p>
-     * <p>Invalid scaling group IDs are ignored in the response and no error is returned.</p>
+     * <p>The IDs of the scaling groups to be queried.</p>
+     * <p>Invalid scaling group IDs are ignored and no error is returned.</p>
      */
     @NameInMap("ScalingGroupIds")
     public java.util.List<String> scalingGroupIds;
@@ -90,14 +90,14 @@ public class DescribeScalingGroupsRequest extends TeaModel {
     public String scalingGroupName;
 
     /**
-     * <p>The names of the scaling groups to query.</p>
-     * <p>Invalid scaling group names are ignored in the response and no error is returned.</p>
+     * <p>The names of the scaling groups to be queried.</p>
+     * <p>Invalid scaling group names are ignored and no error is returned.</p>
      */
     @NameInMap("ScalingGroupNames")
     public java.util.List<String> scalingGroupNames;
 
     /**
-     * <p>The tags of the scaling group.</p>
+     * <p>The tags of the scaling groups.</p>
      */
     @NameInMap("Tags")
     public java.util.List<DescribeScalingGroupsRequestTags> tags;

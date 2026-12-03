@@ -14,8 +14,8 @@ public class PutWarmPoolRequest extends TeaModel {
     public PutWarmPoolRequestCapacityOptions capacityOptions;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.</p>
-     * <p>The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</p>
+     * <p>Ensures the idempotence of the request. You can generate the parameter value on your client to ensure that the value is unique across different requests.</p>
+     * <p>The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -33,7 +33,7 @@ public class PutWarmPoolRequest extends TeaModel {
      * <p>The state of instances in the warm pool. Valid values:</p>
      * <ul>
      * <li>Running: The instances are in the running state. This state allows faster scale-out, but you are charged for the full cost of the instances.</li>
-     * <li>Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.</li>
+     * <li>Stopped: The instances are in the stopped state (economical mode). You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots. However, instance startup may fail during scale-out due to insufficient inventory.</li>
      * </ul>
      * <p>Default value: Stopped.</p>
      * 
@@ -118,7 +118,7 @@ public class PutWarmPoolRequest extends TeaModel {
 
     public static class PutWarmPoolRequestCapacityOptions extends TeaModel {
         /**
-         * <p>The expected number of instances to be warmed. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. Instances that exceed the current number of instances in the scaling group are scaled out into the warm pool in advance. When traffic peaks occur, instances can be quickly added from the warm pool, avoiding the wait time caused by creating instances on demand.</p>
+         * <p>The expected number of instances covered by the warm pool. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value. The portion that exceeds the current number of instances in the scaling group is scaled out into the warm pool in advance. This allows quick scale-out from the warm pool when traffic peaks arrive, avoiding the wait time caused by creating instances on the fly.</p>
          * <p>Default value: the maximum number of instances in the scaling group, which is specified by <code>MaxSize</code>.</p>
          * <blockquote>
          * <p>The value of <code>DesiredGroupPreparedCapacity</code> must be less than or equal to the maximum number of instances in the scaling group, which is specified by <code>MaxSize</code>.</p>
@@ -131,7 +131,7 @@ public class PutWarmPoolRequest extends TeaModel {
         public Integer desiredGroupPreparedCapacity;
 
         /**
-         * <p>The minimum number of instances in the warm pool. The system always keeps at least this number of warmed instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.</p>
+         * <p>The minimum number of instances in the warm pool. The system always keeps at least this number of prepared instances in the warm pool to ensure that instances can be quickly added from the warm pool during scale-out.</p>
          * <p>Default value: 0.</p>
          * <blockquote>
          * <p>The value of <code>MinCapacity</code> must be less than or equal to the value of <code>DesiredGroupPreparedCapacity</code>.</p>

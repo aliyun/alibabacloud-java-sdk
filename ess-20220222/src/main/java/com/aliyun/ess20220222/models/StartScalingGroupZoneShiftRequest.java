@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartScalingGroupZoneShiftRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see Ensure idempotence.</p>
+     * <p>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -14,7 +14,7 @@ public class StartScalingGroupZoneShiftRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The expiration time of the zone transfer. After the time expires, the system automatically ends the transfer and restores the related zones. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. The value must be later than the current time and cannot be more than 3 days after the current time.</p>
+     * <p>The expiration time of the zone migration. When the time expires, the system automatically ends the migration and restores the related zones. Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time must be in UTC. The value must be later than the current time and cannot be more than 3 days after the current time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class StartScalingGroupZoneShiftRequest extends TeaModel {
     public java.util.List<String> impairedZoneIds;
 
     /**
-     * <p>The region ID of the scaling group.</p>
+     * <p>The ID of the region to which the scaling group belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

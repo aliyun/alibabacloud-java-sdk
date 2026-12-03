@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWarmPoolInstancesResponseBody extends TeaModel {
     /**
-     * <p>The token for the next query. An empty NextToken value indicates that no more results are available.</p>
+     * <p>The token for the next query. An empty NextToken indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAcSz4VTb1Nq****</p>
@@ -76,7 +76,7 @@ public class DescribeWarmPoolInstancesResponseBody extends TeaModel {
 
     public static class DescribeWarmPoolInstancesResponseBodyWarmPoolInstances extends TeaModel {
         /**
-         * <p>The time when the ECS instance was added to the warm pool, accurate to the second. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
+         * <p>The time when the ECS instance was added to the warm pool, accurate to seconds. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-05-18T03:11:39Z</p>
@@ -114,17 +114,17 @@ public class DescribeWarmPoolInstancesResponseBody extends TeaModel {
         /**
          * <p>The lifecycle state of the ECS instance in the warm pool. Valid values:</p>
          * <ul>
-         * <li><p>Pending: The ECS instance is being added to the warm pool.</p>
+         * <li><p>Pending: Joining. The ECS instance is being added to the warm pool.</p>
          * </li>
-         * <li><p>Pending:Wait: The addition of the ECS instance is suspended. If a lifecycle hook that applies to scale-out activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is added to the warm pool and waits for the lifecycle hook to time out.</p>
+         * <li><p>Pending:Wait: Joining suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when added to the warm pool and waits for the hook timeout period to end.</p>
          * </li>
-         * <li><p>Removing: The ECS instance is being removed from the warm pool.</p>
+         * <li><p>Removing: Removing. The ECS instance is being removed from the warm pool during a scale-in.</p>
          * </li>
-         * <li><p>Removing:Wait: The removal of the ECS instance is suspended. If a lifecycle hook that applies to scale-in activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is removed from the warm pool and waits for the lifecycle hook to time out.</p>
+         * <li><p>Removing:Wait: Removing suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when removed from the warm pool and waits for the hook timeout period to end.</p>
          * </li>
-         * <li><p>Running: The ECS instance is successfully added to the warm pool and is in the running state.</p>
+         * <li><p>Running: Running. The ECS instance is successfully added to the warm pool and is in the running state.</p>
          * </li>
-         * <li><p>Stopped: The ECS instance is successfully added to the warm pool and is in the economical mode.</p>
+         * <li><p>Stopped: Economical mode. The ECS instance is successfully added to the warm pool and is in the stopped state.</p>
          * </li>
          * </ul>
          * 
@@ -171,7 +171,7 @@ public class DescribeWarmPoolInstancesResponseBody extends TeaModel {
         public String scalingGroupId;
 
         /**
-         * <p>The instance identity in the scaling group, which corresponds one-to-one with the ID of the ECS instance.</p>
+         * <p>The instance identity in the scaling group, which has a one-to-one correspondence with the ECS instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>asi-j6cj1gcte640ekhb****</p>
