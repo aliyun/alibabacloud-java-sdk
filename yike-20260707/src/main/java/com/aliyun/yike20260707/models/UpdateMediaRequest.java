@@ -10,6 +10,10 @@ public class UpdateMediaRequest extends TeaModel {
     @NameInMap("AppendTags")
     public Boolean appendTags;
 
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
+     */
     @NameInMap("BizConfig")
     public String bizConfig;
 

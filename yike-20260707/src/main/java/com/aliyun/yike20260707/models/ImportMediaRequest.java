@@ -4,6 +4,10 @@ package com.aliyun.yike20260707.models;
 import com.aliyun.tea.*;
 
 public class ImportMediaRequest extends TeaModel {
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
+     */
     @NameInMap("BizConfig")
     public String bizConfig;
 
@@ -110,7 +114,7 @@ public class ImportMediaRequest extends TeaModel {
      * <p>The configuration for registering the media asset.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;SearchLibName\&quot;:\&quot;AiSaasLib_34140718_MA\&quot;}</p>
+     * <p>{&quot;SearchLibName&quot;:&quot;AiSaasLib_34140718_MA&quot;}</p>
      */
     @NameInMap("RegisterConfig")
     public String registerConfig;

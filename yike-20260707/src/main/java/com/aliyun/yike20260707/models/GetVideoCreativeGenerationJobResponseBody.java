@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     /**
-     * <p>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot; format.</p>
+     * <p>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-02-06T18:53:34.001+08:00</p>

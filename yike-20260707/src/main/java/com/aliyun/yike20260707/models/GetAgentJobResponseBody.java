@@ -54,7 +54,7 @@ public class GetAgentJobResponseBody extends TeaModel {
          * <p>The output JSON string of the job. The returned structure varies by job and is defined by the service provider.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;OssUri\&quot;:\&quot;oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\&quot;}</p>
+         * <p>{&quot;OssUri&quot;:&quot;oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/&quot;}</p>
          */
         @NameInMap("Output")
         public String output;

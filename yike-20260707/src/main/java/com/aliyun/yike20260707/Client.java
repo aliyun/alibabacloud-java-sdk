@@ -494,6 +494,90 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</p>
+     * 
+     * @param request CreateStoryboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateStoryboardResponse
+     */
+    public CreateStoryboardResponse createStoryboardWithOptions(CreateStoryboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aspectRatio)) {
+            query.put("AspectRatio", request.aspectRatio);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customParams)) {
+            query.put("CustomParams", request.customParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            query.put("Language", request.language);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resolution)) {
+            query.put("Resolution", request.resolution);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scriptType)) {
+            query.put("ScriptType", request.scriptType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scriptUrl)) {
+            query.put("ScriptUrl", request.scriptUrl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardType)) {
+            query.put("StoryboardType", request.storyboardType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.style)) {
+            query.put("Style", request.style);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
+            query.put("UserData", request.userData);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.videoModel)) {
+            query.put("VideoModel", request.videoModel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateStoryboard"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateStoryboardResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</p>
+     * 
+     * @param request CreateStoryboardRequest
+     * @return CreateStoryboardResponse
+     */
+    public CreateStoryboardResponse createStoryboard(CreateStoryboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createStoryboardWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
@@ -935,7 +1019,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves an intelligent workflow task.</p>
+     * <p>Retrieves an AI workflow task.</p>
      * 
      * @param request GetAIAppJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -971,7 +1055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves an intelligent workflow task.</p>
+     * <p>Retrieves an AI workflow task.</p>
      * 
      * @param request GetAIAppJobRequest
      * @return GetAIAppJobResponse
@@ -1333,13 +1417,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a creative script generation task.</p>
+     * <p>Queries the status of storyboard generation tasks.</p>
      * 
-     * @param request GetRemakeScriptJobRequest
+     * @param request GetStoryboardTaskStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
-     * @return GetRemakeScriptJobResponse
+     * @return GetStoryboardTaskStatusResponse
      */
-    public GetRemakeScriptJobResponse getRemakeScriptJobWithOptions(GetRemakeScriptJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetStoryboardTaskStatusResponse getStoryboardTaskStatusWithOptions(GetStoryboardTaskStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
@@ -1350,7 +1434,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetRemakeScriptJob"),
+            new TeaPair("action", "GetStoryboardTaskStatus"),
             new TeaPair("version", "2026-07-07"),
             new TeaPair("protocol", "HTTPS"),
             new TeaPair("pathname", "/"),
@@ -1360,19 +1444,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("reqBodyType", "formData"),
             new TeaPair("bodyType", "json")
         ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetRemakeScriptJobResponse());
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetStoryboardTaskStatusResponse());
     }
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a creative script generation task.</p>
+     * <p>Queries the status of storyboard generation tasks.</p>
      * 
-     * @param request GetRemakeScriptJobRequest
-     * @return GetRemakeScriptJobResponse
+     * @param request GetStoryboardTaskStatusRequest
+     * @return GetStoryboardTaskStatusResponse
      */
-    public GetRemakeScriptJobResponse getRemakeScriptJob(GetRemakeScriptJobRequest request) throws Exception {
+    public GetStoryboardTaskStatusResponse getStoryboardTaskStatus(GetStoryboardTaskStatusRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.getRemakeScriptJobWithOptions(request, runtime);
+        return this.getStoryboardTaskStatusWithOptions(request, runtime);
     }
 
     /**
@@ -1571,16 +1655,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a content understanding and creative script generation task.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
-     * @param request GetVideoRemakeJobRequest
+     * @param request GetVideoRemakeRenderJobRequest
      * @param runtime runtime options for this request RuntimeOptions
-     * @return GetVideoRemakeJobResponse
+     * @return GetVideoRemakeRenderJobResponse
      */
-    public GetVideoRemakeJobResponse getVideoRemakeJobWithOptions(GetVideoRemakeJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetVideoRemakeRenderJobResponse getVideoRemakeRenderJobWithOptions(GetVideoRemakeRenderJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
@@ -1591,7 +1675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetVideoRemakeJob"),
+            new TeaPair("action", "GetVideoRemakeRenderJob"),
             new TeaPair("version", "2026-07-07"),
             new TeaPair("protocol", "HTTPS"),
             new TeaPair("pathname", "/"),
@@ -1601,66 +1685,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("reqBodyType", "formData"),
             new TeaPair("bodyType", "json")
         ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetVideoRemakeJobResponse());
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetVideoRemakeRenderJobResponse());
     }
 
     /**
      * <b>description</b> :
-     * <p>Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a content understanding and creative script generation task.</p>
+     * <p>Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.</p>
      * 
-     * @param request GetVideoRemakeJobRequest
-     * @return GetVideoRemakeJobResponse
+     * @param request GetVideoRemakeRenderJobRequest
+     * @return GetVideoRemakeRenderJobResponse
      */
-    public GetVideoRemakeJobResponse getVideoRemakeJob(GetVideoRemakeJobRequest request) throws Exception {
+    public GetVideoRemakeRenderJobResponse getVideoRemakeRenderJob(GetVideoRemakeRenderJobRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.getVideoRemakeJobWithOptions(request, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Submits a video rendering and compositing job.</p>
-     * 
-     * @param request GetVideoRenderJobRequest
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetVideoRenderJobResponse
-     */
-    public GetVideoRenderJobResponse getVideoRenderJobWithOptions(GetVideoRenderJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
-            query.put("JobId", request.jobId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetVideoRenderJob"),
-            new TeaPair("version", "2026-07-07"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "RPC"),
-            new TeaPair("reqBodyType", "formData"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetVideoRenderJobResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Submits a video rendering and compositing job.</p>
-     * 
-     * @param request GetVideoRenderJobRequest
-     * @return GetVideoRenderJobResponse
-     */
-    public GetVideoRenderJobResponse getVideoRenderJob(GetVideoRenderJobRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.getVideoRenderJobWithOptions(request, runtime);
+        return this.getVideoRemakeRenderJobWithOptions(request, runtime);
     }
 
     /**
@@ -2338,7 +2378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an intelligent workflow.</p>
+     * <p>Starts an AI application task.</p>
      * 
      * @param request SubmitAIAppJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2349,6 +2389,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
             query.put("AppId", request.appId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.appVersion)) {
+            query.put("AppVersion", request.appVersion);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
@@ -2384,7 +2428,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an intelligent workflow.</p>
+     * <p>Starts an AI application task.</p>
      * 
      * @param request SubmitAIAppJobRequest
      * @return SubmitAIAppJobResponse
@@ -2603,36 +2647,61 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Submits a creative script generation task.</p>
+     * <p>Submits a storyboard shot script generation task.</p>
      * 
-     * @param request SubmitRemakeScriptJobRequest
+     * @param request SubmitStoryboardScriptGenerateRequest
      * @param runtime runtime options for this request RuntimeOptions
-     * @return SubmitRemakeScriptJobResponse
+     * @return SubmitStoryboardScriptGenerateResponse
      */
-    public SubmitRemakeScriptJobResponse submitRemakeScriptJobWithOptions(SubmitRemakeScriptJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerateWithOptions(SubmitStoryboardScriptGenerateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.remakeParams)) {
-            query.put("RemakeParams", request.remakeParams);
+        if (!com.aliyun.teautil.Common.isUnset(request.avatarPortrait)) {
+            query.put("AvatarPortrait", request.avatarPortrait);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.remakeType)) {
-            query.put("RemakeType", request.remakeType);
+        if (!com.aliyun.teautil.Common.isUnset(request.durationTargetSeconds)) {
+            query.put("DurationTargetSeconds", request.durationTargetSeconds);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
-            query.put("UserData", request.userData);
+        if (!com.aliyun.teautil.Common.isUnset(request.enableAvatar)) {
+            query.put("EnableAvatar", request.enableAvatar);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.overwriteShots)) {
+            query.put("OverwriteShots", request.overwriteShots);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scriptParams)) {
+            query.put("ScriptParams", request.scriptParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scriptType)) {
+            query.put("ScriptType", request.scriptType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.textContent)) {
+            query.put("TextContent", request.textContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.textType)) {
+            query.put("TextType", request.textType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userMaterials)) {
+            query.put("UserMaterials", request.userMaterials);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "SubmitRemakeScriptJob"),
+            new TeaPair("action", "SubmitStoryboardScriptGenerate"),
             new TeaPair("version", "2026-07-07"),
             new TeaPair("protocol", "HTTPS"),
             new TeaPair("pathname", "/"),
@@ -2642,22 +2711,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("reqBodyType", "formData"),
             new TeaPair("bodyType", "json")
         ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitRemakeScriptJobResponse());
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitStoryboardScriptGenerateResponse());
     }
 
     /**
-     * <b>description</b> :
-     * <p>This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Submits a creative script generation task.</p>
+     * <p>Submits a storyboard shot script generation task.</p>
      * 
-     * @param request SubmitRemakeScriptJobRequest
-     * @return SubmitRemakeScriptJobResponse
+     * @param request SubmitStoryboardScriptGenerateRequest
+     * @return SubmitStoryboardScriptGenerateResponse
      */
-    public SubmitRemakeScriptJobResponse submitRemakeScriptJob(SubmitRemakeScriptJobRequest request) throws Exception {
+    public SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.submitRemakeScriptJobWithOptions(request, runtime);
+        return this.submitStoryboardScriptGenerateWithOptions(request, runtime);
     }
 
     /**
@@ -2956,16 +3022,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a content understanding and creative script generation task.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
      * 
-     * @param request SubmitVideoRemakeJobRequest
+     * @param request SubmitVideoRemakeRenderJobRequest
      * @param runtime runtime options for this request RuntimeOptions
-     * @return SubmitVideoRemakeJobResponse
+     * @return SubmitVideoRemakeRenderJobResponse
      */
-    public SubmitVideoRemakeJobResponse submitVideoRemakeJobWithOptions(SubmitVideoRemakeJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public SubmitVideoRemakeRenderJobResponse submitVideoRemakeRenderJobWithOptions(SubmitVideoRemakeRenderJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.input)) {
@@ -2976,59 +3042,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RemakeParams", request.remakeParams);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
-            query.put("UserData", request.userData);
+        if (!com.aliyun.teautil.Common.isUnset(request.remakeType)) {
+            query.put("RemakeType", request.remakeType);
         }
 
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "SubmitVideoRemakeJob"),
-            new TeaPair("version", "2026-07-07"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "RPC"),
-            new TeaPair("reqBodyType", "formData"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitVideoRemakeJobResponse());
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Submits a content understanding and creative script generation task.</p>
-     * 
-     * @param request SubmitVideoRemakeJobRequest
-     * @return SubmitVideoRemakeJobResponse
-     */
-    public SubmitVideoRemakeJobResponse submitVideoRemakeJob(SubmitVideoRemakeJobRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.submitVideoRemakeJobWithOptions(request, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Submits a video rendering and compositing task.</p>
-     * 
-     * @param request SubmitVideoRenderJobRequest
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return SubmitVideoRenderJobResponse
-     */
-    public SubmitVideoRenderJobResponse submitVideoRenderJobWithOptions(SubmitVideoRenderJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.script)) {
-            query.put("Script", request.script);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.settings)) {
-            query.put("Settings", request.settings);
+        if (!com.aliyun.teautil.Common.isUnset(request.renderParams)) {
+            query.put("RenderParams", request.renderParams);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
@@ -3039,7 +3058,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "SubmitVideoRenderJob"),
+            new TeaPair("action", "SubmitVideoRemakeRenderJob"),
             new TeaPair("version", "2026-07-07"),
             new TeaPair("protocol", "HTTPS"),
             new TeaPair("pathname", "/"),
@@ -3049,27 +3068,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("reqBodyType", "formData"),
             new TeaPair("bodyType", "json")
         ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitVideoRenderJobResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Submits a video rendering and compositing task.</p>
-     * 
-     * @param request SubmitVideoRenderJobRequest
-     * @return SubmitVideoRenderJobResponse
-     */
-    public SubmitVideoRenderJobResponse submitVideoRenderJob(SubmitVideoRenderJobRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.submitVideoRenderJobWithOptions(request, runtime);
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitVideoRemakeRenderJobResponse());
     }
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</p>
+     * <p>Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.</p>
+     * 
+     * @param request SubmitVideoRemakeRenderJobRequest
+     * @return SubmitVideoRemakeRenderJobResponse
+     */
+    public SubmitVideoRemakeRenderJobResponse submitVideoRemakeRenderJob(SubmitVideoRemakeRenderJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitVideoRemakeRenderJobWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</p>
      * 
      * @param request SubmitVideoTranslationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3129,10 +3151,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.</p>
+     * <p>Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.</p>
+     * <p>Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.</p>
      * 
      * @param request SubmitVideoTranslationJobRequest
      * @return SubmitVideoTranslationJobResponse

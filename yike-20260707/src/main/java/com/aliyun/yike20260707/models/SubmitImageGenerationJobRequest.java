@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class SubmitImageGenerationJobRequest extends TeaModel {
     /**
      * <p>The aspect ratio. Valid values: 16:9 (default), 9:16, 4:3, 3:4, 1:1, and 21:9.</p>
-     * <ul>
-     * <li>The qwen-image-3.0 model also supports the following values: 4:5, 5:4, 2:3, and 3:2.</li>
-     * </ul>
      * 
      * <strong>example:</strong>
      * <p>4:3</p>
@@ -17,7 +14,7 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String aspectRatio;
 
     /**
-     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once. This prevents duplicate operations caused by multiple retries.</p>
+     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string. It ensures that the request is completed no more than once, preventing duplicate operations caused by multiple retries.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>3e761e9d11edba640c42a1b7</strong></strong></p>
@@ -26,11 +23,11 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task input. Required. A JSON string that contains the following fields:</p>
+     * <p>The task input. This parameter is required and must be a JSON string that contains the following fields:</p>
      * <ul>
-     * <li>Prompt: the prompt. String. Required.</li>
-     * <li>Medias: the list of media files. Required when the task type is <code>image_to_image</code>. Up to 9 files.<blockquote>
-     * <p>The Media structure contains the following fields: Type, the media type. String. Valid value: image. URL, the download URL of the media file. String. MediaId, the media asset ID. String.</p>
+     * <li>Prompt: the prompt. Data type: String. Required.</li>
+     * <li>Medias: the list of media files. Required when the task type is <code>image_to_image</code>. You can specify up to 9 media files.<blockquote>
+     * <p>The Media structure contains the following fields: Type, the media type. Data type: String. Valid value: image. URL, the download URL of the media file. Data type: String. MediaId, the media asset ID. Data type: String.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -42,10 +39,10 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String input;
 
     /**
-     * <p>The task feature parameters. A JSON string that contains the following fields:</p>
+     * <p>The feature parameters of the task. Must be a JSON string that contains the following fields:</p>
      * <ul>
-     * <li>PromptExtend: specifies whether to optimize the prompt. Boolean. Valid values: <code>true</code> and <code>false</code>.</li>
-     * <li>PromptExtendMode: the prompt optimization mode. Valid values: <code>direct</code> (default) and <code>agent</code> (supported only for text-to-image). Only the qwen-image-3.0 model supports this parameter.</li>
+     * <li>PromptExtend: specifies whether to optimize the prompt. Data type: Boolean. Valid values: <code>true</code> and <code>false</code>.</li>
+     * <li>PromptExtendMode: the prompt optimization mode. Valid values: <code>direct</code> (default) and <code>agent</code> (supported for text-to-image).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +52,7 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String jobParameters;
 
     /**
-     * <p>The type of the generation task. Required. Valid values:</p>
+     * <p>The type of the generation task. This parameter is required. Valid values:</p>
      * <ul>
      * <li>text_to_image: text-to-image</li>
      * <li>image_to_image: image-to-image</li>
@@ -68,19 +65,15 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The name of the model. Required. Valid values:</p>
+     * <p>The name of the model. This parameter is required. Valid values:</p>
      * <ul>
      * <li>Wonder-Image-2.5-Pro</li>
      * <li>Wonder-Image-2.5-Fast</li>
      * <li>Wonder-Image-2</li>
-     * <li>qwen-image-3.0</li>
-     * <li>qwen-image-2.0-pro</li>
-     * <li>qwen-image-2.0</li>
-     * <li>wan2.7-image</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>wan2.7-image</p>
+     * <p>Wonder-Image-2</p>
      */
     @NameInMap("Model")
     public String model;
@@ -104,7 +97,10 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scene. Valid values: <code>general</code>.</p>
+     * <p>The scene. Valid values:</p>
+     * <ul>
+     * <li>general</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>general</p>
@@ -113,7 +109,7 @@ public class SubmitImageGenerationJobRequest extends TeaModel {
     public String scene;
 
     /**
-     * <p>The user business data in JSON format.</p>
+     * <p>The custom business data in JSON format.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;env&quot;:&quot;prd&quot;}</p>

@@ -3,9 +3,9 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class GetVideoRemakeJobRequest extends TeaModel {
+public class GetVideoRemakeRenderJobRequest extends TeaModel {
     /**
-     * <p>The task ID returned by SubmitVideoRemakeJob.</p>
+     * <p>Required. The job ID returned by SubmitVideoRemakeRenderJob.</p>
      * 
      * <strong>example:</strong>
      * <p>0123456789abcdef0123456789abcdef</p>
@@ -13,12 +13,12 @@ public class GetVideoRemakeJobRequest extends TeaModel {
     @NameInMap("JobId")
     public String jobId;
 
-    public static GetVideoRemakeJobRequest build(java.util.Map<String, ?> map) throws Exception {
-        GetVideoRemakeJobRequest self = new GetVideoRemakeJobRequest();
+    public static GetVideoRemakeRenderJobRequest build(java.util.Map<String, ?> map) throws Exception {
+        GetVideoRemakeRenderJobRequest self = new GetVideoRemakeRenderJobRequest();
         return TeaModel.build(map, self);
     }
 
-    public GetVideoRemakeJobRequest setJobId(String jobId) {
+    public GetVideoRemakeRenderJobRequest setJobId(String jobId) {
         this.jobId = jobId;
         return this;
     }

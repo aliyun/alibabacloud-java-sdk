@@ -3,7 +3,7 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class GetVideoRenderJobResponse extends TeaModel {
+public class GetVideoRemakeRenderJobResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class GetVideoRenderJobResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public GetVideoRenderJobResponseBody body;
+    public GetVideoRemakeRenderJobResponseBody body;
 
-    public static GetVideoRenderJobResponse build(java.util.Map<String, ?> map) throws Exception {
-        GetVideoRenderJobResponse self = new GetVideoRenderJobResponse();
+    public static GetVideoRemakeRenderJobResponse build(java.util.Map<String, ?> map) throws Exception {
+        GetVideoRemakeRenderJobResponse self = new GetVideoRemakeRenderJobResponse();
         return TeaModel.build(map, self);
     }
 
-    public GetVideoRenderJobResponse setHeaders(java.util.Map<String, String> headers) {
+    public GetVideoRemakeRenderJobResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class GetVideoRenderJobResponse extends TeaModel {
         return this.headers;
     }
 
-    public GetVideoRenderJobResponse setStatusCode(Integer statusCode) {
+    public GetVideoRemakeRenderJobResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class GetVideoRenderJobResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public GetVideoRenderJobResponse setBody(GetVideoRenderJobResponseBody body) {
+    public GetVideoRemakeRenderJobResponse setBody(GetVideoRemakeRenderJobResponseBody body) {
         this.body = body;
         return this;
     }
-    public GetVideoRenderJobResponseBody getBody() {
+    public GetVideoRemakeRenderJobResponseBody getBody() {
         return this.body;
     }
 

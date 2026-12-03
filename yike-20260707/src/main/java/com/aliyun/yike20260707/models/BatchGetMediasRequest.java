@@ -13,6 +13,10 @@ public class BatchGetMediasRequest extends TeaModel {
     @NameInMap("AuthTimeout")
     public Long authTimeout;
 
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;test&quot;:&quot;codex&quot;}</p>
+     */
     @NameInMap("BizConfig")
     public String bizConfig;
 

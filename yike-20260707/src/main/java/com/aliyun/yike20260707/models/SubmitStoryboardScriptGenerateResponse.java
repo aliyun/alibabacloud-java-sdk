@@ -3,7 +3,7 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class SubmitRemakeScriptJobResponse extends TeaModel {
+public class SubmitStoryboardScriptGenerateResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class SubmitRemakeScriptJobResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public SubmitRemakeScriptJobResponseBody body;
+    public SubmitStoryboardScriptGenerateResponseBody body;
 
-    public static SubmitRemakeScriptJobResponse build(java.util.Map<String, ?> map) throws Exception {
-        SubmitRemakeScriptJobResponse self = new SubmitRemakeScriptJobResponse();
+    public static SubmitStoryboardScriptGenerateResponse build(java.util.Map<String, ?> map) throws Exception {
+        SubmitStoryboardScriptGenerateResponse self = new SubmitStoryboardScriptGenerateResponse();
         return TeaModel.build(map, self);
     }
 
-    public SubmitRemakeScriptJobResponse setHeaders(java.util.Map<String, String> headers) {
+    public SubmitStoryboardScriptGenerateResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class SubmitRemakeScriptJobResponse extends TeaModel {
         return this.headers;
     }
 
-    public SubmitRemakeScriptJobResponse setStatusCode(Integer statusCode) {
+    public SubmitStoryboardScriptGenerateResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class SubmitRemakeScriptJobResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public SubmitRemakeScriptJobResponse setBody(SubmitRemakeScriptJobResponseBody body) {
+    public SubmitStoryboardScriptGenerateResponse setBody(SubmitStoryboardScriptGenerateResponseBody body) {
         this.body = body;
         return this;
     }
-    public SubmitRemakeScriptJobResponseBody getBody() {
+    public SubmitStoryboardScriptGenerateResponseBody getBody() {
         return this.body;
     }
 

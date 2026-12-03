@@ -50,7 +50,7 @@ public class CreateUploadMediaRequest extends TeaModel {
      * <p>The media asset metadata in JSON string format. This parameter is required when you create a media asset. It can contain the following fields: <strong>Title</strong> (title, defaults to FileInfo.Name if not specified), <strong>Description</strong>, <strong>CateId</strong> (category ID), <strong>Tags</strong> (comma-separated), <strong>BusinessType</strong> (falls back to general for invalid values), <strong>CoverURL</strong>, <strong>DynamicMetaData</strong> (JSON string, such as ProductionId), <strong>ReferenceId</strong> (external reference ID), and <strong>RegisterConfig</strong> (object containing SearchLibName to specify the search library). This parameter can be omitted when you overwrite an existing media asset.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;Title&quot;:&quot;demo&quot;,&quot;Description&quot;:&quot;test&quot;,&quot;Tags&quot;:&quot;test,demo&quot;,&quot;BusinessType&quot;:&quot;general&quot;,&quot;DynamicMetaData&quot;:&quot;{\&quot;ProductionId\&quot;:\&quot;pd_123456\&quot;}&quot;}</p>
+     * <p>{&quot;Title&quot;:&quot;demo&quot;,&quot;Description&quot;:&quot;test&quot;,&quot;Tags&quot;:&quot;test,demo&quot;,&quot;BusinessType&quot;:&quot;general&quot;,&quot;DynamicMetaData&quot;:&quot;{&quot;ProductionId&quot;:&quot;pd_123456&quot;}&quot;}</p>
      */
     @NameInMap("MediaMetaData")
     public String mediaMetaData;

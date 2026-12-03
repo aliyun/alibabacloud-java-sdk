@@ -15,7 +15,7 @@ public class GetAIAppJobRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>Specifies whether to return only the task results. If you set this parameter to true, the response does not include the results of each node.</p>
+     * <p>Specifies whether to return only task results. If you set this parameter to true, the response does not include the results of each node.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -3,9 +3,9 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class GetRemakeScriptJobRequest extends TeaModel {
+public class GetStoryboardTaskStatusRequest extends TeaModel {
     /**
-     * <p>The task ID returned by SubmitRemakeScriptJob.</p>
+     * <p>The job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>68ca759e798b40b4903b255*******</p>
@@ -13,12 +13,12 @@ public class GetRemakeScriptJobRequest extends TeaModel {
     @NameInMap("JobId")
     public String jobId;
 
-    public static GetRemakeScriptJobRequest build(java.util.Map<String, ?> map) throws Exception {
-        GetRemakeScriptJobRequest self = new GetRemakeScriptJobRequest();
+    public static GetStoryboardTaskStatusRequest build(java.util.Map<String, ?> map) throws Exception {
+        GetStoryboardTaskStatusRequest self = new GetStoryboardTaskStatusRequest();
         return TeaModel.build(map, self);
     }
 
-    public GetRemakeScriptJobRequest setJobId(String jobId) {
+    public GetStoryboardTaskStatusRequest setJobId(String jobId) {
         this.jobId = jobId;
         return this;
     }

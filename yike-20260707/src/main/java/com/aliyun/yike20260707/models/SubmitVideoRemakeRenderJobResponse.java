@@ -3,7 +3,7 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class SubmitVideoRenderJobResponse extends TeaModel {
+public class SubmitVideoRemakeRenderJobResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class SubmitVideoRenderJobResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public SubmitVideoRenderJobResponseBody body;
+    public SubmitVideoRemakeRenderJobResponseBody body;
 
-    public static SubmitVideoRenderJobResponse build(java.util.Map<String, ?> map) throws Exception {
-        SubmitVideoRenderJobResponse self = new SubmitVideoRenderJobResponse();
+    public static SubmitVideoRemakeRenderJobResponse build(java.util.Map<String, ?> map) throws Exception {
+        SubmitVideoRemakeRenderJobResponse self = new SubmitVideoRemakeRenderJobResponse();
         return TeaModel.build(map, self);
     }
 
-    public SubmitVideoRenderJobResponse setHeaders(java.util.Map<String, String> headers) {
+    public SubmitVideoRemakeRenderJobResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class SubmitVideoRenderJobResponse extends TeaModel {
         return this.headers;
     }
 
-    public SubmitVideoRenderJobResponse setStatusCode(Integer statusCode) {
+    public SubmitVideoRemakeRenderJobResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class SubmitVideoRenderJobResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public SubmitVideoRenderJobResponse setBody(SubmitVideoRenderJobResponseBody body) {
+    public SubmitVideoRemakeRenderJobResponse setBody(SubmitVideoRemakeRenderJobResponseBody body) {
         this.body = body;
         return this;
     }
-    public SubmitVideoRenderJobResponseBody getBody() {
+    public SubmitVideoRemakeRenderJobResponseBody getBody() {
         return this.body;
     }
 

@@ -3,7 +3,7 @@ package com.aliyun.yike20260707.models;
 
 import com.aliyun.tea.*;
 
-public class GetRemakeScriptJobResponse extends TeaModel {
+public class GetStoryboardTaskStatusResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class GetRemakeScriptJobResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public GetRemakeScriptJobResponseBody body;
+    public GetStoryboardTaskStatusResponseBody body;
 
-    public static GetRemakeScriptJobResponse build(java.util.Map<String, ?> map) throws Exception {
-        GetRemakeScriptJobResponse self = new GetRemakeScriptJobResponse();
+    public static GetStoryboardTaskStatusResponse build(java.util.Map<String, ?> map) throws Exception {
+        GetStoryboardTaskStatusResponse self = new GetStoryboardTaskStatusResponse();
         return TeaModel.build(map, self);
     }
 
-    public GetRemakeScriptJobResponse setHeaders(java.util.Map<String, String> headers) {
+    public GetStoryboardTaskStatusResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class GetRemakeScriptJobResponse extends TeaModel {
         return this.headers;
     }
 
-    public GetRemakeScriptJobResponse setStatusCode(Integer statusCode) {
+    public GetStoryboardTaskStatusResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class GetRemakeScriptJobResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public GetRemakeScriptJobResponse setBody(GetRemakeScriptJobResponseBody body) {
+    public GetStoryboardTaskStatusResponse setBody(GetStoryboardTaskStatusResponseBody body) {
         this.body = body;
         return this;
     }
-    public GetRemakeScriptJobResponseBody getBody() {
+    public GetStoryboardTaskStatusResponseBody getBody() {
         return this.body;
     }
 

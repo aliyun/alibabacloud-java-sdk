@@ -14,7 +14,16 @@ public class SubmitAIAppJobRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
+     * <p>The application version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>6414082205852633601002</p>
+     */
+    @NameInMap("AppVersion")
+    public String appVersion;
+
+    /**
+     * <p>Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>***<em><strong>20b48fb04</strong></em></p>
@@ -23,7 +32,7 @@ public class SubmitAIAppJobRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task inputs.</p>
+     * <p>The task input.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -37,7 +46,7 @@ public class SubmitAIAppJobRequest extends TeaModel {
      * <p>The custom fields.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Key\&quot;:\&quot;Value\&quot;}</p>
+     * <p>{&quot;Key&quot;:&quot;Value&quot;}</p>
      */
     @NameInMap("UserData")
     public String userData;
@@ -53,6 +62,14 @@ public class SubmitAIAppJobRequest extends TeaModel {
     }
     public String getAppId() {
         return this.appId;
+    }
+
+    public SubmitAIAppJobRequest setAppVersion(String appVersion) {
+        this.appVersion = appVersion;
+        return this;
+    }
+    public String getAppVersion() {
+        return this.appVersion;
     }
 
     public SubmitAIAppJobRequest setClientToken(String clientToken) {

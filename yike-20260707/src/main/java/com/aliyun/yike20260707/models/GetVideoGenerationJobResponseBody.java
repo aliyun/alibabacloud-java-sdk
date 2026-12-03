@@ -129,7 +129,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
          * OutputUrl: String. The media URL, including the authentication string.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Medias\&quot;:[{\&quot;MediaId\&quot;:\&quot;<em><strong><strong>470732171f1bfcaf7f6d44</strong></strong></em>\&quot;,\&quot;OutputUrl\&quot;:\&quot;<a href="https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx%5C%5C%22%7D%5D%7D">https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&amp;OSSAccessKeyId=xxx&amp;Signature=xxxx\\&quot;}]}</a></p>
+         * <p>{&quot;Medias&quot;:[{&quot;MediaId&quot;:&quot;<em><strong><strong>470732171f1bfcaf7f6d44</strong></strong></em>&quot;,&quot;OutputUrl&quot;:&quot;<a href="https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx%5C%22%7D%5D%7D">https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&amp;OSSAccessKeyId=xxx&amp;Signature=xxxx\&quot;}]}</a></p>
          */
         @NameInMap("Output")
         public String output;

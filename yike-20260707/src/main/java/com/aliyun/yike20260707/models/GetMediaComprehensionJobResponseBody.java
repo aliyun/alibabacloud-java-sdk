@@ -206,7 +206,7 @@ public class GetMediaComprehensionJobResponseBody extends TeaModel {
          * <p>The analysis result, which is a JSON string.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;source_video_url\&quot;:\&quot;<a href="http://xxx.mp4%5C%5C%22,%5C%5C%22narrative_overview%5C%5C%22:%7B******%7D%7D">http://xxx.mp4\\&quot;,\\&quot;narrative_overview\\&quot;:{******}}</a>&quot;</p>
+         * <p>&quot;{&quot;source_video_url&quot;:&quot;<a href="http://xxx.mp4%5C%22,%5C%22narrative_overview%5C%22:%7B******%7D%7D">http://xxx.mp4\&quot;,\&quot;narrative_overview\&quot;:{******}}</a>&quot;</p>
          */
         @NameInMap("Result")
         public String result;
