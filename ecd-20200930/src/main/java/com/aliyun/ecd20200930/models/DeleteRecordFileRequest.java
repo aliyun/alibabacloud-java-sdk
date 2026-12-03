@@ -5,12 +5,14 @@ import com.aliyun.tea.*;
 
 public class DeleteRecordFileRequest extends TeaModel {
     /**
+     * <p>The list of screen recording file names to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("FileNames")
     public java.util.List<String> fileNames;
 
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

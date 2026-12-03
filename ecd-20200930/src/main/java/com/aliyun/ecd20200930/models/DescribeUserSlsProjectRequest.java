@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUserSlsProjectRequest extends TeaModel {
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class DescribeUserSlsProjectRequest extends TeaModel {
     public String regionId;
 
     /**
+     * <p>The ID of the Simple Log Service (SLS) region where the project to query is located.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

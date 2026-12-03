@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class MigratePolicyGroupRequest extends TeaModel {
     /**
+     * <p>The policy ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class MigratePolicyGroupRequest extends TeaModel {
     public String policyGroupId;
 
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

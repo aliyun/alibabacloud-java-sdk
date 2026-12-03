@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteUserTagsRequest extends TeaModel {
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class DeleteUserTagsRequest extends TeaModel {
     public String regionId;
 
     /**
+     * <p>The list of user tags to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Tags")

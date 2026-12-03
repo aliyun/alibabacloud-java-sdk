@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class StartDesktopsInGroupRequest extends TeaModel {
     /**
+     * <p>The ID of the cloud computer pool.</p>
+     * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>
      */
@@ -12,6 +14,8 @@ public class StartDesktopsInGroupRequest extends TeaModel {
     public String desktopGroupId;
 
     /**
+     * <p>The region ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */

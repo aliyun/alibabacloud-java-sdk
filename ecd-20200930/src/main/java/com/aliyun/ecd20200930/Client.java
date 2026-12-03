@@ -651,7 +651,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>进行镜像fota升级</p>
+     * <p>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</p>
      * 
      * @param request ApproveFotaImageUpdateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -691,7 +691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>进行镜像fota升级</p>
+     * <p>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</p>
      * 
      * @param request ApproveFotaImageUpdateRequest
      * @return ApproveFotaImageUpdateResponse
@@ -1411,7 +1411,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a user\&quot;s instance has the specified tag.</p>
+     * <p>Checks whether user instances have the specified tags.</p>
      * 
      * @param request CheckUserTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1447,7 +1447,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a user\&quot;s instance has the specified tag.</p>
+     * <p>Checks whether user instances have the specified tags.</p>
      * 
      * @param request CheckUserTagsRequest
      * @return CheckUserTagsResponse
@@ -2356,6 +2356,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.</p>
+     * 
      * @param request CreateBlindWatermarkBucketRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateBlindWatermarkBucketResponse
@@ -2385,6 +2388,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates an Object Storage Service (OSS) bucket for the blind watermarking feature.</p>
+     * 
      * @param request CreateBlindWatermarkBucketRequest
      * @return CreateBlindWatermarkBucketResponse
      */
@@ -5327,7 +5333,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建文件传输导出sls配置</p>
+     * <p>Creates a Simple Log Service configuration for exporting file transfer logs.</p>
      * 
      * @param request CreatePostTransferLogToSlsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5371,7 +5377,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建文件传输导出sls配置</p>
+     * <p>Creates a Simple Log Service configuration for exporting file transfer logs.</p>
      * 
      * @param request CreatePostTransferLogToSlsRequest
      * @return CreatePostTransferLogToSlsResponse
@@ -5662,6 +5668,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates the service-linked role (SLR) authorization for WUYING Workspace.</p>
+     * 
      * @param request CreateServiceLinkedRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateServiceLinkedRoleResponse
@@ -5691,6 +5700,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates the service-linked role (SLR) authorization for WUYING Workspace.</p>
+     * 
      * @param request CreateServiceLinkedRoleRequest
      * @return CreateServiceLinkedRoleResponse
      */
@@ -6166,6 +6178,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateTemplateResponse createTemplate(CreateTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates user tags based on the region ID and tag list.</p>
+     * 
+     * @param request CreateUserTagsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateUserTagsResponse
+     */
+    public CreateUserTagsResponse createUserTagsWithOptions(CreateUserTagsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tags)) {
+            query.put("Tags", request.tags);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateUserTags"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateUserTagsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates user tags based on the region ID and tag list.</p>
+     * 
+     * @param request CreateUserTagsRequest
+     * @return CreateUserTagsResponse
+     */
+    public CreateUserTagsResponse createUserTags(CreateUserTagsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createUserTagsWithOptions(request, runtime);
     }
 
     /**
@@ -7492,7 +7552,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除录屏文件</p>
+     * <p>Deletes the specified screen recording files based on the region ID and a list of screen recording file names.</p>
      * 
      * @param request DeleteRecordFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7528,7 +7588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除录屏文件</p>
+     * <p>Deletes the specified screen recording files based on the region ID and a list of screen recording file names.</p>
      * 
      * @param request DeleteRecordFileRequest
      * @return DeleteRecordFileResponse
@@ -7856,7 +7916,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除用户标签</p>
+     * <p>Deletes the specified user tags based on the region ID and tag list.</p>
      * 
      * @param request DeleteUserTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7892,7 +7952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除用户标签</p>
+     * <p>Deletes the specified user tags based on the region ID and tag list.</p>
      * 
      * @param request DeleteUserTagsRequest
      * @return DeleteUserTagsResponse
@@ -10571,6 +10631,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</p>
+     * 
      * @param request DescribeEndUserApplyCoordinateRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeEndUserApplyCoordinateResponse
@@ -10600,6 +10663,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</p>
+     * 
      * @param request DescribeEndUserApplyCoordinateRequest
      * @return DescribeEndUserApplyCoordinateResponse
      */
@@ -14149,6 +14215,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</p>
+     * 
      * @param request DescribeUserSlsProjectRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeUserSlsProjectResponse
@@ -14182,6 +14251,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</p>
+     * 
      * @param request DescribeUserSlsProjectRequest
      * @return DescribeUserSlsProjectResponse
      */
@@ -15069,6 +15141,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Enables the delivery configuration for user logs in Wuying Workspace.</p>
+     * 
      * @param request EnableDeliveryUserLogRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return EnableDeliveryUserLogResponse
@@ -15098,6 +15173,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Enables the delivery configuration for user logs in Wuying Workspace.</p>
+     * 
      * @param request EnableDeliveryUserLogRequest
      * @return EnableDeliveryUserLogResponse
      */
@@ -16865,6 +16943,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.</p>
+     * 
      * @param request MigratePolicyGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return MigratePolicyGroupResponse
@@ -16898,6 +16979,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Migrates Wuying Cloud Computer policies based on the specified objects and target configurations.</p>
+     * 
      * @param request MigratePolicyGroupRequest
      * @return MigratePolicyGroupResponse
      */
@@ -22007,7 +22091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量重启桌面组桌面</p>
+     * <p>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</p>
      * 
      * @param request RebootDesktopsInGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22043,7 +22127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量重启桌面组桌面</p>
+     * <p>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</p>
      * 
      * @param request RebootDesktopsInGroupRequest
      * @return RebootDesktopsInGroupResponse
@@ -23709,7 +23793,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量开启桌面组桌面</p>
+     * <p>Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</p>
      * 
      * @param request StartDesktopsInGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23745,7 +23829,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量开启桌面组桌面</p>
+     * <p>Starts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</p>
      * 
      * @param request StartDesktopsInGroupRequest
      * @return StartDesktopsInGroupResponse
@@ -23827,7 +23911,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量关闭桌面组桌面</p>
+     * <p>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</p>
      * 
      * @param request StopDesktopsInGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23863,7 +23947,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量关闭桌面组桌面</p>
+     * <p>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</p>
      * 
      * @param request StopDesktopsInGroupRequest
      * @return StopDesktopsInGroupResponse
@@ -23932,6 +24016,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</p>
+     * 
      * @param request StopPostUserAuditLogRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return StopPostUserAuditLogResponse
@@ -23961,6 +24048,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</p>
+     * 
      * @param request StopPostUserAuditLogRequest
      * @return StopPostUserAuditLogResponse
      */
@@ -24375,7 +24465,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>设置驱动可用状态</p>
+     * <p>Sets the enabling status of peripheral drivers for a specified driver ownership type.</p>
      * 
      * @param request UpdatePeripheralDriverSwitchStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24411,7 +24501,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>设置驱动可用状态</p>
+     * <p>Sets the enabling status of peripheral drivers for a specified driver ownership type.</p>
      * 
      * @param request UpdatePeripheralDriverSwitchStatusRequest
      * @return UpdatePeripheralDriverSwitchStatusResponse

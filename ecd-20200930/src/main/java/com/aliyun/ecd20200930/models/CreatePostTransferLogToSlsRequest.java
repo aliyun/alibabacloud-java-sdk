@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreatePostTransferLogToSlsRequest extends TeaModel {
     /**
+     * <p>The name of the existing Simple Log Service project referenced in the configuration.</p>
+     * 
      * <strong>example:</strong>
      * <p>ali-test-project</p>
      */
@@ -12,6 +14,8 @@ public class CreatePostTransferLogToSlsRequest extends TeaModel {
     public String existedProjectName;
 
     /**
+     * <p>The name of the Simple Log Service project specified in the file transfer log delivery configuration.</p>
+     * 
      * <strong>example:</strong>
      * <p>ali-test-project</p>
      */
@@ -19,6 +23,8 @@ public class CreatePostTransferLogToSlsRequest extends TeaModel {
     public String projectName;
 
     /**
+     * <p>The region ID of the Simple Log Service project that receives file transfer logs.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
@@ -26,6 +32,8 @@ public class CreatePostTransferLogToSlsRequest extends TeaModel {
     public String slsRegionId;
 
     /**
+     * <p>The retention period of file transfer logs in Simple Log Service, in days.</p>
+     * 
      * <strong>example:</strong>
      * <p>30</p>
      */
