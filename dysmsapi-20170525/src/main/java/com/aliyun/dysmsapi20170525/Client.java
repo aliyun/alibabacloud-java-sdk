@@ -5741,28 +5741,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Supports sending 5G message templates such as plain text and rich media cards.</li>
      * <li>The first downstream message does not need to be associated with an upstream message ID.</li>
-     * <li>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</li>
+     * <li>If the terminal does not support 5G messages, the message automatically falls back to a text message.</li>
      * <li>The sending result is pushed through a receipt message, which carries the BizId and OutId.</li>
      * </ul>
      * <h3>Supported scope</h3>
      * <ul>
      * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
-     * <li>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<ul>
-     * <li>iPhone 11 and later with iOS 18.1 or later.</li>
+     * <li>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<ul>
+     * <li>iPhone 11 or later with iOS 18.1 or later.</li>
      * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
-     * <li>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</li>
+     * <li>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</li>
      * <li>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</li>
-     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</li>
-     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</li>
-     * <li>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</li>
+     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</li>
+     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</li>
+     * <li>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</li>
      * </ul>
      * </li>
-     * <li>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</li>
+     * <li>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</li>
-     * <li>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</li>
+     * <li>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
+     * <li>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5775,6 +5775,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SendRCSResponse sendRCSWithOptions(SendRCSRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fallbackStrategy)) {
+            query.put("FallbackStrategy", request.fallbackStrategy);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.outId)) {
             query.put("OutId", request.outId);
         }
@@ -5823,28 +5827,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Supports sending 5G message templates such as plain text and rich media cards.</li>
      * <li>The first downstream message does not need to be associated with an upstream message ID.</li>
-     * <li>If the terminal does not support 5G messages, the message automatically falls back to an SMS message.</li>
+     * <li>If the terminal does not support 5G messages, the message automatically falls back to a text message.</li>
      * <li>The sending result is pushed through a receipt message, which carries the BizId and OutId.</li>
      * </ul>
      * <h3>Supported scope</h3>
      * <ul>
      * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
-     * <li>Supported terminals: The terminal operating system or SMS application must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and SMS applications include:<ul>
-     * <li>iPhone 11 and later with iOS 18.1 or later.</li>
+     * <li>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<ul>
+     * <li>iPhone 11 or later with iOS 18.1 or later.</li>
      * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
-     * <li>Xiaomi 2 to 15 with SMS app version 12.3.2.7.</li>
+     * <li>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</li>
      * <li>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</li>
-     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and SMS app version 6.0.0 or later.</li>
-     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and SMS app version 5.17 or later.</li>
-     * <li>Samsung with One UI 4.1 or later and SMS app version 13.2.20.13.</li>
+     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</li>
+     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</li>
+     * <li>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</li>
      * </ul>
      * </li>
-     * <li>You must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich media SMS, smart information service, and information card display based on your phone model.</li>
+     * <li>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>The queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly.</li>
-     * <li>The maximum message sending rate is 300 messages per second. If the maximum rate is exceeded, messages are queued and sent one by one.</li>
+     * <li>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
+     * <li>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</li>
      * </ul>
      * 
      * <b>summary</b> : 
