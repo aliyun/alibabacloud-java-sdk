@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEdgeContainerAppImageSecretRequest extends TeaModel {
     /**
-     * <p>Application ID, which can be obtained using the <a href="~~ListEdgeContainerApps~~">ListEdgeContainerApps</a> interface.</p>
+     * <p>The application ID. You can call the <a href="~~ListEdgeContainerApps~~">ListEdgeContainerApps</a> operation to obtain the application ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,17 +15,17 @@ public class CreateEdgeContainerAppImageSecretRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>Image repository password.</p>
+     * <p>The password for the image registry.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>password***</p>
      */
     @NameInMap("Password")
     public String password;
 
     /**
-     * <p>Image repository address.</p>
+     * <p>The image registry address.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class CreateEdgeContainerAppImageSecretRequest extends TeaModel {
     public String registry;
 
     /**
-     * <p>Image repository username.</p>
+     * <p>The username for the image registry.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

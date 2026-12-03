@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCasCertificatesResponseBody extends TeaModel {
     /**
-     * <p>The certificate list.</p>
+     * <p>The list of certificates.</p>
      */
     @NameInMap("Certificates")
     public java.util.List<ListCasCertificatesResponseBodyCertificates> certificates;
@@ -20,7 +20,7 @@ public class ListCasCertificatesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -38,7 +38,7 @@ public class ListCasCertificatesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -147,7 +147,7 @@ public class ListCasCertificatesResponseBody extends TeaModel {
         public String notAfter;
 
         /**
-         * <p>The region where the certificate resides. Supported values: <strong>cn-hangzhou</strong> and <strong>ap-southeast-1</strong>.</p>
+         * <p>The region where the certificate is located. Valid values: <strong>cn-hangzhou</strong> and <strong>ap-southeast-1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-southeast-1</p>

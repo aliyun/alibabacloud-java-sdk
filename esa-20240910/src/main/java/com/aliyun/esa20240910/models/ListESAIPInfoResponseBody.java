@@ -12,7 +12,7 @@ public class ListESAIPInfoResponseBody extends TeaModel {
 
     /**
      * <p>The request ID.</p>
-     * <p>Example D03F9502-6653-127C-8A5F-0647197\<em>\</em>\<em>\</em>\*</p>
+     * <p>Example D03F9502-6653-127C-8A5F-0647197*****</p>
      * 
      * <strong>example:</strong>
      * <p>36af3fcc-43d0-441c-86b1-428951dc8225</p>

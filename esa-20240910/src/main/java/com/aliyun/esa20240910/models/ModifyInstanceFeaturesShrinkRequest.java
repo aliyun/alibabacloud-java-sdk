@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceFeaturesShrinkRequest extends TeaModel {
     /**
-     * <p>The plan instance ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the ID.</p>
+     * <p>Instance ID of the plan instance. You can obtain instance ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyInstanceFeaturesShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The list of site feature configurations.</p>
+     * <p>The list of site features.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SiteFeatures")

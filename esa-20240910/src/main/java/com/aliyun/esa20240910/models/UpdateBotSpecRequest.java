@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateBotSpecRequest extends TeaModel {
     /**
-     * <p>The bot instance specifications.</p>
+     * <p>The specifications of the bot instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

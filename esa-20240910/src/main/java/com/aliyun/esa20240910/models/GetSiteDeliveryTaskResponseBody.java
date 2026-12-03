@@ -124,7 +124,7 @@ public class GetSiteDeliveryTaskResponseBody extends TeaModel {
      * <p>The delivery configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Region\&quot;: \&quot;cn-hangzhou\&quot;, \&quot;Endpoint\&quot;: \&quot;https://***.oss-cn-hangzhou.aliyuncs.com\&quot;, \&quot;BucketPath\&quot;: \&quot;hjy-test002/online-logs\&quot;}</p>
+     * <p>{&quot;Region&quot;: &quot;cn-hangzhou&quot;, &quot;Endpoint&quot;: &quot;https://***.oss-cn-hangzhou.aliyuncs.com&quot;, &quot;BucketPath&quot;: &quot;hjy-test002/online-logs&quot;}</p>
      */
     @NameInMap("SinkConfig")
     public Object sinkConfig;

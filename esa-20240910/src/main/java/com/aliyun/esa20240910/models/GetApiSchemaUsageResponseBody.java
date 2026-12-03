@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetApiSchemaUsageResponseBody extends TeaModel {
     /**
-     * <p>The plan\&quot;s instance ID.</p>
+     * <p>The plan&quot;s instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>esa-site-agknce3n****</p>

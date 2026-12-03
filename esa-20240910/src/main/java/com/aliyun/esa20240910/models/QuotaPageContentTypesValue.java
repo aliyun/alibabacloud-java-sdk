@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class QuotaPageContentTypesValue extends TeaModel {
     /**
-     * <p>Indicates whether the corresponding Content-Type for custom response pages is enabled.</p>
+     * <p>The switch for the corresponding custom response page Content-Type.</p>
      */
     @NameInMap("Enable")
     public Boolean enable;
 
     /**
-     * <p>The content length quota for the corresponding Content-Type in custom response pages.</p>
+     * <p>The content length quota for the corresponding custom response page Content-Type.</p>
      */
     @NameInMap("ContentLength")
     public WafQuotaInteger contentLength;

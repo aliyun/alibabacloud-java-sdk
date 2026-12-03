@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetClientCaCertificateHostnamesRequest extends TeaModel {
     /**
-     * <p>The client CA certificate ID.</p>
+     * <p>The ID of the client CA certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>babaded901474b9693acf530e0fb****</p>
@@ -14,7 +14,7 @@ public class GetClientCaCertificateHostnamesRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

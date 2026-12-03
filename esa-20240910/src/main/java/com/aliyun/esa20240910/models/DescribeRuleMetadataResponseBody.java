@@ -45,7 +45,7 @@ public class DescribeRuleMetadataResponseBody extends TeaModel {
          * <p>The human-readable content.</p>
          * 
          * <strong>example:</strong>
-         * <p>北京市</p>
+         * <p>Beijing</p>
          */
         @NameInMap("Text")
         public String text;
@@ -93,7 +93,7 @@ public class DescribeRuleMetadataResponseBody extends TeaModel {
          * <p>The human-readable content.</p>
          * 
          * <strong>example:</strong>
-         * <p>中国</p>
+         * <p>China</p>
          */
         @NameInMap("Text")
         public String text;

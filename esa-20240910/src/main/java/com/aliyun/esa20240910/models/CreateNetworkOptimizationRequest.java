@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateNetworkOptimizationRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable gRPC. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable gRPC. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enabled.</li>
+     * <li>off: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String grpc;
 
     /**
-     * <p>Specifies whether to enable HTTP/2 back-to-origin. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable HTTP/2 back-to-origin routing. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enabled.</li>
+     * <li>off: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,23 +31,23 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String http2Origin;
 
     /**
-     * <p>The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:</p>
+     * <p>The content of the rule, which uses a conditional expression to match user requests. You do not need to set this parameter when you add a global configuration. Two scenarios are supported:</p>
      * <ul>
-     * <li>Match all incoming requests: set the value to true.</li>
-     * <li>Match specified requests: set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+     * <li>Match all incoming requests: Set the value to true.</li>
+     * <li>Match specified requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;
 
     /**
-     * <p>The rule switch. This parameter is not required when you add a global configuration. Valid values:</p>
+     * <p>Specifies whether to enable the rule. You do not need to set this parameter when you add a global configuration. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enabled.</li>
+     * <li>off: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,10 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String ruleEnable;
 
     /**
-     * <p>The rule name. This parameter is not required when you add a global configuration.</p>
+     * <p>The name of the rule. You do not need to set this parameter when you add a global configuration.</p>
+     * <blockquote>
+     * <p>When you create a rule configuration, you must provide the RuleName, Rule, and RuleEnable parameters at the same time. When you create a global configuration, you do not need to provide these three parameters.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>rule_example</p>
@@ -66,7 +69,7 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The rule execution order. A smaller value indicates a higher priority.</p>
+     * <p>The execution order of the rule. A smaller value indicates a higher priority.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -75,7 +78,7 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public Integer sequence;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -85,7 +88,7 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The version number of the site configuration. For sites with configuration version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.</p>
+     * <p>The version number of the site configuration. For sites with configuration version management enabled, you can use this parameter to specify the site version for which the configuration takes effect. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -94,10 +97,10 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public Integer siteVersion;
 
     /**
-     * <p>Specifies whether to enable smart routing. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable the smart routing service. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enabled.</li>
+     * <li>off: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,7 +110,7 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String smartRouting;
 
     /**
-     * <p>The maximum upload file size, in MB. Valid values: 100 to 500.</p>
+     * <p>The maximum size of an uploaded file. Unit: MB. Valid values: 100 to 500.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -116,10 +119,10 @@ public class CreateNetworkOptimizationRequest extends TeaModel {
     public String uploadMaxFilesize;
 
     /**
-     * <p>Specifies whether to enable WebSocket. This feature is enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable WebSocket. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enabled.</li>
+     * <li>off: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

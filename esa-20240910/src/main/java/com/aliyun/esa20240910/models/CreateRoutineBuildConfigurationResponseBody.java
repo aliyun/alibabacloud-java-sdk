@@ -14,7 +14,7 @@ public class CreateRoutineBuildConfigurationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ER build configuration ID.</p>
+     * <p>The ID of the Edge Routine build configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>3472165674357056</p>

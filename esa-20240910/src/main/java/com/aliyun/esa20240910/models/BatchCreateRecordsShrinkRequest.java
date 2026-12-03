@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class BatchCreateRecordsShrinkRequest extends TeaModel {
     /**
-     * <p>The list of DNS records to create.</p>
+     * <p>The list of DNS records to be created.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RecordList")
     public String recordListShrink;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

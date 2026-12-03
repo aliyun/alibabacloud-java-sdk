@@ -5,33 +5,37 @@ import com.aliyun.tea.*;
 
 public class UpdateLoadBalancerRequest extends TeaModel {
     /**
-     * <p>Configures origin-pull behavior across address pools.</p>
+     * <p>The back-to-origin configuration across origin address pools.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;FailoverAcrossPools&quot;:false,&quot;OriginLevelRetry&quot;:false}</p>
      */
     @NameInMap("AdaptiveRouting")
     public UpdateLoadBalancerRequestAdaptiveRouting adaptiveRouting;
 
     /**
-     * <p>A list of default address pool IDs.</p>
+     * <p>The list of default address pool IDs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[3663464047454144,3663468184021312]</p>
      */
     @NameInMap("DefaultPools")
     public java.util.List<Long> defaultPools;
 
     /**
-     * <p>An optional description of the load balancer for easier identification and management.</p>
+     * <p>The detailed description of the load balancer, which facilitates management and identification.</p>
      * 
      * <strong>example:</strong>
-     * <p>Load balancer description</p>
+     * <p>Load Balancer Description</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>Specifies whether the load balancer is enabled.</p>
+     * <p>Specifies whether the load balancer is enabled. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The load balancer is enabled.</p>
-     * </li>
-     * <li><p><code>false</code>: The load balancer is disabled.</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +45,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The ID of the fallback address pool. Traffic is routed to this pool when all other address pools are unavailable.</p>
+     * <p>The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.</p>
      * 
      * <strong>example:</strong>
      * <p>96228666776****</p>
@@ -50,7 +54,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Long fallbackPool;
 
     /**
-     * <p>The ID of the load balancer. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> API operation.</p>
+     * <p>The load balancer ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancer ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,19 +64,22 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The health check monitor configuration.</p>
+     * <p>The monitor configuration, which is used for health checks.</p>
      */
     @NameInMap("Monitor")
     public UpdateLoadBalancerRequestMonitor monitor;
 
     /**
-     * <p>The configuration for weighted round-robin. This setting controls the weight of traffic distributed to different address pools.</p>
+     * <p>The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;PoolWeights&quot;:{},&quot;DefaultWeight&quot;:50}</p>
      */
     @NameInMap("RandomSteering")
     public UpdateLoadBalancerRequestRandomSteering randomSteering;
 
     /**
-     * <p>A map of primary regions to their corresponding address pools.</p>
+     * <p>The address pools corresponding to the primary regions.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -89,7 +96,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Object regionPools;
 
     /**
-     * <p>A list of rules that define behavior overrides for specific conditions.</p>
+     * <p>The list of rule configurations, which is used to define behavior overrides under specific conditions.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -98,14 +105,12 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public java.util.List<UpdateLoadBalancerRequestRules> rules;
 
     /**
-     * <p>The method for session affinity, which ensures that requests from the same client are routed to the same origin server. Valid values:</p>
+     * <p>The session persistence configuration. Valid values:</p>
      * <ul>
-     * <li><p><code>off</code>: Disables session affinity.</p>
-     * </li>
-     * <li><p><code>ip</code>: Enables session affinity based on the client IP address.</p>
-     * </li>
-     * <li><p><code>cookie</code>: Enables session affinity based on a cookie.</p>
-     * </li>
+     * <li>off: Disabled.</li>
+     * <li>ip: Session persistence based on IP address.</li>
+     * <li>cookie: Session persistence based on cookie.</li>
+     * <li>http_header: Session persistence based on HTTP header.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +120,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public String sessionAffinity;
 
     /**
-     * <p>The ID of the Site. You can obtain this ID by calling the <a href="~~ListSites~~">ListSites</a> API operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -125,7 +130,12 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The traffic steering policy, which determines how traffic is distributed among the address pools.</p>
+     * <p>The load balancing policy. Valid values:</p>
+     * <ul>
+     * <li>geo: Geographic routing policy.</li>
+     * <li>random: Weighted round-robin policy.</li>
+     * <li>order: Active/standby policy.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>order</p>
@@ -134,7 +144,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public String steeringPolicy;
 
     /**
-     * <p>A map of secondary regions to their corresponding address pools. To assign the same address pools to multiple secondary regions, combine their codes into a single, comma-separated key.</p>
+     * <p>The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</p>
@@ -143,7 +153,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
     public Object subRegionPools;
 
     /**
-     * <p>The Time to Live (TTL) for the DNS record, in seconds. The default is 30. The value must be between 10 and 600, inclusive.</p>
+     * <p>The time-to-live (TTL) value of the DNS record. Default value: 30. Valid values: 10 to 600.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -278,12 +288,10 @@ public class UpdateLoadBalancerRequest extends TeaModel {
 
     public static class UpdateLoadBalancerRequestAdaptiveRouting extends TeaModel {
         /**
-         * <p>Specifies whether to perform origin-pull across address pools.</p>
+         * <p>Specifies whether to route back-to-origin traffic across origin pools. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: Enables origin-pull across address pools.</p>
-         * </li>
-         * <li><p><code>false</code>: Disables origin-pull across address pools.</p>
-         * </li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -292,6 +300,12 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         @NameInMap("FailoverAcrossPools")
         public Boolean failoverAcrossPools;
 
+        /**
+         * <p>Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("OriginLevelRetry")
         public Boolean originLevelRetry;
 
@@ -320,7 +334,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
 
     public static class UpdateLoadBalancerRequestMonitor extends TeaModel {
         /**
-         * <p>The number of consecutive failed health checks required to declare an origin server unhealthy. For example, <code>5</code>.</p>
+         * <p>The number of consecutive failed probes required to determine a failed health check, such as 5.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -329,7 +343,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer consecutiveDown;
 
         /**
-         * <p>The number of consecutive successful health checks required to declare an origin server healthy. For example, <code>3</code>.</p>
+         * <p>The number of consecutive successful probes required to determine a successful health check, such as 3.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -338,7 +352,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer consecutiveUp;
 
         /**
-         * <p>The expected HTTP status codes that indicate a healthy response. For example, <code>200,202</code>.</p>
+         * <p>The expected status codes, such as 200 and 202, which indicate successful HTTP responses.</p>
          * 
          * <strong>example:</strong>
          * <p>200,202</p>
@@ -347,12 +361,10 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String expectedCodes;
 
         /**
-         * <p>Specifies whether the health check monitor follows HTTP redirections.</p>
+         * <p>Specifies whether to follow redirects. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: The monitor follows HTTP redirections.</p>
-         * </li>
-         * <li><p><code>false</code>: The monitor does not follow HTTP redirections.</p>
-         * </li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -362,7 +374,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Boolean followRedirects;
 
         /**
-         * <p>The HTTP request headers to send with each health check.</p>
+         * <p>The monitor request header configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -376,7 +388,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Object header;
 
         /**
-         * <p>The interval in seconds between each health check. For example, <code>60</code>.</p>
+         * <p>The monitor interval, such as 60 seconds, which specifies the check frequency.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -385,7 +397,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer interval;
 
         /**
-         * <p>The HTTP method to use for the health check. For example, <code>GET</code>.</p>
+         * <p>The monitor request method, such as GET, which is an HTTP method.</p>
          * 
          * <strong>example:</strong>
          * <p>GET</p>
@@ -394,14 +406,11 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String method;
 
         /**
-         * <p>The regions from which the health checks are performed. The default value is <code>Global</code>.</p>
+         * <p>The region where the probe nodes are located. Default value: Global. Valid values:</p>
          * <ul>
-         * <li><p><code>Global</code>: From probe locations worldwide.</p>
-         * </li>
-         * <li><p><code>ChineseMainland</code>: From probe locations within the Chinese mainland.</p>
-         * </li>
-         * <li><p><code>OutsideChineseMainland</code>: From probe locations outside the Chinese mainland.</p>
-         * </li>
+         * <li>Global: Global.</li>
+         * <li>ChineseMainland: The Chinese mainland.</li>
+         * <li>OutsideChineseMainland: Global (excluding the Chinese mainland).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -411,7 +420,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String monitoringRegion;
 
         /**
-         * <p>The path on the origin server to request for the health check. For example, <code>/healthcheck</code>.</p>
+         * <p>The monitor health check path, such as /healthcheck, which is the URI of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>/health</p>
@@ -420,7 +429,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>The port on the origin server to use for the health check.</p>
+         * <p>The origin server port.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -429,7 +438,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout for the health check, in seconds. The value must be between 1 and 10, inclusive.</p>
+         * <p>The health check timeout period, in seconds. Valid values: 1 to 10.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -438,7 +447,16 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The protocol to use for the health check, such as <code>HTTP</code>. If you set this to <code>off</code>, no health check is performed.</p>
+         * <p>The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:</p>
+         * <ul>
+         * <li>TCP</li>
+         * <li>UDP</li>
+         * <li>SMTP</li>
+         * <li>HTTPS</li>
+         * <li>HTTP</li>
+         * <li>ICMP Ping</li>
+         * <li>off</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -551,7 +569,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
 
     public static class UpdateLoadBalancerRequestRandomSteering extends TeaModel {
         /**
-         * <p>The default weight applied to all address pools that do not have a specific weight defined. The value must be an integer from 0 to 100, inclusive.</p>
+         * <p>The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -560,7 +578,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer defaultWeight;
 
         /**
-         * <p>A map of pool IDs to their corresponding weights. These weights determine the proportion of traffic routed to each backend server pool.</p>
+         * <p>The weight configuration for each backend server pool. The key is the pool ID and the value is the weight coefficient. The weight coefficient indicates the proportion of relative traffic distribution.</p>
          */
         @NameInMap("PoolWeights")
         public java.util.Map<String, Integer> poolWeights;
@@ -590,7 +608,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
 
     public static class UpdateLoadBalancerRequestRulesFixedResponse extends TeaModel {
         /**
-         * <p>The value of the <code>Content-Type</code> field in the HTTP response header.</p>
+         * <p>The Content-Type field in the HTTP header.</p>
          * 
          * <strong>example:</strong>
          * <p>application/json</p>
@@ -599,7 +617,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The value of the <code>Location</code> field in the HTTP response header. This is typically used for redirections.</p>
+         * <p>The Location field in the HTTP response.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com/index.html">http://www.example.com/index.html</a></p>
@@ -608,7 +626,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String location;
 
         /**
-         * <p>The content of the response body.</p>
+         * <p>The response body value.</p>
          * 
          * <strong>example:</strong>
          * <p>Hello World!</p>
@@ -617,7 +635,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String messageBody;
 
         /**
-         * <p>The HTTP status code of the response.</p>
+         * <p>The response status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -666,13 +684,13 @@ public class UpdateLoadBalancerRequest extends TeaModel {
 
     public static class UpdateLoadBalancerRequestRules extends TeaModel {
         /**
-         * <p>The fixed response to return when the rule\&quot;s condition is met.</p>
+         * <p>The specified content to be returned in the response after a rule is matched.</p>
          */
         @NameInMap("FixedResponse")
         public UpdateLoadBalancerRequestRulesFixedResponse fixedResponse;
 
         /**
-         * <p>The settings to override for requests that match this rule\&quot;s condition. These settings take precedence over the load balancer\&quot;s main configuration.</p>
+         * <p>The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -722,12 +740,10 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Object overrides;
 
         /**
-         * <p>The content of the rule, specified as a conditional expression to match user requests. This parameter is not required when you configure global settings. Use cases:</p>
+         * <p>The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:</p>
          * <ul>
-         * <li><p>To match all incoming requests, set the value to <code>true</code>.</p>
-         * </li>
-         * <li><p>To match specific requests, set the value to a custom expression, such as <code>(http.host eq &quot;video.example.com&quot;)</code>.</p>
-         * </li>
+         * <li>Match all incoming requests: Set the value to true.</li>
+         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -737,12 +753,10 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String rule;
 
         /**
-         * <p>Specifies whether the rule is enabled. This parameter is not required when you configure global settings. Valid values:</p>
+         * <p>The rule switch. This parameter is not required when you add a global configuration. Valid values:</p>
          * <ul>
-         * <li><p><code>on</code>: Enabled.</p>
-         * </li>
-         * <li><p><code>off</code>: Disabled.</p>
-         * </li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -752,7 +766,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The name of the rule. This parameter is not required when you configure global settings.</p>
+         * <p>The rule name. This parameter is not required when you add a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_1</p>
@@ -761,7 +775,7 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution priority of the rule. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If specified, the value must be an integer greater than 0. A larger value indicates a higher priority.</p>
+         * <p>The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -770,12 +784,10 @@ public class UpdateLoadBalancerRequest extends TeaModel {
         public Integer sequence;
 
         /**
-         * <p>Specifies whether to stop processing subsequent rules after this rule is matched.</p>
+         * <p>Specifies whether to stop executing subsequent rules. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: Stop processing subsequent rules.</p>
-         * </li>
-         * <li><p><code>false</code>: Continue processing subsequent rules. This is the default value.</p>
-         * </li>
+         * <li>true: Yes.</li>
+         * <li>false: No. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>

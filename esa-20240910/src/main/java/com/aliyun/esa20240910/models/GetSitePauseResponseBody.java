@@ -7,7 +7,7 @@ public class GetSitePauseResponseBody extends TeaModel {
     /**
      * <p>Indicates whether site acceleration is paused. Valid values:</p>
      * <ul>
-     * <li><p>true: The site\&quot;s acceleration is paused.</p>
+     * <li><p>true: The site&quot;s acceleration is paused.</p>
      * </li>
      * <li><p>false: The site is accelerating normally.</p>
      * </li>

@@ -12,6 +12,9 @@ public class PreloadCachesRequest extends TeaModel {
 
     /**
      * <p>The default header carried in a prefetch request is Accept-Encoding:gzip. If you want the prefetch request to carry other headers or implement multi-copy prefetching, use this parameter to customize the prefetch headers.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Accept-Encoding&quot;:&quot;gzip&quot;}</p>
      */
     @NameInMap("Headers")
     public java.util.Map<String, String> headers;

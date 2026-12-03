@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetClientCaCertificateHostnamesShrinkRequest extends TeaModel {
     /**
-     * <p>A list of hostnames.</p>
+     * <p>The domain names.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Hostnames")

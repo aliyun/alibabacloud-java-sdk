@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRealtimeDeliveryFieldResponseBody extends TeaModel {
     /**
-     * <p>The fields returned.</p>
+     * <p>The list of response fields.</p>
      */
     @NameInMap("FieldContent")
     public java.util.Map<String, FieldContentValue> fieldContent;

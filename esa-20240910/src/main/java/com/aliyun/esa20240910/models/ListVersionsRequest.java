@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVersionsRequest extends TeaModel {
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

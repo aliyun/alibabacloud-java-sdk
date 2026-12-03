@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetClientCaCertificateHostnamesResponseBody extends TeaModel {
     /**
-     * <p>A list of bound hostnames.</p>
+     * <p>The domain names.</p>
      */
     @NameInMap("Hostnames")
     public java.util.List<String> hostnames;
@@ -29,7 +29,7 @@ public class SetClientCaCertificateHostnamesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> API.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456****</p>

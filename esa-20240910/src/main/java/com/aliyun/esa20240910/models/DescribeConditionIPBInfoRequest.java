@@ -7,17 +7,19 @@ public class DescribeConditionIPBInfoRequest extends TeaModel {
     /**
      * <p>The configuration ID. Valid values:</p>
      * <ul>
-     * <li>condition_region_config_cn: provides a mapping list of region Chinese names and their corresponding codes.</li>
-     * <li>condition_region_config_en: provides a mapping list of region English names and their corresponding codes.</li>
-     * <li>condition_isp_config_cn: provides a mapping list of ISP Chinese names and their corresponding codes.</li>
-     * <li>condition_isp_config_en: provides a mapping list of ISP English names and their corresponding codes.</li>
-     * <li>condition_country_config_cn: provides a mapping list of country Chinese names and their corresponding codes.</li>
-     * <li>condition_country_config_en: provides a mapping list of country English names and their corresponding codes.</li>
+     * <li>condition_country_config_cn: a mapping list of Chinese country names and their corresponding codes</li>
+     * <li>condition_country_config_en: a mapping list of English country names and their corresponding codes</li>
+     * <li>esa_condition_subdivision_1_config_cn: a mapping list of Chinese region (first-level administrative division) names and their corresponding codes</li>
+     * <li>esa_condition_subdivision_1_config_en: a mapping list of English region (first-level administrative division) names and their corresponding codes</li>
+     * <li>esa_condition_isp_config_cn: a mapping list of Chinese ISP names and their corresponding codes</li>
+     * <li>esa_condition_isp_config_en: a mapping list of English ISP names and their corresponding codes</li>
+     * <li>esa_condition_lb_region_config_cn: a mapping list of Chinese load balancing region names and their corresponding codes</li>
+     * <li>esa_condition_lb_region_config_en: a mapping list of English load balancing region names and their corresponding codes</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>condition_region_config_cn</p>
+     * <p>condition_country_config_cn</p>
      */
     @NameInMap("DataId")
     public String dataId;

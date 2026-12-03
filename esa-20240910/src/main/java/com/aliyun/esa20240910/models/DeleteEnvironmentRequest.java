@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class DeleteEnvironmentRequest extends TeaModel {
     /**
-     * <p>The environment name.</p>
+     * <p>The name of the environment.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>环境1</p>
+     * <p>Environment 1</p>
      */
     @NameInMap("EnvironmentName")
     public String environmentName;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

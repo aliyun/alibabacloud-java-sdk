@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateOriginPoolShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether the origin pool is enabled.</p>
+     * <p>Specifies whether the origin pool is enabled. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: enabled</p>
-     * </li>
-     * <li><p><code>false</code>: disabled</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,13 +28,13 @@ public class CreateOriginPoolShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The list of origins to add to the origin pool. Use an array to specify multiple origins.</p>
+     * <p>The origin servers added to the origin pool. Specify multiple origin servers as an array.</p>
      */
     @NameInMap("Origins")
     public String originsShrink;
 
     /**
-     * <p>The site ID. To obtain this ID, call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

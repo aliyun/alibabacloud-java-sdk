@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteCompressionRuleResponseBody extends TeaModel {
     /**
-     * <p>Request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F61CDR30-E83C-4FDA-BF73-9A94CDD44229</p>

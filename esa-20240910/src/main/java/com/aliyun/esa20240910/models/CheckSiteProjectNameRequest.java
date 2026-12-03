@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckSiteProjectNameRequest extends TeaModel {
     /**
-     * <p>The real-time log project name.</p>
-     * <blockquote>
-     * <p>Allowed character set (hyphens only, no underscores), length range, and naming rule examples (such as \&quot;ali-dcdn-log-56\&quot;)</p>
-     * </blockquote>
+     * <p>The project name of the real-time log task. The name can contain only hyphens and cannot contain underscores. For the length range and naming rules, see examples such as &quot;ali-dcdn-log-56&quot;.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +15,7 @@ public class CheckSiteProjectNameRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The site ID. You can call <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation. You must specify this parameter when checking the project name of a real-time log task. If this parameter is not specified, the API returns an InvalidParameter(400) error.</p>
      * 
      * <strong>example:</strong>
      * <p>12312312213212</p>

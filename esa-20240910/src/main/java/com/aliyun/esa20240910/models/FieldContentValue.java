@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FieldContentValue extends TeaModel {
     /**
-     * <p>The sequence number of the fields.</p>
+     * <p>The sort order of the fields.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class FieldContentValue extends TeaModel {
     public Long sortOrder;
 
     /**
-     * <p>The fields.</p>
+     * <p>The list of fields.</p>
      */
     @NameInMap("FieldList")
     public java.util.List<FieldContentValueFieldList> fieldList;
@@ -51,7 +51,7 @@ public class FieldContentValue extends TeaModel {
         public String fieldName;
 
         /**
-         * <p>The description of the field in English.</p>
+         * <p>The English description of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>IP address of the client.</p>
@@ -60,7 +60,7 @@ public class FieldContentValue extends TeaModel {
         public String description;
 
         /**
-         * <p>The description of the field in Chinese.</p>
+         * <p>The Chinese description of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>IP</p>
@@ -69,7 +69,7 @@ public class FieldContentValue extends TeaModel {
         public String descriptionCn;
 
         /**
-         * <p>The category of the field.</p>
+         * <p>The category to which the field belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>Client</p>
@@ -87,7 +87,7 @@ public class FieldContentValue extends TeaModel {
         public String dataType;
 
         /**
-         * <p>The sequence number of the field.</p>
+         * <p>The sort order of the field in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -96,13 +96,22 @@ public class FieldContentValue extends TeaModel {
         public Long sortOrder;
 
         /**
-         * <p>Indicates whether the field is available by default.</p>
+         * <p>Specifies whether the field is provided by default.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
          */
         @NameInMap("IsDefault")
         public Boolean isDefault;
+
+        /**
+         * <p>Specifies whether the user plan supports the field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("IsSupported")
+        public Boolean isSupported;
 
         public static FieldContentValueFieldList build(java.util.Map<String, ?> map) throws Exception {
             FieldContentValueFieldList self = new FieldContentValueFieldList();
@@ -163,6 +172,14 @@ public class FieldContentValue extends TeaModel {
         }
         public Boolean getIsDefault() {
             return this.isDefault;
+        }
+
+        public FieldContentValueFieldList setIsSupported(Boolean isSupported) {
+            this.isSupported = isSupported;
+            return this;
+        }
+        public Boolean getIsSupported() {
+            return this.isSupported;
         }
 
     }

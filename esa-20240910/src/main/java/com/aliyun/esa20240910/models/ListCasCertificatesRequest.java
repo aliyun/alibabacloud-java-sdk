@@ -14,7 +14,7 @@ public class ListCasCertificatesRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The page size. Valid values: any integer from 1 to 1000.</p>
+     * <p>The number of entries per page. Valid values: an integer from 1 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListCasCertificatesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The certificate name for fuzzy match.</p>
+     * <p>The keyword used to perform a fuzzy match on certificate names.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun</p>

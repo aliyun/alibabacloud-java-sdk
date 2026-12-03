@@ -14,11 +14,17 @@ public class UpdateSiteInstanceRequest extends TeaModel {
     @NameInMap("NewInstanceId")
     public String newInstanceId;
 
+    /**
+     * <p>The UID of the Alibaba Cloud account that owns the resources of the new plan instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1700594193617909</p>
+     */
     @NameInMap("ResourceOwner")
     public Long resourceOwner;
 
     /**
-     * <p>The site ID. You can call <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> to obtain the site ID.</p>
+     * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

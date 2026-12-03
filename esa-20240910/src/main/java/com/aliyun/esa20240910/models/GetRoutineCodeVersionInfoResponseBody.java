@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRoutineCodeVersionInfoResponseBody extends TeaModel {
     /**
-     * <p>The build ID of the code.</p>
+     * <p>The ID of the code build.</p>
      * 
      * <strong>example:</strong>
      * <p>26035169</p>
@@ -38,7 +38,7 @@ public class GetRoutineCodeVersionInfoResponseBody extends TeaModel {
     public GetRoutineCodeVersionInfoResponseBodyConfOptions confOptions;
 
     /**
-     * <p>The time when the code version was created. The time follows the RFC 3339 standard in the UTC time zone.</p>
+     * <p>The creation time of the code version. The time follows the RFC 3339 standard and is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-08-04T01:54:19Z</p>
@@ -47,7 +47,7 @@ public class GetRoutineCodeVersionInfoResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The extra information of the code version. The value is in JSON string format.</p>
+     * <p>The additional information about the code version. The value is a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -56,7 +56,7 @@ public class GetRoutineCodeVersionInfoResponseBody extends TeaModel {
     public String extraInfo;
 
     /**
-     * <p>Indicates whether the code version contains Assets files.</p>
+     * <p>Indicates whether the code version contains asset files.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -65,7 +65,7 @@ public class GetRoutineCodeVersionInfoResponseBody extends TeaModel {
     public Boolean hasAssets;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0AEDAF20-4DDF-4165-8750-47FF9C1929C9</p>

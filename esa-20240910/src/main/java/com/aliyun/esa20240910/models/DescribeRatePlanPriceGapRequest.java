@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRatePlanPriceGapRequest extends TeaModel {
     /**
-     * <p>The target plan name. You can obtain this value from the <a href="~~DescribeRatePlanPrice~~">DescribeRatePlanPrice</a> operation.</p>
+     * <p>The name of the target plan. You can obtain it by calling the <a href="~~DescribeRatePlanPrice~~">DescribeRatePlanPrice</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>entranceplan</p>
@@ -14,10 +14,10 @@ public class DescribeRatePlanPriceGapRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The specification change type. Valid values:</p>
+     * <p>The type of the specification change. Valid values:</p>
      * <ul>
-     * <li>DOWNGRADE: downgrade.</li>
-     * <li>UPGRADE: upgrade.</li>
+     * <li>DOWNGRADE: Downgrade.</li>
+     * <li>UPGRADE: Upgrade.</li>
      * </ul>
      * 
      * <strong>example:</strong>

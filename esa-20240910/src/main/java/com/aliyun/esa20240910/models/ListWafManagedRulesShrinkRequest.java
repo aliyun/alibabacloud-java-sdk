@@ -14,8 +14,8 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
      * <li>local file inclusion (LFI)</li>
      * <li>remote file inclusion (RFI)</li>
      * <li>webshell</li>
-     * <li>cross-site request forgery</li>
-     * <li>Others</li>
+     * <li>Cross-site request forgery</li>
+     * <li>Other</li>
      * <li>SEMA</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -36,7 +36,7 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The WAF instance ID.</p>
+     * <p>The ID of the WAF instance.</p>
      * 
      * <strong>example:</strong>
      * <p>esa-site-awmmx25y2igw</p>
@@ -45,7 +45,7 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language type. The response is returned in the specified language. Valid values:</p>
+     * <p>The language type. The response is returned in this language. Valid values:</p>
      * <ul>
      * <li><strong>en</strong>: English.</li>
      * <li><strong>zh</strong>: Chinese.</li>
@@ -58,8 +58,8 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The managed ruleset configuration in JSON string format.</p>
-     * <p>Contains the AttackType, ProtectionLevel, Action, and ManagedRules subfields. When ProtectionLevel is set to -1 (custom mode), specify the status and action for each rule through the ManagedRules array.</p>
+     * <p>The configuration of the managed rule set, in JSON string format.</p>
+     * <p>This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. When ProtectionLevel is set to -1 (custom mode), you must specify the status and action of each rule by using the ManagedRules array.</p>
      */
     @NameInMap("ManagedRuleset")
     public String managedRulesetShrink;
@@ -84,8 +84,15 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
 
     /**
      * <p>The currently saved protection level, which represents the existing configuration state in the database.</p>
-     * <p>Valid values: -1 (custom mode), 1 (loose), 2 (medium), 3 (strict), 4 (super strict).</p>
-     * <p>Difference from ManagedRuleset.ProtectionLevel: this parameter indicates the currently effective configuration, while ManagedRuleset.ProtectionLevel indicates the target value being passed in.</p>
+     * <p>Valid values:</p>
+     * <ul>
+     * <li>-1: Custom mode.</li>
+     * <li>1: Loose.</li>
+     * <li>2: Medium.</li>
+     * <li>3: Strict.</li>
+     * <li>4: Super strict.</li>
+     * </ul>
+     * <p>Difference from ManagedRuleset.ProtectionLevel: This field represents the currently effective configuration, whereas ManagedRuleset.ProtectionLevel represents the target value passed in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -97,13 +104,16 @@ public class ListWafManagedRulesShrinkRequest extends TeaModel {
      * <p>The query conditions.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Status\&quot;:\&quot;\&quot;,\&quot;ProtectionLevels\&quot;:[2,1],\&quot;Action\&quot;:\&quot;\&quot;,\&quot;IdNameLike\&quot;:\&quot;\&quot;}</p>
+     * <p>{&quot;Status&quot;:&quot;on&quot;}</p>
      */
     @NameInMap("QueryArgs")
     public String queryArgsShrink;
 
     /**
      * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <blockquote>
+     * <p>You must specify SiteId when you call this operation. If you do not specify this parameter, the operation returns a 400 InvalidParameter error.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>1</p>

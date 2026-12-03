@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScheduledPreloadJobsResponseBody extends TeaModel {
     /**
-     * <p>The list of prefetch task information.</p>
+     * <p>The list of prefetch tasks.</p>
      */
     @NameInMap("Jobs")
     public java.util.List<ListScheduledPreloadJobsResponseBodyJobs> jobs;
@@ -20,7 +20,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records after filtering.</p>
+     * <p>The total number of filtered records.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -68,7 +68,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String aliUid;
 
         /**
-         * <p>The task creation time in ISO 8601 format (for example, 2024-01-01T00:00:00+Z).</p>
+         * <p>The time when the task was created. The time follows the ISO 8601 standard, such as 2024-01-01T00:00:00Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-01T08:53:13Z</p>
@@ -77,7 +77,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The list of domain names for prefetch.</p>
+         * <p>The list of domain names to prefetch.</p>
          * 
          * <strong>example:</strong>
          * <p>testurl.com</p>
@@ -86,7 +86,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String domains;
 
         /**
-         * <p>The fault error message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>invalid domain:test.com</p>
@@ -95,7 +95,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String errorInfo;
 
         /**
-         * <p>The number of prefetch schedules.</p>
+         * <p>The number of prefetch plans.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +113,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String failedFileOss;
 
         /**
-         * <p>The URL list file ID, which is used for download.</p>
+         * <p>The ID of the URL list file, which is used for downloading.</p>
          * 
          * <strong>example:</strong>
          * <p>665d3b48621bccf3fe29e1a7</p>
@@ -131,11 +131,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The URL insertion method. Valid values:</p>
-         * <ul>
-         * <li>oss: URLs are imported in bulk from an OSS file.</li>
-         * <li>testBox: URLs are entered one by one in a text box.</li>
-         * </ul>
+         * <p>The method used to insert URLs.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -162,7 +158,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public Long siteId;
 
         /**
-         * <p>The number of URLs that have been submitted to the system for prefetch.</p>
+         * <p>The number of URLs submitted to the system for prefetch tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,12 +167,7 @@ public class ListScheduledPreloadJobsResponseBody extends TeaModel {
         public Integer taskSubmitted;
 
         /**
-         * <p>The task type (refresh or prefetch). Valid values:</p>
-         * <ul>
-         * <li>path: Directory refresh.</li>
-         * <li>refresh: URL refresh.</li>
-         * <li>preload: URL prefetch.</li>
-         * </ul>
+         * <p>The task type, such as refresh or prefetch.</p>
          * 
          * <strong>example:</strong>
          * <p>preload</p>

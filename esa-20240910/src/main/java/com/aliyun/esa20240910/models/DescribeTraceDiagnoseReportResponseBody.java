@@ -20,7 +20,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public DescribeTraceDiagnoseReportResponseBodyClientInfo clientInfo;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>33.7.98.136</p>
@@ -29,7 +29,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String clientIp;
 
     /**
-     * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.</p>
+     * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-11T01:23:21Z</p>
@@ -47,7 +47,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String diagnoseId;
 
     /**
-     * <p>The diagnostic report link.</p>
+     * <p>The link to the diagnostic report.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://cdnskyeye.alibaba-inc.com/#/databrain/detectionPlatformAction?module=trace&id=xxx&instance_id=xxxx&type=copy&edition_id=xxxxx">https://cdnskyeye.alibaba-inc.com/#/databrain/detectionPlatformAction?module=trace&amp;id=xxx&amp;instance_id=xxxx&amp;type=copy&amp;edition_id=xxxxx</a></p>
@@ -74,7 +74,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String domain;
 
     /**
-     * <p>The expiration time. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The expiration time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1678701915</p>
@@ -83,7 +83,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public Long expireTime;
 
     /**
-     * <p>The remaining number of available diagnostic attempts.</p>
+     * <p>The number of remaining available diagnoses.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -92,7 +92,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public Long remainDiagnoseTimes;
 
     /**
-     * <p>The diagnostic report details.</p>
+     * <p>The details of the diagnostic report.</p>
      */
     @NameInMap("Report")
     public DescribeTraceDiagnoseReportResponseBodyReport report;
@@ -107,12 +107,14 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The report generation status.</p>
-     * <p>0: succeeded.
-     * 1: failed.
-     * 2: timed out.
-     * 3: running.
-     * 4: waiting.</p>
+     * <p>The report generation status. Valid values:</p>
+     * <ul>
+     * <li>0: Succeeded.</li>
+     * <li>1: Failed.</li>
+     * <li>2: Timed out.</li>
+     * <li>3: Running.</li>
+     * <li>4: Pending.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -121,9 +123,11 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String state;
 
     /**
-     * <p>The status of the diagnostic link.</p>
-     * <p>1: active.
-     * 0: expired.</p>
+     * <p>The status of the diagnostic link. Valid values:</p>
+     * <ul>
+     * <li>1: Active.</li>
+     * <li>0: Expired.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -141,7 +145,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The time consumed to generate the report. Unit: seconds.</p>
+     * <p>The time consumed to generate the report, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -159,7 +163,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
     public String traceDisplayLink;
 
     /**
-     * <p>The diagnostic trace ID.</p>
+     * <p>The ID of the diagnostic trace.</p>
      * 
      * <strong>example:</strong>
      * <p>0000006xxxxxxxxxxxx533427e</p>
@@ -327,7 +331,7 @@ public class DescribeTraceDiagnoseReportResponseBody extends TeaModel {
         public String browserInfo;
 
         /**
-         * <p>The operating system name.</p>
+         * <p>The name of the operating system.</p>
          * 
          * <strong>example:</strong>
          * <p>Macintosh</p>

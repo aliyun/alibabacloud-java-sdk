@@ -11,8 +11,8 @@ public class DescribeSiteWafTopDataResponseBody extends TeaModel {
     public java.util.List<DescribeSiteWafTopDataResponseBodyData> data;
 
     /**
-     * <p>The end of the time range for the returned data.</p>
-     * <p>The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC+0.</p>
+     * <p>The end time of the retrieved data.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-09T16:00:00Z</p>
@@ -30,7 +30,7 @@ public class DescribeSiteWafTopDataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The sampling rate. Unit: %.</p>
+     * <p>The sampling rate, in percentage.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -39,8 +39,8 @@ public class DescribeSiteWafTopDataResponseBody extends TeaModel {
     public Float samplingRate;
 
     /**
-     * <p>The beginning of the time range to query.</p>
-     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+     * <p>The start time of the data to retrieve.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-08T16:00:00Z</p>
@@ -95,7 +95,7 @@ public class DescribeSiteWafTopDataResponseBody extends TeaModel {
 
     public static class DescribeSiteWafTopDataResponseBodyDataDetailData extends TeaModel {
         /**
-         * <p>The query dimension value.</p>
+         * <p>The value of the query dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>ALL</p>
@@ -152,7 +152,7 @@ public class DescribeSiteWafTopDataResponseBody extends TeaModel {
         public String dimensionName;
 
         /**
-         * <p>The query metric value.</p>
+         * <p>The name of the query metric.</p>
          * 
          * <strong>example:</strong>
          * <p>Requests</p>

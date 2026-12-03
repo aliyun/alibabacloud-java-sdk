@@ -14,7 +14,7 @@ public class ListVersionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The version list of the site.</p>
+     * <p>The list of site versions.</p>
      */
     @NameInMap("SiteVersionList")
     public java.util.List<ListVersionsResponseBodySiteVersionList> siteVersionList;
@@ -42,7 +42,7 @@ public class ListVersionsResponseBody extends TeaModel {
 
     public static class ListVersionsResponseBodySiteVersionList extends TeaModel {
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-15T17:41:27+08:00</p>
@@ -54,13 +54,13 @@ public class ListVersionsResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>站点A使用多个环境。</p>
+         * <p>Site A uses multiple environments</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The environment list of the site version. The version may have no environment or one or more environments configured, such as the default environment or environment 2.</p>
+         * <p>The list of environments for the site version. The list can be empty or contain one or more environments, such as the default environment and Environment 2.</p>
          */
         @NameInMap("EnvironmentNameList")
         public java.util.List<String> environmentNameList;
@@ -75,7 +75,7 @@ public class ListVersionsResponseBody extends TeaModel {
         public Integer parentSiteVersion;
 
         /**
-         * <p>Indicates whether the version is read-only. Default value: false.</p>
+         * <p>Specifies whether the version is read-only. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -95,11 +95,11 @@ public class ListVersionsResponseBody extends TeaModel {
         /**
          * <p>The status. Valid values:</p>
          * <ul>
-         * <li><p><strong>online</strong>: active.</p>
+         * <li><p><strong>online</strong>: Available.</p>
          * </li>
-         * <li><p><strong>configuring</strong>: being configured.</p>
+         * <li><p><strong>configuring</strong>: Configuring.</p>
          * </li>
-         * <li><p><strong>configure_faild</strong>: configuration failed.</p>
+         * <li><p><strong>configure_faild</strong>: Configuration failed.</p>
          * </li>
          * </ul>
          * 
@@ -110,7 +110,7 @@ public class ListVersionsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-15T17:41:27+08:00</p>

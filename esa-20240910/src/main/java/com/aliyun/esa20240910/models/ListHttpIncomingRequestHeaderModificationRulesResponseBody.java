@@ -226,7 +226,7 @@ public class ListHttpIncomingRequestHeaderModificationRulesResponseBody extends 
          * <p>The rule content, which uses a conditional expression to match user requests. This parameter does not need to be set when adding a global configuration. Two usage scenarios exist:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specified requests: Set the value to a custom expression, for example: (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specified requests: Set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>

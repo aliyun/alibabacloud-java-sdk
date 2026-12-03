@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBotPriceRequest extends TeaModel {
     /**
-     * <p>The bot instance type.</p>
+     * <p>The bot instance specifications.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListListsRequest extends TeaModel {
     /**
-     * <p>The page number for paging.</p>
+     * <p>The page number for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListListsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging.</p>
+     * <p>The number of entries per page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListListsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The query parameters passed in JSON format, which contain various filter conditions.</p>
+     * <p>The query parameters, passed in JSON format, which include various filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>ListLists</p>
@@ -71,7 +71,7 @@ public class ListListsRequest extends TeaModel {
         public Boolean desc;
 
         /**
-         * <p>The value used to fuzzy match list descriptions.</p>
+         * <p>The list description for fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>a custom list</p>
@@ -80,7 +80,7 @@ public class ListListsRequest extends TeaModel {
         public String descriptionLike;
 
         /**
-         * <p>The value used to fuzzy match list IDs.</p>
+         * <p>The list ID for fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>40000001</p>
@@ -89,7 +89,7 @@ public class ListListsRequest extends TeaModel {
         public String idLike;
 
         /**
-         * <p>The value used to fuzzy match list content.</p>
+         * <p>The list content for fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.1.1</p>
@@ -98,7 +98,7 @@ public class ListListsRequest extends TeaModel {
         public String itemLike;
 
         /**
-         * <p>The kind of the custom list.</p>
+         * <p>The type of the custom list.</p>
          * 
          * <strong>example:</strong>
          * <p>ip</p>
@@ -107,7 +107,7 @@ public class ListListsRequest extends TeaModel {
         public String kind;
 
         /**
-         * <p>The value used to fuzzy match both list content and list names simultaneously.</p>
+         * <p>The list name and content for simultaneous fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.1.1</p>
@@ -116,7 +116,7 @@ public class ListListsRequest extends TeaModel {
         public String nameItemLike;
 
         /**
-         * <p>The value used to fuzzy match list names.</p>
+         * <p>The list name for fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

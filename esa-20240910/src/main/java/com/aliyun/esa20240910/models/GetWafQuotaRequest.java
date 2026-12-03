@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetWafQuotaRequest extends TeaModel {
     /**
-     * <p>The paths of WAF quotas. Valid values:</p>
+     * <p>The paths of WAF quotas. Examples:</p>
      * <ul>
      * <li>managed_rules_group: the quota for WAF managed rule groups.</li>
      * <li>list: the quota for custom lists.</li>
      * <li>page: the quota for custom response pages.</li>
-     * <li>scene_policy: the quota for scenario-specific protection rules.</li>
+     * <li>scene_policy: the quota for scenario-specific protection.</li>
      * </ul>
+     * <blockquote>
+     * <p>When you call this operation, Paths is a required parameter. If this parameter is not provided, the API returns InvalidParameter (400), which indicates that the input parameter validation failed.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>page</p>

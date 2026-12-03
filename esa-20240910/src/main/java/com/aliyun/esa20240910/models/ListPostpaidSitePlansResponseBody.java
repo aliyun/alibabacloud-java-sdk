@@ -14,7 +14,7 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.</p>
+     * <p>The number of entries per page. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The pay-as-you-go plan details.</p>
+     * <p>The details of the pay-as-you-go plan.</p>
      */
     @NameInMap("PlanInfo")
     public java.util.List<ListPostpaidSitePlansResponseBodyPlanInfo> planInfo;
@@ -112,7 +112,7 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         /**
          * <p>The billable methods of the plan. Valid values:</p>
          * <ul>
-         * <li>dps_month95: monthly 95th percentile billing method.</li>
+         * <li>dps_month95: Monthly 95th percentile billing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -124,8 +124,8 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         /**
          * <p>The payment type. Valid values:</p>
          * <ul>
-         * <li>PREPAY: subscription.</li>
-         * <li>POSTPAY: pay-as-you-go.</li>
+         * <li>PREPAY: Subscription.</li>
+         * <li>POSTPAY: Pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,11 +135,11 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         public String billingMode;
 
         /**
-         * <p>The acceleration regions to which sites can be added under the plan. Multiple values are separated by commas (,). Valid values:</p>
+         * <p>The acceleration regions for sites that can be added to the plan. Separate multiple values with commas (,). Valid values:</p>
          * <ul>
-         * <li>domestic: the Chinese mainland.</li>
-         * <li>overseas: global (excluding the Chinese mainland).</li>
-         * <li>global: global (including the Chinese mainland).</li>
+         * <li>domestic: The Chinese mainland.</li>
+         * <li>overseas: Global (excluding the Chinese mainland).</li>
+         * <li>global: Global (including the Chinese mainland).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         public String coverages;
 
         /**
-         * <p>The name of the plan, which serves as a unique identifier in English.</p>
+         * <p>The name of the plan, which is uniquely identified in English.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -158,10 +158,10 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         public String planName;
 
         /**
-         * <p>The plan description.</p>
+         * <p>The description of the plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试版套餐</p>
+         * <p>Beta plan</p>
          */
         @NameInMap("PlanNameCn")
         public String planNameCn;
@@ -169,8 +169,8 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         /**
          * <p>The plan type of the plan instance. Valid values:</p>
          * <ul>
-         * <li>normal: fixed edition plan.</li>
-         * <li>enterprise: enterprise edition plan.</li>
+         * <li>normal: Fixed plan.</li>
+         * <li>enterprise: Enterprise plan.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,10 +180,10 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         public String planType;
 
         /**
-         * <p>The sale status of the plan. Valid values for enterprise edition plans:</p>
+         * <p>The sales status of the plan. For Enterprise plans, valid values are:</p>
          * <ul>
-         * <li>saled: sold.</li>
-         * <li>upgrading: specification change in progress.</li>
+         * <li>saled: Sold.</li>
+         * <li>upgrading: Upgrading or downgrading.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class ListPostpaidSitePlansResponseBody extends TeaModel {
         public String saleStatus;
 
         /**
-         * <p>The site quantity quota.</p>
+         * <p>The quota for the number of sites.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

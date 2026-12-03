@@ -5,9 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDDoSEventMaxRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query.</p>
-     * <p>The date is in ISO 8601 format. The time is displayed in UTC. The format is yyyy-MM-ddTHH:mm:ssZ. The maximum time span between the start time and end time is 31 days.</p>
-     * <p>If you do not set this parameter, the current time is used as the end time.</p>
+     * <p>The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The time span between the start time and the end time cannot exceed 31 days. If you do not specify this parameter, the current time is used as the end time.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-10T02:10:10Z</p>
@@ -16,7 +14,7 @@ public class DescribeDDoSEventMaxRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,8 +24,7 @@ public class DescribeDDoSEventMaxRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The beginning of the time range to query.</p>
-     * <p>The date is in ISO 8601 format. The time is displayed in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

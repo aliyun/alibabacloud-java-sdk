@@ -14,7 +14,7 @@ public class ListWafTemplateRulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>A list of template rules.</p>
+     * <p>The list of returned template rules.</p>
      */
     @NameInMap("Rules")
     public java.util.List<ListWafTemplateRulesResponseBodyRules> rules;
@@ -57,7 +57,7 @@ public class ListWafTemplateRulesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The WAF running phase.</p>
+         * <p>The WAF phase.</p>
          * 
          * <strong>example:</strong>
          * <p>http_anti_scan</p>

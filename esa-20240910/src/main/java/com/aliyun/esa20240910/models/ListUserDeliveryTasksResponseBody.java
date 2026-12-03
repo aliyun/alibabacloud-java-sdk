@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUserDeliveryTasksResponseBody extends TeaModel {
     /**
-     * <p>The page number returned.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,13 +32,13 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The delivery tasks.</p>
+     * <p>The list of tasks.</p>
      */
     @NameInMap("Tasks")
     public java.util.List<ListUserDeliveryTasksResponseBodyTasks> tasks;
 
     /**
-     * <p>The total number of delivery tasks.</p>
+     * <p>The total number of tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>68</p>
@@ -93,7 +93,7 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
 
     public static class ListUserDeliveryTasksResponseBodyTasks extends TeaModel {
         /**
-         * <p>The log category.</p>
+         * <p>The business type.</p>
          * 
          * <strong>example:</strong>
          * <p>dcdn_log_er</p>
@@ -103,10 +103,10 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
 
         /**
          * <p>The data center. Valid values:</p>
-         * <ol>
-         * <li>cn: the Chinese mainland.</li>
-         * <li>sg: outside the Chinese mainland.</li>
-         * </ol>
+         * <ul>
+         * <li><strong>cn</strong>: The Chinese mainland.</li>
+         * <li><strong>sg</strong>: Global (excluding the Chinese mainland).</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>cn</p>
@@ -115,7 +115,7 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
         public String dataCenter;
 
         /**
-         * <p>The delivery destination.</p>
+         * <p>The delivery type.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -124,7 +124,7 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
         public String deliveryType;
 
         /**
-         * <p>The status of the delivery task.</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>online</p>
@@ -133,7 +133,7 @@ public class ListUserDeliveryTasksResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The name of the delivery task.</p>
+         * <p>The name of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>testoss11</p>

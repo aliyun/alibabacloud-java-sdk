@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class UpdateTieredCacheRequest extends TeaModel {
     /**
-     * <p>The multi-level cache architecture mode. Valid values:</p>
+     * <p>The multi-tier cache architecture mode. Valid values:</p>
      * <ul>
-     * <li>edge: edge cache layer.</li>
-     * <li>edge_smart: edge cache layer + smart cache layer.</li>
-     * <li>edge_regional: edge cache layer + regional cache layer.</li>
-     * <li>edge_regional_smart: edge cache layer + regional cache layer + smart cache layer.</li>
+     * <li>edge: the edge cache layer</li>
+     * <li>edge_smart: the edge cache layer and the intelligent cache layer</li>
+     * <li>edge_regional: the edge cache layer and the regional cache layer</li>
+     * <li>edge_regional_smart: the edge cache layer, the regional cache layer, and the intelligent cache layer</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +21,7 @@ public class UpdateTieredCacheRequest extends TeaModel {
     public String cacheArchitectureMode;
 
     /**
-     * <p>The site ID. You can call <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> to obtain the site ID.</p>
+     * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

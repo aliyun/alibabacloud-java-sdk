@@ -6,12 +6,15 @@ import com.aliyun.tea.*;
 public class ApplyCertificateRequest extends TeaModel {
     /**
      * <p>The algorithm type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>RSA</p>
      */
     @NameInMap("AlgType")
     public String algType;
 
     /**
-     * <p>The list of domain names, separated by commas.</p>
+     * <p>The list of domain names. Separate multiple domain names with commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,12 +34,7 @@ public class ApplyCertificateRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The certificate type. Valid values:</p>
-     * <ul>
-     * <li>lets_encrypt: Let\&quot;s Encrypt certificate.</li>
-     * <li>digicert_single: DigiCert single-domain certificate.</li>
-     * <li>digicert_wildcard: DigiCert wildcard domain certificate.</li>
-     * </ul>
+     * <p>The certificate type. Valid values: lets_encrypt: Let&quot;s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>lets_encrypt</p>

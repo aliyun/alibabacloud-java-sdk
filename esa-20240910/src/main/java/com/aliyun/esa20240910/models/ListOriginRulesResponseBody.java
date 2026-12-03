@@ -309,11 +309,11 @@ public class ListOriginRulesResponseBody extends TeaModel {
          * <p>The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. There are two usage scenarios:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specified requests: Set the value to a custom expression, for example: (http.host eq \&quot;video.example.com\&quot;)</li>
+         * <li>Match specified requests: Set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;)</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;

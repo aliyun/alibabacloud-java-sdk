@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWafRulesetRequest extends TeaModel {
     /**
-     * <p>The WAF ruleset ID. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2878359.html">ListWafRulesets</a> API.</p>
+     * <p>The ID of the WAF rule set. You can call the <a href="https://help.aliyun.com/document_detail/2878359.html">ListWafRulesets</a> operation to obtain the rule set ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdateWafRulesetRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The ID of the site. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> API.</p>
+     * <p>The ID of the site. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class UpdateWafRulesetRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The version number of the site configuration. For a site with configuration version management enabled, this parameter specifies the version to update. The default value is 0.</p>
+     * <p>The version number of the site configuration. For sites with configuration version management enabled, you can use this parameter to specify the site version for which the configuration takes effect. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -33,7 +33,7 @@ public class UpdateWafRulesetRequest extends TeaModel {
     public Integer siteVersion;
 
     /**
-     * <p>The target status of the ruleset.</p>
+     * <p>The target status of the rule set.</p>
      * 
      * <strong>example:</strong>
      * <p>on</p>

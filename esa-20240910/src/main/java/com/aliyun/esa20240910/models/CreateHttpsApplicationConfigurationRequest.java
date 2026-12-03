@@ -195,7 +195,7 @@ public class CreateHttpsApplicationConfigurationRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;
@@ -244,7 +244,7 @@ public class CreateHttpsApplicationConfigurationRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The Site\&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</p>
+     * <p>The Site&quot;s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSiteFunctionsResponseBody extends TeaModel {
     /**
-     * <p>The response body configurations.</p>
+     * <p>The configurations in the response body.</p>
      */
     @NameInMap("Configs")
     public ListSiteFunctionsResponseBodyConfigs configs;
@@ -20,7 +20,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -119,7 +119,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable cache reserve. This feature is disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable cache reserve. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -128,7 +132,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The cache reserve instance ID.</p>
+         * <p>The instance ID of the cache reserve.</p>
          * 
          * <strong>example:</strong>
          * <p>cr_hk_123456789</p>
@@ -169,7 +173,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsCacheRules extends TeaModel {
         /**
-         * <p>The ports on which caching is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.</p>
+         * <p>The specified ports on which the caching feature is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.</p>
          * 
          * <strong>example:</strong>
          * <p>8880</p>
@@ -179,6 +183,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The browser cache mode. Valid values:</p>
+         * <ul>
+         * <li>no_cache: No caching.</li>
+         * <li>follow_origin: Follows the origin server cache policy.</li>
+         * <li>override_origin: Overrides the origin server cache policy.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>follow_origin</p>
@@ -198,8 +207,8 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         /**
          * <p>The bypass cache mode. Valid values:</p>
          * <ul>
-         * <li>cache_all: all requests are cached.</li>
-         * <li>bypass_all: all requests bypass the cache.</li>
+         * <li>cache_all: All requests are cached.</li>
+         * <li>bypass_all: All requests bypass the cache.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -209,7 +218,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String bypassCache;
 
         /**
-         * <p>Specifies whether cache deception armor is enabled. This feature protects against web cache deception attacks by caching only content that passes validation. Valid values:</p>
+         * <p>Specifies whether to enable cache deception armor. This feature defends against web cache deception attacks by caching only verified content. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -218,10 +231,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String cacheDeceptionArmor;
 
         /**
-         * <p>The cache reserve eligibility. Controls whether user requests bypass cache reserve nodes during back-to-origin. Valid values:</p>
+         * <p>The cache reserve eligibility. This parameter controls whether user requests bypass cache reserve nodes when rerouted to the origin server. Valid values:</p>
          * <ul>
-         * <li>bypass_cache_reserve: requests bypass cache reserve.</li>
-         * <li>eligible_for_cache_reserve: eligible for cache reserve.</li>
+         * <li>bypass_cache_reserve: Requests bypass cache reserve.</li>
+         * <li>eligible_for_cache_reserve: Requests are eligible for cache reserve.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -231,7 +244,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String cacheReserveEligibility;
 
         /**
-         * <p>The cookie names to check for presence when generating cache keys. If a cookie exists, its name (case-insensitive) is added to the cache key. Multiple cookie names are separated by spaces.</p>
+         * <p>The cookie names to check for presence when generating cache keys. If a cookie exists, its name is added to the cache key. Cookie names are case-insensitive. You can specify multiple cookie names separated by spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>cookiename</p>
@@ -240,7 +253,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String checkPresenceCookie;
 
         /**
-         * <p>The header names to check for presence when generating cache keys. If a header exists, its name (case-insensitive) is added to the cache key. Multiple header names are separated by spaces.</p>
+         * <p>The header names to check for presence when generating cache keys. If a header exists, its name is added to the cache key. Header names are case-insensitive. You can specify multiple header names separated by spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>headername</p>
@@ -258,12 +271,12 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The edge cache mode. Valid values:</p>
+         * <p>The edge node cache mode. Valid values:</p>
          * <ul>
-         * <li>follow_origin: follows the origin cache policy if one exists. Otherwise, uses the default cache policy.</li>
-         * <li>no_cache: does not cache.</li>
-         * <li>override_origin: overrides the origin cache policy.</li>
-         * <li>follow_origin_bypass: follows the origin cache policy if one exists. Otherwise, does not cache.</li>
+         * <li>follow_origin: Follows the origin server cache policy if it exists. Otherwise, the default cache policy is used.</li>
+         * <li>no_cache: No caching.</li>
+         * <li>override_origin: Overrides the origin server cache policy.</li>
+         * <li>follow_origin_bypass: Follows the origin server cache policy if it exists. Otherwise, no caching is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,7 +304,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String edgeStatusCodeCacheTtl;
 
         /**
-         * <p>The specified cookie names and their values to include when generating cache keys. Multiple values are separated by spaces.</p>
+         * <p>The specified cookie names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>cookie_exapmle</p>
@@ -300,7 +313,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String includeCookie;
 
         /**
-         * <p>The specified header names and their values to include when generating cache keys. Multiple values are separated by spaces.</p>
+         * <p>The specified header names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -309,7 +322,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String includeHeader;
 
         /**
-         * <p>The cache key processing mode.</p>
+         * <p>The processing mode for cache keys.</p>
          * 
          * <strong>example:</strong>
          * <p>ignore</p>
@@ -318,7 +331,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String postBodyCacheKey;
 
         /**
-         * <p>The body size limit, in KB. Supports body sizes from 1 to 8 KB. If the value is empty, the default value of 8 KB takes effect.</p>
+         * <p>The body size limit, in KB. Valid values are 1 to 8. If this parameter is left empty, the default value 8 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -327,7 +340,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String postBodySizeLimit;
 
         /**
-         * <p>Specifies whether POST caching is enabled.</p>
+         * <p>Specifies whether the POST cache feature is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -336,7 +349,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String postCache;
 
         /**
-         * <p>The query strings to retain or remove. Multiple values are separated by spaces.</p>
+         * <p>The query strings to be reserved or excluded. You can specify multiple values separated by spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -346,6 +359,12 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The processing mode for query strings when generating cache keys. Valid values:</p>
+         * <ul>
+         * <li>ignore_all: Ignores all query strings.</li>
+         * <li>exclude_query_string: Excludes specified query strings.</li>
+         * <li>reserve_all: Reserves all query strings. This is the default value.</li>
+         * <li>include_query_string: Includes specified query strings.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>reserve_all</p>
@@ -354,16 +373,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String queryStringMode;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -372,7 +395,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -381,7 +404,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -390,7 +413,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>Specifies whether to serve stale cache. When enabled, edge nodes can respond to user requests with cached expired content when the origin server is unavailable. Valid values:</p>
+         * <p>Specifies whether to serve stale cache. When enabled, edge nodes can use cached stale files to respond to user requests if the origin server is unavailable. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -400,6 +427,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether to sort query strings for caching. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -409,6 +440,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether to include the type of the client when generating cache keys. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: shutdown.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -418,6 +453,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether to include the client geographic location when generating cache keys. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -427,6 +466,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether to include the client language type when generating cache keys. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -667,7 +710,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsCacheTags extends TeaModel {
         /**
-         * <p>Specifies whether to ignore case. Valid values:</p>
+         * <p>Specifies whether to ignore case sensitivity. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -685,7 +732,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -752,10 +799,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The flattening mode. Valid values:</p>
+         * <p>The flattening mode. Default value: flatten_at_root. Valid values:</p>
          * <ul>
-         * <li>flatten_all: flattens all records.</li>
-         * <li>flatten_at_root: flattens only the root domain. The root domain is flattened by default.</li>
+         * <li>flatten_all: Flatten all.</li>
+         * <li>flatten_at_root: Flatten only the root domain.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -765,7 +812,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String flattenMode;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -806,7 +853,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsCompressionRules extends TeaModel {
         /**
-         * <p>The Brotli compression setting. Valid values:</p>
+         * <p>Specifies whether to enable Brotli compression. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -824,7 +875,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The Gzip compression setting. Valid values:</p>
+         * <p>Specifies whether to enable Gzip compression. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -833,16 +888,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String gzip;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -851,7 +910,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -860,7 +919,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -869,7 +928,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>The Zstd compression setting. Valid values:</p>
+         * <p>Specifies whether to enable Zstd compression. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -959,7 +1022,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable Chinese mainland network access optimization. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable network access optimization for the Chinese mainland. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -968,7 +1035,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1036,10 +1103,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String returnCode;
 
         /**
-         * <p>The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when you add a global configuration. Two scenarios are supported:</p>
+         * <p>The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specified requests: Set the value to a custom expression, for example: (http.host eq \&quot;video.example.com\&quot;)</li>
+         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1049,7 +1116,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String rule;
 
         /**
-         * <p>Specifies whether to enable the rule. You do not need to set this parameter when adding a global configuration. Valid values:</p>
+         * <p>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1058,7 +1129,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name. You do not need to set this parameter when adding a global configuration.</p>
+         * <p>The name of the rule. You do not need to specify this parameter when you add a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1067,7 +1138,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution priority of the rule. A smaller value indicates a higher priority.</p>
+         * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1149,7 +1220,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The feature switch. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable the feature. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1158,7 +1233,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1199,7 +1274,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsErrorPagesRedirectsErrorPagesRedirect extends TeaModel {
         /**
-         * <p>The response status code used by the node when returning the redirect address to the client. Valid values:</p>
+         * <p>The HTTP status code used by the edge node to respond to the client with a redirect URL. Valid values:</p>
+         * <ul>
+         * <li>400</li>
+         * <li>403</li>
+         * <li>404</li>
+         * <li>405</li>
+         * <li>414</li>
+         * <li>416</li>
+         * <li>500</li>
+         * <li>501</li>
+         * <li>502</li>
+         * <li>503</li>
+         * <li>504</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -1208,7 +1296,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String statusCode;
 
         /**
-         * <p>The target URL to which the request is redirected.</p>
+         * <p>The destination URL after redirection.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example.com/test">http://example.com/test</a></p>
@@ -1250,16 +1338,16 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The error code redirect configuration.</p>
+         * <p>The error code redirection configurations.</p>
          */
         @NameInMap("ErrorPagesRedirect")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsErrorPagesRedirectsErrorPagesRedirect> errorPagesRedirect;
 
         /**
-         * <p>The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when you add a global configuration. Two scenarios are supported:</p>
+         * <p>The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specified requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1269,7 +1357,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String rule;
 
         /**
-         * <p>Specifies whether to enable the rule. You do not need to set this parameter when adding a global configuration. Valid values:</p>
+         * <p>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1278,7 +1370,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name. You do not need to set this parameter when adding a global configuration.</p>
+         * <p>The name of the rule. You do not need to specify this parameter when you add a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1287,7 +1379,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution priority of the rule. A smaller value indicates a higher priority.</p>
+         * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1352,7 +1444,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpIncomingRequestHeaderModificationRulesRequestHeaderModification extends TeaModel {
         /**
-         * <p>The request header name.</p>
+         * <p>The name of the request header.</p>
          * 
          * <strong>example:</strong>
          * <p>headername</p>
@@ -1362,6 +1454,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The operation type. Valid values:</p>
+         * <ul>
+         * <li>add: Adds a header.</li>
+         * <li>del: Deletes a header.</li>
+         * <li>modify: Modifies a header.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -1370,7 +1467,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String operation;
 
         /**
-         * <p>The request header value.</p>
+         * <p>The value of the request header.</p>
          * 
          * <strong>example:</strong>
          * <p>headervalue</p>
@@ -1420,13 +1517,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The request header modifications. Supports add, delete, and modify operations.</p>
+         * <p>The HTTP request header modifications. You can add, delete, or modify request headers.</p>
          */
         @NameInMap("RequestHeaderModification")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpIncomingRequestHeaderModificationRulesRequestHeaderModification> requestHeaderModification;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>http.host eq &quot;videoo.example.com&quot;</p>
@@ -1436,6 +1533,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1444,7 +1545,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1453,7 +1554,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1518,7 +1619,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpIncomingResponseHeaderModificationRulesResponseHeaderModification extends TeaModel {
         /**
-         * <p>The response header name.</p>
+         * <p>The name of the response header.</p>
          * 
          * <strong>example:</strong>
          * <p>headername</p>
@@ -1528,6 +1629,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The operation type. Valid values:</p>
+         * <ul>
+         * <li>add: Adds a header.</li>
+         * <li>del: Deletes a header.</li>
+         * <li>modify: Modifies a header.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -1536,7 +1642,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String operation;
 
         /**
-         * <p>The response header value.</p>
+         * <p>The value of the response header.</p>
          * 
          * <strong>example:</strong>
          * <p>headervalue</p>
@@ -1586,13 +1692,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The response header modifications. Supports add, delete, and modify operations.</p>
+         * <p>The HTTP response header modifications. You can add, delete, or modify response headers.</p>
          */
         @NameInMap("ResponseHeaderModification")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpIncomingResponseHeaderModificationRulesResponseHeaderModification> responseHeaderModification;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>(http.host eq &quot;video.example.com&quot;)</p>
@@ -1602,6 +1708,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1610,7 +1720,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1619,7 +1729,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1684,7 +1794,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRulesRequestHeaderModification extends TeaModel {
         /**
-         * <p>The request header name.</p>
+         * <p>The name of the request header.</p>
          * 
          * <strong>example:</strong>
          * <p>headername</p>
@@ -1694,6 +1804,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The operation type. Valid values:</p>
+         * <ul>
+         * <li>add: Adds a header.</li>
+         * <li>del: Deletes a header.</li>
+         * <li>modify: Modifies a header.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -1702,7 +1817,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String operation;
 
         /**
-         * <p>The request header value.</p>
+         * <p>The value of the request header.</p>
          * 
          * <strong>example:</strong>
          * <p>headervalue</p>
@@ -1752,7 +1867,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The request header modifications. Supports add, delete, and modify operations.</p>
+         * <p>The HTTP request header modifications. You can add, delete, or modify request headers.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;operation&quot;:&quot;add&quot;,&quot;name&quot;:&quot;header_example_add&quot;,&quot;value&quot;:&quot;value_exapme_add&quot;},{&quot;operation&quot;:&quot;del&quot;,&quot;name&quot;:&quot;header_example_delete&quot;,&quot;value&quot;:&quot;value_exapme_delete&quot;},{&quot;operation&quot;:&quot;modify&quot;,&quot;name&quot;:&quot;header_example_update&quot;,&quot;value&quot;:&quot;value_exapme_example&quot;}]</p>
@@ -1761,16 +1876,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRulesRequestHeaderModification> requestHeaderModification;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1779,7 +1898,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1788,7 +1907,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1853,7 +1972,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationRulesResponseHeaderModification extends TeaModel {
         /**
-         * <p>The response header name.</p>
+         * <p>The name of the response header.</p>
          * 
          * <strong>example:</strong>
          * <p>headername</p>
@@ -1863,6 +1982,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The operation type. Valid values:</p>
+         * <ul>
+         * <li>add: Adds a header.</li>
+         * <li>del: Deletes a header.</li>
+         * <li>modify: Modifies a header.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -1871,7 +1995,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String operation;
 
         /**
-         * <p>The response header value.</p>
+         * <p>The value of the response header.</p>
          * 
          * <strong>example:</strong>
          * <p>headervalue</p>
@@ -1921,7 +2045,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The response header modifications. Supports add, delete, and modify operations.</p>
+         * <p>The HTTP response header modifications. You can add, delete, or modify response headers.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;operation&quot;:&quot;add&quot;,&quot;name&quot;:&quot;header_example_add&quot;,&quot;value&quot;:&quot;value_exapme_add&quot;},{&quot;operation&quot;:&quot;del&quot;,&quot;name&quot;:&quot;header_example_delete&quot;,&quot;value&quot;:&quot;value_exapme_delete&quot;},{&quot;operation&quot;:&quot;modify&quot;,&quot;name&quot;:&quot;header_example_update&quot;,&quot;value&quot;:&quot;value_exapme_example&quot;}]</p>
@@ -1930,16 +2054,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationRulesResponseHeaderModification> responseHeaderModification;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -1948,7 +2076,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -1957,7 +2085,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2022,7 +2150,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpsApplicationConfiguration extends TeaModel {
         /**
-         * <p>The Alt-Svc feature switch. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable the Alt-Svc feature. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2031,7 +2163,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String altSvc;
 
         /**
-         * <p>Specifies whether the Alt-Svc header includes the clear parameter. Disabled by default. Valid values:</p>
+         * <p>Specifies whether the Alt-Svc header includes the clear parameter. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2040,7 +2176,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String altSvcClear;
 
         /**
-         * <p>The Alt-Svc validity period, in seconds. Default value: 86400.</p>
+         * <p>The validity period of Alt-Svc, in seconds. Default value: 86400.</p>
          * 
          * <strong>example:</strong>
          * <p>86400</p>
@@ -2049,7 +2185,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String altSvcMa;
 
         /**
-         * <p>Specifies whether the Alt-Svc header includes the persist parameter. Disabled by default. Valid values:</p>
+         * <p>Specifies whether the Alt-Svc header includes the persist parameter. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2067,7 +2207,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable HSTS. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HSTS. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2076,7 +2220,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String hsts;
 
         /**
-         * <p>Specifies whether to include subdomains in HSTS. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to include subdomains in HSTS. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2085,7 +2233,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String hstsIncludeSubdomains;
 
         /**
-         * <p>The HSTS expiration time, in seconds.</p>
+         * <p>The expiration time of HSTS, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -2094,7 +2242,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String hstsMaxAge;
 
         /**
-         * <p>Specifies whether to enable HSTS preload. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HSTS preload. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2103,7 +2255,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String hstsPreload;
 
         /**
-         * <p>Specifies whether to enable forced HTTPS. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to force HTTPS. Default value: off. Valid values:</p>
+         * <ul>
+         * <li><p>on: Enabled.</p>
+         * </li>
+         * <li><p>off: Disabled.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2112,7 +2270,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String httpsForce;
 
         /**
-         * <p>The HTTP status code for forced HTTPS redirect. Valid values:</p>
+         * <p>The HTTP status code for forced HTTPS redirection. Valid values:</p>
+         * <ul>
+         * <li>301</li>
+         * <li>302</li>
+         * <li>307</li>
+         * <li>308</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>301</p>
@@ -2121,16 +2285,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String httpsForceCode;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
-         * <p>The rule switch. Valid values:</p>
+         * <p>Specifies whether to enable the rule. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2139,7 +2307,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -2148,7 +2316,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2285,7 +2453,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsHttpsBasicConfiguration extends TeaModel {
         /**
-         * <p>The custom cipher suite. Specifies the specific encryption algorithms selected when CiphersuiteGroup is set to custom.</p>
+         * <p>The custom cipher suite. This parameter specifies the specific encryption algorithm selected when CiphersuiteGroup is set to custom.</p>
          * 
          * <strong>example:</strong>
          * <p>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</p>
@@ -2294,11 +2462,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ciphersuite;
 
         /**
-         * <p>The cipher suite group. By default, all cipher suites are enabled. Valid values:</p>
+         * <p>The cipher suite group. Default value: all. Valid values:</p>
          * <ul>
-         * <li>all: all cipher suites.</li>
-         * <li>strict: strong cipher suites.</li>
-         * <li>custom: custom cipher suites.</li>
+         * <li>all: All cipher suites.</li>
+         * <li>strict: Strict cipher suites.</li>
+         * <li>custom: Custom cipher suites.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2317,7 +2485,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable HTTP/2. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HTTP/2. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2326,7 +2498,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String http2;
 
         /**
-         * <p>Specifies whether to enable HTTP/3. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HTTP/3. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2335,7 +2511,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String http3;
 
         /**
-         * <p>Specifies whether to enable HTTPS. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HTTPS. Default value: on. Valid values:</p>
+         * <ul>
+         * <li><p>on: Enabled.</p>
+         * </li>
+         * <li><p>off: Disabled.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2344,7 +2526,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String https;
 
         /**
-         * <p>Specifies whether to enable OCSP stapling. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable OCSP stapling. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2356,13 +2542,17 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
          * <p>The matching rule content.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2371,7 +2561,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -2380,7 +2570,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2389,7 +2579,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>Specifies whether to enable TLS 1.0. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable TLS 1.0. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2398,7 +2592,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String tls10;
 
         /**
-         * <p>Specifies whether to enable TLS 1.1. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable TLS 1.1. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2407,7 +2605,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String tls11;
 
         /**
-         * <p>Specifies whether to enable TLS 1.2. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable TLS 1.2. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2416,7 +2618,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String tls12;
 
         /**
-         * <p>Specifies whether to enable TLS 1.3. Enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable TLS 1.3. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2553,7 +2759,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsImageTransform extends TeaModel {
         /**
-         * <p>The adaptive AVIF setting.</p>
+         * <p>The adaptive AVIF configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2562,7 +2768,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String autoAvif;
 
         /**
-         * <p>The adaptive WebP setting.</p>
+         * <p>The adaptive WebP configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2580,7 +2786,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable image transformation. This feature is disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable image transformation. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>off</p>
@@ -2589,7 +2799,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>(http.host eq &quot;video.example.com&quot;)</p>
@@ -2599,6 +2809,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2607,7 +2821,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -2616,7 +2830,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2706,7 +2920,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable IPv6. Enabled by default. Valid values:</p>
+         * <p>Specifies whether IPv6 is enabled. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2715,7 +2933,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2756,7 +2974,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigsManagedTransforms extends TeaModel {
         /**
-         * <p>Specifies whether to add visitor geolocation headers. Valid values:</p>
+         * <p>Specifies whether to add the visitor geolocation header. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2765,10 +2987,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String addClientGeolocationHeaders;
 
         /**
-         * <p>Adds the &quot;ali-real-client-ip&quot; header that contains the originating IP address of the client. Valid values:</p>
+         * <p>Specifies whether to add the &quot;ali-real-client-ip&quot; header that contains the originating IP address of the client. Valid values:</p>
          * <ul>
-         * <li>on: enabled.</li>
-         * <li>off: disabled.</li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2787,7 +3009,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2835,21 +3057,57 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
     }
 
     public static class ListSiteFunctionsResponseBodyConfigsMarkdownForAgent extends TeaModel {
+        /**
+         * <p>The configuration ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>352816096987136</p>
+         */
         @NameInMap("ConfigId")
         public Long configId;
 
+        /**
+         * <p>Specifies whether to enable the feature. Valid values: on and off.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
         @NameInMap("Enable")
         public String enable;
 
+        /**
+         * <p>The content of the rule. A conditional expression is used to match requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
+         */
         @NameInMap("Rule")
         public String rule;
 
+        /**
+         * <p>Specifies whether to enable the rule. Valid values: on and off.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
         @NameInMap("RuleEnable")
         public String ruleEnable;
 
+        /**
+         * <p>The name of the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule_example</p>
+         */
         @NameInMap("RuleName")
         public String ruleName;
 
+        /**
+         * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Sequence")
         public String sequence;
 
@@ -2919,7 +3177,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to enable gRPC. This feature is disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable gRPC. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2928,7 +3190,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String grpc;
 
         /**
-         * <p>Specifies whether to enable HTTP/2 back-to-origin. This feature is disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable HTTP/2 back-to-origin routing. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2937,16 +3203,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String http2Origin;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
-         * <p>The rule switch. Valid values:</p>
+         * <p>Specifies whether to enable the rule. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2955,7 +3225,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -2964,7 +3234,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2973,7 +3243,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>Specifies whether to enable the smart routing service. This feature is disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable the smart routing service. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -2982,7 +3256,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String smartRouting;
 
         /**
-         * <p>The maximum upload file size. Unit: MB. Valid values: 100 to 500.</p>
+         * <p>The maximum size of an uploaded file. Unit: MB. Valid values: 100 to 500.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -2991,7 +3265,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String uploadMaxFilesize;
 
         /**
-         * <p>Specifies whether to enable WebSocket. This feature is enabled by default. Valid values:</p>
+         * <p>Specifies whether to enable WebSocket. Default value: on. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3097,7 +3375,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The rewritten DNS resolution record for back-to-origin requests.</p>
+         * <p>The DNS record rewritten for back-to-origin requests.</p>
          * 
          * <strong>example:</strong>
          * <p>test.example.com</p>
@@ -3106,7 +3384,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String dnsRecord;
 
         /**
-         * <p>The HOST header carried in the back-to-origin request.</p>
+         * <p>The Host header in the back-to-origin request.</p>
          * 
          * <strong>example:</strong>
          * <p>origin.example.com</p>
@@ -3115,7 +3393,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originHost;
 
         /**
-         * <p>The origin server port used when fetching content over HTTP.</p>
+         * <p>The origin server port accessed when using the HTTP protocol for back-to-origin requests.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -3124,7 +3402,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originHttpPort;
 
         /**
-         * <p>The origin server port used when fetching content over HTTPS.</p>
+         * <p>The origin server port accessed when using the HTTPS protocol for back-to-origin requests.</p>
          * 
          * <strong>example:</strong>
          * <p>4433</p>
@@ -3133,7 +3411,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originHttpsPort;
 
         /**
-         * <p>Specifies whether to enable mTLS for back-to-origin requests. Valid values:</p>
+         * <p>Specifies whether to enable mutual TLS (mTLS) for back-to-origin requests. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3142,7 +3424,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originMtls;
 
         /**
-         * <p>The origin read timeout, in seconds.</p>
+         * <p>The origin read timeout in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -3152,6 +3434,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The protocol used for back-to-origin requests. Valid values:</p>
+         * <ul>
+         * <li>http: Uses the HTTP protocol.</li>
+         * <li>https: Uses the HTTPS protocol.</li>
+         * <li>follow: Follows the client protocol.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>http</p>
@@ -3160,7 +3447,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originScheme;
 
         /**
-         * <p>The SNI carried in the back-to-origin request.</p>
+         * <p>The Server Name Indication (SNI) carried in the back-to-origin request.</p>
          * 
          * <strong>example:</strong>
          * <p>origin.example.com</p>
@@ -3170,6 +3457,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether to enable origin server certificate verification. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3178,11 +3469,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String originVerify;
 
         /**
-         * <p>Uses range-based origin fetch to download files. Valid values:</p>
+         * <p>Specifies whether to use range chunking to download files from the origin server. Valid values:</p>
          * <ul>
-         * <li>on: enabled.</li>
-         * <li>off: disabled.</li>
-         * <li>force: forced.</li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * <li>force: Forced.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -3192,7 +3483,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String range;
 
         /**
-         * <p>The range chunk size. Valid values:</p>
+         * <p>The size of the range chunk. Valid values:</p>
+         * <ul>
+         * <li>512KB</li>
+         * <li>1MB</li>
+         * <li>2MB</li>
+         * <li>4MB</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>512KB</p>
@@ -3201,16 +3498,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String rangeChunkSize;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3219,7 +3520,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -3228,7 +3529,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3382,7 +3683,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to reserve the query string. Valid values:</p>
+         * <p>Specifies whether to retain the query string. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3391,16 +3696,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String reserveQueryString;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3409,7 +3718,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -3418,7 +3727,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3427,7 +3736,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>The HTTP status code used when the node responds to the client with a redirect address. Valid values:</p>
+         * <p>The HTTP status code used by the node when responding to the client with the redirect URL. Valid values:</p>
          * <ul>
          * <li>301</li>
          * <li>302</li>
@@ -3453,6 +3762,9 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The redirect type. Valid values:</p>
+         * <ul>
+         * <li>static: Static mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>static</p>
@@ -3560,6 +3872,9 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>The query string rewrite type. Valid values:</p>
+         * <ul>
+         * <li>static: Static mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>static</p>
@@ -3568,7 +3883,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String rewriteQueryStringType;
 
         /**
-         * <p>The path rewrite type. Valid values:</p>
+         * <p>The URI rewrite type. Valid values:</p>
+         * <ul>
+         * <li>static: Static mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>static</p>
@@ -3577,16 +3895,20 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String rewriteUriType;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
          */
         @NameInMap("Rule")
         public String rule;
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3595,7 +3917,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -3604,7 +3926,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3613,7 +3935,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>The target URI after rewriting.</p>
+         * <p>The destination URI after rewriting.</p>
          * 
          * <strong>example:</strong>
          * <p>/image.example.com/index.html</p>
@@ -3711,7 +4033,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The feature switch. Disabled by default. Valid values:</p>
+         * <p>Specifies whether to enable the feature. Default value: off. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3720,7 +4046,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3770,7 +4096,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The feature switch. Valid values:</p>
+         * <p>Specifies whether to enable the feature. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -3779,7 +4109,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String enable;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -3829,10 +4159,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>Specifies whether to temporarily pause the proxy acceleration feature for the entire site. When enabled, all DNS records directly return record values to the client. Valid values:</p>
+         * <p>Specifies whether to temporarily pause the proxy acceleration feature for the entire site. After this feature is enabled, all DNS records directly return record values to clients. Valid values:</p>
          * <ul>
          * <li>true: Site acceleration is paused.</li>
-         * <li>false: Site acceleration is active.</li>
+         * <li>false: Site acceleration is running normally.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -3842,7 +4172,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String paused;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3884,6 +4214,12 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
     public static class ListSiteFunctionsResponseBodyConfigsTieredCache extends TeaModel {
         /**
          * <p>The tiered cache architecture mode. Valid values:</p>
+         * <ul>
+         * <li>edge: Edge cache layer.</li>
+         * <li>edge_smart: Edge cache layer and smart cache layer.</li>
+         * <li>edge_regional: Edge cache layer and regional cache layer.</li>
+         * <li>edge_regional_smart: Edge cache layer, regional cache layer, and smart cache layer.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>edge_smart</p>
@@ -3901,7 +4237,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3940,6 +4276,194 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     }
 
+    public static class ListSiteFunctionsResponseBodyConfigsURLAuthRules extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>type_f</p>
+         */
+        @NameInMap("AuthType")
+        public String authType;
+
+        /**
+         * <strong>example:</strong>
+         * <p>example</p>
+         */
+        @NameInMap("BackupKey")
+        public String backupKey;
+
+        /**
+         * <strong>example:</strong>
+         * <p>5678</p>
+         */
+        @NameInMap("ConfigId")
+        public Long configId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>60</p>
+         */
+        @NameInMap("ExpirationTime")
+        public String expirationTime;
+
+        /**
+         * <strong>example:</strong>
+         * <p>example</p>
+         */
+        @NameInMap("MainKey")
+        public String mainKey;
+
+        /**
+         * <strong>example:</strong>
+         * <p>(http.host eq &quot;video.example.com&quot;)</p>
+         */
+        @NameInMap("Rule")
+        public String rule;
+
+        /**
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        @NameInMap("RuleEnable")
+        public String ruleEnable;
+
+        /**
+         * <strong>example:</strong>
+         * <p>rule_example</p>
+         */
+        @NameInMap("RuleName")
+        public String ruleName;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Sequence")
+        public String sequence;
+
+        /**
+         * <strong>example:</strong>
+         * <p>dec</p>
+         */
+        @NameInMap("TimestampFormat")
+        public String timestampFormat;
+
+        /**
+         * <strong>example:</strong>
+         * <p>timestamp</p>
+         */
+        @NameInMap("TimestampName")
+        public String timestampName;
+
+        /**
+         * <strong>example:</strong>
+         * <p>token</p>
+         */
+        @NameInMap("TokenName")
+        public String tokenName;
+
+        public static ListSiteFunctionsResponseBodyConfigsURLAuthRules build(java.util.Map<String, ?> map) throws Exception {
+            ListSiteFunctionsResponseBodyConfigsURLAuthRules self = new ListSiteFunctionsResponseBodyConfigsURLAuthRules();
+            return TeaModel.build(map, self);
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setAuthType(String authType) {
+            this.authType = authType;
+            return this;
+        }
+        public String getAuthType() {
+            return this.authType;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setBackupKey(String backupKey) {
+            this.backupKey = backupKey;
+            return this;
+        }
+        public String getBackupKey() {
+            return this.backupKey;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setConfigId(Long configId) {
+            this.configId = configId;
+            return this;
+        }
+        public Long getConfigId() {
+            return this.configId;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setExpirationTime(String expirationTime) {
+            this.expirationTime = expirationTime;
+            return this;
+        }
+        public String getExpirationTime() {
+            return this.expirationTime;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setMainKey(String mainKey) {
+            this.mainKey = mainKey;
+            return this;
+        }
+        public String getMainKey() {
+            return this.mainKey;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setRule(String rule) {
+            this.rule = rule;
+            return this;
+        }
+        public String getRule() {
+            return this.rule;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setRuleEnable(String ruleEnable) {
+            this.ruleEnable = ruleEnable;
+            return this;
+        }
+        public String getRuleEnable() {
+            return this.ruleEnable;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setRuleName(String ruleName) {
+            this.ruleName = ruleName;
+            return this;
+        }
+        public String getRuleName() {
+            return this.ruleName;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setSequence(String sequence) {
+            this.sequence = sequence;
+            return this;
+        }
+        public String getSequence() {
+            return this.sequence;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setTimestampFormat(String timestampFormat) {
+            this.timestampFormat = timestampFormat;
+            return this;
+        }
+        public String getTimestampFormat() {
+            return this.timestampFormat;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setTimestampName(String timestampName) {
+            this.timestampName = timestampName;
+            return this;
+        }
+        public String getTimestampName() {
+            return this.timestampName;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigsURLAuthRules setTokenName(String tokenName) {
+            this.tokenName = tokenName;
+            return this;
+        }
+        public String getTokenName() {
+            return this.tokenName;
+        }
+
+    }
+
     public static class ListSiteFunctionsResponseBodyConfigsVideoProcessing extends TeaModel {
         /**
          * <p>The configuration ID.</p>
@@ -3951,7 +4475,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public Long configId;
 
         /**
-         * <p>The custom FLV end parameter.</p>
+         * <p>The custom end parameter for FLV seeking.</p>
          * 
          * <strong>example:</strong>
          * <p>f_end</p>
@@ -3960,7 +4484,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String flvSeekEnd;
 
         /**
-         * <p>The custom FLV start parameter.</p>
+         * <p>The custom start parameter for FLV seeking.</p>
          * 
          * <strong>example:</strong>
          * <p>f_start</p>
@@ -3969,7 +4493,11 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String flvSeekStart;
 
         /**
-         * <p>The FLV seeking mode. Valid values:</p>
+         * <p>The FLV video seeking mode. Valid values:</p>
+         * <ul>
+         * <li>by_byte: Seek by byte.</li>
+         * <li>by_time: Seek by time.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>by_time</p>
@@ -3978,7 +4506,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String flvVideoSeekMode;
 
         /**
-         * <p>The custom MP4 end parameter.</p>
+         * <p>The custom end parameter for MP4 seeking.</p>
          * 
          * <strong>example:</strong>
          * <p>m_end</p>
@@ -3987,7 +4515,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String mp4SeekEnd;
 
         /**
-         * <p>The custom MP4 start parameter.</p>
+         * <p>The custom start parameter for MP4 seeking.</p>
          * 
          * <strong>example:</strong>
          * <p>m_start</p>
@@ -3996,7 +4524,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String mp4SeekStart;
 
         /**
-         * <p>The rule content.</p>
+         * <p>The content of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>(http.host eq &quot;video.example.com&quot;)</p>
@@ -4006,6 +4534,10 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
         /**
          * <p>Specifies whether the rule is enabled. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -4014,7 +4546,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_example</p>
@@ -4023,7 +4555,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The execution order of the rule.</p>
+         * <p>The execution sequence of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -4032,7 +4564,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public String sequence;
 
         /**
-         * <p>Specifies whether to enable the audio seeking feature. Valid values:</p>
+         * <p>Specifies whether to enable the video seeking feature. Valid values:</p>
+         * <ul>
+         * <li><p>on: Enabled.</p>
+         * </li>
+         * <li><p>off: Disabled.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -4137,7 +4675,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
 
     public static class ListSiteFunctionsResponseBodyConfigs extends TeaModel {
         /**
-         * <p>The cache reserve configuration.</p>
+         * <p>The cache reserve.</p>
          */
         @NameInMap("CacheReserve")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCacheReserve> cacheReserve;
@@ -4149,13 +4687,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCacheRules> cacheRules;
 
         /**
-         * <p>The cache tag configuration. When using the purge-by-cache-tag feature, specifies the CacheTag name carried in the origin server response.</p>
+         * <p>The cache tags. When you use the cache tag-based refresh feature, this parameter specifies the name of the CacheTag carried in the origin server response.</p>
          */
         @NameInMap("CacheTags")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCacheTags> cacheTags;
 
         /**
-         * <p>The CNAME flattening configuration.</p>
+         * <p>The CNAME flattening feature.</p>
          */
         @NameInMap("CnameFlattening")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCnameFlattening> cnameFlattening;
@@ -4167,7 +4705,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCompressionRules> compressionRules;
 
         /**
-         * <p>The Chinese mainland network optimization configuration.</p>
+         * <p>The network optimization configuration for the Chinese mainland.</p>
          */
         @NameInMap("CrossBorderOptimization")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsCrossBorderOptimization> crossBorderOptimization;
@@ -4185,13 +4723,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsDevelopmentMode> developmentMode;
 
         /**
-         * <p>The error code redirect rules.</p>
+         * <p>The error code redirection rules.</p>
          */
         @NameInMap("ErrorPagesRedirects")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects> errorPagesRedirects;
 
         /**
-         * <p>The inbound request header modification rules.</p>
+         * <p>The HTTP incoming request header modification rules.</p>
          */
         @NameInMap("HttpIncomingRequestHeaderModificationRules")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpIncomingRequestHeaderModificationRules> httpIncomingRequestHeaderModificationRules;
@@ -4203,13 +4741,13 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpIncomingResponseHeaderModificationRules> httpIncomingResponseHeaderModificationRules;
 
         /**
-         * <p>The request header modification rules.</p>
+         * <p>The HTTP request header modification rules.</p>
          */
         @NameInMap("HttpRequestHeaderModificationRules")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRules> httpRequestHeaderModificationRules;
 
         /**
-         * <p>The response header modification rules.</p>
+         * <p>The HTTP response header modification rules.</p>
          */
         @NameInMap("HttpResponseHeaderModificationRules")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationRules> httpResponseHeaderModificationRules;
@@ -4221,7 +4759,7 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpsApplicationConfiguration> httpsApplicationConfiguration;
 
         /**
-         * <p>The HTTPS basic configuration.</p>
+         * <p>The basic HTTPS configuration.</p>
          */
         @NameInMap("HttpsBasicConfiguration")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsHttpsBasicConfiguration> httpsBasicConfiguration;
@@ -4244,6 +4782,9 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         @NameInMap("ManagedTransforms")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsManagedTransforms> managedTransforms;
 
+        /**
+         * <p>The Markdown for Agent feature configurations.</p>
+         */
         @NameInMap("MarkdownForAgent")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsMarkdownForAgent> markdownForAgent;
 
@@ -4278,22 +4819,25 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         public java.util.List<ListSiteFunctionsResponseBodyConfigsSeoBypass> seoBypass;
 
         /**
-         * <p>Site name exclusive. When enabled, other accounts cannot create sites or subsites with the same name as the current site.</p>
+         * <p>The exclusive site name configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.</p>
          */
         @NameInMap("SiteNameExclusive")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsSiteNameExclusive> siteNameExclusive;
 
         /**
-         * <p>Site acceleration pause. Temporarily pauses the proxy acceleration feature for the entire site. When enabled, all DNS records directly return record values to the client.</p>
+         * <p>The site pause configuration. It is used to temporarily pause the proxy acceleration feature for the entire site. After it is enabled, all DNS records directly return record values to clients.</p>
          */
         @NameInMap("SitePause")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsSitePause> sitePause;
 
         /**
-         * <p>The tiered cache configuration.</p>
+         * <p>The tiered cache.</p>
          */
         @NameInMap("TieredCache")
         public java.util.List<ListSiteFunctionsResponseBodyConfigsTieredCache> tieredCache;
+
+        @NameInMap("URLAuthRules")
+        public java.util.List<ListSiteFunctionsResponseBodyConfigsURLAuthRules> URLAuthRules;
 
         /**
          * <p>The video processing configurations.</p>
@@ -4520,6 +5064,14 @@ public class ListSiteFunctionsResponseBody extends TeaModel {
         }
         public java.util.List<ListSiteFunctionsResponseBodyConfigsTieredCache> getTieredCache() {
             return this.tieredCache;
+        }
+
+        public ListSiteFunctionsResponseBodyConfigs setURLAuthRules(java.util.List<ListSiteFunctionsResponseBodyConfigsURLAuthRules> URLAuthRules) {
+            this.URLAuthRules = URLAuthRules;
+            return this;
+        }
+        public java.util.List<ListSiteFunctionsResponseBodyConfigsURLAuthRules> getURLAuthRules() {
+            return this.URLAuthRules;
         }
 
         public ListSiteFunctionsResponseBodyConfigs setVideoProcessing(java.util.List<ListSiteFunctionsResponseBodyConfigsVideoProcessing> videoProcessing) {

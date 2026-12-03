@@ -8,7 +8,7 @@ public class CreateUserWafRulesetResponseBody extends TeaModel {
      * <p>The ID of the WAF ruleset.</p>
      * 
      * <strong>example:</strong>
-     * <p>665d3af3621bccf3fe29e1a4</p>
+     * <p>13778504</p>
      */
     @NameInMap("Id")
     public Long id;

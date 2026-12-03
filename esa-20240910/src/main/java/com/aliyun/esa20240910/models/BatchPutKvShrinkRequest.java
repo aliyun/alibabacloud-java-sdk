@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchPutKvShrinkRequest extends TeaModel {
     /**
-     * <p>The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2\*1000\*1000).</p>
+     * <p>The list of key-value pairs to batch set. The total size cannot exceed 2 MB (2*1000*1000).</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("KvList")

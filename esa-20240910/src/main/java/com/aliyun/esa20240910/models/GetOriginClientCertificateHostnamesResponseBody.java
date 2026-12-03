@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOriginClientCertificateHostnamesResponseBody extends TeaModel {
     /**
-     * <p>The associated hostnames.</p>
+     * <p>The list of bound domain names.</p>
      */
     @NameInMap("Hostnames")
     public java.util.List<String> hostnames;

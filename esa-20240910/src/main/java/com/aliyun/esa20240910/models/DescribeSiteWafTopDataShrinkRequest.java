@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeSiteWafTopDataShrinkRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query.</p>
-     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+     * <p>The end time of the data to retrieve.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <blockquote>
      * <p>The end time must be later than the start time.</p>
      * </blockquote>
@@ -25,7 +25,7 @@ public class DescribeSiteWafTopDataShrinkRequest extends TeaModel {
     public String fieldsShrink;
 
     /**
-     * <p>The time granularity for querying data. Unit: seconds.</p>
+     * <p>The time granularity of the queried data, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -44,7 +44,7 @@ public class DescribeSiteWafTopDataShrinkRequest extends TeaModel {
 
     /**
      * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
-     * <p>If this parameter is left empty, user-level data is queried.</p>
+     * <p>If this parameter is empty, user-level data is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>1150376036*****</p>
@@ -53,8 +53,8 @@ public class DescribeSiteWafTopDataShrinkRequest extends TeaModel {
     public String siteId;
 
     /**
-     * <p>The beginning of the time range to query.</p>
-     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+     * <p>The start time of the data to retrieve.</p>
+     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-08T16:00:00Z</p>

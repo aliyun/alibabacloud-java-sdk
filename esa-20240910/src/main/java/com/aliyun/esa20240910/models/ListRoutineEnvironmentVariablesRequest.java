@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListRoutineEnvironmentVariablesRequest extends TeaModel {
     /**
-     * <p>The environment name.</p>
-     * <p>Valid values:</p>
+     * <p>The name of the environment.
+     * Valid values:</p>
      * <ul>
-     * <li><code>production</code>: production environment</li>
-     * <li><code>staging</code>: staging environment</li>
+     * <li><code>production</code>: Production environment.</li>
+     * <li><code>staging</code>: Staging environment.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +20,7 @@ public class ListRoutineEnvironmentVariablesRequest extends TeaModel {
     public String env;
 
     /**
-     * <p>The keyword used to perform a case-insensitive fuzzy search on environment variable keys.</p>
+     * <p>The keyword used to perform a case-insensitive fuzzy search for environment variable keys and values.</p>
      * 
      * <strong>example:</strong>
      * <p>LOG</p>
@@ -29,7 +29,7 @@ public class ListRoutineEnvironmentVariablesRequest extends TeaModel {
     public String keyWord;
 
     /**
-     * <p>The function name.</p>
+     * <p>The name of the function.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

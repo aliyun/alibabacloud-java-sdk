@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetReleaseTimeResponseBody extends TeaModel {
     /**
-     * <p>The scheduled release time. Format: yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;.</p>
+     * <p>The scheduled release time. Format: yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-01-02T06:00:00Z</p>

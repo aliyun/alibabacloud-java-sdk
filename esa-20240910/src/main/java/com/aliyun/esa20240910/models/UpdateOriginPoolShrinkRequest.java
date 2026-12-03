@@ -8,7 +8,7 @@ public class UpdateOriginPoolShrinkRequest extends TeaModel {
      * <p>Specifies whether the origin address pool is enabled. Valid values:</p>
      * <ul>
      * <li>true: Enabled.</li>
-     * <li>false: Not enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class UpdateOriginPoolShrinkRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The origin address pool ID. You can call the <a href="~~ListOriginPools~~">ListOriginPools</a> operation to obtain the ID.</p>
+     * <p>The ID of the origin address pool. You can obtain the ID by calling the <a href="~~ListOriginPools~~">ListOriginPools</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,13 +28,13 @@ public class UpdateOriginPoolShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The origin server information added to the origin address pool. Use an array to pass multiple origin servers.</p>
+     * <p>The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.</p>
      */
     @NameInMap("Origins")
     public String originsShrink;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</p>
+     * <p>The ID of the site. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

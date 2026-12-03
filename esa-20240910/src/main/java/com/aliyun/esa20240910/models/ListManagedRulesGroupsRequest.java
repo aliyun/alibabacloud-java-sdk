@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListManagedRulesGroupsRequest extends TeaModel {
     /**
-     * <p>The page number for the paged query.</p>
+     * <p>The page number for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListManagedRulesGroupsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for the paged query.</p>
+     * <p>The number of entries per page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

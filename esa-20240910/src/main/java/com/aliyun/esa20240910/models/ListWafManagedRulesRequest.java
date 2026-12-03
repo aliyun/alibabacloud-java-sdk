@@ -14,8 +14,8 @@ public class ListWafManagedRulesRequest extends TeaModel {
      * <li>local file inclusion (LFI)</li>
      * <li>remote file inclusion (RFI)</li>
      * <li>webshell</li>
-     * <li>cross-site request forgery</li>
-     * <li>Others</li>
+     * <li>Cross-site request forgery</li>
+     * <li>Other</li>
      * <li>SEMA</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -36,7 +36,7 @@ public class ListWafManagedRulesRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The WAF instance ID.</p>
+     * <p>The ID of the WAF instance.</p>
      * 
      * <strong>example:</strong>
      * <p>esa-site-awmmx25y2igw</p>
@@ -45,7 +45,7 @@ public class ListWafManagedRulesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language type. The response is returned in the specified language. Valid values:</p>
+     * <p>The language type. The response is returned in this language. Valid values:</p>
      * <ul>
      * <li><strong>en</strong>: English.</li>
      * <li><strong>zh</strong>: Chinese.</li>
@@ -58,8 +58,8 @@ public class ListWafManagedRulesRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The managed ruleset configuration in JSON string format.</p>
-     * <p>Contains the AttackType, ProtectionLevel, Action, and ManagedRules subfields. When ProtectionLevel is set to -1 (custom mode), specify the status and action for each rule through the ManagedRules array.</p>
+     * <p>The configuration of the managed rule set, in JSON string format.</p>
+     * <p>This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. When ProtectionLevel is set to -1 (custom mode), you must specify the status and action of each rule by using the ManagedRules array.</p>
      */
     @NameInMap("ManagedRuleset")
     public ListWafManagedRulesRequestManagedRuleset managedRuleset;
@@ -84,8 +84,15 @@ public class ListWafManagedRulesRequest extends TeaModel {
 
     /**
      * <p>The currently saved protection level, which represents the existing configuration state in the database.</p>
-     * <p>Valid values: -1 (custom mode), 1 (loose), 2 (medium), 3 (strict), 4 (super strict).</p>
-     * <p>Difference from ManagedRuleset.ProtectionLevel: this parameter indicates the currently effective configuration, while ManagedRuleset.ProtectionLevel indicates the target value being passed in.</p>
+     * <p>Valid values:</p>
+     * <ul>
+     * <li>-1: Custom mode.</li>
+     * <li>1: Loose.</li>
+     * <li>2: Medium.</li>
+     * <li>3: Strict.</li>
+     * <li>4: Super strict.</li>
+     * </ul>
+     * <p>Difference from ManagedRuleset.ProtectionLevel: This field represents the currently effective configuration, whereas ManagedRuleset.ProtectionLevel represents the target value passed in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -97,13 +104,16 @@ public class ListWafManagedRulesRequest extends TeaModel {
      * <p>The query conditions.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Status\&quot;:\&quot;\&quot;,\&quot;ProtectionLevels\&quot;:[2,1],\&quot;Action\&quot;:\&quot;\&quot;,\&quot;IdNameLike\&quot;:\&quot;\&quot;}</p>
+     * <p>{&quot;Status&quot;:&quot;on&quot;}</p>
      */
     @NameInMap("QueryArgs")
     public ListWafManagedRulesRequestQueryArgs queryArgs;
 
     /**
      * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <blockquote>
+     * <p>You must specify SiteId when you call this operation. If you do not specify this parameter, the operation returns a 400 InvalidParameter error.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -198,8 +208,8 @@ public class ListWafManagedRulesRequest extends TeaModel {
 
     public static class ListWafManagedRulesRequestManagedRulesetManagedRules extends TeaModel {
         /**
-         * <p>The action for a single rule. This parameter takes effect only in custom mode (ProtectionLevel = -1).</p>
-         * <p>Common valid values: monitor, deny, js, captcha. The actual available values depend on the instance quota.</p>
+         * <p>The action to take for a single rule. This parameter takes effect only in custom mode (ProtectionLevel = -1).</p>
+         * <p>Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.</p>
          * 
          * <strong>example:</strong>
          * <p>js</p>
@@ -217,11 +227,11 @@ public class ListWafManagedRulesRequest extends TeaModel {
         public Long id;
 
         /**
-         * <p>The rule enabled status.</p>
+         * <p>The enabled status of the rule.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>on: enabled.</li>
-         * <li>off: disabled.</li>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -263,8 +273,8 @@ public class ListWafManagedRulesRequest extends TeaModel {
 
     public static class ListWafManagedRulesRequestManagedRuleset extends TeaModel {
         /**
-         * <p>The unified action when ProtectionLevel is greater than 0. This parameter cannot be empty in this case.</p>
-         * <p>Common valid values: monitor, deny, js, captcha. The actual available values depend on the instance quota.</p>
+         * <p>The unified action to take when ProtectionLevel is greater than 0. This parameter cannot be empty in this case.</p>
+         * <p>Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.</p>
          * 
          * <strong>example:</strong>
          * <p>monitor</p>
@@ -274,7 +284,7 @@ public class ListWafManagedRulesRequest extends TeaModel {
 
         /**
          * <p>The attack type encoding. The value cannot be 0.</p>
-         * <p>Example values: 11 (SQL injection), 12 (XSS), 13 (code execute), 14 (CRLF), 15 (local file inclusion (LFI)), 16 (remote file inclusion (RFI)), 17 (WebShell), 22 (command injection), 26 (SSRF), 27 (path traversal), 28 (protocol violation), 31 (scanner behavior).</p>
+         * <p>Example values: 11 (SQL injection), 12 (XSS), 13 (code execute), 14 (CRLF), 15 (local file inclusion (LFI)), 16 (remote file inclusion (RFI)), 17 (WebShell), 22 (command injection), 26 (SSRF), 27 (path traversal), 28 (protocol violation), and 31 (scanner behavior).</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -283,15 +293,22 @@ public class ListWafManagedRulesRequest extends TeaModel {
         public Integer attackType;
 
         /**
-         * <p>The rule configuration list in custom mode. This parameter is used only when ProtectionLevel is set to -1.</p>
-         * <p>Each element contains Id, Status, and Action, which are used to specify the enabled status and action for each managed rule.</p>
+         * <p>The list of rule configurations in custom mode. This parameter is used only when ProtectionLevel is set to -1.</p>
+         * <p>Each element includes Id, Status, and Action, which are used to specify the enabled status and action of each managed rule.</p>
          */
         @NameInMap("ManagedRules")
         public java.util.List<ListWafManagedRulesRequestManagedRulesetManagedRules> managedRules;
 
         /**
-         * <p>The protection level within the ruleset.</p>
-         * <p>Valid values: -1 (custom mode, specify each rule through ManagedRules), 1 (loose), 2 (medium), 3 (strict), 4 (super strict).</p>
+         * <p>The protection level within the rule set.</p>
+         * <p>Valid values:</p>
+         * <ul>
+         * <li>-1: Custom mode. Specify rules one by one by using ManagedRules.</li>
+         * <li>1: Loose.</li>
+         * <li>2: Medium.</li>
+         * <li>3: Strict.</li>
+         * <li>4: Super strict.</li>
+         * </ul>
          * <p>When the value is -1, ManagedRules cannot be empty. When the value is greater than 0, Action cannot be empty.</p>
          * 
          * <strong>example:</strong>
@@ -350,7 +367,7 @@ public class ListWafManagedRulesRequest extends TeaModel {
         public String action;
 
         /**
-         * <p>Fuzzy match by rule ID or rule name.</p>
+         * <p>The rule ID or rule name for a fuzzy query.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

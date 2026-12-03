@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPageShieldResponseBody extends TeaModel {
     /**
-     * <p>The switch status. Valid values:</p>
+     * <p>Indicates whether the feature is enabled. Valid values:</p>
      * <ul>
      * <li>on: Enabled.</li>
      * <li>off: Disabled.</li>
@@ -36,7 +36,7 @@ public class GetPageShieldResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.</p>
+     * <p>The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

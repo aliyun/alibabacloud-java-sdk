@@ -14,7 +14,7 @@ public class DescribeRatePlanPriceRequest extends TeaModel {
     public Integer amount;
 
     /**
-     * <p>The purchase duration, in months.</p>
+     * <p>The subscription period, in months.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeRatePlanPriceRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The plan name.</p>
+     * <p>The name of the plan.</p>
      * 
      * <strong>example:</strong>
      * <p>basic</p>

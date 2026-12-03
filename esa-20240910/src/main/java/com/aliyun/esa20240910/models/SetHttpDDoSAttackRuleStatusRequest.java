@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SetHttpDDoSAttackRuleStatusRequest extends TeaModel {
     /**
-     * <p>List of rule IDs to be operated on, separated by English commas (,).</p>
+     * <p>The IDs of the rules to be managed. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> interface to get this parameter.</p>
+     * <p>You can call the <a href="~~DescribeHttpDDoSAttackRules~~">DescribeHttpDDoSAttackRules</a> operation to obtain the rule IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,10 @@ public class SetHttpDDoSAttackRuleStatusRequest extends TeaModel {
     public String ruleIds;
 
     /**
-     * <p>Site ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> interface.</p>
+     * <p>The ID of the site. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <blockquote>
+     * <p>The site must use the Enterprise Edition plan and pass the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,10 +31,10 @@ public class SetHttpDDoSAttackRuleStatusRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>Rule status</p>
+     * <p>The status of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>on</strong>: Enable.</li>
-     * <li><strong>off</strong>: Disable.</li>
+     * <li><strong>on</strong>: Enabled.</li>
+     * <li><strong>off</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -19,7 +19,7 @@ public class CreateEnvironmentRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认环境</p>
+     * <p>Default environment</p>
      */
     @NameInMap("NextEnvironmentName")
     public String nextEnvironmentName;
@@ -29,13 +29,13 @@ public class CreateEnvironmentRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>(&quot;ip&quot; eq &quot;1.1.1.1&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDDoSPriceResponseBody extends TeaModel {
     /**
-     * <p>The price information.</p>
+     * <p>The pricing information.</p>
      */
     @NameInMap("PriceModel")
     public DescribeDDoSPriceResponseBodyPriceModel priceModel;
@@ -93,11 +93,11 @@ public class DescribeDDoSPriceResponseBody extends TeaModel {
         /**
          * <p>The currency. Valid values:</p>
          * <ul>
-         * <li><p>JPY: Japanese Yen.</p>
+         * <li><p>JPY: Japanese yen.</p>
          * </li>
-         * <li><p>USD: US Dollar.</p>
+         * <li><p>USD: US dollar.</p>
          * </li>
-         * <li><p>CNY: Chinese Yuan.</p>
+         * <li><p>CNY: Chinese yuan.</p>
          * </li>
          * </ul>
          * 
@@ -129,7 +129,7 @@ public class DescribeDDoSPriceResponseBody extends TeaModel {
         public DescribeDDoSPriceResponseBodyPriceModelRule rule;
 
         /**
-         * <p>The original price of the order. Original price = actual transaction price + discount amount.</p>
+         * <p>The original price of the order, which equals the actual transaction price plus the discount amount.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

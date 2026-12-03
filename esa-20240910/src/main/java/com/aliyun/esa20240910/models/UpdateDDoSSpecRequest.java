@@ -15,7 +15,7 @@ public class UpdateDDoSSpecRequest extends TeaModel {
     public String DDoSBillingMode;
 
     /**
-     * <p>The instance specification for Chinese mainland.</p>
+     * <p>The instance specifications in the Chinese mainland.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class UpdateDDoSSpecRequest extends TeaModel {
     public String DDoSBurstableDomesticProtection;
 
     /**
-     * <p>The instance specification for regions outside Chinese mainland.</p>
+     * <p>The instance specifications outside the Chinese mainland.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

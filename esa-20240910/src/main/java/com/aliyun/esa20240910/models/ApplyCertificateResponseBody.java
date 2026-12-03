@@ -29,7 +29,7 @@ public class ApplyCertificateResponseBody extends TeaModel {
     public String siteName;
 
     /**
-     * <p>The number of certificates applied for, which is the same as the number of input domain names.</p>
+     * <p>The number of certificates applied for, which is equal to the number of domain names specified.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

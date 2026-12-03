@@ -14,7 +14,7 @@ public class TraceSiteRequest extends TeaModel {
     public TraceSiteRequestBody body;
 
     /**
-     * <p>The environment context. This parameter is optional.</p>
+     * <p>The context information. This parameter is optional.</p>
      */
     @NameInMap("Context")
     public TraceSiteRequestContext context;
@@ -56,7 +56,7 @@ public class TraceSiteRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The URL of the request.</p>
+     * <p>The request URL.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class TraceSiteRequest extends TeaModel {
 
     public static class TraceSiteRequestBody extends TeaModel {
         /**
-         * <p>The content in JSON format. If both JSON format content and plain text content are specified, the JSON format content takes precedence.</p>
+         * <p>The JSON-formatted content. If both JSON-formatted content and plain text content are specified, the JSON-formatted content takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;request_id&quot;,&quot;3f809c32&quot;}</p>
@@ -170,7 +170,7 @@ public class TraceSiteRequest extends TeaModel {
 
     public static class TraceSiteRequestContextGeoLocation extends TeaModel {
         /**
-         * <p>The country/region code.</p>
+         * <p>The country or region code.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -179,7 +179,7 @@ public class TraceSiteRequest extends TeaModel {
         public String countryCode;
 
         /**
-         * <p>The Internet service provider (ISP) code. This parameter is valid only when the country or region is the Chinese mainland.</p>
+         * <p>The ISP code. Valid only when the country or region is the Chinese mainland.</p>
          * 
          * <strong>example:</strong>
          * <p>100025</p>
@@ -188,7 +188,7 @@ public class TraceSiteRequest extends TeaModel {
         public String ispCode;
 
         /**
-         * <p>The region or province code. This parameter is valid only when the country or region is the Chinese mainland.</p>
+         * <p>The region or province code. Valid only when the country or region is the Chinese mainland.</p>
          * 
          * <strong>example:</strong>
          * <p>CN-BJ</p>
@@ -229,7 +229,7 @@ public class TraceSiteRequest extends TeaModel {
 
     public static class TraceSiteRequestContext extends TeaModel {
         /**
-         * <p>The simulated geolocation information.</p>
+         * <p>The simulated geographic location information.</p>
          */
         @NameInMap("GeoLocation")
         public TraceSiteRequestContextGeoLocation geoLocation;
@@ -268,7 +268,7 @@ public class TraceSiteRequest extends TeaModel {
 
     public static class TraceSiteRequestCookies extends TeaModel {
         /**
-         * <p>The cookie name.</p>
+         * <p>The name of the cookie.</p>
          * 
          * <strong>example:</strong>
          * <p>sessionId</p>
@@ -277,7 +277,7 @@ public class TraceSiteRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The cookie value.</p>
+         * <p>The value of the cookie.</p>
          * 
          * <strong>example:</strong>
          * <p>f9ca1f7d-15bb-4c60-ad99-71b8e3e4985b</p>
@@ -310,7 +310,7 @@ public class TraceSiteRequest extends TeaModel {
 
     public static class TraceSiteRequestHeaders extends TeaModel {
         /**
-         * <p>The HTTP request header name.</p>
+         * <p>The name of the HTTP request header.</p>
          * 
          * <strong>example:</strong>
          * <p>User-Agent</p>
@@ -319,7 +319,7 @@ public class TraceSiteRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The HTTP request header value.</p>
+         * <p>The value of the HTTP request header.</p>
          * 
          * <strong>example:</strong>
          * <p>trace-test</p>

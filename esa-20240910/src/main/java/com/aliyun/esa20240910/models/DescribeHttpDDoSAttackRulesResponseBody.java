@@ -23,7 +23,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>D4030CD2-0D9D-5E92-B358-421AE58307C6</p>
@@ -32,7 +32,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>A list of rule details.</p>
+     * <p>The list of rule information.</p>
      */
     @NameInMap("RuleInfos")
     public java.util.List<DescribeHttpDDoSAttackRulesResponseBodyRuleInfos> ruleInfos;
@@ -93,7 +93,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
 
     public static class DescribeHttpDDoSAttackRulesResponseBodyRuleInfos extends TeaModel {
         /**
-         * <p>The action to perform.</p>
+         * <p>The action.</p>
          * 
          * <strong>example:</strong>
          * <p>deny</p>
@@ -111,7 +111,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
         public String defaultAction;
 
         /**
-         * <p>The ID of the protection rule used for log records.</p>
+         * <p>The attack prevention rule ID for log records.</p>
          * 
          * <strong>example:</strong>
          * <p>100010</p>
@@ -120,16 +120,16 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
         public Integer logRuleId;
 
         /**
-         * <p>The description of the rule.</p>
+         * <p>The rule description.</p>
          * 
          * <strong>example:</strong>
-         * <p>The HTTP request\&quot;s Accept header contains invalid features#1</p>
+         * <p>The HTTP request&quot;s Accept header contains invalid features#1</p>
          */
         @NameInMap("RuleDesc")
         public String ruleDesc;
 
         /**
-         * <p>The ID of the HTTP DDoS protection rule.</p>
+         * <p>The HTTP DDoS rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>20203578</p>
@@ -147,7 +147,7 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
         public String ruleIdInfo;
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>Illegal request。</p>
@@ -156,12 +156,10 @@ public class DescribeHttpDDoSAttackRulesResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The status of the rule. Valid values:</p>
+         * <p>The rule status. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong>: The rule is enabled.</p>
-         * </li>
-         * <li><p><strong>off</strong>: The rule is disabled.</p>
-         * </li>
+         * <li><strong>on</strong>: The rule is enabled.</li>
+         * <li><strong>off</strong>: The rule is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

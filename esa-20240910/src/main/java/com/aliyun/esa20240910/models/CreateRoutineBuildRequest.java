@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRoutineBuildRequest extends TeaModel {
     /**
-     * <p>The OSS object URL. This parameter is required in upload mode but is not required in git mode.</p>
+     * <p>The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket.oss-.aliyuncs.com/key">https://bucket.oss-.aliyuncs.com/key</a></p>
@@ -14,7 +14,7 @@ public class CreateRoutineBuildRequest extends TeaModel {
     public String artifactUrl;
 
     /**
-     * <p>The name of the branch to build. This parameter is not required in upload mode but is required in git mode.</p>
+     * <p>The name of the branch to build. This parameter is required in Git mode and not required in upload mode.</p>
      * 
      * <strong>example:</strong>
      * <p>main</p>
@@ -23,7 +23,7 @@ public class CreateRoutineBuildRequest extends TeaModel {
     public String branch;
 
     /**
-     * <p>The ER name.</p>
+     * <p>The name of the ER.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

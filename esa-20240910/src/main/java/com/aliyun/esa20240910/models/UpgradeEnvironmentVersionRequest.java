@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class UpgradeEnvironmentVersionRequest extends TeaModel {
     /**
-     * <p>The environment name. The version of this environment is upgraded and deployed to the environment with the next priority level.</p>
+     * <p>The name of the environment. The version of this environment is upgraded and deployed to the environment at the next priority level.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认环境</p>
+     * <p>Default environment</p>
      */
     @NameInMap("EnvironmentName")
     public String environmentName;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

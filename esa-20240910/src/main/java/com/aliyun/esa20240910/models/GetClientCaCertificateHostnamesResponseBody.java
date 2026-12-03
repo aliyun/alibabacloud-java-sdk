@@ -11,7 +11,7 @@ public class GetClientCaCertificateHostnamesResponseBody extends TeaModel {
     public java.util.List<String> hostnames;
 
     /**
-     * <p>The client CA certificate ID.</p>
+     * <p>The ID of the client CA certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>babaded901474b9693acf530e0fb****</p>
@@ -29,7 +29,7 @@ public class GetClientCaCertificateHostnamesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123</p>
@@ -38,7 +38,7 @@ public class GetClientCaCertificateHostnamesResponseBody extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The site name.</p>
+     * <p>The name of the site.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>

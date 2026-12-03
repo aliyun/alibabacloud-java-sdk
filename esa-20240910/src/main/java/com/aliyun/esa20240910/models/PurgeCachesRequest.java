@@ -129,6 +129,9 @@ public class PurgeCachesRequest extends TeaModel {
          * <ul>
          * <li>Language codes follow the ISO 639-1 or BCP 47 standard. For example, set this to zh to refresh content in Chinese.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;UserDeviceType&quot;:&quot;desktop&quot;,&quot;UserLanguage&quot;:&quot;zh-CN&quot;}</p>
          */
         @NameInMap("Headers")
         public java.util.Map<String, String> headers;

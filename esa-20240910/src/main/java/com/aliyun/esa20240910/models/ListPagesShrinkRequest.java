@@ -14,7 +14,7 @@ public class ListPagesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Default value: 20.</p>
+     * <p>The page size. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListPagesShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The query parameters passed in JSON format, which contain various filter conditions.</p>
+     * <p>The query parameters passed in JSON format, which include various filter conditions.</p>
      */
     @NameInMap("QueryArgs")
     public String queryArgsShrink;

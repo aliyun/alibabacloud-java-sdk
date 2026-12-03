@@ -57,11 +57,11 @@ public class CreateVideoProcessingRequest extends TeaModel {
      * <p>The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are supported:</p>
      * <ul>
      * <li>Match all incoming requests: set the value to true.</li>
-     * <li>Match specified requests: set the value to a custom expression, for example: (http.host eq \&quot;video.example.com\&quot;)</li>
+     * <li>Match specified requests: set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;)</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;

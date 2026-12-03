@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
     /**
-     * <p>List of origin statuses under the load balancer.</p>
+     * <p>The list of origin server statuses under the load balancing instance.</p>
      */
     @NameInMap("OriginStatus")
     public java.util.List<ListLoadBalancerOriginStatusResponseBodyOriginStatus> originStatus;
 
     /**
-     * <p>Request ID, used for tracking the request.</p>
+     * <p>The request ID, which is used to track the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0AEDAF20-4DDF-4165-8750-47FF9C1929C9</p>
@@ -42,7 +42,7 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
 
     public static class ListLoadBalancerOriginStatusResponseBodyOriginStatus extends TeaModel {
         /**
-         * <p>ID of the load balancer.</p>
+         * <p>The ID of the load balancing instance.</p>
          * 
          * <strong>example:</strong>
          * <p>99874066052****</p>
@@ -51,7 +51,7 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
         public Long loadBalancerId;
 
         /**
-         * <p>ID of the origin.</p>
+         * <p>The origin server ID.</p>
          * 
          * <strong>example:</strong>
          * <p>99750209487****</p>
@@ -60,7 +60,7 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
         public Long originId;
 
         /**
-         * <p>ID of the source address pool.</p>
+         * <p>The origin address pool ID.</p>
          * 
          * <strong>example:</strong>
          * <p>99750209487****</p>
@@ -69,7 +69,7 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
         public Long poolId;
 
         /**
-         * <p>The origin pool to which the source belongs, under this load balancer. Only \&quot;default_pool\&quot; (default address pool) will be displayed; other types will return an empty string.</p>
+         * <p>The type of the origin IPAM pool to which the origin server belongs under the load balancing instance. Only default_pool (default IPAM pool) is displayed. For other types, an empty string is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>default_pool</p>
@@ -78,7 +78,7 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
         public String poolType;
 
         /**
-         * <p>Reason for the probe failure.</p>
+         * <p>The reason for the probe failure.</p>
          * 
          * <strong>example:</strong>
          * <p>TCP connection error</p>
@@ -87,12 +87,12 @@ public class ListLoadBalancerOriginStatusResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>Status of the origin:</p>
+         * <p>The origin server status. Valid values:</p>
          * <ul>
-         * <li>Healthy(healthy): The probe result is available.</li>
-         * <li>Unhealthy(unhealthy): The probe result is unavailable.</li>
-         * <li>Unknown(unknown): Unknown, the monitor has not yet probed.</li>
-         * <li>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</li>
+         * <li>healthy: The probe result indicates that the origin server is active.</li>
+         * <li>unhealthy: The probe result indicates that the origin server is unavailable.</li>
+         * <li>unknown: The status is unknown because the monitor has not probed the origin server yet.</li>
+         * <li>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.</li>
          * </ul>
          * 
          * <strong>example:</strong>

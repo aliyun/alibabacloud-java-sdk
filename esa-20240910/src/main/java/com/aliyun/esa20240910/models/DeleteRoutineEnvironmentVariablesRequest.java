@@ -5,11 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteRoutineEnvironmentVariablesRequest extends TeaModel {
     /**
-     * <p>The environment name.</p>
-     * <p>Valid values:</p>
+     * <p>The environment name. Valid values:</p>
      * <ul>
-     * <li><code>staging</code>: staging environment</li>
-     * <li><code>production</code>: production environment</li>
+     * <li><code>staging</code>: the test environment.</li>
+     * <li><code>production</code>: the production environment.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +29,7 @@ public class DeleteRoutineEnvironmentVariablesRequest extends TeaModel {
     public java.util.List<String> environmentVariableKeys;
 
     /**
-     * <p>The name of the Routine function.</p>
+     * <p>The name of the routine function.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -224,7 +224,7 @@ public class UpdateOriginRuleRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;

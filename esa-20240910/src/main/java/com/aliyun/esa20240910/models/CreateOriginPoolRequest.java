@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateOriginPoolRequest extends TeaModel {
     /**
-     * <p>Specifies whether the origin pool is enabled.</p>
+     * <p>Specifies whether the origin pool is enabled. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: enabled</p>
-     * </li>
-     * <li><p><code>false</code>: disabled</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,13 +28,13 @@ public class CreateOriginPoolRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The list of origins to add to the origin pool. Use an array to specify multiple origins.</p>
+     * <p>The origin servers added to the origin pool. Specify multiple origin servers as an array.</p>
      */
     @NameInMap("Origins")
     public java.util.List<CreateOriginPoolRequestOrigins> origins;
 
     /**
-     * <p>The site ID. To obtain this ID, call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,14 +93,10 @@ public class CreateOriginPoolRequest extends TeaModel {
         /**
          * <p>The authentication type. Valid values:</p>
          * <ul>
-         * <li><p><code>public</code>: Public read/write. Use this for public OSS or AWS S3 buckets.</p>
-         * </li>
-         * <li><p><code>private_same_account</code>: Private authentication for an OSS bucket in the same Alibaba Cloud account.</p>
-         * </li>
-         * <li><p><code>private_cross_account</code>: Private authentication for an OSS bucket in a different Alibaba Cloud account.</p>
-         * </li>
-         * <li><p><code>private</code>: Private authentication for an AWS S3 bucket.</p>
-         * </li>
+         * <li>public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.</li>
+         * <li>private_same_account: private access within the same account. Used when the origin server is an OSS origin server and the authentication type is private access within the same account.</li>
+         * <li>private_cross_account: private access across accounts. Used when the origin server is an OSS origin server and the authentication type is private access across accounts.</li>
+         * <li>private: private access. Used when the origin server is an S3 origin server and the authentication type is private access.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -112,7 +106,7 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String authType;
 
         /**
-         * <p>The region of the origin. Required for AWS S3 origins.</p>
+         * <p>The origin server region required when the origin server is AWS S3.</p>
          * 
          * <strong>example:</strong>
          * <p>us-east-1</p>
@@ -130,7 +124,7 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String secretKey;
 
         /**
-         * <p>The signature version. Required for AWS S3 origins.</p>
+         * <p>The signature version required when the origin server is AWS S3.</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -187,7 +181,7 @@ public class CreateOriginPoolRequest extends TeaModel {
 
     public static class CreateOriginPoolRequestOrigins extends TeaModel {
         /**
-         * <p>The address of the origin. For example, www\.example.com.</p>
+         * <p>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -196,18 +190,16 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String address;
 
         /**
-         * <p>The authentication configuration for the origin. Required if the origin is an OSS or AWS S3 bucket that requires authentication.</p>
+         * <p>The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.</p>
          */
         @NameInMap("AuthConf")
         public CreateOriginPoolRequestOriginsAuthConf authConf;
 
         /**
-         * <p>Specifies whether the origin is enabled.</p>
+         * <p>Specifies whether the origin server is enabled. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: enabled</p>
-         * </li>
-         * <li><p><code>false</code>: disabled</p>
-         * </li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -217,7 +209,7 @@ public class CreateOriginPoolRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The request header to include in back-to-origin requests. Only the <code>Host</code> header is supported.</p>
+         * <p>The request header included in back-to-origin requests. Only the Host header is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -230,16 +222,12 @@ public class CreateOriginPoolRequest extends TeaModel {
         public Object header;
 
         /**
-         * <p>The IP protocol version for back-to-origin requests. Valid values:</p>
+         * <p>The IP protocol version used for back-to-origin requests. Valid values:</p>
          * <ul>
-         * <li><p><code>round_robin</code>: Default. Randomly selects an IPv4 or IPv6 origin.</p>
-         * </li>
-         * <li><p><code>ipv4_first</code>: Prioritizes IPv4 origins.</p>
-         * </li>
-         * <li><p><code>ipv6_first</code>: Prioritizes IPv6 origins.</p>
-         * </li>
-         * <li><p><code>follow</code>: Uses the same IP protocol version as the client\&quot;s request.</p>
-         * </li>
+         * <li>round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.</li>
+         * <li>ipv4_first: prioritizes IPv4 origin servers.</li>
+         * <li>ipv6_first: prioritizes IPv6 origin servers.</li>
+         * <li>follow: prioritizes the IP version used by the client.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -249,7 +237,7 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String ipVersionPolicy;
 
         /**
-         * <p>The name of the origin. The name must be unique within the origin pool.</p>
+         * <p>The name of the origin server. The name must be unique within an origin pool.</p>
          * 
          * <strong>example:</strong>
          * <p>origin1</p>
@@ -258,14 +246,12 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The type of the origin. Valid values:</p>
+         * <p>The type of the origin server. Valid values:</p>
          * <ul>
-         * <li><p><code>ip_domain</code>: An IP address or a domain name.</p>
-         * </li>
-         * <li><p><code>OSS</code>: An Alibaba Cloud OSS bucket.</p>
-         * </li>
-         * <li><p><code>S3</code>: An AWS S3 bucket.</p>
-         * </li>
+         * <li>ip_domain: an origin server specified by an IP address or a domain name.</li>
+         * <li>OSS: an OSS origin server.</li>
+         * <li>S3: an AWS S3 origin server.</li>
+         * <li>tunnel_route: a tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType and SourceInfo.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,7 +261,7 @@ public class CreateOriginPoolRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The weight of the origin. The value must be an integer from 0 to 100.</p>
+         * <p>The weight of the origin server. Valid values: integers from 0 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

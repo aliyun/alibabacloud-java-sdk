@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     /**
-     * <p>The Layer 4 application ID. You can call the <a href="~~ListTransportLayerApplications~~">ListTransportLayerApplications</a> operation to obtain the application ID.</p>
+     * <p>The Layer 4 application ID. You can obtain the ID by calling the <a href="~~ListTransportLayerApplications~~">ListTransportLayerApplications</a> API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public Long applicationId;
 
     /**
-     * <p>Specifies whether to enable network access optimization for the Chinese mainland. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable network access optimization for the Chinese mainland. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enable.</li>
+     * <li>off: Disable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,10 +28,10 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public String crossBorderOptimization;
 
     /**
-     * <p>The IP access rule switch. When enabled, WAF IP access rules take effect for the Layer 4 application. Valid values:</p>
+     * <p>Specifies whether to enable the IP access rule. After this feature is enabled, the IP access rules in WAF take effect for the Layer 4 application. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enable.</li>
+     * <li>off: Disable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,10 +41,10 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public String ipAccessRule;
 
     /**
-     * <p>The IPv6 switch. Valid values:</p>
+     * <p>Specifies whether to enable IPv6. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enable.</li>
+     * <li>off: Disable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,10 +54,10 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public String ipv6;
 
     /**
-     * <p>Specifies whether to enable keep-alive protection. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable connection keep-alive protection. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enable.</li>
+     * <li>off: Disable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,13 +67,13 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public String keepAliveProtection;
 
     /**
-     * <p>The list of forwarding rules. For each rule, all parameters except the comment are required.</p>
+     * <p>The list of forwarding rules. For rule details, all parameters except the comment are required for each rule.</p>
      */
     @NameInMap("Rules")
     public String rulesShrink;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -83,10 +83,10 @@ public class UpdateTransportLayerApplicationShrinkRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>Specifies whether to enable static IP. This feature is disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable the static IP address feature. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: Enable.</li>
+     * <li>off: Disable.</li>
      * </ul>
      * 
      * <strong>example:</strong>

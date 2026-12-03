@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOriginProtectionResponseBody extends TeaModel {
     /**
-     * <p>Automatically enable the latest origin IP list.</p>
+     * <p>Specifies whether to automatically enable the latest back-to-origin IP addresses list.</p>
      * 
      * <strong>example:</strong>
      * <p>off</p>
@@ -14,28 +14,28 @@ public class GetOriginProtectionResponseBody extends TeaModel {
     public String autoConfirmIPList;
 
     /**
-     * <p>The current origin IP whitelist used by the site.</p>
+     * <p>The current back-to-origin IP addresses whitelist used by the site.</p>
      */
     @NameInMap("CurrentIPWhitelist")
     public GetOriginProtectionResponseBodyCurrentIPWhitelist currentIPWhitelist;
 
     /**
-     * <p>The changed origin IP whitelist.</p>
+     * <p>The changed back-to-origin IP addresses whitelist.</p>
      */
     @NameInMap("DiffIPWhitelist")
     public GetOriginProtectionResponseBodyDiffIPWhitelist diffIPWhitelist;
 
     /**
-     * <p>The latest origin IP whitelist.</p>
+     * <p>The latest back-to-origin IP addresses whitelist.</p>
      */
     @NameInMap("LatestIPWhitelist")
     public GetOriginProtectionResponseBodyLatestIPWhitelist latestIPWhitelist;
 
     /**
-     * <p>Indicates whether the origin IP whitelist needs to be updated. When the current origin IP whitelist differs from the latest origin IP whitelist, an update is needed and this value returns true.</p>
+     * <p>Specifies whether the back-to-origin IP addresses whitelist needs to be updated. If the back-to-origin IP addresses whitelist in use differs from the latest back-to-origin IP addresses whitelist, it must be updated and this parameter returns true. Valid values:</p>
      * <ul>
-     * <li>true: Update is needed.</li>
-     * <li>false: No update is needed.</li>
+     * <li>true: Needs to be updated.</li>
+     * <li>false: Does not need to be updated.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
     public Boolean needUpdate;
 
     /**
-     * <p>Origin convergence switch:</p>
+     * <p>The back-to-origin convergence switch. Valid values:</p>
      * <ul>
      * <li>on: Enabled.</li>
      * <li>off: Disabled.</li>
@@ -58,7 +58,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
     public String originConverge;
 
     /**
-     * <p>Origin protection switch:</p>
+     * <p>The origin server protection switch. Valid values:</p>
      * <ul>
      * <li>on: Enabled.</li>
      * <li>off: Disabled.</li>
@@ -71,25 +71,25 @@ public class GetOriginProtectionResponseBody extends TeaModel {
     public String originProtection;
 
     /**
-     * <p>The regional origin IP whitelist currently used by the site.</p>
+     * <p>The current area back-to-origin IP addresses whitelist used by the site.</p>
      */
     @NameInMap("RegionalCurrentIPWhitelist")
     public GetOriginProtectionResponseBodyRegionalCurrentIPWhitelist regionalCurrentIPWhitelist;
 
     /**
-     * <p>The changed regional origin IP whitelist.</p>
+     * <p>The changed area back-to-origin IP addresses whitelist.</p>
      */
     @NameInMap("RegionalDiffIPWhitelist")
     public GetOriginProtectionResponseBodyRegionalDiffIPWhitelist regionalDiffIPWhitelist;
 
     /**
-     * <p>The latest regional origin IP whitelist.</p>
+     * <p>The latest area back-to-origin IP addresses whitelist.</p>
      */
     @NameInMap("RegionalLatestIPWhitelist")
     public GetOriginProtectionResponseBodyRegionalLatestIPWhitelist regionalLatestIPWhitelist;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CB1A380B-09F0-41BB-A198-72F8FD6DA2FE</p>
@@ -98,7 +98,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Site ID.</p>
+     * <p>The site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456****</p>
@@ -209,13 +209,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyCurrentIPWhitelist extends TeaModel {
         /**
-         * <p>The current origin IP whitelist used by the site, IPv4 addresses or CIDR blocks.</p>
+         * <p>The IPv4 addresses or CIDR blocks in the current back-to-origin IP addresses whitelist used by the site.</p>
          */
         @NameInMap("IPv4")
         public java.util.List<String> IPv4;
 
         /**
-         * <p>The current origin IP whitelist used by the site, IPv6 addresses or CIDR blocks.</p>
+         * <p>The IPv6 addresses or CIDR blocks in the current back-to-origin IP addresses whitelist used by the site.</p>
          */
         @NameInMap("IPv6")
         public java.util.List<String> IPv6;
@@ -245,13 +245,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyDiffIPWhitelistAddedIPWhitelist extends TeaModel {
         /**
-         * <p>Origin IP whitelist, IPv4 addresses or CIDR blocks.</p>
+         * <p>The IPv4 addresses or CIDR blocks in the added back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv4")
         public java.util.List<String> IPv4;
 
         /**
-         * <p>Origin IP whitelist, IPv6 addresses or CIDR blocks.</p>
+         * <p>The IPv6 addresses or CIDR blocks in the added back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv6")
         public java.util.List<String> IPv6;
@@ -281,13 +281,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyDiffIPWhitelistNoChangeIpWhitelist extends TeaModel {
         /**
-         * <p>Origin IP whitelist, IPv4 addresses or CIDR blocks.</p>
+         * <p>The IPv4 addresses or CIDR blocks in the unchanged back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv4")
         public java.util.List<String> IPv4;
 
         /**
-         * <p>Origin IP whitelist, IPv6 addresses or CIDR blocks.</p>
+         * <p>The IPv6 addresses or CIDR blocks in the unchanged back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv6")
         public java.util.List<String> IPv6;
@@ -317,13 +317,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyDiffIPWhitelistRemovedIPWhitelist extends TeaModel {
         /**
-         * <p>Origin IP whitelist, IPv4 addresses or CIDR blocks.</p>
+         * <p>The IPv4 addresses or CIDR blocks in the deleted back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv4")
         public java.util.List<String> IPv4;
 
         /**
-         * <p>Origin IP whitelist, IPv6 addresses or CIDR blocks.</p>
+         * <p>The IPv6 addresses or CIDR blocks in the deleted back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv6")
         public java.util.List<String> IPv6;
@@ -353,19 +353,19 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyDiffIPWhitelist extends TeaModel {
         /**
-         * <p>The added origin IP whitelist entries.</p>
+         * <p>The added back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("AddedIPWhitelist")
         public GetOriginProtectionResponseBodyDiffIPWhitelistAddedIPWhitelist addedIPWhitelist;
 
         /**
-         * <p>The unchanged origin IP whitelist entries.</p>
+         * <p>The unchanged back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("NoChangeIpWhitelist")
         public GetOriginProtectionResponseBodyDiffIPWhitelistNoChangeIpWhitelist noChangeIpWhitelist;
 
         /**
-         * <p>The removed origin IP whitelist entries.</p>
+         * <p>The deleted back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RemovedIPWhitelist")
         public GetOriginProtectionResponseBodyDiffIPWhitelistRemovedIPWhitelist removedIPWhitelist;
@@ -403,13 +403,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyLatestIPWhitelist extends TeaModel {
         /**
-         * <p>The latest origin IP whitelist, IPv4 addresses or CIDR blocks.</p>
+         * <p>The IPv4 addresses or CIDR blocks in the latest back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv4")
         public java.util.List<String> IPv4;
 
         /**
-         * <p>The latest origin IP whitelist, IPv6 addresses or CIDR blocks.</p>
+         * <p>The IPv6 addresses or CIDR blocks in the latest back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("IPv6")
         public java.util.List<String> IPv6;
@@ -439,7 +439,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalCurrentIPWhitelistRegionalIPv4 extends TeaModel {
         /**
-         * <p>IPv4 CIDR block.</p>
+         * <p>The IPv4 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -448,10 +448,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv4 region. Valid values:</p>
+         * <p>The IPv4 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -485,7 +485,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalCurrentIPWhitelistRegionalIPv6 extends TeaModel {
         /**
-         * <p>IPv6 CIDR block.</p>
+         * <p>The IPv6 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -494,10 +494,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv6 region. Valid values:</p>
+         * <p>The IPv6 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -531,13 +531,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalCurrentIPWhitelist extends TeaModel {
         /**
-         * <p>The regional origin IP whitelist currently used by the site, IPv4 CIDR blocks and regions.</p>
+         * <p>The IPv4 CIDR blocks and areas in the current area back-to-origin IP addresses whitelist used by the site.</p>
          */
         @NameInMap("RegionalIPv4")
         public java.util.List<GetOriginProtectionResponseBodyRegionalCurrentIPWhitelistRegionalIPv4> regionalIPv4;
 
         /**
-         * <p>The regional origin IP whitelist currently used by the site, IPv6 CIDR blocks and regions.</p>
+         * <p>The IPv6 CIDR blocks and areas in the current area back-to-origin IP addresses whitelist used by the site.</p>
          */
         @NameInMap("RegionalIPv6")
         public java.util.List<GetOriginProtectionResponseBodyRegionalCurrentIPWhitelistRegionalIPv6> regionalIPv6;
@@ -567,7 +567,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelistRegionalIPv4 extends TeaModel {
         /**
-         * <p>IPv4 CIDR block.</p>
+         * <p>The IPv4 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -576,10 +576,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv4 region. Valid values:</p>
+         * <p>The IPv4 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -613,7 +613,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelistRegionalIPv6 extends TeaModel {
         /**
-         * <p>IPv6 CIDR block.</p>
+         * <p>The IPv6 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -622,10 +622,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv6 region. Valid values:</p>
+         * <p>The IPv6 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -659,13 +659,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelist extends TeaModel {
         /**
-         * <p>Regional origin IP whitelist, IPv4 CIDR blocks and regions.</p>
+         * <p>The IPv4 CIDR blocks and areas in the added area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RegionalIPv4")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelistRegionalIPv4> regionalIPv4;
 
         /**
-         * <p>Regional origin IP whitelist, IPv6 CIDR blocks and regions.</p>
+         * <p>The IPv6 CIDR blocks and areas in the added area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RegionalIPv6")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelistRegionalIPv6> regionalIPv6;
@@ -695,7 +695,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelistRegionalIPv4 extends TeaModel {
         /**
-         * <p>IPv4 CIDR block.</p>
+         * <p>The IPv4 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -704,10 +704,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv4 region. Valid values:</p>
+         * <p>The IPv4 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -741,7 +741,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelistRegionalIPv6 extends TeaModel {
         /**
-         * <p>IPv6 CIDR block.</p>
+         * <p>The IPv6 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -750,10 +750,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv6 region. Valid values:</p>
+         * <p>The IPv6 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -787,13 +787,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelist extends TeaModel {
         /**
-         * <p>Regional origin IP whitelist, IPv4 CIDR blocks and regions.</p>
+         * <p>The area back-to-origin IP addresses whitelist, IPv4 CIDR blocks, and areas.</p>
          */
         @NameInMap("RegionalIPv4")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelistRegionalIPv4> regionalIPv4;
 
         /**
-         * <p>Regional origin IP whitelist, IPv6 CIDR blocks and regions.</p>
+         * <p>The area back-to-origin IP addresses whitelist, IPv6 CIDR blocks, and areas.</p>
          */
         @NameInMap("RegionalIPv6")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelistRegionalIPv6> regionalIPv6;
@@ -823,7 +823,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelistRegionalIPv4 extends TeaModel {
         /**
-         * <p>IPv4 CIDR block.</p>
+         * <p>The IPv4 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -832,10 +832,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv4 region. Valid values:</p>
+         * <p>The IPv4 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -869,7 +869,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelistRegionalIPv6 extends TeaModel {
         /**
-         * <p>IPv6 CIDR block.</p>
+         * <p>The IPv6 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -878,10 +878,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv6 region. Valid values:</p>
+         * <p>The IPv6 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -915,13 +915,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelist extends TeaModel {
         /**
-         * <p>Regional origin IP whitelist, IPv4 CIDR blocks and regions.</p>
+         * <p>The area back-to-origin IP addresses whitelist, IPv4 CIDR blocks, and areas.</p>
          */
         @NameInMap("RegionalIPv4")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelistRegionalIPv4> regionalIPv4;
 
         /**
-         * <p>Regional origin IP whitelist, IPv6 CIDR blocks and regions.</p>
+         * <p>The area back-to-origin IP addresses whitelist, IPv6 CIDR blocks, and areas.</p>
          */
         @NameInMap("RegionalIPv6")
         public java.util.List<GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelistRegionalIPv6> regionalIPv6;
@@ -951,19 +951,19 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalDiffIPWhitelist extends TeaModel {
         /**
-         * <p>The added regional origin IP whitelist entries.</p>
+         * <p>The added area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("AddedIPRegionWhitelist")
         public GetOriginProtectionResponseBodyRegionalDiffIPWhitelistAddedIPRegionWhitelist addedIPRegionWhitelist;
 
         /**
-         * <p>The unchanged regional origin IP whitelist entries.</p>
+         * <p>The unchanged area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("NoChangeIpWhitelist")
         public GetOriginProtectionResponseBodyRegionalDiffIPWhitelistNoChangeIpWhitelist noChangeIpWhitelist;
 
         /**
-         * <p>The removed regional origin IP whitelist entries.</p>
+         * <p>The deleted area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RemovedIPRegionWhitelist")
         public GetOriginProtectionResponseBodyRegionalDiffIPWhitelistRemovedIPRegionWhitelist removedIPRegionWhitelist;
@@ -1001,7 +1001,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalLatestIPWhitelistRegionalIPv4 extends TeaModel {
         /**
-         * <p>IPv4 CIDR block.</p>
+         * <p>The IPv4 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -1010,10 +1010,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv4 region. Valid values:</p>
+         * <p>The IPv4 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1047,7 +1047,7 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalLatestIPWhitelistRegionalIPv6 extends TeaModel {
         /**
-         * <p>IPv6 CIDR block.</p>
+         * <p>The IPv6 CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>101.66.250.0/25</p>
@@ -1056,10 +1056,10 @@ public class GetOriginProtectionResponseBody extends TeaModel {
         public String cidr;
 
         /**
-         * <p>IPv6 region. Valid values:</p>
+         * <p>The IPv6 region. Valid values:</p>
          * <ul>
-         * <li>chinese_mainland: Chinese mainland.</li>
-         * <li>global_excluding_chinese_mainland: Global (excluding Chinese mainland).</li>
+         * <li>chinese_mainland: the Chinese mainland</li>
+         * <li>global_excluding_chinese_mainland: global (excluding the Chinese mainland)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1093,13 +1093,13 @@ public class GetOriginProtectionResponseBody extends TeaModel {
 
     public static class GetOriginProtectionResponseBodyRegionalLatestIPWhitelist extends TeaModel {
         /**
-         * <p>The latest regional origin IP whitelist, IPv4 CIDR blocks and regions.</p>
+         * <p>The IPv4 CIDR blocks and areas in the latest area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RegionalIPv4")
         public java.util.List<GetOriginProtectionResponseBodyRegionalLatestIPWhitelistRegionalIPv4> regionalIPv4;
 
         /**
-         * <p>The latest regional origin IP whitelist, IPv6 CIDR blocks and regions.</p>
+         * <p>The IPv6 CIDR blocks and areas in the latest area back-to-origin IP addresses whitelist.</p>
          */
         @NameInMap("RegionalIPv6")
         public java.util.List<GetOriginProtectionResponseBodyRegionalLatestIPWhitelistRegionalIPv6> regionalIPv6;

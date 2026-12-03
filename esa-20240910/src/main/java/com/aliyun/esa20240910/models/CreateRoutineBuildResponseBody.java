@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRoutineBuildResponseBody extends TeaModel {
     /**
-     * <p>The build ID in Apsara Devops.</p>
+     * <p>The build ID in Yunxiao.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,13 +23,22 @@ public class CreateRoutineBuildResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ER build task ID.</p>
+     * <p>The ID of the ER build task.</p>
      * 
      * <strong>example:</strong>
      * <p>159782040838348</p>
      */
     @NameInMap("RoutineBuildId")
     public Long routineBuildId;
+
+    /**
+     * <p>The status of the build task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pending</p>
+     */
+    @NameInMap("Status")
+    public String status;
 
     public static CreateRoutineBuildResponseBody build(java.util.Map<String, ?> map) throws Exception {
         CreateRoutineBuildResponseBody self = new CreateRoutineBuildResponseBody();
@@ -58,6 +67,14 @@ public class CreateRoutineBuildResponseBody extends TeaModel {
     }
     public Long getRoutineBuildId() {
         return this.routineBuildId;
+    }
+
+    public CreateRoutineBuildResponseBody setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
 }

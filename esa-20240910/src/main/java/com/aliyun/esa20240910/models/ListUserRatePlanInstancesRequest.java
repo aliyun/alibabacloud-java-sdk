@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ListUserRatePlanInstancesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to filter plan instances that have remaining site quota. Valid values:</p>
+     * <p>Specifies whether to filter plan instances that have remaining site quotas. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Filters plan instances that have remaining site quota.</li>
+     * <li><strong>true</strong>: Filters plan instances that have remaining site quotas.</li>
      * <li><strong>false</strong>: Queries all plan instances under the user.</li>
      * </ul>
      * 
@@ -18,7 +18,7 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public String checkRemainingSiteQuota;
 
     /**
-     * <p>The plan instance ID. You can obtain this value by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>Instance ID of the plan instance. You can obtain instance ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>sp-xcdn-96wblslz****</p>
@@ -26,11 +26,22 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>Specifies whether to filter site plan instances by sharing status. Valid values:</p>
+     * <ul>
+     * <li><code>true</code>: Queries only shared site plan instances.</li>
+     * <li><code>false</code>: Queries only site plan instances owned by the current account.</li>
+     * <li>If this parameter is not specified, all site plan instances are queried.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("IsShared")
     public Boolean isShared;
 
     /**
-     * <p>The page number settings for paging. Default value: <strong>1</strong>. Valid values: <strong>1 to 100000</strong>.</p>
+     * <p>The page number for a paged query. Default value: <strong>1</strong>. Valid values: <strong>1</strong> to <strong>100000</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,7 +50,7 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging. Valid values: 1 to 500.</p>
+     * <p>The number of entries per page for a paged query. Valid values: 1 to 500.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -48,7 +59,7 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The plan name (English).</p>
+     * <p>The name of the plan in English.</p>
      * 
      * <strong>example:</strong>
      * <p>entranceplan</p>
@@ -57,10 +68,10 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public String planNameEn;
 
     /**
-     * <p>The plan type. Valid values:</p>
+     * <p>The type of the plan. Valid values:</p>
      * <ul>
-     * <li>normal: fixed edition plan</li>
-     * <li>enterprise: enterprise edition plan</li>
+     * <li>normal: Fixed plan.</li>
+     * <li>enterprise: Enterprise plan.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,7 +81,7 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public String planType;
 
     /**
-     * <p>Queries plan instances whose remaining validity period is within the specified number of days. The value must be a positive integer. Unit: days.</p>
+     * <p>The specified number of days to filter plan instances by their remaining validity period. Only positive integers are supported. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -78,13 +89,19 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     @NameInMap("RemainingExpireDays")
     public Integer remainingExpireDays;
 
+    /**
+     * <p>The UID of the owner of the site plan. By default, this parameter is not required. It is required only when a site plan is shared across accounts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>122********801267</p>
+     */
     @NameInMap("ResourceOwner")
     public Long resourceOwner;
 
     /**
-     * <p>The sort field. By default, results are sorted by purchase time. Valid values:</p>
+     * <p>The field by which to sort the results. By default, the results are sorted by creation time. Valid values:</p>
      * <ul>
-     * <li><strong>CreateTime</strong>: Purchase time.</li>
+     * <li><strong>CreateTime</strong>: Creation time.</li>
      * <li><strong>ExpireTime</strong>: Expiration time.</li>
      * </ul>
      * 
@@ -95,7 +112,7 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The sort order. Default value: desc. Valid values:</p>
+     * <p>The sort order. By default, the results are sorted in descending order. Valid values:</p>
      * <ul>
      * <li><strong>asc</strong>: Ascending order.</li>
      * <li><strong>desc</strong>: Descending order.</li>
@@ -110,10 +127,10 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     /**
      * <p>The instance status. Valid values:</p>
      * <ul>
-     * <li><strong>online</strong>: Normal service status.</li>
-     * <li><strong>offline</strong>: Expired but not overdue, in an inactive state.</li>
-     * <li><strong>disable</strong>: Released.</li>
-     * <li><strong>overdue</strong>: Overdue payment.</li>
+     * <li><strong>online</strong>: The instance is in normal service.</li>
+     * <li><strong>offline</strong>: The instance is expired but not overdue and is inactive.</li>
+     * <li><strong>disable</strong>: The instance is released.</li>
+     * <li><strong>overdue</strong>: The instance has an overdue payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,14 +143,14 @@ public class ListUserRatePlanInstancesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The plan subscription type. Valid values:</p>
+     * <p>The subscription type of the plan. Valid values:</p>
      * <ul>
-     * <li>Free Edition (Chinese mainland): entranceplan</li>
-     * <li>Free Edition (International): entranceplan_intl</li>
-     * <li>Basic Edition: basicplan</li>
-     * <li>Standard Edition: standardplan</li>
-     * <li>Premium Edition: advancedplan</li>
-     * <li>Enterprise Edition: enterpriseplan</li>
+     * <li>entranceplan: Free Edition (Chinese mainland)</li>
+     * <li>entranceplan_intl: Free Edition (International)</li>
+     * <li>basicplan: Basic Edition</li>
+     * <li>standardplan: Standard Edition</li>
+     * <li>advancedplan: Advanced Edition</li>
+     * <li>enterpriseplan: Enterprise Edition</li>
      * </ul>
      * 
      * <strong>example:</strong>

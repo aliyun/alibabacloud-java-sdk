@@ -17,10 +17,10 @@ public class ListInstancesQuotaResponseBody extends TeaModel {
      * <p>The threshold type of the quota. Valid values:</p>
      * <ul>
      * <li><strong>value</strong>: Enumeration type. The enumeration range of quota values.</li>
-     * <li><strong>bool</strong>: Boolean type. Indicates whether the quota is available.</li>
+     * <li><strong>bool</strong>: Boolean type. Whether the quota is available.</li>
      * <li><strong>num</strong>: Numeric type. The upper limit of the quota usage.</li>
      * <li><strong>range</strong>: Range type. The value range of the quota.</li>
-     * <li><strong>custom</strong>: Custom type. Other types beyond the four threshold types above.</li>
+     * <li><strong>custom</strong>: Custom type. Other types besides the preceding four quota threshold types.</li>
      * </ul>
      * 
      * <strong>example:</strong>

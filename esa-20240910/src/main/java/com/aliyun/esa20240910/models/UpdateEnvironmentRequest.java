@@ -5,20 +5,20 @@ import com.aliyun.tea.*;
 
 public class UpdateEnvironmentRequest extends TeaModel {
     /**
-     * <p>The environment name.</p>
+     * <p>The name of the environment.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认环境</p>
+     * <p>Default environment</p>
      */
     @NameInMap("EnvironmentName")
     public String environmentName;
 
     /**
-     * <p>The new environment name.</p>
+     * <p>The new name of the environment.</p>
      * 
      * <strong>example:</strong>
-     * <p>环境A</p>
+     * <p>Environment A</p>
      */
     @NameInMap("NewName")
     public String newName;
@@ -44,7 +44,7 @@ public class UpdateEnvironmentRequest extends TeaModel {
     public String rule;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class UpdateEnvironmentRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The new site version number. Only the environment with the highest priority can be modified.</p>
+     * <p>The new version number of the site. You can modify this parameter only for the environment with the highest priority.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

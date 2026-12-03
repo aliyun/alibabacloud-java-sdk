@@ -213,7 +213,7 @@ public class GetSiteResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>Each key is a custom name server, and its value is a comma-separated list of the server\&quot;s IP addresses.</p>
+         * <p>Each key is a custom name server, and its value is a comma-separated list of the server&quot;s IP addresses.</p>
          */
         @NameInMap("VanityNSList")
         public java.util.Map<String, String> vanityNSList;

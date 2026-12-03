@@ -42,7 +42,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
 
     public static class ListEnvironmentsResponseBodyEnvironmentList extends TeaModel {
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2024-08-15T08:15:30Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-08-15T08:15:30Z</p>
@@ -60,7 +60,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
         public String environmentName;
 
         /**
-         * <p>Indicates whether this is the default environment.</p>
+         * <p>Indicates whether the environment is the default environment.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -114,7 +114,7 @@ public class ListEnvironmentsResponseBody extends TeaModel {
         public Integer siteVersion;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2023-09-15T08:16:04Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-09-15T08:16:04Z</p>

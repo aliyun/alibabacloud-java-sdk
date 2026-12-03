@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSiteCurrentNSResponseBody extends TeaModel {
     /**
-     * <p>The nameservers of the website.</p>
+     * <p>The list of current name servers for the site.</p>
      */
     @NameInMap("NSList")
     public java.util.List<String> NSList;

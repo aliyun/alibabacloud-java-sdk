@@ -23,7 +23,7 @@ public class ListCacheReserveInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>500</strong>. Default value: <strong>500</strong>.</p>
+     * <p>The number of entries per page. Valid values: <strong>1 to 500</strong>. Default value: <strong>500</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,10 +32,10 @@ public class ListCacheReserveInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The sort field. Valid values:</p>
+     * <p>The sorting method. Valid values:</p>
      * <ul>
-     * <li><strong>ExpireTime</strong>: sorts by expiration time.</li>
-     * <li><strong>CreateTime</strong>: sorts by creation time.</li>
+     * <li><strong>ExpireTime</strong>: Sort by expiration time.</li>
+     * <li><strong>CreateTime</strong>: Sort by creation time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,10 +45,10 @@ public class ListCacheReserveInstancesRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The sort order. Valid values:</p>
+     * <p>The sorting order. Valid values:</p>
      * <ul>
-     * <li><strong>asc</strong>: ascending order.</li>
-     * <li><strong>desc</strong>: descending order.</li>
+     * <li><strong>asc</strong>: Ascending order.</li>
+     * <li><strong>desc</strong>: Descending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,12 +58,12 @@ public class ListCacheReserveInstancesRequest extends TeaModel {
     public String sortOrder;
 
     /**
-     * <p>The instance status of the cache reserve instance. Valid values:</p>
+     * <p>The instance status of the cache reservation instance. Valid values:</p>
      * <ul>
      * <li><strong>online</strong>: Normal service status.</li>
-     * <li><strong>offline</strong>: The instance expires but has not exceeded the retention period and is unavailable.</li>
-     * <li><strong>disable</strong>: The instance has been released.</li>
-     * <li><strong>overdue</strong>: The instance is stopped due to an overdue payment.</li>
+     * <li><strong>offline</strong>: Expired but not overdue, and in an inactive state.</li>
+     * <li><strong>disable</strong>: Released.</li>
+     * <li><strong>overdue</strong>: Stopped due to an overdue payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     public String assetsDirectory;
 
     /**
-     * <p>The branches that trigger builds. A value of * indicates all branches. Multiple specific branches are separated by commas.</p>
+     * <p>The branches that trigger the build. An asterisk (*) indicates all branches. Multiple specific branches are separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>int,abc</p>
@@ -32,7 +32,7 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     public String buildCommand;
 
     /**
-     * <p>The creation time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-03-11T01:23:21Z</p>
@@ -42,6 +42,9 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
 
     /**
      * <p>The environment variables.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;NODE_ENV&quot;:&quot;development&quot;}</p>
      */
     @NameInMap("EnvironmentVariables")
     public java.util.Map<String, String> environmentVariables;
@@ -58,8 +61,8 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     /**
      * <p>The Git account type. Valid values:</p>
      * <ul>
-     * <li>User: individual account.</li>
-     * <li>Organization: organization account.</li>
+     * <li>User: Individual account.</li>
+     * <li>Organization: Organization account.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -145,7 +148,7 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     public String rootDirectory;
 
     /**
-     * <p>The ER build configuration ID.</p>
+     * <p>The ID of the ER build configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>3472165674357056</p>
@@ -154,7 +157,7 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     public Long routineBuildConfigurationId;
 
     /**
-     * <p>The ER entry file path.</p>
+     * <p>The path to the ER entry file.</p>
      * 
      * <strong>example:</strong>
      * <p>/home</p>
@@ -172,7 +175,7 @@ public class GetRoutineBuildConfigurationResponseBody extends TeaModel {
     public String routineName;
 
     /**
-     * <p>The modification time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-19T11:15:20Z</p>

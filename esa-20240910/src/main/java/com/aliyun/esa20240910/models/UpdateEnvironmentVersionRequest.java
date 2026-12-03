@@ -9,13 +9,13 @@ public class UpdateEnvironmentVersionRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认环境</p>
+     * <p>Default environment</p>
      */
     @NameInMap("EnvironmentName")
     public String environmentName;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class UpdateEnvironmentVersionRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The new site version number.</p>
+     * <p>The updated site version number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

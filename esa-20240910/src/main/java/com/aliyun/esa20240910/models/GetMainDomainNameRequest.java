@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMainDomainNameRequest extends TeaModel {
     /**
-     * <p>The site name.</p>
+     * <p>The name of the site. Set the value to the name of a site that is added to Edge Security Acceleration (ESA) within the current account. You can call the <a href="~~ListSites~~">ListSites</a> operation to query site names. If the site does not exist, the operation returns a 404 SiteNotFound error.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

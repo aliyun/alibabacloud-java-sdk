@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteRoutineEnvironmentVariablesResponseBody extends TeaModel {
     /**
-     * <p>The list of environment variable keys that were deleted successfully.</p>
+     * <p>The list of environment variable keys that were successfully deleted.</p>
      */
     @NameInMap("DeletedKeys")
     public java.util.List<String> deletedKeys;

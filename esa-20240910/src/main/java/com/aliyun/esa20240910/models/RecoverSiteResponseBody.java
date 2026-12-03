@@ -7,9 +7,9 @@ public class RecoverSiteResponseBody extends TeaModel {
     /**
      * <p>The access type. Valid values:</p>
      * <ul>
-     * <li><p><strong>NS</strong>: access through NS hosting.</p>
+     * <li><p><strong>NS</strong>: NS hosting.</p>
      * </li>
-     * <li><p><strong>CNAME</strong>: access through CNAME.</p>
+     * <li><p><strong>CNAME</strong>: CNAME access.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class RecoverSiteResponseBody extends TeaModel {
     public String accessType;
 
     /**
-     * <p>The CNAME suffix of the site. For sites that are accessed through CNAME, this field indicates the CNAME suffix that needs to be configured for records.</p>
+     * <p>The CNAME suffix of the site. For sites accessed through CNAME, this field records the CNAME suffix that needs to be configured.</p>
      * 
      * <strong>example:</strong>
      * <p>gf-test.hkrt.cn</p>
@@ -31,9 +31,9 @@ public class RecoverSiteResponseBody extends TeaModel {
     /**
      * <p>The acceleration region of the site. Valid values:</p>
      * <ul>
-     * <li><strong>domestic</strong>: the Chinese mainland only.</li>
-     * <li><strong>global</strong>: global.</li>
-     * <li><strong>overseas</strong>: global (excluding the Chinese mainland).</li>
+     * <li><strong>domestic</strong>: The Chinese mainland only.</li>
+     * <li><strong>global</strong>: Global.</li>
+     * <li><strong>overseas</strong>: Global (excluding the Chinese mainland).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class RecoverSiteResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The list of name servers assigned to the site, separated by commas (,). When the site uses NS access, this field contains values. You need to change the DNS servers of the site to these name servers. Then you can verify the site ownership and activate the site.</p>
+     * <p>The list of name servers assigned to the site, separated by commas (,). This field has a value when the site is accessed through NS. You must change the DNS servers of the site to these name servers. Then, you can verify the ownership of the site and activate it.</p>
      * 
      * <strong>example:</strong>
      * <p>ns1.example.com,ns2.example.com</p>
@@ -70,13 +70,13 @@ public class RecoverSiteResponseBody extends TeaModel {
     public String nameServerList;
 
     /**
-     * <p>The reason why the site was deactivated. Valid values:</p>
+     * <p>The reason why the site is disabled. Valid values:</p>
      * <ul>
-     * <li><strong>expiration_arrears</strong>: The subscription plan expired or the account has an overdue payment.</li>
-     * <li><strong>internally_disabled</strong>: The site was disabled by the system.</li>
-     * <li><strong>missing_icp</strong>: The domain name does not have an ICP filing.</li>
+     * <li><strong>expiration_ arrears</strong>: The subscription plan has expired or the account has an overdue payment.</li>
+     * <li><strong>internally_disabled</strong>: Disabled internally by the system.</li>
+     * <li><strong>missing_icp</strong>: The domain name lacks an ICP filing.</li>
      * <li><strong>content_violation</strong>: Content violation.</li>
-     * <li><strong>proactively_disabled</strong>: You proactively disabled the site or the site was disabled because the usage cap you configured was reached.</li>
+     * <li><strong>proactively_disabled</strong>: Manually disabled by you or disabled due to a usage cap set by you.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class RecoverSiteResponseBody extends TeaModel {
      * <li><strong>pending</strong>: The site is pending configuration.</li>
      * <li><strong>active</strong>: The site is activated.</li>
      * <li><strong>offline</strong>: The site is offline.</li>
-     * <li><strong>moved</strong>: The site has been replaced.</li>
+     * <li><strong>moved</strong>: The site has been moved.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class RecoverSiteResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The modification time.</p>
+     * <p>The update time.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-03-13T02:13:28Z</p>
@@ -155,7 +155,7 @@ public class RecoverSiteResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The site ownership verification code. When the site is accessed through CNAME, this is the TXT verification code that needs to be configured.</p>
+     * <p>The verification code for site ownership. When a site is accessed through CNAME, this is the TXT verification code that needs to be configured.</p>
      * 
      * <strong>example:</strong>
      * <p>verify_d516cb3740f81f0cef77d162edd1****</p>

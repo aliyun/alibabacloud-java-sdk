@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     /**
-     * <p>Custom cipher suite, specifying the specific encryption algorithms selected when CiphersuiteGroup is set to custom.</p>
+     * <p>The custom cipher suite, which specifies the encryption algorithm used when CiphersuiteGroup is set to custom.</p>
      * 
      * <strong>example:</strong>
      * <p>TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</p>
@@ -14,11 +14,11 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String ciphersuite;
 
     /**
-     * <p>Cipher suite group. All cipher suites are used by default. Valid values:</p>
+     * <p>The cipher suite group. Default value: all. Valid values:</p>
      * <ul>
-     * <li>all: all cipher suites.</li>
-     * <li>strict: strong cipher suites.</li>
-     * <li>custom: custom cipher suites.</li>
+     * <li>all: all cipher suites</li>
+     * <li>strict: strong cipher suites</li>
+     * <li>custom: custom cipher suites</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,10 +28,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String ciphersuiteGroup;
 
     /**
-     * <p>Whether to enable HTTP/2. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable HTTP/2. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,10 +41,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String http2;
 
     /**
-     * <p>Whether to enable HTTP/3. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable HTTP/3. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,10 +54,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String http3;
 
     /**
-     * <p>Whether to enable HTTPS. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable HTTPS. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,10 +67,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String https;
 
     /**
-     * <p>Whether to enable OCSP stapling. Disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable OCSP stapling. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,23 +80,23 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String ocspStapling;
 
     /**
-     * <p>Rule content, using conditional expressions to match user requests. This parameter does not need to be set when adding a global configuration. There are two usage scenarios:</p>
+     * <p>The content of the rule, which uses a conditional expression to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to two scenarios:</p>
      * <ul>
-     * <li>Match all incoming requests: set the value to true</li>
-     * <li>Match specified requests: set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;)</li>
+     * <li>Match all incoming requests: Set the value to true.</li>
+     * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>(http.host eq \&quot;video.example.com\&quot;)</p>
+     * <p>(http.host eq &quot;video.example.com&quot;)</p>
      */
     @NameInMap("Rule")
     public String rule;
 
     /**
-     * <p>Rule switch. This parameter does not need to be set when adding a global configuration. Valid values:</p>
+     * <p>Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String ruleEnable;
 
     /**
-     * <p>Rule name. This parameter does not need to be set when adding a global configuration.</p>
+     * <p>The name of the rule. You do not need to specify this parameter when you add a global configuration.</p>
+     * <blockquote>
+     * <p>When you create a rule configuration, you must provide the RuleName, Rule, and RuleEnable parameters at the same time. You do not need to provide these three parameters when you create a global configuration. If the configuration parameters are incomplete, such as providing only SiteId, the operation returns InvalidParameter.Configs.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>rule_example</p>
@@ -115,7 +118,7 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Rule execution order. A smaller value indicates a higher priority.</p>
+     * <p>The execution sequence of the rule. A smaller value indicates a higher priority.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -124,7 +127,7 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public Integer sequence;
 
     /**
-     * <p>Site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> API.</p>
+     * <p>The site ID. You can obtain the ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -134,10 +137,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>Whether to enable TLS 1.0. Disabled by default. Valid values:</p>
+     * <p>Specifies whether to enable TLS 1.0. Default value: off. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,10 +150,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String tls10;
 
     /**
-     * <p>Whether to enable TLS 1.1. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable TLS 1.1. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -160,10 +163,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String tls11;
 
     /**
-     * <p>Whether to enable TLS 1.2. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable TLS 1.2. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -173,10 +176,10 @@ public class CreateHttpsBasicConfigurationRequest extends TeaModel {
     public String tls12;
 
     /**
-     * <p>Whether to enable TLS 1.3. Enabled by default. Valid values:</p>
+     * <p>Specifies whether to enable TLS 1.3. Default value: on. Valid values:</p>
      * <ul>
-     * <li>on: enabled.</li>
-     * <li>off: disabled.</li>
+     * <li>on: enabled</li>
+     * <li>off: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>

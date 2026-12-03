@@ -14,7 +14,7 @@ public class DescribeCacheReservePriceGapRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The requested cache size. Unit: GB.</p>
+     * <p>The requested cache size in GB.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

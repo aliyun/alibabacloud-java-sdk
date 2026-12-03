@@ -14,7 +14,7 @@ public class ListRoutineEnvironmentVariablesResponseBody extends TeaModel {
     public Long count;
 
     /**
-     * <p>The environment variable dictionary.</p>
+     * <p>The dictionary of environment variables.</p>
      */
     @NameInMap("EnvironmentVariables")
     public java.util.Map<String, EnvironmentVariablesValue> environmentVariables;
@@ -29,7 +29,7 @@ public class ListRoutineEnvironmentVariablesResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

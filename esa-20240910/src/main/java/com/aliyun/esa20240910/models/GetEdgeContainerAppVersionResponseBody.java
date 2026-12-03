@@ -42,7 +42,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
 
     public static class GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo extends TeaModel {
         /**
-         * <p>The ACR image domain name.</p>
+         * <p>The domain name of the ACR image.</p>
          * 
          * <strong>example:</strong>
          * <p>*.mooc.seewo.com</p>
@@ -51,7 +51,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The ACR site instance ID.</p>
+         * <p>The instance ID of the ACR site.</p>
          * 
          * <strong>example:</strong>
          * <p>xcdn-9ak2thl14z5s</p>
@@ -60,7 +60,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Indicates whether the image is an enterprise-level image.</p>
+         * <p>Specifies whether the image is an enterprise-level image.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -78,7 +78,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The image repository ID.</p>
+         * <p>The ID of the image repository.</p>
          * 
          * <strong>example:</strong>
          * <p>crr-zeu0xyk28alyxozh</p>
@@ -114,7 +114,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String tag;
 
         /**
-         * <p>The ACR image tag URL.</p>
+         * <p>The URL of the ACR image tag.</p>
          * 
          * <strong>example:</strong>
          * <p>registry-vpc.cn-shenzhen.aliyuncs.com/lihetech/easywits_server_exam:3.40.2</p>
@@ -203,7 +203,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
 
     public static class GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent extends TeaModel {
         /**
-         * <p>The probe execution command.</p>
+         * <p>The command to run the probe.</p>
          * 
          * <strong>example:</strong>
          * <p>sh test.sh</p>
@@ -233,7 +233,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
          * <p>The HTTP request headers.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Content-Type\&quot;:\&quot;application/json</p>
+         * <p>[{&quot;Content-Type&quot;:&quot;application/json</p>
          */
         @NameInMap("HttpHeaders")
         public String httpHeaders;
@@ -293,7 +293,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public Integer successThreshold;
 
         /**
-         * <p>The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout of 5 seconds.</p>
+         * <p>The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout period of 5 seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -404,7 +404,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo ACRImageInfo;
 
         /**
-         * <p>The startup arguments.</p>
+         * <p>The startup parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>-c /path/config.toml</p>
@@ -440,7 +440,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>Indicates whether the image is an ACR image.</p>
+         * <p>Specifies whether the image is an ACR image.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -500,10 +500,10 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String spec;
 
         /**
-         * <p>The container storage specifications.</p>
+         * <p>The storage specifications of the container.</p>
          * 
          * <strong>example:</strong>
-         * <p>0.5G, 标识存储空间，取值范围（0.5G | 10G | 20G | 30G）</p>
+         * <p>0.5G, indicating the storage space. Valid values: 0.5G, 10G, 20G, and 30G</p>
          */
         @NameInMap("Storage")
         public String storage;
@@ -630,13 +630,13 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The list of images to be deployed for this version.</p>
+         * <p>The list of images to be deployed for the version.</p>
          */
         @NameInMap("Containers")
         public java.util.List<GetEdgeContainerAppVersionResponseBodyVersionContainers> containers;
 
         /**
-         * <p>The creation time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The creation time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-07-01T09:32:33Z</p>
@@ -645,7 +645,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The last publish time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The last release time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-07-25T04:58:05Z</p>
@@ -663,7 +663,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The publish time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The release time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-11-14T02:04:03Z</p>
@@ -683,9 +683,9 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         /**
          * <p>The status of the current version. Valid values:</p>
          * <ul>
-         * <li><strong>created</strong>: Created.</li>
-         * <li><strong>failed</strong>: Creation failed.</li>
-         * <li><strong>creating</strong>: Being created.</li>
+         * <li><strong>created</strong>: The version is created.</li>
+         * <li><strong>failed</strong>: The version fails to be created.</li>
+         * <li><strong>creating</strong>: The version is being created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -695,7 +695,7 @@ public class GetEdgeContainerAppVersionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last modification time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The last modification time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-03T10:52:52Z</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDDoSBpsMaxRequest extends TeaModel {
     /**
-     * <p>The protection region. If this parameter is not specified, the default value global is used. Valid values:</p>
+     * <p>The protection region. If you do not specify this parameter, the default value global is used. Valid values:</p>
      * <ul>
      * <li><p>domestic: the Chinese mainland.</p>
      * </li>
@@ -22,19 +22,19 @@ public class DescribeDDoSBpsMaxRequest extends TeaModel {
     public String coverage;
 
     /**
-     * <p>The end of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+     * <p>The end time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <blockquote>
      * <p>The end time must be later than the start time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>2023-04-07T02:34:00Z</p>
+     * <p>2023-04-07T02:35:00Z</p>
      */
     @NameInMap("EndTime")
     public String endTime;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="url">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class DescribeDDoSBpsMaxRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The beginning of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.</p>
+     * <p>The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListListsShrinkRequest extends TeaModel {
     /**
-     * <p>The page number for paging.</p>
+     * <p>The page number for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListListsShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging.</p>
+     * <p>The number of entries per page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListListsShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The query parameters passed in JSON format, which contain various filter conditions.</p>
+     * <p>The query parameters, passed in JSON format, which include various filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>ListLists</p>

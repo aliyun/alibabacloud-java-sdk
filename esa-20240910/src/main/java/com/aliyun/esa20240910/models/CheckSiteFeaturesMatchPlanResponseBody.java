@@ -23,7 +23,7 @@ public class CheckSiteFeaturesMatchPlanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The information about site quotas that do not meet the requirements.</p>
+     * <p>The site quota information for incompatible quotas.</p>
      */
     @NameInMap("UnPassedSiteQuotas")
     public java.util.List<CheckSiteFeaturesMatchPlanResponseBodyUnPassedSiteQuotas> unPassedSiteQuotas;
@@ -59,7 +59,7 @@ public class CheckSiteFeaturesMatchPlanResponseBody extends TeaModel {
 
     public static class CheckSiteFeaturesMatchPlanResponseBodyUnPassedSiteQuotas extends TeaModel {
         /**
-         * <p>The quota value of the current site.</p>
+         * <p>The current quota value of the site.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -77,7 +77,7 @@ public class CheckSiteFeaturesMatchPlanResponseBody extends TeaModel {
         public String destQuotaValue;
 
         /**
-         * <p>The quota name.</p>
+         * <p>The name of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>cache_reserve</p>

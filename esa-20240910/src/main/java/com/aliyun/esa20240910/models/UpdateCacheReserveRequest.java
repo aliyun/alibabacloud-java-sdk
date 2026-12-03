@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateCacheReserveRequest extends TeaModel {
     /**
-     * <p>The cache reserve instance ID.</p>
+     * <p>The ID of the cache reserve instance. The value is the instance identity returned after you purchase the cache reserve feature.</p>
+     * <blockquote>
+     * <p>You must specify this parameter when Enable is set to on. If this parameter is not specified, the operation returns the InvalidParameter.Configs fault, which indicates a configuration parameter fault.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>cr_hk_123456789</p>
@@ -14,11 +17,14 @@ public class UpdateCacheReserveRequest extends TeaModel {
     public String cacheReserveInstanceId;
 
     /**
-     * <p>The switch. Valid values:</p>
+     * <p>Specifies whether to enable the feature. Valid values:</p>
      * <ul>
-     * <li><strong>on</strong>: enabled.</li>
-     * <li><strong>off</strong>: disabled.</li>
+     * <li><strong>on</strong>: Enables the feature.</li>
+     * <li><strong>off</strong>: shutdown.</li>
      * </ul>
+     * <blockquote>
+     * <p>You must explicitly specify the Enable parameter when you invoke this operation. If this parameter is not specified, the operation returns the InvalidParameter.Configs fault, which indicates a configuration parameter fault. shutdown (off) also requires the site plan to support the cache reserve feature. If the plan does not support this feature, the operation returns the FunctionQuotaCheckFailed fault, which indicates that the current plan does not support the restricted function.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>on</p>
@@ -27,7 +33,7 @@ public class UpdateCacheReserveRequest extends TeaModel {
     public String enable;
 
     /**
-     * <p>The site ID. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The ID of the site. You can call the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

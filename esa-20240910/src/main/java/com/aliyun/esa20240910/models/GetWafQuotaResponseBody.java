@@ -48,7 +48,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The total quantity quota for CAPTCHA rules.</p>
+         * <p>The total quantity quota of allowed CAPTCHA rules.</p>
          */
         @NameInMap("NumberTotal")
         public WafQuotaInteger numberTotal;
@@ -84,25 +84,25 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The object that contains quota information for each item type in custom lists.</p>
+         * <p>The object that contains the quota information for each item type in custom lists.</p>
          */
         @NameInMap("Items")
         public java.util.Map<String, QuotaListItemsValue> items;
 
         /**
-         * <p>The quantity quota for items in each custom list.</p>
+         * <p>The quantity quota of allowed items in each custom list.</p>
          */
         @NameInMap("NumberItemsPerList")
         public WafQuotaInteger numberItemsPerList;
 
         /**
-         * <p>The total quantity quota for items across all custom lists.</p>
+         * <p>The total quantity quota of allowed items across all custom lists.</p>
          */
         @NameInMap("NumberItemsTotal")
         public WafQuotaInteger numberItemsTotal;
 
         /**
-         * <p>The total quantity quota for custom lists.</p>
+         * <p>The total quantity quota of allowed custom lists.</p>
          */
         @NameInMap("NumberTotal")
         public WafQuotaInteger numberTotal;
@@ -162,7 +162,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The total quantity quota for WAF managed rule groups.</p>
+         * <p>The total quantity quota of allowed WAF managed rule groups.</p>
          */
         @NameInMap("NumberTotal")
         public WafQuotaInteger numberTotal;
@@ -192,7 +192,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
 
     public static class GetWafQuotaResponseBodyQuotaPage extends TeaModel {
         /**
-         * <p>The object that contains quota information for each Content-Type in custom response pages.</p>
+         * <p>The object that contains the quota information for each Content-Type in custom response pages.</p>
          */
         @NameInMap("ContentTypes")
         public java.util.Map<String, QuotaPageContentTypesValue> contentTypes;
@@ -204,7 +204,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The total quantity quota for custom response pages.</p>
+         * <p>The total quantity quota of allowed custom response pages.</p>
          */
         @NameInMap("NumberTotal")
         public WafQuotaInteger numberTotal;
@@ -248,7 +248,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The total quantity quota for scenario-specific protection rules.</p>
+         * <p>The total quantity quota of allowed scenario-specific protection rules.</p>
          */
         @NameInMap("NumberTotal")
         public WafQuotaInteger numberTotal;
@@ -278,7 +278,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
 
     public static class GetWafQuotaResponseBodyQuotaSliderCaptchaPage extends TeaModel {
         /**
-         * <p>Indicates whether slider CAPTCHA pages are enabled.</p>
+         * <p>The switch for slider CAPTCHA pages.</p>
          */
         @NameInMap("Enable")
         public Boolean enable;
@@ -338,7 +338,7 @@ public class GetWafQuotaResponseBody extends TeaModel {
         public GetWafQuotaResponseBodyQuotaPage page;
 
         /**
-         * <p>The quota information for scenario-specific protection rules.</p>
+         * <p>The quota information for scenario-specific protection.</p>
          */
         @NameInMap("ScenePolicy")
         public GetWafQuotaResponseBodyQuotaScenePolicy scenePolicy;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOriginPoolResponseBody extends TeaModel {
     /**
-     * <p>The origin address pool ID.</p>
+     * <p>The ID of the origin address pool.</p>
      * 
      * <strong>example:</strong>
      * <p>1038520525196928</p>

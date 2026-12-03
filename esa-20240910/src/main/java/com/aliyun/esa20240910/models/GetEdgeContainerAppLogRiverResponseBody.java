@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEdgeContainerAppLogRiverResponseBody extends TeaModel {
     /**
-     * <p>The log file path of the container. The path must be an absolute path that starts with a forward slash (/). Asterisks (*) and question marks (?) can be used as wildcards.</p>
+     * <p>The log file path of the container. It must be an absolute path starting with a forward slash (/). Asterisks (*) and question marks (?) are supported as wildcards.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/hello.log</p>

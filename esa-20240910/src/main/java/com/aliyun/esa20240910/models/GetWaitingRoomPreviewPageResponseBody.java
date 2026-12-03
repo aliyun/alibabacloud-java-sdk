@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWaitingRoomPreviewPageResponseBody extends TeaModel {
     /**
-     * <p>The waiting room preview page URL.</p>
+     * <p>The URL of the waiting room preview page.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://waitingroom.myalicdn.com/testxxxx">http://waitingroom.myalicdn.com/testxxxx</a></p>

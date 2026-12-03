@@ -32,7 +32,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of rules.</p>
+     * <p>The list of rule information.</p>
      */
     @NameInMap("RuleInfos")
     public java.util.List<DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos> ruleInfos;
@@ -111,7 +111,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
         public String condition;
 
         /**
-         * <p>The ID of the protection rule for log records.</p>
+         * <p>The protection rule ID used for log records.</p>
          * 
          * <strong>example:</strong>
          * <p>1000030</p>
@@ -120,7 +120,7 @@ public class DescribeHttpDDoSIntelligentAclRulesResponseBody extends TeaModel {
         public Long logRuleId;
 
         /**
-         * <p>The action duration. Unit: seconds.</p>
+         * <p>The block duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>

@@ -9,7 +9,7 @@ public class AddUserBusinessFormRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx有限公司</p>
+     * <p>xxxx Co., Ltd</p>
      */
     @NameInMap("Company")
     public String company;
@@ -39,16 +39,16 @@ public class AddUserBusinessFormRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>经理</p>
+     * <p>Manager</p>
      */
     @NameInMap("Position")
     public String position;
 
     /**
-     * <p>Additional remarks.</p>
+     * <p>The additional remarks.</p>
      * 
      * <strong>example:</strong>
-     * <p>请尽快联系我们</p>
+     * <p>Contact us as soon as possible</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -58,7 +58,7 @@ public class AddUserBusinessFormRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>张三</p>
+     * <p>Zhang San</p>
      */
     @NameInMap("UserName")
     public String userName;

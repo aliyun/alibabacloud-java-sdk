@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetOriginPoolResponseBody extends TeaModel {
     /**
-     * <p>Specifies if the origin pool is enabled.</p>
+     * <p>Indicates whether the origin address pool is enabled. Valid values:</p>
      * <ul>
-     * <li><p>true: The origin pool is enabled.</p>
-     * </li>
-     * <li><p>false: The origin pool is disabled.</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The origin pool ID.</p>
+     * <p>The origin address pool ID.</p>
      * 
      * <strong>example:</strong>
      * <p>103852052519****</p>
@@ -29,7 +27,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public Long id;
 
     /**
-     * <p>The name of the origin pool. The name must be unique within a site.</p>
+     * <p>The name of the origin address pool. The name must be unique within a site.</p>
      * 
      * <strong>example:</strong>
      * <p>pool1</p>
@@ -38,13 +36,13 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The origins in the origin pool.</p>
+     * <p>The information about the origin servers added to the origin address pool.</p>
      */
     @NameInMap("Origins")
     public java.util.List<GetOriginPoolResponseBodyOrigins> origins;
 
     /**
-     * <p>The domain name assigned to the origin pool. It serves as the origin address for records within the site.</p>
+     * <p>The domain name allocated to the origin IPAM pool, which can be used as the addresses of the origin server for records under the site.</p>
      * 
      * <strong>example:</strong>
      * <p>pool1.example.com</p>
@@ -53,7 +51,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public String recordName;
 
     /**
-     * <p>The number of load balancers that reference this origin pool.</p>
+     * <p>The number of load balancing that reference this origin IPAM pool.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -62,7 +60,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public Integer referenceLBCount;
 
     /**
-     * <p>Resources that reference the origin pool. An origin pool is referenced if a load balancer or record uses it as an origin.</p>
+     * <p>The reference information of the origin IPAM pool. An origin IPAM pool is considered referenced when it is configured in load balancing or configured as an origin server in a record.</p>
      */
     @NameInMap("References")
     public GetOriginPoolResponseBodyReferences references;
@@ -77,7 +75,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the site that contains the origin pool.</p>
+     * <p>The ID of the site to which the origin address pool belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>21655860979****</p>
@@ -164,7 +162,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
 
     public static class GetOriginPoolResponseBodyOriginsAuthConf extends TeaModel {
         /**
-         * <p>The AccessKey ID. This parameter is required if <code>AuthType</code> is set to <code>private_cross_account</code> or <code>private</code>.</p>
+         * <p>The AccessKey required when AuthType is set to private_cross_account or private.</p>
          * 
          * <strong>example:</strong>
          * <p>yourAccessKeyID</p>
@@ -173,16 +171,12 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String accessKey;
 
         /**
-         * <p>The authentication type.</p>
+         * <p>The authentication type. Valid values:</p>
          * <ul>
-         * <li><p>public: Public access. For OSS or S3 origins with public read access.</p>
-         * </li>
-         * <li><p>private_same_account: Private, same account. For private OSS origins in the same account.</p>
-         * </li>
-         * <li><p>private_cross_account: Private, cross-account. For private OSS origins in a different account.</p>
-         * </li>
-         * <li><p>private: Private. For private S3 origins.</p>
-         * </li>
+         * <li>public: Public read/write. Used when the origin server is OSS or S3 and has public read/write permissions.</li>
+         * <li>private_same_account: Private same-account. Used when the origin server is OSS and the authentication type is same-account private authentication.</li>
+         * <li>private_cross_account: Private cross-account. Used when the origin server is OSS and the authentication type is cross-account private authentication.</li>
+         * <li>private: Private. Used when the origin server is S3 and the authentication type is private.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -192,7 +186,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String authType;
 
         /**
-         * <p>The AWS Region of the origin. Required if the origin is an AWS S3 bucket.</p>
+         * <p>The region of the origin server required when the origin server is AWS S3.</p>
          * 
          * <strong>example:</strong>
          * <p>us-east-1</p>
@@ -201,7 +195,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The AccessKey secret. This parameter is required if <code>AuthType</code> is set to <code>private_cross_account</code> or <code>private</code>.</p>
+         * <p>The SecretKey required when AuthType is set to private_cross_account or private.</p>
          * 
          * <strong>example:</strong>
          * <p>yourAccessKeySecret</p>
@@ -210,7 +204,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String secretKey;
 
         /**
-         * <p>The signature version. Required if the origin is an AWS S3 bucket.</p>
+         * <p>The signature version required when the origin server is AWS S3.</p>
          * 
          * <strong>example:</strong>
          * <p>v4</p>
@@ -265,9 +259,133 @@ public class GetOriginPoolResponseBody extends TeaModel {
 
     }
 
+    public static class GetOriginPoolResponseBodyOriginsSourceInfo extends TeaModel {
+        /**
+         * <p>The identifier of the cloud resource of the tunnel route, such as the instance ID, bucket name, IP address, or domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-bp1xxxxxxxx</p>
+         */
+        @NameInMap("Endpoint")
+        public String endpoint;
+
+        /**
+         * <p>The region where the cloud resource of the tunnel route is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("Region")
+        public String region;
+
+        /**
+         * <p>The ID of the referenced tunnel route.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567891</p>
+         */
+        @NameInMap("TunnelRouteId")
+        public Long tunnelRouteId;
+
+        /**
+         * <p>The cloud resource type of the tunnel route, such as ECS or NLB. This is different from the tunnel_route value of the origin server Type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ECS</p>
+         */
+        @NameInMap("Type")
+        public String type;
+
+        /**
+         * <p>The list of vSwitch IDs specified for the tunnel route. This parameter is empty if not specified.</p>
+         */
+        @NameInMap("VSwitchIds")
+        public java.util.List<String> vSwitchIds;
+
+        /**
+         * <p>The instance ID of the VPC-connected instance specified for the tunnel routing. This parameter is empty if not specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-bp1xxxxxxxx</p>
+         */
+        @NameInMap("VpcId")
+        public String vpcId;
+
+        /**
+         * <p>The ID of the VPC tunnel to which the tunnel route belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890</p>
+         */
+        @NameInMap("VpcTunnelId")
+        public Long vpcTunnelId;
+
+        public static GetOriginPoolResponseBodyOriginsSourceInfo build(java.util.Map<String, ?> map) throws Exception {
+            GetOriginPoolResponseBodyOriginsSourceInfo self = new GetOriginPoolResponseBodyOriginsSourceInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setEndpoint(String endpoint) {
+            this.endpoint = endpoint;
+            return this;
+        }
+        public String getEndpoint() {
+            return this.endpoint;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setRegion(String region) {
+            this.region = region;
+            return this;
+        }
+        public String getRegion() {
+            return this.region;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setTunnelRouteId(Long tunnelRouteId) {
+            this.tunnelRouteId = tunnelRouteId;
+            return this;
+        }
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setVSwitchIds(java.util.List<String> vSwitchIds) {
+            this.vSwitchIds = vSwitchIds;
+            return this;
+        }
+        public java.util.List<String> getVSwitchIds() {
+            return this.vSwitchIds;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setVpcId(String vpcId) {
+            this.vpcId = vpcId;
+            return this;
+        }
+        public String getVpcId() {
+            return this.vpcId;
+        }
+
+        public GetOriginPoolResponseBodyOriginsSourceInfo setVpcTunnelId(Long vpcTunnelId) {
+            this.vpcTunnelId = vpcTunnelId;
+            return this;
+        }
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
+    }
+
     public static class GetOriginPoolResponseBodyOrigins extends TeaModel {
         /**
-         * <p>The origin address. For example, www\.example.com.</p>
+         * <p>The addresses of the origin server, such as <a href="http://www.example.com">www.example.com</a>. If Type is set to tunnel_route, this parameter indicates the ID of the referenced tunnel routing.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -276,18 +394,16 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String address;
 
         /**
-         * <p>The authentication configuration. This parameter is required if the origin is an OSS or S3 bucket that requires authentication.</p>
+         * <p>The authentication information. If the origin server is OSS or S3 and requires authentication, you must pass the authentication configuration information.</p>
          */
         @NameInMap("AuthConf")
         public GetOriginPoolResponseBodyOriginsAuthConf authConf;
 
         /**
-         * <p>Specifies if the origin is enabled.</p>
+         * <p>Indicates whether the origin server is enabled. Valid values:</p>
          * <ul>
-         * <li><p>true: The origin is enabled.</p>
-         * </li>
-         * <li><p>false: The origin is disabled.</p>
-         * </li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -297,7 +413,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The request header to include in origin requests. Only the Host header is supported.</p>
+         * <p>The request header included in back-to-origin requests. Only Host is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -310,7 +426,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public Object header;
 
         /**
-         * <p>The origin ID.</p>
+         * <p>The ID of the origin server.</p>
          * 
          * <strong>example:</strong>
          * <p>99750209487****</p>
@@ -319,16 +435,21 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The IP version policy for origin requests.</p>
+         * <p>The internal type of the origin server. This parameter is read-only and generated by the server. If Type is set to tunnel_route, tunnel_route is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tunnel_route</p>
+         */
+        @NameInMap("InnerType")
+        public String innerType;
+
+        /**
+         * <p>The IP protocol version used for back-to-origin requests. Valid values:</p>
          * <ul>
-         * <li><p>round_robin: Default policy. Routes requests to IPv4 and IPv6 origins on a round-robin basis.</p>
-         * </li>
-         * <li><p>ipv4_first: Prioritizes IPv4. Routes requests to IPv4 origins first.</p>
-         * </li>
-         * <li><p>ipv6_first: Prioritizes IPv6. Routes requests to IPv6 origins first.</p>
-         * </li>
-         * <li><p>follow: Matches the client\&quot;s IP version. The origin request uses the same IP version as the incoming request.</p>
-         * </li>
+         * <li>round_robin: Default policy. Randomly polls IPv4 or IPv6 origin servers.</li>
+         * <li>ipv4_first: Prioritizes IPv4 origin servers.</li>
+         * <li>ipv6_first: Prioritizes IPv6 origin servers.</li>
+         * <li>follow: Prioritizes the IP version used by the client.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -338,7 +459,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String ipVersionPolicy;
 
         /**
-         * <p>The origin name.</p>
+         * <p>The name of the origin server.</p>
          * 
          * <strong>example:</strong>
          * <p>origin1</p>
@@ -347,14 +468,18 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The type of the origin.</p>
+         * <p>The source information of the origin server. This parameter is read-only. If Type is set to tunnel_route, the server queries and populates this parameter based on the tunnel route ID in Address. You do not need to specify this parameter when creating or updating an origin server.</p>
+         */
+        @NameInMap("SourceInfo")
+        public GetOriginPoolResponseBodyOriginsSourceInfo sourceInfo;
+
+        /**
+         * <p>The type of the origin server. Valid values:</p>
          * <ul>
-         * <li><p>ip_domain: An IP address or a domain name.</p>
-         * </li>
-         * <li><p>OSS: An OSS bucket.</p>
-         * </li>
-         * <li><p>S3: An AWS S3 bucket.</p>
-         * </li>
+         * <li>ip_domain: IP address or domain name origin server.</li>
+         * <li>OSS: OSS address origin server.</li>
+         * <li>S3: AWS S3 origin server.</li>
+         * <li>tunnel_route: Tunnel route origin server. For the actual cloud resource type, see SourceInfo.Type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -364,7 +489,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The weight of the origin. Must be an integer from 0 to 100.</p>
+         * <p>The weight. Valid values: integers from 0 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -417,6 +542,14 @@ public class GetOriginPoolResponseBody extends TeaModel {
             return this.id;
         }
 
+        public GetOriginPoolResponseBodyOrigins setInnerType(String innerType) {
+            this.innerType = innerType;
+            return this;
+        }
+        public String getInnerType() {
+            return this.innerType;
+        }
+
         public GetOriginPoolResponseBodyOrigins setIpVersionPolicy(String ipVersionPolicy) {
             this.ipVersionPolicy = ipVersionPolicy;
             return this;
@@ -431,6 +564,14 @@ public class GetOriginPoolResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetOriginPoolResponseBodyOrigins setSourceInfo(GetOriginPoolResponseBodyOriginsSourceInfo sourceInfo) {
+            this.sourceInfo = sourceInfo;
+            return this;
+        }
+        public GetOriginPoolResponseBodyOriginsSourceInfo getSourceInfo() {
+            return this.sourceInfo;
         }
 
         public GetOriginPoolResponseBodyOrigins setType(String type) {
@@ -537,7 +678,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
 
     public static class GetOriginPoolResponseBodyReferencesLoadBalancers extends TeaModel {
         /**
-         * <p>The ID of the load balancer.</p>
+         * <p>The load balancing ID.</p>
          * 
          * <strong>example:</strong>
          * <p>99874066052****</p>
@@ -546,7 +687,7 @@ public class GetOriginPoolResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the load balancer.</p>
+         * <p>The load balancing name.</p>
          * 
          * <strong>example:</strong>
          * <p>lb1.example.com</p>
@@ -579,19 +720,19 @@ public class GetOriginPoolResponseBody extends TeaModel {
 
     public static class GetOriginPoolResponseBodyReferences extends TeaModel {
         /**
-         * <p>The Layer 7 records that use this origin pool as their origin.</p>
+         * <p>The list of Layer 7 records that use this origin address pool as the origin server.</p>
          */
         @NameInMap("DnsRecords")
         public java.util.List<GetOriginPoolResponseBodyReferencesDnsRecords> dnsRecords;
 
         /**
-         * <p>The Layer 4 records that use this origin pool as their origin.</p>
+         * <p>The list of Layer 4 records that use this origin address pool as the origin server.</p>
          */
         @NameInMap("IPARecords")
         public java.util.List<GetOriginPoolResponseBodyReferencesIPARecords> IPARecords;
 
         /**
-         * <p>The load balancers that use this origin pool.</p>
+         * <p>The list of load balancing that use this origin IPAM pool.</p>
          */
         @NameInMap("LoadBalancers")
         public java.util.List<GetOriginPoolResponseBodyReferencesLoadBalancers> loadBalancers;

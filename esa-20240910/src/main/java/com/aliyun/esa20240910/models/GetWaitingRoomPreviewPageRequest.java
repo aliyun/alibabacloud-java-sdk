@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetWaitingRoomPreviewPageRequest extends TeaModel {
     /**
-     * <p>The custom waiting room page content. This parameter is required when the waiting room type is custom. The content must be URL-encoded.</p>
+     * <p>The custom content of the waiting room page. This parameter is required when the waiting room type is custom. The content must use Base64 encoding.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Hello%20world!</p>
+     * <p>SGVsbG8gd29ybGQ=</p>
      */
     @NameInMap("CustomPageHtml")
     public String customPageHtml;

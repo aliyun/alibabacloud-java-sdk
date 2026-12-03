@@ -11,7 +11,7 @@ public class DescribeRatePlanPriceResponseBody extends TeaModel {
     public DescribeRatePlanPriceResponseBodyPriceModel priceModel;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>50423A7F-A83D-1E24-B80E-86DD25790759</p>

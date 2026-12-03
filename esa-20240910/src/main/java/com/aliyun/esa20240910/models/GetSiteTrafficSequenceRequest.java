@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSiteTrafficSequenceRequest extends TeaModel {
     /**
-     * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to query the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class GetSiteTrafficSequenceRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The version number of the site. After version management is enabled for the site, you can specify a site version number to obtain the traffic sequence information of the corresponding version. The default version is 0. If version management is not enabled for the site, you do not need to specify this parameter.</p>
+     * <p>The version number of the site. After version management is enabled for the site, you can specify a site version number to query the traffic sequence information of the corresponding version. The default version is 0. If version management is not enabled for the site, you do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

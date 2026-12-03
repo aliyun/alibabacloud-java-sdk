@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class WafRuleConfig extends TeaModel {
     /**
-     * <p>The operation to perform after the WAF rule is matched.</p>
+     * <p>The action performed after a WAF rule is matched.</p>
      * 
      * <strong>example:</strong>
      * <p>deny</p>
@@ -14,28 +14,28 @@ public class WafRuleConfig extends TeaModel {
     public String action;
 
     /**
-     * <p>The extended action configurations.</p>
+     * <p>The extended actions.</p>
      */
     @NameInMap("Actions")
     public WafRuleConfigActions actions;
 
     /**
-     * <p>The configuration of secondary package detection.</p>
+     * <p>The repackaging detection configuration.</p>
      */
     @NameInMap("AppPackage")
     public WafRuleConfigAppPackage appPackage;
 
     /**
-     * <p>The SDK configuration for apps.</p>
+     * <p>The app SDK configuration.</p>
      */
     @NameInMap("AppSdk")
     public WafRuleConfigAppSdk appSdk;
 
     /**
-     * <p>The match expression.</p>
+     * <p>The matching expression.</p>
      * 
      * <strong>example:</strong>
-     * <p>ip.src eq 1.1.1.1</p>
+     * <p>ip.src eq 10.0.0.1</p>
      */
     @NameInMap("Expression")
     public String expression;
@@ -50,7 +50,7 @@ public class WafRuleConfig extends TeaModel {
     public Long id;
 
     /**
-     * <p>The ID of the managed rule group, which is deprecated.</p>
+     * <p><strong>[Deprecated]</strong> The managed rule group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>30000001</p>
@@ -68,7 +68,7 @@ public class WafRuleConfig extends TeaModel {
     public String managedList;
 
     /**
-     * <p>The managed rulesets.</p>
+     * <p>The list of managed rulesets.</p>
      */
     @NameInMap("ManagedRulesets")
     public java.util.List<WafRuleConfigManagedRulesets> managedRulesets;
@@ -92,7 +92,7 @@ public class WafRuleConfig extends TeaModel {
     public String notes;
 
     /**
-     * <p>The configuration of the rate limiting rule.</p>
+     * <p>The configurations related to the rate limiting rule.</p>
      */
     @NameInMap("RateLimit")
     public WafRuleConfigRateLimit rateLimit;
@@ -125,7 +125,7 @@ public class WafRuleConfig extends TeaModel {
     public WafTimer timer;
 
     /**
-     * <p>The name of the WAF rule.</p>
+     * <p>The type of the WAF rule.</p>
      * 
      * <strong>example:</strong>
      * <p>http_custom</p>
@@ -134,7 +134,7 @@ public class WafRuleConfig extends TeaModel {
     public String type;
 
     /**
-     * <p>Defines whether the IP can access.</p>
+     * <p>The IP access control value.</p>
      * 
      * <strong>example:</strong>
      * <p>10.0.0.1</p>
@@ -293,25 +293,25 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigActionsBypass extends TeaModel {
         /**
-         * <p>The IDs of custom rules.</p>
+         * <p>The list of custom rule IDs.</p>
          */
         @NameInMap("CustomRules")
         public java.util.List<Long> customRules;
 
         /**
-         * <p>The IDs of managed rules.</p>
+         * <p>The list of managed rule IDs.</p>
          */
         @NameInMap("RegularRules")
         public java.util.List<Long> regularRules;
 
         /**
-         * <p>The types of managed rules.</p>
+         * <p>The list of managed rule types.</p>
          */
         @NameInMap("RegularTypes")
         public java.util.List<String> regularTypes;
 
         /**
-         * <p>The skip scope applied when requests match conditions defined in the whitelist rule.</p>
+         * <p>The type of the bypassed module.</p>
          * 
          * <strong>example:</strong>
          * <p>part</p>
@@ -320,7 +320,7 @@ public class WafRuleConfig extends TeaModel {
         public String skip;
 
         /**
-         * <p>The skipped rule categories when requests match conditions defined in the whitelist rule.</p>
+         * <p>The list of bypassed module phases.</p>
          */
         @NameInMap("Tags")
         public java.util.List<String> tags;
@@ -383,7 +383,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer code;
 
         /**
-         * <p>The ID of the custom error page, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850223.html">ListPages</a> operation.</p>
+         * <p>The ID of the custom response page. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850223.html">ListPages</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>50000001</p>
@@ -416,13 +416,13 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigActions extends TeaModel {
         /**
-         * <p>The skip configuration specified by the whitelist rule.</p>
+         * <p>The modules bypassed by the whitelist rule.</p>
          */
         @NameInMap("Bypass")
         public WafRuleConfigActionsBypass bypass;
 
         /**
-         * <p>The custom error page.</p>
+         * <p>The custom response page.</p>
          */
         @NameInMap("Response")
         public WafRuleConfigActionsResponse response;
@@ -452,7 +452,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigAppPackagePackageSigns extends TeaModel {
         /**
-         * <p>The valid package name.</p>
+         * <p>The specified valid package name.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -461,7 +461,7 @@ public class WafRuleConfig extends TeaModel {
         public String name;
 
         /**
-         * <p>The valid package signature.</p>
+         * <p>The package signature.</p>
          * 
          * <strong>example:</strong>
          * <p>sign</p>
@@ -494,7 +494,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigAppPackage extends TeaModel {
         /**
-         * <p>The package signatures.</p>
+         * <p>The repackaging detection.</p>
          */
         @NameInMap("PackageSigns")
         public java.util.List<WafRuleConfigAppPackagePackageSigns> packageSigns;
@@ -564,7 +564,7 @@ public class WafRuleConfig extends TeaModel {
         public WafRuleConfigAppSdkCustomSign customSign;
 
         /**
-         * <p>Indicates whether to configure the custom signature field.</p>
+         * <p>The custom signature field switch.</p>
          * 
          * <strong>example:</strong>
          * <p>on</p>
@@ -573,7 +573,7 @@ public class WafRuleConfig extends TeaModel {
         public String customSignStatus;
 
         /**
-         * <p>The app anomalies.</p>
+         * <p>The app feature anomaly.</p>
          */
         @NameInMap("FeatureAbnormal")
         public java.util.List<String> featureAbnormal;
@@ -611,7 +611,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigManagedRulesetsManagedRules extends TeaModel {
         /**
-         * <p>The action performed on requests that match the managed rule.</p>
+         * <p>The action of the managed rule.</p>
          * 
          * <strong>example:</strong>
          * <p>deny</p>
@@ -620,7 +620,7 @@ public class WafRuleConfig extends TeaModel {
         public String action;
 
         /**
-         * <p>The ID of the managed rule.</p>
+         * <p>The managed rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>100001</p>
@@ -670,7 +670,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigManagedRulesets extends TeaModel {
         /**
-         * <p>The action.</p>
+         * <p>The action to perform.</p>
          * 
          * <strong>example:</strong>
          * <p>deny</p>
@@ -688,7 +688,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer attackType;
 
         /**
-         * <p>The managed rules.</p>
+         * <p>The list of managed rules.</p>
          */
         @NameInMap("ManagedRules")
         public java.util.List<WafRuleConfigManagedRulesetsManagedRules> managedRules;
@@ -777,7 +777,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigRateLimitThresholdResponseStatus extends TeaModel {
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The HTTP response code.</p>
          * 
          * <strong>example:</strong>
          * <p>404</p>
@@ -786,7 +786,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer code;
 
         /**
-         * <p>The maximum number of times that the status code is returned.</p>
+         * <p>The response code count threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -795,7 +795,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The percentage of the occurrences of the status code to total status codes.</p>
+         * <p>The response code percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -836,7 +836,7 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigRateLimitThreshold extends TeaModel {
         /**
-         * <p>The maximum number of managed rules that are triggered.</p>
+         * <p>The threshold for the number of distinct managed rules.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -845,7 +845,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer distinctManagedRules;
 
         /**
-         * <p>The maximum number of times that the managed rule is triggered.</p>
+         * <p>The managed rule hit threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -863,13 +863,13 @@ public class WafRuleConfig extends TeaModel {
         public Integer request;
 
         /**
-         * <p>The configuration of the status code threshold.</p>
+         * <p>The response code threshold.</p>
          */
         @NameInMap("ResponseStatus")
         public WafRuleConfigRateLimitThresholdResponseStatus responseStatus;
 
         /**
-         * <p>The traffic threshold, which is deprecated.</p>
+         * <p><strong>[Deprecated]</strong> The traffic threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>10Gb</p>
@@ -926,13 +926,13 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigRateLimit extends TeaModel {
         /**
-         * <p>The statistical objects to which the rule applies.</p>
+         * <p>The specified object for rate statistics.</p>
          */
         @NameInMap("Characteristics")
         public WafRatelimitCharacteristics characteristics;
 
         /**
-         * <p>The statistical interval.</p>
+         * <p>The statistical period.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -941,7 +941,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer interval;
 
         /**
-         * <p>Indicates whether to apply the rule to requests that hit the cache.</p>
+         * <p>Specifies whether to apply the rule to requests that hit the cache.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -950,7 +950,7 @@ public class WafRuleConfig extends TeaModel {
         public Boolean onHit;
 
         /**
-         * <p>The timeout period for creating the stack.</p>
+         * <p>The timeout period.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -959,7 +959,7 @@ public class WafRuleConfig extends TeaModel {
         public Integer TTL;
 
         /**
-         * <p>The thresholds.</p>
+         * <p>The statistical threshold.</p>
          */
         @NameInMap("Threshold")
         public WafRuleConfigRateLimitThreshold threshold;
@@ -1013,14 +1013,14 @@ public class WafRuleConfig extends TeaModel {
 
     public static class WafRuleConfigSecurityLevel extends TeaModel {
         /**
-         * <p>Valid value:</p>
+         * <p>The security level value. Valid values:</p>
          * <ul>
-         * <li>off</li>
-         * <li>essentially_off</li>
-         * <li>low</li>
-         * <li>medium</li>
-         * <li>high</li>
-         * <li>under_attack</li>
+         * <li>off: Disabled.</li>
+         * <li>essentially_off: Essentially disabled.</li>
+         * <li>low: Low.</li>
+         * <li>medium: Medium.</li>
+         * <li>high: High.</li>
+         * <li>under_attack: Under attack.</li>
          * </ul>
          * 
          * <strong>example:</strong>

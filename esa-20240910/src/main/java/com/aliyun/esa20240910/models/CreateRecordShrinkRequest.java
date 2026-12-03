@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateRecordShrinkRequest extends TeaModel {
     /**
-     * <p>The origin authentication information for the CNAME record.</p>
+     * <p>The origin server authentication information for a CNAME record.</p>
      */
     @NameInMap("AuthConf")
     public String authConfShrink;
 
     /**
-     * <p>Used to tag the business scenario of the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record (i.e., when the proxied parameter is set to true), and is not required when proxy acceleration is disabled (i.e., when the proxied parameter is set to false). Valid values:</p>
+     * <p>The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record, which means the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled, which means the Proxied parameter is set to false. Valid values:</p>
      * <ul>
-     * <li><strong>image_video</strong>: Image and video.</li>
-     * <li><strong>api</strong>: API.</li>
-     * <li><strong>web</strong>: Web page.</li>
+     * <li><strong>image_video</strong>: video and image</li>
+     * <li><strong>api</strong>: API</li>
+     * <li><strong>web</strong>: web page</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public String bizName;
 
     /**
-     * <p>The comment for the record, with a maximum length of 100 characters.</p>
+     * <p>The description of the record. The description can be up to 100 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a remark.</p>
@@ -34,9 +34,8 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The DNS information of the record. Different types of records require different content for this field. For more information, see
-     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>
-     * .</p>
+     * <p>The DNS information of the record. The required content for this field varies based on the record type. For more information, see 
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/2708761.html">Documentation</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/2708761.html">Documentation</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,10 +47,10 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public String dataShrink;
 
     /**
-     * <p>The origin host policy. This takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Two modes are available:</p>
+     * <p>The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host header included in back-to-origin requests. There are two patterns:</p>
      * <ul>
-     * <li><strong>follow_hostname</strong>: Follow the request host.</li>
-     * <li><strong>follow_origin_domain</strong>: Follow the origin domain.</li>
+     * <li><strong>follow_hostname</strong>: follows the host header of the request.</li>
+     * <li><strong>follow_origin_domain</strong>: follows the Origin Domain Name.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,17 +59,29 @@ public class CreateRecordShrinkRequest extends TeaModel {
     @NameInMap("HostPolicy")
     public String hostPolicy;
 
+    /**
+     * <p>The HTTP port. By default, port 80 is supported.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>80,2052,2082,2086,2095,8080,8880</p>
+     */
     @NameInMap("HttpPorts")
     public String httpPorts;
 
+    /**
+     * <p>The HTTPS port. By default, port 443 is supported.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>443,2053,2083,2087,2096,8443</p>
+     */
     @NameInMap("HttpsPorts")
     public String httpsPorts;
 
     /**
-     * <p>Specifies whether to enable proxy acceleration for the record. Only CNAME records or A/AAAA records (i.e., when the type parameter is set to A/AAAA or CNAME) can enable proxy acceleration. Valid values:</p>
+     * <p>Specifies whether to enable proxy acceleration for the record. You can enable proxy acceleration only for CNAME, A, or AAAA records. This means the Type parameter must be set to CNAME, A, or AAAA. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enable proxy acceleration.</li>
-     * <li><strong>false</strong>: Disable proxy acceleration.</li>
+     * <li><strong>true</strong>: Enables proxy acceleration.</li>
+     * <li><strong>false</strong>: Disables proxy acceleration.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +91,7 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public Boolean proxied;
 
     /**
-     * <p>The record name.</p>
+     * <p>The name of the record.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,7 +101,7 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public String recordName;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> API.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -100,15 +111,16 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The origin type of the CNAME record. This parameter is required when adding a CNAME record (i.e., when the type parameter is set to CNAME). Valid values:</p>
+     * <p>The origin server type for a CNAME record. This parameter is required when you add a CNAME record, which means the Type parameter is set to CNAME. Valid values:</p>
      * <ul>
-     * <li><strong>OSS</strong>: OSS origin.</li>
-     * <li><strong>S3</strong>: S3 origin.</li>
-     * <li><strong>LB</strong>: Load balancer origin.</li>
-     * <li><strong>OP</strong>: Origin pool origin.</li>
-     * <li><strong>Domain</strong>: Standard domain origin.</li>
+     * <li><strong>OSS</strong>: OSS origin server</li>
+     * <li><strong>S3</strong>: S3 origin server</li>
+     * <li><strong>LB</strong>: load balancing origin server</li>
+     * <li><strong>OP</strong>: source IPAM pool origin server</li>
+     * <li><strong>Domain</strong>: regular domain name origin server</li>
+     * <li><strong>tunnel_route</strong>: tunnel routing origin server. In this case, the Type parameter must be set to CNAME, the Proxied parameter must be set to true, and you must specify an existing tunnel routing by using the Data.TunnelRouteId parameter.</li>
      * </ul>
-     * <p>If this parameter is not specified or is left empty, it defaults to Domain, which is the standard domain origin type.</p>
+     * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.</p>
      * 
      * <strong>example:</strong>
      * <p>OSS</p>
@@ -117,7 +129,7 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The time-to-live (TTL) of the record, in seconds. When set to 1, the TTL is automatic.</p>
+     * <p>The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -127,7 +139,7 @@ public class CreateRecordShrinkRequest extends TeaModel {
     public Integer ttl;
 
     /**
-     * <p>The DNS type of the record, such as <strong>A/AAAA</strong>, <strong>CNAME</strong>, <strong>TXT</strong>, etc.</p>
+     * <p>The DNS record type, such as <strong>A/AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

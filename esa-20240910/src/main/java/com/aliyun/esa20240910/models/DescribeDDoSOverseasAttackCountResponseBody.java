@@ -23,7 +23,7 @@ public class DescribeDDoSOverseasAttackCountResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>The number of attacks that have been used.</p>
+     * <p>The number of attacks used.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

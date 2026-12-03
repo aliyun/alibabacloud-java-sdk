@@ -148,7 +148,7 @@ public class ListRedirectRulesResponseBody extends TeaModel {
          * <p>The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:</p>
          * <ul>
          * <li>Match all incoming requests: set the value to true.</li>
-         * <li>Match specified requests: set the value to a custom expression, for example, (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specified requests: set the value to a custom expression, for example, (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>

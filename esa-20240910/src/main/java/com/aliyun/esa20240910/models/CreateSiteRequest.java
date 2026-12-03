@@ -7,8 +7,8 @@ public class CreateSiteRequest extends TeaModel {
     /**
      * <p>The access type of the site. Valid values:</p>
      * <ul>
-     * <li><strong>NS</strong>: access by using managed NS records.</li>
-     * <li><strong>CNAME</strong>: access by configuring a CNAME record.</li>
+     * <li><strong>NS</strong>: Access by using managed name servers.</li>
+     * <li><strong>CNAME</strong>: Access by configuring a CNAME record.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,9 +21,9 @@ public class CreateSiteRequest extends TeaModel {
     /**
      * <p>The acceleration region. Valid values:</p>
      * <ul>
-     * <li><strong>domestic</strong>: Chinese mainland only.</li>
-     * <li><strong>global</strong>: global.</li>
-     * <li><strong>overseas</strong>: global (excluding the Chinese mainland).</li>
+     * <li><strong>domestic</strong>: The Chinese mainland.</li>
+     * <li><strong>global</strong>: Global.</li>
+     * <li><strong>overseas</strong>: Global (excluding the Chinese mainland).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,7 +34,7 @@ public class CreateSiteRequest extends TeaModel {
     public String coverage;
 
     /**
-     * <p>The instance ID. You can obtain the instance ID by calling the <a href="https://help.aliyun.com/document_detail/2852398.html">ListUserRatePlanInstances</a> operation. You must specify at least one of InstanceId and SiteId. If both are specified, InstanceId takes precedence.</p>
+     * <p>The instance ID. You can obtain the instance ID by calling the <a href="https://help.aliyun.com/document_detail/2852398.html">ListUserRatePlanInstances</a> operation. Specify at least one of the instance ID and the site ID. If both are specified, the instance ID takes precedence.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,6 +52,12 @@ public class CreateSiteRequest extends TeaModel {
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
+    /**
+     * <p>The UID of the owner of the site plan associated with the site. By default, you do not need to specify this parameter. Specify this parameter only when you use a cross-account shared site plan.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>122********801267</p>
+     */
     @NameInMap("ResourceOwner")
     public Long resourceOwner;
 

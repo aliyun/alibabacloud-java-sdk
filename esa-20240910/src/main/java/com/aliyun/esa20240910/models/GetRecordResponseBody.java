@@ -42,7 +42,7 @@ public class GetRecordResponseBody extends TeaModel {
 
     public static class GetRecordResponseBodyRecordModelAuthConf extends TeaModel {
         /**
-         * <p>The AccessKey of the account to which the origin belongs.</p>
+         * <p>The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</p>
          * 
          * <strong>example:</strong>
          * <p>VIxuvJSA2S03f******kp208dy5w7</p>
@@ -51,12 +51,12 @@ public class GetRecordResponseBody extends TeaModel {
         public String accessKey;
 
         /**
-         * <p>The origin authentication type. Valid values:</p>
+         * <p>The origin server authentication type. Valid values:</p>
          * <ul>
-         * <li><strong>public</strong>: public read. Select this value when the origin type is OSS or S3 and the origin has public read access.</li>
-         * <li><strong>private</strong>: private read. Select this value when the origin type is S3 and the origin has private read access.</li>
-         * <li><strong>private_same_account</strong>: private read within the same account. Select this value when the origin type is OSS, the origin is under the same Alibaba Cloud account, and the origin has private read access.</li>
-         * <li><strong>private_cross_account</strong>: private read across accounts. Select this value when the origin type is OSS, the origin is under a different Alibaba Cloud account, and the origin has private read access.</li>
+         * <li><strong>public</strong>: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.</li>
+         * <li><strong>private</strong>: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.</li>
+         * <li><strong>private_same_account</strong>: Private read within the same account. Select this value when the origin server type is OSS, the origin server belongs to the same Alibaba Cloud account, and the origin server allows private read access.</li>
+         * <li><strong>private_cross_account</strong>: Private read across accounts. Select this value when the origin server type is OSS, the origin server belongs to a different Alibaba Cloud account, and the origin server allows private read access.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String authType;
 
         /**
-         * <p>The region of the origin. Obtain the region from the official S3 website.</p>
+         * <p>The region to which the origin server belongs. You can obtain the region information from the official website of S3.</p>
          * 
          * <strong>example:</strong>
          * <p>us-east-1</p>
@@ -75,7 +75,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The AccessKey of the account to which the origin belongs.</p>
+         * <p>The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.</p>
          * 
          * <strong>example:</strong>
          * <p>u0Nkg5gBK*******QF5wvKMM504JUHt</p>
@@ -84,12 +84,12 @@ public class GetRecordResponseBody extends TeaModel {
         public String secretKey;
 
         /**
-         * <p>The signature algorithm version. Valid values:</p>
+         * <p>The version of the signature algorithm. Valid values:</p>
          * <ul>
          * <li><strong>v2</strong></li>
          * <li><strong>v4</strong></li>
          * </ul>
-         * <p>Default value: v4.</p>
+         * <p>If this parameter is not specified, the default value is v4.</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -146,7 +146,7 @@ public class GetRecordResponseBody extends TeaModel {
 
     public static class GetRecordResponseBodyRecordModelData extends TeaModel {
         /**
-         * <p>The encryption algorithm used by the record. Valid values: <strong>0 to 255</strong>.</p>
+         * <p>The encryption algorithm used by the record. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -164,7 +164,16 @@ public class GetRecordResponseBody extends TeaModel {
         public String certificate;
 
         /**
-         * <p>The public key fingerprint value of the record.</p>
+         * <p>The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-bp1xxxxxxxx</p>
+         */
+        @NameInMap("Endpoint")
+        public String endpoint;
+
+        /**
+         * <p>The public key fingerprint of the record.</p>
          * 
          * <strong>example:</strong>
          * <p>abcdef1234567890</p>
@@ -173,7 +182,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String fingerprint;
 
         /**
-         * <p>The flag of the record. The Flag of a CAA record indicates its priority and processing method. Valid values: <strong>0 to 255</strong>.</p>
+         * <p>The flag of the record. For a CAA record, the flag indicates its priority and processing method. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -182,7 +191,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer flag;
 
         /**
-         * <p>The public key identifier of the record. Valid values: <strong>0 to 65535</strong>.</p>
+         * <p>The public key tag of the record. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -191,7 +200,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer keyTag;
 
         /**
-         * <p>The algorithm policy used by the record for matching or verifying certificates. Valid values: <strong>0 to 255</strong>.</p>
+         * <p>The algorithm policy used by the record to match or verify the certificate. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -200,7 +209,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer matchingType;
 
         /**
-         * <p>The port of the record. Valid values: <strong>0 to 65535</strong>.</p>
+         * <p>The port of the record. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>8707</p>
@@ -209,7 +218,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The priority of the record. Valid values: <strong>0 to 65535</strong>. A smaller value indicates a higher priority.</p>
+         * <p>The priority of the record. Valid values: <strong>0</strong> to <strong>65535</strong>. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -218,7 +227,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The type of certificate or public key used by the record. Valid values: <strong>0 to 255</strong>.</p>
+         * <p>The type of the certificate or public key used by the record. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -227,7 +236,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer selector;
 
         /**
-         * <p>The tag of the record. The Tag of a CAA record indicates its specific type and purpose.</p>
+         * <p>The tag of the record. For a CAA record, the tag indicates its specific type and usage.</p>
          * 
          * <strong>example:</strong>
          * <p>issue</p>
@@ -239,13 +248,22 @@ public class GetRecordResponseBody extends TeaModel {
          * <p>The tags of the record.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;test\&quot;: \&quot;test val1\&quot;}</p>
+         * <p>{&quot;test&quot;:&quot;test val1&quot;}</p>
          */
         @NameInMap("Tags")
         public java.util.Map<String, ?> tags;
 
         /**
-         * <p>The certificate type of the record (in CERT records) or the public key type (in SSHFP records).</p>
+         * <p>The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567891</p>
+         */
+        @NameInMap("TunnelRouteId")
+        public Long tunnelRouteId;
+
+        /**
+         * <p>The certificate type for a CERT record, or the public key type for an SSHFP record.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -254,7 +272,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer type;
 
         /**
-         * <p>The usage identifier of the record. Valid values: <strong>0 to 255</strong>.</p>
+         * <p>The usage identifier of the record. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -263,16 +281,16 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer usage;
 
         /**
-         * <p>The record value or partial content. The meaning varies by record type:</p>
+         * <p>The record value or partial content. This field has different meanings for different record types:</p>
          * <ul>
-         * <li><strong>A/AAAA</strong>: the IP address that the record points to. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.</li>
-         * <li><strong>CNAME</strong>: the target domain name that the record points to.</li>
-         * <li><strong>NS</strong>: the name server for the specified domain name.</li>
-         * <li><strong>MX</strong>: the valid target mail server domain name.</li>
-         * <li><strong>TXT</strong>: a valid text string.</li>
-         * <li><strong>CAA</strong>: a valid certification authority domain name.</li>
-         * <li><strong>SRV</strong>: a valid target host domain name.</li>
-         * <li><strong>URI</strong>: a valid URI string.</li>
+         * <li><strong>A/AAAA</strong>: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.</li>
+         * <li><strong>CNAME</strong>: The destination domain name.</li>
+         * <li><strong>NS</strong>: The name server of the domain name.</li>
+         * <li><strong>MX</strong>: The domain name of a valid destination mail server.</li>
+         * <li><strong>TXT</strong>: A valid text character string.</li>
+         * <li><strong>CAA</strong>: The domain name of a valid certification authority that issues certificates.</li>
+         * <li><strong>SRV</strong>: The domain name of a valid destination host.</li>
+         * <li><strong>URI</strong>: A valid URI character string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -282,7 +300,16 @@ public class GetRecordResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The weight of the record. Valid values: <strong>0 to 65535</strong>.</p>
+         * <p>The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890</p>
+         */
+        @NameInMap("VpcTunnelId")
+        public Long vpcTunnelId;
+
+        /**
+         * <p>The weight of the record. Valid values: <strong>0</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -309,6 +336,14 @@ public class GetRecordResponseBody extends TeaModel {
         }
         public String getCertificate() {
             return this.certificate;
+        }
+
+        public GetRecordResponseBodyRecordModelData setEndpoint(String endpoint) {
+            this.endpoint = endpoint;
+            return this;
+        }
+        public String getEndpoint() {
+            return this.endpoint;
         }
 
         public GetRecordResponseBodyRecordModelData setFingerprint(String fingerprint) {
@@ -383,6 +418,14 @@ public class GetRecordResponseBody extends TeaModel {
             return this.tags;
         }
 
+        public GetRecordResponseBodyRecordModelData setTunnelRouteId(Long tunnelRouteId) {
+            this.tunnelRouteId = tunnelRouteId;
+            return this;
+        }
+        public Long getTunnelRouteId() {
+            return this.tunnelRouteId;
+        }
+
         public GetRecordResponseBodyRecordModelData setType(Integer type) {
             this.type = type;
             return this;
@@ -407,6 +450,14 @@ public class GetRecordResponseBody extends TeaModel {
             return this.value;
         }
 
+        public GetRecordResponseBodyRecordModelData setVpcTunnelId(Long vpcTunnelId) {
+            this.vpcTunnelId = vpcTunnelId;
+            return this;
+        }
+        public Long getVpcTunnelId() {
+            return this.vpcTunnelId;
+        }
+
         public GetRecordResponseBodyRecordModelData setWeight(Integer weight) {
             this.weight = weight;
             return this;
@@ -419,17 +470,17 @@ public class GetRecordResponseBody extends TeaModel {
 
     public static class GetRecordResponseBodyRecordModel extends TeaModel {
         /**
-         * <p>The back-to-origin authentication information of the CNAME record.</p>
+         * <p>The origin server authentication information of the CNAME record.</p>
          */
         @NameInMap("AuthConf")
         public GetRecordResponseBodyRecordModelAuthConf authConf;
 
         /**
-         * <p>The business scenario when the record is accelerated. Valid values:</p>
+         * <p>The business scenario for record acceleration. Valid values:</p>
          * <ul>
-         * <li><strong>image_video</strong>: video and image.</li>
-         * <li><strong>api</strong>: API.</li>
-         * <li><strong>web</strong>: web page.</li>
+         * <li><strong>image_video</strong>: Images and videos.</li>
+         * <li><strong>api</strong>: API operations.</li>
+         * <li><strong>web</strong>: Web pages.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -439,7 +490,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String bizName;
 
         /**
-         * <p>The comment of the record.</p>
+         * <p>The description of the record.</p>
          * 
          * <strong>example:</strong>
          * <p>Remarks</p>
@@ -448,7 +499,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The creation time of the record. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-10T13:30:39Z</p>
@@ -456,11 +507,21 @@ public class GetRecordResponseBody extends TeaModel {
         @NameInMap("CreateTime")
         public String createTime;
 
+        /**
+         * <p>Specifies whether a custom port is enabled for the record. Valid values:</p>
+         * <ul>
+         * <li>on: Enabled.</li>
+         * <li>off: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>off</p>
+         */
         @NameInMap("CustomPort")
         public String customPort;
 
         /**
-         * <p>The DNS information of the record. The content returned in this field varies by record type.</p>
+         * <p>The DNS information of the record. The content returned by this field varies based on the record type.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;value&quot;:&quot;1.1.1.1&quot;}</p>
@@ -469,10 +530,10 @@ public class GetRecordResponseBody extends TeaModel {
         public GetRecordResponseBodyRecordModelData data;
 
         /**
-         * <p>The back-to-origin HOST policy. This parameter takes effect when the record type is CNAME. It specifies the HOST header policy for back-to-origin requests. Valid values:</p>
+         * <p>The back-to-origin host policy. This parameter takes effect only when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:</p>
          * <ul>
-         * <li><strong>follow_hostname</strong>: follows the host record.</li>
-         * <li><strong>follow_origin_domain</strong>: follows the origin domain name.</li>
+         * <li><strong>follow_hostname</strong>: Follows the host record.</li>
+         * <li><strong>follow_origin_domain</strong>: Follows the origin domain name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -481,14 +542,26 @@ public class GetRecordResponseBody extends TeaModel {
         @NameInMap("HostPolicy")
         public String hostPolicy;
 
+        /**
+         * <p>The HTTP port. By default, port 80 is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80,8080,8880,2052,2082,2086,2095</p>
+         */
         @NameInMap("HttpPorts")
         public String httpPorts;
 
+        /**
+         * <p>The HTTPS port. By default, port 443 is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>443,2053,2083,2087,2096,8443</p>
+         */
         @NameInMap("HttpsPorts")
         public String httpsPorts;
 
         /**
-         * <p>Indicates whether proxy acceleration is enabled for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:</p>
+         * <p>Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Proxy acceleration is enabled.</li>
          * <li><strong>false</strong>: Proxy acceleration is disabled.</li>
@@ -528,15 +601,16 @@ public class GetRecordResponseBody extends TeaModel {
         public String recordName;
 
         /**
-         * <p>The origin type of the CNAME record. Valid values:</p>
+         * <p>The origin server type of the CNAME record. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS origin.</li>
-         * <li><strong>S3</strong>: S3 origin.</li>
-         * <li><strong>LB</strong>: load balancing origin.</li>
-         * <li><strong>OP</strong>: IPAM pool origin.</li>
-         * <li><strong>Domain</strong>: standard domain name origin.</li>
+         * <li><strong>OSS</strong>: OSS origin server.</li>
+         * <li><strong>S3</strong>: S3 origin server.</li>
+         * <li><strong>LB</strong>: Load balancing origin server.</li>
+         * <li><strong>OP</strong>: IPAM pool origin server.</li>
+         * <li><strong>Domain</strong>: Common domain name origin server.</li>
+         * <li><strong>tunnel_route</strong>: Tunnel routing origin server.</li>
          * </ul>
-         * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a standard domain name origin type.</p>
+         * <p>If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -545,7 +619,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String recordSourceType;
 
         /**
-         * <p>The DNS type of the record, such as <strong>A/AAAA, CNAME, or TXT</strong>.</p>
+         * <p>The DNS record type, such as <strong>A</strong>, <strong>AAAA</strong>, <strong>CNAME</strong>, or <strong>TXT</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>A/AAAA</p>
@@ -572,7 +646,7 @@ public class GetRecordResponseBody extends TeaModel {
         public String siteName;
 
         /**
-         * <p>The Time-to-Live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is set to automatic.</p>
+         * <p>The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -581,7 +655,7 @@ public class GetRecordResponseBody extends TeaModel {
         public Integer ttl;
 
         /**
-         * <p>The update time of the record. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-01-27T02:26:22Z</p>

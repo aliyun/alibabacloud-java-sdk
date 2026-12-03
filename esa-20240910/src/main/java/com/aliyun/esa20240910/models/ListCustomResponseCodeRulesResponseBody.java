@@ -153,7 +153,7 @@ public class ListCustomResponseCodeRulesResponseBody extends TeaModel {
          * <p>The rule content, which uses conditional expressions to match user requests. You do not need to set this parameter when adding a global configuration. Two usage scenarios are supported:</p>
          * <ul>
          * <li>Match all incoming requests: set the value to true.</li>
-         * <li>Match specific requests: set the value to a custom expression, for example: (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specific requests: set the value to a custom expression, for example: (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>

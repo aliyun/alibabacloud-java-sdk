@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOriginClientCertificateRequest extends TeaModel {
     /**
-     * <p>The certificate ID.</p>
+     * <p>The certificate ID. You can call the UploadOriginClientCertificate operation to upload an origin client certificate and obtain the certificate ID from the response.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetOriginClientCertificateRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

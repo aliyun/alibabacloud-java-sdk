@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     /**
-     * <p>The static resource directory.</p>
+     * <p>The static asset directory.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/user</p>
@@ -14,7 +14,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String assetsDirectory;
 
     /**
-     * <p>The branches that trigger a build. Set this parameter to * for all branches. To specify multiple branches, separate branch names with commas.</p>
+     * <p>The branches that trigger a build. Specify an asterisk (*) to include all branches, or separate multiple specific branch names with commas.</p>
      * 
      * <strong>example:</strong>
      * <p>feature/test,hotfix/test</p>
@@ -33,12 +33,15 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
 
     /**
      * <p>The environment variables.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;NODE_ENV&quot;:&quot;development&quot;}</p>
      */
     @NameInMap("EnvironmentVariables")
     public String environmentVariablesShrink;
 
     /**
-     * <p>The Git account ID.</p>
+     * <p>The ID of the Git account.</p>
      * 
      * <strong>example:</strong>
      * <p>3472021274759488</p>
@@ -56,7 +59,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String gitPlatform;
 
     /**
-     * <p>The install command.</p>
+     * <p>The installation command.</p>
      * 
      * <strong>example:</strong>
      * <p>npm install</p>
@@ -67,8 +70,8 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether the repository is private. Valid values:</p>
      * <ul>
-     * <li>true: The repository is private.</li>
-     * <li>false: The repository is not private.</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +81,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public Boolean isPrivate;
 
     /**
-     * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, <code>12.x</code>.</p>
+     * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, and <code>12.x</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +91,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String nodeVersion;
 
     /**
-     * <p>The production branch name.</p>
+     * <p>The name of the production branch.</p>
      * 
      * <strong>example:</strong>
      * <p>main</p>
@@ -97,7 +100,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String productionBranch;
 
     /**
-     * <p>The repository name.</p>
+     * <p>The name of the repository.</p>
      * 
      * <strong>example:</strong>
      * <p>webdeck</p>
@@ -115,7 +118,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String rootDirectory;
 
     /**
-     * <p>The ER entry file path.</p>
+     * <p>The path to the Edge Routine entry file.</p>
      * 
      * <strong>example:</strong>
      * <p>/home</p>
@@ -124,7 +127,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String routineEntry;
 
     /**
-     * <p>The ER name.</p>
+     * <p>The name of the Edge Routine.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -134,7 +137,7 @@ public class CreateRoutineBuildConfigurationShrinkRequest extends TeaModel {
     public String routineName;
 
     /**
-     * <p>The build template name.</p>
+     * <p>The name of the build template.</p>
      * 
      * <strong>example:</strong>
      * <p>react-router</p>

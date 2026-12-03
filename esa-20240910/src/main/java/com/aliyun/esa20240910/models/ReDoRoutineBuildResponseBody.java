@@ -31,6 +31,15 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
     @NameInMap("RoutineBuildId")
     public Long routineBuildId;
 
+    /**
+     * <p>The status of the build task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pending</p>
+     */
+    @NameInMap("Status")
+    public String status;
+
     public static ReDoRoutineBuildResponseBody build(java.util.Map<String, ?> map) throws Exception {
         ReDoRoutineBuildResponseBody self = new ReDoRoutineBuildResponseBody();
         return TeaModel.build(map, self);
@@ -58,6 +67,14 @@ public class ReDoRoutineBuildResponseBody extends TeaModel {
     }
     public Long getRoutineBuildId() {
         return this.routineBuildId;
+    }
+
+    public ReDoRoutineBuildResponseBody setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
 }

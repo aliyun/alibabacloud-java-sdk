@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEdgeContainerResponseBody extends TeaModel {
     /**
-     * <p>The billing mode.</p>
+     * <p>The billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>container_95</p>
@@ -14,7 +14,7 @@ public class GetEdgeContainerResponseBody extends TeaModel {
     public String billingMode;
 
     /**
-     * <p>The plan instance ID.</p>
+     * <p>The ID of the plan instance.</p>
      * 
      * <strong>example:</strong>
      * <p>esa-cn-jea67jfbs0x</p>
@@ -32,7 +32,7 @@ public class GetEdgeContainerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The plan instance status.</p>
+     * <p>The instance status.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>

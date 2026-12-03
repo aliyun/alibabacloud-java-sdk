@@ -5,33 +5,37 @@ import com.aliyun.tea.*;
 
 public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     /**
-     * <p>Configures origin-pull behavior across address pools.</p>
+     * <p>The back-to-origin configuration across origin address pools.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;FailoverAcrossPools&quot;:false,&quot;OriginLevelRetry&quot;:false}</p>
      */
     @NameInMap("AdaptiveRouting")
     public String adaptiveRoutingShrink;
 
     /**
-     * <p>A list of default address pool IDs.</p>
+     * <p>The list of default address pool IDs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[3663464047454144,3663468184021312]</p>
      */
     @NameInMap("DefaultPools")
     public String defaultPoolsShrink;
 
     /**
-     * <p>An optional description of the load balancer for easier identification and management.</p>
+     * <p>The detailed description of the load balancer, which facilitates management and identification.</p>
      * 
      * <strong>example:</strong>
-     * <p>Load balancer description</p>
+     * <p>Load Balancer Description</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>Specifies whether the load balancer is enabled.</p>
+     * <p>Specifies whether the load balancer is enabled. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The load balancer is enabled.</p>
-     * </li>
-     * <li><p><code>false</code>: The load balancer is disabled.</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +45,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The ID of the fallback address pool. Traffic is routed to this pool when all other address pools are unavailable.</p>
+     * <p>The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.</p>
      * 
      * <strong>example:</strong>
      * <p>96228666776****</p>
@@ -50,7 +54,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Long fallbackPool;
 
     /**
-     * <p>The ID of the load balancer. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> API operation.</p>
+     * <p>The load balancer ID. You can invoke the <a href="https://help.aliyun.com/document_detail/2868897.html">ListLoadBalancers</a> operation to obtain the load balancer ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,19 +64,22 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The health check monitor configuration.</p>
+     * <p>The monitor configuration, which is used for health checks.</p>
      */
     @NameInMap("Monitor")
     public String monitorShrink;
 
     /**
-     * <p>The configuration for weighted round-robin. This setting controls the weight of traffic distributed to different address pools.</p>
+     * <p>The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;PoolWeights&quot;:{},&quot;DefaultWeight&quot;:50}</p>
      */
     @NameInMap("RandomSteering")
     public String randomSteeringShrink;
 
     /**
-     * <p>A map of primary regions to their corresponding address pools.</p>
+     * <p>The address pools corresponding to the primary regions.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -89,7 +96,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Object regionPools;
 
     /**
-     * <p>A list of rules that define behavior overrides for specific conditions.</p>
+     * <p>The list of rule configurations, which is used to define behavior overrides under specific conditions.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -98,14 +105,12 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public String rulesShrink;
 
     /**
-     * <p>The method for session affinity, which ensures that requests from the same client are routed to the same origin server. Valid values:</p>
+     * <p>The session persistence configuration. Valid values:</p>
      * <ul>
-     * <li><p><code>off</code>: Disables session affinity.</p>
-     * </li>
-     * <li><p><code>ip</code>: Enables session affinity based on the client IP address.</p>
-     * </li>
-     * <li><p><code>cookie</code>: Enables session affinity based on a cookie.</p>
-     * </li>
+     * <li>off: Disabled.</li>
+     * <li>ip: Session persistence based on IP address.</li>
+     * <li>cookie: Session persistence based on cookie.</li>
+     * <li>http_header: Session persistence based on HTTP header.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +120,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public String sessionAffinity;
 
     /**
-     * <p>The ID of the Site. You can obtain this ID by calling the <a href="~~ListSites~~">ListSites</a> API operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -125,7 +130,12 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The traffic steering policy, which determines how traffic is distributed among the address pools.</p>
+     * <p>The load balancing policy. Valid values:</p>
+     * <ul>
+     * <li>geo: Geographic routing policy.</li>
+     * <li>random: Weighted round-robin policy.</li>
+     * <li>order: Active/standby policy.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>order</p>
@@ -134,7 +144,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public String steeringPolicy;
 
     /**
-     * <p>A map of secondary regions to their corresponding address pools. To assign the same address pools to multiple secondary regions, combine their codes into a single, comma-separated key.</p>
+     * <p>The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</p>
@@ -143,7 +153,7 @@ public class UpdateLoadBalancerShrinkRequest extends TeaModel {
     public Object subRegionPools;
 
     /**
-     * <p>The Time to Live (TTL) for the DNS record, in seconds. The default is 30. The value must be between 10 and 600, inclusive.</p>
+     * <p>The time-to-live (TTL) value of the DNS record. Default value: 30. Valid values: 10 to 600.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>

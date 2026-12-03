@@ -106,7 +106,7 @@ public class GetEdgeContainerAppStatusResponseBody extends TeaModel {
          * <p>The expected publishing percentage of the application.</p>
          * 
          * <strong>example:</strong>
-         * <p>50%</p>
+         * <p>50</p>
          */
         @NameInMap("ExpectPercentage")
         public Integer expectPercentage;
@@ -137,7 +137,7 @@ public class GetEdgeContainerAppStatusResponseBody extends TeaModel {
          * <p>The publishing percentage of the application.</p>
          * 
          * <strong>example:</strong>
-         * <p>50%</p>
+         * <p>50</p>
          */
         @NameInMap("PublishPercentage")
         public Integer publishPercentage;

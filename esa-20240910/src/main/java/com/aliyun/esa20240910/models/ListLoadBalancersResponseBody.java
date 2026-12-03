@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLoadBalancersResponseBody extends TeaModel {
     /**
-     * <p>The list of load balancing instances returned in array format.</p>
+     * <p>The load balancing list in array format.</p>
      */
     @NameInMap("LoadBalancers")
     public java.util.List<ListLoadBalancersResponseBodyLoadBalancers> loadBalancers;
@@ -110,10 +110,10 @@ public class ListLoadBalancersResponseBody extends TeaModel {
 
     public static class ListLoadBalancersResponseBodyLoadBalancersAdaptiveRouting extends TeaModel {
         /**
-         * <p>Indicates whether cross-origin address pool failover is enabled. Valid values:</p>
+         * <p>Indicates whether cross-pool back-to-origin routing is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -123,7 +123,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Boolean failoverAcrossPools;
 
         /**
-         * <p>Specifies whether to retry the next IP address when back-to-origin fails and the origin server is a domain name that resolves to multiple IP addresses.</p>
+         * <p>Indicates whether to retry the next IP address when a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -156,7 +156,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
 
     public static class ListLoadBalancersResponseBodyLoadBalancersMonitor extends TeaModel {
         /**
-         * <p>The number of consecutive failed probes required to consider the check failed, such as 5.</p>
+         * <p>The number of consecutive failed probes required to consider the target unhealthy, such as 5.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -165,7 +165,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer consecutiveDown;
 
         /**
-         * <p>The number of consecutive successful probes required to consider the check successful, such as 3.</p>
+         * <p>The number of consecutive successful probes required to consider the target healthy, such as 3.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -174,7 +174,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer consecutiveUp;
 
         /**
-         * <p>The expected status codes for a successful HTTP response, such as 200,202.</p>
+         * <p>The expected status codes for a successful HTTP response, such as 200 and 202.</p>
          * 
          * <strong>example:</strong>
          * <p>200,202</p>
@@ -196,7 +196,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Boolean followRedirects;
 
         /**
-         * <p>The HTTP header information included in the probe request.</p>
+         * <p>The HTTP header included in the probe request.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -210,7 +210,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Object header;
 
         /**
-         * <p>The interval of the health check, in seconds.</p>
+         * <p>The interval between health checks for the application, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -219,7 +219,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer interval;
 
         /**
-         * <p>The method used for the health check.</p>
+         * <p>The health check method for the application.</p>
          * 
          * <strong>example:</strong>
          * <p>GET</p>
@@ -230,9 +230,9 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         /**
          * <p>The region where the probe nodes are located. Default value: Global. Valid values:</p>
          * <ul>
-         * <li>Global: worldwide.</li>
-         * <li>ChineseMainland: the Chinese mainland.</li>
-         * <li>OutsideChineseMainland: worldwide (excluding the Chinese mainland).</li>
+         * <li>Global: Global.</li>
+         * <li>ChineseMainland: The Chinese mainland.</li>
+         * <li>OutsideChineseMainland: Global (excluding the Chinese mainland).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The target port.</p>
+         * <p>The destination port.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -260,7 +260,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout period of the health check, in seconds.</p>
+         * <p>The timeout period for application health checks, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -269,7 +269,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The monitor protocol type, such as HTTP, used for health checks. A value of off indicates that no health check is performed.</p>
+         * <p>The monitor protocol type, such as HTTP, used for health checks. A value of off indicates that health checks are disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -382,7 +382,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
 
     public static class ListLoadBalancersResponseBodyLoadBalancersRandomSteering extends TeaModel {
         /**
-         * <p>The weight configuration for each backend server pool. The key is the pool ID and the value is the weight coefficient. The weight coefficient represents the relative proportion of traffic distribution.</p>
+         * <p>The weight configuration for each backend server pool. The key is the pool ID and the value is the weight coefficient. The weight coefficient indicates the proportion of relative traffic distribution.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -430,7 +430,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The location field in the HTTP response.</p>
+         * <p>The Location field in the HTTP response.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com/index.html">http://www.example.com/index.html</a></p>
@@ -497,13 +497,13 @@ public class ListLoadBalancersResponseBody extends TeaModel {
 
     public static class ListLoadBalancersResponseBodyLoadBalancersRules extends TeaModel {
         /**
-         * <p>The fixed response content returned after a rule is matched.</p>
+         * <p>The specified content returned in the response after a rule is matched.</p>
          */
         @NameInMap("FixedResponse")
         public ListLoadBalancersResponseBodyLoadBalancersRulesFixedResponse fixedResponse;
 
         /**
-         * <p>The load balancing configuration overrides applied after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.</p>
+         * <p>The load balancing configuration modified for request rewriting after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -561,10 +561,10 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Object overrides;
 
         /**
-         * <p>The rule content, which uses conditional expressions to match user requests. This parameter does not need to be set when adding a global configuration. Two scenarios are supported:</p>
+         * <p>The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:</p>
          * <ul>
          * <li>Match all incoming requests: Set the value to true.</li>
-         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq \&quot;video.example.com\&quot;).</li>
+         * <li>Match specific requests: Set the value to a custom expression, such as (http.host eq &quot;video.example.com&quot;).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -574,7 +574,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String rule;
 
         /**
-         * <p>The rule switch. This parameter does not need to be set when adding a global configuration. Valid values:</p>
+         * <p>The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:</p>
          * <ul>
          * <li>on: Enabled.</li>
          * <li>off: Disabled.</li>
@@ -587,7 +587,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String ruleEnable;
 
         /**
-         * <p>The rule name. This parameter does not need to be set when adding a global configuration.</p>
+         * <p>The name of the rule. You do not need to set this parameter when adding a global configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>r2</p>
@@ -596,7 +596,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The rule execution order. A higher value indicates higher priority.</p>
+         * <p>The execution sequence of the rule. A larger value indicates a higher execution priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -605,7 +605,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Integer sequence;
 
         /**
-         * <p>Indicates whether to stop executing subsequent rules. Valid values:</p>
+         * <p>Indicates whether to terminate the execution of subsequent rules. Valid values:</p>
          * <ul>
          * <li>true: Yes.</li>
          * <li>false: No. This is the default value.</li>
@@ -682,19 +682,19 @@ public class ListLoadBalancersResponseBody extends TeaModel {
 
     public static class ListLoadBalancersResponseBodyLoadBalancers extends TeaModel {
         /**
-         * <p>The cross-origin address pool back-to-origin configuration.</p>
+         * <p>The cross-pool back-to-origin configuration.</p>
          */
         @NameInMap("AdaptiveRouting")
         public ListLoadBalancersResponseBodyLoadBalancersAdaptiveRouting adaptiveRouting;
 
         /**
-         * <p>The list of default address pool IDs.</p>
+         * <p>The list of default pool IDs.</p>
          */
         @NameInMap("DefaultPools")
         public java.util.List<Long> defaultPools;
 
         /**
-         * <p>The description of the load balancing instance.</p>
+         * <p>The description of the load balancing.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -703,7 +703,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the load balancing instance is enabled. Valid values:</p>
+         * <p>Indicates whether the load balancing is enabled. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -716,7 +716,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The ID of the fallback address pool. When all other address pools are unavailable, traffic is redirected to this address pool.</p>
+         * <p>The ID of the fallback pool. When all other pools are unavailable, traffic is redirected to this pool.</p>
          * 
          * <strong>example:</strong>
          * <p>96228666776****</p>
@@ -725,7 +725,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Long fallbackPool;
 
         /**
-         * <p>The unique identity ID of the load balancing instance.</p>
+         * <p>The unique identity ID of the load balancing.</p>
          * 
          * <strong>example:</strong>
          * <p>998676487607104</p>
@@ -740,7 +740,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public ListLoadBalancersResponseBodyLoadBalancersMonitor monitor;
 
         /**
-         * <p>The name of the load balancing instance.</p>
+         * <p>The name of the load balancing.</p>
          * 
          * <strong>example:</strong>
          * <p>lb.example.com</p>
@@ -749,13 +749,13 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The weighted round-robin configuration, which controls the traffic distribution weight across different address pools.</p>
+         * <p>The weighted round-robin configuration used to control the traffic distribution weights of different pools.</p>
          */
         @NameInMap("RandomSteering")
         public ListLoadBalancersResponseBodyLoadBalancersRandomSteering randomSteering;
 
         /**
-         * <p>The address pools mapped to primary regions.</p>
+         * <p>The pools corresponding to primary regions.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -772,13 +772,13 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Object regionPools;
 
         /**
-         * <p>The list of rule configurations that define behaviors under specific conditions.</p>
+         * <p>The list of rule configurations used to define behaviors under specific conditions.</p>
          */
         @NameInMap("Rules")
         public java.util.List<ListLoadBalancersResponseBodyLoadBalancersRules> rules;
 
         /**
-         * <p>The session persistence mode. Valid values:</p>
+         * <p>The session persistence. Valid values:</p>
          * <ul>
          * <li>off: Disabled.</li>
          * <li>ip: IP-based session persistence.</li>
@@ -793,7 +793,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String sessionAffinity;
 
         /**
-         * <p>The ID of the site to which the load balancing instance belongs.</p>
+         * <p>The ID of the site to which the load balancing belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1159101787****</p>
@@ -802,7 +802,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Long siteId;
 
         /**
-         * <p>The status of the load balancing instance.</p>
+         * <p>The status of the load balancing.</p>
          * 
          * <strong>example:</strong>
          * <p>healthy</p>
@@ -820,7 +820,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public String steeringPolicy;
 
         /**
-         * <p>The address pools mapped to secondary regions. When multiple secondary regions share the same set of address pools, the secondary region names can be concatenated with commas as the key.</p>
+         * <p>The pools corresponding to secondary regions. When multiple secondary regions share a batch of pools, you can concatenate multiple secondary regions with commas as the key.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</p>
@@ -829,7 +829,7 @@ public class ListLoadBalancersResponseBody extends TeaModel {
         public Object subRegionPools;
 
         /**
-         * <p>The TTL value, which specifies the time-to-live of the DNS record. Default value: 30.</p>
+         * <p>The time-to-live (TTL) value of the DNS record. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>

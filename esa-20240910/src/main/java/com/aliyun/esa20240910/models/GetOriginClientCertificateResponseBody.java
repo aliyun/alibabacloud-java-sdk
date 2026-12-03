@@ -29,7 +29,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
     public GetOriginClientCertificateResponseBodyResult result;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
+     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789****</p>
@@ -119,7 +119,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String commonName;
 
         /**
-         * <p>The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.</p>
+         * <p>The creation time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-05-12 02:00:53</p>
@@ -137,7 +137,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String fingerprintSha256;
 
         /**
-         * <p>The list of associated domain names.</p>
+         * <p>The list of bound domain names.</p>
          */
         @NameInMap("Hostnames")
         public java.util.List<String> hostnames;
@@ -152,7 +152,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The certificate issue authority.</p>
+         * <p>The certificate issuer.</p>
          * 
          * <strong>example:</strong>
          * <p>DigiCert</p>
@@ -170,7 +170,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.</p>
+         * <p>The end time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-31 02:08:00</p>
@@ -179,7 +179,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String notAfter;
 
         /**
-         * <p>The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.</p>
+         * <p>The start time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-31 02:08:00</p>
@@ -197,7 +197,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String pubkeyAlgorithm;
 
         /**
-         * <p>The Subject Alternative Name (SAN) of the certificate.</p>
+         * <p>The subject alternative name (SAN) of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com,*.example.com">www.example.com,*.example.com</a></p>
@@ -242,7 +242,7 @@ public class GetOriginClientCertificateResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.</p>
+         * <p>The update time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-05 18:24:04</p>

@@ -7,7 +7,7 @@ public class CreateEdgeContainerAppVersionShrinkRequest extends TeaModel {
     /**
      * <p>The application ID. You can call the <a href="~~ListEdgeContainerApps~~">ListEdgeContainerApps</a> operation to obtain the application ID.</p>
      * <blockquote>
-     * <p>Notice: 1) Your account must have an ESA plan with the Edge Container feature enabled. 2) Call CreateEdgeContainerApp first to create an application and obtain the AppId. 3) Complete call chain example: CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion.</notice></p>
+     * <p>Notice: 1) Your account must be subscribed to an ESA plan that includes the Edge Container feature. 2) You must call CreateEdgeContainerApp to create an application and obtain the AppId. 3) A complete call chain example is provided (CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion).</notice></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class CreateEdgeContainerAppVersionShrinkRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The container group to be deployed for this version, including specific image information. The image information consists of the image address, startup command, parameters, environment variables, and probe rules. Multiple images are supported in a JSON array structure.</p>
+     * <p>The container group to be deployed for this version, which includes specific image information. The image information consists of the image address, startup command, arguments, environment variables, and probe rules. Multiple images are supported and structured as a JSON array.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,14 +30,14 @@ public class CreateEdgeContainerAppVersionShrinkRequest extends TeaModel {
      *             &quot;Command&quot;: &quot;/bin/sh&quot;,
      *             &quot;Args&quot;: &quot;-c hello&quot;,
      *             &quot;ProbeType&quot;: &quot;tcpSocket&quot;,
-     *             &quot;ProbeContent&quot;: &quot;{\&quot;Port\&quot;:8080}&quot;
+     *             &quot;ProbeContent&quot;: &quot;{&quot;Port&quot;:8080}&quot;
      *       },
      *       {
      *             &quot;Name&quot;: &quot;container2&quot;,
      *             &quot;Image&quot;: &quot;image2&quot;,
      *             &quot;Spec&quot;: &quot;2C4G&quot;,
      *             &quot;ProbeType&quot;: &quot;httpGet&quot;,
-     *             &quot;ProbeContent&quot;: &quot;{\&quot;Path\&quot;:\&quot;/\&quot;,\&quot;Port\&quot;:80,\&quot;InitialDelaySeconds\&quot;:10}&quot;
+     *             &quot;ProbeContent&quot;: &quot;{&quot;Path&quot;:&quot;/&quot;,&quot;Port&quot;:80,&quot;InitialDelaySeconds&quot;:10}&quot;
      *       }
      * ]</p>
      */

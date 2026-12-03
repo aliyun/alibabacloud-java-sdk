@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SetRoutineEnvironmentVariablesShrinkRequest extends TeaModel {
     /**
-     * <p>The environment name. Valid values:</p>
+     * <p>The name of the environment. Valid values:</p>
      * <ul>
-     * <li><code>staging</code>: staging environment.</li>
-     * <li><code>production</code>: production environment.</li>
+     * <li><code>staging</code>: staging environment</li>
+     * <li><code>production</code>: production environment</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,7 @@ public class SetRoutineEnvironmentVariablesShrinkRequest extends TeaModel {
     public String env;
 
     /**
-     * <p>The dictionary of environment variables. The key is the environment variable name, and the value is the environment variable value.</p>
+     * <p>The environment variable dictionary. The key is the environment variable name, and the value is the environment variable value.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class SetRoutineEnvironmentVariablesShrinkRequest extends TeaModel {
     public String environmentVariablesShrink;
 
     /**
-     * <p>The function name.</p>
+     * <p>The name of the function.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,26 +5,20 @@ import com.aliyun.tea.*;
 
 public class CreateLoadBalancerShrinkRequest extends TeaModel {
     /**
-     * <p>The cross-origin address pool back-to-origin configuration.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
+     * <p>The back-to-origin configuration across origin address pools.</p>
      */
     @NameInMap("AdaptiveRouting")
     public String adaptiveRoutingShrink;
 
     /**
-     * <p>The list of default address pool IDs.</p>
+     * <p>The list of default address pools.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>123</p>
      */
     @NameInMap("DefaultPools")
     public String defaultPoolsShrink;
 
     /**
-     * <p>The description of the load balancer for management and identification purposes.</p>
+     * <p>The detailed description of the load balancer for easy management and identification.</p>
      * 
      * <strong>example:</strong>
      * <p>Load Balancer Description</p>
@@ -36,7 +30,7 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
      * <p>Specifies whether the load balancer is enabled. Valid values:</p>
      * <ul>
      * <li>true: Enabled.</li>
-     * <li>false: Not enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,7 +40,7 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The fallback address pool ID. Traffic is directed to this pool when all other pools are unavailable.</p>
+     * <p>The ID of the fallback address pool. Traffic is routed to this pool when all other pools are unavailable.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,15 +52,12 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     /**
      * <p>The monitor configuration for health checks.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>order</p>
      */
     @NameInMap("Monitor")
     public String monitorShrink;
 
     /**
-     * <p>The name of the load balancer. The name must be in a valid domain name format and must be a subdomain of the site.</p>
+     * <p>The name of the load balancer. The name must pass the domain name format validation and be a subdomain of the site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,16 +67,13 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The weighted round-robin configuration that controls the traffic distribution weight across different address pools.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>123</p>
+     * <p>The weighted round-robin configuration used to control the traffic distribution weights of different address pools.</p>
      */
     @NameInMap("RandomSteering")
     public String randomSteeringShrink;
 
     /**
-     * <p>The address pools mapped to primary regions.</p>
+     * <p>The address pools corresponding to primary regions.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -103,28 +91,17 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
 
     /**
      * <p>The rule information.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{
-     *   &quot;ENAM&quot;: [
-     *     12345678****
-     *   ],
-     *   &quot;WNAM&quot;: [
-     *     23456789****,
-     *     23456789****
-     *   ]
-     * }</p>
      */
     @NameInMap("Rules")
     public String rulesShrink;
 
     /**
-     * <p>The session persistence mode. Valid values:</p>
+     * <p>The session persistence configuration. Valid values:</p>
      * <ul>
-     * <li>off: disabled.</li>
-     * <li>ip: IP-based session persistence.</li>
-     * <li>cookie: cookie-based session persistence.</li>
-     * <li>http_header: HTTP header-based session persistence.</li>
+     * <li>off: Disabled.</li>
+     * <li>ip: Session persistence based on IP addresses.</li>
+     * <li>cookie: Session persistence based on cookies.</li>
+     * <li>http_header: Session persistence based on HTTP headers.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -134,7 +111,7 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     public String sessionAffinity;
 
     /**
-     * <p>The site ID. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the site ID.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="~~ListSites~~">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -146,9 +123,9 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     /**
      * <p>The load balancing policy. Valid values:</p>
      * <ul>
-     * <li>geo: geo-based routing.</li>
-     * <li>random: weighted round-robin.</li>
-     * <li>order: primary/secondary mode.</li>
+     * <li>geo: Geolocation-based policy.</li>
+     * <li>random: Weighted round-robin.</li>
+     * <li>order: Active/standby mode.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -159,7 +136,7 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     public String steeringPolicy;
 
     /**
-     * <p>The address pools mapped to secondary regions. If multiple secondary regions share the same set of address pools, you can concatenate the secondary region names with commas as the key.</p>
+     * <p>The address pools corresponding to secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate the secondary regions with commas (,) to use as the key.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;AL,MO&quot;: [92298024898****],&quot;CN-SH,CN-SX,CN-SC&quot;:[92304347804****,92843536908****]}</p>
@@ -168,7 +145,7 @@ public class CreateLoadBalancerShrinkRequest extends TeaModel {
     public Object subRegionPools;
 
     /**
-     * <p>The TTL value, which specifies the time-to-live of the DNS record. Default value: 30 seconds. Valid values: 10 to 600.</p>
+     * <p>The time-to-live (TTL) value of the DNS record. Default value: 30. Unit: seconds. Valid values: 10 to 600.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>

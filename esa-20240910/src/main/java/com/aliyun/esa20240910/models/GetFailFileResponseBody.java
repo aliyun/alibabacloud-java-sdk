@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetFailFileResponseBody extends TeaModel {
     /**
-     * <p>The download link for the failed task file.</p>
+     * <p>The download link for the files of the failed task.</p>
      * 
      * <strong>example:</strong>
      * <p>https://<strong><strong>.oss-cn-shenzhen.aliyuncs.com/fail-1593805857882113?Expires=1708659191&amp;OSSAccessKeyId=</strong></strong><strong><strong><strong>&amp;Signature=</strong></strong></strong>****</p>

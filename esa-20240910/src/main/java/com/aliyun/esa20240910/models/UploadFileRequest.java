@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadFileRequest extends TeaModel {
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class UploadFileRequest extends TeaModel {
     /**
      * <p>The type of the refresh or prefetch task. Valid values:</p>
      * <ul>
-     * <li><strong>file</strong> (default): file refresh.</li>
+     * <li><strong>file</strong>: file refresh. This is the default value.</li>
      * <li><strong>preload</strong>: file prefetch.</li>
      * <li><strong>directory</strong>: directory refresh.</li>
      * <li><strong>ignoreParams</strong>: parameter-ignored refresh.</li>
@@ -41,11 +41,13 @@ public class UploadFileRequest extends TeaModel {
     public String uploadTaskName;
 
     /**
-     * <p>The URL of the refresh or prefetch file stored in OSS. The Url parameter accepts URLs in two formats:</p>
+     * <p>The URL of the file stored in OSS for refresh or prefetch. The Url parameter accepts URLs in the following formats:</p>
      * <ul>
-     * <li><p>Transit URL (recommended): automatically generated through the file transfer feature of the ESA console or SDK.</p>
+     * <li><p>Transit URL (recommended): automatically generated through the file transfer feature in the ESA console or SDK.</p>
      * </li>
-     * <li><p>OSS pre-signed HTTPS URL: generated after you upload the file to an authorized OSS bucket. The isFileTransferUrl field specifies whether to use the transit URL mode.</p>
+     * <li><p>OSS pre-signed HTTPS URL: generated after you upload the file to an authorized OSS bucket. The isFileTransferUrl field indicates whether the transit URL mode is used.</p>
+     * </li>
+     * <li><p>Any publicly accessible HTTP(S) URL: in non-SDK scenarios, you can upload the file to any publicly accessible HTTP service and enter the URL. The URL is not limited to an OSS address.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

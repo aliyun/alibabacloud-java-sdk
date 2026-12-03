@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRoutineBuildResponseBody extends TeaModel {
     /**
-     * <p>The static resource directory.</p>
+     * <p>The static assets directory.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/user</p>
@@ -14,7 +14,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String assetsDirectory;
 
     /**
-     * <p>The branch used for the build.</p>
+     * <p>The build branch.</p>
      * 
      * <strong>example:</strong>
      * <p>dev</p>
@@ -32,7 +32,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String buildCommand;
 
     /**
-     * <p>The commit ID.</p>
+     * <p>The ID of the commit.</p>
      * 
      * <strong>example:</strong>
      * <p>9bf55641a1a608b9e7297d3fe51e39baa4b68ba0</p>
@@ -44,13 +44,13 @@ public class GetRoutineBuildResponseBody extends TeaModel {
      * <p>The commit message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Add configuration file.</p>
+     * <p>Add a configuration file</p>
      */
     @NameInMap("CommitMessage")
     public String commitMessage;
 
     /**
-     * <p>The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-02-28T09:03:42Z</p>
@@ -60,9 +60,21 @@ public class GetRoutineBuildResponseBody extends TeaModel {
 
     /**
      * <p>The environment variables.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;NODE_ENV&quot;:&quot;development&quot;}</p>
      */
     @NameInMap("EnvironmentVariables")
     public java.util.Map<String, String> environmentVariables;
+
+    /**
+     * <p>The name of the file uploaded for the build task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>index.html</p>
+     */
+    @NameInMap("FileName")
+    public String fileName;
 
     /**
      * <p>The Git account ID.</p>
@@ -92,10 +104,10 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String installCommand;
 
     /**
-     * <p>Indicates whether the repository is private. Valid values:</p>
+     * <p>Specifies whether the repository is private. Valid values:</p>
      * <ul>
-     * <li>true: The repository is private.</li>
-     * <li>false: The repository is not private.</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,7 +117,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public Boolean isPrivate;
 
     /**
-     * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, <code>12.x</code>.</p>
+     * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, and <code>12.x</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>22.x</p>
@@ -114,7 +126,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String nodeVersion;
 
     /**
-     * <p>The pipeline ID in Yunxiao.</p>
+     * <p>The ID of the Yunxiao pipeline.</p>
      * 
      * <strong>example:</strong>
      * <p>4371588</p>
@@ -123,7 +135,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public Long pipelineId;
 
     /**
-     * <p>The build task ID in Yunxiao.</p>
+     * <p>The ID of the Yunxiao build task.</p>
      * 
      * <strong>example:</strong>
      * <p>70</p>
@@ -132,7 +144,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public Long pipelineRunId;
 
     /**
-     * <p>The production branch name.</p>
+     * <p>The name of the production branch.</p>
      * 
      * <strong>example:</strong>
      * <p>main</p>
@@ -168,7 +180,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String rootDirectory;
 
     /**
-     * <p>The ER entry file path.</p>
+     * <p>The path to the ER entry file.</p>
      * 
      * <strong>example:</strong>
      * <p>/home</p>
@@ -177,7 +189,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String routineEntry;
 
     /**
-     * <p>The ER name.</p>
+     * <p>The name of the ER.</p>
      * 
      * <strong>example:</strong>
      * <p>test-routine</p>
@@ -188,12 +200,12 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     /**
      * <p>The status of the build task. Valid values:</p>
      * <ul>
-     * <li>int: init</li>
-     * <li>pending: preparing</li>
-     * <li>building: building</li>
-     * <li>succeed: build succeeded</li>
-     * <li>failed: build failed</li>
-     * <li>canceled: canceled</li>
+     * <li>int: Initialized.</li>
+     * <li>pending: Preparing.</li>
+     * <li>building: Building.</li>
+     * <li>succeed: Succeeded.</li>
+     * <li>failed: Failed.</li>
+     * <li>canceled: Canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -212,7 +224,7 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     public String templateName;
 
     /**
-     * <p>The modification time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-07-20T09:59:28+08:00</p>
@@ -279,6 +291,14 @@ public class GetRoutineBuildResponseBody extends TeaModel {
     }
     public java.util.Map<String, String> getEnvironmentVariables() {
         return this.environmentVariables;
+    }
+
+    public GetRoutineBuildResponseBody setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
+    public String getFileName() {
+        return this.fileName;
     }
 
     public GetRoutineBuildResponseBody setGitAccountId(Long gitAccountId) {

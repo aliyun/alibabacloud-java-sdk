@@ -14,7 +14,7 @@ public class TraceSiteShrinkRequest extends TeaModel {
     public String bodyShrink;
 
     /**
-     * <p>The environment context. This parameter is optional.</p>
+     * <p>The context information. This parameter is optional.</p>
      */
     @NameInMap("Context")
     public String contextShrink;
@@ -56,7 +56,7 @@ public class TraceSiteShrinkRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The URL of the request.</p>
+     * <p>The request URL.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

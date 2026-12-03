@@ -15,7 +15,7 @@ public class ModifySiteFeaturesRequest extends TeaModel {
     public String newInstanceId;
 
     /**
-     * <p>The site feature information to be cleared.</p>
+     * <p>The information about the site features to be cleared.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ModifySiteFeaturesRequest extends TeaModel {
     public String siteFeatures;
 
     /**
-     * <p>The site ID. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

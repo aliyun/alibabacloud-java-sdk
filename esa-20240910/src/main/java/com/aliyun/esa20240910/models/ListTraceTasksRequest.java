@@ -14,7 +14,7 @@ public class ListTraceTasksRequest extends TeaModel {
     public String clientIp;
 
     /**
-     * <p>The diagnose ID.</p>
+     * <p>The diagnostic ID.</p>
      * 
      * <strong>example:</strong>
      * <p>f2xxx5</p>
@@ -50,7 +50,7 @@ public class ListTraceTasksRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
+     * <p>The number of entries per page. Valid values: an integer from 1 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -77,7 +77,7 @@ public class ListTraceTasksRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The trace ID of the diagnostic task.</p>
+     * <p>The diagnostic trace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>000000xxxxxxxxxxxxxxxxxxxxxx33427e</p>

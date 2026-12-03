@@ -110,7 +110,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
 
     public static class ListRoutineBuildsResponseBodyData extends TeaModel {
         /**
-         * <p>The static assets directory.</p>
+         * <p>The static resource directory.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/usr</p>
@@ -119,7 +119,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String assetsDirectory;
 
         /**
-         * <p>The branch used for the build.</p>
+         * <p>The build branch.</p>
          * 
          * <strong>example:</strong>
          * <p>dev</p>
@@ -149,13 +149,13 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
          * <p>The commit message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Add static files.</p>
+         * <p>Add static files</p>
          */
         @NameInMap("CommitMessage")
         public String commitMessage;
 
         /**
-         * <p>The creation time, in the ISO 8601 format in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-03-26T02:19:34Z</p>
@@ -165,9 +165,21 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
 
         /**
          * <p>The environment variables.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;NODE_ENV&quot;:&quot;development&quot;}</p>
          */
         @NameInMap("EnvironmentVariables")
         public java.util.Map<String, String> environmentVariables;
+
+        /**
+         * <p>The name of the file uploaded for the build task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>index.html</p>
+         */
+        @NameInMap("FileName")
+        public String fileName;
 
         /**
          * <p>The Git account ID.</p>
@@ -197,10 +209,10 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String installCommand;
 
         /**
-         * <p>Indicates whether the repository is private. Valid values:</p>
+         * <p>Specifies whether the repository is private. Valid values:</p>
          * <ul>
-         * <li>true: The repository is private.</li>
-         * <li>false: The repository is not private.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,7 +222,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public Boolean isPrivate;
 
         /**
-         * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, <code>12.x</code>.</p>
+         * <p>The Node.js version. Valid values: <code>22.x</code>, <code>20.x</code>, <code>18.x</code>, <code>16.x</code>, <code>14.x</code>, and <code>12.x</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>22.x</p>
@@ -219,7 +231,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String nodeVersion;
 
         /**
-         * <p>The Yunxiao pipeline ID.</p>
+         * <p>The ID of the Yunxiao pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>3850166</p>
@@ -228,7 +240,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public Long pipelineId;
 
         /**
-         * <p>The Yunxiao build task ID.</p>
+         * <p>The ID of the Yunxiao build task.</p>
          * 
          * <strong>example:</strong>
          * <p>70</p>
@@ -237,7 +249,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public Long pipelineRunId;
 
         /**
-         * <p>The production branch name.</p>
+         * <p>The name of the production branch.</p>
          * 
          * <strong>example:</strong>
          * <p>main</p>
@@ -246,7 +258,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String productionBranch;
 
         /**
-         * <p>The repository name.</p>
+         * <p>The name of the repository.</p>
          * 
          * <strong>example:</strong>
          * <p>rwa-test</p>
@@ -264,7 +276,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String rootDirectory;
 
         /**
-         * <p>The ER build task ID.</p>
+         * <p>The ID of the ER build task.</p>
          * 
          * <strong>example:</strong>
          * <p>4133325046294912</p>
@@ -273,7 +285,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public Long routineBuildId;
 
         /**
-         * <p>The ER entry file path.</p>
+         * <p>The path to the ER entry file.</p>
          * 
          * <strong>example:</strong>
          * <p>/home</p>
@@ -282,7 +294,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String routineEntry;
 
         /**
-         * <p>The ER name.</p>
+         * <p>The name of the ER.</p>
          * 
          * <strong>example:</strong>
          * <p>test-routine</p>
@@ -293,12 +305,12 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         /**
          * <p>The status of the build task. Valid values:</p>
          * <ul>
-         * <li>int: initialization</li>
-         * <li>pending: preparing</li>
-         * <li>building: building</li>
-         * <li>succeed: build succeeded</li>
-         * <li>failed: build failed</li>
-         * <li>canceled: canceled</li>
+         * <li>int: Initialized.</li>
+         * <li>pending: Preparing.</li>
+         * <li>building: Building.</li>
+         * <li>succeed: Succeeded.</li>
+         * <li>failed: Failed.</li>
+         * <li>canceled: Canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -308,7 +320,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -317,7 +329,7 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         public String templateName;
 
         /**
-         * <p>The modification time, in the ISO 8601 format in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The update time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T00:44:23Z</p>
@@ -393,6 +405,14 @@ public class ListRoutineBuildsResponseBody extends TeaModel {
         }
         public java.util.Map<String, String> getEnvironmentVariables() {
             return this.environmentVariables;
+        }
+
+        public ListRoutineBuildsResponseBodyData setFileName(String fileName) {
+            this.fileName = fileName;
+            return this;
+        }
+        public String getFileName() {
+            return this.fileName;
         }
 
         public ListRoutineBuildsResponseBodyData setGitAccountId(Long gitAccountId) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     /**
-     * <p>The time granularity of the queried data, in seconds.</p>
+     * <p>The time granularity of the queried data. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>300</p>
@@ -14,14 +14,13 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     public Integer dataInterval;
 
     /**
-     * <p>Application layer time trend data list.</p>
+     * <p>The list of application-layer time-series data.</p>
      */
     @NameInMap("DataModule")
     public java.util.List<DescribeDDoSL7QpsListResponseBodyDataModule> dataModule;
 
     /**
-     * <p>The end time of the query.</p>
-     * <p>The date format follows ISO8601 notation and uses UTC+0, formatted as yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The end time of the query. The time is displayed in UTC and formatted based on ISO 8601 in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-19T19:00:00Z</p>
@@ -30,7 +29,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Record ID.</p>
+     * <p>The record ID.</p>
      * 
      * <strong>example:</strong>
      * <p>86510927836942****</p>
@@ -39,7 +38,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>156A6B-677B1A-4297B7-9187B7-2B44792</p>
@@ -48,7 +47,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Site ID.</p>
+     * <p>The site ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456****</p>
@@ -57,8 +56,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The start time of the query.</p>
-     * <p>The date format follows ISO8601 notation and uses UTC+0, formatted as yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-19T16:00:00Z</p>
@@ -129,7 +127,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
 
     public static class DescribeDDoSL7QpsListResponseBodyDataModule extends TeaModel {
         /**
-         * <p>Attack QPS.</p>
+         * <p>The attack QPS.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -138,7 +136,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
         public Long attack;
 
         /**
-         * <p>Normal QPS.</p>
+         * <p>The normal QPS.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -147,7 +145,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
         public Long normal;
 
         /**
-         * <p>Data time, following ISO8601 notation and using UTC+0, formatted as yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The data timestamp. The time is displayed in UTC and formatted based on ISO 8601 in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-04-19T16:00:00Z</p>
@@ -156,7 +154,7 @@ public class DescribeDDoSL7QpsListResponseBody extends TeaModel {
         public String timeStamp;
 
         /**
-         * <p>Total QPS.</p>
+         * <p>The total QPS.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>

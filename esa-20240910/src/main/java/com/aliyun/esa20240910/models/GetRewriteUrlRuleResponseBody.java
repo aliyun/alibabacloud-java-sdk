@@ -74,7 +74,7 @@ public class GetRewriteUrlRuleResponseBody extends TeaModel {
      * <p>Rule content, using conditional expressions to match user requests. This parameter does not need to be set when adding a global configuration. There are two usage scenarios:</p>
      * <ul>
      * <li>Match all incoming requests: Set the value to true</li>
-     * <li>Match specific requests: Set the value to a custom expression, e.g., (http.host eq \&quot;video.example.com\&quot;)</li>
+     * <li>Match specific requests: Set the value to a custom expression, e.g., (http.host eq &quot;video.example.com&quot;)</li>
      * </ul>
      * 
      * <strong>example:</strong>

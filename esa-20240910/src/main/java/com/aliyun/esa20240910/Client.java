@@ -14,6 +14,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ESA";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("esa", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -133,7 +136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Activates the client based on the certificate ID.</p>
+     * <p>Activates a client based on the certificate ID.</p>
      * 
      * @param request ActivateClientCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -161,7 +164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Activates the client based on the certificate ID.</p>
+     * <p>Activates a client based on the certificate ID.</p>
      * 
      * @param request ActivateClientCertificateRequest
      * @return ActivateClientCertificateResponse
@@ -175,11 +178,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Prerequisites for enabling site version management:</p>
      * <ol>
-     * <li>The site plan must include the version management quota item <code>version_management_available</code>, and its value must be <code>true</code>.</li>
+     * <li>The site plan must include the version management quota item <code>version_management_available</code> with the value set to <code>true</code>.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Enables version management. This allows a site to support multiple configuration versions and multiple deployment environments, providing more flexible management of site traffic and configuration.</p>
+     * <p>Enables version management to allow a site to support multiple configuration versions and deployment environments for more flexible management of site traffic and configurations.</p>
      * 
      * @param request ActivateVersionManagementRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -213,11 +216,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Prerequisites for enabling site version management:</p>
      * <ol>
-     * <li>The site plan must include the version management quota item <code>version_management_available</code>, and its value must be <code>true</code>.</li>
+     * <li>The site plan must include the version management quota item <code>version_management_available</code> with the value set to <code>true</code>.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Enables version management. This allows a site to support multiple configuration versions and multiple deployment environments, providing more flexible management of site traffic and configuration.</p>
+     * <p>Enables version management to allow a site to support multiple configuration versions and deployment environments for more flexible management of site traffic and configurations.</p>
      * 
      * @param request ActivateVersionManagementRequest
      * @return ActivateVersionManagementResponse
@@ -229,7 +232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user opportunity order.</p>
+     * <p>Creates a user business opportunity ticket.</p>
      * 
      * @param request AddUserBusinessFormRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -285,7 +288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user opportunity order.</p>
+     * <p>Creates a user business opportunity ticket.</p>
      * 
      * @param request AddUserBusinessFormRequest
      * @return AddUserBusinessFormResponse
@@ -352,8 +355,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Reapplies for a free certificate for a SaaS domain name.
+     * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Requests a new free certificate for a Software as a Service (SaaS) domain name. Call this operation only if the previous certificate request failed, or the current certificate is about to expire or has expired.</p>
+     * <p>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</p>
      * 
      * @param request ApplyCustomHostnameCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -384,8 +391,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Reapplies for a free certificate for a SaaS domain name.
+     * Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Requests a new free certificate for a Software as a Service (SaaS) domain name. Call this operation only if the previous certificate request failed, or the current certificate is about to expire or has expired.</p>
+     * <p>Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.</p>
      * 
      * @param request ApplyCustomHostnameCertificateRequest
      * @return ApplyCustomHostnameCertificateResponse
@@ -397,11 +408,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to create or update multiple DNS records at a time. It is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as Priority, Flag, Tag, and Weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-     * Successfully and unsuccessfully processed records are listed separately in the response, so that you can identify which records are processed, which records failed, and the failure reasons.</p>
+     * <p>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates multiple DNS records in a batch. Multiple record types are supported.</p>
+     * <p>Creates multiple DNS records in batches and supports various record types.</p>
      * 
      * @param tmpReq BatchCreateRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -443,11 +453,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to create or update multiple DNS records at a time. It is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as Priority, Flag, Tag, and Weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-     * Successfully and unsuccessfully processed records are listed separately in the response, so that you can identify which records are processed, which records failed, and the failure reasons.</p>
+     * <p>This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates multiple DNS records in a batch. Multiple record types are supported.</p>
+     * <p>Creates multiple DNS records in batches and supports various record types.</p>
      * 
      * @param request BatchCreateRecordsRequest
      * @return BatchCreateRecordsResponse
@@ -459,7 +468,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch creates rules in a specified WAF phase. You can create multiple rules at a time and configure shared settings for these rules.</p>
+     * <p>Creates multiple rules in a specified WAF phase in a single batch and configures shared settings for the rules.</p>
      * 
      * @param tmpReq BatchCreateWafRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -523,7 +532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch creates rules in a specified WAF phase. You can create multiple rules at a time and configure shared settings for these rules.</p>
+     * <p>Creates multiple rules in a specified WAF phase in a single batch and configures shared settings for the rules.</p>
      * 
      * @param request BatchCreateWafRulesRequest
      * @return BatchCreateWafRulesResponse
@@ -793,7 +802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -801,7 +810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             batchDeleteKvWithHighCapacityReq.url = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -1149,7 +1158,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -1157,7 +1166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             batchPutKvWithHighCapacityReq.url = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -1167,7 +1176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch updates rules in a specified WAF ruleset. You can use this operation to update the configurations of multiple rules at a time.</p>
+     * <p>Modifies multiple rules in a specified WAF rule set in batches. You can use this operation to update the configurations of multiple rules at the same time.</p>
      * 
      * @param tmpReq BatchUpdateWafRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1231,7 +1240,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch updates rules in a specified WAF ruleset. You can use this operation to update the configurations of multiple rules at a time.</p>
+     * <p>Modifies multiple rules in a specified WAF rule set in batches. You can use this operation to update the configurations of multiple rules at the same time.</p>
      * 
      * @param request BatchUpdateWafRulesRequest
      * @return BatchUpdateWafRulesResponse
@@ -1338,7 +1347,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validates whether a site is compatible with the target plan during site plan migration.</p>
+     * <p>Validates whether a site is compatible with the target plan during plan migration.</p>
      * 
      * @param request CheckSiteFeaturesMatchPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1374,7 +1383,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validates whether a site is compatible with the target plan during site plan migration.</p>
+     * <p>Validates whether a site is compatible with the target plan during plan migration.</p>
      * 
      * @param request CheckSiteFeaturesMatchPlanRequest
      * @return CheckSiteFeaturesMatchPlanResponse
@@ -1386,7 +1395,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a specified website name is available.</p>
+     * <p>Pre-validates whether a site name is available.</p>
      * 
      * @param request CheckSiteNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1418,7 +1427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a specified website name is available.</p>
+     * <p>Pre-validates whether a site name is available.</p>
      * 
      * @param request CheckSiteNameRequest
      * @return CheckSiteNameResponse
@@ -1430,7 +1439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the project name of a real-time log delivery task.</p>
+     * <p>Checks the project name of a real-time log task.</p>
      * 
      * @param request CheckSiteProjectNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1458,7 +1467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the project name of a real-time log delivery task.</p>
+     * <p>Checks the project name of a real-time log task.</p>
      * 
      * @param request CheckSiteProjectNameRequest
      * @return CheckSiteProjectNameResponse
@@ -1558,8 +1567,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits the staging (unstable) code of an Edge Routine and generates a production version.
-     * Prerequisite: Before calling this API operation, call GetRoutineStagingCodeUploadInfo to obtain OSS upload credentials. Upload the code file through OSS POST. After the upload callback succeeds, call this API operation to submit the code.</p>
+     * <p>Submits the staging code of an Edge Routine to generate a production version. Before calling this API operation, you must call GetRoutineStagingCodeUploadInfo to obtain the Object Storage Service (OSS) upload credentials, upload the code file by using an OSS POST request, and then call this API operation after the upload callback succeeds.</p>
      * 
      * @param request CommitRoutineStagingCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1599,8 +1607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits the staging (unstable) code of an Edge Routine and generates a production version.
-     * Prerequisite: Before calling this API operation, call GetRoutineStagingCodeUploadInfo to obtain OSS upload credentials. Upload the code file through OSS POST. After the upload callback succeeds, call this API operation to submit the code.</p>
+     * <p>Submits the staging code of an Edge Routine to generate a production version. Before calling this API operation, you must call GetRoutineStagingCodeUploadInfo to obtain the Object Storage Service (OSS) upload credentials, upload the code file by using an OSS POST request, and then call this API operation after the upload callback succeeds.</p>
      * 
      * @param request CommitRoutineStagingCodeRequest
      * @return CommitRoutineStagingCodeResponse
@@ -1990,7 +1997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom response code rule for a site.</p>
+     * <p>Creates a custom response code configuration for a site.</p>
      * 
      * @param request CreateCustomResponseCodeRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2050,7 +2057,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom response code rule for a site.</p>
+     * <p>Creates a custom response code configuration for a site.</p>
      * 
      * @param request CreateCustomResponseCodeRuleRequest
      * @return CreateCustomResponseCodeRuleResponse
@@ -2062,7 +2069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user-level custom scene policy. After you associate the policy with one or more sites, the policy applies to those sites.</p>
+     * <p>Creates a user-level scenario-specific policy and executes the corresponding policy after the policy is associated with sites.</p>
      * 
      * @param request CreateCustomScenePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2114,7 +2121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user-level custom scene policy. After you associate the policy with one or more sites, the policy applies to those sites.</p>
+     * <p>Creates a user-level scenario-specific policy and executes the corresponding policy after the policy is associated with sites.</p>
      * 
      * @param request CreateCustomScenePolicyRequest
      * @return CreateCustomScenePolicyResponse
@@ -2224,7 +2231,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create an image secret for the edge container application</p>
+     * <p>Creates an image secret for an edge container application.</p>
      * 
      * @param request CreateEdgeContainerAppImageSecretRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2268,7 +2275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create an image secret for the edge container application</p>
+     * <p>Creates an image secret for an edge container application.</p>
      * 
      * @param request CreateEdgeContainerAppImageSecretRequest
      * @return CreateEdgeContainerAppImageSecretResponse
@@ -2279,8 +2286,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</p>
+     * <p>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</p>
      * 
      * @param request CreateEdgeContainerAppRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2319,8 +2330,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+     * Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.</p>
+     * <p>Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.</p>
      * 
      * @param request CreateEdgeContainerAppRecordRequest
      * @return CreateEdgeContainerAppRecordResponse
@@ -2332,12 +2347,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an edge container application version. You can iteratively release applications by version.
+     * <p>Creates a version for an edge container application to support iterative releases.
      * Note:</p>
      * <ol>
-     * <li>Your account must have an ESA plan with the Edge Container feature enabled.</li>
-     * <li>Call CreateEdgeContainerApp first to create an application and obtain the AppId.</li>
-     * <li>Complete call chain example: CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion.</li>
+     * <li>Your account must be subscribed to an ESA plan that includes the Edge Container feature.</li>
+     * <li>You must call CreateEdgeContainerApp to create an application and obtain the AppId.</li>
+     * <li>A complete call chain example is provided (CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion).</li>
      * </ol>
      * 
      * @param tmpReq CreateEdgeContainerAppVersionRequest
@@ -2388,12 +2403,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an edge container application version. You can iteratively release applications by version.
+     * <p>Creates a version for an edge container application to support iterative releases.
      * Note:</p>
      * <ol>
-     * <li>Your account must have an ESA plan with the Edge Container feature enabled.</li>
-     * <li>Call CreateEdgeContainerApp first to create an application and obtain the AppId.</li>
-     * <li>Complete call chain example: CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion.</li>
+     * <li>Your account must be subscribed to an ESA plan that includes the Edge Container feature.</li>
+     * <li>You must call CreateEdgeContainerApp to create an application and obtain the AppId.</li>
+     * <li>A complete call chain example is provided (CreateEdgeContainerApp → ListEdgeContainerApps → CreateEdgeContainerAppVersion).</li>
      * </ol>
      * 
      * @param request CreateEdgeContainerAppVersionRequest
@@ -2405,8 +2420,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a new site environment.
+     * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a site environment.</p>
+     * <p>Creates a new site environment.</p>
      * 
      * @param request CreateEnvironmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2449,8 +2468,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a new site environment.
+     * Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a site environment.</p>
+     * <p>Creates a new site environment.</p>
      * 
      * @param request CreateEnvironmentRequest
      * @return CreateEnvironmentResponse
@@ -2458,6 +2481,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateEnvironmentResponse createEnvironment(CreateEnvironmentRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createEnvironmentWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an error code redirection rule.</p>
+     * 
+     * @param tmpReq CreateErrorPagesRedirectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateErrorPagesRedirectRuleResponse
+     */
+    public CreateErrorPagesRedirectRuleResponse createErrorPagesRedirectRuleWithOptions(CreateErrorPagesRedirectRuleRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateErrorPagesRedirectRuleShrinkRequest request = new CreateErrorPagesRedirectRuleShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.errorPagesRedirect)) {
+            request.errorPagesRedirectShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.errorPagesRedirect, "ErrorPagesRedirect", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.errorPagesRedirectShrink)) {
+            query.put("ErrorPagesRedirect", request.errorPagesRedirectShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rule)) {
+            query.put("Rule", request.rule);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleEnable)) {
+            query.put("RuleEnable", request.ruleEnable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
+            query.put("RuleName", request.ruleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sequence)) {
+            query.put("Sequence", request.sequence);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteVersion)) {
+            query.put("SiteVersion", request.siteVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateErrorPagesRedirectRule"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateErrorPagesRedirectRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an error code redirection rule.</p>
+     * 
+     * @param request CreateErrorPagesRedirectRuleRequest
+     * @return CreateErrorPagesRedirectRuleResponse
+     */
+    public CreateErrorPagesRedirectRuleResponse createErrorPagesRedirectRule(CreateErrorPagesRedirectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createErrorPagesRedirectRuleWithOptions(request, runtime);
     }
 
     /**
@@ -2874,10 +2971,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</p>
+     * <p>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create HTTPS basic configuration for a site.</p>
+     * <p>Creates the basic HTTPS configuration for a site.</p>
      * 
      * @param request CreateHttpsBasicConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2965,10 +3062,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.</p>
+     * <p>A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create HTTPS basic configuration for a site.</p>
+     * <p>Creates the basic HTTPS configuration for a site.</p>
      * 
      * @param request CreateHttpsBasicConfigurationRequest
      * @return CreateHttpsBasicConfigurationResponse
@@ -3104,7 +3201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom list. Custom lists are typically referenced by the rule matching engine for values used in various security policies to implement complex logic and control.</p>
+     * <p>Creates a custom list for referencing values in rule matching engines to implement complex logic and control in various security policies.</p>
      * 
      * @param tmpReq CreateListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3154,7 +3251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom list. Custom lists are typically referenced by the rule matching engine for values used in various security policies to implement complex logic and control.</p>
+     * <p>Creates a custom list for referencing values in rule matching engines to implement complex logic and control in various security policies.</p>
      * 
      * @param request CreateListRequest
      * @return CreateListResponse
@@ -3166,11 +3263,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a load balancing service based on your business requirements. You can configure settings such as adaptive routing, weighted polling, rule matching, and health checks to effectively manage and optimize traffic.
-     * Only Enterprise plans support the load balancing service. To use this feature, contact Alibaba Cloud sales to apply for an Enterprise plan.</p>
+     * <p>This API allows you to configure load balancing services based on your business requirements, including but not limited to adaptive routing, weighted round-robin, rule matching, and health checks, to achieve effective traffic management and optimization.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a load balancer instance that supports custom routing policies, session persistence, monitoring configurations, and other advanced features.</p>
+     * <p>Creates a load balancer instance with advanced features such as custom routing policies, session persistence, and monitoring configurations.</p>
      * 
      * @param tmpReq CreateLoadBalancerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3280,11 +3377,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a load balancing service based on your business requirements. You can configure settings such as adaptive routing, weighted polling, rule matching, and health checks to effectively manage and optimize traffic.
-     * Only Enterprise plans support the load balancing service. To use this feature, contact Alibaba Cloud sales to apply for an Enterprise plan.</p>
+     * <p>This API allows you to configure load balancing services based on your business requirements, including but not limited to adaptive routing, weighted round-robin, rule matching, and health checks, to achieve effective traffic management and optimization.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a load balancer instance that supports custom routing policies, session persistence, monitoring configurations, and other advanced features.</p>
+     * <p>Creates a load balancer instance with advanced features such as custom routing policies, session persistence, and monitoring configurations.</p>
      * 
      * @param request CreateLoadBalancerRequest
      * @return CreateLoadBalancerResponse
@@ -3296,10 +3393,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. When calling this API, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.</p>
+     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+     * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a network optimization configuration for a site.</p>
+     * <p>Creates a network optimization configuration for a site.</p>
      * 
      * @param request CreateNetworkOptimizationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3371,10 +3469,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. When calling this API, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.</p>
+     * <p>The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+     * Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a network optimization configuration for a site.</p>
+     * <p>Creates a network optimization configuration for a site.</p>
      * 
      * @param request CreateNetworkOptimizationRequest
      * @return CreateNetworkOptimizationResponse
@@ -3386,10 +3485,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</p>
+     * <p>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</p>
+     * <p>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</p>
      * 
      * @param tmpReq CreateOriginPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3439,10 +3538,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.</p>
+     * <p>You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.</p>
+     * <p>Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.</p>
      * 
      * @param request CreateOriginPoolRequest
      * @return CreateOriginPoolResponse
@@ -3695,8 +3794,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Create a DNS record under a site.</p>
+     * <p>Creates a DNS record for a site.</p>
      * 
      * @param tmpReq CreateRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3785,8 +3887,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Create a DNS record under a site.</p>
+     * <p>Creates a DNS record for a site.</p>
      * 
      * @param request CreateRecordRequest
      * @return CreateRecordResponse
@@ -4062,7 +4167,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an Edge Routine (ER) build configuration.</p>
+     * <p>Creates an Edge Routine build configuration.</p>
      * 
      * @param tmpReq CreateRoutineBuildConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4156,7 +4261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an Edge Routine (ER) build configuration.</p>
+     * <p>Creates an Edge Routine build configuration.</p>
      * 
      * @param request CreateRoutineBuildConfigurationRequest
      * @return CreateRoutineBuildConfigurationResponse
@@ -4168,14 +4273,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>When creating a Routine code version deployment, the <code>Env</code> parameter only supports <code>staging</code> for the staging environment or <code>production</code> for the production environment.</li>
-     * <li>The <code>CodeVersions</code> parameter supports a maximum of two versions for canary release, and the total percentage of these versions must equal 100%.</li>
+     * <li>When you create an Edge Routine code version deployment, the <code>Env</code> parameter only supports the test environment <code>staging</code> or the production environment <code>production</code>.</li>
+     * <li>The <code>CodeVersions</code> parameter supports publishing up to two versions in grayscale, and the sum of the percentages for these versions must be equal to 100%.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a percentage-based canary deployment for a Routine code version in a specified environment.</p>
+     * <p>Deploys code versions of an Edge Routine to a specified environment by percentage for a canary release.</p>
      * 
      * @param tmpReq CreateRoutineCodeDeploymentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4225,14 +4330,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>When creating a Routine code version deployment, the <code>Env</code> parameter only supports <code>staging</code> for the staging environment or <code>production</code> for the production environment.</li>
-     * <li>The <code>CodeVersions</code> parameter supports a maximum of two versions for canary release, and the total percentage of these versions must equal 100%.</li>
+     * <li>When you create an Edge Routine code version deployment, the <code>Env</code> parameter only supports the test environment <code>staging</code> or the production environment <code>production</code>.</li>
+     * <li>The <code>CodeVersions</code> parameter supports publishing up to two versions in grayscale, and the sum of the percentages for these versions must be equal to 100%.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a percentage-based canary deployment for a Routine code version in a specified environment.</p>
+     * <p>Deploys code versions of an Edge Routine to a specified environment by percentage for a canary release.</p>
      * 
      * @param request CreateRoutineCodeDeploymentRequest
      * @return CreateRoutineCodeDeploymentResponse
@@ -4498,7 +4603,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a scheduled prefetch task.</p>
+     * <p>Creates a scheduled prefetch task.</p>
      * 
      * @param request CreateScheduledPreloadJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4546,7 +4651,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a scheduled prefetch task.</p>
+     * <p>Creates a scheduled prefetch task.</p>
      * 
      * @param request CreateScheduledPreloadJobRequest
      * @return CreateScheduledPreloadJobResponse
@@ -4559,9 +4664,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before creating a site, you must have an active plan instance.</li>
-     * <li>If the acceleration area is set to the Chinese mainland only or global, the site domain name must have a valid Chinese Internet Content Provider (ICP) filing.</li>
-     * <li>Each user can invoke this operation up to 100 times per hour.</li>
+     * <li>You must have an available plan instance before you create a site.</li>
+     * <li>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</li>
+     * <li>You can call this operation up to 100 times per hour.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4618,9 +4723,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before creating a site, you must have an active plan instance.</li>
-     * <li>If the acceleration area is set to the Chinese mainland only or global, the site domain name must have a valid Chinese Internet Content Provider (ICP) filing.</li>
-     * <li>Each user can invoke this operation up to 100 times per hour.</li>
+     * <li>You must have an available plan instance before you create a site.</li>
+     * <li>If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.</li>
+     * <li>You can call this operation up to 100 times per hour.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4840,6 +4945,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Creates a slider CAPTCHA page.</p>
+     * 
+     * @param tmpReq CreateSliderCaptchaPageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSliderCaptchaPageResponse
+     */
+    public CreateSliderCaptchaPageResponse createSliderCaptchaPageWithOptions(CreateSliderCaptchaPageRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateSliderCaptchaPageShrinkRequest request = new CreateSliderCaptchaPageShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.configs)) {
+            request.configsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.configs, "Configs", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.siteIds)) {
+            request.siteIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.siteIds, "SiteIds", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configsShrink)) {
+            body.put("Configs", request.configsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customContent)) {
+            body.put("CustomContent", request.customContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.forceLanguage)) {
+            body.put("ForceLanguage", request.forceLanguage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteIdsShrink)) {
+            body.put("SiteIds", request.siteIdsShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSliderCaptchaPage"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSliderCaptchaPageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a slider CAPTCHA page.</p>
+     * 
+     * @param request CreateSliderCaptchaPageRequest
+     * @return CreateSliderCaptchaPageResponse
+     */
+    public CreateSliderCaptchaPageResponse createSliderCaptchaPage(CreateSliderCaptchaPageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createSliderCaptchaPageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>创建一个实时日志slr角色</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
@@ -4953,6 +5128,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateTransportLayerApplicationResponse createTransportLayerApplication(CreateTransportLayerApplicationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createTransportLayerApplicationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</p>
+     * 
+     * @param tmpReq CreateTunnelRouteRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateTunnelRouteResponse
+     */
+    public CreateTunnelRouteResponse createTunnelRouteWithOptions(CreateTunnelRouteRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateTunnelRouteShrinkRequest request = new CreateTunnelRouteShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.vSwitchIds)) {
+            request.vSwitchIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.vSwitchIds, "VSwitchIds", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpoint)) {
+            query.put("Endpoint", request.endpoint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vSwitchIdsShrink)) {
+            query.put("VSwitchIds", request.vSwitchIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
+            query.put("VpcId", request.vpcId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcTunnelId)) {
+            query.put("VpcTunnelId", request.vpcTunnelId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateTunnelRoute"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateTunnelRouteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.</p>
+     * 
+     * @param request CreateTunnelRouteRequest
+     * @return CreateTunnelRouteResponse
+     */
+    public CreateTunnelRouteResponse createTunnelRoute(CreateTunnelRouteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createTunnelRouteWithOptions(request, runtime);
     }
 
     /**
@@ -5350,6 +5605,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</p>
+     * 
+     * @param tmpReq CreateVpcTunnelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateVpcTunnelResponse
+     */
+    public CreateVpcTunnelResponse createVpcTunnelWithOptions(CreateVpcTunnelRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateVpcTunnelShrinkRequest request = new CreateVpcTunnelShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.routes)) {
+            request.routesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.routes, "Routes", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.routesShrink)) {
+            query.put("Routes", request.routesShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateVpcTunnel"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateVpcTunnelResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.</p>
+     * 
+     * @param request CreateVpcTunnelRequest
+     * @return CreateVpcTunnelResponse
+     */
+    public CreateVpcTunnelResponse createVpcTunnel(CreateVpcTunnelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createVpcTunnelWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Creates a rule in Web Application Firewall (WAF). You can use this operation to refine firewall behavior and improve the security of your website or application.</p>
      * 
@@ -5477,7 +5796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a waiting room for a website.</p>
+     * <p>Creates a waiting room for a site.</p>
      * 
      * @param tmpReq CreateWaitingRoomRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5579,7 +5898,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a waiting room for a website.</p>
+     * <p>Creates a waiting room for a site.</p>
      * 
      * @param request CreateWaitingRoomRequest
      * @return CreateWaitingRoomResponse
@@ -5591,10 +5910,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Your site plan must be Advanced or higher to use this feature. The number of configurations for this feature cannot exceed the quota included in your site plan.</p>
+     * <p>To use this feature, the site plan must be the Premium Edition or higher. The number of configurations for this feature cannot exceed the quota allowed by your site plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a waiting room event. You can specify the queuing method and type.</p>
+     * <p>Creates a waiting room event and allows you to configure the queuing method and type.</p>
      * 
      * @param request CreateWaitingRoomEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5702,10 +6021,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Your site plan must be Advanced or higher to use this feature. The number of configurations for this feature cannot exceed the quota included in your site plan.</p>
+     * <p>To use this feature, the site plan must be the Premium Edition or higher. The number of configurations for this feature cannot exceed the quota allowed by your site plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a waiting room event. You can specify the queuing method and type.</p>
+     * <p>Creates a waiting room event and allows you to configure the queuing method and type.</p>
      * 
      * @param request CreateWaitingRoomEventRequest
      * @return CreateWaitingRoomEventResponse
@@ -5717,7 +6036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Your site plan must be Enterprise Edition or higher to use this feature, and the site plan must support this feature.</p>
+     * <p>This feature is available only if your site is on the Enterprise plan and the plan supports this feature.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a waiting room bypass rule.</p>
@@ -5768,7 +6087,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Your site plan must be Enterprise Edition or higher to use this feature, and the site plan must support this feature.</p>
+     * <p>This feature is available only if your site is on the Enterprise plan and the plan supports this feature.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a waiting room bypass rule.</p>
@@ -6001,7 +6320,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete compression rule</p>
+     * <p>Deletes the compression rule configuration for a site.</p>
      * 
      * @param request DeleteCompressionRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6037,7 +6356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete compression rule</p>
+     * <p>Deletes the compression rule configuration for a site.</p>
      * 
      * @param request DeleteCompressionRuleRequest
      * @return DeleteCompressionRuleResponse
@@ -6431,7 +6750,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a rule created by Deep Learning and Protection.</p>
+     * <p>Deletes the error code redirect configuration.</p>
+     * 
+     * @param request DeleteErrorPagesRedirectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteErrorPagesRedirectRuleResponse
+     */
+    public DeleteErrorPagesRedirectRuleResponse deleteErrorPagesRedirectRuleWithOptions(DeleteErrorPagesRedirectRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configId)) {
+            query.put("ConfigId", request.configId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteErrorPagesRedirectRule"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteErrorPagesRedirectRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes the error code redirect configuration.</p>
+     * 
+     * @param request DeleteErrorPagesRedirectRuleRequest
+     * @return DeleteErrorPagesRedirectRuleResponse
+     */
+    public DeleteErrorPagesRedirectRuleResponse deleteErrorPagesRedirectRule(DeleteErrorPagesRedirectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteErrorPagesRedirectRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes the rules issued by deep learning and protection.</p>
      * 
      * @param request DeleteHttpDDoSIntelligentRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6471,7 +6838,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a rule created by Deep Learning and Protection.</p>
+     * <p>Deletes the rules issued by deep learning and protection.</p>
      * 
      * @param request DeleteHttpDDoSIntelligentRuleRequest
      * @return DeleteHttpDDoSIntelligentRuleResponse
@@ -6819,7 +7186,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a keyless server configuration.</p>
+     * <p>Deletes a Keyless server configuration.</p>
      * 
      * @param request DeleteKeylessServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6855,7 +7222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a keyless server configuration.</p>
+     * <p>Deletes a Keyless server configuration.</p>
      * 
      * @param request DeleteKeylessServerRequest
      * @return DeleteKeylessServerResponse
@@ -7137,7 +7504,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an origin client certificate for a specific site.</p>
+     * <p>Deletes a domain-level back-to-origin client certificate.</p>
      * 
      * @param request DeleteOriginClientCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7165,7 +7532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an origin client certificate for a specific site.</p>
+     * <p>Deletes a domain-level back-to-origin client certificate.</p>
      * 
      * @param request DeleteOriginClientCertificateRequest
      * @return DeleteOriginClientCertificateResponse
@@ -7177,7 +7544,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Origin Address Pool</p>
+     * <p>Deletes a specified origin pool.</p>
      * 
      * @param request DeleteOriginPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7213,7 +7580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Origin Address Pool</p>
+     * <p>Deletes a specified origin pool.</p>
      * 
      * @param request DeleteOriginPoolRequest
      * @return DeleteOriginPoolResponse
@@ -7269,7 +7636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Origin Rule Configuration</p>
+     * <p>Deletes the back-to-origin rule configuration.</p>
      * 
      * @param request DeleteOriginRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7305,7 +7672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Origin Rule Configuration</p>
+     * <p>Deletes the back-to-origin rule configuration.</p>
      * 
      * @param request DeleteOriginRuleRequest
      * @return DeleteOriginRuleResponse
@@ -7361,7 +7728,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DNS record based on its RecordId.</p>
+     * <p>Deletes a single DNS record for a site based on the record ID.</p>
      * 
      * @param request DeleteRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7397,7 +7764,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DNS record based on its RecordId.</p>
+     * <p>Deletes a single DNS record for a site based on the record ID.</p>
      * 
      * @param request DeleteRecordRequest
      * @return DeleteRecordResponse
@@ -7409,7 +7776,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a URL redirect rule for a website.</p>
+     * <p>Deletes the redirect configuration for a site.</p>
      * 
      * @param request DeleteRedirectRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7445,7 +7812,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a URL redirect rule for a website.</p>
+     * <p>Deletes the redirect configuration for a site.</p>
      * 
      * @param request DeleteRedirectRuleRequest
      * @return DeleteRedirectRuleResponse
@@ -7457,7 +7824,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a URL rewrite rule for a website.</p>
+     * <p>Deletes the URL rewrite configuration for a site.</p>
      * 
      * @param request DeleteRewriteUrlRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7493,7 +7860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a URL rewrite rule for a website.</p>
+     * <p>Deletes the URL rewrite configuration for a site.</p>
      * 
      * @param request DeleteRewriteUrlRuleRequest
      * @return DeleteRewriteUrlRuleResponse
@@ -7641,14 +8008,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>When you create a Routine code version for deployment, the environment name <code>Env</code> supports only the staging environment <code>staging</code> or the production environment <code>production</code>.</li>
-     * <li>The <code>CodeVersions</code> parameter supports canary release of up to two versions, and the total proportion of these versions must equal 100%.</li>
+     * <li>When you deploy a routine code version, the <code>Env</code> parameter only supports the test environment <code>staging</code> or the production environment <code>production</code>.</li>
+     * <li>The <code>CodeVersions</code> parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes environment variables of a Routine.</p>
+     * <p>Deletes the environment variables of a routine.</p>
      * 
      * @param tmpReq DeleteRoutineEnvironmentVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7694,14 +8061,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>When you create a Routine code version for deployment, the environment name <code>Env</code> supports only the staging environment <code>staging</code> or the production environment <code>production</code>.</li>
-     * <li>The <code>CodeVersions</code> parameter supports canary release of up to two versions, and the total proportion of these versions must equal 100%.</li>
+     * <li>When you deploy a routine code version, the <code>Env</code> parameter only supports the test environment <code>staging</code> or the production environment <code>production</code>.</li>
+     * <li>The <code>CodeVersions</code> parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes environment variables of a Routine.</p>
+     * <p>Deletes the environment variables of a routine.</p>
      * 
      * @param request DeleteRoutineEnvironmentVariablesRequest
      * @return DeleteRoutineEnvironmentVariablesResponse
@@ -8043,6 +8410,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes the slider CAPTCHA page.</p>
+     * 
+     * @param request DeleteSliderCaptchaPageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSliderCaptchaPageResponse
+     */
+    public DeleteSliderCaptchaPageResponse deleteSliderCaptchaPageWithOptions(DeleteSliderCaptchaPageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            body.put("Id", request.id);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSliderCaptchaPage"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSliderCaptchaPageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes the slider CAPTCHA page.</p>
+     * 
+     * @param request DeleteSliderCaptchaPageRequest
+     * @return DeleteSliderCaptchaPageResponse
+     */
+    public DeleteSliderCaptchaPageResponse deleteSliderCaptchaPage(DeleteSliderCaptchaPageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteSliderCaptchaPageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Delete Transport Layer Application</p>
      * 
      * @param request DeleteTransportLayerApplicationRequest
@@ -8087,6 +8498,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteTransportLayerApplicationResponse deleteTransportLayerApplication(DeleteTransportLayerApplicationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteTransportLayerApplicationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</p>
+     * 
+     * @param request DeleteTunnelRouteRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteTunnelRouteResponse
+     */
+    public DeleteTunnelRouteResponse deleteTunnelRouteWithOptions(DeleteTunnelRouteRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelRouteId)) {
+            query.put("TunnelRouteId", request.tunnelRouteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteTunnelRoute"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteTunnelRouteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.</p>
+     * 
+     * @param request DeleteTunnelRouteRequest
+     * @return DeleteTunnelRouteResponse
+     */
+    public DeleteTunnelRouteResponse deleteTunnelRoute(DeleteTunnelRouteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteTunnelRouteWithOptions(request, runtime);
     }
 
     /**
@@ -8139,16 +8600,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to delete an existing task delivery configuration based on the specified <strong>task name</strong> and <strong>Alibaba Cloud UID</strong>. Before proceeding, verify that the provided information is accurate to avoid disrupting the processing of related logs or data.
+     * <p>This operation allows you to delete a configured task delivery configuration based on the specified <strong>task name</strong> and <strong>Alibaba Cloud UID</strong>. Before the operation, ensure that the provided information is accurate to avoid affecting the normal processing of related logs or data.
      * <strong>Note:</strong></p>
      * <ul>
-     * <li>The deletion operation is irreversible. Proceed with caution.</li>
+     * <li>The delete operation is irreversible. Proceed with caution.</li>
      * <li>Only accounts with the required permissions can call this operation.</li>
-     * <li>You can use the returned <code>RequestId</code> to track the request progress and troubleshoot issues.</li>
+     * <li>The returned <code>RequestId</code> can be used to track the request processing progress and troubleshoot issues.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a user task delivery configuration based on the specified task name and Alibaba Cloud UID.</p>
+     * <p>Deletes the user task delivery configuration based on the specified task name and Alibaba Cloud UID.</p>
      * 
      * @param request DeleteUserDeliveryTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8180,16 +8641,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to delete an existing task delivery configuration based on the specified <strong>task name</strong> and <strong>Alibaba Cloud UID</strong>. Before proceeding, verify that the provided information is accurate to avoid disrupting the processing of related logs or data.
+     * <p>This operation allows you to delete a configured task delivery configuration based on the specified <strong>task name</strong> and <strong>Alibaba Cloud UID</strong>. Before the operation, ensure that the provided information is accurate to avoid affecting the normal processing of related logs or data.
      * <strong>Note:</strong></p>
      * <ul>
-     * <li>The deletion operation is irreversible. Proceed with caution.</li>
+     * <li>The delete operation is irreversible. Proceed with caution.</li>
      * <li>Only accounts with the required permissions can call this operation.</li>
-     * <li>You can use the returned <code>RequestId</code> to track the request progress and troubleshoot issues.</li>
+     * <li>The returned <code>RequestId</code> can be used to track the request processing progress and troubleshoot issues.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a user task delivery configuration based on the specified task name and Alibaba Cloud UID.</p>
+     * <p>Deletes the user task delivery configuration based on the specified task name and Alibaba Cloud UID.</p>
      * 
      * @param request DeleteUserDeliveryTaskRequest
      * @return DeleteUserDeliveryTaskResponse
@@ -8263,7 +8724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a version of a site. Version 0 cannot be deleted.</p>
+     * <p>Deletes a site version. Version 0 cannot be deleted.</p>
      * 
      * @param request DeleteVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8299,7 +8760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a version of a site. Version 0 cannot be deleted.</p>
+     * <p>Deletes a site version. Version 0 cannot be deleted.</p>
      * 
      * @param request DeleteVersionRequest
      * @return DeleteVersionResponse
@@ -8355,6 +8816,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteVideoProcessingResponse deleteVideoProcessing(DeleteVideoProcessingRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteVideoProcessingWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</p>
+     * 
+     * @param request DeleteVpcTunnelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteVpcTunnelResponse
+     */
+    public DeleteVpcTunnelResponse deleteVpcTunnelWithOptions(DeleteVpcTunnelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcTunnelId)) {
+            query.put("VpcTunnelId", request.vpcTunnelId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteVpcTunnel"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteVpcTunnelResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.</p>
+     * 
+     * @param request DeleteVpcTunnelRequest
+     * @return DeleteVpcTunnelResponse
+     */
+    public DeleteVpcTunnelResponse deleteVpcTunnel(DeleteVpcTunnelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteVpcTunnelWithOptions(request, runtime);
     }
 
     /**
@@ -8611,7 +9122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of a bot instance.</p>
+     * <p>Queries the pricing of a bot instance.</p>
      * 
      * @param request DescribeBotPriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8643,7 +9154,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of a bot instance.</p>
+     * <p>Queries the pricing of a bot instance.</p>
      * 
      * @param request DescribeBotPriceRequest
      * @return DescribeBotPriceResponse
@@ -8655,7 +9166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.</p>
+     * <p>Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.</p>
      * 
      * @param request DescribeCacheReservePriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8695,7 +9206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.</p>
+     * <p>Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.</p>
      * 
      * @param request DescribeCacheReservePriceRequest
      * @return DescribeCacheReservePriceResponse
@@ -8707,7 +9218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price for a cache-retained specification change.</p>
+     * <p>Queries the price for a cache retention specification change.</p>
      * 
      * @param request DescribeCacheReservePriceGapRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8743,7 +9254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price for a cache-retained specification change.</p>
+     * <p>Queries the price for a cache retention specification change.</p>
      * 
      * @param request DescribeCacheReservePriceGapRequest
      * @return DescribeCacheReservePriceGapResponse
@@ -8755,7 +9266,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the region information supported by the rules engine, including information in three dimensions: country, region, and ISP.</p>
+     * <p>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</p>
      * 
      * @param request DescribeConditionIPBInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8783,7 +9294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the region information supported by the rules engine, including information in three dimensions: country, region, and ISP.</p>
+     * <p>Queries the region information supported by the rule engine, including countries, regions, and ISPs.</p>
      * 
      * @param request DescribeConditionIPBInfoRequest
      * @return DescribeConditionIPBInfoResponse
@@ -8795,7 +9306,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configurations of custom scene policies.</p>
+     * <p>Queries the configurations of scenario-specific policies.</p>
      * 
      * @param request DescribeCustomScenePoliciesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8835,7 +9346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configurations of custom scene policies.</p>
+     * <p>Queries the configurations of scenario-specific policies.</p>
      * 
      * @param request DescribeCustomScenePoliciesRequest
      * @return DescribeCustomScenePoliciesResponse
@@ -8847,7 +9358,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets a list of DDoS attack events.</p>
+     * <p>Queries a list of DDoS attack events.</p>
      * 
      * @param request DescribeDDoSAllEventListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8899,7 +9410,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets a list of DDoS attack events.</p>
+     * <p>Queries a list of DDoS attack events.</p>
      * 
      * @param request DescribeDDoSAllEventListRequest
      * @return DescribeDDoSAllEventListResponse
@@ -8951,7 +9462,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak BPS and PPS data of DDoS network-layer attacks.</p>
+     * <p>Queries the peak BPS and PPS data for network-layer DDoS attacks.</p>
      * 
      * @param request DescribeDDoSBpsMaxRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8979,7 +9490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak BPS and PPS data of DDoS network-layer attacks.</p>
+     * <p>Queries the peak BPS and PPS data for network-layer DDoS attacks.</p>
      * 
      * @param request DescribeDDoSBpsMaxRequest
      * @return DescribeDDoSBpsMaxResponse
@@ -8991,7 +9502,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak values of DDoS attack events within a specified time range.</p>
+     * <p>Queries the peak data of DDoS attack events within a specified time range.</p>
      * 
      * @param request DescribeDDoSEventMaxRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9031,7 +9542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peak values of DDoS attack events within a specified time range.</p>
+     * <p>Queries the peak data of DDoS attack events within a specified time range.</p>
      * 
      * @param request DescribeDDoSEventMaxRequest
      * @return DescribeDDoSEventMaxResponse
@@ -9043,7 +9554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>DDoS Analysis Layer 7 QPS Trend Chart API</p>
+     * <p>Invokes the DescribeDdosL7QpsList operation to query the DDoS application-layer time dimension aggregation statistics information.</p>
      * 
      * @param request DescribeDDoSL7QpsListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9091,7 +9602,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>DDoS Analysis Layer 7 QPS Trend Chart API</p>
+     * <p>Invokes the DescribeDdosL7QpsList operation to query the DDoS application-layer time dimension aggregation statistics information.</p>
      * 
      * @param request DescribeDDoSL7QpsListRequest
      * @return DescribeDDoSL7QpsListResponse
@@ -9103,7 +9614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of DDoS attacks outside China.</p>
+     * <p>Queries the number of DDoS attacks from outside China.</p>
      * 
      * @param request DescribeDDoSOverseasAttackCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9131,7 +9642,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of DDoS attacks outside China.</p>
+     * <p>Queries the number of DDoS attacks from outside China.</p>
      * 
      * @param request DescribeDDoSOverseasAttackCountRequest
      * @return DescribeDDoSOverseasAttackCountResponse
@@ -9143,7 +9654,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Queries the pricing of a DDoS instance.</p>
      * 
      * @param request DescribeDDoSPriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9183,7 +9694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Queries the pricing of a DDoS instance.</p>
      * 
      * @param request DescribeDDoSPriceRequest
      * @return DescribeDDoSPriceResponse
@@ -9363,7 +9874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries HTTP DDoS attack protection rules.</p>
+     * <p>Queries HTTP DDoS attack prevention rules.</p>
      * 
      * @param request DescribeHttpDDoSAttackRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9403,7 +9914,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries HTTP DDoS attack protection rules.</p>
+     * <p>Queries HTTP DDoS attack prevention rules.</p>
      * 
      * @param request DescribeHttpDDoSAttackRulesRequest
      * @return DescribeHttpDDoSAttackRulesResponse
@@ -9415,7 +9926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the accurate access control rules created by Deep Learning and Protection.</p>
+     * <p>Queries the accurate access control rules delivered by deep learning and protection.</p>
      * 
      * @param request DescribeHttpDDoSIntelligentAclRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9459,7 +9970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the accurate access control rules created by Deep Learning and Protection.</p>
+     * <p>Queries the accurate access control rules delivered by deep learning and protection.</p>
      * 
      * @param request DescribeHttpDDoSIntelligentAclRulesRequest
      * @return DescribeHttpDDoSIntelligentAclRulesResponse
@@ -9471,7 +9982,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the frequency control rules generated by Deep Learning and Protection.</p>
+     * <p>Queries the frequency control rules delivered by deep learning and protection.</p>
      * 
      * @param request DescribeHttpDDoSIntelligentRateLimitRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9515,7 +10026,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the frequency control rules generated by Deep Learning and Protection.</p>
+     * <p>Queries the frequency control rules delivered by deep learning and protection.</p>
      * 
      * @param request DescribeHttpDDoSIntelligentRateLimitRulesRequest
      * @return DescribeHttpDDoSIntelligentRateLimitRulesResponse
@@ -9560,7 +10071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of prefetch tasks. Supports paged query by time, task status, and prefetch URL.</p>
+     * <p>Queries the details of prefetch tasks and supports paginated queries by time, task status, and prefetch URL.</p>
      * 
      * @param request DescribePreloadTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9588,7 +10099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of prefetch tasks. Supports paged query by time, task status, and prefetch URL.</p>
+     * <p>Queries the details of prefetch tasks and supports paginated queries by time, task status, and prefetch URL.</p>
      * 
      * @param request DescribePreloadTasksRequest
      * @return DescribePreloadTasksResponse
@@ -9694,10 +10205,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The purchase period is measured in months.</p>
+     * <p>The subscription period is measured in months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price of a plan, including its type and status.</p>
+     * <p>Queries the pricing of plans, including information such as the plan type and plan status.</p>
      * 
      * @param request DescribeRatePlanPriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9737,10 +10248,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The purchase period is measured in months.</p>
+     * <p>The subscription period is measured in months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price of a plan, including its type and status.</p>
+     * <p>Queries the pricing of plans, including information such as the plan type and plan status.</p>
      * 
      * @param request DescribeRatePlanPriceRequest
      * @return DescribeRatePlanPriceResponse
@@ -9752,10 +10263,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The plan name and plan code can be obtained from the <a href="~~DescribeRatePlanPrice~~">DescribeRatePlanPrice</a> operation.</p>
+     * <p>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.</p>
+     * <p>Queries the price difference for a plan specification change.</p>
      * 
      * @param request DescribeRatePlanPriceGapRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9799,10 +10310,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The plan name and plan code can be obtained from the <a href="~~DescribeRatePlanPrice~~">DescribeRatePlanPrice</a> operation.</p>
+     * <p>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.</p>
+     * <p>Queries the price difference for a plan specification change.</p>
      * 
      * @param request DescribeRatePlanPriceGapRequest
      * @return DescribeRatePlanPriceGapResponse
@@ -9814,7 +10325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves metadata related to the rules engine.</p>
+     * <p>Retrieves metadata related to the rule engine.</p>
      * 
      * @param request DescribeRuleMetadataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9842,7 +10353,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves metadata related to the rules engine.</p>
+     * <p>Retrieves metadata related to the rule engine.</p>
      * 
      * @param request DescribeRuleMetadataRequest
      * @return DescribeRuleMetadataResponse
@@ -10107,20 +10618,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>The time granularity of the returned data varies based on the time span between StartTime and EndTime.<ul>
-     * <li>Less than or equal to 3 hours: returns data at 1-minute granularity.</li>
-     * <li>Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.</li>
-     * <li>Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.</li>
-     * <li>Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.</li>
-     * <li>Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Returns data with different time granularities based on the time span between StartTime and EndTime.<ul>
+     * <li>If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.</li>
+     * <li>If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.</li>
+     * <li>If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.</li>
+     * <li>If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.</li>
+     * <li>If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.</li>
      * </ul>
      * </li>
-     * <li>Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.</li>
+     * <li>Because the number of accesses in the queried time range is large, data analytics may involve sampling.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves time series data for WAF event analysis of a site.</p>
+     * <p>Retrieves the time series data for WAF event analysis of a site.</p>
      * 
      * @param tmpReq DescribeSiteWafTimeSeriesDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10175,20 +10686,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>The time granularity of the returned data varies based on the time span between StartTime and EndTime.<ul>
-     * <li>Less than or equal to 3 hours: returns data at 1-minute granularity.</li>
-     * <li>Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.</li>
-     * <li>Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.</li>
-     * <li>Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.</li>
-     * <li>Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Returns data with different time granularities based on the time span between StartTime and EndTime.<ul>
+     * <li>If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.</li>
+     * <li>If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.</li>
+     * <li>If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.</li>
+     * <li>If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.</li>
+     * <li>If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.</li>
      * </ul>
      * </li>
-     * <li>Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.</li>
+     * <li>Because the number of accesses in the queried time range is large, data analytics may involve sampling.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves time series data for WAF event analysis of a site.</p>
+     * <p>Retrieves the time series data for WAF event analysis of a site.</p>
      * 
      * @param request DescribeSiteWafTimeSeriesDataRequest
      * @return DescribeSiteWafTimeSeriesDataResponse
@@ -10201,12 +10712,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>Because of the high number of access requests during the query time range, data analytics may involve sampling.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Due to the high volume of access requests in the queried time range, data analytics may involve sampling.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the top data from WAF event analysis for a website.</p>
+     * <p>Retrieves the top WAF event analysis data for a site.</p>
      * 
      * @param tmpReq DescribeSiteWafTopDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10265,12 +10776,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>Because of the high number of access requests during the query time range, data analytics may involve sampling.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>Due to the high volume of access requests in the queried time range, data analytics may involve sampling.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the top data from WAF event analysis for a website.</p>
+     * <p>Retrieves the top WAF event analysis data for a site.</p>
      * 
      * @param request DescribeSiteWafTopDataRequest
      * @return DescribeSiteWafTopDataResponse
@@ -10281,13 +10792,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the pricing of a static IP instance.</p>
+     * 
+     * @param request DescribeStaticIPPriceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeStaticIPPriceResponse
+     */
+    public DescribeStaticIPPriceResponse describeStaticIPPriceWithOptions(DescribeStaticIPPriceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeStaticIPPrice"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeStaticIPPriceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the pricing of a static IP instance.</p>
+     * 
+     * @param request DescribeStaticIPPriceRequest
+     * @return DescribeStaticIPPriceResponse
+     */
+    public DescribeStaticIPPriceResponse describeStaticIPPrice(DescribeStaticIPPriceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeStaticIPPriceWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.</p>
+     * <p>Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.</p>
+     * <p>Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.</p>
      * 
      * @param request DescribeTraceDiagnoseReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10324,11 +10872,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.</p>
+     * <p>Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.</p>
+     * <p>Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.</p>
      * 
      * @param request DescribeTraceDiagnoseReportRequest
      * @return DescribeTraceDiagnoseReportResponse
@@ -10410,7 +10958,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource plan information of the current user.</p>
+     * <p>Queries the current resource plan information of a user.</p>
      * 
      * @param request DescribeUserResourcePackageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10466,7 +11014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource plan information of the current user.</p>
+     * <p>Queries the current resource plan information of a user.</p>
      * 
      * @param request DescribeUserResourcePackageRequest
      * @return DescribeUserResourcePackageResponse
@@ -10478,15 +11026,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Maximum storage duration: 93 days.</p>
+     * <p>Maximum data storage duration: 93 days</p>
      * <ul>
-     * <li>Maximum query time range: 31 days.</li>
-     * <li>Default time range: 24 hours.
-     * All times are expressed in UTC+0.</li>
+     * <li>Maximum allowed query time span: 31 days</li>
+     * <li>Default time span: 24 hours
+     * All times are expressed in UTC.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the usage data of WAF by calling DescribeWafUsageData.</p>
+     * <p>Queries the usage data of WAF.</p>
      * 
      * @param request DescribeWafUsageDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10538,15 +11086,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Maximum storage duration: 93 days.</p>
+     * <p>Maximum data storage duration: 93 days</p>
      * <ul>
-     * <li>Maximum query time range: 31 days.</li>
-     * <li>Default time range: 24 hours.
-     * All times are expressed in UTC+0.</li>
+     * <li>Maximum allowed query time span: 31 days</li>
+     * <li>Default time span: 24 hours
+     * All times are expressed in UTC.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the usage data of WAF by calling DescribeWafUsageData.</p>
+     * <p>Queries the usage data of WAF.</p>
      * 
      * @param request DescribeWafUsageDataRequest
      * @return DescribeWafUsageDataResponse
@@ -10706,7 +11254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports the CNAME values of all records under the current site. When the site access mode is switched to CNAME access, you can call this operation to retrieve pre-configured CNAME values to prevent service interruptions.</p>
+     * <p>Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.</p>
      * 
      * @param request ExportRecordCnamesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10734,7 +11282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports the CNAME values of all records under the current site. When the site access mode is switched to CNAME access, you can call this operation to retrieve pre-configured CNAME values to prevent service interruptions.</p>
+     * <p>Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.</p>
      * 
      * @param request ExportRecordCnamesRequest
      * @return ExportRecordCnamesResponse
@@ -11211,7 +11759,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.</p>
+     * <p>Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.</p>
      * 
      * @param request GetClientCaCertificateHostnamesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11247,7 +11795,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.</p>
+     * <p>Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.</p>
      * 
      * @param request GetClientCaCertificateHostnamesRequest
      * @return GetClientCaCertificateHostnamesResponse
@@ -11339,7 +11887,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the CNAME flattening configuration of a website</p>
+     * <p>Queries the CNAME flattening configuration of a site.</p>
      * 
      * @param request GetCnameFlatteningRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11367,7 +11915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the CNAME flattening configuration of a website</p>
+     * <p>Queries the CNAME flattening configuration of a site.</p>
      * 
      * @param request GetCnameFlatteningRequest
      * @return GetCnameFlatteningResponse
@@ -11379,7 +11927,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Compression Rule Details</p>
+     * <p>Queries the details of compression rules for a site.</p>
      * 
      * @param request GetCompressionRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11407,7 +11955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Compression Rule Details</p>
+     * <p>Queries the details of compression rules for a site.</p>
      * 
      * @param request GetCompressionRuleRequest
      * @return GetCompressionRuleResponse
@@ -11945,7 +12493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.</p>
+     * <p>Retrieves the version information of an edge container application to select a version for release.</p>
      * 
      * @param request GetEdgeContainerAppVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11973,7 +12521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.</p>
+     * <p>Retrieves the version information of an edge container application to select a version for release.</p>
      * 
      * @param request GetEdgeContainerAppVersionRequest
      * @return GetEdgeContainerAppVersionResponse
@@ -12189,7 +12737,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Downloads the failed file for a specified upload task.</p>
+     * <p>Queries the details of the error code redirect configuration.</p>
+     * 
+     * @param request GetErrorPagesRedirectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetErrorPagesRedirectRuleResponse
+     */
+    public GetErrorPagesRedirectRuleResponse getErrorPagesRedirectRuleWithOptions(GetErrorPagesRedirectRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configId)) {
+            query.put("ConfigId", request.configId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetErrorPagesRedirectRule"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetErrorPagesRedirectRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of the error code redirect configuration.</p>
+     * 
+     * @param request GetErrorPagesRedirectRuleRequest
+     * @return GetErrorPagesRedirectRuleResponse
+     */
+    public GetErrorPagesRedirectRuleResponse getErrorPagesRedirectRule(GetErrorPagesRedirectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getErrorPagesRedirectRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the download link for failed files.</p>
      * 
      * @param request GetFailFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12217,7 +12813,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Downloads the failed file for a specified upload task.</p>
+     * <p>Retrieves the download link for failed files.</p>
      * 
      * @param request GetFailFileRequest
      * @return GetFailFileResponse
@@ -12229,7 +12825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration details of an HTTP request header modification rule for a website.</p>
+     * <p>Queries the details of the HTTP incoming request header modification configuration for a site.</p>
      * 
      * @param request GetHttpIncomingRequestHeaderModificationRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12257,7 +12853,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration details of an HTTP request header modification rule for a website.</p>
+     * <p>Queries the details of the HTTP incoming request header modification configuration for a site.</p>
      * 
      * @param request GetHttpIncomingRequestHeaderModificationRuleRequest
      * @return GetHttpIncomingRequestHeaderModificationRuleResponse
@@ -12309,7 +12905,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an HTTP request header modification rule for a site.</p>
+     * <p>Queries the details of the HTTP request header modification configuration for a site.</p>
      * 
      * @param request GetHttpRequestHeaderModificationRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12337,7 +12933,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an HTTP request header modification rule for a site.</p>
+     * <p>Queries the details of the HTTP request header modification configuration for a site.</p>
      * 
      * @param request GetHttpRequestHeaderModificationRuleRequest
      * @return GetHttpRequestHeaderModificationRuleResponse
@@ -12509,7 +13105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a single site image transformation configuration.</p>
+     * <p>Queries a single image transform configuration for a site.</p>
      * 
      * @param request GetImageTransformRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12537,7 +13133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a single site image transformation configuration.</p>
+     * <p>Queries a single image transform configuration for a site.</p>
      * 
      * @param request GetImageTransformRequest
      * @return GetImageTransformResponse
@@ -12888,7 +13484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the managed transform configuration for a site.</p>
+     * <p>Queries the site hosting transition configuration.</p>
      * 
      * @param request GetManagedTransformRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12916,7 +13512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the managed transform configuration for a site.</p>
+     * <p>Queries the site hosting transition configuration.</p>
      * 
      * @param request GetManagedTransformRequest
      * @return GetManagedTransformResponse
@@ -12928,10 +13524,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.</p>
+     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.
+     * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.</p>
+     * <p>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</p>
      * 
      * @param request GetMatchSiteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12959,10 +13556,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.</p>
+     * <p>Used with the Edge Routine (ER) feature to automatically match an active site.
+     * This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.</p>
+     * <p>Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is <a href="http://www.test.example.com">www.test.example.com</a> and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.</p>
      * 
      * @param request GetMatchSiteRequest
      * @return GetMatchSiteResponse
@@ -13014,7 +13612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the CA certificate information of an origin server.</p>
+     * <p>Retrieves the CA certificate information of the origin server.</p>
      * 
      * @param request GetOriginCaCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13042,7 +13640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the CA certificate information of an origin server.</p>
+     * <p>Retrieves the CA certificate information of the origin server.</p>
      * 
      * @param request GetOriginCaCertificateRequest
      * @return GetOriginCaCertificateResponse
@@ -13054,7 +13652,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the back-to-origin client certificate information at the domain name granularity.</p>
+     * <p>Retrieves the origin client certificate information at the domain name level.</p>
      * 
      * @param request GetOriginClientCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13082,7 +13680,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the back-to-origin client certificate information at the domain name granularity.</p>
+     * <p>Retrieves the origin client certificate information at the domain name level.</p>
      * 
      * @param request GetOriginClientCertificateRequest
      * @return GetOriginClientCertificateResponse
@@ -13094,7 +13692,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the hostnames associated with a specific origin client certificate.</p>
+     * <p>Retrieves the list of domain names bound to a back-to-origin client certificate at the domain name level.</p>
      * 
      * @param request GetOriginClientCertificateHostnamesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13122,7 +13720,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the hostnames associated with a specific origin client certificate.</p>
+     * <p>Retrieves the list of domain names bound to a back-to-origin client certificate at the domain name level.</p>
      * 
      * @param request GetOriginClientCertificateHostnamesRequest
      * @return GetOriginClientCertificateHostnamesResponse
@@ -13133,8 +13731,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a specific source address pool by its source address pool ID.</p>
+     * <p>Retrieves the information of a single origin address pool by origin address pool ID.</p>
      * 
      * @param request GetOriginPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13161,8 +13762,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a specific source address pool by its source address pool ID.</p>
+     * <p>Retrieves the information of a single origin address pool by origin address pool ID.</p>
      * 
      * @param request GetOriginPoolRequest
      * @return GetOriginPoolResponse
@@ -13174,7 +13778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries site origin protection configurations, including the origin protection switch, the origin convergence switch, whether the origin IP whitelist needs to be updated, and detailed information about the origin IP whitelist, including the current origin IP whitelist used by the site, the latest origin IP whitelist, and the differences between them.</p>
+     * <p>Queries the origin server protection configurations for a site, including the origin server protection switch, the back-to-origin convergence switch, and whether the back-to-origin IP addresses whitelist needs to be updated. It also provides detailed information about the back-to-origin IP addresses whitelist, including the current whitelist used by the site, the latest whitelist, and the differences between them.</p>
      * 
      * @param request GetOriginProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13202,7 +13806,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries site origin protection configurations, including the origin protection switch, the origin convergence switch, whether the origin IP whitelist needs to be updated, and detailed information about the origin IP whitelist, including the current origin IP whitelist used by the site, the latest origin IP whitelist, and the differences between them.</p>
+     * <p>Queries the origin server protection configurations for a site, including the origin server protection switch, the back-to-origin convergence switch, and whether the back-to-origin IP addresses whitelist needs to be updated. It also provides detailed information about the back-to-origin IP addresses whitelist, including the current whitelist used by the site, the latest whitelist, and the differences between them.</p>
      * 
      * @param request GetOriginProtectionRequest
      * @return GetOriginProtectionResponse
@@ -13438,7 +14042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fields in real-time logs based on the log category.</p>
+     * <p>Retrieves the list of fields for real-time logs based on the log business type.</p>
      * 
      * @param request GetRealtimeDeliveryFieldRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13466,7 +14070,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fields in real-time logs based on the log category.</p>
+     * <p>Retrieves the list of fields for real-time logs based on the log business type.</p>
      * 
      * @param request GetRealtimeDeliveryFieldRequest
      * @return GetRealtimeDeliveryFieldResponse
@@ -13477,8 +14081,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the detailed configuration of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</p>
+     * <p>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</p>
      * 
      * @param request GetRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13505,8 +14112,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the detailed configuration of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</p>
+     * <p>Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).</p>
      * 
      * @param request GetRecordRequest
      * @return GetRecordResponse
@@ -13866,11 +14476,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.</p>
+     * <h2>Request description</h2>
+     * <p>Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and other information of a specific code version of a specified Routine.</p>
+     * <p>Queries the status and other information of a specific code version of a specified routine.</p>
      * 
      * @param request GetRoutineCodeVersionInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13906,11 +14516,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.</p>
+     * <h2>Request description</h2>
+     * <p>Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and other information of a specific code version of a specified Routine.</p>
+     * <p>Queries the status and other information of a specific code version of a specified routine.</p>
      * 
      * @param request GetRoutineCodeVersionInfoRequest
      * @return GetRoutineCodeVersionInfoResponse
@@ -14216,7 +14826,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the nameservers configured for a website.</p>
+     * <p>Queries the DNS server names configured for the current site.</p>
      * 
      * @param request GetSiteCurrentNSRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14244,7 +14854,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the nameservers configured for a website.</p>
+     * <p>Queries the DNS server names configured for the current site.</p>
      * 
      * @param request GetSiteCurrentNSRequest
      * @return GetSiteCurrentNSResponse
@@ -14450,7 +15060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the back-to-origin client certificate information at the site level.</p>
+     * <p>Retrieves the site-level origin client certificate information.</p>
      * 
      * @param request GetSiteOriginClientCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14478,7 +15088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the back-to-origin client certificate information at the site level.</p>
+     * <p>Retrieves the site-level origin client certificate information.</p>
      * 
      * @param request GetSiteOriginClientCertificateRequest
      * @return GetSiteOriginClientCertificateResponse
@@ -14628,6 +15238,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the slider CAPTCHA page.</p>
+     * 
+     * @param request GetSliderCaptchaPageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSliderCaptchaPageResponse
+     */
+    public GetSliderCaptchaPageResponse getSliderCaptchaPageWithOptions(GetSliderCaptchaPageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSliderCaptchaPage"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSliderCaptchaPageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the slider CAPTCHA page.</p>
+     * 
+     * @param request GetSliderCaptchaPageRequest
+     * @return GetSliderCaptchaPageResponse
+     */
+    public GetSliderCaptchaPageResponse getSliderCaptchaPage(GetSliderCaptchaPageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getSliderCaptchaPageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Query Multi-level Cache Configuration for Site</p>
      * 
      * @param request GetTieredCacheRequest
@@ -14704,6 +15358,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetTransportLayerApplicationResponse getTransportLayerApplication(GetTransportLayerApplicationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getTransportLayerApplicationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</p>
+     * 
+     * @param request GetTunnelRouteRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetTunnelRouteResponse
+     */
+    public GetTunnelRouteResponse getTunnelRouteWithOptions(GetTunnelRouteRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelRouteId)) {
+            query.put("TunnelRouteId", request.tunnelRouteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetTunnelRoute"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetTunnelRouteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.</p>
+     * 
+     * @param request GetTunnelRouteRequest
+     * @return GetTunnelRouteResponse
+     */
+    public GetTunnelRouteResponse getTunnelRoute(GetTunnelRouteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getTunnelRouteWithOptions(request, runtime);
     }
 
     /**
@@ -14846,10 +15550,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType). The system returns the remaining quota for the specified business type, helping you understand the current quota usage.</p>
+     * <p>This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the maximum value of a numeric quota across all plans under a user account.</p>
+     * <p>Queries the maximum value of a numeric quota across all plans of the user.</p>
      * 
      * @param request GetUserMaxPlanQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14881,10 +15585,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType). The system returns the remaining quota for the specified business type, helping you understand the current quota usage.</p>
+     * <p>This operation allows you to query the real-time log delivery quota for different business types in your Alibaba Cloud account. You must provide your Alibaba Cloud user ID (aliUid) and the business type (BusinessType) of interest. The system returns the remaining quota for the specified business type to help you understand the current quota usage.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the maximum value of a numeric quota across all plans under a user account.</p>
+     * <p>Queries the maximum value of a numeric quota across all plans of the user.</p>
      * 
      * @param request GetUserMaxPlanQuotaRequest
      * @return GetUserMaxPlanQuotaResponse
@@ -14896,8 +15600,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>By calling the <code>GetUserWafRuleset</code> operation, you can retrieve information about a specific Web Application Firewall (WAF) ruleset based on the instance ID and ruleset ID. The returned information includes but is not limited to the position, name, description, status, and specific rules of the ruleset. Make sure that you correctly specify the required parameters to avoid request failures.</p>
+     * <h2>Request instructions</h2>
+     * <p>By calling the <code>GetUserWafRuleset</code> operation, you can retrieve specific Web Application Firewall (WAF) ruleset information based on the provided instance ID and ruleset ID. The information returned by this operation includes but is not limited to the position, name, description, and status of the ruleset, as well as detailed content such as the specific rules it contains. Correctly specify the required parameters when making a request to avoid request failures.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a WAF ruleset for a specified instance.</p>
@@ -14936,8 +15640,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>By calling the <code>GetUserWafRuleset</code> operation, you can retrieve information about a specific Web Application Firewall (WAF) ruleset based on the instance ID and ruleset ID. The returned information includes but is not limited to the position, name, description, status, and specific rules of the ruleset. Make sure that you correctly specify the required parameters to avoid request failures.</p>
+     * <h2>Request instructions</h2>
+     * <p>By calling the <code>GetUserWafRuleset</code> operation, you can retrieve specific Web Application Firewall (WAF) ruleset information based on the provided instance ID and ruleset ID. The information returned by this operation includes but is not limited to the position, name, description, and status of the ruleset, as well as detailed content such as the specific rules it contains. Correctly specify the required parameters when making a request to avoid request failures.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a WAF ruleset for a specified instance.</p>
@@ -14996,6 +15700,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetVideoProcessingResponse getVideoProcessing(GetVideoProcessingRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getVideoProcessingWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</p>
+     * 
+     * @param request GetVpcTunnelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetVpcTunnelResponse
+     */
+    public GetVpcTunnelResponse getVpcTunnelWithOptions(GetVpcTunnelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcTunnelId)) {
+            query.put("VpcTunnelId", request.vpcTunnelId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetVpcTunnel"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetVpcTunnelResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.</p>
+     * 
+     * @param request GetVpcTunnelRequest
+     * @return GetVpcTunnelResponse
+     */
+    public GetVpcTunnelResponse getVpcTunnel(GetVpcTunnelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getVpcTunnelWithOptions(request, runtime);
     }
 
     /**
@@ -15089,7 +15843,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</p>
+     * <p>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</p>
      * 
      * @param request GetWafQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15121,7 +15875,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</p>
+     * <p>Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.</p>
      * 
      * @param request GetWafQuotaRequest
      * @return GetWafQuotaResponse
@@ -15233,7 +15987,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the preview page URL of a waiting room.</p>
+     * <p>Queries the preview page URL for a waiting room.</p>
      * 
      * @param request GetWaitingRoomPreviewPageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15261,7 +16015,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the preview page URL of a waiting room.</p>
+     * <p>Queries the preview page URL for a waiting room.</p>
      * 
      * @param request GetWaitingRoomPreviewPageRequest
      * @return GetWaitingRoomPreviewPageResponse
@@ -15313,7 +16067,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of asynchronous tasks. You can use this operation to query the status of asynchronous tasks triggered by users, such as free certificate applications.</p>
+     * <p>Queries a list of asynchronous tasks. You can use this operation to query the status of user-triggered asynchronous tasks, such as free certificate applications.</p>
      * 
      * @param request ListAsyncTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15341,7 +16095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of asynchronous tasks. You can use this operation to query the status of asynchronous tasks triggered by users, such as free certificate applications.</p>
+     * <p>Queries a list of asynchronous tasks. You can use this operation to query the status of user-triggered asynchronous tasks, such as free certificate applications.</p>
      * 
      * @param request ListAsyncTasksRequest
      * @return ListAsyncTasksResponse
@@ -15353,7 +16107,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Bot security instances.</p>
+     * <p>Queries Bot security instances.</p>
      * 
      * @param request ListBotInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15405,7 +16159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Bot security instances.</p>
+     * <p>Queries Bot security instances.</p>
      * 
      * @param request ListBotInstancesRequest
      * @return ListBotInstancesResponse
@@ -15417,7 +16171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache reserve instances for the current user.</p>
+     * <p>Queries the cache reservation instances of the current user.</p>
      * 
      * @param request ListCacheReserveInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15445,7 +16199,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache reserve instances for the current user.</p>
+     * <p>Queries the cache reservation instances of the current user.</p>
      * 
      * @param request ListCacheReserveInstancesRequest
      * @return ListCacheReserveInstancesResponse
@@ -15497,7 +16251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of China Shield certificates.</p>
+     * <p>Queries the list of SSL certificates.</p>
      * 
      * @param request ListCasCertificatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15541,7 +16295,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of China Shield certificates.</p>
+     * <p>Queries the list of SSL certificates.</p>
      * 
      * @param request ListCasCertificatesRequest
      * @return ListCasCertificatesResponse
@@ -15553,7 +16307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the certificate list for a specific site.</p>
+     * <p>Queries a list of certificates for a specific site.</p>
      * 
      * @param request ListCertificatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15605,7 +16359,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the certificate list for a specific site.</p>
+     * <p>Queries a list of certificates for a specific site.</p>
      * 
      * @param request ListCertificatesRequest
      * @return ListCertificatesResponse
@@ -15673,7 +16427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query TLS Cipher Suite List</p>
+     * <p>Queries the list of cipher suite names based on the cipher suite group name.</p>
      * 
      * @param request ListCiphersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15701,7 +16455,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query TLS Cipher Suite List</p>
+     * <p>Queries the list of cipher suite names based on the cipher suite group name.</p>
      * 
      * @param request ListCiphersRequest
      * @return ListCiphersResponse
@@ -15969,7 +16723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of additionally purchased DDoS security instances.</p>
+     * <p>Queries the list of add-on DDoS security instances.</p>
      * 
      * @param request ListDDoSInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16025,7 +16779,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of additionally purchased DDoS security instances.</p>
+     * <p>Queries the list of add-on DDoS security instances.</p>
      * 
      * @param request ListDDoSInstancesRequest
      * @return ListDDoSInstancesResponse
@@ -16394,7 +17148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of environments for a site.</p>
+     * <p>Queries the list of site environments.</p>
      * 
      * @param request ListEnvironmentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16422,7 +17176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of environments for a site.</p>
+     * <p>Queries the list of site environments.</p>
      * 
      * @param request ListEnvironmentsRequest
      * @return ListEnvironmentsResponse
@@ -16430,6 +17184,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListEnvironmentsResponse listEnvironments(ListEnvironmentsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listEnvironmentsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the error code redirection configurations.</p>
+     * 
+     * @param request ListErrorPagesRedirectRulesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListErrorPagesRedirectRulesResponse
+     */
+    public ListErrorPagesRedirectRulesResponse listErrorPagesRedirectRulesWithOptions(ListErrorPagesRedirectRulesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configId)) {
+            query.put("ConfigId", request.configId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.configType)) {
+            query.put("ConfigType", request.configType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
+            query.put("RuleName", request.ruleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteVersion)) {
+            query.put("SiteVersion", request.siteVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListErrorPagesRedirectRules"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListErrorPagesRedirectRulesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the error code redirection configurations.</p>
+     * 
+     * @param request ListErrorPagesRedirectRulesRequest
+     * @return ListErrorPagesRedirectRulesResponse
+     */
+    public ListErrorPagesRedirectRulesResponse listErrorPagesRedirectRules(ListErrorPagesRedirectRulesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listErrorPagesRedirectRulesWithOptions(request, runtime);
     }
 
     /**
@@ -16936,7 +17758,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom lists under the account along with their details. You can use query parameters to filter results and paginate to retrieve a specific set of lists.</p>
+     * <p>Lists all custom lists and their details under the account. You can filter the results by using query parameters and paginate the results to retrieve a specific set of lists.</p>
      * 
      * @param tmpReq ListListsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16982,7 +17804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom lists under the account along with their details. You can use query parameters to filter results and paginate to retrieve a specific set of lists.</p>
+     * <p>Lists all custom lists and their details under the account. You can filter the results by using query parameters and paginate the results to retrieve a specific set of lists.</p>
      * 
      * @param request ListListsRequest
      * @return ListListsResponse
@@ -16994,16 +17816,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</p>
+     * <p>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</p>
      * <ul>
-     * <li>Healthy(healthy): The probe result is available.</li>
-     * <li>Unhealthy(unhealthy): The probe result is unavailable.</li>
-     * <li>Unknown(unknown): Unknown, the monitor has not yet probed.</li>
-     * <li>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</li>
+     * <li>healthy: The probe result indicates that the origin server is active.</li>
+     * <li>unhealthy: The probe result indicates that the origin server is unavailable.</li>
+     * <li>unknown: The status is unknown because the monitor has not probed the origin server yet.</li>
+     * <li>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<blockquote>
+     * <p>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Query the status of origins in load balancers</p>
+     * <p>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</p>
      * 
      * @param request ListLoadBalancerOriginStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17031,16 +17856,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.</p>
+     * <p>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.</p>
      * <ul>
-     * <li>Healthy(healthy): The probe result is available.</li>
-     * <li>Unhealthy(unhealthy): The probe result is unavailable.</li>
-     * <li>Unknown(unknown): Unknown, the monitor has not yet probed.</li>
-     * <li>Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.</li>
+     * <li>healthy: The probe result indicates that the origin server is active.</li>
+     * <li>unhealthy: The probe result indicates that the origin server is unavailable.</li>
+     * <li>unknown: The status is unknown because the monitor has not probed the origin server yet.</li>
+     * <li>undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.<blockquote>
+     * <p>Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Query the status of origins in load balancers</p>
+     * <p>Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.</p>
      * 
      * @param request ListLoadBalancerOriginStatusRequest
      * @return ListLoadBalancerOriginStatusResponse
@@ -17098,7 +17926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of load balancers under a site and returns load balancing information. You can query by load balancer name. Paging is supported.</p>
+     * <p>Queries the list of load balancing instances under a site and returns the load balancing information under the site. Supports querying by load balancing name and paging.</p>
      * 
      * @param request ListLoadBalancersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17126,7 +17954,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of load balancers under a site and returns load balancing information. You can query by load balancer name. Paging is supported.</p>
+     * <p>Queries the list of load balancing instances under a site and returns the load balancing information under the site. Supports querying by load balancing name and paging.</p>
      * 
      * @param request ListLoadBalancersRequest
      * @return ListLoadBalancersResponse
@@ -17138,7 +17966,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all WAF managed rule groups under the current account. You can call this operation to retrieve a list of all rule groups and their summary information.</p>
+     * <p>Lists all Web Application Firewall (WAF) managed rule groups within your account. You can use this operation to retrieve a list of all rule groups and their summary information.</p>
      * 
      * @param request ListManagedRulesGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17174,7 +18002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all WAF managed rule groups under the current account. You can call this operation to retrieve a list of all rule groups and their summary information.</p>
+     * <p>Lists all Web Application Firewall (WAF) managed rule groups within your account. You can use this operation to retrieve a list of all rule groups and their summary information.</p>
      * 
      * @param request ListManagedRulesGroupsRequest
      * @return ListManagedRulesGroupsResponse
@@ -17305,8 +18133,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Lists all origin pools within a site. Supports pagination and searching by origin pool name (exact or fuzzy).</p>
+     * <p>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</p>
      * 
      * @param request ListOriginPoolsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17333,8 +18164,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Lists all origin pools within a site. Supports pagination and searching by origin pool name (exact or fuzzy).</p>
+     * <p>Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.</p>
      * 
      * @param request ListOriginPoolsRequest
      * @return ListOriginPoolsResponse
@@ -17386,7 +18220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom response pages created by the user. This operation supports pagination and allows you to retrieve the response page list based on page number and page size.</p>
+     * <p>Lists all custom response pages created by the user. This operation supports pagination and allows you to retrieve the response page list by page number and page size.</p>
      * 
      * @param tmpReq ListPagesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17432,7 +18266,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom response pages created by the user. This operation supports pagination and allows you to retrieve the response page list based on page number and page size.</p>
+     * <p>Lists all custom response pages created by the user. This operation supports pagination and allows you to retrieve the response page list by page number and page size.</p>
      * 
      * @param request ListPagesRequest
      * @return ListPagesResponse
@@ -17444,10 +18278,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the list of pay-as-you-go plan instances under your account. You can filter and sort results by multiple conditions.</p>
+     * <p>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of pay-as-you-go plan instances.</p>
+     * <p>Queries a list of pay-as-you-go plan instances.</p>
      * 
      * @param request ListPostpaidRatePlanInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17475,10 +18309,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the list of pay-as-you-go plan instances under your account. You can filter and sort results by multiple conditions.</p>
+     * <p>This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of pay-as-you-go plan instances.</p>
+     * <p>Queries a list of pay-as-you-go plan instances.</p>
      * 
      * @param request ListPostpaidRatePlanInstancesRequest
      * @return ListPostpaidRatePlanInstancesResponse
@@ -17490,10 +18324,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.</p>
+     * <p>This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of pay-as-you-go site plans available for purchase by a user.</p>
+     * <p>Queries the pay-as-you-go site plans available for purchase.</p>
      * 
      * @param request ListPostpaidSitePlansRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17518,10 +18352,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.</p>
+     * <p>This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of pay-as-you-go site plans available for purchase by a user.</p>
+     * <p>Queries the pay-as-you-go site plans available for purchase.</p>
      * 
      * @param request ListPostpaidSitePlansRequest
      * @return ListPostpaidSitePlansResponse
@@ -17533,7 +18367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the minimum plan edition required for a site plan quota to take effect, that is, the minimum plan edition to which the quota must be upgraded for use.</p>
+     * <p>Queries the minimum plan version required for a site plan quota to take effect.</p>
      * 
      * @param request ListQuotasMinEffectPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17561,7 +18395,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the minimum plan edition required for a site plan quota to take effect, that is, the minimum plan edition to which the quota must be upgraded for use.</p>
+     * <p>Queries the minimum plan version required for a site plan quota to take effect.</p>
      * 
      * @param request ListQuotasMinEffectPlanRequest
      * @return ListQuotasMinEffectPlanResponse
@@ -17573,10 +18407,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>DNS records corresponding to edge containers, edge functions, and Layer 4 acceleration will not be returned by this API.</p>
+     * <p>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of DNS records under a site, including record values, priorities, authentication configurations, etc. Supports filtering by conditions such as record name and record type.</p>
+     * <p>Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.</p>
      * 
      * @param request ListRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17604,10 +18438,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>DNS records corresponding to edge containers, edge functions, and Layer 4 acceleration will not be returned by this API.</p>
+     * <p>DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of DNS records under a site, including record values, priorities, authentication configurations, etc. Supports filtering by conditions such as record name and record type.</p>
+     * <p>Queries the DNS records of a site, including record values, priorities, and authentication configurations. Supports filtering by record name, record type, and other conditions.</p>
      * 
      * @param request ListRecordsRequest
      * @return ListRecordsResponse
@@ -17699,7 +18533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the build configurations for multiple routines by name.</p>
+     * <p>Queries the build configurations of one or more routines.</p>
      * 
      * @param request ListRoutineBuildConfigurationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17731,7 +18565,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the build configurations for multiple routines by name.</p>
+     * <p>Queries the build configurations of one or more routines.</p>
      * 
      * @param request ListRoutineBuildConfigurationsRequest
      * @return ListRoutineBuildConfigurationsResponse
@@ -17743,7 +18577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of ER build tasks.</p>
+     * <p>Retrieves a list of ER build tasks.</p>
      * 
      * @param request ListRoutineBuildsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17795,7 +18629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of ER build tasks.</p>
+     * <p>Retrieves a list of ER build tasks.</p>
      * 
      * @param request ListRoutineBuildsRequest
      * @return ListRoutineBuildsResponse
@@ -17904,10 +18738,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Routine names.</p>
+     * <p>This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Edge Routine names.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the environment variables of a Routine.</p>
+     * <p>Queries the environment variables of an Edge Routine.</p>
      * 
      * @param request ListRoutineEnvironmentVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17955,10 +18789,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Routine names.</p>
+     * <p>This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters <code>PageNumber</code> and <code>PageSize</code> to control the number of returned results, and use <code>SearchKeyWord</code> to perform a fuzzy search to filter specific Edge Routine names.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the environment variables of a Routine.</p>
+     * <p>Queries the environment variables of an Edge Routine.</p>
      * 
      * @param request ListRoutineEnvironmentVariablesRequest
      * @return ListRoutineEnvironmentVariablesResponse
@@ -17970,10 +18804,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of related records for a specified edge routine. You can use pagination parameters to retrieve partial results, or use fuzzy keywords to filter specific record entries.</p>
+     * <p>Queries the association records of a specified Edge Routine. You can set pagination parameters to retrieve partial results, or use fuzzy keywords to filter specific records.</p>
      * 
      * <b>summary</b> : 
-     * <p>The records associated with the function.</p>
+     * <p>Queries the association records of an Edge Routine.</p>
      * 
      * @param request ListRoutineRelatedRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18017,10 +18851,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of related records for a specified edge routine. You can use pagination parameters to retrieve partial results, or use fuzzy keywords to filter specific record entries.</p>
+     * <p>Queries the association records of a specified Edge Routine. You can set pagination parameters to retrieve partial results, or use fuzzy keywords to filter specific records.</p>
      * 
      * <b>summary</b> : 
-     * <p>The records associated with the function.</p>
+     * <p>Queries the association records of an Edge Routine.</p>
      * 
      * @param request ListRoutineRelatedRecordsRequest
      * @return ListRoutineRelatedRecordsResponse
@@ -18032,7 +18866,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the function route list of an Edge Routine.</p>
+     * <p>Queries the function routes of an Edge Routine.</p>
      * 
      * @param request ListRoutineRoutesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18072,7 +18906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the function route list of an Edge Routine.</p>
+     * <p>Queries the function routes of an Edge Routine.</p>
      * 
      * @param request ListRoutineRoutesRequest
      * @return ListRoutineRoutesResponse
@@ -18164,7 +18998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all log delivery tasks that are in progress.</p>
+     * <p>Lists the delivery status of all ongoing real-time log tasks.</p>
      * 
      * @param request ListSiteDeliveryTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18192,7 +19026,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all log delivery tasks that are in progress.</p>
+     * <p>Lists the delivery status of all ongoing real-time log tasks.</p>
      * 
      * @param request ListSiteDeliveryTasksRequest
      * @return ListSiteDeliveryTasksResponse
@@ -18204,7 +19038,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the feature configurations of a site. You can query all feature configurations of a site or specify FunctionName to query a specific feature configuration.</p>
+     * <p>Queries the feature configurations of a site. You can query all feature configurations of a site or specify the FunctionName parameter to query a specific feature configuration.</p>
      * 
      * @param request ListSiteFunctionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18232,7 +19066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the feature configurations of a site. You can query all feature configurations of a site or specify FunctionName to query a specific feature configuration.</p>
+     * <p>Queries the feature configurations of a site. You can query all feature configurations of a site or specify the FunctionName parameter to query a specific feature configuration.</p>
      * 
      * @param request ListSiteFunctionsRequest
      * @return ListSiteFunctionsResponse
@@ -18244,7 +19078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of back-to-origin client certificates at the site level.</p>
+     * <p>Queries the site-level back-to-origin client certificates.</p>
      * 
      * @param request ListSiteOriginClientCertificatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18272,7 +19106,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of back-to-origin client certificates at the site level.</p>
+     * <p>Queries the site-level back-to-origin client certificates.</p>
      * 
      * @param request ListSiteOriginClientCertificatesRequest
      * @return ListSiteOriginClientCertificatesResponse
@@ -18348,7 +19182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of sites under the current user, including site names, statuses, and configurations.</p>
+     * <p>Queries a list of sites for the current user, including information such as the site name, status, and configuration.</p>
      * 
      * @param tmpReq ListSitesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18382,7 +19216,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of sites under the current user, including site names, statuses, and configurations.</p>
+     * <p>Queries a list of sites for the current user, including information such as the site name, status, and configuration.</p>
      * 
      * @param request ListSitesRequest
      * @return ListSitesResponse
@@ -18390,6 +19224,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListSitesResponse listSites(ListSitesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listSitesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Lists slider CAPTCHA pages.</p>
+     * 
+     * @param tmpReq ListSliderCaptchaPagesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSliderCaptchaPagesResponse
+     */
+    public ListSliderCaptchaPagesResponse listSliderCaptchaPagesWithOptions(ListSliderCaptchaPagesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListSliderCaptchaPagesShrinkRequest request = new ListSliderCaptchaPagesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.queryArgs)) {
+            request.queryArgsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.queryArgs, "QueryArgs", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.queryArgsShrink)) {
+            query.put("QueryArgs", request.queryArgsShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSliderCaptchaPages"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSliderCaptchaPagesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Lists slider CAPTCHA pages.</p>
+     * 
+     * @param request ListSliderCaptchaPagesRequest
+     * @return ListSliderCaptchaPagesResponse
+     */
+    public ListSliderCaptchaPagesResponse listSliderCaptchaPages(ListSliderCaptchaPagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listSliderCaptchaPagesWithOptions(request, runtime);
     }
 
     /**
@@ -18538,7 +19430,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the list of Layer 4 applications for a site.</p>
+     * <p>Queries the Layer 4 applications associated with a site.</p>
      * 
      * @param request ListTransportLayerApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18566,7 +19458,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the list of Layer 4 applications for a site.</p>
+     * <p>Queries the Layer 4 applications associated with a site.</p>
      * 
      * @param request ListTransportLayerApplicationsRequest
      * @return ListTransportLayerApplicationsResponse
@@ -18574,6 +19466,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListTransportLayerApplicationsResponse listTransportLayerApplications(ListTransportLayerApplicationsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listTransportLayerApplicationsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</p>
+     * 
+     * @param request ListTunnelRoutesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTunnelRoutesResponse
+     */
+    public ListTunnelRoutesResponse listTunnelRoutesWithOptions(ListTunnelRoutesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcTunnelId)) {
+            query.put("VpcTunnelId", request.vpcTunnelId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTunnelRoutes"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTunnelRoutesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.</p>
+     * 
+     * @param request ListTunnelRoutesRequest
+     * @return ListTunnelRoutesResponse
+     */
+    public ListTunnelRoutesResponse listTunnelRoutes(ListTunnelRoutesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listTunnelRoutesWithOptions(request, runtime);
     }
 
     /**
@@ -18674,7 +19644,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all delivery tasks in your Alibaba Cloud account by page. You can filter the delivery tasks by the category of the delivered real-time logs.</p>
+     * <p>Lists all task delivery records for a user, and supports filtering by business type and paging.</p>
      * 
      * @param request ListUserDeliveryTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18702,7 +19672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all delivery tasks in your Alibaba Cloud account by page. You can filter the delivery tasks by the category of the delivered real-time logs.</p>
+     * <p>Lists all task delivery records for a user, and supports filtering by business type and paging.</p>
      * 
      * @param request ListUserDeliveryTasksRequest
      * @return ListUserDeliveryTasksResponse
@@ -18898,7 +19868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version list of a site.</p>
+     * <p>Queries the list of versions for a site.</p>
      * 
      * @param request ListVersionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18926,7 +19896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version list of a site.</p>
+     * <p>Queries the list of versions for a site.</p>
      * 
      * @param request ListVersionsRequest
      * @return ListVersionsResponse
@@ -19005,8 +19975,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Lists all managed rules under Web Application Firewall (WAF) or filters rules based on specific conditions. You can use this operation to query detailed information about WAF managed rules in a paginated manner.</p>
+     * <p>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</p>
+     * 
+     * @param request ListVpcTunnelsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListVpcTunnelsResponse
+     */
+    public ListVpcTunnelsResponse listVpcTunnelsWithOptions(ListVpcTunnelsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListVpcTunnels"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListVpcTunnelsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.</p>
+     * 
+     * @param request ListVpcTunnelsRequest
+     * @return ListVpcTunnelsResponse
+     */
+    public ListVpcTunnelsResponse listVpcTunnels(ListVpcTunnelsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listVpcTunnelsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</p>
      * 
      * @param tmpReq ListWafManagedRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19084,7 +20124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all managed rules under Web Application Firewall (WAF) or filters rules based on specific conditions. You can use this operation to query detailed information about WAF managed rules in a paginated manner.</p>
+     * <p>Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.</p>
      * 
      * @param request ListWafManagedRulesRequest
      * @return ListWafManagedRulesResponse
@@ -19144,7 +20184,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all rules or filters rules by specific conditions under Web Application Firewall (WAF). You can use this operation to query detailed information about WAF rules in a paged manner.</p>
+     * <p>Lists all Web Application Firewall (WAF) rules or filters rules based on specific conditions. You can call this operation to query the details of WAF rules in a paginated manner.</p>
      * 
      * @param tmpReq ListWafRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19206,7 +20246,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all rules or filters rules by specific conditions under Web Application Firewall (WAF). You can use this operation to query detailed information about WAF rules in a paged manner.</p>
+     * <p>Lists all Web Application Firewall (WAF) rules or filters rules based on specific conditions. You can call this operation to query the details of WAF rules in a paginated manner.</p>
      * 
      * @param request ListWafRulesRequest
      * @return ListWafRulesResponse
@@ -19218,7 +20258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the rulesets under the current WAF execution phase. Queries basic information and status of rulesets with paging support.</p>
+     * <p>Lists the rulesets in the current WAF phase and retrieves the basic information and status of the rulesets through paging in a paged query.</p>
      * 
      * @param tmpReq ListWafRulesetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19276,7 +20316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the rulesets under the current WAF execution phase. Queries basic information and status of rulesets with paging support.</p>
+     * <p>Lists the rulesets in the current WAF phase and retrieves the basic information and status of the rulesets through paging in a paged query.</p>
      * 
      * @param request ListWafRulesetsRequest
      * @return ListWafRulesetsResponse
@@ -19288,7 +20328,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the template rules in WAF. These rules are typically predefined rulesets for quickly enabling protection against common attack types.</p>
+     * <p>Lists the template rules in Web Application Firewall (WAF). These rules are typically predefined rule sets used to quickly enable protection against common attack types.</p>
      * 
      * @param tmpReq ListWafTemplateRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19338,7 +20378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the template rules in WAF. These rules are typically predefined rulesets for quickly enabling protection against common attack types.</p>
+     * <p>Lists the template rules in Web Application Firewall (WAF). These rules are typically predefined rule sets used to quickly enable protection against common attack types.</p>
      * 
      * @param request ListWafTemplateRulesRequest
      * @return ListWafTemplateRulesResponse
@@ -19402,10 +20442,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation to query details of all waiting room events related to a waiting room in a website.</p>
+     * <p>Queries the details of all waiting room events associated with a specified site ID and waiting room ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries waiting room events for a waiting room.</p>
+     * <p>Queries the details of waiting room events.</p>
      * 
      * @param request ListWaitingRoomEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19433,10 +20473,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation to query details of all waiting room events related to a waiting room in a website.</p>
+     * <p>Queries the details of all waiting room events associated with a specified site ID and waiting room ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries waiting room events for a waiting room.</p>
+     * <p>Queries the details of waiting room events.</p>
      * 
      * @param request ListWaitingRoomEventsRequest
      * @return ListWaitingRoomEventsResponse
@@ -19594,7 +20634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables plan-related configurations with one click when changing the plan for a site.</p>
+     * <p>Disables plan-related configurations when a site changes its plan.</p>
      * 
      * @param request ModifySiteFeaturesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19634,7 +20674,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables plan-related configurations with one click when changing the plan for a site.</p>
+     * <p>Disables plan-related configurations when a site changes its plan.</p>
      * 
      * @param request ModifySiteFeaturesRequest
      * @return ModifySiteFeaturesResponse
@@ -19646,7 +20686,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Activates the edge container service.</p>
+     * <p>Activates Edge Container Service.</p>
      * 
      * @param request OpenEdgeContainerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19678,7 +20718,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Activates the edge container service.</p>
+     * <p>Activates Edge Container Service.</p>
      * 
      * @param request OpenEdgeContainerRequest
      * @return OpenEdgeContainerResponse
@@ -19886,7 +20926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.</p>
+     * <p>Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.</p>
      * 
      * @param request PublishRoutineCodeVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19926,7 +20966,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.</p>
+     * <p>Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.</p>
      * 
      * @param request PublishRoutineCodeVersionRequest
      * @return PublishRoutineCodeVersionResponse
@@ -19938,7 +20978,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a new bot instance.</p>
+     * <p>Purchases a bot instance.</p>
      * 
      * @param request PurchaseBotInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19974,7 +21014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a new bot instance.</p>
+     * <p>Purchases a bot instance.</p>
      * 
      * @param request PurchaseBotInstanceRequest
      * @return PurchaseBotInstanceResponse
@@ -20050,7 +21090,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Purchases a DDoS instance.</p>
      * 
      * @param request PurchaseDDoSInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20094,7 +21134,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.</p>
+     * <p>Purchases a DDoS instance.</p>
      * 
      * @param request PurchaseDDoSInstanceRequest
      * @return PurchaseDDoSInstanceResponse
@@ -20107,12 +21147,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
-     * <li>If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.</li>
+     * <li>Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
+     * <li>If the acceleration region is not overseas, the site must have a valid ICP filing.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Calls the PurchaseRatePlan operation to purchase a plan.</p>
+     * <p>Purchases a plan.</p>
      * 
      * @param request PurchaseRatePlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20189,12 +21229,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
-     * <li>If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.</li>
+     * <li>Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.</li>
+     * <li>If the acceleration region is not overseas, the site must have a valid ICP filing.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Calls the PurchaseRatePlan operation to purchase a plan.</p>
+     * <p>Purchases a plan.</p>
      * 
      * @param request PurchaseRatePlanRequest
      * @return PurchaseRatePlanResponse
@@ -20202,6 +21242,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public PurchaseRatePlanResponse purchaseRatePlan(PurchaseRatePlanRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.purchaseRatePlanWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Purchases a static IP instance.</p>
+     * 
+     * @param request PurchaseStaticIPInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PurchaseStaticIPInstanceResponse
+     */
+    public PurchaseStaticIPInstanceResponse purchaseStaticIPInstanceWithOptions(PurchaseStaticIPInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.siteInstanceId)) {
+            query.put("SiteInstanceId", request.siteInstanceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PurchaseStaticIPInstance"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PurchaseStaticIPInstanceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Purchases a static IP instance.</p>
+     * 
+     * @param request PurchaseStaticIPInstanceRequest
+     * @return PurchaseStaticIPInstanceResponse
+     */
+    public PurchaseStaticIPInstanceResponse purchaseStaticIPInstance(PurchaseStaticIPInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.purchaseStaticIPInstanceWithOptions(request, runtime);
     }
 
     /**
@@ -20538,7 +21622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -20546,7 +21630,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             putKvWithHighCapacityReq.url = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -20556,7 +21640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retries a routine replication task.</p>
+     * <p>Retries task replication.</p>
      * 
      * @param request ReDoRoutineBuildRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20588,7 +21672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retries a routine replication task.</p>
+     * <p>Retries task replication.</p>
      * 
      * @param request ReDoRoutineBuildRequest
      * @return ReDoRoutineBuildResponse
@@ -20644,7 +21728,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restores the status of a site that has been deactivated.</p>
+     * <p>Restores a disabled site.</p>
      * 
      * @param request RecoverSiteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20676,7 +21760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restores the status of a site that has been deactivated.</p>
+     * <p>Restores a disabled site.</p>
      * 
      * @param request RecoverSiteRequest
      * @return RecoverSiteResponse
@@ -20732,8 +21816,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the progress of a scheduled prefetch task and restarts the prefetch from the beginning.
-     * Before calling this operation, you must first create a scheduled prefetch task by calling CreateScheduledPreloadJob to obtain a valid task ID, and then pass the ID to this operation for resetting.</p>
+     * <p>Resets the progress of a scheduled prefetch task to restart prefetching from the beginning. Prerequisite: You must first create a scheduled prefetch task by calling CreateScheduledPreloadJob to obtain a valid task ID, and then pass the ID to this operation to reset the task.</p>
      * 
      * @param request ResetScheduledPreloadJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20765,8 +21848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the progress of a scheduled prefetch task and restarts the prefetch from the beginning.
-     * Before calling this operation, you must first create a scheduled prefetch task by calling CreateScheduledPreloadJob to obtain a valid task ID, and then pass the ID to this operation for resetting.</p>
+     * <p>Resets the progress of a scheduled prefetch task to restart prefetching from the beginning. Prerequisite: You must first create a scheduled prefetch task by calling CreateScheduledPreloadJob to obtain a valid task ID, and then pass the ID to this operation to reset the task.</p>
      * 
      * @param request ResetScheduledPreloadJobRequest
      * @return ResetScheduledPreloadJobResponse
@@ -20879,6 +21961,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>回滚环境的部署版本。
+     * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</p>
+     * 
      * <b>summary</b> : 
      * <p>Rolls back the deployment version of an environment.</p>
      * 
@@ -20915,6 +22001,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>回滚环境的部署版本。
+     * 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。</p>
+     * 
      * <b>summary</b> : 
      * <p>Rolls back the deployment version of an environment.</p>
      * 
@@ -20928,7 +22018,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the automatic frequency control threshold for a site.</p>
+     * <p>Sets the intelligent rate limiting threshold for a site.</p>
      * 
      * @param request SetAutomaticFrequencyControlConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20976,7 +22066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the automatic frequency control threshold for a site.</p>
+     * <p>Sets the intelligent rate limiting threshold for a site.</p>
      * 
      * @param request SetAutomaticFrequencyControlConfigRequest
      * @return SetAutomaticFrequencyControlConfigResponse
@@ -21070,7 +22160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.</p>
+     * <p>Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.</p>
      * 
      * @param tmpReq SetClientCaCertificateHostnamesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21118,7 +22208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.</p>
+     * <p>Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.</p>
      * 
      * @param request SetClientCaCertificateHostnamesRequest
      * @return SetClientCaCertificateHostnamesResponse
@@ -21237,8 +22327,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+     * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</p>
+     * 
      * <b>summary</b> : 
-     * <p>This operation configures the intelligent HTTP DDoS protection settings for a site.</p>
+     * <p>Configures HTTP DDoS deep learning and protection settings.</p>
      * 
      * @param request SetHttpDDoSAttackIntelligentProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21277,8 +22371,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>该接口用于设置HTTP DDoS深度学习和防护配置信息。
+     * 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。</p>
+     * 
      * <b>summary</b> : 
-     * <p>This operation configures the intelligent HTTP DDoS protection settings for a site.</p>
+     * <p>Configures HTTP DDoS deep learning and protection settings.</p>
      * 
      * @param request SetHttpDDoSAttackIntelligentProtectionRequest
      * @return SetHttpDDoSAttackIntelligentProtectionResponse
@@ -21290,7 +22388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures HTTP DDoS attack protection for a website.</p>
+     * <p>Configures the mode of the HTTP DDoS Attack prevention mitigation policies.</p>
      * 
      * @param request SetHttpDDoSAttackProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21326,7 +22424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures HTTP DDoS attack protection for a website.</p>
+     * <p>Configures the mode of the HTTP DDoS Attack prevention mitigation policies.</p>
      * 
      * @param request SetHttpDDoSAttackProtectionRequest
      * @return SetHttpDDoSAttackProtectionResponse
@@ -21338,7 +22436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Set the Protection Action for Specified HTTP DDoS Attack Rules</p>
+     * <p>Modifies the protection action Settings for a specified HTTP DDoS attack prevention rule.</p>
      * 
      * @param request SetHttpDDoSAttackRuleActionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21378,7 +22476,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Set the Protection Action for Specified HTTP DDoS Attack Rules</p>
+     * <p>Modifies the protection action Settings for a specified HTTP DDoS attack prevention rule.</p>
      * 
      * @param request SetHttpDDoSAttackRuleActionRequest
      * @return SetHttpDDoSAttackRuleActionResponse
@@ -21389,8 +22487,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</p>
+     * 
      * <b>summary</b> : 
-     * <p>Set the Protection Status of Specified HTTP DDoS Attack Rules</p>
+     * <p>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</p>
      * 
      * @param request SetHttpDDoSAttackRuleStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21429,8 +22530,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).</p>
+     * 
      * <b>summary</b> : 
-     * <p>Set the Protection Status of Specified HTTP DDoS Attack Rules</p>
+     * <p>Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.</p>
      * 
      * @param request SetHttpDDoSAttackRuleStatusRequest
      * @return SetHttpDDoSAttackRuleStatusResponse
@@ -21579,18 +22683,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>The time granularity of returned data varies based on the time range specified by StartTime and EndTime.<ul>
-     * <li>If the time range is less than or equal to 3 hours, data is returned at a 1-minute granularity.</li>
-     * <li>If the time range is greater than 3 hours and less than or equal to 1 day, data is returned at a 5-minute granularity.</li>
-     * <li>If the time range is greater than 1 day and less than or equal to 10 days, data is returned at an hourly granularity.</li>
-     * <li>If the time range is greater than 10 days and less than or equal to 31 days, data is returned at a daily granularity.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the last 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>The time granularity varies based on the time span between StartTime and EndTime:<ul>
+     * <li>If the time span is 3 hours or less, data is returned at 1-minute granularity.</li>
+     * <li>If the time span is greater than 3 hours and less than or equal to 1 day, data is returned at 5-minute granularity.</li>
+     * <li>If the time span is greater than 1 day and less than or equal to 10 days, data is returned at 1-hour granularity.</li>
+     * <li>If the time span is greater than 10 days and less than or equal to 31 days, data is returned at 1-day granularity.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sets environment variables for a Routine.</p>
+     * <p>Sets the environment variables for a routine.</p>
      * 
      * @param tmpReq SetRoutineEnvironmentVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21637,18 +22741,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
-     * <li>The time granularity of returned data varies based on the time range specified by StartTime and EndTime.<ul>
-     * <li>If the time range is less than or equal to 3 hours, data is returned at a 1-minute granularity.</li>
-     * <li>If the time range is greater than 3 hours and less than or equal to 1 day, data is returned at a 5-minute granularity.</li>
-     * <li>If the time range is greater than 1 day and less than or equal to 10 days, data is returned at an hourly granularity.</li>
-     * <li>If the time range is greater than 10 days and less than or equal to 31 days, data is returned at a daily granularity.</li>
+     * <li>If you do not specify StartTime and EndTime, this operation returns data for the last 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.</li>
+     * <li>The time granularity varies based on the time span between StartTime and EndTime:<ul>
+     * <li>If the time span is 3 hours or less, data is returned at 1-minute granularity.</li>
+     * <li>If the time span is greater than 3 hours and less than or equal to 1 day, data is returned at 5-minute granularity.</li>
+     * <li>If the time span is greater than 1 day and less than or equal to 10 days, data is returned at 1-hour granularity.</li>
+     * <li>If the time span is greater than 10 days and less than or equal to 31 days, data is returned at 1-day granularity.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sets environment variables for a Routine.</p>
+     * <p>Sets the environment variables for a routine.</p>
      * 
      * @param request SetRoutineEnvironmentVariablesRequest
      * @return SetRoutineEnvironmentVariablesResponse
@@ -21838,7 +22942,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a cache purge or prefetch task after the file is uploaded successfully.</p>
+     * <p>Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.</p>
      * 
      * @param request SubmitUploadTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21866,7 +22970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a cache purge or prefetch task after the file is uploaded successfully.</p>
+     * <p>Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.</p>
      * 
      * @param request SubmitUploadTaskRequest
      * @return SubmitUploadTaskResponse
@@ -21942,12 +23046,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.</p>
-     * </blockquote>
+     * <p><notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice></p>
      * 
      * <b>summary</b> : 
-     * <p>Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.</p>
+     * <p>Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.</p>
      * 
      * @param tmpReq TraceSiteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22021,12 +23123,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.</p>
-     * </blockquote>
+     * <p><notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice></p>
      * 
      * <b>summary</b> : 
-     * <p>Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.</p>
+     * <p>Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.</p>
      * 
      * @param request TraceSiteRequest
      * @return TraceSiteResponse
@@ -22150,7 +23250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the cache reserve configuration of a site.</p>
+     * <p>Modifies the cache reserve configuration for a site.</p>
      * 
      * @param request UpdateCacheReserveRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22190,7 +23290,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the cache reserve configuration of a site.</p>
+     * <p>Modifies the cache reserve configuration for a site.</p>
      * 
      * @param request UpdateCacheReserveRequest
      * @return UpdateCacheReserveResponse
@@ -22202,7 +23302,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cache Reserve Specification Change</p>
+     * <p>Modifies the specifications of cache retention.</p>
      * 
      * @param request UpdateCacheReserveSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22246,7 +23346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cache Reserve Specification Change</p>
+     * <p>Modifies the specifications of cache retention.</p>
      * 
      * @param request UpdateCacheReserveSpecRequest
      * @return UpdateCacheReserveSpecResponse
@@ -22470,7 +23570,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the CNAME flattening configuration of a site.</p>
+     * <p>Modifies the CNAME flattening configuration for a site.</p>
      * 
      * @param request UpdateCnameFlatteningRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22506,7 +23606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the CNAME flattening configuration of a site.</p>
+     * <p>Modifies the CNAME flattening configuration for a site.</p>
      * 
      * @param request UpdateCnameFlatteningRequest
      * @return UpdateCnameFlatteningResponse
@@ -22594,7 +23694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can only modify the priority of a rule configuration. You cannot modify global configurations.</p>
+     * <p>You can only modify the priority of a rule configuration, not global configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the priority of a single rule configuration.</p>
@@ -22637,7 +23737,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can only modify the priority of a rule configuration. You cannot modify global configurations.</p>
+     * <p>You can only modify the priority of a rule configuration, not global configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the priority of a single rule configuration.</p>
@@ -22850,7 +23950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a specified custom scene policy.</p>
+     * <p>Modifies the configuration of the specified scenario-specific policy.</p>
      * 
      * @param request UpdateCustomScenePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22906,7 +24006,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a specified custom scene policy.</p>
+     * <p>Modifies the configuration of the specified scenario-specific policy.</p>
      * 
      * @param request UpdateCustomScenePolicyRequest
      * @return UpdateCustomScenePolicyResponse
@@ -22919,11 +24019,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.</li>
-     * <li>Call <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
-     * <li>Specification changes are not allowed within 31 days of purchase.</li>
-     * <li>You can change specifications once per calendar month (from the 1st to the 31st of each month).</li>
-     * <li>After a successful specification change, billing starts immediately on the same day based on the new instance specifications.</li>
+     * <li>Use <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.</li>
+     * <li>Use <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
+     * <li>You cannot modify the specifications within 31 days of the initial purchase.</li>
+     * <li>You can modify the specifications once per calendar month (from the 1st to the 31st).</li>
+     * <li>After the specifications are modified, billing is based on the new instance specifications starting from the same day.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22972,11 +24072,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.</li>
-     * <li>Call <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
-     * <li>Specification changes are not allowed within 31 days of purchase.</li>
-     * <li>You can change specifications once per calendar month (from the 1st to the 31st of each month).</li>
-     * <li>After a successful specification change, billing starts immediately on the same day based on the new instance specifications.</li>
+     * <li>Use <code>PurchaseDDoSInstance</code> to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.</li>
+     * <li>Use <code>ListDDoSInstances</code> to query the list of DDoS instances.</li>
+     * <li>You cannot modify the specifications within 31 days of the initial purchase.</li>
+     * <li>You can modify the specifications once per calendar month (from the 1st to the 31st).</li>
+     * <li>After the specifications are modified, billing is based on the new instance specifications starting from the same day.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -23222,7 +24322,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the deployment version of an environment.</p>
+     * <p>Updates the deployment version of an environment.</p>
      * 
      * @param request UpdateEnvironmentVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23262,7 +24362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the deployment version of an environment.</p>
+     * <p>Updates the deployment version of an environment.</p>
      * 
      * @param request UpdateEnvironmentVersionRequest
      * @return UpdateEnvironmentVersionResponse
@@ -23270,6 +24370,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateEnvironmentVersionResponse updateEnvironmentVersion(UpdateEnvironmentVersionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateEnvironmentVersionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the error code redirect configuration.</p>
+     * 
+     * @param tmpReq UpdateErrorPagesRedirectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateErrorPagesRedirectRuleResponse
+     */
+    public UpdateErrorPagesRedirectRuleResponse updateErrorPagesRedirectRuleWithOptions(UpdateErrorPagesRedirectRuleRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateErrorPagesRedirectRuleShrinkRequest request = new UpdateErrorPagesRedirectRuleShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.errorPagesRedirect)) {
+            request.errorPagesRedirectShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.errorPagesRedirect, "ErrorPagesRedirect", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configId)) {
+            query.put("ConfigId", request.configId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.errorPagesRedirectShrink)) {
+            query.put("ErrorPagesRedirect", request.errorPagesRedirectShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rule)) {
+            query.put("Rule", request.rule);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleEnable)) {
+            query.put("RuleEnable", request.ruleEnable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
+            query.put("RuleName", request.ruleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sequence)) {
+            query.put("Sequence", request.sequence);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateErrorPagesRedirectRule"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateErrorPagesRedirectRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the error code redirect configuration.</p>
+     * 
+     * @param request UpdateErrorPagesRedirectRuleRequest
+     * @return UpdateErrorPagesRedirectRuleResponse
+     */
+    public UpdateErrorPagesRedirectRuleResponse updateErrorPagesRedirectRule(UpdateErrorPagesRedirectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateErrorPagesRedirectRuleWithOptions(request, runtime);
     }
 
     /**
@@ -23570,7 +24744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Update the HTTPS Application Configuration.</p>
+     * <p>Modifies the HTTPS application configuration.</p>
      * 
      * @param request UpdateHttpsApplicationConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23674,7 +24848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Update the HTTPS Application Configuration.</p>
+     * <p>Modifies the HTTPS application configuration.</p>
      * 
      * @param request UpdateHttpsApplicationConfigurationRequest
      * @return UpdateHttpsApplicationConfigurationResponse
@@ -23980,10 +25154,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation modifies multiple configurations for a load balancer, including its name, acceleration status, session persistence policy, and advanced traffic routing settings.&gt;Notice: Changes to certain parameters might affect the stability of existing services. Proceed with caution.</p>
+     * <p>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>To modify an existing load balancer, you must specify its load balancer ID.</p>
+     * <p>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</p>
      * 
      * @param tmpReq UpdateLoadBalancerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24093,10 +25269,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation modifies multiple configurations for a load balancer, including its name, acceleration status, session persistence policy, and advanced traffic routing settings.&gt;Notice: Changes to certain parameters might affect the stability of existing services. Proceed with caution.</p>
+     * <p>This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.&gt;Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+     * If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+     * Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>To modify an existing load balancer, you must specify its load balancer ID.</p>
+     * <p>Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.</p>
      * 
      * @param request UpdateLoadBalancerRequest
      * @return UpdateLoadBalancerResponse
@@ -24108,7 +25286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the site hosting transformation configuration.</p>
+     * <p>Modifies the site hosting transformation configuration.</p>
      * 
      * @param request UpdateManagedTransformRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24156,7 +25334,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the site hosting transformation configuration.</p>
+     * <p>Modifies the site hosting transformation configuration.</p>
      * 
      * @param request UpdateManagedTransformRequest
      * @return UpdateManagedTransformResponse
@@ -24251,8 +25429,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the enabled status and the list of origin servers for an origin address pool.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a single origin address pool specified by the origin address pool ID.</p>
+     * <p>Modifies a single origin address pool by specifying the origin address pool ID.</p>
      * 
      * @param tmpReq UpdateOriginPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24301,8 +25482,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the enabled status and the list of origin servers for an origin address pool.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a single origin address pool specified by the origin address pool ID.</p>
+     * <p>Modifies a single origin address pool by specifying the origin address pool ID.</p>
      * 
      * @param request UpdateOriginPoolRequest
      * @return UpdateOriginPoolResponse
@@ -24314,7 +25498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the origin protection feature to enable or disable origin fetch convergence.</p>
+     * <p>Modifies the origin protection feature to enable or disable back-to-origin convergence.</p>
      * 
      * @param request UpdateOriginProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24354,7 +25538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the origin protection feature to enable or disable origin fetch convergence.</p>
+     * <p>Modifies the origin protection feature to enable or disable back-to-origin convergence.</p>
      * 
      * @param request UpdateOriginProtectionRequest
      * @return UpdateOriginProtectionResponse
@@ -24720,18 +25904,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to update a DNS record, including but not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI record types. You can modify the record content by specifying the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin authentication information to ensure secure access.</p>
-     * <h3>Before you begin</h3>
+     * <p>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</p>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>The record value (Value) must match the record type. For example, a CNAME record must correspond to a target domain name.</li>
-     * <li>Certain record types, such as MX and SRV, require a priority (Priority) value.</li>
-     * <li>CAA records require specific fields such as Flag and Tag.</li>
-     * <li>When updating security records such as CERT and SSHFP, accurately set the Type, Algorithm, and other fields.</li>
-     * <li>When using OSS or S3 as the origin server, configure the authentication details in AuthConf based on the permission settings.</li>
+     * <li>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</li>
+     * <li>You must specify the priority for certain record types, such as MX and SRV.</li>
+     * <li>You must provide specific fields such as Flag and Tag for CAA records.</li>
+     * <li>When updating security records such as CERT and SSHFP, you must accurately set fields such as Type and Algorithm.</li>
+     * <li>When using OSS or S3 as the origin server, configure the authentication details in AuthConf based on the permissions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates a DNS record. Various record types and origin authentication configurations are supported.</p>
+     * <p>Updates a DNS record, supporting multiple record types and origin authentication configurations.</p>
      * 
      * @param tmpReq UpdateRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24817,18 +26001,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation allows you to update a DNS record, including but not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI record types. You can modify the record content by specifying the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin authentication information to ensure secure access.</p>
-     * <h3>Before you begin</h3>
+     * <p>This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.</p>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>The record value (Value) must match the record type. For example, a CNAME record must correspond to a target domain name.</li>
-     * <li>Certain record types, such as MX and SRV, require a priority (Priority) value.</li>
-     * <li>CAA records require specific fields such as Flag and Tag.</li>
-     * <li>When updating security records such as CERT and SSHFP, accurately set the Type, Algorithm, and other fields.</li>
-     * <li>When using OSS or S3 as the origin server, configure the authentication details in AuthConf based on the permission settings.</li>
+     * <li>The record value must match the record type. For example, a CNAME record must correspond to the target domain name.</li>
+     * <li>You must specify the priority for certain record types, such as MX and SRV.</li>
+     * <li>You must provide specific fields such as Flag and Tag for CAA records.</li>
+     * <li>When updating security records such as CERT and SSHFP, you must accurately set fields such as Type and Algorithm.</li>
+     * <li>When using OSS or S3 as the origin server, configure the authentication details in AuthConf based on the permissions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates a DNS record. Various record types and origin authentication configurations are supported.</p>
+     * <p>Updates a DNS record, supporting multiple record types and origin authentication configurations.</p>
      * 
      * @param request UpdateRecordRequest
      * @return UpdateRecordResponse
@@ -25292,7 +26476,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the search engine crawler allowlisting configuration for a site.</p>
+     * <p>Modifies the configuration for allowing search engine crawlers on a site.</p>
      * 
      * @param request UpdateSeoBypassRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25328,7 +26512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the search engine crawler allowlisting configuration for a site.</p>
+     * <p>Modifies the configuration for allowing search engine crawlers on a site.</p>
      * 
      * @param request UpdateSeoBypassRequest
      * @return UpdateSeoBypassResponse
@@ -25402,7 +26586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the acceleration region of a site. Updates the acceleration configuration of a site to adapt to changes in traffic distribution or improve the access experience for users in specific regions.</p>
+     * <p>Modifies the acceleration region for a single site. Updates the acceleration configuration of the site to adapt to changes in traffic distribution or improve the access experience for users in specific regions.</p>
      * 
      * @param request UpdateSiteCoverageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25438,7 +26622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the acceleration region of a site. Updates the acceleration configuration of a site to adapt to changes in traffic distribution or improve the access experience for users in specific regions.</p>
+     * <p>Modifies the acceleration region for a single site. Updates the acceleration configuration of the site to adapt to changes in traffic distribution or improve the access experience for users in specific regions.</p>
      * 
      * @param request UpdateSiteCoverageRequest
      * @return UpdateSiteCoverageResponse
@@ -25584,7 +26768,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the status of a real-time log delivery task.</p>
+     * <p>Modifies the delivery status of a real-time log task.</p>
      * 
      * @param request UpdateSiteDeliveryTaskStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25612,7 +26796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the status of a real-time log delivery task.</p>
+     * <p>Modifies the delivery status of a real-time log task.</p>
      * 
      * @param request UpdateSiteDeliveryTaskStatusRequest
      * @return UpdateSiteDeliveryTaskStatusResponse
@@ -25624,7 +26808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the plan instance associated with a site.</p>
+     * <p>Changes the plan instance for a site.</p>
      * 
      * @param request UpdateSiteInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25664,7 +26848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the plan instance associated with a site.</p>
+     * <p>Changes the plan instance for a site.</p>
      * 
      * @param request UpdateSiteInstanceRequest
      * @return UpdateSiteInstanceResponse
@@ -25676,7 +26860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the exclusive site name configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.</p>
+     * <p>Modifies the exclusive configuration of a site name. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.</p>
      * 
      * @param request UpdateSiteNameExclusiveRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25712,7 +26896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the exclusive site name configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.</p>
+     * <p>Modifies the exclusive configuration of a site name. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.</p>
      * 
      * @param request UpdateSiteNameExclusiveRequest
      * @return UpdateSiteNameExclusiveResponse
@@ -25778,10 +26962,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The site plan must be Enterprise Edition or higher to use the custom NS feature.</p>
+     * <p>The custom name server feature is available only for sites on the Enterprise plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the custom nameserver (NS) names for a single site.</p>
+     * <p>Modifies the custom name server names for a single site.</p>
      * 
      * @param request UpdateSiteVanityNSRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25817,10 +27001,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The site plan must be Enterprise Edition or higher to use the custom NS feature.</p>
+     * <p>The custom name server feature is available only for sites on the Enterprise plan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the custom nameserver (NS) names for a single site.</p>
+     * <p>Modifies the custom name server names for a single site.</p>
      * 
      * @param request UpdateSiteVanityNSRequest
      * @return UpdateSiteVanityNSResponse
@@ -25832,7 +27016,81 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the multi-level cache configuration of a site.</p>
+     * <p>Updates the slider CAPTCHA page.</p>
+     * 
+     * @param tmpReq UpdateSliderCaptchaPageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSliderCaptchaPageResponse
+     */
+    public UpdateSliderCaptchaPageResponse updateSliderCaptchaPageWithOptions(UpdateSliderCaptchaPageRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateSliderCaptchaPageShrinkRequest request = new UpdateSliderCaptchaPageShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.configs)) {
+            request.configsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.configs, "Configs", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.siteIds)) {
+            request.siteIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.siteIds, "SiteIds", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configsShrink)) {
+            body.put("Configs", request.configsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customContent)) {
+            body.put("CustomContent", request.customContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.forceLanguage)) {
+            body.put("ForceLanguage", request.forceLanguage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            body.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteIdsShrink)) {
+            body.put("SiteIds", request.siteIdsShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSliderCaptchaPage"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSliderCaptchaPageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the slider CAPTCHA page.</p>
+     * 
+     * @param request UpdateSliderCaptchaPageRequest
+     * @return UpdateSliderCaptchaPageResponse
+     */
+    public UpdateSliderCaptchaPageResponse updateSliderCaptchaPage(UpdateSliderCaptchaPageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateSliderCaptchaPageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the multi-tier cache configuration for a site.</p>
      * 
      * @param request UpdateTieredCacheRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25868,7 +27126,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the multi-level cache configuration of a site.</p>
+     * <p>Modifies the multi-tier cache configuration for a site.</p>
      * 
      * @param request UpdateTieredCacheRequest
      * @return UpdateTieredCacheResponse
@@ -25880,11 +27138,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If ListTransportLayerApplications returns an empty Layer 4 acceleration application list, use CreateTransportLayerApplication to create a Layer 4 acceleration application, and then use this API to modify the configurations of the Layer 4 acceleration application.
-     * When creating a Layer 4 acceleration application, the selected site must be an activated site. After creating a site, call the VerifySite API to verify it. A site that passes verification is automatically activated, indicated by the response parameter Passed=true.</p>
+     * <p>If ListTransportLayerApplications returns an empty list of Layer 4 accelerated applications, you must use CreateTransportLayerApplication to create a Layer 4 accelerated application, and then use this API operation to modify multiple configurations of the application.
+     * When you create a Layer 4 accelerated application, the selected site must be activated. After you create a site, call the VerifySite API operation to verify the site. A site that passes the verification is automatically activated, which means the response parameter Passed is set to true.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the forwarding rule configurations of a Layer 4 application under a specified site.</p>
+     * <p>Modifies the configurations such as forwarding rules for a Layer 4 application under a specified site.</p>
      * 
      * @param tmpReq UpdateTransportLayerApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25950,11 +27208,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If ListTransportLayerApplications returns an empty Layer 4 acceleration application list, use CreateTransportLayerApplication to create a Layer 4 acceleration application, and then use this API to modify the configurations of the Layer 4 acceleration application.
-     * When creating a Layer 4 acceleration application, the selected site must be an activated site. After creating a site, call the VerifySite API to verify it. A site that passes verification is automatically activated, indicated by the response parameter Passed=true.</p>
+     * <p>If ListTransportLayerApplications returns an empty list of Layer 4 accelerated applications, you must use CreateTransportLayerApplication to create a Layer 4 accelerated application, and then use this API operation to modify multiple configurations of the application.
+     * When you create a Layer 4 accelerated application, the selected site must be activated. After you create a site, call the VerifySite API operation to verify the site. A site that passes the verification is automatically activated, which means the response parameter Passed is set to true.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the forwarding rule configurations of a Layer 4 application under a specified site.</p>
+     * <p>Modifies the configurations such as forwarding rules for a Layer 4 application under a specified site.</p>
      * 
      * @param request UpdateTransportLayerApplicationRequest
      * @return UpdateTransportLayerApplicationResponse
@@ -25962,6 +27220,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateTransportLayerApplicationResponse updateTransportLayerApplication(UpdateTransportLayerApplicationRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateTransportLayerApplicationWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</p>
+     * 
+     * @param request UpdateTunnelRouteRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateTunnelRouteResponse
+     */
+    public UpdateTunnelRouteResponse updateTunnelRouteWithOptions(UpdateTunnelRouteRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelRouteId)) {
+            query.put("TunnelRouteId", request.tunnelRouteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateTunnelRoute"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateTunnelRouteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.</p>
+     * 
+     * @param request UpdateTunnelRouteRequest
+     * @return UpdateTunnelRouteResponse
+     */
+    public UpdateTunnelRouteResponse updateTunnelRoute(UpdateTunnelRouteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateTunnelRouteWithOptions(request, runtime);
     }
 
     /**
@@ -26018,10 +27330,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, you must have successfully created a task with the target TaskName by using CreateUserDeliveryTask. Only then can you use this operation to update the delivery task configuration.</p>
+     * <p>Before calling this operation, you must create a task with the specified TaskName by calling CreateUserDeliveryTask. You can then use this operation to update the delivery task configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the delivery task configuration of a user, allowing you to set the task name, select fields, specify the real-time log type, and adjust the discard rate.</p>
+     * <p>Modifies the task delivery configuration for a user, allowing you to set the task name, select fields, specify the real-time log type, and adjust the discard rate.</p>
      * 
      * @param request UpdateUserDeliveryTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26073,10 +27385,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, you must have successfully created a task with the target TaskName by using CreateUserDeliveryTask. Only then can you use this operation to update the delivery task configuration.</p>
+     * <p>Before calling this operation, you must create a task with the specified TaskName by calling CreateUserDeliveryTask. You can then use this operation to update the delivery task configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the delivery task configuration of a user, allowing you to set the task name, select fields, specify the real-time log type, and adjust the discard rate.</p>
+     * <p>Modifies the task delivery configuration for a user, allowing you to set the task name, select fields, specify the real-time log type, and adjust the discard rate.</p>
      * 
      * @param request UpdateUserDeliveryTaskRequest
      * @return UpdateUserDeliveryTaskResponse
@@ -26088,11 +27400,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a></h2>
-     * <p>Use this operation to enable or disable a delivery task by using TaskName and Method. The response includes the most recent status and operation result details of the task.</p>
+     * <p>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</p>
+     * <blockquote>
+     * <p>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Changes the status of a delivery task in your Alibaba Cloud account.</p>
+     * <p>Enables or disables a user task delivery.</p>
      * 
      * @param request UpdateUserDeliveryTaskStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26120,11 +27434,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a></h2>
-     * <p>Use this operation to enable or disable a delivery task by using TaskName and Method. The response includes the most recent status and operation result details of the task.</p>
+     * <p>This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.</p>
+     * <blockquote>
+     * <p>TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Changes the status of a delivery task in your Alibaba Cloud account.</p>
+     * <p>Enables or disables a user task delivery.</p>
      * 
      * @param request UpdateUserDeliveryTaskStatusRequest
      * @return UpdateUserDeliveryTaskStatusResponse
@@ -26138,13 +27454,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation updates an existing WAF ruleset. You can modify the position, name, description, status, and expression of the ruleset.</li>
-     * <li>Include only the parameters that you want to modify. Omit parameters that you do not want to change.</li>
-     * <li>Note: Before you call this operation, ensure that the <code>InstanceId</code> and <code>Id</code> values are correct. Otherwise, the request may fail.</li>
+     * <li>This operation allows you to update an existing WAF rule set. You can modify the position, name, description, status, and expression of the rule set.</li>
+     * <li>Specify only the parameters that you want to modify. You do not need to pass the key of a parameter that remains unchanged.</li>
+     * <li>Note: Make sure that you have obtained the correct <code>InstanceId</code> and <code>Id</code> values before you call this operation. Otherwise, the request may fail.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the WAF ruleset configuration for a specified instance, including its position, name, and other properties.</p>
+     * <p>Modifies the configuration of a WAF rule set for a specified instance, including the position and name.</p>
      * 
      * @param tmpReq UpdateUserWafRulesetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26222,13 +27538,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation updates an existing WAF ruleset. You can modify the position, name, description, status, and expression of the ruleset.</li>
-     * <li>Include only the parameters that you want to modify. Omit parameters that you do not want to change.</li>
-     * <li>Note: Before you call this operation, ensure that the <code>InstanceId</code> and <code>Id</code> values are correct. Otherwise, the request may fail.</li>
+     * <li>This operation allows you to update an existing WAF rule set. You can modify the position, name, description, status, and expression of the rule set.</li>
+     * <li>Specify only the parameters that you want to modify. You do not need to pass the key of a parameter that remains unchanged.</li>
+     * <li>Note: Make sure that you have obtained the correct <code>InstanceId</code> and <code>Id</code> values before you call this operation. Otherwise, the request may fail.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the WAF ruleset configuration for a specified instance, including its position, name, and other properties.</p>
+     * <p>Modifies the configuration of a WAF rule set for a specified instance, including the position and name.</p>
      * 
      * @param request UpdateUserWafRulesetRequest
      * @return UpdateUserWafRulesetResponse
@@ -26379,6 +27695,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</p>
+     * 
+     * @param request UpdateVpcTunnelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateVpcTunnelResponse
+     */
+    public UpdateVpcTunnelResponse updateVpcTunnelWithOptions(UpdateVpcTunnelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcTunnelId)) {
+            query.put("VpcTunnelId", request.vpcTunnelId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateVpcTunnel"),
+            new TeaPair("version", "2024-09-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateVpcTunnelResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.</p>
+     * 
+     * @param request UpdateVpcTunnelRequest
+     * @return UpdateVpcTunnelResponse
+     */
+    public UpdateVpcTunnelResponse updateVpcTunnel(UpdateVpcTunnelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateVpcTunnelWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Updates a web application firewall (WAF) rule. Use this operation to modify the rule\&quot;s configuration and status.</p>
      * 
@@ -26452,7 +27822,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a WAF ruleset based on its ID.</p>
+     * <p>Updates a WAF rule set based on the ID of the rule set.</p>
      * 
      * @param request UpdateWafRulesetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26498,7 +27868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a WAF ruleset based on its ID.</p>
+     * <p>Updates a WAF rule set based on the ID of the rule set.</p>
      * 
      * @param request UpdateWafRulesetRequest
      * @return UpdateWafRulesetResponse
@@ -26628,7 +27998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration of a waiting room event.</p>
+     * <p>Updates the configurations of a waiting room event.</p>
      * 
      * @param request UpdateWaitingRoomEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26736,7 +28106,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration of a waiting room event.</p>
+     * <p>Updates the configurations of a waiting room event.</p>
      * 
      * @param request UpdateWaitingRoomEventRequest
      * @return UpdateWaitingRoomEventResponse
@@ -26748,7 +28118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the rule settings of a specific waiting room for a site, including the rule name, enabled status, and rule content.</p>
+     * <p>You can call this operation to update the rule settings of a specific waiting room on a site, including the rule name, status, and rule content.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the waiting room bypass rule configuration for a specified site.</p>
@@ -26799,7 +28169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the rule settings of a specific waiting room for a site, including the rule name, enabled status, and rule content.</p>
+     * <p>You can call this operation to update the rule settings of a specific waiting room on a site, including the rule name, status, and rule content.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the waiting room bypass rule configuration for a specified site.</p>
@@ -26813,6 +28183,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Upgrades the deployment version of an environment.
+     * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</p>
+     * 
      * <b>summary</b> : 
      * <p>Upgrades the deployment version of an environment.</p>
      * 
@@ -26849,6 +28223,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Upgrades the deployment version of an environment.
+     * Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.</p>
+     * 
      * <b>summary</b> : 
      * <p>Upgrades the deployment version of an environment.</p>
      * 
@@ -26923,7 +28301,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Uploads a refresh or prefetch file to improve access speed.</p>
+     * <p>Uploads a file for refresh or prefetching to improve access speed.</p>
      * 
      * @param request UploadFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26974,7 +28352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Uploads a refresh or prefetch file to improve access speed.</p>
+     * <p>Uploads a file for refresh or prefetching to improve access speed.</p>
      * 
      * @param request UploadFileRequest
      * @return UploadFileResponse
@@ -27056,7 +28434,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -27064,7 +28442,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             uploadFileReq.url = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -27344,5 +28722,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public VerifySiteResponse verifySite(VerifySiteRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.verifySiteWithOptions(request, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

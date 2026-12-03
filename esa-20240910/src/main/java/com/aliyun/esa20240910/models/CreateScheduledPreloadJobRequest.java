@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateScheduledPreloadJobRequest extends TeaModel {
     /**
-     * <p>The method for uploading prefetch files. Text box and OSS upload methods are supported.</p>
+     * <p>The upload method for the prefetch file. Text box and OSS uploads are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,8 +25,7 @@ public class CreateScheduledPreloadJobRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The OSS file address for the scheduled prefetch. Enter the address of the OSS file.
-     * Note: The OSS file contains the URLs that you want to prefetch.</p>
+     * <p>The OSS file for the scheduled prefetch task. Enter the URL of the OSS file. Note: The OSS file must contain the URLs that you want to prefetch.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxobject.oss-cn-reginon.aliyuncs.com/9d91_xxxxxxxxxxx_158bb6e0f97c477791209bb46bd599f7">https://xxxobject.oss-cn-reginon.aliyuncs.com/9d91_xxxxxxxxxxx_158bb6e0f97c477791209bb46bd599f7</a></p>
@@ -35,7 +34,7 @@ public class CreateScheduledPreloadJobRequest extends TeaModel {
     public String ossUrl;
 
     /**
-     * <p>The site ID, which can be obtained by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
+     * <p>The site ID. You can obtain the site ID by calling the <a href="https://help.aliyun.com/document_detail/2850189.html">ListSites</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +44,7 @@ public class CreateScheduledPreloadJobRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The list of URLs to prefetch. This parameter is used when you upload prefetch files through the text box method.</p>
+     * <p>The list of URLs to be prefetched. This parameter is used when you upload the prefetch file by using a text box.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://testurl.com/a.txt">http://testurl.com/a.txt</a>

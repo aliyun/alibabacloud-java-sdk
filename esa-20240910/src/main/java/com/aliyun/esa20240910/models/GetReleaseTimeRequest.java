@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetReleaseTimeRequest extends TeaModel {
     /**
-     * <p>The ID of the security instance. This must be a DDoS security instance ID (in the format esa-ddos-), which you can obtain by calling the ListDDoSInstances operation. Site instance IDs (in the format esa-site-) are not supported.</p>
+     * <p>The security instance ID. It must be a DDoS security instance ID in the format of esa-ddos- and can be obtained by calling the ListDDoSInstances operation. Site instance IDs in the format of esa-site- are not supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

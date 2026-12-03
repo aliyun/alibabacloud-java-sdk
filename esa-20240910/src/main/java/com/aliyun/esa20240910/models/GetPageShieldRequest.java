@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPageShieldRequest extends TeaModel {
     /**
-     * <p>The site ID. You can obtain the ID by calling <a href="~~ListSites~~">ListSites</a>.</p>
+     * <p>The ID of the site. You can call the <a href="~~ListSites~~">ListSites</a> operation to obtain the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetPageShieldRequest extends TeaModel {
     public Long siteId;
 
     /**
-     * <p>The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.</p>
+     * <p>The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

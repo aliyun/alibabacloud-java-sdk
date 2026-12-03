@@ -104,9 +104,9 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         /**
          * <p>The current remaining capacity of the instance.</p>
          * <ul>
-         * <li><p>Unit for traffic plans: Byte.</p>
+         * <li><p>Unit for data transfer plans: bytes.</p>
          * </li>
-         * <li><p>Unit for request plans: count.</p>
+         * <li><p>Unit for request plans: requests.</p>
          * </li>
          * </ul>
          * 
@@ -117,7 +117,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String currCapacity;
 
         /**
-         * <p>The base unit of the current remaining capacity of the instance.</p>
+         * <p>The unit of the current remaining capacity of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Byte</p>
@@ -126,7 +126,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String currCapacityBaseUnit;
 
         /**
-         * <p>The display unit of the current remaining capacity of the instance.</p>
+         * <p>The unit of the current displayed remaining capacity of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>GB</p>
@@ -135,7 +135,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String currCapacityShowUnit;
 
         /**
-         * <p>The display value of the current remaining capacity of the instance.</p>
+         * <p>The current displayed remaining capacity of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>49.975789</p>
@@ -153,7 +153,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The expiration time in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
+         * <p>The expiration time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-02T15:59:59Z</p>
@@ -164,9 +164,9 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         /**
          * <p>The total capacity of the resource plan.</p>
          * <ul>
-         * <li><p>Unit for traffic plans: Byte.</p>
+         * <li><p>Unit for data transfer plans: bytes.</p>
          * </li>
-         * <li><p>Unit for request plans: count.</p>
+         * <li><p>Unit for request plans: requests.</p>
          * </li>
          * </ul>
          * 
@@ -177,7 +177,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String initCapacity;
 
         /**
-         * <p>The base unit of the total capacity of the resource plan.</p>
+         * <p>The unit of the total capacity of the resource plan.</p>
          * 
          * <strong>example:</strong>
          * <p>Byte</p>
@@ -186,7 +186,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String initCapacityBaseUnit;
 
         /**
-         * <p>The display unit of the total capacity of the resource plan.</p>
+         * <p>The unit of the displayed total capacity of the resource plan.</p>
          * 
          * <strong>example:</strong>
          * <p>GB</p>
@@ -195,7 +195,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String initCapacityShowUnit;
 
         /**
-         * <p>The display value of the total capacity of the resource plan.</p>
+         * <p>The displayed total capacity of the resource plan.</p>
          * 
          * <strong>example:</strong>
          * <p>100.000000</p>
@@ -240,7 +240,7 @@ public class DescribeUserResourcePackageResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>FPT_dcdnpaybag_deadlineAcc_****</p>
