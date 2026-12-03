@@ -14797,6 +14797,94 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>InvokeDesktopService2</p>
+     * 
+     * @param request InvokeDesktopServiceRequest
+     * @param headers InvokeDesktopServiceHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return InvokeDesktopServiceResponse
+     */
+    public InvokeDesktopServiceResponse invokeDesktopServiceWithOptions(String serviceCode, InvokeDesktopServiceRequest request, InvokeDesktopServiceHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accountId)) {
+            query.put("accountId", request.accountId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contentType)) {
+            query.put("contentType", request.contentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.headerJson)) {
+            query.put("headerJson", request.headerJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.host)) {
+            query.put("host", request.host);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.method)) {
+            query.put("method", request.method);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paramJson)) {
+            query.put("paramJson", request.paramJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.path)) {
+            query.put("path", request.path);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sandboxId)) {
+            query.put("sandboxId", request.sandboxId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.agentIdentityToken)) {
+            realHeaders.put("Agent-Identity-Token", com.aliyun.teautil.Common.toJSONString(headers.agentIdentityToken));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.agentProofToken)) {
+            realHeaders.put("Agent-Proof-Token", com.aliyun.teautil.Common.toJSONString(headers.agentProofToken));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "InvokeDesktopService"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/ai/v1/desktop/service/" + com.aliyun.openapiutil.Client.getEncodeParam(serviceCode) + "/invoke"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new InvokeDesktopServiceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>InvokeDesktopService2</p>
+     * 
+     * @param request InvokeDesktopServiceRequest
+     * @return InvokeDesktopServiceResponse
+     */
+    public InvokeDesktopServiceResponse invokeDesktopService(String serviceCode, InvokeDesktopServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        InvokeDesktopServiceHeaders headers = new InvokeDesktopServiceHeaders();
+        return this.invokeDesktopServiceWithOptions(serviceCode, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>调用页面操作</p>
      * 
      * @param request InvokePageRequest
@@ -14908,6 +14996,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(headers.accountContextShrink)) {
             realHeaders.put("AccountContext", com.aliyun.teautil.Common.toJSONString(headers.accountContextShrink));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.agentIdentityToken)) {
+            realHeaders.put("Agent-Identity-Token", com.aliyun.teautil.Common.toJSONString(headers.agentIdentityToken));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.agentProofToken)) {
+            realHeaders.put("Agent-Proof-Token", com.aliyun.teautil.Common.toJSONString(headers.agentProofToken));
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(

@@ -10,6 +10,12 @@ public class InvokeSkillShrinkHeaders extends TeaModel {
     @NameInMap("AccountContext")
     public String accountContextShrink;
 
+    @NameInMap("Agent-Identity-Token")
+    public String agentIdentityToken;
+
+    @NameInMap("Agent-Proof-Token")
+    public String agentProofToken;
+
     public static InvokeSkillShrinkHeaders build(java.util.Map<String, ?> map) throws Exception {
         InvokeSkillShrinkHeaders self = new InvokeSkillShrinkHeaders();
         return TeaModel.build(map, self);
@@ -29,6 +35,22 @@ public class InvokeSkillShrinkHeaders extends TeaModel {
     }
     public String getAccountContextShrink() {
         return this.accountContextShrink;
+    }
+
+    public InvokeSkillShrinkHeaders setAgentIdentityToken(String agentIdentityToken) {
+        this.agentIdentityToken = agentIdentityToken;
+        return this;
+    }
+    public String getAgentIdentityToken() {
+        return this.agentIdentityToken;
+    }
+
+    public InvokeSkillShrinkHeaders setAgentProofToken(String agentProofToken) {
+        this.agentProofToken = agentProofToken;
+        return this;
+    }
+    public String getAgentProofToken() {
+        return this.agentProofToken;
     }
 
 }
