@@ -11,18 +11,18 @@ public class DisassociateSourceServersRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The IDs of migration sources that you want to disassociate from the workgroup. You can specify up to 50 migration sources.</p>
+     * <p>The IDs of the migration sources to be dissociated from the workgroup. You can specify up to 50 IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SourceId")
     public java.util.List<String> sourceId;
 
     /**
-     * <p>The ID of the workgroup.</p>
+     * <p>The workgroup ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>w-***</p>
+     * <p>w-bp10geepnj916e3d****</p>
      */
     @NameInMap("WorkgroupId")
     public String workgroupId;

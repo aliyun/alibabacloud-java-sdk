@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeReplicationJobsResponseBody extends TeaModel {
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number of the migration task list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -22,9 +22,6 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
-    /**
-     * <p>The details of migration jobs.</p>
-     */
     @NameInMap("ReplicationJobs")
     public DescribeReplicationJobsResponseBodyReplicationJobs replicationJobs;
 
@@ -38,7 +35,7 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of migration jobs returned.</p>
+     * <p>The total number of migration jobs.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -92,30 +89,12 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskPartsPart extends TeaModel {
-        /**
-         * <p>Indicates whether block replication is enabled for the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("Block")
         public Boolean block;
 
-        /**
-         * <p>The device ID of the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0_1</p>
-         */
         @NameInMap("Device")
         public String device;
 
-        /**
-         * <p>The size of the data disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -170,27 +149,12 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDisk extends TeaModel {
-        /**
-         * <p>The index number of the data disk.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
-         */
         @NameInMap("Index")
         public Integer index;
 
-        /**
-         * <p>The data disk partitions.</p>
-         */
         @NameInMap("Parts")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskParts parts;
 
-        /**
-         * <p>The size of the data disk. Unit: GiB.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>40</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -245,34 +209,12 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataPartsPart extends TeaModel {
-        /**
-         * <p>Whether block replication is enabled for the data disk partition. Valid values:</p>
-         * <ul>
-         * <li>true: Block replication is enabled for the data disk partition.</li>
-         * <li>false: Block replication is disabled for the data disk partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("Block")
         public Boolean block;
 
-        /**
-         * <p>The path of the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/home/data</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the data disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -327,43 +269,15 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataData extends TeaModel {
-        /**
-         * <p>The ID of the data disk.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d-2zeh4twm100qskw7z41z</p>
-         */
         @NameInMap("DiskId")
         public String diskId;
 
-        /**
-         * <p>Specifies whether to use LVM. Valid values:</p>
-         * <ul>
-         * <li>true: Use LVM.</li>
-         * <li>false: Not use LVM.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("LVM")
         public Boolean LVM;
 
-        /**
-         * <p>The information about the data disk partition.</p>
-         */
         @NameInMap("Parts")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts parts;
 
-        /**
-         * <p>The size of a data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.</p>
-         * <blockquote>
-         * <p> The size of a destination data disk must be larger than the size of data in the corresponding source data disk. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>22548578304</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -426,34 +340,12 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemPartsPart extends TeaModel {
-        /**
-         * <p>Specifies whether block replication is enabled for the system disk partition. Valid values:</p>
-         * <ul>
-         * <li>true: Block replication is enabled for the system disk partition.</li>
-         * <li>false: Block replication is disabled for the system disk partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("Block")
         public Boolean block;
 
-        /**
-         * <p>The path of the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/boot</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the system disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -508,43 +400,15 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem extends TeaModel {
-        /**
-         * <p>The ID of the system disk.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d-2zeh4twm100qskw7z41z</p>
-         */
         @NameInMap("DiskId")
         public String diskId;
 
-        /**
-         * <p>Specifies whether to use LVM. Valid values:</p>
-         * <ul>
-         * <li>true: Use LVM.</li>
-         * <li>false: Not use LVM.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("LVM")
         public Boolean LVM;
 
-        /**
-         * <p>The information about the system disk partition.</p>
-         */
         @NameInMap("Parts")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts parts;
 
-        /**
-         * <p>The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.</p>
-         * <blockquote>
-         * <p> The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -588,15 +452,9 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks extends TeaModel {
-        /**
-         * <p>The information about the data disk.</p>
-         */
         @NameInMap("Data")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData data;
 
-        /**
-         * <p>The information about the system disk.</p>
-         */
         @NameInMap("System")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem system;
 
@@ -623,50 +481,103 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
 
     }
 
-    public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun extends TeaModel {
+    public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance extends TeaModel {
         /**
-         * <p>The time when the migration job ended. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-         * <blockquote>
-         * <p> The time displayed in the SMC console is in the format of UTC+8.</p>
-         * </blockquote>
-         * 
          * <strong>example:</strong>
-         * <p>2019-10-04T13:35:00Z</p>
+         * <p>i-xxxxxx14hsjdf</p>
          */
+        @NameInMap("CheckInstanceId")
+        public String checkInstanceId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("CheckStatus")
+        public String checkStatus;
+
+        /**
+         * <strong>example:</strong>
+         * <p>2026-09-01T00:00:01Z</p>
+         */
+        @NameInMap("CheckTime")
+        public String checkTime;
+
+        /**
+         * <strong>example:</strong>
+         * <p>{&quot;error_code&quot;:&quot;InternalError&quot;}</p>
+         */
+        @NameInMap("ErrorInfo")
+        public String errorInfo;
+
+        public static DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance build(java.util.Map<String, ?> map) throws Exception {
+            DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance self = new DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance setCheckInstanceId(String checkInstanceId) {
+            this.checkInstanceId = checkInstanceId;
+            return this;
+        }
+        public String getCheckInstanceId() {
+            return this.checkInstanceId;
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance setCheckStatus(String checkStatus) {
+            this.checkStatus = checkStatus;
+            return this;
+        }
+        public String getCheckStatus() {
+            return this.checkStatus;
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance setCheckTime(String checkTime) {
+            this.checkTime = checkTime;
+            return this;
+        }
+        public String getCheckTime() {
+            return this.checkTime;
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance setErrorInfo(String errorInfo) {
+            this.errorInfo = errorInfo;
+            return this;
+        }
+        public String getErrorInfo() {
+            return this.errorInfo;
+        }
+
+    }
+
+    public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances extends TeaModel {
+        @NameInMap("LaunchCheckInstance")
+        public java.util.List<DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance> launchCheckInstance;
+
+        public static DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances build(java.util.Map<String, ?> map) throws Exception {
+            DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances self = new DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances setLaunchCheckInstance(java.util.List<DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance> launchCheckInstance) {
+            this.launchCheckInstance = launchCheckInstance;
+            return this;
+        }
+        public java.util.List<DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance> getLaunchCheckInstance() {
+            return this.launchCheckInstance;
+        }
+
+    }
+
+    public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun extends TeaModel {
         @NameInMap("EndTime")
         public String endTime;
 
-        /**
-         * <p>The ID of the destination image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>m-o6w3gy99qf89rkga****</p>
-         */
         @NameInMap("ImageId")
         public String imageId;
 
-        /**
-         * <p>The time when the migration job was started. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-         * <blockquote>
-         * <p> The time displayed in the SMC console is in the format of UTC+8.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-10-01T13:35:00Z</p>
-         */
         @NameInMap("StartTime")
         public String startTime;
 
-        /**
-         * <p>The method used to run the migration job. Valid values:</p>
-         * <ul>
-         * <li>Manual: The migration job was manually started.</li>
-         * <li>Schedule: The migration job was started at a scheduled time or at a specific interval.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Schedule</p>
-         */
         @NameInMap("Type")
         public String type;
 
@@ -729,30 +640,12 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskPartsSystemDiskPart extends TeaModel {
-        /**
-         * <p>Indicates whether block replication is enabled for the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("Block")
         public Boolean block;
 
-        /**
-         * <p>The device ID of the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0_1</p>
-         */
         @NameInMap("Device")
         public String device;
 
-        /**
-         * <p>The size of the system disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>254803968</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -807,23 +700,9 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTagsTag extends TeaModel {
-        /**
-         * <p>The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.<a href="http://https://%E3%80%82"></a></p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestKey</p>
-         */
         @NameInMap("Key")
         public String key;
 
-        /**
-         * <p>The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.<a href="http://https://%E3%80%82"></a></p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestValue</p>
-         */
         @NameInMap("Value")
         public String value;
 
@@ -870,423 +749,135 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
     }
 
     public static class DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob extends TeaModel {
-        /**
-         * <p>The business status of the migration job. Valid values:</p>
-         * <ul>
-         * <li>Preparing: The migration is being prepared.</li>
-         * <li>Syncing: Data is being synchronized.</li>
-         * <li>Processing: The migration is in progress.</li>
-         * <li>Cleaning: Intermediate resources are being released.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Preparing</p>
-         */
         @NameInMap("BusinessStatus")
         public String businessStatus;
 
-        /**
-         * <p>The namespace of the destination Docker container image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testNamespace</p>
-         */
         @NameInMap("ContainerNamespace")
         public String containerNamespace;
 
-        /**
-         * <p>The repository that stores the destination Docker container image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testRepository</p>
-         */
         @NameInMap("ContainerRepository")
         public String containerRepository;
 
-        /**
-         * <p>The tag of the destination Docker container image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CentOS:v1</p>
-         */
         @NameInMap("ContainerTag")
         public String containerTag;
 
-        /**
-         * <p>The time when the migration job was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2014-07-24T13:00:52Z</p>
-         */
         @NameInMap("CreationTime")
         public String creationTime;
 
-        /**
-         * <p>The data disks on the destination ECS instance.</p>
-         */
         @NameInMap("DataDisks")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks dataDisks;
 
-        /**
-         * <p>The description of the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>This is my migration task.</p>
-         */
         @NameInMap("Description")
         public String description;
 
-        /**
-         * <p>The information about the disk.</p>
-         */
         @NameInMap("Disks")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks disks;
 
-        /**
-         * <p>The time when the migration job was complete. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-         * <blockquote>
-         * <p> The time displayed in the SMC console is in the format of UTC+8.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-06-04T16:00:52Z</p>
-         */
         @NameInMap("EndTime")
         public String endTime;
 
-        /**
-         * <p>The error code returned if an error occurred in the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>InternalError</p>
-         */
         @NameInMap("ErrorCode")
         public String errorCode;
 
-        /**
-         * <p>The interval at which the incremental migration job runs. Unit: hour. Valid values: 1 to 168.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>15</p>
-         */
         @NameInMap("Frequency")
         public Integer frequency;
 
-        /**
-         * <p>The ID of the destination image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>m-o6w3gy99qf89rkga****</p>
-         */
         @NameInMap("ImageId")
         public String imageId;
 
-        /**
-         * <p>The name of the destination image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testAliCloudImageName</p>
-         */
         @NameInMap("ImageName")
         public String imageName;
 
-        /**
-         * <p>The ID of the destination ECS instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>i-bp1ff25rzvnul6kr****</p>
-         */
         @NameInMap("InstanceId")
         public String instanceId;
 
-        /**
-         * <p>The name of the Resource Access Management (RAM) role that is assigned to the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SMCAdmin</p>
-         */
         @NameInMap("InstanceRamRole")
         public String instanceRamRole;
 
-        /**
-         * <p>The instance type of the intermediate instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ecs.sn1ne.large</p>
-         */
         @NameInMap("InstanceType")
         public String instanceType;
 
-        /**
-         * <p>The ID of the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>j-bp19vlwm0tyigbmj****</p>
-         */
         @NameInMap("JobId")
         public String jobId;
 
-        /**
-         * <p>The type of the migration job. Valid values:</p>
-         * <ul>
-         * <li>0: server migration.</li>
-         * <li>1: operating system migration.</li>
-         * <li>2: cross-zone migration.</li>
-         * <li>3: agentless migration for a VMware VM.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
-         */
         @NameInMap("JobType")
         public Integer jobType;
 
-        /**
-         * <p>The ID of the launch template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>lt-launchtemplateid</p>
-         */
+        @NameInMap("LaunchCheckInstances")
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances launchCheckInstances;
+
         @NameInMap("LaunchTemplateId")
         public String launchTemplateId;
 
-        /**
-         * <p>The versions of the launch template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
-         */
         @NameInMap("LaunchTemplateVersion")
         public String launchTemplateVersion;
 
-        /**
-         * <p>The type of license for the migration job. Valid values:</p>
-         * <ul>
-         * <li>An empty value indicates no license.</li>
-         * <li>A value of BYOL indicates Bring Your Own License (BYOL).</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>BYOL</p>
-         */
         @NameInMap("LicenseType")
         public String licenseType;
 
-        /**
-         * <p>The maximum number of images retained for the incremental migration job. Valid values: 1 to 10.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>8</p>
-         */
         @NameInMap("MaxNumberOfImageToKeep")
         public Integer maxNumberOfImageToKeep;
 
-        /**
-         * <p>The name of the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testMigrationTaskName</p>
-         */
         @NameInMap("Name")
         public String name;
 
-        /**
-         * <p>The type of network used for the migration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
-         */
         @NameInMap("NetMode")
         public Integer netMode;
 
-        /**
-         * <p>The progress of the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
-         */
         @NameInMap("Progress")
         public Float progress;
 
-        /**
-         * <p>The ID of the Alibaba Cloud region to which the source server is migrated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
-         */
         @NameInMap("RegionId")
         public String regionId;
 
-        /**
-         * <p>The execution records of the migration job.</p>
-         */
         @NameInMap("ReplicationJobRuns")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns replicationJobRuns;
 
-        /**
-         * <p>The string of key-value pairs configured for the replication driver.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BandWidthLimit:0</p>
-         */
         @NameInMap("ReplicationParameters")
         public String replicationParameters;
 
-        /**
-         * <p>The ID of the resource group.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rg-acfmw3ty5y7****</p>
-         */
         @NameInMap("ResourceGroupId")
         public String resourceGroupId;
 
-        /**
-         * <p>Indicates whether incremental migration is disabled for the source server. Valid values:</p>
-         * <ul>
-         * <li>true: Incremental migration is disabled. A migration job runs only once after the job is created.</li>
-         * <li>false: Incremental migration is enabled. For an incremental migration job, SMC synchronizes incremental data to Alibaba Cloud at the interval specified by the <code>Frequency</code> parameter.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("RunOnce")
         public Boolean runOnce;
 
-        /**
-         * <p>The time when the migration job is scheduled to run. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. The time must meet the following requirements:</p>
-         * <ul>
-         * <li>The value must be within 30 days after the current time.</li>
-         * <li>If you do not specify this parameter, you must manually start the migration job after the migration job is created. You can call the <a href="https://help.aliyun.com/document_detail/121823.html">StartReplicationJob</a> operation to start the migration job.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-06-04T13:35:00Z</p>
-         */
         @NameInMap("ScheduledStartTime")
         public String scheduledStartTime;
 
-        /**
-         * <p>The ID of the source server.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>s-bp1e2fsl57knvuug****</p>
-         */
         @NameInMap("SourceId")
         public String sourceId;
 
-        /**
-         * <p>The time when the migration job was started. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-         * <blockquote>
-         * <p> The time displayed in the SMC console is in the format of UTC+8.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-06-04T14:40:52Z</p>
-         */
         @NameInMap("StartTime")
         public String startTime;
 
-        /**
-         * <p>The status of the migration job. Valid values:</p>
-         * <ul>
-         * <li>Ready: The migration job is not started.</li>
-         * <li>Running: The migration job is running.</li>
-         * <li>Stopped: The migration job is paused.</li>
-         * <li>InError: An error occurs in the migration job.</li>
-         * <li>Finished: The migration job is complete.</li>
-         * <li>Waiting: The migration job is waiting to run.</li>
-         * <li>Expired: The migration job has expired.</li>
-         * <li>Deleting: The migration job is being deleted.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Running</p>
-         */
         @NameInMap("Status")
         public String status;
 
-        /**
-         * <p>The status information about the migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>statusinfo</p>
-         */
         @NameInMap("StatusInfo")
         public String statusInfo;
 
-        /**
-         * <p>The system disk partitions.</p>
-         */
         @NameInMap("SystemDiskParts")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskParts systemDiskParts;
 
-        /**
-         * <p>The size of the system disk of the destination ECS instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>40</p>
-         */
         @NameInMap("SystemDiskSize")
         public Integer systemDiskSize;
 
-        /**
-         * <p>The information about tags that are attached to the SMC resource.</p>
-         */
         @NameInMap("Tags")
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags tags;
 
-        /**
-         * <p>The type of destination to which the source server is migrated. Valid values:</p>
-         * <ul>
-         * <li>Image: After the migration job is complete, SMC generates an ECS image for the source server.</li>
-         * <li>ContainerImage: After the migration job is complete, SMC generates a Docker container image for the source server.</li>
-         * <li>TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the InstanceId parameter.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Image</p>
-         */
         @NameInMap("TargetType")
         public String targetType;
 
-        /**
-         * <p>The ID of the intermediate instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>i-bp1ff25rzvnul6kr****</p>
-         */
         @NameInMap("TransitionInstanceId")
         public String transitionInstanceId;
 
-        /**
-         * <p>The ID of the vSwitch in the specified VPC.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-bp1ddbrxdlrcbim46****</p>
-         */
         @NameInMap("VSwitchId")
         public String vSwitchId;
 
-        /**
-         * <p>The time when the migration job expired. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
-         * <blockquote>
-         * <p> The time displayed in the SMC console is in the format of UTC+8.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-06-08T14:40:52Z</p>
-         */
         @NameInMap("ValidTime")
         public String validTime;
 
-        /**
-         * <p>The ID of a virtual private cloud (VPC) for which you have configured an Express Connect circuit or a VPN gateway.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-bp1vwnn14rqpyiczj****</p>
-         */
         @NameInMap("VpcId")
         public String vpcId;
 
@@ -1440,6 +1031,14 @@ public class DescribeReplicationJobsResponseBody extends TeaModel {
         }
         public Integer getJobType() {
             return this.jobType;
+        }
+
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob setLaunchCheckInstances(DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances launchCheckInstances) {
+            this.launchCheckInstances = launchCheckInstances;
+            return this;
+        }
+        public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances getLaunchCheckInstances() {
+            return this.launchCheckInstances;
         }
 
         public DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob setLaunchTemplateId(String launchTemplateId) {

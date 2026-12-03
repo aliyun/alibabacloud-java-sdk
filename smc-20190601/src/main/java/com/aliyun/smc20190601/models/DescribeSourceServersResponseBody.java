@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSourceServersResponseBody extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the migration source list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -31,14 +31,11 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
-    /**
-     * <p>The information about the migration source.</p>
-     */
     @NameInMap("SourceServers")
     public DescribeSourceServersResponseBodySourceServers sourceServers;
 
     /**
-     * <p>The total number of migration sources returned.</p>
+     * <p>The total number of migration sources.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,48 +89,18 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskPartsPart extends TeaModel {
-        /**
-         * <p>Indicates whether block replication is enabled for the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("CanBlock")
         public Boolean canBlock;
 
-        /**
-         * <p>The device ID of the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1_0</p>
-         */
         @NameInMap("Device")
         public String device;
 
-        /**
-         * <p>Indicates whether the data disk partition must be selected.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("Need")
         public Boolean need;
 
-        /**
-         * <p>The path of the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/home/data</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the data disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -204,36 +171,15 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDisk extends TeaModel {
-        /**
-         * <p>The index number of the data disk.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
-         */
         @NameInMap("Index")
         public Integer index;
 
-        /**
-         * <p>The information about the data disk partition.</p>
-         */
         @NameInMap("Parts")
         public DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskParts parts;
 
-        /**
-         * <p>The path of data disk N.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/home/data</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of data disk N. Unit: GiB.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -296,48 +242,15 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataPartsPart extends TeaModel {
-        /**
-         * <p>Whether block replication is enabled for the data disk partition. Valid values:</p>
-         * <ul>
-         * <li>true: Block replication is enabled for the data disk partition.</li>
-         * <li>false: Block replication is disabled for the data disk partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("CanBlock")
         public Boolean canBlock;
 
-        /**
-         * <p>The path of the data disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/home/data</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the data disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
-        /**
-         * <p>The type of the data disk partition. Valid values:</p>
-         * <ul>
-         * <li>Normal: normal partition.</li>
-         * <li>System: system partition.</li>
-         * <li>Boot: boot partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Normal</p>
-         */
         @NameInMap("Type")
         public String type;
 
@@ -400,27 +313,12 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData extends TeaModel {
-        /**
-         * <p>The start offset of the first partition of the data disk. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
-         */
         @NameInMap("Offset")
         public Long offset;
 
-        /**
-         * <p>The information about the data disk partition.</p>
-         */
         @NameInMap("Parts")
         public DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataParts parts;
 
-        /**
-         * <p>The data disk size of the migration source. Unit: GiB.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>80</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -475,48 +373,15 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemPartsPart extends TeaModel {
-        /**
-         * <p>Indicates whether block replication is enabled for the system disk partition. Valid values:</p>
-         * <ul>
-         * <li>true: Block replication is enabled for the system disk partition.</li>
-         * <li>false: Block replication is disabled for the system disk partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
-         */
         @NameInMap("CanBlock")
         public Boolean canBlock;
 
-        /**
-         * <p>The path of the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/home/data</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the system disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>21474836480</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
-        /**
-         * <p>The type of the system disk partition. Valid values:</p>
-         * <ul>
-         * <li>Normal: normal partition.</li>
-         * <li>System: system partition.</li>
-         * <li>Boot: boot partition.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Normal</p>
-         */
         @NameInMap("Type")
         public String type;
 
@@ -579,30 +444,12 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem extends TeaModel {
-        /**
-         * <p>The start offset of the first partition of the system disk. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
-         */
         @NameInMap("Offset")
         public Long offset;
 
-        /**
-         * <p>The information about the system disk partition.</p>
-         */
         @NameInMap("Parts")
         public DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemParts parts;
 
-        /**
-         * <p>The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.</p>
-         * <blockquote>
-         * <p> The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.</p>
-         * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
-         */
         @NameInMap("Size")
         public Integer size;
 
@@ -638,15 +485,10 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerDisks extends TeaModel {
-        /**
-         * <p>The list of data disk information.</p>
-         */
         @NameInMap("Data")
         public DescribeSourceServersResponseBodySourceServersSourceServerDisksData data;
 
         /**
-         * <p>The information about the system disk.</p>
-         * 
          * <strong>if can be null:</strong>
          * <p>false</p>
          */
@@ -677,48 +519,18 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskPartsSystemDiskPart extends TeaModel {
-        /**
-         * <p>Indicates whether block replication is enabled for the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("CanBlock")
         public Boolean canBlock;
 
-        /**
-         * <p>The device ID of the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0_0</p>
-         */
         @NameInMap("Device")
         public String device;
 
-        /**
-         * <p>Indicates whether the system disk partition must be selected.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
         @NameInMap("Need")
         public Boolean need;
 
-        /**
-         * <p>The path of the system disk partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/boot</p>
-         */
         @NameInMap("Path")
         public String path;
 
-        /**
-         * <p>The size of the system disk partition. Unit: bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>254803968</p>
-         */
         @NameInMap("SizeBytes")
         public Long sizeBytes;
 
@@ -789,23 +601,9 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServerTagsTag extends TeaModel {
-        /**
-         * <p>The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestKey</p>
-         */
         @NameInMap("Key")
         public String key;
 
-        /**
-         * <p>The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>The tag key can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestValue</p>
-         */
         @NameInMap("Value")
         public String value;
 
@@ -852,206 +650,73 @@ public class DescribeSourceServersResponseBody extends TeaModel {
     }
 
     public static class DescribeSourceServersResponseBodySourceServersSourceServer extends TeaModel {
-        /**
-         * <p>The version number of the SMC client.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.5.2.3</p>
-         */
         @NameInMap("AgentVersion")
         public String agentVersion;
 
-        /**
-         * <p>The system architecture of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>x86_64</p>
-         */
         @NameInMap("Architecture")
         public String architecture;
 
-        /**
-         * <p>The time when the migration source was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2019-06-27T02:58:09Z</p>
-         */
         @NameInMap("CreationTime")
         public String creationTime;
 
-        /**
-         * <p>The data disks on the migration source.</p>
-         */
         @NameInMap("DataDisks")
         public DescribeSourceServersResponseBodySourceServersSourceServerDataDisks dataDisks;
 
-        /**
-         * <p>The description of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Server Source Imported By GotoAliyun.</p>
-         */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The information about the disk.</p>
-         * 
          * <strong>if can be null:</strong>
          * <p>false</p>
          */
         @NameInMap("Disks")
         public DescribeSourceServersResponseBodySourceServersSourceServerDisks disks;
 
-        /**
-         * <p>The error code of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SourceServer.Offline</p>
-         */
         @NameInMap("ErrorCode")
         public String errorCode;
 
-        /**
-         * <p>The interval at which heartbeats are sent from the SMC client. Unit: seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30</p>
-         */
         @NameInMap("HeartbeatRate")
         public Integer heartbeatRate;
 
-        /**
-         * <p>The ID of the last migration job.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>j-bp19vlwm0tyigbmj****</p>
-         */
         @NameInMap("JobId")
         public String jobId;
 
-        /**
-         * <p>The kernel level of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
-         */
         @NameInMap("KernelLevel")
         public Integer kernelLevel;
 
-        /**
-         * <p>The name of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SourceServerName</p>
-         */
         @NameInMap("Name")
         public String name;
 
-        /**
-         * <p>The operating system of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>OpenSUSE</p>
-         */
         @NameInMap("Platform")
         public String platform;
 
-        /**
-         * <p>The replication driver used for migration. Default value: SMT.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SMT</p>
-         */
         @NameInMap("ReplicationDriver")
         public String replicationDriver;
 
-        /**
-         * <p>The resource group ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rg-acfmw3ty5y7****</p>
-         */
         @NameInMap("ResourceGroupId")
         public String resourceGroupId;
 
-        /**
-         * <p>The ID of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>s-bp1e2fsl57knvuug****</p>
-         */
         @NameInMap("SourceId")
         public String sourceId;
 
-        /**
-         * <p>The state of the migration source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>InUse</p>
-         */
         @NameInMap("State")
         public String state;
 
-        /**
-         * <p>The status information of the migration source. This parameter is returned if the migration source is in the Unavailable state. The value of this parameter consists of key-value pairs in the JSON format. Sample keys:</p>
-         * <pre><code>error_code: The error code.
-         * error_msg: the error message.
-         * </code></pre>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;error_code&quot;: &quot;S1&quot;, &quot;error_msg&quot;: &quot;Rsync not found. Please install rsync.&quot;}</p>
-         */
         @NameInMap("StatusInfo")
         public String statusInfo;
 
-        /**
-         * <p>The information about the system disk partition.</p>
-         */
         @NameInMap("SystemDiskParts")
         public DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskParts systemDiskParts;
 
-        /**
-         * <p>The system disk size of the migration source. Unit: GiB</p>
-         * 
-         * <strong>example:</strong>
-         * <p>40</p>
-         */
         @NameInMap("SystemDiskSize")
         public Integer systemDiskSize;
 
-        /**
-         * <p>The system information of the migration source. The parameter must be specified as key-value pairs in the JSON format. The key-value pairs are extensible and have fixed keys. Maximum value: 1 KB. Example:</p>
-         * <pre><code>agent_mode: the running mode.
-         * agent_type: the type of the run.
-         * client_type: the type of the client.
-         * hostname : the hostname.
-         * ipv4:IPv4 address
-         * ipv6: IPv6 address
-         * cores: the number of CPU cores.
-         * cpu_usage: the CPU utilization.
-         * memory: the memory size.
-         * memory_usage: the memory usage.
-         * </code></pre>
-         * 
-         * <strong>example:</strong>
-         * <p>{\&quot;agent_mode\&quot;:\&quot;daemon\&quot;,\&quot;agent_type\&quot;:\&quot;aliyun\&quot;,\&quot;client_type\&quot;:\&quot;\&quot;,\&quot;cores\&quot;:\&quot;2\&quot;,\&quot;cpu_usage\&quot;:\&quot;0.00\&quot;,\&quot;hostname\&quot;:\&quot;ixxxxxxxxxx\&quot;,\&quot;ipv4\&quot;:\&quot;10.0.0.1\&quot;,\&quot;memory\&quot;:\&quot;8.00\&quot;,\&quot;memory_usage\&quot;:\&quot;3.61\&quot;}</p>
-         */
         @NameInMap("SystemInfo")
         public String systemInfo;
 
-        /**
-         * <p>The tag details.</p>
-         */
         @NameInMap("Tags")
         public DescribeSourceServersResponseBodySourceServersSourceServerTags tags;
 
-        /**
-         * <p>The workgroup ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-bp1ja22kdqphehlj****</p>
-         */
         @NameInMap("WorkgroupId")
         public String workgroupId;
 

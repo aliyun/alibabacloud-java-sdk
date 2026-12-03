@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWorkgroupsResponseBody extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the workgroup list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 50. Default value: 10.</p>
+     * <p>The number of entries per page for a paged query. Maximum value: 50. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -40,9 +40,6 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
     @NameInMap("TotalCount")
     public Integer totalCount;
 
-    /**
-     * <p>The details of the workgroup.</p>
-     */
     @NameInMap("Workgroups")
     public DescribeWorkgroupsResponseBodyWorkgroups workgroups;
 
@@ -92,21 +89,9 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
     }
 
     public static class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTagsTag extends TeaModel {
-        /**
-         * <p>The tag key of the workgroup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestKey</p>
-         */
         @NameInMap("Key")
         public String key;
 
-        /**
-         * <p>The tag value of the workgroup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TestValue</p>
-         */
         @NameInMap("Value")
         public String value;
 
@@ -172,23 +157,9 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
     }
 
     public static class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning extends TeaModel {
-        /**
-         * <p>The migration sources for which alerts are generated.</p>
-         */
         @NameInMap("SourceIds")
         public DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSourceIds sourceIds;
 
-        /**
-         * <p>The type of the alert. Valid values:</p>
-         * <ul>
-         * <li>InError: A migration job failed.</li>
-         * <li>UnRelated: No migration job is created for a migration source.</li>
-         * <li>NotPassed: A migration job failed to pass the migration test.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>InError</p>
-         */
         @NameInMap("WarningType")
         public String warningType;
 
@@ -235,57 +206,21 @@ public class DescribeWorkgroupsResponseBody extends TeaModel {
     }
 
     public static class DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup extends TeaModel {
-        /**
-         * <p>The description of the workgroup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
-         */
         @NameInMap("Description")
         public String description;
 
-        /**
-         * <p>The name of the workgroup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testWorkgroupName</p>
-         */
         @NameInMap("Name")
         public String name;
 
-        /**
-         * <p>The state of the workgroup. Valid values:</p>
-         * <ul>
-         * <li>NotStarted</li>
-         * <li>InProgress</li>
-         * <li>Cutover</li>
-         * <li>Completed</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>InProgress</p>
-         */
         @NameInMap("Status")
         public String status;
 
-        /**
-         * <p>The tag information of the workgroup.</p>
-         */
         @NameInMap("Tags")
         public DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags tags;
 
-        /**
-         * <p>The alert information of the workgroup, which can contain multiple types of alerts.</p>
-         */
         @NameInMap("Warnings")
         public DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings warnings;
 
-        /**
-         * <p>The ID of the workgroup.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-***</p>
-         */
         @NameInMap("WorkgroupId")
         public String workgroupId;
 

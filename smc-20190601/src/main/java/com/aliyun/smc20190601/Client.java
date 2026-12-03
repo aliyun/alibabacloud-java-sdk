@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "smc";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("smc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -31,7 +34,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>A migration source can be associated with only one workgroup.</p>
      * 
      * <b>summary</b> : 
-     * <p>Associates multiple migration sources with a workgroup.</p>
+     * <p>Associates a migration source with a workgroup.</p>
      * 
      * @param request AssociateSourceServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -78,7 +81,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>A migration source can be associated with only one workgroup.</p>
      * 
      * <b>summary</b> : 
-     * <p>Associates multiple migration sources with a workgroup.</p>
+     * <p>Associates a migration source with a workgroup.</p>
      * 
      * @param request AssociateSourceServersRequest
      * @return AssociateSourceServersResponse
@@ -90,7 +93,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</p>
+     * <p>If you need an activation code to import a migration source, call this operation to create one.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an activation code.</p>
@@ -145,7 +148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you want to import the information of migration sources by using an activation code, you can call this operation to create one.</p>
+     * <p>If you need an activation code to import a migration source, call this operation to create one.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an activation code.</p>
@@ -160,10 +163,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</p>
+     * <p>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</p>
+     * <p>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</p>
      * 
      * @param request CreateCrossZoneMigrationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -235,10 +238,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the limits and impacts of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone ECS instance migration</a>.</p>
+     * <p>For more information about the limits and effects of cross-zone migration, see <a href="https://help.aliyun.com/document_detail/476797.html">Cross-zone migration</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.</p>
+     * <p>Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.</p>
      * 
      * @param request CreateCrossZoneMigrationJobRequest
      * @return CreateCrossZoneMigrationJobResponse
@@ -250,18 +253,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can create migration jobs only for source servers that are in the Available state.</li>
-     * <li>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</li>
-     * <li>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</li>
-     * <li>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
-     * <li>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</li>
+     * <li>You can only create a migration task for a migration source that is in the Available state.</li>
+     * <li>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</li>
+     * <li>Each Alibaba Cloud account can create up to 1,000 migration tasks.</li>
+     * <li>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
+     * <li>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
+     * <li>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a migration job for a source server.</p>
+     * <p>Creates a migration task for a migration source.</p>
      * 
      * @param request CreateReplicationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -320,6 +323,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.jobType)) {
             query.put("JobType", request.jobType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.launchParameters)) {
+            query.put("LaunchParameters", request.launchParameters);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.launchTemplateId)) {
@@ -425,18 +432,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can create migration jobs only for source servers that are in the Available state.</li>
-     * <li>Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.</li>
-     * <li>You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.</li>
-     * <li>If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
-     * <li>If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.</li>
+     * <li>You can only create a migration task for a migration source that is in the Available state.</li>
+     * <li>Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.</li>
+     * <li>Each Alibaba Cloud account can create up to 1,000 migration tasks.</li>
+     * <li>If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.</li>
+     * <li>If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.</li>
+     * <li>The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a migration job for a source server.</p>
+     * <p>Creates a migration task for a migration source.</p>
      * 
      * @param request CreateReplicationJobRequest
      * @return CreateReplicationJobResponse
@@ -448,14 +455,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can create up to 50 workgroups within an Alibaba Cloud account.</p>
      * <ul>
-     * <li>A workgroup can be associated with a maximum of 50 migration sources.</li>
+     * <li>Each Alibaba Cloud account can create up to 50 workgroups.</li>
+     * <li>A workgroup can be associated with up to 50 migration sources.</li>
      * <li>A migration source can be associated with only one workgroup.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</p>
+     * <p>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</p>
      * 
      * @param request CreateWorkgroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -507,14 +514,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can create up to 50 workgroups within an Alibaba Cloud account.</p>
      * <ul>
-     * <li>A workgroup can be associated with a maximum of 50 migration sources.</li>
+     * <li>Each Alibaba Cloud account can create up to 50 workgroups.</li>
+     * <li>A workgroup can be associated with up to 50 migration sources.</li>
      * <li>A migration source can be associated with only one workgroup.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.</p>
+     * <p>Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.</p>
      * 
      * @param request CreateWorkgroupRequest
      * @return CreateWorkgroupResponse
@@ -526,14 +533,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Description</h2>
      * <ul>
      * <li>The incremental migration job must be in the Waiting state.</li>
-     * <li>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <code>SyncData</code> parameter. If you set the SyncData parameter to <code>false</code>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <code>true</code>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</li>
+     * <li>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <code>false</code>, no more data is migrated. If <code>SyncData</code> is <code>true</code>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</p>
+     * <p>Stops the periodic execution of a specified incremental migration job and completes the migration.</p>
      * 
      * @param request CutOverReplicationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -577,14 +584,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Description</h2>
      * <ul>
      * <li>The incremental migration job must be in the Waiting state.</li>
-     * <li>After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the <code>SyncData</code> parameter. If you set the SyncData parameter to <code>false</code>, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to <code>true</code>, SMC performs a full data migration and releases intermediate resources before the migration job is complete.</li>
+     * <li>When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is <code>false</code>, no more data is migrated. If <code>SyncData</code> is <code>true</code>, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.</p>
+     * <p>Stops the periodic execution of a specified incremental migration job and completes the migration.</p>
      * 
      * @param request CutOverReplicationJobRequest
      * @return CutOverReplicationJobResponse
@@ -596,7 +603,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</p>
+     * <p>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an activation code.</p>
@@ -639,7 +646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.</p>
+     * <p>You can delete an activation code when it is no longer needed for importing migration sources or has expired.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an activation code.</p>
@@ -654,14 +661,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Deleted migration jobs cannot be restored.</li>
-     * <li>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</li>
+     * <li>Deleted migration nodes cannot be recovered.</li>
+     * <li>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a migration job.</p>
+     * <p>Deletes a migration task.</p>
      * 
      * @param request DeleteReplicationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -701,14 +708,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Deleted migration jobs cannot be restored.</li>
-     * <li>After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.</li>
+     * <li>Deleted migration nodes cannot be recovered.</li>
+     * <li>After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a migration job.</p>
+     * <p>Deletes a migration task.</p>
      * 
      * @param request DeleteReplicationJobRequest
      * @return DeleteReplicationJobResponse
@@ -720,10 +727,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</li>
-     * <li>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <code>Force</code> parameter to true to delete the migration source.</li>
+     * <li>You cannot delete a migration source if it is associated with a migration task in the Running state.</li>
+     * <li>If a migration source is associated with a migration task in a state other than Running, you must set <code>Force=true</code> to delete the migration source.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -771,10 +778,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.</li>
-     * <li>If a migration job is created for the migration source but the migration job is not in the Running state, you can set the <code>Force</code> parameter to true to delete the migration source.</li>
+     * <li>You cannot delete a migration source if it is associated with a migration task in the Running state.</li>
+     * <li>If a migration source is associated with a migration task in a state other than Running, you must set <code>Force=true</code> to delete the migration source.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -790,10 +797,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</p>
+     * <p>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a workgroup.</p>
+     * <p>Deletes a workgroup if it is no longer needed.</p>
      * 
      * @param request DeleteWorkgroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -833,10 +840,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">DeleteSourceServer</a>.</p>
+     * <p>Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see <a href="https://help.aliyun.com/document_detail/2402124.html">Delete a migration source</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a workgroup.</p>
+     * <p>Deletes a workgroup if it is no longer needed.</p>
      * 
      * @param request DeleteWorkgroupRequest
      * @return DeleteWorkgroupResponse
@@ -848,14 +855,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</li>
+     * <li>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</li>
+     * <li>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of migration jobs.</p>
+     * <p>Queries the details of one or more migration tasks.</p>
      * 
      * @param request DescribeReplicationJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -939,14 +946,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.</li>
-     * <li>Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</li>
+     * <li>Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.</li>
+     * <li>The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of migration jobs.</p>
+     * <p>Queries the details of one or more migration tasks.</p>
      * 
      * @param request DescribeReplicationJobsRequest
      * @return DescribeReplicationJobsResponse
@@ -958,11 +965,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
-     * <p>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</p>
+     * <h2>Operation description</h2>
+     * <p>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about one or more source servers.</p>
+     * <p>Queries the details of one or more migration sources.</p>
      * 
      * @param request DescribeSourceServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1038,11 +1045,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
-     * <p>You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.</p>
+     * <h2>Operation description</h2>
+     * <p>Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about one or more source servers.</p>
+     * <p>Queries the details of one or more migration sources.</p>
      * 
      * @param request DescribeSourceServersRequest
      * @return DescribeSourceServersResponse
@@ -1054,7 +1061,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</p>
+     * <p>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</p>
      * 
      * @param request DescribeWorkgroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1114,7 +1121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.</p>
+     * <p>Queries the details of workgroups, including the workgroup names, descriptions, and alert information.</p>
      * 
      * @param request DescribeWorkgroupsRequest
      * @return DescribeWorkgroupsResponse
@@ -1126,10 +1133,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</p>
+     * <p>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</p>
      * 
      * <b>summary</b> : 
-     * <p>Disables an activation code.</p>
+     * <p>You can call the DisableAccessToken operation to disable an activation code.</p>
      * 
      * @param request DisableAccessTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1169,10 +1176,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.</p>
+     * <p>If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.</p>
      * 
      * <b>summary</b> : 
-     * <p>Disables an activation code.</p>
+     * <p>You can call the DisableAccessToken operation to disable an activation code.</p>
      * 
      * @param request DisableAccessTokenRequest
      * @return DisableAccessTokenResponse
@@ -1184,7 +1191,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</p>
+     * <p>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</p>
      * 
      * @param request DisassociateSourceServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1228,7 +1235,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.</p>
+     * <p>Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.</p>
      * 
      * @param request DisassociateSourceServersRequest
      * @return DisassociateSourceServersResponse
@@ -1240,10 +1247,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</p>
+     * <p>Queries the created activation codes and their usage.
+     * The status of an activation code can be activated, unactivated, or expired.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries activation codes and the usage details of the activation codes.</p>
+     * <p>Queries the created activation codes and their usage.</p>
      * 
      * @param request ListAccessTokensRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1291,10 +1299,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.</p>
+     * <p>Queries the created activation codes and their usage.
+     * The status of an activation code can be activated, unactivated, or expired.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries activation codes and the usage details of the activation codes.</p>
+     * <p>Queries the created activation codes and their usage.</p>
      * 
      * @param request ListAccessTokensRequest
      * @return ListAccessTokensResponse
@@ -1306,7 +1315,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</p>
+     * <p>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1358,7 +1367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.</p>
+     * <p>Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -1370,16 +1379,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Before you modify the parameters of a migration job, take note of the following information:</p>
+     * <h2>Operation description</h2>
+     * <p>Before you modify a migration task, read the following precautions:</p>
      * <ul>
-     * <li>The <code>Name</code> and <code>Description</code> parameters can be modified during the lifecycle of the migration job.</li>
-     * <li>The <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters can be modified only before the migration job is executed or when the migration job is in the <code>Waiting</code> state.</li>
-     * <li>Other parameters can be modified only before the migration job is executed.</li>
+     * <li>You can modify the <code>Name</code> and <code>Description</code> parameters throughout the lifecycle of the migration task.</li>
+     * <li>You can modify the <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters only before the migration task is executed or when the task is in the <code>Waiting</code> state.</li>
+     * <li>You can modify other parameters only before the migration task is executed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the parameters of a migration job.</p>
+     * <p>Modifies the attributes of a migration task.</p>
      * 
      * @param request ModifyReplicationJobAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1430,6 +1439,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
             query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.launchParameters)) {
+            query.put("LaunchParameters", request.launchParameters);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.launchTemplateId)) {
@@ -1511,16 +1524,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Before you modify the parameters of a migration job, take note of the following information:</p>
+     * <h2>Operation description</h2>
+     * <p>Before you modify a migration task, read the following precautions:</p>
      * <ul>
-     * <li>The <code>Name</code> and <code>Description</code> parameters can be modified during the lifecycle of the migration job.</li>
-     * <li>The <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters can be modified only before the migration job is executed or when the migration job is in the <code>Waiting</code> state.</li>
-     * <li>Other parameters can be modified only before the migration job is executed.</li>
+     * <li>You can modify the <code>Name</code> and <code>Description</code> parameters throughout the lifecycle of the migration task.</li>
+     * <li>You can modify the <code>Frequency</code> and <code>MaxNumberOfImageToKeep</code> parameters only before the migration task is executed or when the task is in the <code>Waiting</code> state.</li>
+     * <li>You can modify other parameters only before the migration task is executed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the parameters of a migration job.</p>
+     * <p>Modifies the attributes of a migration task.</p>
      * 
      * @param request ModifyReplicationJobAttributeRequest
      * @return ModifyReplicationJobAttributeResponse
@@ -1532,11 +1545,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation regardless of the status of the migration source.</p>
+     * <h2>Description</h2>
+     * <p>You can modify the name and description of a migration source regardless of its status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a migration source.</p>
+     * <p>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</p>
      * 
      * @param request ModifySourceServerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1584,11 +1597,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation regardless of the status of the migration source.</p>
+     * <h2>Description</h2>
+     * <p>You can modify the name and description of a migration source regardless of its status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a migration source.</p>
+     * <p>The ModifySourceServerAttribute operation modifies the name and description of a migration source.</p>
      * 
      * @param request ModifySourceServerAttributeRequest
      * @return ModifySourceServerAttributeResponse
@@ -1660,11 +1673,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</p>
+     * <h2>Operation description</h2>
+     * <p>You can call this API operation to start a migration task only when the task is in the <strong>Ready</strong>, <strong>Stopped</strong>, or <strong>InError</strong> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts a migration job.</p>
+     * <p>Starts a migration task.</p>
      * 
      * @param request StartReplicationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1704,11 +1717,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.</p>
+     * <h2>Operation description</h2>
+     * <p>You can call this API operation to start a migration task only when the task is in the <strong>Ready</strong>, <strong>Stopped</strong>, or <strong>InError</strong> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts a migration job.</p>
+     * <p>Starts a migration task.</p>
      * 
      * @param request StartReplicationJobRequest
      * @return StartReplicationJobResponse
@@ -1720,11 +1733,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a migration job.</p>
+     * <p>Stops a migration task.</p>
      * 
      * @param request StopReplicationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1764,11 +1777,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API operation to stop a migration task only when it is in the Running and Syncing state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a migration job.</p>
+     * <p>Stops a migration task.</p>
      * 
      * @param request StopReplicationJobRequest
      * @return StopReplicationJobResponse
@@ -1780,12 +1793,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Up to 20 tags can be added to each SMC resource.
-     * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</p>
+     * <h2>Operation description</h2>
+     * <p>You can attach up to 20 tags to each SMC resource.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</p>
+     * <p>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request TagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1833,12 +1846,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>Up to 20 tags can be added to each SMC resource.
-     * Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.</p>
+     * <h2>Operation description</h2>
+     * <p>You can attach up to 20 tags to each SMC resource.
+     * Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</p>
+     * <p>Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -1850,10 +1863,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</p>
+     * <p>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</p>
+     * <p>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1905,10 +1918,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.</p>
+     * <p>If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.</p>
+     * <p>Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

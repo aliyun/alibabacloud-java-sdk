@@ -14,10 +14,10 @@ public class ModifyWorkgroupAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the workgroup. The name must meet the following requirements:</p>
+     * <p>The workgroup name. The name must meet the following requirements:</p>
      * <ul>
      * <li>The name must be unique.</li>
-     * <li>The name must be 2 to 64 characters in length. It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), periods (.), underscores (_), and hyphens (-).</li>
+     * <li>The name must be 2 to 64 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, half-width colons (:), periods (.), underscores (_), and hyphens (-).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,11 @@ public class ModifyWorkgroupAttributeRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The ID of the workgroup.</p>
+     * <p>The workgroup ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>w-***</p>
+     * <p>w-bp10geepnj916e3d****</p>
      */
     @NameInMap("WorkgroupId")
     public String workgroupId;

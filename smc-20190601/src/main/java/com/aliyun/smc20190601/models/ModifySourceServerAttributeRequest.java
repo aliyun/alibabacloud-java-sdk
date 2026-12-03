@@ -14,7 +14,7 @@ public class ModifySourceServerAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the migration source. The name must be 2 to 128 characters in length. The name must start with a letter and cannot start with <code>http://</code> or <code>https://</code>. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. The name can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>testSourceServerName</p>
@@ -29,7 +29,7 @@ public class ModifySourceServerAttributeRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The migration source ID.</p>
+     * <p>The ID of the migration source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -14,8 +14,8 @@ public class DescribeSourceServersRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter but cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
-     * <p>This parameter is empty by default.</p>
+     * <p>The name of the migration source. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>Default value: empty.</p>
      * 
      * <strong>example:</strong>
      * <p>testSourceServerName</p>
@@ -27,7 +27,7 @@ public class DescribeSourceServersRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Minimum value: 1.</p>
+     * <p>The page number of the returned migration source list. Pages start from page 1.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class DescribeSourceServersRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 50.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 50.</p>
      * <p>Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -47,13 +47,13 @@ public class DescribeSourceServersRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of migration job that is associated with the migration source.</p>
+     * <p>The type of the associated job.</p>
      */
     @NameInMap("RelatedJobType")
     public java.util.List<String> relatedJobType;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmw3ty5y7****</p>
@@ -65,7 +65,7 @@ public class DescribeSourceServersRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The migration source ID. You can specify multiple IDs.</p>
+     * <p>The IDs of the migration sources. You can specify multiple IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>s-bp1e2fsl57knvuug****</p>
@@ -74,12 +74,12 @@ public class DescribeSourceServersRequest extends TeaModel {
     public java.util.List<String> sourceId;
 
     /**
-     * <p>The state of the migration source. Valid values:</p>
+     * <p>The status of the migration source. Valid values:</p>
      * <ul>
-     * <li>Unavailable: The migration source is inactive, or an error occurs in the migration source.</li>
-     * <li>Available: The migration source is active.</li>
+     * <li>Unavailable: The migration source is unavailable, including offline and error states.</li>
+     * <li>Available: The migration source is online.</li>
      * <li>InUse: The migration source is being migrated.</li>
-     * <li>Deleting: The migration source is being deleted from Server Migration Center (SMC).</li>
+     * <li>Deleting: The migration source is being deleted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -89,13 +89,13 @@ public class DescribeSourceServersRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The tag.</p>
+     * <p>The tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeSourceServersRequestTag> tag;
 
     /**
-     * <p>The workgroup ID.</p>
+     * <p>The ID of the workgroup.</p>
      * 
      * <strong>example:</strong>
      * <p>w-bp1ja22kdqphehlj****</p>
@@ -206,8 +206,8 @@ public class DescribeSourceServersRequest extends TeaModel {
 
     public static class DescribeSourceServersRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.</p>
+         * <p>The tag key of the Server Migration Center (SMC) resource. Valid values of N: 1 to 20.</p>
+         * <p>The tag key cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -216,8 +216,8 @@ public class DescribeSourceServersRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.</p>
-         * <p>You can specify an empty string as a tag key. The tag value can be up to 64 characters in length and cannot contain http:// or https://.</p>
+         * <p>The tag value of the SMC resource. Valid values of N: 1 to 20.</p>
+         * <p>The tag value can be an empty string. The tag value can be up to 64 characters in length, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableAccessTokenResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>686BB8A6-BBA5-47E5-8A75-D2ADE433****</p>

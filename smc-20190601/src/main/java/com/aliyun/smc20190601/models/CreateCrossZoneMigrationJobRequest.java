@@ -7,8 +7,10 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong> (default): enables automatic payment. Make sure that you have sufficient balance within your account.</li>
-     * <li><strong>false</strong>: disables automatic payment. In this case, you must manually pay for the instance. For more information, see <a href="https://help.aliyun.com/document_detail/85052.html">Renew a subscription instance</a>.</li>
+     * <li><p><strong>true</strong>: (Default) Enables automatic payment. Make sure that your account has a sufficient balance.</p>
+     * </li>
+     * <li><p><strong>false</strong>: Disables automatic payment. In this case, you must manually complete the payment. For more information, see <a href="https://help.aliyun.com/document_detail/85052.html">Manually renew a subscription instance</a>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>A client token to ensure the idempotence of the request. Generate a unique value for this parameter from your client. `ClientToken` can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -27,13 +29,13 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The disk list.</p>
+     * <p>The disk information.</p>
      */
     @NameInMap("Disk")
     public java.util.List<CreateCrossZoneMigrationJobRequestDisk> disk;
 
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the ECS instance.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1ff25rzvnul6kr****</p>
@@ -46,7 +48,7 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
 
     /**
      * <p>The ID of the destination Alibaba Cloud region.</p>
-     * <p>For example, if you want to migrate the source server to the China (Hangzhou) region, set this parameter to <code>cn-hangzhou</code>. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>For example, if you want to migrate a source server to the China (Hangzhou) region, the region ID is <code>cn-hangzhou</code>. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -68,7 +70,7 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The type of the new instance.</p>
+     * <p>The destination instance type.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g7.large</p>
@@ -77,10 +79,10 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
     public String targetInstanceType;
 
     /**
-     * <p>The vSwitch ID of the destination Elastic Compute Service (ECS) instance.</p>
+     * <p>The ID of the destination vSwitch.</p>
      * 
      * <strong>example:</strong>
-     * <p>vsw-bp1mxqnssl8nafltcx32e</p>
+     * <p>vsw-bp1mxqnssl8nafltc****</p>
      */
     @NameInMap("TargetVSwitchId")
     public String targetVSwitchId;
@@ -189,7 +191,7 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
 
     public static class CreateCrossZoneMigrationJobRequestDisk extends TeaModel {
         /**
-         * <p>The disk category. A value of cloud_essd indicates enhanced SSD (ESSD).</p>
+         * <p>The disk category. `cloud_essd` indicates an Enhanced SSD (ESSD).</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>
@@ -201,7 +203,7 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
          * <p>The disk ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>d-bp1eeplkn4j29wf7irpb</p>
+         * <p>d-bp1eeplkn4j29wf7****</p>
          */
         @NameInMap("DiskId")
         public String diskId;
@@ -209,10 +211,14 @@ public class CreateCrossZoneMigrationJobRequest extends TeaModel {
         /**
          * <p>The performance level of the ESSD. Valid values:</p>
          * <ul>
-         * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li><p>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</p>
+         * </li>
+         * <li><p>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</p>
+         * </li>
+         * <li><p>PL2: A single disk can deliver up to 100,000 random read/write IOPS.</p>
+         * </li>
+         * <li><p>PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

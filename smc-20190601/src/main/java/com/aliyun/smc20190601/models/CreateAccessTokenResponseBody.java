@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAccessTokenResponseBody extends TeaModel {
     /**
-     * <p>The value of the activation code. The value is returned only once after the CreateAccessToken operation is called and cannot be subsequently queried. Make sure that you properly save the returned value.</p>
+     * <p>The activation code. The code is returned only when you call this operation and cannot be queried later. Make sure that you properly save the code.</p>
      * 
      * <strong>example:</strong>
      * <p>B57QoTXEA2Tytr0uZWoNY5Aju5Jt****</p>

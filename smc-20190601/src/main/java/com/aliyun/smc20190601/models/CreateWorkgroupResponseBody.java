@@ -14,10 +14,10 @@ public class CreateWorkgroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the workgroup.</p>
+     * <p>The workgroup ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>w-***</p>
+     * <p>w-bp10geepnj916e3d****</p>
      */
     @NameInMap("WorkgroupId")
     public String workgroupId;

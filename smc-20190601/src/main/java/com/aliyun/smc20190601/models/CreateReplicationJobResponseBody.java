@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateReplicationJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the migration job.</p>
+     * <p>The ID of the migration task.</p>
      * 
      * <strong>example:</strong>
      * <p>j-bp17bclvg344jlyt****</p>

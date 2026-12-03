@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags that are added to the specified SMC resource. This parameter is valid only if you do not set <code>TagKey.N</code>. Valid values:</p>
+     * <p>Specifies whether to delete all tags attached to the SMC resources. This parameter takes effect only when <code>TagKey.N</code> is not specified in the request. Valid values:</p>
      * <ul>
-     * <li>true: removes all tags that are added to the specified SMC resource. If no tags are added to the specified SMC resource, no operation is performed.</li>
-     * <li>false: does not remove tags that are added to the specified SMC resource.</li>
+     * <li>true: Deletes all tags attached to the specified SMC resources. If no tags are attached to the specified SMC resources, no action is performed.</li>
+     * <li>false: Does not delete any tags attached to the specified SMC resources.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -22,7 +22,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.</p>
+     * <p>The IDs of the SMC resources. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,10 +35,12 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The type of the SMC resource. Valid values:</p>
+     * <p>The SMC resource type. Valid values:</p>
      * <ul>
-     * <li>sourceserver: migration source.</li>
-     * <li>replicationjob: migration job.</li>
+     * <li><p>sourceserver: migration source</p>
+     * </li>
+     * <li><p>replicationjob: migration task</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -49,7 +51,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The key of tag N that is added to the SMC resource. Tag keys are case-sensitive. Valid values of N: 1 to 20.</p>
+     * <p>The tag keys of the SMC resources. Tag keys are case-sensitive. Valid values of N: 1 to 20.</p>
      * 
      * <strong>example:</strong>
      * <p>TestKey</p>

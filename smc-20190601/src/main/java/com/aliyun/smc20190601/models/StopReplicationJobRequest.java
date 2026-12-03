@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StopReplicationJobRequest extends TeaModel {
     /**
-     * <p>The migration job ID.</p>
+     * <p>The ID of the migration task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

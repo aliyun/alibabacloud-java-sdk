@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyReplicationJobAttributeRequest extends TeaModel {
     /**
-     * <p>The namespace of the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</p>
+     * <p>The Docker namespace. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>testNamespace</p>
@@ -14,7 +14,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String containerNamespace;
 
     /**
-     * <p>The repository that stores the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</p>
+     * <p>The Docker image repository. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>testRepository</p>
@@ -23,7 +23,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String containerRepository;
 
     /**
-     * <p>The tag of the destination Docker container image. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Terms</a>.</p>
+     * <p>The Docker image tag. For more information about Docker container images, see <a href="https://help.aliyun.com/document_detail/60744.html">Container Registry</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>CentOS:v1</p>
@@ -32,14 +32,13 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String containerTag;
 
     /**
-     * <p>The information about the data disk.</p>
+     * <p>The list of data cloud disks.</p>
      */
     @NameInMap("DataDisk")
     public java.util.List<ModifyReplicationJobAttributeRequestDataDisk> dataDisk;
 
     /**
-     * <p>The description of the migration job.</p>
-     * <p>The description must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description of the migration task. The description must be 2 to 128 characters in length and start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>This_is_my_migration_task</p>
@@ -48,8 +47,8 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The interval at which an incremental migration job runs. Unit: hour. Valid values: 1 to 168.</p>
-     * <p>This parameter is required if you set the <code>RunOnce</code> parameter to false.</p>
+     * <p>The interval at which the incremental migration task runs. Unit: hours. Valid values: 1 to 168.</p>
+     * <p>This parameter is required when the <code>RunOnce</code> parameter is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -58,13 +57,13 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public Integer frequency;
 
     /**
-     * <p>The name of the destination image. The name must meet the following requirements:</p>
+     * <p>The name of the destination image delivered by the migration task. The name of the destination image must meet the following requirements:</p>
      * <ul>
-     * <li>The name must be unique within an Alibaba Cloud region.</li>
-     * <li>The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</li>
+     * <li>The image name must be unique within the same Alibaba Cloud region.</li>
+     * <li>It must be 2 to 128 characters in length, must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, half-width colons (:), underscores (_), and hyphens (-).</li>
      * </ul>
      * <blockquote>
-     * <p> If an image whose name is the same as that of the destination image already exists in the current region when the migration job is in progress, the system adds the migration job ID to the end of the image name by default. Example: ImageName-JobId.</p>
+     * <p>If an image with the same name already exists in the current region when the migration task is running, the system automatically appends the migration task ID (JobId) to the image name as a suffix, such as ImageName-JobId.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,7 +73,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The destination instance ID.</p>
+     * <p>The target instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1f1dvfto1sigz5****</p>
@@ -83,7 +82,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the Resource Access Management (RAM) role that is attached to the intermediate instance.</p>
+     * <p>The name of the RAM role for the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>SMCAdmin</p>
@@ -92,13 +91,12 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String instanceRamRole;
 
     /**
-     * <p>The type of the intermediate instance.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the ECS instance types.</p>
+     * <p>The instance type of the intermediate instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the instance types provided by Elastic Compute Service (ECS) servers.</p>
      * <ul>
-     * <li>If you specify this parameter, SMC creates an intermediate instance of the specified instance type. If the specified instance type is unavailable, you cannot create the migration job.</li>
-     * <li>If you do not specify this parameter, SMC selects an available instance type in a specific order to create an intermediate instance. For more information,</li>
+     * <li>If you specify this parameter, the system uses this instance type to create the intermediate instance. If the inventory of this instance type is insufficient, the migration task fails to be created.</li>
+     * <li>If you do not specify this parameter, the system by default selects an instance type in a specific order to create the intermediate instance. For more information, see <a href="https://help.aliyun.com/document_detail/121707.html">SMC FAQ: What are the instance types of intermediate instances?</a>.</li>
      * </ul>
-     * <p>see the &quot;How does SMC create an intermediate instance?&quot; section of the &quot;FAQ&quot; topic.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c5.large</p>
@@ -107,7 +105,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The migration job ID.</p>
+     * <p>The ID of the migration task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -117,7 +115,16 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The launch template ID.</p>
+     * <p>The LaunchParameters parameter takes effect only when TargetType is set to NewInstance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{     &quot;regionId&quot;: &quot;cn-hangzhou&quot;,     &quot;zoneId&quot;: &quot;cn-hangzhou-i&quot;,     &quot;instanceType&quot;: &quot;ecs.c5.large&quot;,     &quot;diskCategory&quot;: &quot;cloud_essd&quot;,     &quot;diskPerformanceLevel&quot;: &quot;PL0&quot;,     &quot;diskEncrypted&quot;: true,     &quot;vpcId&quot;: &quot;vpc-xxx&quot;,     &quot;vSwitchId&quot;: &quot;vsw-xxx&quot;,     &quot;securityGroupId&quot;: &quot;sg-xxx&quot;,     &quot;internetMaxBandwidthOut&quot;: 10,     &quot;ipStrategy&quot;:&quot;auto&quot;,     &quot;autoStart&quot;: true }</p>
+     */
+    @NameInMap("LaunchParameters")
+    public String launchParameters;
+
+    /**
+     * <p>The ID of the instance launch template.</p>
      * 
      * <strong>example:</strong>
      * <p>lt-bp16jovvln1cgaaq****</p>
@@ -126,7 +133,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String launchTemplateId;
 
     /**
-     * <p>The version number of the launch template.</p>
+     * <p>The version of the instance launch template.</p>
      * 
      * <strong>example:</strong>
      * <p>Latest</p>
@@ -135,8 +142,8 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String launchTemplateVersion;
 
     /**
-     * <p>The maximum number of images that are retained for an incremental migration job. Valid values: 1 to 10.</p>
-     * <p>This parameter is required if you set the <code>RunOnce</code> parameter to false.</p>
+     * <p>The maximum number of images retained by default for the incremental migration task. Valid values: 1 to 10.</p>
+     * <p>This parameter is required when the <code>RunOnce</code> parameter is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -145,10 +152,10 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public Integer maxNumberOfImageToKeep;
 
     /**
-     * <p>The name of the migration job. The name must meet the following requirements:</p>
+     * <p>The name of the migration task. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name must be unique.</li>
-     * <li>The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</li>
+     * <li>The task name must be unique.</li>
+     * <li>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -160,8 +167,8 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     /**
      * <p>The network mode for data transmission. Valid values:</p>
      * <ul>
-     * <li>0: Data is transmitted over the Internet. Make sure that the source server can access the Internet.</li>
-     * <li>2: Data is transmitted over a virtual private cloud (VPC). If you set this parameter to 2, you must specify the VSwitchId parameter. You can leave the VpcId parameter empty, the VPC ID can be queried by calling an operation.</li>
+     * <li>0: Internet transmission mode. This mode requires that your source server can access the Internet. Migration data is transmitted over the Internet.</li>
+     * <li>2: Internal network transmission mode. If you select this mode, you must specify the VSwitchId parameter. The VpcId parameter is optional because the service can query it internally through an API operation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -174,14 +181,14 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The parameters of the replication driver. The parameters are fixed key-value pairs of the JSON format. The value can be up to 2,048 characters in length.</p>
-     * <p>A replication driver is a tool that is used to replicate the data of a source server to an intermediate instance. The parameters vary based on the replication driver type. If you use a Server Migration Tool (SMT) driver, you can set the following parameters:</p>
+     * <p>The parameter information of the replication driver. The parameter information is a JSON-formatted key-value pair with fixed keys. Maximum length: 2,048 characters.</p>
+     * <p>A replication driver is a tool used to replicate data from the source server to the intermediate instance. Different replication drivers may support different parameters. The SMT replication driver currently supports the following parameters:</p>
      * <ul>
-     * <li>bandwidth_limit: the maximum bandwidth for data transmission.</li>
-     * <li>compress_level: the compression ratio of data to be transmitted.</li>
-     * <li>checksum: specifies whether to enable checksum verification</li>
+     * <li>bandwidth_limit: the bandwidth limit for transmission speed.</li>
+     * <li>compress_level: the compression ratio for transmission.</li>
+     * <li>checksum: specifies whether to enable checksum verification.</li>
      * </ul>
-     * <p>For more information about the replication driver, see the response parameter <code>SourceServers.ReplicationDriver</code> of the <a href="https://help.aliyun.com/document_detail/2402126.html">DescribeSourceServers</a> operation.</p>
+     * <p>For the values of the replication driver, see the <code>SourceServers.ReplicationDriver</code> response parameter in <a href="https://help.aliyun.com/document_detail/2402126.html">DescribeSourceServers</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;bandwidth_limit&quot;:0,&quot;compress_level&quot;:1,&quot;checksum&quot;:true}</p>
@@ -193,10 +200,10 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The time when the migration job is executed. SMC starts the migration job at the specified time.</p>
-     * <p>Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</p>
+     * <p>The scheduled start time of the migration task. SMC automatically starts the migration task at the specified time.</p>
+     * <p>The time must follow the ISO 8601 standard and use UTC. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</p>
      * <blockquote>
-     * <p> If ScheduledStartTime is left empty, SMC does not automatically start the migration job. In this case, you must call the <a href="https://help.aliyun.com/document_detail/121823.html">StartReplicationJob</a> operation to start the migration job.</p>
+     * <p>If the start time is left empty, SMC does not automatically start the migration task. You must call the <a href="https://help.aliyun.com/document_detail/121823.html">StartReplicationJob</a> operation to start the task.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -206,15 +213,15 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String scheduledStartTime;
 
     /**
-     * <p>The partition information of the system disk.</p>
+     * <p>The partition list of the system cloud disk.</p>
      */
     @NameInMap("SystemDiskPart")
     public java.util.List<ModifyReplicationJobAttributeRequestSystemDiskPart> systemDiskPart;
 
     /**
-     * <p>The system disk size of the destination ECS instance. Unit: GiB. Valid values: 20 to 500.</p>
+     * <p>The size of the system cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 500.</p>
      * <blockquote>
-     * <p> The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.</p>
+     * <p>The value of this parameter must be greater than the actual used space of the system cloud disk on the source server. For example, if the source system cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -224,19 +231,19 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public Integer systemDiskSize;
 
     /**
-     * <p>The type of destination to which the source server is migrated. You can modify the value only before the migration job starts. Valid values:</p>
+     * <p>The target type for migration delivery. This parameter can only be modified before the migration task is started. Valid values:</p>
      * <ul>
-     * <li>Image: After the migration job is complete, Server Migration Center (SMC) generates a destination Elastic Compute Service (ECS) image for the source server. You can use the image to create an ECS instance.</li>
-     * <li>ContainerImage: After the migration job is complete, SMC generates a container image for the source server. You can use the container image in Container Registry.</li>
-     * <li>TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the <code>InstanceId</code> parameter.</li>
+     * <li>Image: After the migration succeeds, Server Migration Center (SMC) generates an Alibaba Cloud image for your source server. You can use this image to create an ECS instance to complete the migration to Alibaba Cloud.</li>
+     * <li>ContainerImage: After the migration succeeds, SMC generates a container image for your source server. You can use this image in Container Registry.</li>
+     * <li>TargetInstance: After the migration succeeds, SMC migrates your migration source directly to the target instance. When you set this parameter to TargetInstance, you must also specify the <code>InstanceId</code> parameter.</li>
      * </ul>
      * <blockquote>
+     * <ul>
+     * <li>The value of this parameter is not case-sensitive.</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>The value of this parameter is not case-sensitive.</p>
-     * </li>
-     * <li><p>SMC does not allow you to migrate Windows servers or servers that run operating systems on the ARM architecture to Container Registry.</p>
-     * </li>
+     * <li>Windows and ARM-based operating systems do not support migration to container images.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -246,7 +253,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The ID of the vSwitch in the VPC.</p>
+     * <p>The ID of the vSwitch in the specified VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-bp1ddbrxdlrcbim46****</p>
@@ -255,14 +262,14 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The time when the migration job expires. You can schedule the migration job to expire 7 to 90 days after the job is created.</p>
+     * <p>The expiration time of the migration task. Valid values: 7 days to 90 days after the migration task is created.</p>
      * <ul>
-     * <li>This parameter can be modified only if the migration job is in the Ready, Running, Stopped, InError, or Waiting state.</li>
-     * <li>Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</li>
-     * <li>If you do not specify this parameter, the migration job does not expire.</li>
-     * <li>After a migration job expires, the job state changes to Expired. SMC retains the migration job for seven days after the job expires. After the job is retained for seven days, SMC deletes the migration job.</li>
+     * <li>The expiration time can only be modified when the migration task is in the Ready, Running, Stopped, InError, or Waiting state.</li>
+     * <li>The expiration time must follow the ISO 8601 standard and use UTC. The format is <code>YYYY-MM-DDThh:mm:ssZ</code>. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).</li>
+     * <li>If the expiration time is left empty, the task is valid indefinitely.</li>
+     * <li>After the task expires, it is marked as expired and retained for 7 days. The system automatically cleans it up after 7 days.</li>
      * </ul>
-     * <p>By default, a migration job is valid for 30 days after it is created.</p>
+     * <p>Default value: 30 days after the migration task is created, which means the default validity period of the migration task is 30 days after creation.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-06-04T13:35:00Z</p>
@@ -271,7 +278,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     public String validTime;
 
     /**
-     * <p>The ID of the VPC for which an Express Connect circuit or VPN gateway is configured.</p>
+     * <p>The ID of the VPC that is configured with Express Connect or a VPN gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp1vwnn14rqpyiczj****</p>
@@ -370,6 +377,14 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
     }
     public String getJobId() {
         return this.jobId;
+    }
+
+    public ModifyReplicationJobAttributeRequest setLaunchParameters(String launchParameters) {
+        this.launchParameters = launchParameters;
+        return this;
+    }
+    public String getLaunchParameters() {
+        return this.launchParameters;
     }
 
     public ModifyReplicationJobAttributeRequest setLaunchTemplateId(String launchTemplateId) {
@@ -494,7 +509,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
 
     public static class ModifyReplicationJobAttributeRequestDataDiskPart extends TeaModel {
         /**
-         * <p>Specifies whether to enable block replication for partition N in the destination data disk. Valid values:</p>
+         * <p>Specifies whether to enable block replication for partition N on target data cloud disk N. Valid values:</p>
          * <ul>
          * <li>true</li>
          * <li>false</li>
@@ -507,9 +522,9 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
         public Boolean block;
 
         /**
-         * <p>The ID of partition N in the destination data disk.</p>
+         * <p>The device identifier of partition N on target data cloud disk N.</p>
          * <blockquote>
-         * <p> The partitions in the destination data disk are arranged in the same sequential order as those in the source data disk.</p>
+         * <p>For the actual value of N, refer to the partition device identifier of the migration source.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -519,9 +534,9 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The size of partition N in the destination data disk. Unit: bytes. The default value is equal to the corresponding size of the partition in the source data disk.</p>
+         * <p>The size of partition N on target data cloud disk N. Unit: bytes. Default value: the size of the corresponding partition on the source data cloud disk.</p>
          * <blockquote>
-         * <p> The total size of all partitions in the destination data disk cannot exceed the size of the destination data disk.</p>
+         * <p>The size of a partition cannot exceed the size of the data cloud disk, and the total size of all partitions on the same data cloud disk cannot exceed the size of the data cloud disk.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -563,10 +578,10 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
 
     public static class ModifyReplicationJobAttributeRequestDataDisk extends TeaModel {
         /**
-         * <p>The index of data disk N on the destination ECS instance. Valid values of N: 1 to 16.</p>
-         * <p>Data disks on a destination ECS instance are arranged in a sequential order that starts from 1.</p>
+         * <p>The index of the data cloud disk on the target ECS instance. Valid values: 1 to 16.</p>
+         * <p>The initial value is 1.</p>
          * <blockquote>
-         * <p> You can create a destination data disk only for a source server that has data disks.</p>
+         * <p>You can only create target data cloud disks for data cloud disks that exist on the source server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -576,15 +591,15 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
         public Integer index;
 
         /**
-         * <p>The information about partitions.</p>
+         * <p>The partition list.</p>
          */
         @NameInMap("Part")
         public java.util.List<ModifyReplicationJobAttributeRequestDataDiskPart> part;
 
         /**
-         * <p>The size of the data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.</p>
+         * <p>The size of the data cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 32768.</p>
          * <blockquote>
-         * <p> The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.</p>
+         * <p>The value of this parameter must be greater than the actual used space of the data cloud disk on the source server. For example, if the source data cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -626,7 +641,7 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
 
     public static class ModifyReplicationJobAttributeRequestSystemDiskPart extends TeaModel {
         /**
-         * <p>Specifies whether to enable block replication for partition N in the destination system disk. Valid values:</p>
+         * <p>Specifies whether to enable block replication for partition N on the target system cloud disk. Valid values:</p>
          * <ul>
          * <li>true</li>
          * <li>false</li>
@@ -639,9 +654,9 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
         public Boolean block;
 
         /**
-         * <p>The ID of partition N in the destination system disk.</p>
+         * <p>The device identifier of partition N on the target system cloud disk.</p>
          * <blockquote>
-         * <p> The partitions in the destination system disk are arranged in the same sequential order as those in the source system disk.</p>
+         * <p>For the actual value of N, refer to the partition device identifier of the migration source.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -651,9 +666,9 @@ public class ModifyReplicationJobAttributeRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The size of partition N in the destination system disk. Unit: bytes. The default value is equal to the partition size of the source system disk.</p>
+         * <p>The size of partition N on the target system cloud disk. Unit: bytes. Default value: the size of the corresponding partition on the source system cloud disk.</p>
          * <blockquote>
-         * <p> The total size of all partitions in the destination system disk cannot exceed the size of the destination system disk.</p>
+         * <p>The size of a partition cannot exceed the size of the system cloud disk, and the total size of all partitions on the system cloud disk cannot exceed the size of the system cloud disk.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

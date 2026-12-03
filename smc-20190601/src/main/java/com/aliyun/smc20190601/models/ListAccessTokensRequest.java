@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAccessTokensRequest extends TeaModel {
     /**
-     * <p>The information about activation codes.</p>
+     * <p>The collection of activation code information.</p>
      */
     @NameInMap("AccessTokenId")
     public java.util.List<String> accessTokenId;
@@ -28,9 +28,12 @@ public class ListAccessTokensRequest extends TeaModel {
     /**
      * <p>The status of the activation code. Valid values:</p>
      * <ul>
-     * <li>activated</li>
-     * <li>unactivated</li>
-     * <li>expired</li>
+     * <li><p>activated: Activated.</p>
+     * </li>
+     * <li><p>unactivated: Unactivated.</p>
+     * </li>
+     * <li><p>expired: Expired.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

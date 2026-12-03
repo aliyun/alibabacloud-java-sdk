@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesRequest extends TeaModel {
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -17,7 +17,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The IDs of SMC resources. SMC resources include migration sources and migration jobs. You can specify a maximum of 50 SMC resource IDs.</p>
+     * <p>The IDs of the SMC resources, including migration sources and migration tasks. The list can contain up to 50 IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>s-bp1e2fsl57knvuug****</p>
@@ -29,10 +29,10 @@ public class ListTagResourcesRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The type of the SMC resource. Valid values:</p>
+     * <p>The SMC resource type. Valid values:</p>
      * <ul>
-     * <li>sourceserver: migration source.</li>
-     * <li>replicationjob: migration job.</li>
+     * <li>sourceserver: migration source</li>
+     * <li>replicationjob: migration task</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -43,7 +43,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tags that are attached to SMC resources.</p>
+     * <p>The tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<ListTagResourcesRequestTag> tag;
@@ -103,13 +103,13 @@ public class ListTagResourcesRequest extends TeaModel {
 
     public static class ListTagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N. The tag key must be 1 to 64 characters in length. Valid values of N: 1 to 20.</p>
-         * <p>Tag.N is used for exact match of SMC resources to which the tag is attached. Tag N consists of a key-value pair.</p>
+         * <p>The tag key of the SMC resource. The tag key must be 1 to 64 characters in length. N ranges from 1 to 20.</p>
+         * <p>Tag.N is used to precisely search for SMC resources bound to specific tags and consists of a key-value pair.</p>
          * <ul>
          * <li>Tag keys and values are case-sensitive.</li>
-         * <li>If you set only the Tag.N.Key parameter, all resources to which the specified tags are attached are returned.</li>
-         * <li>If you set only the Tag.N.Value parameter, the error message InvalidParameter.TagValue is returned.</li>
-         * <li>If you specify multiple tag key-value pairs at a time, only SMC resources that match all tag key-value pairs are returned.</li>
+         * <li>If only Tag.N.Key is specified, all resources associated with the tag key are returned.</li>
+         * <li>If only Tag.N.Value is specified, the InvalidParameter.TagValue error is returned.</li>
+         * <li>If multiple tag key-value pairs are specified, only SMC resources that match all the specified tag key-value pairs are returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class ListTagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N. The value must be 1 to 64 characters in length. Valid values of N: 1 to 20.</p>
+         * <p>The tag value of the SMC resource. The tag value must be 1 to 64 characters in length. N ranges from 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

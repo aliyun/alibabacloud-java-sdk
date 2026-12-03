@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteSourceServerRequest extends TeaModel {
     /**
-     * <p>Specifies whether to forcibly delete the migration source. Valid values:</p>
+     * <p>Specifies whether to force delete the migration source. Valid values:</p>
      * <ul>
-     * <li>true: forcibly deletes the migration source and the migration job created for the migration source, and releases the intermediate resources of the migration job.</li>
-     * <li>false: does not delete the migration source if a migration job is created for the migration source.</li>
+     * <li>true: Force deletes the migration source, the associated migration tasks, and the intermediate resources of the tasks.</li>
+     * <li>false: The migration source cannot be deleted if it is associated with a migration task.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DeleteSourceServerRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The migration source ID.</p>
+     * <p>The ID of the migration source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

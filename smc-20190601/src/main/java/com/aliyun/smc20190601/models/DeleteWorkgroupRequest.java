@@ -15,7 +15,7 @@ public class DeleteWorkgroupRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>w-***</p>
+     * <p>w-bp10geepnj916e3d****</p>
      */
     @NameInMap("WorkgroupId")
     public String workgroupId;
