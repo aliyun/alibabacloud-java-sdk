@@ -29,7 +29,7 @@ public class CreateAgenticSqlExecuteCredentialResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</p>
@@ -100,16 +100,16 @@ public class CreateAgenticSqlExecuteCredentialResponseBody extends TeaModel {
          * <p>The AccessKey of the credential.</p>
          * 
          * <strong>example:</strong>
-         * <p>ak_xxxxxxxx</p>
+         * <p>0AHZ****</p>
          */
         @NameInMap("AccessKey")
         public String accessKey;
 
         /**
-         * <p>The AccessSecret of the credential. This value is returned only once when the credential is created. Keep it secure.</p>
+         * <p>The AccessKey secret of the credential. This value is returned only once when the credential is created. Keep it secure.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxx</p>
+         * <p>4nG8R****</p>
          */
         @NameInMap("AccessSecret")
         public String accessSecret;

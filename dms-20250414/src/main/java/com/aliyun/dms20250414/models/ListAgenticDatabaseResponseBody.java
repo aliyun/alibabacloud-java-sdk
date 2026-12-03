@@ -11,7 +11,7 @@ public class ListAgenticDatabaseResponseBody extends TeaModel {
     public java.util.List<AgenticDatabase> data;
 
     /**
-     * <p>The error code returned when a request exception occurs.</p>
+     * <p>The error code returned when an exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class ListAgenticDatabaseResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The maximum number of entries returned per page in the current query.</p>
+     * <p>The maximum number of entries returned per page in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

@@ -3093,7 +3093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a database in Agentic DMS based on the database UUID.</p>
+     * <p>Queries the details of a database in Agentic DMS by database UUID.</p>
      * 
      * @param request GetAgenticDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3125,7 +3125,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a database in Agentic DMS based on the database UUID.</p>
+     * <p>Queries the details of a database in Agentic DMS by database UUID.</p>
      * 
      * @param request GetAgenticDatabaseRequest
      * @return GetAgenticDatabaseResponse
@@ -4531,7 +4531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</p>
+     * <p>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</p>
      * 
      * @param request ListAgenticDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4583,7 +4583,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.</p>
+     * <p>Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.</p>
      * 
      * @param request ListAgenticDatabaseRequest
      * @return ListAgenticDatabaseResponse
@@ -7309,7 +7309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</p>
+     * <p>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</p>
      * 
      * @param request SearchAgenticDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7361,7 +7361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.</p>
+     * <p>Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.</p>
      * 
      * @param request SearchAgenticDatabaseRequest
      * @return SearchAgenticDatabaseResponse

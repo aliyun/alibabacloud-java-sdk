@@ -14,7 +14,7 @@ public class SearchAgenticDatabaseRequest extends TeaModel {
     public String catalogUuid;
 
     /**
-     * <p>The database type. This parameter filters the results exactly by the database type of the data source associated with the catalog. The value is the uppercase name of the database type, such as MYSQL.</p>
+     * <p>The database type. This parameter filters the results by the database type of the data source associated with the catalog. The value must be an uppercase database type name, such as MYSQL.</p>
      * 
      * <strong>example:</strong>
      * <p>MYSQL</p>
@@ -23,7 +23,7 @@ public class SearchAgenticDatabaseRequest extends TeaModel {
     public String dbType;
 
     /**
-     * <p>The environment type. This parameter filters the results exactly by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, and stag.</p>
+     * <p>The environment type. This parameter filters the results by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, stag.</p>
      * 
      * <strong>example:</strong>
      * <p>product</p>
@@ -50,7 +50,7 @@ public class SearchAgenticDatabaseRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The search keyword. It matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.</p>
+     * <p>The search keyword. This parameter matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.</p>
      * 
      * <strong>example:</strong>
      * <p>order</p>

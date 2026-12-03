@@ -190,6 +190,23 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
 
     public static class ModifyCustomAgentResponseBodyDataExecutionConfig extends TeaModel {
         /**
+         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.</strong> Valid values: [0, 1].</p>
+         * <p>Descriptions of specific values:</p>
+         * <ul>
+         * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
+         * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
+         * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
+         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.</li>
+         * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1.0</p>
+         */
+        @NameInMap("ClarificationTendency")
+        public Double clarificationTendency;
+
+        /**
          * <p>Specifies whether to disable appending data sources during the session.</p>
          * 
          * <strong>example:</strong>
@@ -237,6 +254,14 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public static ModifyCustomAgentResponseBodyDataExecutionConfig build(java.util.Map<String, ?> map) throws Exception {
             ModifyCustomAgentResponseBodyDataExecutionConfig self = new ModifyCustomAgentResponseBodyDataExecutionConfig();
             return TeaModel.build(map, self);
+        }
+
+        public ModifyCustomAgentResponseBodyDataExecutionConfig setClarificationTendency(Double clarificationTendency) {
+            this.clarificationTendency = clarificationTendency;
+            return this;
+        }
+        public Double getClarificationTendency() {
+            return this.clarificationTendency;
         }
 
         public ModifyCustomAgentResponseBodyDataExecutionConfig setForbiddenAppendDataSource(Boolean forbiddenAppendDataSource) {

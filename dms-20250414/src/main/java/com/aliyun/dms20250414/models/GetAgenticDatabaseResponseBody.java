@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetAgenticDatabaseResponseBody extends TeaModel {
     /**
-     * <p>The database details.</p>
+     * <p>The details of the database.</p>
      */
     @NameInMap("Data")
     public AgenticDatabase data;
 
     /**
-     * <p>The error code returned when an exception occurs during the request.</p>
+     * <p>The error code returned when an exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned when the API call fails.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>67E910F2-4B62-5B0C-ACA3-7547695C****</p>
@@ -38,9 +38,9 @@ public class GetAgenticDatabaseResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
      * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
