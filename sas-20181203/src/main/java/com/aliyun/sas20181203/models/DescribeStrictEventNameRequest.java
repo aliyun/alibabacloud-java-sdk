@@ -17,6 +17,18 @@ public class DescribeStrictEventNameRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeStrictEventNameRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeStrictEventNameRequest self = new DescribeStrictEventNameRequest();
         return TeaModel.build(map, self);
@@ -28,6 +40,14 @@ public class DescribeStrictEventNameRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeStrictEventNameRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

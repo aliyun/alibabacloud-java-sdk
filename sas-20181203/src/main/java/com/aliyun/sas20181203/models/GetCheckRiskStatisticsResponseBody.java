@@ -14,13 +14,13 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>An array consisting of the statistics on check items that are used in risk scenarios.</p>
+     * <p>The list of statistics information for check items in risk scenarios.</p>
      */
     @NameInMap("Data")
     public java.util.List<GetCheckRiskStatisticsResponseBodyData> data;
 
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2C455672-2490-5211-84EC-420C7818****</p>
@@ -29,7 +29,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Historical check item statistics.</p>
+     * <p>The historical statistics of check items.</p>
      */
     @NameInMap("Summary")
     public GetCheckRiskStatisticsResponseBodySummary summary;
@@ -73,7 +73,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
 
     public static class GetCheckRiskStatisticsResponseBodyDataSubStatistics extends TeaModel {
         /**
-         * <p>The name of the baseline type.</p>
+         * <p>The name of the baseline category.</p>
          * 
          * <strong>example:</strong>
          * <p>weak_password</p>
@@ -82,7 +82,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public String alias;
 
         /**
-         * <p>The number of high-risk items.</p>
+         * <p>The number of high-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -91,7 +91,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer highWarningCount;
 
         /**
-         * <p>The number of low-risk items.</p>
+         * <p>The number of low-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -100,7 +100,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer lowWarningCount;
 
         /**
-         * <p>The number of medium-risk items.</p>
+         * <p>The number of medium-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -127,7 +127,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer totalCount;
 
         /**
-         * <p>The baseline type.</p>
+         * <p>The baseline category.</p>
          * 
          * <strong>example:</strong>
          * <p>weak_password</p>
@@ -200,7 +200,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
 
     public static class GetCheckRiskStatisticsResponseBodyData extends TeaModel {
         /**
-         * <p>The number of high-risk items.</p>
+         * <p>The number of high-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>43</p>
@@ -209,7 +209,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer highWarningCount;
 
         /**
-         * <p>The number of low-risk items.</p>
+         * <p>The number of low-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -218,7 +218,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer lowWarningCount;
 
         /**
-         * <p>The number of medium-risk items.</p>
+         * <p>The number of medium-risk check items.</p>
          * 
          * <strong>example:</strong>
          * <p>29</p>
@@ -245,7 +245,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public String sceneName;
 
         /**
-         * <p>The statistics on check items that are used in the risk scenario by baseline type.</p>
+         * <p>The list of statistics information for baseline categorization check items in the risk scenario.</p>
          */
         @NameInMap("SubStatistics")
         public java.util.List<GetCheckRiskStatisticsResponseBodyDataSubStatistics> subStatistics;
@@ -324,7 +324,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
 
     public static class GetCheckRiskStatisticsResponseBodySummary extends TeaModel {
         /**
-         * <p>Check items handled today.</p>
+         * <p>The number of check items handled today.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -333,7 +333,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer handledCheckToday;
 
         /**
-         * <p>A risk item exists.</p>
+         * <p>The total number of historically handled check items.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -342,7 +342,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer handledCheckTotal;
 
         /**
-         * <p>Total days since check items were handled.</p>
+         * <p>The number of days for which historically handled check items are counted.</p>
          * 
          * <strong>example:</strong>
          * <p>365</p>
@@ -351,7 +351,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer handledDays;
 
         /**
-         * <p>Check items that failed to pass the check.</p>
+         * <p>The number of failed check items.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -360,7 +360,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer riskCheckCnt;
 
         /**
-         * <p>Days since check items failed.</p>
+         * <p>The number of days for which failed check items are counted.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -369,7 +369,7 @@ public class GetCheckRiskStatisticsResponseBody extends TeaModel {
         public Integer riskDays;
 
         /**
-         * <p>Risks to be handled.</p>
+         * <p>The number of pending risks.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

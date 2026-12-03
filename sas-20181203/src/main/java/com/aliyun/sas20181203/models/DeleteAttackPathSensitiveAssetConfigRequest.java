@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAttackPathSensitiveAssetConfigRequest extends TeaModel {
     /**
-     * <p>ID of the attack path sensitive asset configuration.</p>
+     * <p>The ID of the attack path sensitive asset setting.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -30,7 +30,7 @@ public class GetFileDetectReportRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Basic,,ThreatTypes,Intelligences,Sandbox</p>
+     * <p>Basic,ThreatTypes,Intelligences,Sandbox</p>
      */
     @NameInMap("Field")
     public String field;

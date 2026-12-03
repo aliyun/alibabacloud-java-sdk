@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number of the current page when paging is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListHoneypotRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of honeypot IDs.</p>
+     * <p>The honeypot IDs.</p>
      */
     @NameInMap("HoneypotIds")
     public java.util.List<String> honeypotIds;
@@ -47,7 +47,7 @@ public class ListHoneypotRequest extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The maximum number of entries to return per page in a paged query.</p>
+     * <p>The maximum number of entries to return on each page when paging is used.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

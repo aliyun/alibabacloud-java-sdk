@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAttestorsRequest extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeAttestorsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the witness.</p>
+     * <p>The name of the attestor.</p>
      * 
      * <strong>example:</strong>
      * <p>attestor-auto-ad5316</p>
@@ -23,7 +23,7 @@ public class DescribeAttestorsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

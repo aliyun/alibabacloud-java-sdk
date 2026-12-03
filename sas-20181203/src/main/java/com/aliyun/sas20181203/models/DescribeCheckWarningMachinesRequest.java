@@ -26,7 +26,7 @@ public class DescribeCheckWarningMachinesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The instance ID of the asset that you don\&quot;t want to query.</p>
+     * <p>The instance ID of the asset that you don&quot;t want to query.</p>
      * 
      * <strong>example:</strong>
      * <p>2f64e1a0f9316c48*******</p>

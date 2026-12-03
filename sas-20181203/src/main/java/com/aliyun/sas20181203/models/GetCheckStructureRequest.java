@@ -14,10 +14,10 @@ public class GetCheckStructureRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class GetCheckStructureRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -36,10 +36,10 @@ public class GetCheckStructureRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the asset resides. Valid values:</p>
+     * <p>The region of the asset. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: China</li>
-     * <li>ap-southeast-1: outside China.</li>
+     * <li>ap-southeast-1: Global (excluding China)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,6 +47,18 @@ public class GetCheckStructureRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of task sources.</p>
@@ -89,6 +101,14 @@ public class GetCheckStructureRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public GetCheckStructureRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetCheckStructureRequest setTaskSources(java.util.List<String> taskSources) {

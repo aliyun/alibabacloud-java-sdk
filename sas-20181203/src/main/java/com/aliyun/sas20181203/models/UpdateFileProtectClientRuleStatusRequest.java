@@ -13,7 +13,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
      * </li>
      * <li><p>2: Suspicious.</p>
      * </li>
-     * <li><p>3: High-risk.</p>
+     * <li><p>3: High risk.</p>
      * </li>
      * </ul>
      * 
@@ -30,13 +30,22 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public java.util.List<Long> excludeIdList;
 
     /**
+     * <p>The name of the file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
+    @NameInMap("FileName")
+    public String fileName;
+
+    /**
      * <p>The list of rule IDs.</p>
      */
     @NameInMap("IdList")
     public java.util.List<Long> idList;
 
     /**
-     * <p>The operating system type. Valid values:</p>
+     * <p>The type of the operating system. Valid values:</p>
      * <ul>
      * <li><strong>windows</strong>: Windows.</li>
      * <li><strong>linux</strong>: Linux.</li>
@@ -49,7 +58,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The rule action. Valid values:</p>
+     * <p>The action of the rule. Valid values:</p>
      * <ul>
      * <li><p><strong>block</strong>: Block.</p>
      * </li>
@@ -66,7 +75,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public String ruleAction;
 
     /**
-     * <p>The rule name.</p>
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -75,7 +84,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Specifies whether to select all rules.</p>
+     * <p>Specifies whether to select all.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -117,6 +126,14 @@ public class UpdateFileProtectClientRuleStatusRequest extends TeaModel {
     }
     public java.util.List<Long> getExcludeIdList() {
         return this.excludeIdList;
+    }
+
+    public UpdateFileProtectClientRuleStatusRequest setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
+    public String getFileName() {
+        return this.fileName;
     }
 
     public UpdateFileProtectClientRuleStatusRequest setIdList(java.util.List<Long> idList) {

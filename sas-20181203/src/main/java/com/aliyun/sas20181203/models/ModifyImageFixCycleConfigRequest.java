@@ -38,7 +38,7 @@ public class ModifyImageFixCycleConfigRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;type\&quot;:\&quot;repo\&quot;,\&quot;target\&quot;:[\&quot;cdp-uat/zentao\&quot;,\&quot;qa-dac/yyuan9\&quot;,\&quot;cafdms-qa/xxl-job-admin\&quot;]}</p>
+     * <p>{&quot;type&quot;:&quot;repo&quot;,&quot;target&quot;:[&quot;cdp-uat/zentao&quot;,&quot;qa-dac/yyuan9&quot;,&quot;cafdms-qa/xxl-job-admin&quot;]}</p>
      */
     @NameInMap("ImageFixTarget")
     public String imageFixTarget;

@@ -17,7 +17,7 @@ public class DescribeImageBaselineItemListRequest extends TeaModel {
      * <p>The key of the baseline name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Access Key泄露</p>
+     * <p>Access key leakage</p>
      */
     @NameInMap("BaselineNameKey")
     public String baselineNameKey;

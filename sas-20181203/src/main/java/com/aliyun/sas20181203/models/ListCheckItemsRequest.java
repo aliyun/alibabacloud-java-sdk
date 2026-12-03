@@ -23,13 +23,13 @@ public class ListCheckItemsRequest extends TeaModel {
     public String checkShowName;
 
     /**
-     * <p>The source type of the situational awareness check item.</p>
+     * <p>The source type of the Threat Detection Service check item.</p>
      */
     @NameInMap("CheckTypes")
     public java.util.List<String> checkTypes;
 
     /**
-     * <p>Specifies the page number to display when performing a paginated query. The starting value is <strong>1</strong>, and the default value is <strong>1</strong>.</p>
+     * <p>The page number of the current page to return during a paged query. For paging, pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,12 +38,10 @@ public class ListCheckItemsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language type for requests and responses. The default value is <strong>zh</strong>. Values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,9 +51,9 @@ public class ListCheckItemsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.</p>
+     * <p>The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>It is recommended that the PageSize value is not left empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,6 +61,18 @@ public class ListCheckItemsRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The status of the check item.</p>
@@ -121,6 +131,14 @@ public class ListCheckItemsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListCheckItemsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckItemsRequest setStatuses(java.util.List<String> statuses) {

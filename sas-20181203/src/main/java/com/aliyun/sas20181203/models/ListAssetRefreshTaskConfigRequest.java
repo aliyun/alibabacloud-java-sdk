@@ -9,7 +9,7 @@ public class ListAssetRefreshTaskConfigRequest extends TeaModel {
      * <ul>
      * <li><strong>0</strong>: host refresh task</li>
      * <li><strong>1</strong>: cloud service refresh task</li>
-     * <li><strong>2</strong>: AccessKey scheduled verification task.</li>
+     * <li><strong>2</strong>: AccessKey scheduled verification task</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,19 @@ public class ListAssetRefreshTaskConfigRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the AccessKey record specified when querying an AccessKey scheduled verification task.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The ID of the specified AccessKey record when querying the AccessKey scheduled verification task.</p>
      * 
      * <strong>example:</strong>
      * <p>2295</p>
@@ -55,6 +67,14 @@ public class ListAssetRefreshTaskConfigRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public ListAssetRefreshTaskConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAssetRefreshTaskConfigRequest setTargetId(Long targetId) {

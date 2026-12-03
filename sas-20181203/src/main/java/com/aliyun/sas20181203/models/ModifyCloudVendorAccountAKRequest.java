@@ -69,7 +69,7 @@ public class ModifyCloudVendorAccountAKRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;product\&quot;:\&quot;webFirewall\&quot;,\&quot;remark\&quot;:\&quot;remark\&quot;}</p>
+     * <p>{&quot;product&quot;:&quot;webFirewall&quot;,&quot;remark&quot;:&quot;remark&quot;}</p>
      */
     @NameInMap("ExtendInfo")
     public String extendInfo;

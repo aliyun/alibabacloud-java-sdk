@@ -14,7 +14,7 @@ public class DescribeOnceTaskRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The timestamp when the root task ends. Unit: milliseconds.</p>
+     * <p>The timestamp when the root task ended. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1651766520000</p>
@@ -23,7 +23,7 @@ public class DescribeOnceTaskRequest extends TeaModel {
     public Long endTimeQuery;
 
     /**
-     * <p>The number of client tasks per page for paging. Default value: <strong>20</strong>, which indicates that each page contains 20 client tasks.</p>
+     * <p>The number of client tasks per page in a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,10 +32,22 @@ public class DescribeOnceTaskRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>176618589410****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The root task ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeOnceTask~~">DescribeOnceTask</a> operation and specify TaskType to query the root task list. You can obtain this parameter from TaskManageResponseList[].TaskId in the response.
-     * <strong>TaskType</strong> and <strong>RootTaskId</strong> cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.</p>
+     * <p>You can call the <a href="~~DescribeOnceTask~~">DescribeOnceTask</a> operation and specify TaskType to query the root task list. Obtain this parameter from TaskManageResponseList[].TaskId in the response.
+     * You must specify at least one of <strong>TaskType</strong> and <strong>RootTaskId</strong>. If neither is specified, the API returns an HTTP 400 error with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,7 +59,7 @@ public class DescribeOnceTaskRequest extends TeaModel {
     /**
      * <p>The source of the task. Valid values include but are not limited to:</p>
      * <ul>
-     * <li><strong>schedule</strong>: automatic scheduling of vulnerability scanning</li>
+     * <li><strong>schedule</strong>: automatic scheduling for vulnerability scanning</li>
      * <li><strong>console</strong>: one-click detection in the vulnerability scanning console</li>
      * </ul>
      * 
@@ -58,7 +70,7 @@ public class DescribeOnceTaskRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The timestamp when the root task starts. Unit: milliseconds.</p>
+     * <p>The timestamp when the root task started. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1651737301000</p>
@@ -83,7 +95,7 @@ public class DescribeOnceTaskRequest extends TeaModel {
      * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M task</li>
      * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</li>
      * <li><strong>ASSET_REFRESH_HOST</strong>: host asset synchronization task<blockquote>
-     * <p><strong>TaskType</strong> and <strong>RootTaskId</strong> cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.</p>
+     * <p>You must specify at least one of <strong>TaskType</strong> and <strong>RootTaskId</strong>. If neither is specified, the API returns an HTTP 400 error with the error code -101.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -121,6 +133,14 @@ public class DescribeOnceTaskRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeOnceTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeOnceTaskRequest setRootTaskId(String rootTaskId) {

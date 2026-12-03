@@ -7,14 +7,10 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     /**
      * <p>The alert notification level. Valid values:</p>
      * <ul>
-     * <li><p>0: No alerts.</p>
-     * </li>
-     * <li><p>1: Reminder.</p>
-     * </li>
-     * <li><p>2: Suspicious.</p>
-     * </li>
-     * <li><p>3: High-risk.</p>
-     * </li>
+     * <li>0: no alert</li>
+     * <li>1: reminder</li>
+     * <li>2: suspicious</li>
+     * <li>3: high-risk</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,16 +26,25 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     public java.util.List<Long> excludeIdList;
 
     /**
+     * <p>The file name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
+    @NameInMap("FileName")
+    public String fileName;
+
+    /**
      * <p>The list of policy IDs.</p>
      */
     @NameInMap("IdList")
     public java.util.List<Long> idList;
 
     /**
-     * <p>The type of the operating system. Valid values:</p>
+     * <p>The operating system type. Valid values:</p>
      * <ul>
-     * <li><strong>windows</strong>: Windows.</li>
-     * <li><strong>linux</strong>: Linux.</li>
+     * <li><strong>windows</strong>: Windows</li>
+     * <li><strong>linux</strong>: Linux</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,11 +54,11 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The action of the policy. Valid values:</p>
+     * <p>The action to be performed by the policy. Valid values:</p>
      * <ul>
-     * <li><strong>monitor</strong>: Alert.</li>
-     * <li><strong>block</strong>: Block.</li>
-     * <li><strong>pass</strong>: Allow.</li>
+     * <li><strong>monitor</strong>: alert</li>
+     * <li><strong>block</strong>: block</li>
+     * <li><strong>pass</strong>: allow</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,7 +77,7 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Specifies whether to select all.</p>
+     * <p>Specifies whether to select all items.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -100,6 +105,14 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     }
     public java.util.List<Long> getExcludeIdList() {
         return this.excludeIdList;
+    }
+
+    public DeleteFileProtectClientRuleRequest setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
+    public String getFileName() {
+        return this.fileName;
     }
 
     public DeleteFileProtectClientRuleRequest setIdList(java.util.List<Long> idList) {

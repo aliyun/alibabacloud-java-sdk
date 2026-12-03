@@ -5,18 +5,18 @@ import com.aliyun.tea.*;
 
 public class DeleteCheckPolicyRequest extends TeaModel {
     /**
-     * <p>Array of policies to delete</p>
+     * <p>The array of policies to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("PolicyIds")
     public java.util.List<Long> policyIds;
 
     /**
-     * <p>Policy type for custom check rule:</p>
+     * <p>The policy type of the custom check item rule. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: Standard-level policy</li>
-     * <li><strong>REQUIREMENT</strong>: Requirement-level policy</li>
-     * <li><strong>SECTION</strong>: Section-level policy</li>
+     * <li><strong>STANDARD</strong>: standard</li>
+     * <li><strong>REQUIREMENT</strong>: requirement</li>
+     * <li><strong>SECTION</strong>: section</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,6 +25,9 @@ public class DeleteCheckPolicyRequest extends TeaModel {
      */
     @NameInMap("PolicyType")
     public String policyType;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DeleteCheckPolicyRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteCheckPolicyRequest self = new DeleteCheckPolicyRequest();
@@ -45,6 +48,14 @@ public class DeleteCheckPolicyRequest extends TeaModel {
     }
     public String getPolicyType() {
         return this.policyType;
+    }
+
+    public DeleteCheckPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

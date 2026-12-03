@@ -5,13 +5,22 @@ import com.aliyun.tea.*;
 
 public class DescribeSuspiciousUUIDConfigRequest extends TeaModel {
     /**
-     * <p>The defense type of the proactive defense to query. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The type of proactive defense to query. Valid values:</p>
      * <ul>
-     * <li><strong>auto_breaking</strong>: Anti-virus.</li>
-     * <li><strong>ransomware_breaking</strong>: Anti-ransomware (bait capture).</li>
-     * <li><strong>webshell_cloud_breaking</strong>: Web shell connection defense.</li>
-     * <li><strong>alinet</strong>: Malicious network behavior defense.</li>
-     * <li><strong>alisecguard</strong>: Client self-protection.</li>
+     * <li><strong>auto_breaking</strong>: anti-virus</li>
+     * <li><strong>ransomware_breaking</strong>: anti-ransomware (bait capture)</li>
+     * <li><strong>webshell_cloud_breaking</strong>: web shell connection defense</li>
+     * <li><strong>alinet</strong>: malicious network behavior defense</li>
+     * <li><strong>alisecguard</strong>: client self-protection</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -24,6 +33,14 @@ public class DescribeSuspiciousUUIDConfigRequest extends TeaModel {
     public static DescribeSuspiciousUUIDConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeSuspiciousUUIDConfigRequest self = new DescribeSuspiciousUUIDConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeSuspiciousUUIDConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSuspiciousUUIDConfigRequest setType(String type) {

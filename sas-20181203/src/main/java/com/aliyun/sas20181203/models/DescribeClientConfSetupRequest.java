@@ -5,6 +5,18 @@ import com.aliyun.tea.*;
 
 public class DescribeClientConfSetupRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>Specifies the client resource tag to query.</p>
      * <p>This parameter is required.</p>
      * 
@@ -32,6 +44,14 @@ public class DescribeClientConfSetupRequest extends TeaModel {
     public static DescribeClientConfSetupRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeClientConfSetupRequest self = new DescribeClientConfSetupRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeClientConfSetupRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClientConfSetupRequest setStrategyTag(String strategyTag) {

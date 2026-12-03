@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainSecureRiskListRequest extends TeaModel {
     /**
-     * <p>The identifier of the request source. Set the value to sas.</p>
+     * <p>The source identifier of the request. Set the value to sas.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -14,10 +14,10 @@ public class DescribeDomainSecureRiskListRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeDomainSecureRiskListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>124.78.<em>.</em></p>

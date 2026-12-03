@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     /**
-     * <p>The list of event IDs.</p>
+     * <p>The list of specified event IDs.</p>
      */
     @NameInMap("EventIdList")
     public java.util.List<Long> eventIdList;
 
     /**
-     * <p>The handling remarks.</p>
+     * <p>The handling remark.</p>
      * 
      * <strong>example:</strong>
      * <p>Confirmed</p>
@@ -26,7 +26,7 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     public java.util.List<AddUnknownThreatDetectProcessRequestProcessList> processList;
 
     /**
-     * <p>The list of asset UUIDs for which the process is to be added.</p>
+     * <p>The list of asset UUIDs to which the processes are to be added.</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;
@@ -79,7 +79,7 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
         public String md5;
 
         /**
-         * <p>The path of the process.</p>
+         * <p>The process path.</p>
          * 
          * <strong>example:</strong>
          * <p>/bin/rm</p>
@@ -88,7 +88,7 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
         public String processPath;
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>1330</p>

@@ -18,7 +18,7 @@ public class ListClientUserDefineRulesRequest extends TeaModel {
      * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>规则****</p>
+     * <p>Rule****</p>
      */
     @NameInMap("Name")
     public String name;
@@ -34,7 +34,16 @@ public class ListClientUserDefineRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The types of rules.</p>
+     * <p>The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>network</p>
+     */
+    @NameInMap("RuleCategory")
+    public String ruleCategory;
+
+    /**
+     * <p>The list of rule types.</p>
      */
     @NameInMap("Type")
     public java.util.List<Integer> type;
@@ -66,6 +75,14 @@ public class ListClientUserDefineRulesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListClientUserDefineRulesRequest setRuleCategory(String ruleCategory) {
+        this.ruleCategory = ruleCategory;
+        return this;
+    }
+    public String getRuleCategory() {
+        return this.ruleCategory;
     }
 
     public ListClientUserDefineRulesRequest setType(java.util.List<Integer> type) {

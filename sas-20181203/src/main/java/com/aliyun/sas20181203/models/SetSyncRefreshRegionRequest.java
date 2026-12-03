@@ -7,8 +7,8 @@ public class SetSyncRefreshRegionRequest extends TeaModel {
     /**
      * <p>The access type of the multi-cloud site. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no default site is configured, and you can select regions as needed.</li>
-     * <li><strong>1</strong>: the current site is already the default site.</li>
+     * <li><strong>0</strong>: No default site is configured. You can select this site.</li>
+     * <li><strong>1</strong>: The current site is already the default site.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,18 +18,25 @@ public class SetSyncRefreshRegionRequest extends TeaModel {
     public Integer defaultRegion;
 
     /**
-     * <p>The list of regions to be synchronized for the current site.</p>
+     * <p>The list of regions to synchronize for the current site.</p>
      */
     @NameInMap("RegionIds")
     public java.util.List<String> regionIds;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
-     * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-     * <li><strong>Azure</strong>: Azure.</li>
-     * <li><strong>AWS</strong>: AWS.</li>
+     * <li><strong>Tencent</strong>: Tencent Cloud</li>
+     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+     * <li><strong>Azure</strong>: Azure</li>
+     * <li><strong>AWS</strong>: AWS</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,6 +64,14 @@ public class SetSyncRefreshRegionRequest extends TeaModel {
     }
     public java.util.List<String> getRegionIds() {
         return this.regionIds;
+    }
+
+    public SetSyncRefreshRegionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SetSyncRefreshRegionRequest setVendor(String vendor) {

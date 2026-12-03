@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeHoneypotNodeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow the honeypot to access the Internet. Valid values:</p>
+     * <p>Specifies whether to allow honeypots to access the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Allowed.</li>
      * <li><strong>false</strong>: Not allowed.</li>
@@ -18,7 +18,7 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
     public Boolean allowHoneypotAccessInternet;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -34,7 +34,7 @@ public class UpgradeHoneypotNodeRequest extends TeaModel {
      * <p>The ID of the management node to upgrade.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.
-     * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (400).</p>
+     * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

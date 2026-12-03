@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHoneypotEventTrendRequest extends TeaModel {
     /**
-     * <p>End time, timestamp format.</p>
+     * <p>The end time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1687831329169</p>
@@ -14,7 +14,7 @@ public class GetHoneypotEventTrendRequest extends TeaModel {
     public Long endTimeStamp;
 
     /**
-     * <p>The language of the content within the request and response. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -27,13 +27,13 @@ public class GetHoneypotEventTrendRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The risk levels of the alert events.</p>
+     * <p>The list of risk levels.</p>
      */
     @NameInMap("RiskLevelList")
     public java.util.List<String> riskLevelList;
 
     /**
-     * <p>The source IP address of the attack.</p>
+     * <p>The IP address of the attack source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class GetHoneypotEventTrendRequest extends TeaModel {
     public String srcIp;
 
     /**
-     * <p>Start time, timestamp format.</p>
+     * <p>The start time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1683516557757</p>

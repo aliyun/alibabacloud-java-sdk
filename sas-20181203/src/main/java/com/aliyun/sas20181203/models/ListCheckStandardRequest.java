@@ -25,8 +25,8 @@ public class ListCheckStandardRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,6 +34,13 @@ public class ListCheckStandardRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of task sources.</p>
@@ -44,11 +51,11 @@ public class ListCheckStandardRequest extends TeaModel {
     /**
      * <p>The list of cloud vendors. Valid values:</p>
      * <ul>
-     * <li><strong>ALIYUN</strong>: Alibaba Cloud.</li>
-     * <li><strong>TENCENT</strong>: Tencent Cloud.</li>
-     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-     * <li><strong>MICROSOFT</strong>: Azure.</li>
-     * <li><strong>AWS</strong>: Amazon Web Services (AWS).</li>
+     * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
+     * <li><strong>TENCENT</strong>: Tencent Cloud</li>
+     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+     * <li><strong>MICROSOFT</strong>: Azure</li>
+     * <li><strong>AWS</strong>: Amazon Web Services (AWS)</li>
      * </ul>
      */
     @NameInMap("Vendors")
@@ -89,6 +96,14 @@ public class ListCheckStandardRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListCheckStandardRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckStandardRequest setTaskSources(java.util.List<String> taskSources) {

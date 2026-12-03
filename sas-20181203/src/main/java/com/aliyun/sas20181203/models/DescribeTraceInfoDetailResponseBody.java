@@ -14,10 +14,10 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>The status of the API call. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The API call succeeded.</li>
+     * <li><strong>false</strong>: The API call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The details of the trace graph.</p>
+     * <p>The details of the tracing graph.</p>
      */
     @NameInMap("TraceInfoDetail")
     public DescribeTraceInfoDetailResponseBodyTraceInfoDetail traceInfoDetail;
@@ -72,7 +72,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The end vertex ID of the edge in the trace graph.</p>
+         * <p>The ID of the end vertex of the edge in the tracing graph.</p>
          * 
          * <strong>example:</strong>
          * <p>a1d1fa39e5345dcef3f9712172cxxxxx</p>
@@ -81,7 +81,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String endId;
 
         /**
-         * <p>The start vertex ID of the edge in the trace graph.</p>
+         * <p>The ID of the start vertex of the edge in the tracing graph.</p>
          * 
          * <strong>example:</strong>
          * <p>02b4bf933c8e3bb8b9465eee502xxxxx</p>
@@ -90,7 +90,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String startId;
 
         /**
-         * <p>The point in time.</p>
+         * <p>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-21 10:24:42</p>
@@ -99,7 +99,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String time;
 
         /**
-         * <p>The type of the edge in the trace graph.</p>
+         * <p>The type of the edge in the tracing graph.</p>
          * 
          * <strong>example:</strong>
          * <p>trigger_file_alert</p>
@@ -156,7 +156,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
 
     public static class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList extends TeaModel {
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -183,7 +183,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String displayIcon;
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;${logtime}&quot;,&quot;value&quot;:&quot;$!{time}&quot;}]</p>
@@ -219,7 +219,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -248,7 +248,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -355,8 +355,8 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the edge is directed. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: yes</li>
-         * <li><strong>0</strong>: no.</li>
+         * <li><strong>1</strong>: Yes</li>
+         * <li><strong>0</strong>: No</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -393,7 +393,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String relationTypeId;
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Deprecated</p>
@@ -459,7 +459,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>Indicates whether there is a next page.</p>
+         * <p>Indicates whether more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -468,7 +468,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Boolean hasMore;
 
         /**
-         * <p>The type of the neighbor node. The value is fixed as <strong>alert</strong>.</p>
+         * <p>The type of the neighbor node. The value is fixed to <strong>alert</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>alert</p>
@@ -518,7 +518,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The vertex ID.</p>
+         * <p>The ID of the vertex.</p>
          * 
          * <strong>example:</strong>
          * <p>a1d1fa39e5345dcef3f9712172xxxxxx</p>
@@ -536,13 +536,13 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The information about neighbor nodes.</p>
+         * <p>The information about the neighbor nodes.</p>
          */
         @NameInMap("NeighborList")
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList> neighborList;
 
         /**
-         * <p>The point in time.</p>
+         * <p>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-21 10:24:42</p>
@@ -616,25 +616,25 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
 
     public static class DescribeTraceInfoDetailResponseBodyTraceInfoDetail extends TeaModel {
         /**
-         * <p>The edge information in the trace graph.</p>
+         * <p>The edge information in the tracing graph.</p>
          */
         @NameInMap("EdgeList")
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList> edgeList;
 
         /**
-         * <p>The metadata configuration of vertex types.</p>
+         * <p>The metadata configuration information of the vertex type.</p>
          */
         @NameInMap("EntityTypeList")
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList> entityTypeList;
 
         /**
-         * <p>The metadata configuration of edge types.</p>
+         * <p>The metadata configuration information of the edge type.</p>
          */
         @NameInMap("RelationTypeList")
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList> relationTypeList;
 
         /**
-         * <p>The information about all vertices in the trace graph.</p>
+         * <p>The information about all vertices in the tracing graph.</p>
          */
         @NameInMap("VertexList")
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList> vertexList;

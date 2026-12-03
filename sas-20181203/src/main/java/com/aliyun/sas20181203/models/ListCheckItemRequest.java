@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCheckItemRequest extends TeaModel {
     /**
-     * <p>The page number from which query results are displayed. Default value: <strong>1</strong>, which means results start from page 1.</p>
+     * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,10 +14,10 @@ public class ListCheckItemRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,13 +27,20 @@ public class ListCheckItemRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paged query. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to display per page during paging in a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of task sources.</p>
@@ -68,6 +75,14 @@ public class ListCheckItemRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListCheckItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckItemRequest setTaskSources(java.util.List<String> taskSources) {

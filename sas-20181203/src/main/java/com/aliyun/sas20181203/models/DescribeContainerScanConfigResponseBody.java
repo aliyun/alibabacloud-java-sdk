@@ -71,7 +71,7 @@ public class DescribeContainerScanConfigResponseBody extends TeaModel {
          * <p>The container application name.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;alicloud-monitor-controller\&quot;]</p>
+         * <p>[&quot;alicloud-monitor-controller&quot;]</p>
          */
         @NameInMap("AppNames")
         public String appNames;

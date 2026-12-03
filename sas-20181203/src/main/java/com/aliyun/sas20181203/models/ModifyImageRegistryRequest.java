@@ -14,7 +14,7 @@ public class ModifyImageRegistryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The image registry ID. Call the <a href="https://help.aliyun.com/document_detail/471986.html">ListImageRegistry</a> operation to obtain this ID.</p>
+     * <p>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation to obtain the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>390103286</p>
@@ -26,7 +26,7 @@ public class ModifyImageRegistryRequest extends TeaModel {
      * <p>The password.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Demo****pwd</p>
      */
     @NameInMap("Password")
     public String password;
@@ -41,7 +41,7 @@ public class ModifyImageRegistryRequest extends TeaModel {
     public Integer port;
 
     /**
-     * <p>The registry IP address.</p>
+     * <p>The IP address of the registry.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.1</p>
@@ -50,7 +50,7 @@ public class ModifyImageRegistryRequest extends TeaModel {
     public String registryHostIp;
 
     /**
-     * <p>The number of images to scan per hour.</p>
+     * <p>The number of images scanned per hour.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -62,7 +62,7 @@ public class ModifyImageRegistryRequest extends TeaModel {
      * <p>The username.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>demo_user</p>
      */
     @NameInMap("UserName")
     public String userName;

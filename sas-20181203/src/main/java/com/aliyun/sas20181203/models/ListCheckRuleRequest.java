@@ -7,7 +7,7 @@ public class ListCheckRuleRequest extends TeaModel {
     /**
      * <p>The ID of the check item.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> API to get the check item ID.</p>
+     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the check item ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class ListCheckRuleRequest extends TeaModel {
     public String checkName;
 
     /**
-     * <p>The page number displayed in a paginated query.</p>
+     * <p>The page number of the current page returned for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +35,16 @@ public class ListCheckRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Set the language type for the request and response messages. The default is <strong>zh</strong>. Values:</p>
+     * <p>The effective status of the whitelist.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EFFECTIVE</p>
+     */
+    @NameInMap("EffectStatus")
+    public String effectStatus;
+
+    /**
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li>zh: Chinese</li>
      * <li>en: English</li>
@@ -48,7 +57,7 @@ public class ListCheckRuleRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of check items displayed per page in a paginated query. The default value is <strong>20</strong>, indicating 20 check items per page.</p>
+     * <p>The number of check items to return on each page for a paging query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -56,10 +65,13 @@ public class ListCheckRuleRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The type of rule. Default is <strong>WHITE</strong>. Values:</p>
+     * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>WHITE</strong>: Add to whitelist</li>
+     * <li><strong>WHITE</strong>: whitelist</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,10 +81,10 @@ public class ListCheckRuleRequest extends TeaModel {
     public String ruleType;
 
     /**
-     * <p>The scope where the rule applies. Values:</p>
+     * <p>The effective scope of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>INSTNACE</strong>: Instance</li>
-     * <li><strong>ITEM</strong>: Check item</li>
+     * <li><strong>INSTNACE</strong>: instance</li>
+     * <li><strong>ITEM</strong>: check item</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,7 +94,7 @@ public class ListCheckRuleRequest extends TeaModel {
     public String scopeType;
 
     /**
-     * <p>List of task sources.</p>
+     * <p>The list of task sources.</p>
      */
     @NameInMap("TaskSources")
     public java.util.List<String> taskSources;
@@ -116,6 +128,14 @@ public class ListCheckRuleRequest extends TeaModel {
         return this.currentPage;
     }
 
+    public ListCheckRuleRequest setEffectStatus(String effectStatus) {
+        this.effectStatus = effectStatus;
+        return this;
+    }
+    public String getEffectStatus() {
+        return this.effectStatus;
+    }
+
     public ListCheckRuleRequest setLang(String lang) {
         this.lang = lang;
         return this;
@@ -130,6 +150,14 @@ public class ListCheckRuleRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListCheckRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckRuleRequest setRuleType(String ruleType) {

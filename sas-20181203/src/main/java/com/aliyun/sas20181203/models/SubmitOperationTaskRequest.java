@@ -54,6 +54,9 @@ public class SubmitOperationTaskRequest extends TeaModel {
     @NameInMap("RepairTempParam")
     public java.util.List<SubmitOperationTaskRequestRepairTempParam> repairTempParam;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The task type for the submitted task. Valid values:</p>
      * <ul>
@@ -111,6 +114,14 @@ public class SubmitOperationTaskRequest extends TeaModel {
     }
     public java.util.List<SubmitOperationTaskRequestRepairTempParam> getRepairTempParam() {
         return this.repairTempParam;
+    }
+
+    public SubmitOperationTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public SubmitOperationTaskRequest setType(String type) {

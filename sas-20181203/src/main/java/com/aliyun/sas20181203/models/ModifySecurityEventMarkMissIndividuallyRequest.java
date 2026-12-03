@@ -8,7 +8,7 @@ public class ModifySecurityEventMarkMissIndividuallyRequest extends TeaModel {
      * <p>The alert whitelisting rule to delete.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;field\&quot;:\&quot;loginSourceIp\&quot;,\&quot;operate\&quot;:\&quot;contains\&quot;,\&quot;eventType\&quot;:\&quot;SIL_AI_ALERT\&quot;,\&quot;eventName\&quot;:\&quot;login_common_ip\&quot;,\&quot;fieldValue\&quot;:\&quot;10.12.XX.XX\&quot;,\&quot;uuids\&quot;:\&quot;\&quot;}]</p>
+     * <p>[{&quot;field&quot;:&quot;loginSourceIp&quot;,&quot;operate&quot;:&quot;contains&quot;,&quot;eventType&quot;:&quot;SIL_AI_ALERT&quot;,&quot;eventName&quot;:&quot;login_common_ip&quot;,&quot;fieldValue&quot;:&quot;10.12.XX.XX&quot;,&quot;uuids&quot;:&quot;&quot;}]</p>
      */
     @NameInMap("DeleteMarkMissParam")
     public String deleteMarkMissParam;
@@ -26,7 +26,7 @@ public class ModifySecurityEventMarkMissIndividuallyRequest extends TeaModel {
      * <p>The alert whitelisting rule to add.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;field\&quot;:\&quot;location\&quot;,\&quot;operate\&quot;:\&quot;contains\&quot;,\&quot;eventType\&quot;:\&quot;SIL_AI_ALERT\&quot;,\&quot;eventName\&quot;:\&quot;login_common_ip\&quot;,\&quot;fieldValue\&quot;:\&quot;xx\&quot;,\&quot;uuids\&quot;:\&quot;4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx\&quot;}]</p>
+     * <p>[{&quot;field&quot;:&quot;location&quot;,&quot;operate&quot;:&quot;contains&quot;,&quot;eventType&quot;:&quot;SIL_AI_ALERT&quot;,&quot;eventName&quot;:&quot;login_common_ip&quot;,&quot;fieldValue&quot;:&quot;xx&quot;,&quot;uuids&quot;:&quot;4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx&quot;}]</p>
      */
     @NameInMap("InsertMarkMissParam")
     public String insertMarkMissParam;

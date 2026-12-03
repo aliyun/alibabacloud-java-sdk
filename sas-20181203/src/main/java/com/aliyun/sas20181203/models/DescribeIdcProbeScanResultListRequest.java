@@ -11,7 +11,7 @@ public class DescribeIdcProbeScanResultListRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;name\&quot;:\&quot;scannedIp\&quot;,\&quot;value\&quot;:\&quot;192.168.2.11\&quot;}]</p>
+     * <p>[{&quot;name&quot;:&quot;scannedIp&quot;,&quot;value&quot;:&quot;192.168.2.11&quot;}]</p>
      */
     @NameInMap("Criteria")
     public String criteria;

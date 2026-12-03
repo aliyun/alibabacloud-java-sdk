@@ -83,7 +83,7 @@ public class GetServerlessAuthSummaryResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>true</p>
          */
         @NameInMap("HasPreBindSetting")
         public Boolean hasPreBindSetting;

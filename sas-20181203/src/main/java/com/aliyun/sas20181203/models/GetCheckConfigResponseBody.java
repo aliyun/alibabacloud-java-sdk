@@ -26,7 +26,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public java.util.List<Integer> daysOfMonth;
 
     /**
-     * <p>Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:</p>
+     * <p>Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled.</li>
      * <li><strong>false</strong>: Disabled.</li>
@@ -52,7 +52,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Boolean enableAutoCheck;
 
     /**
-     * <p>The end time of the check time period, which indicates the hour of the day. The start time and end time of the query can only be selected from the following time intervals.</p>
+     * <p>The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.</p>
      * <ul>
      * <li><strong>0 to 6</strong>: When the start time is 0, the end time must be set to 6 on the same day.</li>
      * <li><strong>6 to 12</strong>: When the start time is 6, the end time must be set to 12 on the same day.</li>
@@ -67,7 +67,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Integer endTime;
 
     /**
-     * <p>The end time of the check, in seconds from 00:00:00 on the current day. Valid values: 1 to 86400. The value 86400 indicates 00:00:00 on the next day. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks.</p>
+     * <p>The end time of policy execution.</p>
      * 
      * <strong>example:</strong>
      * <p>32399</p>
@@ -76,7 +76,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Integer endTimeSeconds;
 
     /**
-     * <p>Indicates whether the requested ConfigId has a corresponding policy. When the value is false, the operation still returns a success response and the remaining configuration fields are empty. Callers should render an empty state based on this value and not rely on error codes.</p>
+     * <p>Indicates whether the requested ConfigId has a corresponding policy.</p>
      */
     @NameInMap("Exists")
     public Boolean exists;
@@ -84,10 +84,10 @@ public class GetCheckConfigResponseBody extends TeaModel {
     /**
      * <p>The frequency type. Valid values:</p>
      * <ul>
-     * <li>DAILY: daily</li>
-     * <li>WEEKLY: weekly</li>
-     * <li>MONTHLY: monthly</li>
-     * <li>6HOURLY: every 6 hours</li>
+     * <li>DAILY: Daily.</li>
+     * <li>WEEKLY: Weekly.</li>
+     * <li>MONTHLY: Monthly.</li>
+     * <li>6HOURLY: Every 6 hours.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Integer startTime;
 
     /**
-     * <p>The start time of the check, in seconds from 00:00:00 on the current day. Valid values: 0 to 86399. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks. Do not use the derived StartTime to reverse-engineer this value because the conversion is irreversible.</p>
+     * <p>The start time of policy execution.</p>
      * 
      * <strong>example:</strong>
      * <p>25200</p>
@@ -360,9 +360,9 @@ public class GetCheckConfigResponseBody extends TeaModel {
         /**
          * <p>The type of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>RISK</strong>: cloud service configuration management</li>
-         * <li><strong>IDENTITY_PERMISSION</strong>: identity and permission management</li>
-         * <li><strong>COMPLIANCE</strong>: compliance</li>
+         * <li><strong>RISK</strong>: Cloud service configuration management.</li>
+         * <li><strong>IDENTITY_PERMISSION</strong>: Identity and permission management.</li>
+         * <li><strong>COMPLIANCE</strong>: Compliance.</li>
          * </ul>
          * 
          * <strong>example:</strong>

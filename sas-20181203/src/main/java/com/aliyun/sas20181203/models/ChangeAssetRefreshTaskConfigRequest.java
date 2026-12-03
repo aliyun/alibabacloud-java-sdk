@@ -11,13 +11,25 @@ public class ChangeAssetRefreshTaskConfigRequest extends TeaModel {
     public java.util.List<ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs> assetRefreshConfigs;
 
     /**
-     * <p>The region of the Security Center instance.</p>
+     * <p>The region ID of the Security Center instance.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ChangeAssetRefreshTaskConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ChangeAssetRefreshTaskConfigRequest self = new ChangeAssetRefreshTaskConfigRequest();
@@ -40,13 +52,21 @@ public class ChangeAssetRefreshTaskConfigRequest extends TeaModel {
         return this.regionId;
     }
 
+    public ChangeAssetRefreshTaskConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static class ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs extends TeaModel {
         /**
          * <p>The configuration type. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Host refresh task</li>
          * <li><strong>1</strong>: Cloud service refresh task</li>
-         * <li><strong>2</strong>: AccessKey scheduled check task</li>
+         * <li><strong>2</strong>: Scheduled AccessKey (AK) verification task</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -86,7 +106,7 @@ public class ChangeAssetRefreshTaskConfigRequest extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.</p>
+         * <p>The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>2308</p>

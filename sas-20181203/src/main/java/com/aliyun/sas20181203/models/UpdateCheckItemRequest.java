@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class UpdateCheckItemRequest extends TeaModel {
     /**
-     * <p>The help information for the check item.</p>
+     * <p>The help information of the check item.</p>
      */
     @NameInMap("AssistInfo")
     public UpdateCheckItemRequestAssistInfo assistInfo;
 
     /**
-     * <p>The ID of the custom check item to update.</p>
+     * <p>The ID of the custom check item to be updated.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -50,7 +50,7 @@ public class UpdateCheckItemRequest extends TeaModel {
     /**
      * <p>The asset subtype of the cloud service.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class UpdateCheckItemRequest extends TeaModel {
     /**
      * <p>The asset type of the cloud service.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -72,7 +72,7 @@ public class UpdateCheckItemRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark.</p>
@@ -81,11 +81,18 @@ public class UpdateCheckItemRequest extends TeaModel {
     public String remark;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The risk level of the check item. Valid values:</p>
      * <ul>
-     * <li><strong>HIGH</strong>: High.</li>
-     * <li><strong>MEDIUM</strong>: Medium.</li>
-     * <li><strong>LOW</strong>: Low.</li>
+     * <li><strong>HIGH</strong>: High-risk.</li>
+     * <li><strong>MEDIUM</strong>: Medium-risk.</li>
+     * <li><strong>LOW</strong>: Low-risk.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -95,13 +102,13 @@ public class UpdateCheckItemRequest extends TeaModel {
     public String riskLevel;
 
     /**
-     * <p>The IDs of the sections associated with the check item.</p>
+     * <p>The array of section IDs associated with the check item.</p>
      */
     @NameInMap("SectionIds")
     public java.util.List<Long> sectionIds;
 
     /**
-     * <p>The solution information for the check item.</p>
+     * <p>The solution information of the check item.</p>
      */
     @NameInMap("Solution")
     public UpdateCheckItemRequestSolution solution;
@@ -109,13 +116,13 @@ public class UpdateCheckItemRequest extends TeaModel {
     /**
      * <p>The status of the check item. Valid values:</p>
      * <ul>
-     * <li><strong>EDIT</strong>: Being edited.</li>
+     * <li><strong>EDIT</strong>: Editing.</li>
      * <li><strong>RELEASE</strong>: Published.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Changing the status from <strong>Published</strong> to <strong>Being edited</strong> purges all historical records.</li>
-     * <li>Only check items in the <strong>Published</strong> status can be used for checks.</li>
+     * <li>Changing the status from <strong>RELEASE</strong> to <strong>EDIT</strong> clears all history records.</li>
+     * <li>Only check items in the <strong>RELEASE</strong> status can be used for checks.</li>
      * </ul>
      * </blockquote>
      * 
@@ -128,7 +135,7 @@ public class UpdateCheckItemRequest extends TeaModel {
     /**
      * <p>The cloud asset vendor.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain the available vendors.</p>
+     * <p>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve the available vendors.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -204,6 +211,14 @@ public class UpdateCheckItemRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public UpdateCheckItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateCheckItemRequest setRiskLevel(String riskLevel) {
@@ -350,7 +365,7 @@ public class UpdateCheckItemRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The solution content for the check item risk.</p>
+         * <p>The content of the solution for the check item risk.</p>
          * 
          * <strong>example:</strong>
          * <p>custom solution.</p>

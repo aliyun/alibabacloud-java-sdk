@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class UpdateCommonSwitchConfigRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Specifies whether the switch takes effect by default. Valid values:</p>
      * <ul>
@@ -32,6 +35,14 @@ public class UpdateCommonSwitchConfigRequest extends TeaModel {
     public static UpdateCommonSwitchConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateCommonSwitchConfigRequest self = new UpdateCommonSwitchConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public UpdateCommonSwitchConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateCommonSwitchConfigRequest setTargetDefault(String targetDefault) {

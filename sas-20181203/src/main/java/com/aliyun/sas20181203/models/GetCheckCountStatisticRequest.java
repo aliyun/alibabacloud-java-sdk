@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCheckCountStatisticRequest extends TeaModel {
     /**
-     * <p>Language parameter</p>
+     * <p>The language parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -14,16 +14,24 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The type of the statistics. Valid values:</p>
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The data statistics type. Valid values:</p>
      * <ul>
-     * <li><p><strong>user</strong>: the top five users that are granted excessive permissions.</p>
-     * </li>
-     * <li><p><strong>role</strong>: the top five roles that are granted excessive permissions.</p>
-     * </li>
-     * <li><p><strong>instance</strong>: the top five cloud services on which risks are detected.</p>
-     * </li>
-     * <li><p><strong>host</strong>: the top five servers on which baseline risks are detected.</p>
-     * </li>
+     * <li><strong>user</strong>: The top 5 over-authorized users.</li>
+     * <li><strong>role</strong>: The top 5 over-authorized roles.</li>
+     * <li><strong>instance</strong>: The top 5 risky cloud services.</li>
+     * <li><strong>host</strong>: The top 5 servers with baseline risks.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +41,7 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     public String statisticType;
 
     /**
-     * <p>Task source.</p>
+     * <p>The task sources.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -42,7 +50,7 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The cloud service providers.</p>
+     * <p>The list of cloud providers.</p>
      */
     @NameInMap("Vendors")
     public java.util.List<String> vendors;
@@ -58,6 +66,14 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetCheckCountStatisticRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetCheckCountStatisticRequest setStatisticType(String statisticType) {

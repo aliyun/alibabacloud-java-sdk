@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyPostPayModuleSwitchRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -14,23 +14,19 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
-     * <ul>
-     * <li><strong>true</strong>: Performs a dry run only and does not perform the actual operation.</li>
-     * <li><strong>false</strong>: Performs the actual operation.</li>
-     * </ul>
+     * <p>Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>The switch configuration of the EDR module.</p>
+     * <p>The switch configurations for the EDR module.</p>
      */
     @NameInMap("EdrModuleSwitch")
     public ModifyPostPayModuleSwitchRequestEdrModuleSwitch edrModuleSwitch;
 
     /**
-     * <p>Specifies whether to enable the free trial. Default value: false. You cannot modify this parameter.</p>
+     * <p>Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -39,7 +35,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
     public Boolean freeTrial;
 
     /**
-     * <p>Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:</p>
+     * <p>Specifies whether to automatically bind new assets to host and container protection. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: disabled</li>
      * <li><strong>1</strong>: enabled</li>
@@ -70,7 +66,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
     /**
      * <p>The pay-as-you-go instance ID. This parameter is required.</p>
      * <blockquote>
-     * <p>Invoke the <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> operation to obtain this parameter.</p>
+     * <p>Invoke the <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -83,16 +79,16 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
      * <p>The switch status of pay-as-you-go modules. The value is a JSON string. Valid values:</p>
      * <ul>
      * <li>Key:<ul>
-     * <li><strong>VUL</strong>: Vulnerability remediation module</li>
-     * <li><strong>CSPM</strong>: Cloud Security Posture Management (CSPM) module</li>
-     * <li><strong>AGENTLESS</strong>: Agentless detection module</li>
-     * <li><strong>SERVERLESS</strong>: Serverless security module</li>
-     * <li><strong>CTDR</strong>: Cloud Threat Detection and Response (CTDR) module</li>
-     * <li><strong>POST_HOST</strong>: Host and container security module</li>
-     * <li><strong>SDK</strong>: Malicious file detection SDK module</li>
-     * <li><strong>RASP</strong>: Application protection module</li>
-     * <li><strong>CTDR_STORAGE</strong>: Log management module</li>
-     * <li><strong>ANTI_RANSOMWARE</strong>: Anti-ransomware module</li>
+     * <li><strong>VUL</strong>: vulnerability fixing module</li>
+     * <li><strong>CSPM</strong>: cloud security posture management module</li>
+     * <li><strong>AGENTLESS</strong>: agentless detection module</li>
+     * <li><strong>SERVERLESS</strong>: serverless security module</li>
+     * <li><strong>CTDR</strong>: threat analysis and response module</li>
+     * <li><strong>POST_HOST</strong>: host and container security module</li>
+     * <li><strong>SDK</strong>: malicious file detection SDK module</li>
+     * <li><strong>RASP</strong>: application protection module</li>
+     * <li><strong>CTDR_STORAGE</strong>: log management module</li>
+     * <li><strong>ANTI_RANSOMWARE</strong>: anti-ransomware management</li>
      * </ul>
      * </li>
      * <li>Value: 0 indicates disabled, and 1 indicates enabled.</li>
@@ -100,7 +96,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
      * <blockquote>
      * <p>The values of modules that are not specified remain unchanged.</p>
      * </blockquote>
-     * <p><notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</p>
+     * <p><notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;VUL&quot;:1,&quot;CSPM&quot;:0}</p>
@@ -109,9 +105,9 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
     public String postPayModuleSwitch;
 
     /**
-     * <p>The switch status of pay-as-you-go modules.</p>
+     * <p>The switches of pay-as-you-go modules.</p>
      * <blockquote>
-     * <p>Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</p>
+     * <p>Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice></p>
      * </blockquote>
      */
     @NameInMap("PostPayModuleSwitchObj")
@@ -196,11 +192,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
 
     public static class ModifyPostPayModuleSwitchRequestEdrModuleSwitch extends TeaModel {
         /**
-         * <p>Specifies whether to enable automatic binding of new assets to EDR. Valid values:</p>
-         * <ul>
-         * <li><strong>0</strong>: disabled</li>
-         * <li><strong>1</strong>: enabled</li>
-         * </ul>
+         * <p>Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -242,7 +234,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
 
     public static class ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj extends TeaModel {
         /**
-         * <p>The Agentless detection module. Valid values:</p>
+         * <p>The agentless detection module. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: disabled</li>
          * <li><strong>1</strong>: enabled</li>
@@ -255,7 +247,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
         public Integer agentless;
 
         /**
-         * <p>The AI digitalization feature.</p>
+         * <p>The AI digital human module.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -283,7 +275,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
          * <li><strong>1</strong>: enabled</li>
          * </ul>
          * <blockquote>
-         * <p>Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are in shutdown, this module is in shutdown.</p>
+         * <p>Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -306,7 +298,20 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
         public Integer cspm;
 
         /**
-         * <p>The Cloud Threat Detection and Response (CTDR) module. Valid values:</p>
+         * <p>The Agentic cloud security configuration check module. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("CspmInstance")
+        public Integer cspmInstance;
+
+        /**
+         * <p>The threat analysis and response module. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: disabled</li>
          * <li><strong>1</strong>: enabled</li>
@@ -330,6 +335,19 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
          */
         @NameInMap("CtdrStorage")
         public Integer ctdrStorage;
+
+        /**
+         * <p>The image scan module. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("ImageScan")
+        public Integer imageScan;
 
         /**
          * <p>The host and container security module. Valid values:</p>
@@ -371,7 +389,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
         public Integer sdk;
 
         /**
-         * <p>The Serverless security module. Valid values:</p>
+         * <p>The serverless security module. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: disabled</li>
          * <li><strong>1</strong>: enabled</li>
@@ -384,7 +402,7 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
         public Integer serverless;
 
         /**
-         * <p>The vulnerability remediation module. Valid values:</p>
+         * <p>The vulnerability fixing module. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: disabled</li>
          * <li><strong>1</strong>: enabled</li>
@@ -454,6 +472,14 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
             return this.cspm;
         }
 
+        public ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj setCspmInstance(Integer cspmInstance) {
+            this.cspmInstance = cspmInstance;
+            return this;
+        }
+        public Integer getCspmInstance() {
+            return this.cspmInstance;
+        }
+
         public ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj setCtdr(Integer ctdr) {
             this.ctdr = ctdr;
             return this;
@@ -468,6 +494,14 @@ public class ModifyPostPayModuleSwitchRequest extends TeaModel {
         }
         public Integer getCtdrStorage() {
             return this.ctdrStorage;
+        }
+
+        public ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj setImageScan(Integer imageScan) {
+            this.imageScan = imageScan;
+            return this;
+        }
+        public Integer getImageScan() {
+            return this.imageScan;
         }
 
         public ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj setPostHost(Integer postHost) {

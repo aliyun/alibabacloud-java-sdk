@@ -124,6 +124,9 @@ public class GetCheckTimeDimensionStatisticResponseBody extends TeaModel {
     public static class GetCheckTimeDimensionStatisticResponseBodyTimeDimensionStatisticDTO extends TeaModel {
         /**
          * <p>The list of data timestamps.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1712592000000]</p>
          */
         @NameInMap("Dates")
         public java.util.List<Long> dates;

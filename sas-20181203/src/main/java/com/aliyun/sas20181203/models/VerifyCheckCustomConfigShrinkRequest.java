@@ -31,8 +31,11 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
     @NameInMap("RepairConfigs")
     public java.util.List<VerifyCheckCustomConfigShrinkRequestRepairConfigs> repairConfigs;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The validation type for Threat Detection Service parameters. Valid values:</p>
+     * <p>The parameter validation type for Threat Detection Service. Valid values:</p>
      * <ul>
      * <li><strong>REPAIR_CONFIG</strong>: repair and custom parameter validation (default).</li>
      * <li><strong>CHECK_ITEM_CONFIG</strong>: custom check item validation.</li>
@@ -81,6 +84,14 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
         return this.repairConfigs;
     }
 
+    public VerifyCheckCustomConfigShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public VerifyCheckCustomConfigShrinkRequest setType(String type) {
         this.type = type;
         return this;
@@ -91,7 +102,7 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
 
     public static class VerifyCheckCustomConfigShrinkRequestCustomConfigs extends TeaModel {
         /**
-         * <p>The name of the custom configuration item for the check item. The name is unique within the check item.</p>
+         * <p>The name of the custom configuration item for the check item. The name is unique within the same check item.</p>
          * 
          * <strong>example:</strong>
          * <p>IPList</p>
@@ -100,7 +111,7 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.</p>
+         * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</p>
          * 
          * <strong>example:</strong>
          * <p>DELETE</p>
@@ -150,7 +161,7 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
 
     public static class VerifyCheckCustomConfigShrinkRequestRepairConfigs extends TeaModel {
         /**
-         * <p>The ID of the repair flow that corresponds to the repair operation.</p>
+         * <p>The ID of the repair flow corresponding to the repair operation.</p>
          * 
          * <strong>example:</strong>
          * <p>7fec0a3395b345c18f108ffc9fc0****</p>
@@ -159,7 +170,7 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
         public String flowId;
 
         /**
-         * <p>The name of the repair parameter for the check item. The name is unique within the check item.</p>
+         * <p>The name of the repair parameter for the check item. The name is unique within the same check item.</p>
          * 
          * <strong>example:</strong>
          * <p>IPLists</p>
@@ -168,7 +179,7 @@ public class VerifyCheckCustomConfigShrinkRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.</p>
+         * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</p>
          * 
          * <strong>example:</strong>
          * <p>DELETE</p>

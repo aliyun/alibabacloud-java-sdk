@@ -12,7 +12,7 @@ public class SetSensitiveDefineRuleConfigRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;classKey\&quot;: \&quot;password\&quot;, \&quot;ruleList\&quot;: [\&quot;huaweicloud_ak\&quot;, \&quot;ak_leak\&quot;]}]</p>
+     * <p>[{&quot;classKey&quot;: &quot;password&quot;, &quot;ruleList&quot;: [&quot;huaweicloud_ak&quot;, &quot;ak_leak&quot;]}]</p>
      */
     @NameInMap("Config")
     public String config;

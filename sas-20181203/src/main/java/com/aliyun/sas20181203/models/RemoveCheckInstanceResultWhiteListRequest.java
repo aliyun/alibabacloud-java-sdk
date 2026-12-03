@@ -14,10 +14,13 @@ public class RemoveCheckInstanceResultWhiteListRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The instance ID to query. Separate multiple instance IDs with commas (,).</p>
+     * <p>The instance IDs to query. Separate multiple instance IDs with commas (,).</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static RemoveCheckInstanceResultWhiteListRequest build(java.util.Map<String, ?> map) throws Exception {
         RemoveCheckInstanceResultWhiteListRequest self = new RemoveCheckInstanceResultWhiteListRequest();
@@ -38,6 +41,14 @@ public class RemoveCheckInstanceResultWhiteListRequest extends TeaModel {
     }
     public java.util.List<String> getInstanceIds() {
         return this.instanceIds;
+    }
+
+    public RemoveCheckInstanceResultWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

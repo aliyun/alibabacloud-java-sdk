@@ -40,6 +40,9 @@ public class UpdateStrictEventNameRequest extends TeaModel {
     @NameInMap("Operator")
     public String operator;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static UpdateStrictEventNameRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateStrictEventNameRequest self = new UpdateStrictEventNameRequest();
         return TeaModel.build(map, self);
@@ -67,6 +70,14 @@ public class UpdateStrictEventNameRequest extends TeaModel {
     }
     public String getOperator() {
         return this.operator;
+    }
+
+    public UpdateStrictEventNameRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

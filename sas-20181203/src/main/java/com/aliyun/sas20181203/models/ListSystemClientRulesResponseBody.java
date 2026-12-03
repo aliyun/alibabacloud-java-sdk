@@ -225,7 +225,7 @@ public class ListSystemClientRulesResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>alihips</p>
+         * <p>1</p>
          */
         @NameInMap("RuleType")
         public Integer ruleType;
@@ -240,7 +240,7 @@ public class ListSystemClientRulesResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>online</p>
+         * <p>0</p>
          */
         @NameInMap("Status")
         public Integer status;

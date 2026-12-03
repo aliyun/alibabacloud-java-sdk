@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainSecureSuggestsRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -18,7 +18,7 @@ public class DescribeDomainSecureSuggestsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>218.249.<em>.</em></p>

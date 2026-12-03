@@ -11,7 +11,7 @@ public class ListFileProtectBindMachineResponseBody extends TeaModel {
     public java.util.List<String> list;
 
     /**
-     * <p>The paging information for the paged query.</p>
+     * <p>The paging information for a paged query.</p>
      */
     @NameInMap("PageInfo")
     public ListFileProtectBindMachineResponseBodyPageInfo pageInfo;
@@ -56,7 +56,7 @@ public class ListFileProtectBindMachineResponseBody extends TeaModel {
 
     public static class ListFileProtectBindMachineResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries on the current page for a paged query.</p>
+         * <p>The number of entries returned on the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

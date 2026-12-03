@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOperationProcessDetailRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query. Default value: 1.</p>
+     * <p>The current page number for paging in a paged query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -25,8 +25,8 @@ public class ListOperationProcessDetailRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,6 +45,18 @@ public class ListOperationProcessDetailRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the Resource Directory member account (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The start time of the query based on the task creation time. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
@@ -54,13 +66,13 @@ public class ListOperationProcessDetailRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The list of operation subtask status codes.</p>
+     * <p>The list of status codes for the operation subtasks.</p>
      */
     @NameInMap("StatusCodes")
     public java.util.List<Integer> statusCodes;
 
     /**
-     * <p>The list of operation task IDs. You can call the ListOperationProcess operation to obtain valid values. This parameter is required. If this parameter is not specified, the API returns 400 CspmParamIllegal.</p>
+     * <p>The list of operation task IDs. You can obtain valid values by calling ListOperationProcess. This parameter is required. If it is not provided, the API returns a 400 CspmParamIllegal error.</p>
      */
     @NameInMap("TaskIds")
     public java.util.List<String> taskIds;
@@ -100,6 +112,14 @@ public class ListOperationProcessDetailRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListOperationProcessDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListOperationProcessDetailRequest setStartTime(Long startTime) {

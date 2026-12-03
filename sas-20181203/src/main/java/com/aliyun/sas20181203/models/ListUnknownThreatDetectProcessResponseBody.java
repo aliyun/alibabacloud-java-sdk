@@ -56,7 +56,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
 
     public static class ListUnknownThreatDetectProcessResponseBodyDataTags extends TeaModel {
         /**
-         * <p>The English tag of the process.</p>
+         * <p>The process tag in English.</p>
          * 
          * <strong>example:</strong>
          * <p>System Process</p>
@@ -65,7 +65,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public String tagEn;
 
         /**
-         * <p>The Chinese tag of the process.</p>
+         * <p>The process tag in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>System Process</p>
@@ -112,7 +112,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public String analyzeResult;
 
         /**
-         * <p>The English description of the process behavior.</p>
+         * <p>The description of the process behavior in English.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal system process</p>
@@ -121,7 +121,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public String explanationEn;
 
         /**
-         * <p>The Chinese description of the process behavior.</p>
+         * <p>The description of the process behavior in Chinese.</p>
          * 
          * <strong>example:</strong>
          * <p>正常系统进程</p>
@@ -130,7 +130,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public String explanationZh;
 
         /**
-         * <p>The timestamp of the first occurrence.</p>
+         * <p>The timestamp when the event first occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>1694576692000</p>
@@ -278,7 +278,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
 
     public static class ListUnknownThreatDetectProcessResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -287,7 +287,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public String count;
 
         /**
-         * <p>The page number of the current page returned during paging for a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -296,7 +296,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned on each page during paging for a paged query.</p>
+         * <p>The maximum number of entries per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

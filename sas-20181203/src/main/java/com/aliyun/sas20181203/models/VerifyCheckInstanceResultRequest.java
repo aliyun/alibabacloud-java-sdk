@@ -48,6 +48,9 @@ public class VerifyCheckInstanceResultRequest extends TeaModel {
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source of the task. Valid values:</p>
      * <ul>
@@ -103,6 +106,14 @@ public class VerifyCheckInstanceResultRequest extends TeaModel {
     }
     public java.util.List<String> getInstanceIds() {
         return this.instanceIds;
+    }
+
+    public VerifyCheckInstanceResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public VerifyCheckInstanceResultRequest setTaskSource(String taskSource) {

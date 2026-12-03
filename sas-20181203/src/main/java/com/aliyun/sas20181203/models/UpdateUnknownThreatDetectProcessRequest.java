@@ -14,7 +14,7 @@ public class UpdateUnknownThreatDetectProcessRequest extends TeaModel {
     public String processId;
 
     /**
-     * <p>The remark for the process.</p>
+     * <p>The remarks.</p>
      * 
      * <strong>example:</strong>
      * <p>remark</p>

@@ -5,13 +5,25 @@ import com.aliyun.tea.*;
 
 public class GetCloudAssetCriteriaRequest extends TeaModel {
     /**
-     * <p>The types of cloud assets.</p>
+     * <p>The list of asset type information for cloud assets.</p>
      */
     @NameInMap("CloudAssetTypes")
     public java.util.List<GetCloudAssetCriteriaRequestCloudAssetTypes> cloudAssetTypes;
 
     /**
-     * <p>The keyword for fuzzy search when you query the asset.</p>
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The fuzzy match value entered when querying cloud assets.</p>
      * 
      * <strong>example:</strong>
      * <p>testwww</p>
@@ -32,6 +44,14 @@ public class GetCloudAssetCriteriaRequest extends TeaModel {
         return this.cloudAssetTypes;
     }
 
+    public GetCloudAssetCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public GetCloudAssetCriteriaRequest setValue(String value) {
         this.value = value;
         return this;
@@ -42,133 +62,109 @@ public class GetCloudAssetCriteriaRequest extends TeaModel {
 
     public static class GetCloudAssetCriteriaRequestCloudAssetTypes extends TeaModel {
         /**
-         * <p>The subtype of the cloud service or asset. Valid values:</p>
+         * <p>The subtype of the cloud service. The asset type and subtype. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: ECS</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
-         * <li><strong>1</strong>: disk (storage)</li>
-         * <li><strong>2</strong>: security group</li>
+         * <li><strong>0</strong>: cloud server ECS <ul>
+         * <li><strong>1</strong>: Disk (storage)</li>
+         * <li><strong>2</strong>: Security group</li>
+         * <li><strong>100</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>1</strong>: SLB</p>
-         * <ul>
-         * <li><strong>0</strong>: SLB</li>
-         * <li><strong>1</strong>: Application Load Balancer (ALB)</li>
+         * <li><strong>1</strong>: Server Load Balancer<ul>
+         * <li><strong>0</strong>: Server Load Balancer</li>
+         * <li><strong>1</strong>: Application Load Balancer</li>
          * </ul>
          * </li>
-         * <li><p><strong>3</strong>: ApsaraDB RDS</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>3</strong>: ApsaraDB RDS<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>4</strong>: MongoDB</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>4</strong>: ApsaraDB for MongoDB<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>5</strong>: Redis</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>5</strong>: Tair (Redis® OSS-Compatible)<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>6</strong>: Container Registry</p>
-         * <ul>
+         * <li><strong>6</strong>: Container Registry<ul>
          * <li><strong>1</strong>: Enterprise Edition</li>
          * <li><strong>2</strong>: Personal Edition</li>
          * </ul>
          * </li>
-         * <li><p><strong>8</strong>: ACK</p>
-         * <ul>
-         * <li><strong>0</strong>: cluster</li>
+         * <li><strong>8</strong>: Container Service for Kubernetes (ACK)<ul>
+         * <li><strong>0</strong>: Cluster</li>
          * </ul>
          * </li>
-         * <li><p><strong>9</strong>: VPC</p>
-         * <ul>
+         * <li><strong>9</strong>: Virtual Private Cloud (VPC)<ul>
          * <li><strong>0</strong>: NAT gateway</li>
-         * <li><strong>1</strong>: Elastic IP address (EIP)</li>
+         * <li><strong>1</strong>: EIP</li>
          * <li><strong>2</strong>: VPN</li>
-         * <li><strong>3</strong>: VPC Flow Logs</li>
+         * <li><strong>3</strong>: Flow log</li>
          * </ul>
          * </li>
-         * <li><p><strong>11</strong>: ActionTrail</p>
-         * <ul>
-         * <li><strong>0</strong>: trail</li>
+         * <li><strong>11</strong>: ActionTrail<ul>
+         * <li><strong>0</strong>: Trail</li>
          * </ul>
          * </li>
-         * <li><p><strong>12</strong>: CDN</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>12</strong>: Alibaba Cloud CDN<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>13</strong>: Certificate Management Service (formerly SSL Certificates Service)</p>
-         * <ul>
-         * <li><strong>0</strong>: certificate</li>
+         * <li><strong>13</strong>: Certificate Management Service<ul>
+         * <li><strong>0</strong>: Certificate</li>
          * </ul>
          * </li>
-         * <li><p><strong>14</strong>: Apsara Devops</p>
-         * <ul>
-         * <li><strong>0</strong>: organization</li>
+         * <li><strong>14</strong>: Apsara DevOps<ul>
+         * <li><strong>0</strong>: Organization</li>
          * </ul>
          * </li>
-         * <li><p><strong>16</strong>: Anti-DDoS</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>16</strong>: Anti-DDoS<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>17</strong>: WAF</p>
-         * <ul>
-         * <li><strong>0</strong>: domain name</li>
+         * <li><strong>17</strong>: Web Application Firewall (WAF)<ul>
+         * <li><strong>0</strong>: Domain name</li>
          * </ul>
          * </li>
-         * <li><p><strong>18</strong>: OSS</p>
-         * <ul>
-         * <li><strong>0</strong>: bucket</li>
+         * <li><strong>18</strong>: Object Storage Service (OSS)<ul>
+         * <li><strong>0</strong>: Bucket</li>
          * </ul>
          * </li>
-         * <li><p><strong>19</strong>: PolarDB</p>
-         * <ul>
-         * <li><strong>0</strong>: cluster</li>
+         * <li><strong>19</strong>: PolarDB<ul>
+         * <li><strong>0</strong>: Cluster</li>
          * </ul>
          * </li>
-         * <li><p><strong>20</strong>: ApsaraDB RDS for PostgreSQL</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>20</strong>: ApsaraDB for PostgreSQL<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>21</strong>: MSE</p>
-         * <ul>
-         * <li><strong>0</strong>: cluster</li>
+         * <li><strong>21</strong>: Microservices Engine<ul>
+         * <li><strong>0</strong>: Cluster</li>
          * </ul>
          * </li>
-         * <li><p><strong>22</strong>: NAS</p>
-         * <ul>
-         * <li><strong>0</strong>: file system</li>
+         * <li><strong>22</strong>: File Storage NAS<ul>
+         * <li><strong>0</strong>: File system</li>
          * </ul>
          * </li>
-         * <li><p><strong>23</strong>: DSC</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>23</strong>: Data Security Center (DSC)<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>24</strong>: EIP</p>
-         * <ul>
+         * <li><strong>24</strong>: Elastic IP Address (EIP)<ul>
          * <li><strong>0</strong>: Anycast EIP</li>
          * </ul>
          * </li>
-         * <li><p><strong>25</strong>: IDaaS EIAM</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>25</strong>: Identity as a Service (IDaaS) EIAM<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>26</strong>: PolarDB-X</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>26</strong>: PolarDB-X<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
-         * <li><p><strong>27</strong>: Elasticsearch</p>
-         * <ul>
-         * <li><strong>0</strong>: instance</li>
+         * <li><strong>27</strong>: Elasticsearch<ul>
+         * <li><strong>0</strong>: Instance</li>
          * </ul>
          * </li>
          * </ul>
@@ -182,28 +178,28 @@ public class GetCloudAssetCriteriaRequest extends TeaModel {
         /**
          * <p>The type of the asset. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Elastic Compute Service (ECS)</li>
-         * <li><strong>1</strong>: Server Load Balancer (SLB)</li>
+         * <li><strong>0</strong>: cloud server ECS</li>
+         * <li><strong>1</strong>: Server Load Balancer</li>
          * <li><strong>3</strong>: ApsaraDB RDS</li>
-         * <li><strong>4</strong>: ApsaraDB for MongoDB (MongoDB)</li>
-         * <li><strong>5</strong>: ApsaraDB for Redis (Redis)</li>
+         * <li><strong>4</strong>: ApsaraDB for MongoDB</li>
+         * <li><strong>5</strong>: Tair (Redis® OSS-Compatible)</li>
          * <li><strong>6</strong>: Container Registry</li>
          * <li><strong>8</strong>: Container Service for Kubernetes (ACK)</li>
          * <li><strong>9</strong>: Virtual Private Cloud (VPC)</li>
          * <li><strong>11</strong>: ActionTrail</li>
-         * <li><strong>12</strong>: Alibaba Cloud CDN (CDN)</li>
-         * <li><strong>13</strong>: Certificate Management Service (formerly SSL Certificates Service)</li>
-         * <li><strong>14</strong>: Apsara Devops</li>
+         * <li><strong>12</strong>: Alibaba Cloud CDN</li>
+         * <li><strong>13</strong>: Certificate Management Service</li>
+         * <li><strong>14</strong>: Apsara DevOps</li>
          * <li><strong>16</strong>: Anti-DDoS</li>
          * <li><strong>17</strong>: Web Application Firewall (WAF)</li>
          * <li><strong>18</strong>: Object Storage Service (OSS)</li>
          * <li><strong>19</strong>: PolarDB</li>
-         * <li><strong>20</strong>: ApsaraDB RDS for PostgreSQL</li>
-         * <li><strong>21</strong>: Microservices Engine (MSE)</li>
-         * <li><strong>22</strong>: File Storage NAS (NAS)</li>
+         * <li><strong>20</strong>: ApsaraDB for PostgreSQL</li>
+         * <li><strong>21</strong>: Microservices Engine</li>
+         * <li><strong>22</strong>: File Storage NAS</li>
          * <li><strong>23</strong>: Data Security Center (DSC)</li>
          * <li><strong>24</strong>: Elastic IP Address (EIP)</li>
-         * <li><strong>25</strong>: IDaaS EIAM</li>
+         * <li><strong>25</strong>: Identity as a Service (IDaaS) EIAM</li>
          * <li><strong>26</strong>: PolarDB-X</li>
          * <li><strong>27</strong>: Elasticsearch</li>
          * </ul>

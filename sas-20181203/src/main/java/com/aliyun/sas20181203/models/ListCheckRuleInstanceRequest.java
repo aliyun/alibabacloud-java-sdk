@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCheckRuleInstanceRequest extends TeaModel {
     /**
-     * <p>The page number to return when paging is used.</p>
+     * <p>The page number of the current page for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
     public java.util.List<ListCheckRuleInstanceRequestInstanceList> instanceList;
 
     /**
-     * <p>The maximum number of entries to return per page when paging is used. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return on each page for a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -28,10 +28,13 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The rule ID.</p>
+     * <p>The ID of the rule.</p>
      * <blockquote>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2590599.html">LisCheckRule</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">LisCheckRule</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -70,6 +73,14 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
         return this.pageSize;
     }
 
+    public ListCheckRuleInstanceRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public ListCheckRuleInstanceRequest setRuleId(Long ruleId) {
         this.ruleId = ruleId;
         return this;
@@ -82,7 +93,7 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
         /**
          * <p>The instance ID of the asset.</p>
          * <blockquote>
-         * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -94,7 +105,7 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
         /**
          * <p>The region where the asset resides.</p>
          * <blockquote>
-         * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

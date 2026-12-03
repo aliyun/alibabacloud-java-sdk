@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDefaultKeyInfoRequest extends TeaModel {
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>58.246.73.***</p>

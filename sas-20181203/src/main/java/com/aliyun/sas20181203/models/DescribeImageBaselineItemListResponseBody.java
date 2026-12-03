@@ -59,7 +59,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
          * <p>The alias of the baseline category.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access Key泄漏</p>
+         * <p>Access key leakage</p>
          */
         @NameInMap("BaselineClassAlias")
         public String baselineClassAlias;
@@ -77,7 +77,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
          * <p>The alias of the baseline sub-item.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access Key泄漏</p>
+         * <p>Access key leakage</p>
          */
         @NameInMap("BaselineItemAlias")
         public String baselineItemAlias;
@@ -95,7 +95,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
          * <p>The alias of the baseline name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access Key泄漏</p>
+         * <p>Access key leakage</p>
          */
         @NameInMap("BaselineNameAlias")
         public String baselineNameAlias;

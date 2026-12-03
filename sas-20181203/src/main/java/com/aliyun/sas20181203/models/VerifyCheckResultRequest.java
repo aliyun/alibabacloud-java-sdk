@@ -13,18 +13,21 @@ public class VerifyCheckResultRequest extends TeaModel {
     /**
      * <p>Specifies whether to forcibly execute the specified check item. Default value: false.</p>
      * <ul>
-     * <li>true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.</li>
-     * <li>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.</li>
+     * <li>true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.</li>
+     * <li>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.</li>
      * </ul>
      */
     @NameInMap("Force")
     public Boolean force;
 
     /**
-     * <p>The list of instance IDs for the check item assets.</p>
+     * <p>The list of instance IDs for the assets of the check items.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source of the task. Valid values:</p>
@@ -65,6 +68,14 @@ public class VerifyCheckResultRequest extends TeaModel {
     }
     public java.util.List<String> getInstanceIds() {
         return this.instanceIds;
+    }
+
+    public VerifyCheckResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public VerifyCheckResultRequest setTaskSource(String taskSource) {

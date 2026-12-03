@@ -24,6 +24,9 @@ public class ListAssetSelectionTargetRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The globally unique identifier (GUID) of the asset.</p>
      * <p>This parameter is required.</p>
@@ -53,6 +56,14 @@ public class ListAssetSelectionTargetRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListAssetSelectionTargetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAssetSelectionTargetRequest setSelectionKey(String selectionKey) {

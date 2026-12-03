@@ -63,7 +63,7 @@ public class ListPrivateK8sResponseBody extends TeaModel {
          * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-cluster</p>
          */
         @NameInMap("ClusterName")
         public String clusterName;

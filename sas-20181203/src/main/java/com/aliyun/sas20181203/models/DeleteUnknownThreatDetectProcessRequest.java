@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteUnknownThreatDetectProcessRequest extends TeaModel {
     /**
-     * <p>The IDs of the processes to delete.</p>
+     * <p>The list of process IDs.</p>
      */
     @NameInMap("ProcessIdList")
     public java.util.List<String> processIdList;

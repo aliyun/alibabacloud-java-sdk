@@ -7,7 +7,7 @@ public class ListOperationCheckRequest extends TeaModel {
     /**
      * <p>The ID of the check item.</p>
      * <blockquote>
-     * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to retrieve this parameter.
+     * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain this parameter.
      * This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
      * </blockquote>
      * 
@@ -18,7 +18,7 @@ public class ListOperationCheckRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The timestamp of the end time of the queried task. Unit: milliseconds.</p>
+     * <p>The timestamp of the end time of the queried task, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1719923175001</p>
@@ -42,15 +42,18 @@ public class ListOperationCheckRequest extends TeaModel {
     /**
      * <p>The information about the instances to be operated.</p>
      * <blockquote>
-     * <p>The information about each instance must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
+     * <p>Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OperationTaskInstances")
     public java.util.List<ListOperationCheckRequestOperationTaskInstances> operationTaskInstances;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The timestamp of the start time of the queried task. Unit: milliseconds.</p>
+     * <p>The timestamp of the start time of the queried task, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1719923175000</p>
@@ -112,6 +115,14 @@ public class ListOperationCheckRequest extends TeaModel {
         return this.operationTaskInstances;
     }
 
+    public ListOperationCheckRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public ListOperationCheckRequest setStartTime(Long startTime) {
         this.startTime = startTime;
         return this;
@@ -148,7 +159,7 @@ public class ListOperationCheckRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The vendor of the asset. Valid values:</p>
+         * <p>The asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
          * </ul>

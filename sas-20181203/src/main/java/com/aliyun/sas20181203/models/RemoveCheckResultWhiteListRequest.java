@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveCheckResultWhiteListRequest extends TeaModel {
     /**
-     * <p>This parameter is deprecated.</p>
+     * <p><strong>[Deprecated]</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Deprecated</p>
@@ -14,21 +14,24 @@ public class RemoveCheckResultWhiteListRequest extends TeaModel {
     public String checkGroupId;
 
     /**
-     * <p>The IDs of the check items.</p>
+     * <p>The list of check item IDs.</p>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
 
     /**
-     * <p>A set of cloud product instance IDs that require validation.</p>
+     * <p>The set of cloud service instance IDs to be verified.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the whitelist rule.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to query the IDs of whitelist rules.</p>
+     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the whitelist rule ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,7 +41,7 @@ public class RemoveCheckResultWhiteListRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p>This parameter is deprecated.</p>
+     * <p><strong>[Deprecated]</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Deprecated</p>
@@ -73,6 +76,14 @@ public class RemoveCheckResultWhiteListRequest extends TeaModel {
     }
     public java.util.List<String> getInstanceIds() {
         return this.instanceIds;
+    }
+
+    public RemoveCheckResultWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public RemoveCheckResultWhiteListRequest setRuleId(Long ruleId) {

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,19 +18,17 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The operation that you want to perform. This parameter is in the JSON format. The value is case-sensitive. The value contains the following fields:</p>
+     * <p>The operations. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. This parameter includes the following fields:</p>
      * <ul>
-     * <li><p><strong>status</strong>: the operation. Valid values:</p>
-     * <ul>
-     * <li><strong>0</strong>: the delete operation.</li>
-     * <li><strong>1</strong>: the add operation.</li>
+     * <li><strong>status</strong>: the operation. Valid values:<ul>
+     * <li><strong>0</strong>: delete</li>
+     * <li><strong>1</strong>: add</li>
      * </ul>
      * </li>
-     * <li><p><strong>target</strong>: the UUID of the server.</p>
-     * </li>
+     * <li><strong>target</strong>: the UUID of the asset. For more information about the valid values of this field, see the description.</li>
      * </ul>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the value of <strong>target</strong> from the response parameter Uuid.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the value of the <strong>target</strong> field.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -43,8 +41,8 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     /**
      * <p>The type of the policy. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: learning policy.</li>
-     * <li><strong>2</strong>: application policy.</li>
+     * <li><strong>1</strong>: learning policy</li>
+     * <li><strong>2</strong>: application policy</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -55,7 +53,7 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     public Integer relationType;
 
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
      * 
      * <strong>example:</strong>
      * <p>115.193.XX.XX</p>
@@ -66,7 +64,7 @@ public class SaveWhiteListStrategyAssetsRequest extends TeaModel {
     /**
      * <p>The ID of the policy.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -47,6 +47,9 @@ public class OperateSuspiciousOverallConfigRequest extends TeaModel {
     @NameInMap("NoTargetAsOn")
     public Boolean noTargetAsOn;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address.</p>
      * 
@@ -101,6 +104,14 @@ public class OperateSuspiciousOverallConfigRequest extends TeaModel {
     }
     public Boolean getNoTargetAsOn() {
         return this.noTargetAsOn;
+    }
+
+    public OperateSuspiciousOverallConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateSuspiciousOverallConfigRequest setSourceIp(String sourceIp) {

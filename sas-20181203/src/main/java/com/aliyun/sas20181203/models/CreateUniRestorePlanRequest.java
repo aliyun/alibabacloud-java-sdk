@@ -81,7 +81,7 @@ public class CreateUniRestorePlanRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;files&quot;: {&quot;qtc&quot;:&quot;F:\\database\\qtc.mdf&quot;,&quot;qtc_log&quot;:&quot;F:\\database\\qtc_0.ldf&quot;},
+     * <p>{&quot;files&quot;: {&quot;qtc&quot;:&quot;F:\database\qtc.mdf&quot;,&quot;qtc_log&quot;:&quot;F:\database\qtc_0.ldf&quot;},
      * &quot;name&quot;:&quot;qtc&quot;}</p>
      */
     @NameInMap("RestoreInfo")

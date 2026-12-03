@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class ModifyClientConfStrategyRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The client configuration tag.</p>
      * <p>This parameter is required.</p>
@@ -56,6 +59,14 @@ public class ModifyClientConfStrategyRequest extends TeaModel {
     public static ModifyClientConfStrategyRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyClientConfStrategyRequest self = new ModifyClientConfStrategyRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyClientConfStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyClientConfStrategyRequest setTag(String tag) {

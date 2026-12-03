@@ -26,16 +26,46 @@ public class AddCheckInstanceResultWhiteListRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run. A value of true indicates that only a dry run is performed and the actual operation is not performed. A value of false indicates that the actual operation is performed. Default value: false.</p>
+     * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
+
+    /**
+     * <p>The end time when the whitelist takes effect.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1774915200000</p>
+     */
+    @NameInMap("EffectEndTime")
+    public Long effectEndTime;
+
+    /**
+     * <p>The start time when the whitelist takes effect.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1767225600000</p>
+     */
+    @NameInMap("EffectStartTime")
+    public Long effectStartTime;
+
+    /**
+     * <p>The effective mode of the whitelist.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PERMANENT</p>
+     */
+    @NameInMap("EffectType")
+    public String effectType;
 
     /**
      * <p>The instance IDs of the assets.</p>
@@ -50,18 +80,30 @@ public class AddCheckInstanceResultWhiteListRequest extends TeaModel {
     public java.util.List<AddCheckInstanceResultWhiteListRequestInstanceList> instanceList;
 
     /**
-     * <p>The remarks. The value can be up to 65,535 bytes in length.</p>
+     * <p>The remark. The maximum length is 65,535 bytes.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>Sample whitelist remark</p>
      */
     @NameInMap("Remark")
     public String remark;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The type of the rule. Default value: <strong>WHITE</strong>. Valid values:</p>
      * <ul>
-     * <li>WHITE: Adds the instances to the whitelist.</li>
+     * <li>WHITE: Adds the instance to the whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,6 +149,30 @@ public class AddCheckInstanceResultWhiteListRequest extends TeaModel {
         return this.dryRun;
     }
 
+    public AddCheckInstanceResultWhiteListRequest setEffectEndTime(Long effectEndTime) {
+        this.effectEndTime = effectEndTime;
+        return this;
+    }
+    public Long getEffectEndTime() {
+        return this.effectEndTime;
+    }
+
+    public AddCheckInstanceResultWhiteListRequest setEffectStartTime(Long effectStartTime) {
+        this.effectStartTime = effectStartTime;
+        return this;
+    }
+    public Long getEffectStartTime() {
+        return this.effectStartTime;
+    }
+
+    public AddCheckInstanceResultWhiteListRequest setEffectType(String effectType) {
+        this.effectType = effectType;
+        return this;
+    }
+    public String getEffectType() {
+        return this.effectType;
+    }
+
     public AddCheckInstanceResultWhiteListRequest setInstanceIds(java.util.List<String> instanceIds) {
         this.instanceIds = instanceIds;
         return this;
@@ -129,6 +195,14 @@ public class AddCheckInstanceResultWhiteListRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public AddCheckInstanceResultWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddCheckInstanceResultWhiteListRequest setRuleType(String ruleType) {

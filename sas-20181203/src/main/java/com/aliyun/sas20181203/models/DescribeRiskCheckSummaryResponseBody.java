@@ -145,7 +145,7 @@ public class DescribeRiskCheckSummaryResponseBody extends TeaModel {
          * <p>The name of the check item category.</p>
          * 
          * <strong>example:</strong>
-         * <p>身份认证及权限</p>
+         * <p>Identity authentication and permissions</p>
          */
         @NameInMap("Title")
         public String title;

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListCheckResultRequest extends TeaModel {
     /**
-     * <p>The IDs of the check items.</p>
+     * <p>The list of check item IDs.</p>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
 
     /**
-     * <p>The key that you want to use to search for check items in fuzzy match mode.</p>
+     * <p>The keyword for fuzzy search of check items.</p>
      * 
      * <strong>example:</strong>
      * <p>OSS</p>
@@ -20,13 +20,13 @@ public class ListCheckResultRequest extends TeaModel {
     public String checkKey;
 
     /**
-     * <p>Source type of the situation awareness check item.</p>
+     * <p>The source type of the Threat Detection Service check item.</p>
      */
     @NameInMap("CheckTypes")
     public java.util.List<String> checkTypes;
 
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the current page returned during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -37,10 +37,8 @@ public class ListCheckResultRequest extends TeaModel {
     /**
      * <p>Specifies whether the check item supports custom parameters. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,70 +48,46 @@ public class ListCheckResultRequest extends TeaModel {
     public Boolean customParam;
 
     /**
-     * <p>The instance IDs of the cloud services that you want to query. Separate multiple IDs with commas (,).</p>
+     * <p>The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The asset type of the cloud services. Valid values:</p>
+     * <p>The asset types of the cloud services. Valid values:</p>
      * <ul>
-     * <li><p><strong>ECS</strong>: Elastic Compute Service (ECS)</p>
-     * </li>
-     * <li><p><strong>SLB</strong>: Server Load Balancer (SLB)</p>
-     * </li>
-     * <li><p><strong>RDS</strong>: ApsaraDB RDS</p>
-     * </li>
-     * <li><p><strong>MONGODB</strong>: ApsaraDB for MongoDB (MongoDB)</p>
-     * </li>
-     * <li><p><strong>KVSTORE</strong>: ApsaraDB for Redis (Redis)</p>
-     * </li>
-     * <li><p><strong>ACR</strong>: Container Registry</p>
-     * </li>
-     * <li><p><strong>CSK</strong>: Container Service for Kubernetes (ACK)</p>
-     * </li>
-     * <li><p><strong>VPC</strong>: Virtual Private Cloud (VPC)</p>
-     * </li>
-     * <li><p><strong>ACTIONTRAIL</strong>: ActionTrail</p>
-     * </li>
-     * <li><p><strong>CDN</strong>: Alibaba Cloud CDN (CDN)</p>
-     * </li>
-     * <li><p><strong>CAS</strong>: Certificate Management Service (formerly SSL Certificates Service)</p>
-     * </li>
-     * <li><p><strong>RDC</strong>: Apsara Devops</p>
-     * </li>
-     * <li><p><strong>RAM</strong>: Resource Access Management (RAM)</p>
-     * </li>
-     * <li><p><strong>DDOS</strong>: Anti-DDoS</p>
-     * </li>
-     * <li><p><strong>WAF</strong>: Web Application Firewall (WAF)</p>
-     * </li>
-     * <li><p><strong>OSS</strong>: Object Storage Service (OSS)</p>
-     * </li>
-     * <li><p><strong>POLARDB</strong>: PolarDB</p>
-     * </li>
-     * <li><p><strong>POSTGRESQL</strong>: ApsaraDB RDS for PostgreSQL</p>
-     * </li>
-     * <li><p><strong>MSE</strong>: Microservices Engine (MSE)</p>
-     * </li>
-     * <li><p><strong>NAS</strong>: File Storage NAS (NAS)</p>
-     * </li>
-     * <li><p><strong>SDDP</strong>: Sensitive Data Discovery and Protection (SDDP)</p>
-     * </li>
-     * <li><p><strong>EIP</strong>: Elastic IP Address (EIP)</p>
-     * </li>
+     * <li><strong>ECS</strong>: cloud server.</li>
+     * <li><strong>SLB</strong>: load balancing.</li>
+     * <li><strong>RDS</strong>: RDS database.</li>
+     * <li><strong>MONGODB</strong>: MongoDB database.</li>
+     * <li><strong>KVSTORE</strong>: Redis database.</li>
+     * <li><strong>ACR</strong>: ACR.</li>
+     * <li><strong>CSK</strong>: CSK.</li>
+     * <li><strong>VPC</strong>: VPC.</li>
+     * <li><strong>ACTIONTRAIL</strong>: ActionTrail.</li>
+     * <li><strong>CDN</strong>: CDN.</li>
+     * <li><strong>CAS</strong>: Certificate Management Service [formerly SSL Certificates Service].</li>
+     * <li><strong>RDC</strong>: Apsara Devops.</li>
+     * <li><strong>RAM</strong>: RAM.</li>
+     * <li><strong>DDOS</strong>: distributed deny service.</li>
+     * <li><strong>WAF</strong>: WAF.</li>
+     * <li><strong>OSS</strong>: access control.</li>
+     * <li><strong>POLARDB</strong>: PolarDB.</li>
+     * <li><strong>POSTGRESQL</strong>: PostgreSQL.</li>
+     * <li><strong>MSE</strong>: MSE.</li>
+     * <li><strong>NAS</strong>: NAS.</li>
+     * <li><strong>SDDP</strong>: SDDP.</li>
+     * <li><strong>EIP</strong>: EIP.</li>
      * </ul>
      */
     @NameInMap("InstanceTypes")
     public java.util.List<String> instanceTypes;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -123,19 +97,35 @@ public class ListCheckResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether fixing is supported. Valid values:</p>
+     * <p>The end time for the last check filter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1794153700000</p>
+     */
+    @NameInMap("LastCheckTimeEnd")
+    public Long lastCheckTimeEnd;
+
+    /**
+     * <p>The start time for the last check filter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1794153600000</p>
+     */
+    @NameInMap("LastCheckTimeStart")
+    public Long lastCheckTimeStart;
+
+    /**
+     * <p>Specifies whether remediation is supported. Valid values:</p>
      * <ul>
-     * <li><p><strong>SUPPORT_REPAIR</strong></p>
-     * </li>
-     * <li><p><strong>NOT_SUPPORT_REPAIR</strong></p>
-     * </li>
+     * <li><strong>SUPPORT_REPAIR</strong>: Supported.</li>
+     * <li><strong>NOT_SUPPORT_REPAIR</strong>: Not supported.</li>
      * </ul>
      */
     @NameInMap("OperationTypes")
     public java.util.List<String> operationTypes;
 
     /**
-     * <p>The number of entries per page. Maximum value: 100.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -146,10 +136,8 @@ public class ListCheckResultRequest extends TeaModel {
     /**
      * <p>The region ID of the instance. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: International</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: Singapore</p>
-     * </li>
+     * <li><strong>cn-hangzhou</strong>: China (Hangzhou).</li>
+     * <li><strong>ap-southeast-1</strong>: Singapore.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -159,15 +147,15 @@ public class ListCheckResultRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The IDs of the requirements.</p>
+     * <p>The list of requirement IDs.</p>
      */
     @NameInMap("RequirementIds")
     public java.util.List<Long> requirementIds;
 
     /**
-     * <p>The Alibaba Cloud account ID of the member in the resource directory.</p>
+     * <p>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the IDs.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -177,78 +165,65 @@ public class ListCheckResultRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The risk levels of check items. Separate multiple risk levels with commas (,). Valid values:</p>
+     * <p>The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:</p>
      * <ul>
-     * <li><p><strong>HIGH</strong></p>
-     * </li>
-     * <li><p><strong>MEDIUM</strong></p>
-     * </li>
-     * <li><p><strong>LOW</strong></p>
-     * </li>
+     * <li><strong>HIGH</strong>: High.</li>
+     * <li><strong>MEDIUM</strong>: Medium.</li>
+     * <li><strong>LOW</strong>: Low.</li>
      * </ul>
      */
     @NameInMap("RiskLevels")
     public java.util.List<String> riskLevels;
 
     /**
-     * <p>The types of the conditions based on which check items are sorted. Valid values:</p>
+     * <p>The sorting type for check items. Valid values:</p>
      * <ul>
-     * <li><p><strong>RISK_LEVEL</strong>: risk level</p>
-     * </li>
-     * <li><p><strong>STATUS</strong>: status</p>
-     * </li>
+     * <li><strong>RISK_LEVEL</strong>: Risk level.</li>
+     * <li><strong>STATUS</strong>: Check item status.</li>
      * </ul>
      */
     @NameInMap("SortTypes")
     public java.util.List<String> sortTypes;
 
     /**
-     * <p>The standard IDs.</p>
+     * <p>The list of standard IDs.</p>
      */
     @NameInMap("StandardIds")
     public java.util.List<Long> standardIds;
 
     /**
-     * <p>The statuses of check items. Separate multiple statuses with commas (,). Valid values:</p>
+     * <p>The list of check item statuses. Separate multiple statuses with commas (,). Valid values:</p>
      * <ul>
-     * <li><p><strong>PASS</strong></p>
-     * </li>
-     * <li><p><strong>NOT_PASS</strong></p>
-     * </li>
-     * <li><p><strong>CHECKING</strong></p>
-     * </li>
-     * <li><p><strong>NOT_CHECK</strong></p>
-     * </li>
-     * <li><p><strong>WHITELIST</strong></p>
-     * </li>
+     * <li><strong>PASS</strong>: Passed.</li>
+     * <li><strong>NOT_PASS</strong>: Not passed.</li>
+     * <li><strong>CHECKING</strong>: Checking.</li>
+     * <li><strong>NOT_CHECK</strong>: Not checked.</li>
+     * <li><strong>WHITELIST</strong>: Whitelisted.</li>
+     * <li><strong>FAILED</strong>: Failed.</li>
      * </ul>
      */
     @NameInMap("Statuses")
     public java.util.List<String> statuses;
 
     /**
-     * <p>Delete the custom category in a custom inspection item.</p>
+     * <p>The custom category of the custom check items to delete.</p>
      */
     @NameInMap("TaskSources")
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The types of check standards.</p>
+     * <p>The list of check standard types.</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;
 
     /**
-     * <p>The cloud service providers. Valid values:</p>
+     * <p>The cloud provider. Valid values:</p>
      * <ul>
-     * <li><p><strong>ALIYUN</strong>: Alibaba Cloud</p>
-     * </li>
-     * <li><p><strong>TENCENT</strong>: Tencent Cloud</p>
-     * </li>
-     * <li><p><strong>AWS</strong>: Amazon Web Services (AWS)</p>
-     * </li>
-     * <li><p><strong>MICROSOFT</strong>: Microsoft Azure</p>
-     * </li>
+     * <li><strong>ALIYUN</strong>: Alibaba Cloud.</li>
+     * <li><strong>TENCENT</strong>: Other cloud providers.</li>
+     * <li><strong>AWS</strong>: Other cloud providers.</li>
+     * <li><strong>MICROSOFT</strong>: Other cloud providers.</li>
      * </ul>
      */
     @NameInMap("Vendors")
@@ -321,6 +296,22 @@ public class ListCheckResultRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListCheckResultRequest setLastCheckTimeEnd(Long lastCheckTimeEnd) {
+        this.lastCheckTimeEnd = lastCheckTimeEnd;
+        return this;
+    }
+    public Long getLastCheckTimeEnd() {
+        return this.lastCheckTimeEnd;
+    }
+
+    public ListCheckResultRequest setLastCheckTimeStart(Long lastCheckTimeStart) {
+        this.lastCheckTimeStart = lastCheckTimeStart;
+        return this;
+    }
+    public Long getLastCheckTimeStart() {
+        return this.lastCheckTimeStart;
     }
 
     public ListCheckResultRequest setOperationTypes(java.util.List<String> operationTypes) {

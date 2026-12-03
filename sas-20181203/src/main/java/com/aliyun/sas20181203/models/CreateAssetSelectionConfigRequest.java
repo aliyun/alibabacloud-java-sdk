@@ -7,11 +7,11 @@ public class CreateAssetSelectionConfigRequest extends TeaModel {
     /**
      * <p>The business type of the asset selection. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_SCAN_CYCLE_CONFIG</strong>: Virus scan configuration.</li>
-     * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: One-time virus scan.</li>
-     * <li><strong>AGENTLESS_MALICIOUS_WHITE_LIST_[ID]</strong>: Whitelist rule for agentless detection alerts.</li>
-     * <li><strong>AGENTLESS_VUL_WHITE_LIST_[ID]</strong>: Whitelist rule for agentless detection vulnerabilities.</li>
-     * <li><strong>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</strong>: Core file protection.</li>
+     * <li><strong>VIRUS_SCAN_CYCLE_CONFIG</strong>: virus scan configuration</li>
+     * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: one-time virus scan task</li>
+     * <li><strong>AGENTLESS_MALICIOUS_WHITE_LIST_[ID]</strong>: agentless detection alert whitelist rule</li>
+     * <li><strong>AGENTLESS_VUL_WHITE_LIST_[ID]</strong>: agentless detection vulnerability whitelist rule</li>
+     * <li><strong>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</strong>: core file protection</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -30,8 +30,8 @@ public class CreateAssetSelectionConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li>true: Prechecks the request without performing the actual operation.</li>
-     * <li>false: Performs the request.
+     * <li>true: prechecks the request without performing the actual operation.</li>
+     * <li>false: performs the actual operation.
      * Default value: false.</li>
      * </ul>
      */
@@ -41,10 +41,10 @@ public class CreateAssetSelectionConfigRequest extends TeaModel {
     /**
      * <p>The operating system of the target asset. Valid values:</p>
      * <ul>
-     * <li><strong>all</strong>: All operating systems.</li>
-     * <li><strong>windows</strong>: Windows operating system.</li>
-     * <li><strong>linux</strong>: Linux operating system.<blockquote>
-     * <p>If this parameter is left empty, the default value is matched based on the <strong>BusinessType</strong> value.</p>
+     * <li><strong>all</strong>: all operating systems</li>
+     * <li><strong>windows</strong>: Windows operating system</li>
+     * <li><strong>linux</strong>: Linux operating system<blockquote>
+     * <p>If this parameter is left empty, the default value is matched based on the <strong>BusinessType</strong> parameter.</p>
      * <ul>
      * <li><strong>VIRUS_SCAN_CYCLE_CONFIG</strong>: The value is <strong>all</strong>.</li>
      * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: The value is <strong>all</strong>.</li>
@@ -63,12 +63,24 @@ public class CreateAssetSelectionConfigRequest extends TeaModel {
     public String platform;
 
     /**
+     * <p>The Alibaba Cloud account ID of the member accounts in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The target Asset Type. Valid values:</p>
      * <ul>
-     * <li><strong>all_instance</strong>: All servers.</li>
-     * <li><strong>instance</strong>: By server.</li>
-     * <li><strong>group</strong>: By group.</li>
-     * <li><strong>vpc</strong>: By VPC.</li>
+     * <li><strong>all_instance</strong>: all servers</li>
+     * <li><strong>instance</strong>: specific servers</li>
+     * <li><strong>group</strong>: specific groups</li>
+     * <li><strong>vpc</strong>: specific VPCs</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -113,6 +125,14 @@ public class CreateAssetSelectionConfigRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public CreateAssetSelectionConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateAssetSelectionConfigRequest setTargetType(String targetType) {

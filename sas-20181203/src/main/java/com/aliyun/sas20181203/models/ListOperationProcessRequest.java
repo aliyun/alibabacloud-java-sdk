@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListOperationProcessRequest extends TeaModel {
     /**
-     * <p>The page number of the current page to display in a paged query. This parameter is used for paging.</p>
+     * <p>The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>133</p>
+     */
+    @NameInMap("CheckId")
+    public Long checkId;
+
+    /**
+     * <p>The page number of the current page returned for a paged query during paging.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,13 +32,43 @@ public class ListOperationProcessRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-example001</p>
+     */
+    @NameInMap("InstanceId")
+    public String instanceId;
+
+    /**
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("Realtime")
+    public Boolean realtime;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Ecs</p>
+     */
+    @NameInMap("ServiceName")
+    public String serviceName;
 
     /**
      * <p>The start time of the query based on the task creation time. Unit: milliseconds.</p>
@@ -59,13 +98,13 @@ public class ListOperationProcessRequest extends TeaModel {
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The task type. Valid values:</p>
+     * <p>The task types. Valid values:</p>
      * <ul>
-     * <li>CHECK_ALL: full check.</li>
-     * <li>CHECK_POLICY: check performed based on check items in the configured policy.</li>
-     * <li>CHECK_SCHEDULE: scheduled check.</li>
-     * <li>CHECK_ITEM: check performed based on specified check items.</li>
-     * <li>CHECK_INSTANCE: check performed based on specified check items and instances.</li>
+     * <li>CHECK_ALL: Full check.</li>
+     * <li>CHECK_POLICY: Checks executed based on the check items in the configured policy.</li>
+     * <li>CHECK_SCHEDULE: Scheduled checks.</li>
+     * <li>CHECK_ITEM: Checks based on specified check items.</li>
+     * <li>CHECK_INSTANCE: Checks based on specified check items and instances.</li>
      * </ul>
      */
     @NameInMap("TaskTypes")
@@ -74,6 +113,14 @@ public class ListOperationProcessRequest extends TeaModel {
     public static ListOperationProcessRequest build(java.util.Map<String, ?> map) throws Exception {
         ListOperationProcessRequest self = new ListOperationProcessRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListOperationProcessRequest setCheckId(Long checkId) {
+        this.checkId = checkId;
+        return this;
+    }
+    public Long getCheckId() {
+        return this.checkId;
     }
 
     public ListOperationProcessRequest setCurrentPage(Integer currentPage) {
@@ -92,12 +139,44 @@ public class ListOperationProcessRequest extends TeaModel {
         return this.endTime;
     }
 
+    public ListOperationProcessRequest setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
+        return this;
+    }
+    public String getInstanceId() {
+        return this.instanceId;
+    }
+
     public ListOperationProcessRequest setPageSize(Integer pageSize) {
         this.pageSize = pageSize;
         return this;
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListOperationProcessRequest setRealtime(Boolean realtime) {
+        this.realtime = realtime;
+        return this;
+    }
+    public Boolean getRealtime() {
+        return this.realtime;
+    }
+
+    public ListOperationProcessRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    public ListOperationProcessRequest setServiceName(String serviceName) {
+        this.serviceName = serviceName;
+        return this;
+    }
+    public String getServiceName() {
+        return this.serviceName;
     }
 
     public ListOperationProcessRequest setStartTime(Long startTime) {

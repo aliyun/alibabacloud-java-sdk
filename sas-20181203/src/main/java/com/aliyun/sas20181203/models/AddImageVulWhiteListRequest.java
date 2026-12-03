@@ -47,7 +47,7 @@ public class AddImageVulWhiteListRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;type\&quot;:\&quot;repo\&quot;,\&quot;target\&quot;:[\&quot;sas_test/script_0209\&quot;,\&quot;sas_test/script\&quot;]}</p>
+     * <p>{&quot;type&quot;:&quot;repo&quot;,&quot;target&quot;:[&quot;sas_test/script_0209&quot;,&quot;sas_test/script&quot;]}</p>
      */
     @NameInMap("Target")
     public String target;
@@ -74,7 +74,7 @@ public class AddImageVulWhiteListRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;Type\&quot;:\&quot;sca\&quot;,\&quot;Name\&quot;:\&quot;imgsca:java:spring-core:AVD-2022-1124599\&quot;,\&quot;AliasName\&quot;:\&quot;Spring Framework JDK &gt;= 9 (CVE-2022-22965)\&quot;}]</p>
+     * <p>[{&quot;Type&quot;:&quot;sca&quot;,&quot;Name&quot;:&quot;imgsca:java:spring-core:AVD-2022-1124599&quot;,&quot;AliasName&quot;:&quot;Spring Framework JDK &gt;= 9 (CVE-2022-22965)&quot;}]</p>
      */
     @NameInMap("Whitelist")
     public String whitelist;

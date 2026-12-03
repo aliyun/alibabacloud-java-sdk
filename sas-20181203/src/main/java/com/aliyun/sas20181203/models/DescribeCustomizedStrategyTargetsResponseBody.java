@@ -66,7 +66,7 @@ public class DescribeCustomizedStrategyTargetsResponseBody extends TeaModel {
          * <p>The name of the baseline check policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>白名单</p>
+         * <p>Whitelist</p>
          */
         @NameInMap("StrategyName")
         public String strategyName;

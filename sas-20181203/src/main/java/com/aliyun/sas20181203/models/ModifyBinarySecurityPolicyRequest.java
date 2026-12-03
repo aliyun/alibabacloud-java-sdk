@@ -9,7 +9,7 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;Namespaces\&quot;:[\&quot;default\&quot;],\&quot;ClusterId\&quot;:\&quot;c9f5b93a8da8f4341b77***********\&quot;},{\&quot;Namespaces\&quot;:[\&quot;default\&quot;],\&quot;ClusterId\&quot;:\&quot;cc12429dbb8f644f690b0***********\&quot;}]</p>
+     * <p>[{&quot;Namespaces&quot;:[&quot;default&quot;],&quot;ClusterId&quot;:&quot;c9f5b93a8da8f4341b77***********&quot;},{&quot;Namespaces&quot;:[&quot;default&quot;],&quot;ClusterId&quot;:&quot;cc12429dbb8f644f690b0***********&quot;}]</p>
      */
     @NameInMap("Clusters")
     public String clusters;
@@ -32,7 +32,7 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;PolicyMode\&quot;:\&quot;requireAttestor\&quot;,\&quot;RequiredAttestors\&quot;:[\&quot;test-xcs-04-11-****\&quot;]}</p>
+     * <p>{&quot;PolicyMode&quot;:&quot;requireAttestor&quot;,&quot;RequiredAttestors&quot;:[&quot;test-xcs-04-11-****&quot;]}</p>
      */
     @NameInMap("Policy")
     public String policy;

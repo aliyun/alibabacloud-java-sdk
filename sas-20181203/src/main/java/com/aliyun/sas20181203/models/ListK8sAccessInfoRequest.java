@@ -5,34 +5,43 @@ import com.aliyun.tea.*;
 
 public class ListK8sAccessInfoRequest extends TeaModel {
     /**
-     * <p>This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayApiName")
     public String aliyunYundunGatewayApiName;
 
     /**
-     * <p>This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayPopName")
     public String aliyunYundunGatewayPopName;
 
     /**
-     * <p>This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayProjectName")
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>The language type for requests and responses. Valid values:</p>
+     * <p>Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cf3824769c85441b4bf3****</p>
+     */
+    @NameInMap("ClusterId")
+    public String clusterId;
+
+    /**
+     * <p>The language type of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -71,6 +80,14 @@ public class ListK8sAccessInfoRequest extends TeaModel {
     }
     public String getAliyunYundunGatewayProjectName() {
         return this.aliyunYundunGatewayProjectName;
+    }
+
+    public ListK8sAccessInfoRequest setClusterId(String clusterId) {
+        this.clusterId = clusterId;
+        return this;
+    }
+    public String getClusterId() {
+        return this.clusterId;
     }
 
     public ListK8sAccessInfoRequest setLang(String lang) {

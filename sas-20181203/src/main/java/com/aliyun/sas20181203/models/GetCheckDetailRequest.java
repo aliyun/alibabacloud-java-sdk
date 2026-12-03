@@ -7,7 +7,7 @@ public class GetCheckDetailRequest extends TeaModel {
     /**
      * <p>The ID of the check item.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to query the IDs of check items.</p>
+     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to retrieve this data.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +18,10 @@ public class GetCheckDetailRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,9 +31,9 @@ public class GetCheckDetailRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region ID of the instance.</p>
+     * <p>The ID of the region where the instance resides.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to retrieve this data.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,6 +41,9 @@ public class GetCheckDetailRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetCheckDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetCheckDetailRequest self = new GetCheckDetailRequest();
@@ -69,6 +72,14 @@ public class GetCheckDetailRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public GetCheckDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

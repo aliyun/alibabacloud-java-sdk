@@ -11,7 +11,7 @@ public class DescribePropertySoftwareDetailResponseBody extends TeaModel {
     public DescribePropertySoftwareDetailResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>Details list of the queried software asset\&quot;s fingerprint information.</p>
+     * <p>Details list of the queried software asset&quot;s fingerprint information.</p>
      */
     @NameInMap("Propertys")
     public java.util.List<DescribePropertySoftwareDetailResponseBodyPropertys> propertys;

@@ -227,7 +227,7 @@ public class ListAgentlessMaliciousFilesResponseBody extends TeaModel {
          * <p>The highlighted text, in JSON string format.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;highlight\&quot;:{\&quot;ruleVersion\&quot;:\&quot;20230223\&quot;,\&quot;ruleId\&quot;:600139,\&quot;events\&quot;:[[207,284]]}}</p>
+         * <p>{&quot;highlight&quot;:{&quot;ruleVersion&quot;:&quot;20230223&quot;,&quot;ruleId&quot;:600139,&quot;events&quot;:[[207,284]]}}</p>
          */
         @NameInMap("HighLight")
         public String highLight;

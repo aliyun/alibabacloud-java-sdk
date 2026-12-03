@@ -11,7 +11,7 @@ public class CreateCheckItemRequest extends TeaModel {
     public CreateCheckItemRequestAssistInfo assistInfo;
 
     /**
-     * <p>The rule definition of the custom check item.</p>
+     * <p>The definition rule of the custom check item.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,6 +72,18 @@ public class CreateCheckItemRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The risk level of the check item. Valid values:</p>
      * <ul>
      * <li><strong>HIGH</strong>: High risk.</li>
@@ -87,7 +99,7 @@ public class CreateCheckItemRequest extends TeaModel {
     public String riskLevel;
 
     /**
-     * <p>The IDs of the sections associated with the check item.</p>
+     * <p>The array of section IDs associated with the check item.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SectionIds")
@@ -102,13 +114,13 @@ public class CreateCheckItemRequest extends TeaModel {
     /**
      * <p>The status of the check item. Valid values:</p>
      * <ul>
-     * <li><strong>EDIT</strong>: Being edited.</li>
+     * <li><strong>EDIT</strong>: Editing.</li>
      * <li><strong>RELEASE</strong>: Published.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Changing the status from <strong>Published</strong> to <strong>Being edited</strong> will purge all historical records.</li>
-     * <li>Only check items in the <strong>Published</strong> status can be used for checks.</li>
+     * <li>Changing the status from <strong>Published</strong> to <strong>Editing</strong> clears all historical records.</li>
+     * <li>You can use the check item to perform checks only when it is in the <strong>Published</strong> state.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -193,6 +205,14 @@ public class CreateCheckItemRequest extends TeaModel {
         return this.remark;
     }
 
+    public CreateCheckItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public CreateCheckItemRequest setRiskLevel(String riskLevel) {
         this.riskLevel = riskLevel;
         return this;
@@ -237,7 +257,7 @@ public class CreateCheckItemRequest extends TeaModel {
         /**
          * <p>The type of the help information for the check item risk. Valid values:</p>
          * <ul>
-         * <li><strong>text</strong>: text</li>
+         * <li><strong>text</strong>: Text.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -282,7 +302,7 @@ public class CreateCheckItemRequest extends TeaModel {
         /**
          * <p>The type of the check item description. Valid values:</p>
          * <ul>
-         * <li><strong>text</strong>: text</li>
+         * <li><strong>text</strong>: Text.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -292,7 +312,7 @@ public class CreateCheckItemRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The content of the description.</p>
+         * <p>The specific content of the description.</p>
          * 
          * <strong>example:</strong>
          * <p>custom description.</p>
@@ -325,9 +345,9 @@ public class CreateCheckItemRequest extends TeaModel {
 
     public static class CreateCheckItemRequestSolution extends TeaModel {
         /**
-         * <p>The type of the check item solution information. Valid values:</p>
+         * <p>The type of the solution information for the check item. Valid values:</p>
          * <ul>
-         * <li><strong>text</strong>: text</li>
+         * <li><strong>text</strong>: Text.</li>
          * </ul>
          * 
          * <strong>example:</strong>

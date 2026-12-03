@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateK8sAccessInfoRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,7 +14,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayApiName;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -23,7 +23,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayPopName;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -32,7 +32,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>The SLS Logstore for audit logs.</p>
+     * <p>The SLS Logstore for the audit log.</p>
      * 
      * <strong>example:</strong>
      * <p>audit-cf6baf6afa106eca665296fdf68b65bf</p>
@@ -41,7 +41,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String auditLogStore;
 
     /**
-     * <p>The Simple Log Service (SLS) project for audit logs.</p>
+     * <p>The Simple Log Service (SLS) project for the audit log.</p>
      * 
      * <strong>example:</strong>
      * <p>k8s-log-custom-huxintest1018-2</p>
@@ -59,8 +59,16 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String auditRegionId;
 
     /**
+     * <p>The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cf3824769c85441b4bf3****</p>
+     */
+    @NameInMap("ClusterId")
+    public String clusterId;
+
+    /**
      * <p>The name of the Kubernetes cluster.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -69,7 +77,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The CPU architecture, which can be ARM architecture or x86 architecture.</p>
+     * <p>The CPU architecture, which can be the ARM architecture or the x86 architecture.</p>
      * 
      * <strong>example:</strong>
      * <p>arm</p>
@@ -78,7 +86,13 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String cpuArch;
 
     /**
-     * <p>The expiration time for container access. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The expected deployment profiles. The server re-verifies the authorization, directory, and actual capabilities.</p>
+     */
+    @NameInMap("DeploymentProfileCodes")
+    public java.util.List<String> deploymentProfileCodes;
+
+    /**
+     * <p>The expiration time for container access. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,8 +102,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public Long expireDate;
 
     /**
-     * <p>The ID of the server group.</p>
-     * <p>This parameter is required.</p>
+     * <p>The ID of the host group.</p>
      * 
      * <strong>example:</strong>
      * <p>11341690</p>
@@ -98,7 +111,16 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>The cloud asset vendor. Valid values:</p>
+     * <p>The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloud-k8s-install-v2</p>
+     */
+    @NameInMap("InstallPolicyVersion")
+    public String installPolicyVersion;
+
+    /**
+     * <p>The cloud asset provider. Valid values:</p>
      * <ul>
      * <li><strong>Tencent</strong></li>
      * <li><strong>HUAWEICLOUD</strong></li>
@@ -106,7 +128,6 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
      * <li><strong>AWS</strong> </li>
      * <li><strong>Other cloud assets</strong></li>
      * </ul>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>Tencent</p>
@@ -167,6 +188,14 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
         return this.auditRegionId;
     }
 
+    public GenerateK8sAccessInfoRequest setClusterId(String clusterId) {
+        this.clusterId = clusterId;
+        return this;
+    }
+    public String getClusterId() {
+        return this.clusterId;
+    }
+
     public GenerateK8sAccessInfoRequest setClusterName(String clusterName) {
         this.clusterName = clusterName;
         return this;
@@ -183,6 +212,14 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
         return this.cpuArch;
     }
 
+    public GenerateK8sAccessInfoRequest setDeploymentProfileCodes(java.util.List<String> deploymentProfileCodes) {
+        this.deploymentProfileCodes = deploymentProfileCodes;
+        return this;
+    }
+    public java.util.List<String> getDeploymentProfileCodes() {
+        return this.deploymentProfileCodes;
+    }
+
     public GenerateK8sAccessInfoRequest setExpireDate(Long expireDate) {
         this.expireDate = expireDate;
         return this;
@@ -197,6 +234,14 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     }
     public Long getGroupId() {
         return this.groupId;
+    }
+
+    public GenerateK8sAccessInfoRequest setInstallPolicyVersion(String installPolicyVersion) {
+        this.installPolicyVersion = installPolicyVersion;
+        return this;
+    }
+    public String getInstallPolicyVersion() {
+        return this.installPolicyVersion;
     }
 
     public GenerateK8sAccessInfoRequest setVendor(String vendor) {

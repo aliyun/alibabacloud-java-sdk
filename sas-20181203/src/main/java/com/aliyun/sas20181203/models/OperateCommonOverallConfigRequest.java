@@ -49,6 +49,9 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     @NameInMap("NoTargetAsOn")
     public Boolean noTargetAsOn;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IP address of the access source.</p>
      * 
@@ -175,6 +178,14 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     }
     public Boolean getNoTargetAsOn() {
         return this.noTargetAsOn;
+    }
+
+    public OperateCommonOverallConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public OperateCommonOverallConfigRequest setSourceIp(String sourceIp) {

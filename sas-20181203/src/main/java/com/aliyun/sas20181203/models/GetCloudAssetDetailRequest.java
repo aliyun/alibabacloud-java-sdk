@@ -16,29 +16,29 @@ public class GetCloudAssetDetailRequest extends TeaModel {
     /**
      * <p>The type of the cloud asset. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Elastic Compute Service (ECS).</li>
+     * <li><strong>0</strong>: Elastic Compute Service (ECS) server.</li>
      * <li><strong>1</strong>: Server Load Balancer (SLB).</li>
      * <li><strong>3</strong>: ApsaraDB RDS.</li>
      * <li><strong>4</strong>: ApsaraDB for MongoDB.</li>
-     * <li><strong>5</strong>: ApsaraDB for Redis.</li>
+     * <li><strong>5</strong>: Tair (Redis® OSS-Compatible).</li>
      * <li><strong>6</strong>: Container Registry.</li>
      * <li><strong>8</strong>: Container Service for Kubernetes.</li>
      * <li><strong>9</strong>: Virtual Private Cloud (VPC).</li>
      * <li><strong>11</strong>: ActionTrail.</li>
-     * <li><strong>12</strong>: Alibaba Cloud CDN (CDN).</li>
+     * <li><strong>12</strong>: Content Delivery Network (CDN).</li>
      * <li><strong>13</strong>: Certificate Management Service.</li>
-     * <li><strong>14</strong>: Apsara Devops.</li>
+     * <li><strong>14</strong>: Yunxiao.</li>
      * <li><strong>15</strong>: Resource Access Management (RAM).</li>
      * <li><strong>16</strong>: Anti-DDoS.</li>
      * <li><strong>17</strong>: Web Application Firewall (WAF).</li>
      * <li><strong>18</strong>: Object Storage Service (OSS).</li>
      * <li><strong>19</strong>: PolarDB.</li>
      * <li><strong>20</strong>: ApsaraDB RDS for PostgreSQL.</li>
-     * <li><strong>21</strong>: Microservices Engine (MSE).</li>
-     * <li><strong>22</strong>: File Storage NAS (NAS).</li>
-     * <li><strong>23</strong>: Data Security Center (DSC).</li>
+     * <li><strong>21</strong>: Microservices Engine.</li>
+     * <li><strong>22</strong>: Apsara File Storage NAS.</li>
+     * <li><strong>23</strong>: Data Security Center.</li>
      * <li><strong>24</strong>: Elastic IP Address (EIP).</li>
-     * <li><strong>25</strong>: Identity as a Service (IDaaS)-Employee Identity and Access Management (EIAM).</li>
+     * <li><strong>25</strong>: IDaaS EIAM.</li>
      * <li><strong>26</strong>: PolarDB-X.</li>
      * <li><strong>27</strong>: Elasticsearch.</li>
      * </ul>
@@ -50,19 +50,22 @@ public class GetCloudAssetDetailRequest extends TeaModel {
     public Integer assetType;
 
     /**
-     * <p>The details of the assets.</p>
+     * <p>The list of detailed asset information.</p>
      */
     @NameInMap("CloudAssetInstances")
     public java.util.List<GetCloudAssetDetailRequestCloudAssetInstances> cloudAssetInstances;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The service provider of the cloud asset. Valid values:</p>
+     * <p>The vendor of the cloud asset. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Alibaba Cloud.</li>
-     * <li><strong>1</strong>: service provider that is unrecognized.</li>
-     * <li><strong>2</strong>: data center.</li>
-     * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, and <strong>7</strong>: third-party service provider.</li>
-     * <li><strong>8</strong>: simple application server.</li>
+     * <li><strong>0</strong>: Alibaba Cloud asset.</li>
+     * <li><strong>1</strong>: Non-Alibaba Cloud asset.</li>
+     * <li><strong>2</strong>: IDC asset.</li>
+     * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, and <strong>7</strong>: Other cloud asset.</li>
+     * <li><strong>8</strong>: Simple Application Server.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,6 +103,14 @@ public class GetCloudAssetDetailRequest extends TeaModel {
         return this.cloudAssetInstances;
     }
 
+    public GetCloudAssetDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public GetCloudAssetDetailRequest setVendor(Integer vendor) {
         this.vendor = vendor;
         return this;
@@ -119,9 +130,9 @@ public class GetCloudAssetDetailRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The region in which the cloud asset resides.</p>
+         * <p>The region where the cloud asset resides.</p>
          * <blockquote>
-         * <p>For more information about the mapping between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</p>
+         * <p>For the mappings between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -15,7 +15,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The page number of the current page for a paging query.</p>
+     * <p>The page number of the current page returned for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The instance ID for the check item.</p>
+     * <p>The instance ID of the check item.</p>
      * 
      * <strong>example:</strong>
      * <p>i-uf64w4q6p9jti5gl****</p>
@@ -39,7 +39,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The instance name for the check item.</p>
+     * <p>The name of the instance for the check item.</p>
      * 
      * <strong>example:</strong>
      * <p>i-uf64w4q6p9jti5gl****</p>
@@ -50,8 +50,8 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -77,6 +77,9 @@ public class ListCheckInstanceResultRequest extends TeaModel {
      */
     @NameInMap("RegionIdKey")
     public String regionIdKey;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The sort types for the check items.</p>
@@ -157,6 +160,14 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     }
     public String getRegionIdKey() {
         return this.regionIdKey;
+    }
+
+    public ListCheckInstanceResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckInstanceResultRequest setSortTypes(java.util.List<String> sortTypes) {

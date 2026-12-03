@@ -4,8 +4,11 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class ListAssetSelectionSelectedTargetRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The unique identifier for the current asset selection.</p>
+     * <p>The unique identifier for this asset selection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +26,14 @@ public class ListAssetSelectionSelectedTargetRequest extends TeaModel {
     public static ListAssetSelectionSelectedTargetRequest build(java.util.Map<String, ?> map) throws Exception {
         ListAssetSelectionSelectedTargetRequest self = new ListAssetSelectionSelectedTargetRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListAssetSelectionSelectedTargetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAssetSelectionSelectedTargetRequest setSelectionKey(String selectionKey) {

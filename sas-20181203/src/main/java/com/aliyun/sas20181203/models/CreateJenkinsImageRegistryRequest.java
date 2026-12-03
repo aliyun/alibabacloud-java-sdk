@@ -21,7 +21,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;namespace\&quot;:\&quot;aa\&quot;,\&quot;authToken\&quot;:\&quot;aa\&quot;}]</p>
+     * <p>[{&quot;namespace&quot;:&quot;aa&quot;,&quot;authToken&quot;:&quot;aa&quot;}]</p>
      */
     @NameInMap("ExtraParam")
     public String extraParam;

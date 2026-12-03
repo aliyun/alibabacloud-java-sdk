@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetServiceTrailRequest extends TeaModel {
     /**
-     * <p>The ID of the region where the instance to be queried resides. Valid values:</p>
+     * <p>The region ID of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>cn-hangzhou</strong>: China (Hangzhou)</li>
-     * <li><strong>ap-southeast-1</strong>: Singapore</li>
+     * <li><strong>cn-hangzhou</strong>: Center.</li>
+     * <li><strong>ap-southeast-1</strong>: Singapore.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -16,6 +16,18 @@ public class GetServiceTrailRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetServiceTrailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetServiceTrailRequest self = new GetServiceTrailRequest();
@@ -28,6 +40,14 @@ public class GetServiceTrailRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public GetServiceTrailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

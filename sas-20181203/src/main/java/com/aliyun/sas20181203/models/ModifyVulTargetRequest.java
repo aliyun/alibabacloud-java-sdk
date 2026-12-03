@@ -17,7 +17,7 @@ public class ModifyVulTargetRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;vulType\&quot;:\&quot;sys\&quot;}</p>
+     * <p>{&quot;vulType&quot;:&quot;sys&quot;}</p>
      */
     @NameInMap("Config")
     public String config;
@@ -35,7 +35,7 @@ public class ModifyVulTargetRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;target\&quot;: \&quot;9cd5c684-7201-4de5-ad2c-cea89a5e****\&quot;, \&quot;targetType\&quot;: \&quot;uuid\&quot;, \&quot;flag\&quot;: \&quot;add\&quot;}]</p>
+     * <p>[{&quot;target&quot;: &quot;9cd5c684-7201-4de5-ad2c-cea89a5e****&quot;, &quot;targetType&quot;: &quot;uuid&quot;, &quot;flag&quot;: &quot;add&quot;}]</p>
      */
     @NameInMap("Target")
     public String target;

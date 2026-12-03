@@ -17,6 +17,18 @@ public class ListClientAlertModeRequest extends TeaModel {
     @NameInMap("Mode")
     public String mode;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListClientAlertModeRequest build(java.util.Map<String, ?> map) throws Exception {
         ListClientAlertModeRequest self = new ListClientAlertModeRequest();
         return TeaModel.build(map, self);
@@ -28,6 +40,14 @@ public class ListClientAlertModeRequest extends TeaModel {
     }
     public String getMode() {
         return this.mode;
+    }
+
+    public ListClientAlertModeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

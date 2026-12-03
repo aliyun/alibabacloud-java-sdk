@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The statistical information about containers.</p>
+     * <p>The container statistics information.</p>
      */
     @NameInMap("ContainerGroupedFields")
     public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields containerGroupedFields;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F8B6F758-BCD4-597A-8A2C-DA5A552C****</p>
@@ -38,6 +38,65 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public static class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries extends TeaModel {
+        /**
+         * <p>The total number of eligible clusters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("ClusterCount")
+        public Integer clusterCount;
+
+        /**
+         * <p>The number of clusters where no client is explicitly detected. Clusters with unknown status are not included.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("PendingInstallCount")
+        public Integer pendingInstallCount;
+
+        /**
+         * <p>The cloud vendor ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7</p>
+         */
+        @NameInMap("Vendor")
+        public Integer vendor;
+
+        public static DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries build(java.util.Map<String, ?> map) throws Exception {
+            DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries self = new DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries setClusterCount(Integer clusterCount) {
+            this.clusterCount = clusterCount;
+            return this;
+        }
+        public Integer getClusterCount() {
+            return this.clusterCount;
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries setPendingInstallCount(Integer pendingInstallCount) {
+            this.pendingInstallCount = pendingInstallCount;
+            return this;
+        }
+        public Integer getPendingInstallCount() {
+            return this.pendingInstallCount;
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries setVendor(Integer vendor) {
+            this.vendor = vendor;
+            return this;
+        }
+        public Integer getVendor() {
+            return this.vendor;
+        }
+
     }
 
     public static class DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields extends TeaModel {
@@ -78,6 +137,15 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer imageCount;
 
         /**
+         * <p>The new installation policy version allowed by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cloud-k8s-install-v2</p>
+         */
+        @NameInMap("InstallPolicyVersion")
+        public String installPolicyVersion;
+
+        /**
          * <p>The number of instances.</p>
          * 
          * <strong>example:</strong>
@@ -105,7 +173,7 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer podCount;
 
         /**
-         * <p>The number of the applications on which risks are detected.</p>
+         * <p>The number of at-risk applications.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -114,7 +182,7 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer riskAppCount;
 
         /**
-         * <p>The number of the clusters on which risks are detected.</p>
+         * <p>The number of at-risk clusters calculated based on the existing statistical criteria. Only clusters with a riskLevel of 0 are excluded, and clusters with an empty riskLevel are included. This count does not indicate that clusters with unknown risks have completed risk assessment.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -123,7 +191,7 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer riskClusterCount;
 
         /**
-         * <p>The number of the containers on which risks are detected.</p>
+         * <p>The number of at-risk containers.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -132,7 +200,7 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer riskContainerCount;
 
         /**
-         * <p>The number of the images on which risks are detected.</p>
+         * <p>The number of at-risk images.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +209,7 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer riskImageCount;
 
         /**
-         * <p>The number of the instances on which risks are detected.</p>
+         * <p>The number of at-risk instances.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -150,13 +218,25 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         public Integer riskInstanceCount;
 
         /**
-         * <p>The number of the pods on which risks are detected.</p>
+         * <p>The number of at-risk pods.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
          */
         @NameInMap("RiskPodCount")
         public Integer riskPodCount;
+
+        /**
+         * <p>Specifies whether the backend structure and unified directory capabilities are ready. If the value is false, the frontend uses the original entry point.</p>
+         */
+        @NameInMap("UnifiedListSupported")
+        public Boolean unifiedListSupported;
+
+        /**
+         * <p>The vendor cluster statistics aggregated by the same filter domain, which are not extrapolated from the current page.</p>
+         */
+        @NameInMap("VendorSummaries")
+        public java.util.List<DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries> vendorSummaries;
 
         public static DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields build(java.util.Map<String, ?> map) throws Exception {
             DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields self = new DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields();
@@ -193,6 +273,14 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         }
         public Integer getImageCount() {
             return this.imageCount;
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields setInstallPolicyVersion(String installPolicyVersion) {
+            this.installPolicyVersion = installPolicyVersion;
+            return this;
+        }
+        public String getInstallPolicyVersion() {
+            return this.installPolicyVersion;
         }
 
         public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields setInstanceCount(Integer instanceCount) {
@@ -265,6 +353,22 @@ public class DescribeContainerFieldStatisticsResponseBody extends TeaModel {
         }
         public Integer getRiskPodCount() {
             return this.riskPodCount;
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields setUnifiedListSupported(Boolean unifiedListSupported) {
+            this.unifiedListSupported = unifiedListSupported;
+            return this;
+        }
+        public Boolean getUnifiedListSupported() {
+            return this.unifiedListSupported;
+        }
+
+        public DescribeContainerFieldStatisticsResponseBodyContainerGroupedFields setVendorSummaries(java.util.List<DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries> vendorSummaries) {
+            this.vendorSummaries = vendorSummaries;
+            return this;
+        }
+        public java.util.List<DescribeContainerFieldStatisticsResponseBodyContainerGroupedFieldsVendorSummaries> getVendorSummaries() {
+            return this.vendorSummaries;
         }
 
     }

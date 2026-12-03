@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The statistics data.</p>
+     * <p>The statistics information data.</p>
      */
     @NameInMap("Data")
     public GetHoneypotAttackStatisticsResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned for the request.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -47,10 +47,10 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call is successful.</li>
-     * <li><strong>false</strong>: The API call fails.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
 
     public static class GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics extends TeaModel {
         /**
-         * <p>The count of the statistical value.</p>
+         * <p>The number of occurrences of the statistical value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -156,7 +156,7 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
 
     public static class GetHoneypotAttackStatisticsResponseBodyData extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page in a paging query.</p>
+         * <p>The number of entries returned on the current page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -165,18 +165,18 @@ public class GetHoneypotAttackStatisticsResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The list of statistics.</p>
+         * <p>The list of statistics information.</p>
          */
         @NameInMap("HoneypotAttackStatistics")
         public java.util.List<GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics> honeypotAttackStatistics;
 
         /**
-         * <p>The type of statistics for the attack source. Valid values:</p>
+         * <p>The type of statistics information for the attack source. Valid values:</p>
          * <ul>
-         * <li><strong>TOP_ATTACKED_AGENT</strong>: The top 5 probes that are attacked most frequently.</li>
-         * <li><strong>TOP_ATTACKED_IP</strong>: The top 5 IP addresses that are attacked most frequently.</li>
+         * <li><strong>TOP_ATTACKED_AGENT</strong>: The top 5 most attacked probes.</li>
+         * <li><strong>TOP_ATTACKED_IP</strong>: The top 5 most attacked IP addresses.</li>
          * <li><strong>ATTACK_EVENT_TYPE</strong>: The intrusion event type.</li>
-         * <li><strong>ATTACK_HONEYPOT_TYPE</strong>: The type of the attacked honeypot.</li>
+         * <li><strong>ATTACK_HONEYPOT_TYPE</strong>: The type of the compromised honeypot.</li>
          * </ul>
          * 
          * <strong>example:</strong>

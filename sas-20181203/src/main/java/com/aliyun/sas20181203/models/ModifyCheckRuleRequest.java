@@ -5,19 +5,46 @@ import com.aliyun.tea.*;
 
 public class ModifyCheckRuleRequest extends TeaModel {
     /**
-     * <p>The list of instances to add in this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
+     * <p>The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
      */
     @NameInMap("AddInstanceList")
     public java.util.List<ModifyCheckRuleRequestAddInstanceList> addInstanceList;
 
     /**
-     * <p>The list of instances to delete in this rule update. If no instances need to be deleted, you do not need to specify this parameter.</p>
+     * <p>The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
      */
     @NameInMap("DeleteInstanceList")
     public java.util.List<ModifyCheckRuleRequestDeleteInstanceList> deleteInstanceList;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The whitelist effective end time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1774915200000</p>
+     */
+    @NameInMap("EffectEndTime")
+    public Long effectEndTime;
+
+    /**
+     * <p>The whitelist effective start time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1767225600000</p>
+     */
+    @NameInMap("EffectStartTime")
+    public Long effectStartTime;
+
+    /**
+     * <p>The whitelist effective mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CUSTOM</p>
+     */
+    @NameInMap("EffectType")
+    public String effectType;
+
+    /**
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>testRemark</p>
@@ -25,10 +52,13 @@ public class ModifyCheckRuleRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +71,7 @@ public class ModifyCheckRuleRequest extends TeaModel {
     /**
      * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>WHITE</strong>: whitelist.</li>
+     * <li><strong>WHITE</strong>: Whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,10 +81,10 @@ public class ModifyCheckRuleRequest extends TeaModel {
     public String ruleType;
 
     /**
-     * <p>The scope of the rule. Valid values:</p>
+     * <p>The effective scope of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>INSTNACE</strong>: instance</li>
-     * <li><strong>ITEM</strong>: check item.</li>
+     * <li><strong>INSTNACE</strong>: Instance.</li>
+     * <li><strong>ITEM</strong>: Check item.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,12 +114,44 @@ public class ModifyCheckRuleRequest extends TeaModel {
         return this.deleteInstanceList;
     }
 
+    public ModifyCheckRuleRequest setEffectEndTime(Long effectEndTime) {
+        this.effectEndTime = effectEndTime;
+        return this;
+    }
+    public Long getEffectEndTime() {
+        return this.effectEndTime;
+    }
+
+    public ModifyCheckRuleRequest setEffectStartTime(Long effectStartTime) {
+        this.effectStartTime = effectStartTime;
+        return this;
+    }
+    public Long getEffectStartTime() {
+        return this.effectStartTime;
+    }
+
+    public ModifyCheckRuleRequest setEffectType(String effectType) {
+        this.effectType = effectType;
+        return this;
+    }
+    public String getEffectType() {
+        return this.effectType;
+    }
+
     public ModifyCheckRuleRequest setRemark(String remark) {
         this.remark = remark;
         return this;
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ModifyCheckRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyCheckRuleRequest setRuleId(Long ruleId) {

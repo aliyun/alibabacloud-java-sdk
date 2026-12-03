@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAttestorsResponseBody extends TeaModel {
     /**
-     * <p>The witnesses.</p>
+     * <p>The attestors.</p>
      */
     @NameInMap("Attestors")
     public java.util.List<DescribeAttestorsResponseBodyAttestors> attestors;
@@ -17,7 +17,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
     public DescribeAttestorsResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7BC55C8F-226E-5AF5-9A2C-2EC43864****</p>
@@ -74,7 +74,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public String keyRegionId;
 
         /**
-         * <p>The version ID of the Key Management Service (KMS) key.</p>
+         * <p>The ID of the KMS key version.</p>
          * 
          * <strong>example:</strong>
          * <p>8d7c9c91-57ce-4cf4-a959-1e700e13****</p>
@@ -83,7 +83,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public String keyVersionId;
 
         /**
-         * <p>The name of the witness.</p>
+         * <p>The name of the attestor.</p>
          * 
          * <strong>example:</strong>
          * <p>attestor-123</p>
@@ -92,7 +92,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The description.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>attestor</p>
@@ -158,7 +158,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the current page returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -167,7 +167,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries returned on each page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -176,7 +176,7 @@ public class DescribeAttestorsResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>122</p>

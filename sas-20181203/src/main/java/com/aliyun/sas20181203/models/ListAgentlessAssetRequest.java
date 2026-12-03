@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessAssetRequest extends TeaModel {
     /**
-     * <p>The page number of the current page for paging in a paged query.</p>
+     * <p>The page number of the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The type of the cloud disk. Valid values:</p>
+     * <p>The cloud disk type. Valid values:</p>
      * <ul>
      * <li><p><strong>system</strong>: system cloud disk</p>
      * </li>
@@ -38,7 +38,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The IDs of the asset instances to query.</p>
+     * <p>The list of asset instance IDs to query.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
@@ -53,7 +53,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
+     * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -62,7 +62,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the operating system.</p>
+     * <p>The operating system type.</p>
      * 
      * <strong>example:</strong>
      * <p>CentOS</p>
@@ -80,7 +80,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String scanRegionId;
 
     /**
-     * <p>The object type to scan. Valid values:</p>
+     * <p>The object type of the detection. Valid values:</p>
      * <ul>
      * <li><p><strong>3</strong>: user snapshot</p>
      * </li>

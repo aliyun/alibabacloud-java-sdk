@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAttackEventDetailRequest extends TeaModel {
     /**
-     * <p>The unique ID of the alert event.</p>
-     * <p>Note: This parameter is required. If this parameter is not specified, the API returns a 400 error.</p>
+     * <p>The unique identifier of the alert event. Note: This parameter is required. If it is not provided, the API returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>18825544674********</p>

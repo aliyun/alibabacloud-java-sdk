@@ -15,6 +15,18 @@ public class GenerateOnceTaskRequest extends TeaModel {
     public String param;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>176618589410****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source of the task.</p>
      * 
      * <strong>example:</strong>
@@ -26,16 +38,16 @@ public class GenerateOnceTaskRequest extends TeaModel {
     /**
      * <p>The node name. Valid values:</p>
      * <ul>
-     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
-     * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
-     * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
-     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
-     * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
-     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
-     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
-     * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
-     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
-     * <li><strong>VUL_CHECK_TASK</strong>: Vulnerability scanning node.</li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+     * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,16 +60,16 @@ public class GenerateOnceTaskRequest extends TeaModel {
     /**
      * <p>The node type. Valid values:</p>
      * <ul>
-     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
-     * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
-     * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
-     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
-     * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
-     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
-     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
-     * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
-     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
-     * <li><strong>VUL_CHECK_TASK</strong>: Vulnerability scanning node.</li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+     * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -78,6 +90,14 @@ public class GenerateOnceTaskRequest extends TeaModel {
     }
     public String getParam() {
         return this.param;
+    }
+
+    public GenerateOnceTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GenerateOnceTaskRequest setSource(String source) {

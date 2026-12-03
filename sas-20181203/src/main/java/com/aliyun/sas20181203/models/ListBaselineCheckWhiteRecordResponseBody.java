@@ -156,7 +156,7 @@ public class ListBaselineCheckWhiteRecordResponseBody extends TeaModel {
          * <p>The reason for adding to the whitelist.</p>
          * 
          * <strong>example:</strong>
-         * <p>暂时忽略</p>
+         * <p>Temporarily ignored</p>
          */
         @NameInMap("Reason")
         public String reason;

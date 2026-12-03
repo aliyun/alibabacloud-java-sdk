@@ -5,6 +5,18 @@ import com.aliyun.tea.*;
 
 public class DescribeSuspiciousOverallConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
@@ -16,12 +28,12 @@ public class DescribeSuspiciousOverallConfigRequest extends TeaModel {
     /**
      * <p>The switch type. Valid values:</p>
      * <ul>
-     * <li><strong>auto_breaking</strong>: anti-virus</li>
-     * <li><strong>ransomware_breaking</strong>: anti-ransomware (decoy capture)</li>
-     * <li><strong>webshell_cloud_breaking</strong>: web shell connection defense</li>
-     * <li><strong>alinet</strong>: malicious network behavior defense</li>
-     * <li><strong>k8s_log_analysis</strong>: container Kubernetes threat detection</li>
-     * <li><strong>alisecguard</strong>: client self-protection mode</li>
+     * <li><strong>auto_breaking</strong>: Anti-virus.</li>
+     * <li><strong>ransomware_breaking</strong>: Anti-ransomware (decoy capture).</li>
+     * <li><strong>webshell_cloud_breaking</strong>: Web shell connection defense.</li>
+     * <li><strong>alinet</strong>: Malicious network behavior defense.</li>
+     * <li><strong>k8s_log_analysis</strong>: Container K8s threat detection.</li>
+     * <li><strong>alisecguard</strong>: Client self-protection defense mode.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,6 +46,14 @@ public class DescribeSuspiciousOverallConfigRequest extends TeaModel {
     public static DescribeSuspiciousOverallConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeSuspiciousOverallConfigRequest self = new DescribeSuspiciousOverallConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeSuspiciousOverallConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSuspiciousOverallConfigRequest setSourceIp(String sourceIp) {

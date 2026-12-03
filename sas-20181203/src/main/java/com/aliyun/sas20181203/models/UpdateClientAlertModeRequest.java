@@ -17,6 +17,9 @@ public class UpdateClientAlertModeRequest extends TeaModel {
     @NameInMap("Mode")
     public String mode;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of server UUIDs.</p>
      */
@@ -34,6 +37,14 @@ public class UpdateClientAlertModeRequest extends TeaModel {
     }
     public String getMode() {
         return this.mode;
+    }
+
+    public UpdateClientAlertModeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateClientAlertModeRequest setUuids(java.util.List<String> uuids) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteK8sAccessInfoRequest extends TeaModel {
     /**
-     * <p>This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,7 +14,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayApiName;
 
     /**
-     * <p>This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -23,7 +23,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayPopName;
 
     /**
-     * <p>This parameter is deprecated and can be ignored.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -32,7 +32,16 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>The default value generated when accessing Kubernetes. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2623602.html">GenerateK8sAccessInfo</a> operation.</p>
+     * <p>The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cf3824769c85441b4bf3****</p>
+     */
+    @NameInMap("ClusterId")
+    public String clusterId;
+
+    /**
+     * <p>The default value generated when connecting to Kubernetes. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2623602.html">GenerateK8sAccessInfo</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -68,6 +77,14 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     }
     public String getAliyunYundunGatewayProjectName() {
         return this.aliyunYundunGatewayProjectName;
+    }
+
+    public DeleteK8sAccessInfoRequest setClusterId(String clusterId) {
+        this.clusterId = clusterId;
+        return this;
+    }
+    public String getClusterId() {
+        return this.clusterId;
     }
 
     public DeleteK8sAccessInfoRequest setId(Long id) {

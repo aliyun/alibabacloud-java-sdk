@@ -14,6 +14,15 @@ public class CreateFileUploadLimitRequest extends TeaModel {
     @NameInMap("Limit")
     public Long limit;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static CreateFileUploadLimitRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateFileUploadLimitRequest self = new CreateFileUploadLimitRequest();
         return TeaModel.build(map, self);
@@ -25,6 +34,14 @@ public class CreateFileUploadLimitRequest extends TeaModel {
     }
     public Long getLimit() {
         return this.limit;
+    }
+
+    public CreateFileUploadLimitRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

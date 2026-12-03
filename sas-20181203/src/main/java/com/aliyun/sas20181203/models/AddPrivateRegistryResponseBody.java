@@ -51,7 +51,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The domain name of the registry.</p>
+         * <p>The domain name of the repository.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -85,7 +85,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
          * <p>The password.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>Demo****pwd</p>
          */
         @NameInMap("Password")
         public String password;
@@ -104,7 +104,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public Long protocolType;
 
         /**
-         * <p>The region ID of the registry.</p>
+         * <p>The region ID of the repository.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -113,7 +113,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The IP address of the registry.</p>
+         * <p>The IP address of the repository.</p>
          * 
          * <strong>example:</strong>
          * <p><code>114.55.**.**</code></p>
@@ -122,7 +122,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public String registryHostIp;
 
         /**
-         * <p>The type of the image registry. Valid values:</p>
+         * <p>The type of the image repository. Valid values:</p>
          * <ul>
          * <li><strong>harbor</strong>: Harbor environment.</li>
          * <li><strong>quay</strong>: Quay environment.</li>
@@ -135,9 +135,9 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public String registryType;
 
         /**
-         * <p>The version of the image registry. Default value: <strong>-</strong>. Valid values:</p>
+         * <p>The version of the image repository. Default value: <strong>-</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>\-</strong>: Default.</li>
+         * <li><strong>-</strong>: Default.</li>
          * <li><strong>V1</strong>: Version 1.0.</li>
          * <li><strong>V2</strong>: Version 2.0.</li>
          * </ul>
@@ -170,7 +170,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
          * <p>The username.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>demo_user</p>
          */
         @NameInMap("UserName")
         public String userName;

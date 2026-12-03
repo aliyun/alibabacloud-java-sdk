@@ -24,7 +24,7 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     public Integer alertLevel;
 
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number of the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -33,7 +33,16 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries per page for a paged query.</p>
+     * <p>The name of the file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
+    @NameInMap("FileName")
+    public String fileName;
+
+    /**
+     * <p>The maximum number of entries to return per page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -57,11 +66,11 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     /**
      * <p>The rule action. Valid values:</p>
      * <ul>
-     * <li><p><strong>block</strong>: Block.</p>
+     * <li><p><strong>block</strong>: block</p>
      * </li>
-     * <li><p><strong>monitor</strong>: Monitor.</p>
+     * <li><p><strong>monitor</strong>: monitor</p>
      * </li>
-     * <li><p><strong>pass</strong>: Allow.</p>
+     * <li><p><strong>pass</strong>: allow</p>
      * </li>
      * </ul>
      * 
@@ -72,7 +81,7 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     public String ruleAction;
 
     /**
-     * <p>The rule name.</p>
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>tetsRule</p>
@@ -99,6 +108,14 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     }
     public Integer getCurrentPage() {
         return this.currentPage;
+    }
+
+    public ListFileProtectClientRuleRequest setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
+    public String getFileName() {
+        return this.fileName;
     }
 
     public ListFileProtectClientRuleRequest setPageSize(Integer pageSize) {

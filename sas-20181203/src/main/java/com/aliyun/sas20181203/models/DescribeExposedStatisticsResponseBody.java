@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeExposedStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The total number of high-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</p>
+     * <p>The total number of high-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedAsapVulCount;
 
     /**
-     * <p>The total number of system components (such as OpenSSL and OpenSSH) on your servers that are exposed on the Internet.</p>
+     * <p>The total number of system components, such as OpenSSL and OpenSSH, on your servers that are exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -23,7 +23,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedComponentCount;
 
     /**
-     * <p>The number of ApsaraDB for MongoDB database assets exposed on the Internet.</p>
+     * <p>The number of ApsaraDB for MongoDB database assets exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedDdsCount;
 
     /**
-     * <p>The number of ECS assets exposed on the Internet.</p>
+     * <p>The number of ECS assets exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -41,7 +41,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedEcsCount;
 
     /**
-     * <p>The total number of assets exposed on the Internet.</p>
+     * <p>The total number of assets exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -50,7 +50,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedInstanceCount;
 
     /**
-     * <p>The total number of IP addresses exposed on the Internet.</p>
+     * <p>The total number of IP addresses exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -59,7 +59,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedIpCount;
 
     /**
-     * <p>The number of ApsaraDB for Redis database assets exposed on the Internet.</p>
+     * <p>The number of ApsaraDB for Redis database assets exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -68,7 +68,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedKvstoreCount;
 
     /**
-     * <p>The total number of medium-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</p>
+     * <p>The total number of medium-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -77,7 +77,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedLaterVulCount;
 
     /**
-     * <p>The total number of low-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</p>
+     * <p>The total number of low-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -86,7 +86,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedNntfVulCount;
 
     /**
-     * <p>The total number of ports exposed on the Internet.</p>
+     * <p>The total number of ports exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -95,7 +95,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedPortCount;
 
     /**
-     * <p>The number of RDS database assets exposed on the Internet.</p>
+     * <p>The number of ApsaraDB RDS database assets exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -104,7 +104,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedRdsCount;
 
     /**
-     * <p>The total number of system keys on your servers that are exposed on the Internet.</p>
+     * <p>The total number of system keys on your servers that are exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -113,7 +113,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer exposedWeekPasswordMachineCount;
 
     /**
-     * <p>The total number of gateway assets (Server Load Balancer and NAT Gateway) exposed on the Internet.</p>
+     * <p>The total number of gateway assets, such as load balancers and NAT gateways, that are exposed to the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -122,7 +122,7 @@ public class DescribeExposedStatisticsResponseBody extends TeaModel {
     public Integer gatewayAssetCount;
 
     /**
-     * <p>The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used to troubleshoot and locate issues.</p>
+     * <p>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4B897D10-B3CD-4A93-A5FA-591F3ED12A86</p>

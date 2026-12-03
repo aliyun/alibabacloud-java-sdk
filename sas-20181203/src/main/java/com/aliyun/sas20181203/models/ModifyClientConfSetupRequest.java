@@ -5,10 +5,22 @@ import com.aliyun.tea.*;
 
 public class ModifyClientConfSetupRequest extends TeaModel {
     /**
-     * <p>The configurations of the Security Center agent.</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The client policy configuration specified by the user.</p>
      * <ul>
-     * <li>cpu: the maximum CPU utilization that can be occupied by the Security Center agent on the server</li>
-     * <li>mem: the maximum memory usage that can be occupied by the Security Center agent on the server</li>
+     * <li>cpu: the maximum CPU percentage of host resources occupied by the client.</li>
+     * <li>mem: the maximum memory size of host resources occupied by the client.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +32,7 @@ public class ModifyClientConfSetupRequest extends TeaModel {
     public String strategyConfig;
 
     /**
-     * <p>The type of the tag.</p>
+     * <p>The policy tag type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +42,7 @@ public class ModifyClientConfSetupRequest extends TeaModel {
     public String strategyTag;
 
     /**
-     * <p>The value of the tag. Valid values:</p>
+     * <p>The client policy tag value. Valid values:</p>
      * <ul>
      * <li>major</li>
      * <li>advanced</li>
@@ -47,6 +59,14 @@ public class ModifyClientConfSetupRequest extends TeaModel {
     public static ModifyClientConfSetupRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyClientConfSetupRequest self = new ModifyClientConfSetupRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ModifyClientConfSetupRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyClientConfSetupRequest setStrategyConfig(String strategyConfig) {

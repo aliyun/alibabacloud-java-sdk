@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
     /**
-     * <p>The list of cloud service assets for attack path analysis.</p>
+     * <p>The list of cloud service assets in the attack path.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AttackPathAssetList")
     public java.util.List<UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList> attackPathAssetList;
 
     /**
-     * <p>The ID of the attack path sensitive asset configuration.</p>
+     * <p>The ID of the sensitive asset configuration for the attack path.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,9 +70,9 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends TeaModel {
         public Integer assetType;
 
         /**
-         * <p>The instance ID of the cloud service asset.</p>
+         * <p>Instance ID of the cloud service asset instance.</p>
          * <blockquote>
-         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the instance ID of the cloud service asset.</p>
+         * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

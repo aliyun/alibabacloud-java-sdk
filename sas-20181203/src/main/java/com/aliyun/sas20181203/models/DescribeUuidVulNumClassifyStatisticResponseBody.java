@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUuidVulNumClassifyStatisticResponseBody extends TeaModel {
     /**
-     * <p>The vulnerability statistics returned by asset unique identifier. The key of the map is the host UUID or image ID specified in the request.</p>
+     * <p>The vulnerability statistics returned based on the unique identifier of the asset. The key of the map is the server UUID or image ID specified in the request.</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, DataValue> data;

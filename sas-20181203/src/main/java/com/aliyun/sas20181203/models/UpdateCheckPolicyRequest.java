@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class UpdateCheckPolicyRequest extends TeaModel {
     /**
-     * <p>ID of the associated parent policy.</p>
-     * <p>(The specific dependency hierarchy, from low to high, is Section -&gt; Requirement -&gt; Standard).</p>
+     * <p>The ID of the associated parent policy.</p>
+     * <p>(The dependency hierarchy from lowest to highest is section, requirement, and standard.)</p>
      * 
      * <strong>example:</strong>
      * <p>1000000000002</p>
@@ -15,9 +15,9 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     public Long dependentPolicyId;
 
     /**
-     * <p>ID of the custom policy.</p>
+     * <p>The ID of the custom policy.</p>
      * <blockquote>
-     * <p>You can obtain this parameter by calling the <a href="~~ListCheckPolicies~~">ListCheckPolicies</a> API.</p>
+     * <p>You can call the <a href="~~ListCheckPolicies~~">ListCheckPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>Name of the custom classification.</p>
+     * <p>The name of the custom classification.</p>
      * 
      * <strong>example:</strong>
      * <p>testPolicyName</p>
@@ -37,11 +37,11 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     public String policyShowName;
 
     /**
-     * <p>Classification type of the custom check item rule:</p>
+     * <p>The policy classification type of the custom check item rule. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: Add to standard.</li>
-     * <li><strong>REQUIREMENT</strong>: Add to requirement.</li>
-     * <li><strong>SECTION</strong>: Add to section.</li>
+     * <li><strong>STANDARD</strong>: Adds an associated standard.</li>
+     * <li><strong>REQUIREMENT</strong>: Adds an associated requirement.</li>
+     * <li><strong>SECTION</strong>: Adds an associated section.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -52,11 +52,18 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     public String policyType;
 
     /**
-     * <p>Name of the associated major policy category (required when PolicyType is STANDARD):</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</p>
      * <ul>
-     * <li><strong>AISPM</strong>: AI Configuration Management (AISPM).</li>
-     * <li><strong>RISK</strong>: Security Risk.</li>
-     * <li><strong>COMPLIANCE</strong>: Compliance Risk.</li>
+     * <li><strong>AISPM</strong>: AI configuration management (AISPM).</li>
+     * <li><strong>RISK</strong>: Security risk.</li>
+     * <li><strong>COMPLIANCE</strong>: Compliance risk.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,6 +107,14 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     }
     public String getPolicyType() {
         return this.policyType;
+    }
+
+    public UpdateCheckPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public UpdateCheckPolicyRequest setType(String type) {

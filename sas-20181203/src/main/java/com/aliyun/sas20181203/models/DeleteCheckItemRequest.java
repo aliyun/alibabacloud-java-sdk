@@ -5,11 +5,14 @@ import com.aliyun.tea.*;
 
 public class DeleteCheckItemRequest extends TeaModel {
     /**
-     * <p>The list of check item IDs.</p>
+     * <p>The IDs of the check items.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DeleteCheckItemRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteCheckItemRequest self = new DeleteCheckItemRequest();
@@ -22,6 +25,14 @@ public class DeleteCheckItemRequest extends TeaModel {
     }
     public java.util.List<Long> getCheckIds() {
         return this.checkIds;
+    }
+
+    public DeleteCheckItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

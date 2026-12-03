@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class GetOnceTaskResultInfoRequest extends TeaModel {
     /**
-     * <p>The ID of the one-time task.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>176618589410****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The ID of the scan task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,28 +27,18 @@ public class GetOnceTaskResultInfoRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The name of the task. Valid values:</p>
+     * <p>The node name. Valid values:</p>
      * <ul>
-     * <li><p><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting task</p>
-     * </li>
-     * <li><p><strong>CLIENT_DEV_OPS</strong>: cloud O\&amp;M task</p>
-     * </li>
-     * <li><p><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</p>
-     * </li>
-     * <li><p><strong>ASSETS_COLLECTION</strong>: asset fingerprint collection task</p>
-     * </li>
-     * <li><p><strong>IMAGE_SCAN</strong>: container image scan task</p>
-     * </li>
-     * <li><p><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</p>
-     * </li>
-     * <li><p><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</p>
-     * </li>
-     * <li><p><strong>ATTACK_SURFACE_SCAN</strong>: attack surface and boundary asset scan task</p>
-     * </li>
-     * <li><p><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</p>
-     * </li>
-     * <li><p><strong>VUL_CHECK_TASK</strong>: vulnerability scan task</p>
-     * </li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
+     * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: Vulnerability scanning node.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,28 +49,18 @@ public class GetOnceTaskResultInfoRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The type of the task. Valid values:</p>
+     * <p>The node type. Valid values:</p>
      * <ul>
-     * <li><p><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting task</p>
-     * </li>
-     * <li><p><strong>CLIENT_DEV_OPS</strong>: cloud O\&amp;M task</p>
-     * </li>
-     * <li><p><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</p>
-     * </li>
-     * <li><p><strong>ASSETS_COLLECTION</strong>: asset fingerprint collection task</p>
-     * </li>
-     * <li><p><strong>IMAGE_SCAN</strong>: container image scan task</p>
-     * </li>
-     * <li><p><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</p>
-     * </li>
-     * <li><p><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</p>
-     * </li>
-     * <li><p><strong>ATTACK_SURFACE_SCAN</strong>: attack surface and boundary asset scan task</p>
-     * </li>
-     * <li><p><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</p>
-     * </li>
-     * <li><p><strong>VUL_CHECK_TASK</strong>: vulnerability scan task</p>
-     * </li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
+     * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: Vulnerability scanning node.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -81,6 +73,14 @@ public class GetOnceTaskResultInfoRequest extends TeaModel {
     public static GetOnceTaskResultInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOnceTaskResultInfoRequest self = new GetOnceTaskResultInfoRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetOnceTaskResultInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetOnceTaskResultInfoRequest setTaskId(String taskId) {

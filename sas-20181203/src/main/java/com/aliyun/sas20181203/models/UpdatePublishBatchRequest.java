@@ -17,7 +17,7 @@ public class UpdatePublishBatchRequest extends TeaModel {
      * <p>The name of the release batch.</p>
      * 
      * <strong>example:</strong>
-     * <p>批次1</p>
+     * <p>Batch 1</p>
      */
     @NameInMap("BatchName")
     public String batchName;

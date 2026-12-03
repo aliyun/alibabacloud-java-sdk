@@ -5,19 +5,22 @@ import com.aliyun.tea.*;
 
 public class AddAssetSelectionCriteriaRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
-     * <p>Specifies the conditions for searching for assets. The value of this parameter is in JSON format. Note that the parameter value is case-sensitive.</p>
+     * <p>Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.</p>
      * <blockquote>
-     * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
+     * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;LogicalExp&quot;:&quot;AND&quot;,&quot;Criteria&quot;:&quot;[{\&quot;name\&quot;:\&quot;osType\&quot;,\&quot;value\&quot;:\&quot;linux\&quot;,\&quot;logicalExp\&quot;:\&quot;AND\&quot;},{\&quot;name\&quot;:\&quot;alarmStatus\&quot;,\&quot;value\&quot;:\&quot;YES\&quot;,\&quot;logicalExp\&quot;:\&quot;AND\&quot;}]&quot;}</p>
+     * <p>{&quot;LogicalExp&quot;:&quot;AND&quot;,&quot;Criteria&quot;:&quot;[{&quot;name&quot;:&quot;osType&quot;,&quot;value&quot;:&quot;linux&quot;,&quot;logicalExp&quot;:&quot;AND&quot;},{&quot;name&quot;:&quot;alarmStatus&quot;,&quot;value&quot;:&quot;YES&quot;,&quot;logicalExp&quot;:&quot;AND&quot;}]&quot;}</p>
      */
     @NameInMap("Criteria")
     public String criteria;
@@ -36,18 +39,25 @@ public class AddAssetSelectionCriteriaRequest extends TeaModel {
     public String criteriaOperation;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
-     * <ul>
-     * <li>true: performs a dry run. The system checks the request but does not perform the actual operation.</li>
-     * <li>false: performs the actual operation.
-     * Default value: false.</li>
-     * </ul>
+     * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>The unique identifier for this asset selection.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The unique identifier for the current asset selection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +67,7 @@ public class AddAssetSelectionCriteriaRequest extends TeaModel {
     public String selectionKey;
 
     /**
-     * <p>The asset list.</p>
+     * <p>The list of assets.</p>
      */
     @NameInMap("TargetOperationList")
     public java.util.List<AddAssetSelectionCriteriaRequestTargetOperationList> targetOperationList;
@@ -99,6 +109,14 @@ public class AddAssetSelectionCriteriaRequest extends TeaModel {
         return this.dryRun;
     }
 
+    public AddAssetSelectionCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public AddAssetSelectionCriteriaRequest setSelectionKey(String selectionKey) {
         this.selectionKey = selectionKey;
         return this;
@@ -119,8 +137,8 @@ public class AddAssetSelectionCriteriaRequest extends TeaModel {
         /**
          * <p>The operation type. Valid values:</p>
          * <ul>
-         * <li><strong>add</strong>: Add.</li>
-         * <li><strong>del</strong>: Delete.</li>
+         * <li><strong>add</strong>: Adds.</li>
+         * <li><strong>del</strong>: Deletes.</li>
          * </ul>
          * 
          * <strong>example:</strong>

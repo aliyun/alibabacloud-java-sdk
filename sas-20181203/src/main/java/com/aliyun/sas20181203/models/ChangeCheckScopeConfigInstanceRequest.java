@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class ChangeCheckScopeConfigInstanceRequest extends TeaModel {
     /**
-     * <p>The UUIDs of the cloud assets to add.</p>
+     * <p>The list of UUIDs of the cloud assets to add.</p>
      */
     @NameInMap("AddAssetUuids")
     public java.util.List<String> addAssetUuids;
 
     /**
-     * <p>The ID of the scan scope configuration. You can call the <a href="~~GetCheckScopeConfig~~">GetCheckScopeConfig</a> operation to obtain the ID.</p>
+     * <p>The ID of the scan scope configuration.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~GetCheckScopeConfig~~">GetCheckScopeConfig</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,10 +24,22 @@ public class ChangeCheckScopeConfigInstanceRequest extends TeaModel {
     public String configId;
 
     /**
-     * <p>The UUIDs of the cloud assets to delete.</p>
+     * <p>The list of UUIDs of the cloud assets to delete.</p>
      */
     @NameInMap("DeleteAssetUuids")
     public java.util.List<String> deleteAssetUuids;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The cross-page select-all key.</p>
@@ -62,6 +77,14 @@ public class ChangeCheckScopeConfigInstanceRequest extends TeaModel {
     }
     public java.util.List<String> getDeleteAssetUuids() {
         return this.deleteAssetUuids;
+    }
+
+    public ChangeCheckScopeConfigInstanceRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ChangeCheckScopeConfigInstanceRequest setSelectionKey(String selectionKey) {

@@ -5,22 +5,25 @@ import com.aliyun.tea.*;
 
 public class CreateSasTrialShrinkRequest extends TeaModel {
     /**
-     * <p>The client token used to ensure request idempotence. Use a different token for each request. Only ASCII characters are supported. The token can be up to 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run for this request. Valid values: true: performs only a dry run without executing the actual operation. false: executes the request normally. Default value: false.</p>
+     * <p>Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false. When DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, -501 may still be returned.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>Specifies whether the request originates from the ECS console. Valid values:</p>
+     * <p>Specifies whether the request is initiated from the ECS console. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes</li>
-     * <li><strong>false</strong>: No</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +33,7 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
     public Boolean fromEcs;
 
     /**
-     * <p>The language of the request and response messages. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -43,7 +46,7 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The reason for applying for a trial. A reason is required for a second trial.</p>
+     * <p>The reason for applying for the trial. You must specify a reason for a second trial.</p>
      */
     @NameInMap("RequestForm")
     public String requestFormShrink;
@@ -56,7 +59,7 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
      * <li><strong>2</strong>: Second trial.</li>
      * </ul>
      * <blockquote>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to retrieve this parameter. You can start a trial only when this value is not 0.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain this parameter. You can enable the trial only when the value is not 0.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -72,7 +75,7 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
      * <li><strong>7</strong>: Ultimate Edition</li>
      * </ul>
      * <blockquote>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to retrieve this parameter.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
