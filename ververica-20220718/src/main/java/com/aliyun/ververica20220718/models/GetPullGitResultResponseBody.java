@@ -1,0 +1,254 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.ververica20220718.models;
+
+import com.aliyun.tea.*;
+
+public class GetPullGitResultResponseBody extends TeaModel {
+    /**
+     * <p>The result of the asynchronous Git pull operation.</p>
+     */
+    @NameInMap("data")
+    public GetPullGitResultResponseBodyData data;
+
+    /**
+     * <p>The business error code. This field is not empty when success is false, and is empty when success is true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
+     */
+    @NameInMap("errorCode")
+    public String errorCode;
+
+    /**
+     * <p>The business error message. This field is not empty when success is false, and is empty when success is true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;&quot;</p>
+     */
+    @NameInMap("errorMessage")
+    public String errorMessage;
+
+    /**
+     * <p>The business status code. The value is always 200. Use the success field to determine whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("httpCode")
+    public Integer httpCode;
+
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CBC799F0-AS7S-1D30-8A4F-882ED4DD****</p>
+     */
+    @NameInMap("requestId")
+    public String requestId;
+
+    /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("success")
+    public Boolean success;
+
+    public static GetPullGitResultResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        GetPullGitResultResponseBody self = new GetPullGitResultResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public GetPullGitResultResponseBody setData(GetPullGitResultResponseBodyData data) {
+        this.data = data;
+        return this;
+    }
+    public GetPullGitResultResponseBodyData getData() {
+        return this.data;
+    }
+
+    public GetPullGitResultResponseBody setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+        return this;
+    }
+    public String getErrorCode() {
+        return this.errorCode;
+    }
+
+    public GetPullGitResultResponseBody setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
+        return this;
+    }
+    public String getErrorMessage() {
+        return this.errorMessage;
+    }
+
+    public GetPullGitResultResponseBody setHttpCode(Integer httpCode) {
+        this.httpCode = httpCode;
+        return this;
+    }
+    public Integer getHttpCode() {
+        return this.httpCode;
+    }
+
+    public GetPullGitResultResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public GetPullGitResultResponseBody setSuccess(Boolean success) {
+        this.success = success;
+        return this;
+    }
+    public Boolean getSuccess() {
+        return this.success;
+    }
+
+    public static class GetPullGitResultResponseBodyDataApplyChangeDataErrors extends TeaModel {
+        /**
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Failed to update the draft file</p>
+         */
+        @NameInMap("message")
+        public String message;
+
+        /**
+         * <p>The file path where the error occurred.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sql/my_job.sql</p>
+         */
+        @NameInMap("path")
+        public String path;
+
+        public static GetPullGitResultResponseBodyDataApplyChangeDataErrors build(java.util.Map<String, ?> map) throws Exception {
+            GetPullGitResultResponseBodyDataApplyChangeDataErrors self = new GetPullGitResultResponseBodyDataApplyChangeDataErrors();
+            return TeaModel.build(map, self);
+        }
+
+        public GetPullGitResultResponseBodyDataApplyChangeDataErrors setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+        public GetPullGitResultResponseBodyDataApplyChangeDataErrors setPath(String path) {
+            this.path = path;
+            return this;
+        }
+        public String getPath() {
+            return this.path;
+        }
+
+    }
+
+    public static class GetPullGitResultResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of errors that occurred when applying changes to the draft after the pull operation.</p>
+         */
+        @NameInMap("applyChangeDataErrors")
+        public java.util.List<GetPullGitResultResponseBodyDataApplyChangeDataErrors> applyChangeDataErrors;
+
+        /**
+         * <p>The list of conflicting files generated by the pull operation.</p>
+         */
+        @NameInMap("conflicts")
+        public java.util.List<Conflict> conflicts;
+
+        /**
+         * <p>The latest commit ID of the repository. If a conflict occurs, this is the base commit ID of the conflict, which is used to resolve the conflict.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8****</p>
+         */
+        @NameInMap("latestCommitId")
+        public String latestCommitId;
+
+        /**
+         * <p>The message about the pull operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Current ticket status is EXECUTING, please wait</p>
+         */
+        @NameInMap("message")
+        public String message;
+
+        /**
+         * <p>Indicates whether the pull operation was successful.</p>
+         */
+        @NameInMap("pullSuccess")
+        public Boolean pullSuccess;
+
+        /**
+         * <p>The ticket status. Valid values: EXECUTING, FINISHED, and FAILED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXECUTING</p>
+         */
+        @NameInMap("ticketStatus")
+        public String ticketStatus;
+
+        public static GetPullGitResultResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
+            GetPullGitResultResponseBodyData self = new GetPullGitResultResponseBodyData();
+            return TeaModel.build(map, self);
+        }
+
+        public GetPullGitResultResponseBodyData setApplyChangeDataErrors(java.util.List<GetPullGitResultResponseBodyDataApplyChangeDataErrors> applyChangeDataErrors) {
+            this.applyChangeDataErrors = applyChangeDataErrors;
+            return this;
+        }
+        public java.util.List<GetPullGitResultResponseBodyDataApplyChangeDataErrors> getApplyChangeDataErrors() {
+            return this.applyChangeDataErrors;
+        }
+
+        public GetPullGitResultResponseBodyData setConflicts(java.util.List<Conflict> conflicts) {
+            this.conflicts = conflicts;
+            return this;
+        }
+        public java.util.List<Conflict> getConflicts() {
+            return this.conflicts;
+        }
+
+        public GetPullGitResultResponseBodyData setLatestCommitId(String latestCommitId) {
+            this.latestCommitId = latestCommitId;
+            return this;
+        }
+        public String getLatestCommitId() {
+            return this.latestCommitId;
+        }
+
+        public GetPullGitResultResponseBodyData setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+        public GetPullGitResultResponseBodyData setPullSuccess(Boolean pullSuccess) {
+            this.pullSuccess = pullSuccess;
+            return this;
+        }
+        public Boolean getPullSuccess() {
+            return this.pullSuccess;
+        }
+
+        public GetPullGitResultResponseBodyData setTicketStatus(String ticketStatus) {
+            this.ticketStatus = ticketStatus;
+            return this;
+        }
+        public String getTicketStatus() {
+            return this.ticketStatus;
+        }
+
+    }
+
+}

@@ -221,6 +221,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.</p>
+     * 
+     * @param request CreateCustomRoleRequest
+     * @param headers CreateCustomRoleHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateCustomRoleResponse
+     */
+    public CreateCustomRoleResponse createCustomRoleWithOptions(String namespace, CreateCustomRoleRequest request, CreateCustomRoleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deniedPolicyIds)) {
+            body.put("deniedPolicyIds", request.deniedPolicyIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.policyIds)) {
+            body.put("policyIds", request.policyIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleName)) {
+            body.put("roleName", request.roleName);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateCustomRole"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/rbac/custom-role/full"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateCustomRoleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a custom role in a specified project workspace and specifies the directly granted and denied permissions.</p>
+     * 
+     * @param request CreateCustomRoleRequest
+     * @return CreateCustomRoleResponse
+     */
+    public CreateCustomRoleResponse createCustomRole(String namespace, CreateCustomRoleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateCustomRoleHeaders headers = new CreateCustomRoleHeaders();
+        return this.createCustomRoleWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a deployed job.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend installing and using the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform skill</a>. If you integrate the OpenAPI client to make direct calls, append the <code>AlibabaCloud-Agent-Skills/custom</code> identifier to the <code>User-Agent</code> request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -1030,6 +1110,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Deletes a specified custom role.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified custom role.</p>
+     * 
+     * @param request DeleteCustomRoleRequest
+     * @param headers DeleteCustomRoleHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteCustomRoleResponse
+     */
+    public DeleteCustomRoleResponse deleteCustomRoleWithOptions(String namespace, String roleId, DeleteCustomRoleRequest request, DeleteCustomRoleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteCustomRole"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/rbac/custom-role/" + com.aliyun.openapiutil.Client.getEncodeParam(roleId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteCustomRoleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a specified custom role.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified custom role.</p>
+     * 
+     * @param request DeleteCustomRoleRequest
+     * @return DeleteCustomRoleResponse
+     */
+    public DeleteCustomRoleResponse deleteCustomRole(String namespace, String roleId, DeleteCustomRoleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        DeleteCustomRoleHeaders headers = new DeleteCustomRoleHeaders();
+        return this.deleteCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Deletes a deployed job by job ID.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
@@ -1380,6 +1522,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         DeleteJobHeaders headers = new DeleteJobHeaders();
         return this.deleteJobWithOptions(namespace, jobId, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes the most recently started job instance of a deployment.</p>
+     * 
+     * @param request DeleteLatestJobRequest
+     * @param headers DeleteLatestJobHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteLatestJobResponse
+     */
+    public DeleteLatestJobResponse deleteLatestJobWithOptions(String namespace, String deploymentId, DeleteLatestJobRequest request, DeleteLatestJobHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteLatestJob"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/deployments/" + com.aliyun.openapiutil.Client.getEncodeParam(deploymentId) + "/latest-job"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteLatestJobResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can call DeleteLatestJob to delete the information about the most recently started non-running job instance of a deployment.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes the most recently started job instance of a deployment.</p>
+     * 
+     * @param request DeleteLatestJobRequest
+     * @return DeleteLatestJobResponse
+     */
+    public DeleteLatestJobResponse deleteLatestJob(String namespace, String deploymentId, DeleteLatestJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        DeleteLatestJobHeaders headers = new DeleteLatestJobHeaders();
+        return this.deleteLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
     }
 
     /**
@@ -1911,6 +2115,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the details of a specified custom role, including the effective permission view.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified custom role, including the effective permission view.</p>
+     * 
+     * @param request DescribeCustomRoleRequest
+     * @param headers DescribeCustomRoleHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeCustomRoleResponse
+     */
+    public DescribeCustomRoleResponse describeCustomRoleWithOptions(String namespace, String roleId, DescribeCustomRoleRequest request, DescribeCustomRoleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeCustomRole"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/rbac/custom-role/" + com.aliyun.openapiutil.Client.getEncodeParam(roleId) + "/full"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeCustomRoleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the details of a specified custom role, including the effective permission view.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified custom role, including the effective permission view.</p>
+     * 
+     * @param request DescribeCustomRoleRequest
+     * @return DescribeCustomRoleResponse
+     */
+    public DescribeCustomRoleResponse describeCustomRole(String namespace, String roleId, DescribeCustomRoleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        DescribeCustomRoleHeaders headers = new DescribeCustomRoleHeaders();
+        return this.describeCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Executes metadata-related SQL statements. Only DDL and DML statements are supported. DQL statements are not supported.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -1970,6 +2236,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ExecuteSqlStatementHeaders headers = new ExecuteSqlStatementHeaders();
         return this.executeSqlStatementWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.</p>
+     * 
+     * @param request FetchGitRequest
+     * @param headers FetchGitHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return FetchGitResponse
+     */
+    public FetchGitResponse fetchGitWithOptions(String namespace, FetchGitRequest request, FetchGitHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "FetchGit"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/fetch"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new FetchGitResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Fetches the latest data from a remote Git repository to the local repository without merging changes, and returns whether the remote repository has updates and its latest commit ID.</p>
+     * 
+     * @param request FetchGitRequest
+     * @return FetchGitResponse
+     */
+    public FetchGitResponse fetchGit(String namespace, FetchGitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        FetchGitHeaders headers = new FetchGitHeaders();
+        return this.fetchGitWithOptions(namespace, request, headers, runtime);
     }
 
     /**
@@ -2235,6 +2563,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GenerateResourcePlanWithFlinkConfAsyncHeaders headers = new GenerateResourcePlanWithFlinkConfAsyncHeaders();
         return this.generateResourcePlanWithFlinkConfAsyncWithOptions(namespace, deploymentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询 AI Function 执行结果</p>
+     * 
+     * @param request GetAiFunctionResultRequest
+     * @param headers GetAiFunctionResultHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAiFunctionResultResponse
+     */
+    public GetAiFunctionResultResponse getAiFunctionResultWithOptions(String namespace, String functionName, String requestId, GetAiFunctionResultRequest request, GetAiFunctionResultHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dt)) {
+            query.put("dt", request.dt);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAiFunctionResult"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/aifunction/" + com.aliyun.openapiutil.Client.getEncodeParam(functionName) + "/results/" + com.aliyun.openapiutil.Client.getEncodeParam(requestId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAiFunctionResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>查询指定 AI Function 任务的执行状态和结果。success 表示本次查询是否成功，函数是否执行成功以 data.status 为准。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询 AI Function 执行结果</p>
+     * 
+     * @param request GetAiFunctionResultRequest
+     * @return GetAiFunctionResultResponse
+     */
+    public GetAiFunctionResultResponse getAiFunctionResult(String namespace, String functionName, String requestId, GetAiFunctionResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetAiFunctionResultHeaders headers = new GetAiFunctionResultHeaders();
+        return this.getAiFunctionResultWithOptions(namespace, functionName, requestId, request, headers, runtime);
     }
 
     /**
@@ -3173,6 +3563,130 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.</p>
+     * 
+     * @param request GetGitStatusAsyncRequest
+     * @param headers GetGitStatusAsyncHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetGitStatusAsyncResponse
+     */
+    public GetGitStatusAsyncResponse getGitStatusAsyncWithOptions(String namespace, GetGitStatusAsyncRequest request, GetGitStatusAsyncHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetGitStatusAsync"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-status"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetGitStatusAsyncResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the differences between the local draft of a project workspace and the remote Git repository asynchronously. Returns an asynchronous ticket ID. You can call GetGitStatusResult to query the differences.</p>
+     * 
+     * @param request GetGitStatusAsyncRequest
+     * @return GetGitStatusAsyncResponse
+     */
+    public GetGitStatusAsyncResponse getGitStatusAsync(String namespace, GetGitStatusAsyncRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetGitStatusAsyncHeaders headers = new GetGitStatusAsyncHeaders();
+        return this.getGitStatusAsyncWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to call the operation directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).</p>
+     * 
+     * @param request GetGitStatusResultRequest
+     * @param headers GetGitStatusResultHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetGitStatusResultResponse
+     */
+    public GetGitStatusResultResponse getGitStatusResultWithOptions(String namespace, String ticketId, GetGitStatusResultRequest request, GetGitStatusResultHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetGitStatusResult"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-status/tickets/" + com.aliyun.openapiutil.Client.getEncodeParam(ticketId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetGitStatusResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to call the operation directly, include the <code>AlibabaCloud-Agent-Skills/custom</code> identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the repository diff status by asynchronous ticket ID and returns the ticket status, query success status, and file diff details grouped by diff type (ADD, MODIFY, DELETE, RENAME, or COPY).</p>
+     * 
+     * @param request GetGitStatusResultRequest
+     * @return GetGitStatusResultResponse
+     */
+    public GetGitStatusResultResponse getGitStatusResult(String namespace, String ticketId, GetGitStatusResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetGitStatusResultHeaders headers = new GetGitStatusResultHeaders();
+        return this.getGitStatusResultWithOptions(namespace, ticketId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the result of a dynamic update for a job.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
@@ -3343,6 +3857,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetJobDiagnosisHeaders headers = new GetJobDiagnosisHeaders();
         return this.getJobDiagnosisWithOptions(namespace, deploymentId, jobId, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the details of the most recently started job instance for a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">officially packaged skill of the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of the most recently started job instance for a deployment.</p>
+     * 
+     * @param request GetLatestJobRequest
+     * @param headers GetLatestJobHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLatestJobResponse
+     */
+    public GetLatestJobResponse getLatestJobWithOptions(String namespace, String deploymentId, GetLatestJobRequest request, GetLatestJobHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLatestJob"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/deployments/" + com.aliyun.openapiutil.Client.getEncodeParam(deploymentId) + "/latest-job"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLatestJobResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the details of the most recently started job instance for a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. If the deployment has not started any instance, a business error indicating that the instance does not exist is returned.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">officially packaged skill of the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent of the request header. This helps the platform continuously improve support for AI/Agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of the most recently started job instance for a deployment.</p>
+     * 
+     * @param request GetLatestJobRequest
+     * @return GetLatestJobResponse
+     */
+    public GetLatestJobResponse getLatestJob(String namespace, String deploymentId, GetLatestJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetLatestJobHeaders headers = new GetLatestJobHeaders();
+        return this.getLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
     }
 
     /**
@@ -3663,8 +4241,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+     * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):</p>
+     * <pre><code class="language-java">// Step 1: Obtain the pre-signed upload URL and the file storage path.
+     * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+     *     &quot;&lt;namespace&gt;&quot;,
+     *     new GetPreSignedUrlForPutObjectRequest().setFileName(&quot;&lt;fileName&gt;&quot;),
+     *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace(&quot;&lt;workspace&gt;&quot;),
+     *     new RuntimeOptions());
+     * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+     * String jarUrl = response.getBody().getData().getJarUrl();
+     * // Step 2: Directly upload the local file to the pre-signed URL.
+     * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+     *     HttpPut putRequest = new HttpPut(preSignedUrl);
+     *     putRequest.setEntity(new FileEntity(new File(&quot;&lt;localFilePath&gt;&quot;)));
+     *     httpClient.execute(putRequest);
+     * }
+     * // After the upload is complete, use the jarUrl to reference the file.
+     * </code></pre>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.</p>
+     * <p>Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.</p>
      * 
      * @param request GetPreSignedUrlForPutObjectRequest
      * @param headers GetPreSignedUrlForPutObjectHeaders
@@ -3706,8 +4304,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After you call this operation to obtain the preSignedUrl (a one-time upload URL with temporary authentication) and the jarUrl (the storage path of the uploaded file for references in job definitions), use an HTTP PUT request to directly upload a local file to the preSignedUrl. The request does not require an AccessKey.
+     * Core Java SDK example (you can use any HTTP client for the upload. Apache HttpClient is used in this example):</p>
+     * <pre><code class="language-java">// Step 1: Obtain the pre-signed upload URL and the file storage path.
+     * GetPreSignedUrlForPutObjectResponse response = client.getPreSignedUrlForPutObjectWithOptions(
+     *     &quot;&lt;namespace&gt;&quot;,
+     *     new GetPreSignedUrlForPutObjectRequest().setFileName(&quot;&lt;fileName&gt;&quot;),
+     *     new GetPreSignedUrlForPutObjectHeaders().setWorkspace(&quot;&lt;workspace&gt;&quot;),
+     *     new RuntimeOptions());
+     * String preSignedUrl = response.getBody().getData().getPreSignedUrl();
+     * String jarUrl = response.getBody().getData().getJarUrl();
+     * // Step 2: Directly upload the local file to the pre-signed URL.
+     * try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
+     *     HttpPut putRequest = new HttpPut(preSignedUrl);
+     *     putRequest.setEntity(new FileEntity(new File(&quot;&lt;localFilePath&gt;&quot;)));
+     *     httpClient.execute(putRequest);
+     * }
+     * // After the upload is complete, use the jarUrl to reference the file.
+     * </code></pre>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains a pre-signed URL for uploading files to Object Storage Service (OSS) and returns the storage path of the uploaded file. This operation is used to upload resource files such as custom JAR packages.</p>
+     * <p>Retrieves a pre-signed URL (preSignedUrl) for uploading files to Object Storage Service (OSS) and returns the storage path (jarUrl) of the uploaded file. This operation is used to upload resource files such as custom JAR packages.</p>
      * 
      * @param request GetPreSignedUrlForPutObjectRequest
      * @return GetPreSignedUrlForPutObjectResponse
@@ -3716,6 +4334,192 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         GetPreSignedUrlForPutObjectHeaders headers = new GetPreSignedUrlForPutObjectHeaders();
         return this.getPreSignedUrlForPutObjectWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform encapsulation skill</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.</p>
+     * 
+     * @param request GetPullGitResultRequest
+     * @param headers GetPullGitResultHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPullGitResultResponse
+     */
+    public GetPullGitResultResponse getPullGitResultWithOptions(String namespace, String ticketId, GetPullGitResultRequest request, GetPullGitResultHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPullGitResult"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-pull/tickets/" + com.aliyun.openapiutil.Client.getEncodeParam(ticketId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPullGitResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform encapsulation skill</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a pull operation by asynchronous ticket ID. The response includes the ticket status, pull success status, list of conflicting files, latest repository commit ID, and fault information encountered when applying changes to the draft.</p>
+     * 
+     * @param request GetPullGitResultRequest
+     * @return GetPullGitResultResponse
+     */
+    public GetPullGitResultResponse getPullGitResult(String namespace, String ticketId, GetPullGitResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetPullGitResultHeaders headers = new GetPullGitResultHeaders();
+        return this.getPullGitResultWithOptions(namespace, ticketId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.</p>
+     * 
+     * @param request GetPushGitResultRequest
+     * @param headers GetPushGitResultHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPushGitResultResponse
+     */
+    public GetPushGitResultResponse getPushGitResultWithOptions(String namespace, String ticketId, GetPushGitResultRequest request, GetPushGitResultHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPushGitResult"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-push/tickets/" + com.aliyun.openapiutil.Client.getEncodeParam(ticketId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPushGitResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a push operation by using an asynchronous ticket ID, and returns the ticket status, whether the push is successful, the operation information, and the latest commit ID after the push is completed.</p>
+     * 
+     * @param request GetPushGitResultRequest
+     * @return GetPushGitResultResponse
+     */
+    public GetPushGitResultResponse getPushGitResult(String namespace, String ticketId, GetPushGitResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetPushGitResultHeaders headers = new GetPushGitResultHeaders();
+        return this.getPushGitResultWithOptions(namespace, ticketId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.</p>
+     * 
+     * @param request GetResolveGitConflictResultRequest
+     * @param headers GetResolveGitConflictResultHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetResolveGitConflictResultResponse
+     */
+    public GetResolveGitConflictResultResponse getResolveGitConflictResultWithOptions(String namespace, String ticketId, GetResolveGitConflictResultRequest request, GetResolveGitConflictResultHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetResolveGitConflictResult"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-resolve-conflict/tickets/" + com.aliyun.openapiutil.Client.getEncodeParam(ticketId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetResolveGitConflictResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the operation directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the result of a conflict resolution operation by using an asynchronous ticket ID, and returns the ticket status, whether the resolution is successful, operation information, and the fault messages when applying changes to the draft.</p>
+     * 
+     * @param request GetResolveGitConflictResultRequest
+     * @return GetResolveGitConflictResultResponse
+     */
+    public GetResolveGitConflictResultResponse getResolveGitConflictResult(String namespace, String ticketId, GetResolveGitConflictResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        GetResolveGitConflictResultHeaders headers = new GetResolveGitConflictResultHeaders();
+        return this.getResolveGitConflictResultWithOptions(namespace, ticketId, request, headers, runtime);
     }
 
     /**
@@ -4137,6 +4941,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>提交 AI Function 执行请求</p>
+     * 
+     * @param request InvokeAiFunctionAsyncRequest
+     * @param headers InvokeAiFunctionAsyncHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return InvokeAiFunctionAsyncResponse
+     */
+    public InvokeAiFunctionAsyncResponse invokeAiFunctionAsyncWithOptions(String namespace, String functionName, InvokeAiFunctionAsyncRequest request, InvokeAiFunctionAsyncHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.functionVersion)) {
+            body.put("functionVersion", request.functionVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inputs)) {
+            body.put("inputs", request.inputs);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "InvokeAiFunctionAsync"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/aifunction/" + com.aliyun.openapiutil.Client.getEncodeParam(functionName) + "/async-invoke"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new InvokeAiFunctionAsyncResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>每次提交创建一个新请求，重试不幂等。错误码 023708 表示提交结果未知，可使用返回的 data.requestId 与 data.dt 轮询查询；立即查询不到不代表写入失败。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>提交 AI Function 执行请求</p>
+     * 
+     * @param request InvokeAiFunctionAsyncRequest
+     * @return InvokeAiFunctionAsyncResponse
+     */
+    public InvokeAiFunctionAsyncResponse invokeAiFunctionAsync(String namespace, String functionName, InvokeAiFunctionAsyncRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        InvokeAiFunctionAsyncHeaders headers = new InvokeAiFunctionAsyncHeaders();
+        return this.invokeAiFunctionAsyncWithOptions(namespace, functionName, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Retrieves the Autopilot tuning history records.</p>
      * 
@@ -4264,6 +5134,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListCustomConnectorsHeaders headers = new ListCustomConnectorsHeaders();
         return this.listCustomConnectorsWithOptions(namespace, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a list of custom roles in the specified project, excluding permission information.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves a list of custom roles in the specified project, excluding permission information.</p>
+     * 
+     * @param request ListCustomRolesRequest
+     * @param headers ListCustomRolesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCustomRolesResponse
+     */
+    public ListCustomRolesResponse listCustomRolesWithOptions(String namespace, ListCustomRolesRequest request, ListCustomRolesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCustomRoles"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/rbac/custom-role"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCustomRolesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a list of custom roles in the specified project, excluding permission information.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves a list of custom roles in the specified project, excluding permission information.</p>
+     * 
+     * @param request ListCustomRolesRequest
+     * @return ListCustomRolesResponse
+     */
+    public ListCustomRolesResponse listCustomRoles(String namespace, ListCustomRolesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListCustomRolesHeaders headers = new ListCustomRolesHeaders();
+        return this.listCustomRolesWithOptions(namespace, request, headers, runtime);
     }
 
     /**
@@ -4885,6 +5817,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves the list of all active access policy items in the current workspace.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the list of all active access policy items in the current workspace.</p>
+     * 
+     * @param request ListPoliciesRequest
+     * @param headers ListPoliciesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListPoliciesResponse
+     */
+    public ListPoliciesResponse listPoliciesWithOptions(ListPoliciesRequest request, ListPoliciesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListPolicies"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/rbac/policies"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListPoliciesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the list of all active access policy items in the current workspace.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invoke guide</strong>: If you invoke this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulation provided by the platform</a>. If you integrate the OpenAPI client and invoke the API directly, include the AlibabaCloud-Agent-Skills/custom identity in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the list of all active access policy items in the current workspace.</p>
+     * 
+     * @param request ListPoliciesRequest
+     * @return ListPoliciesResponse
+     */
+    public ListPoliciesResponse listPolicies(ListPoliciesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListPoliciesHeaders headers = new ListPoliciesHeaders();
+        return this.listPoliciesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a list of job snapshots.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">officially encapsulated skill of the platform</a>. If you integrate the OpenAPI client and call it directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and agent scenarios.</p>
@@ -5147,7 +6141,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.</p>
+     * <p>Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.</p>
+     * 
+     * @param request ListSqlFilesRequest
+     * @param headers ListSqlFilesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSqlFilesResponse
+     */
+    public ListSqlFilesResponse listSqlFilesWithOptions(String namespace, ListSqlFilesRequest request, ListSqlFilesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fuzzySqlFileName)) {
+            query.put("fuzzySqlFileName", request.fuzzySqlFileName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentId)) {
+            query.put("parentId", request.parentId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSqlFiles"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/sql-file"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSqlFilesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves a list of SQL query scripts in a project. Supports fuzzy matching by script name and filtering by parent folder.</p>
+     * 
+     * @param request ListSqlFilesRequest
+     * @return ListSqlFilesResponse
+     */
+    public ListSqlFilesResponse listSqlFiles(String namespace, ListSqlFilesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ListSqlFilesHeaders headers = new ListSqlFilesHeaders();
+        return this.listSqlFilesWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.</p>
      * 
      * @param request ListUploadedArtifactsRequest
      * @param headers ListUploadedArtifactsHeaders
@@ -5184,7 +6238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of uploaded artifacts in a project workspace and returns the file names, remarks, creation time, and storage URIs.</p>
+     * <p>Retrieves a list of uploaded artifacts in a project workspace, including the file name, remark, creation time, and storage URI.</p>
      * 
      * @param request ListUploadedArtifactsRequest
      * @return ListUploadedArtifactsResponse
@@ -5265,6 +6319,136 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListVariablesHeaders headers = new ListVariablesHeaders();
         return this.listVariablesWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.</p>
+     * 
+     * @param request PullGitAsyncRequest
+     * @param headers PullGitAsyncHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PullGitAsyncResponse
+     */
+    public PullGitAsyncResponse pullGitAsyncWithOptions(String namespace, PullGitAsyncRequest request, PullGitAsyncHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PullGitAsync"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-pull"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PullGitAsyncResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Pulls the latest changes from a remote Git repository asynchronously and merges them with local draft changes. Returns an asynchronous ticket ID. You can call GetPullGitResult to query the pull result.</p>
+     * 
+     * @param request PullGitAsyncRequest
+     * @return PullGitAsyncResponse
+     */
+    public PullGitAsyncResponse pullGitAsync(String namespace, PullGitAsyncRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        PullGitAsyncHeaders headers = new PullGitAsyncHeaders();
+        return this.pullGitAsyncWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.</p>
+     * 
+     * @param request PushGitAsyncRequest
+     * @param headers PushGitAsyncHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PushGitAsyncResponse
+     */
+    public PushGitAsyncResponse pushGitAsyncWithOptions(String namespace, PushGitAsyncRequest request, PushGitAsyncHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMessage)) {
+            body.put("commitMessage", request.commitMessage);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PushGitAsync"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-push"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PushGitAsyncResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill provided by the platform</a>. If you integrate the OpenAPI client to call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Pushes local draft changes of a project workspace to a remote Git repository asynchronously with a specified commit message, and returns an asynchronous ticket ID. You can call GetPushGitResult to query the push result.</p>
+     * 
+     * @param request PushGitAsyncRequest
+     * @return PushGitAsyncResponse
+     */
+    public PushGitAsyncResponse pushGitAsync(String namespace, PushGitAsyncRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        PushGitAsyncHeaders headers = new PushGitAsyncHeaders();
+        return this.pushGitAsyncWithOptions(namespace, request, headers, runtime);
     }
 
     /**
@@ -5409,6 +6593,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         RegisterUdfFunctionHeaders headers = new RegisterUdfFunctionHeaders();
         return this.registerUdfFunctionWithOptions(namespace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.</p>
+     * 
+     * @param request ResolveGitConflictAsyncRequest
+     * @param headers ResolveGitConflictAsyncHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ResolveGitConflictAsyncResponse
+     */
+    public ResolveGitConflictAsyncResponse resolveGitConflictAsyncWithOptions(String namespace, ResolveGitConflictAsyncRequest request, ResolveGitConflictAsyncHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.conflicts)) {
+            body.put("conflicts", request.conflicts);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.latestCommitId)) {
+            body.put("latestCommitId", request.latestCommitId);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ResolveGitConflictAsync"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/git-operations/async-resolve-conflict"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ResolveGitConflictAsyncResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits the resolved content of conflicting files and asynchronously pulls remote changes. Returns an asynchronous ticket ID that can be used to query the result by calling GetResolveGitConflictResult.</p>
+     * 
+     * @param request ResolveGitConflictAsyncRequest
+     * @return ResolveGitConflictAsyncResponse
+     */
+    public ResolveGitConflictAsyncResponse resolveGitConflictAsync(String namespace, ResolveGitConflictAsyncRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ResolveGitConflictAsyncHeaders headers = new ResolveGitConflictAsyncHeaders();
+        return this.resolveGitConflictAsyncWithOptions(namespace, request, headers, runtime);
     }
 
     /**
@@ -5753,6 +7009,71 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Stops the most recently started job instance of a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Stops the most recently started job instance of a deployment.</p>
+     * 
+     * @param request StopLatestJobRequest
+     * @param headers StopLatestJobHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StopLatestJobResponse
+     */
+    public StopLatestJobResponse stopLatestJobWithOptions(String namespace, String deploymentId, StopLatestJobRequest request, StopLatestJobHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(request.body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StopLatestJob"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/deployments/" + com.aliyun.openapiutil.Client.getEncodeParam(deploymentId) + "/latest-job/stop"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StopLatestJobResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Stops the most recently started job instance of a deployment.
+     * You only need to pass the deployment ID (deploymentId) to locate the target instance. Each time a deployment is started, a new instance ID (jobId) is generated, while the deployment ID remains unchanged. The instance operated by this API is the most recently started instance of the deployment at the time of the request. The stop behavior is exactly the same as calling StopJob with the instance ID (jobId).</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or code agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent invocation scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Stops the most recently started job instance of a deployment.</p>
+     * 
+     * @param request StopLatestJobRequest
+     * @return StopLatestJobResponse
+     */
+    public StopLatestJobResponse stopLatestJob(String namespace, String deploymentId, StopLatestJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        StopLatestJobHeaders headers = new StopLatestJobHeaders();
+        return this.stopLatestJobWithOptions(namespace, deploymentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Stops a session cluster.</p>
      * <blockquote>
      * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
@@ -6046,6 +7367,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UpdateAutopilotPolicyHeaders headers = new UpdateAutopilotPolicyHeaders();
         return this.updateAutopilotPolicyWithOptions(namespace, deploymentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the description of a specified custom role and its directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the description of a specified custom role and its directly granted and denied permissions.</p>
+     * 
+     * @param request UpdateCustomRoleRequest
+     * @param headers UpdateCustomRoleHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateCustomRoleResponse
+     */
+    public UpdateCustomRoleResponse updateCustomRoleWithOptions(String namespace, String roleId, UpdateCustomRoleRequest request, UpdateCustomRoleHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deniedPolicyIds)) {
+            body.put("deniedPolicyIds", request.deniedPolicyIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.policyIds)) {
+            body.put("policyIds", request.policyIds);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.workspace)) {
+            realHeaders.put("workspace", com.aliyun.teautil.Common.toJSONString(headers.workspace));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateCustomRole"),
+            new TeaPair("version", "2022-07-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/gateway/v2/namespaces/" + com.aliyun.openapiutil.Client.getEncodeParam(namespace) + "/rbac/custom-role/" + com.aliyun.openapiutil.Client.getEncodeParam(roleId) + "/full"),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateCustomRoleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the description of a specified custom role and its directly granted and denied permissions.</p>
+     * <blockquote>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-workspace-ops">official platform-encapsulated skill</a>. If you integrate the OpenAPI client to make direct calls, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header to help the platform continuously improve support for AI and Agent scenarios.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the description of a specified custom role and its directly granted and denied permissions.</p>
+     * 
+     * @param request UpdateCustomRoleRequest
+     * @return UpdateCustomRoleResponse
+     */
+    public UpdateCustomRoleResponse updateCustomRole(String namespace, String roleId, UpdateCustomRoleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        UpdateCustomRoleHeaders headers = new UpdateCustomRoleHeaders();
+        return this.updateCustomRoleWithOptions(namespace, roleId, request, headers, runtime);
     }
 
     /**
