@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeProtectionGroupsResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.</p>
+     * <p>The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. A value of successful indicates success. A value of an error description indicates failure.</p>
+     * <p>The returned message. A value of successful indicates success. An error description indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The current page number for paging query. Default value: 1.</p>
+     * <p>The page number of the current page in a paged query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging query. Default value: 10.</p>
+     * <p>The number of entries to return on each page in a paged query. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -47,7 +47,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public DescribeProtectionGroupsResponseBodyProtectionGroups protectionGroups;
 
     /**
-     * <p>The ID of the request. The request ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * <p>The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -56,13 +56,13 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The total number of records that meet the query conditions.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>21</p>
@@ -141,7 +141,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
 
     public static class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents extends TeaModel {
         /**
-         * <p>The return code. A value of 200 indicates success. A value of a numeric string corresponding to an error code indicates failure.</p>
+         * <p>The return code. A value of 200 indicates success. A numeric string indicates the corresponding error code upon failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -150,7 +150,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, SET_USER_AKSK</p>
+         * <p>The event type. Valid values: ALARM, SET_IMAGE_ID, SET_INSTANCE_TYPE, RECEIVE_META_DATA, and SET_USER_AKSK.</p>
          * 
          * <strong>example:</strong>
          * <p>ALARM</p>
@@ -159,7 +159,12 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String eventType;
 
         /**
-         * <p>CRITICAL, WARNING, INFO</p>
+         * <p>The level of the event. Valid values:</p>
+         * <ul>
+         * <li>CRITICAL: critical</li>
+         * <li>WARNING: warning</li>
+         * <li>INFO: info</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>CRITICAL</p>
@@ -168,7 +173,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The event detail parameters. The parameters are in JSON string format.</p>
+         * <p>The detailed parameters of the event in JSON string format.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -234,13 +239,17 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
 
     public static class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup extends TeaModel {
         /**
-         * <p>The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has active zone and secondary zone mappings, vSwitch mappings, and security group mappings at the same time. Otherwise, an empty array is returned.</p>
+         * <p>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</p>
          */
         @NameInMap("AllowActions")
         public java.util.List<String> allowActions;
 
         /**
-         * <p>The current replication direction. Valid values: FORWARD: forward replication; REVERSED: reverse replication.</p>
+         * <p>The current replication direction. Valid values:</p>
+         * <ul>
+         * <li>FORWARD: forward replication</li>
+         * <li>REVERSED: reverse replication</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>FORWARD</p>
@@ -276,7 +285,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String drillGroupId;
 
         /**
-         * <p>The error code returned when an exception occurs in the protection group. The error code is in the format of an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</p>
+         * <p>The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</p>
          * 
          * <strong>example:</strong>
          * <p>hdr.replicaGroup.ReplicaGroupInInvalidStatus</p>
@@ -285,7 +294,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The parameters attached to the error code. The parameters are in JSON string format and are used to fill placeholders in the error message.</p>
+         * <p>The parameters attached to the error code in JSON string format. These parameters are used to fill placeholders in the error message.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;replicaGroupId&quot;:&quot;pg-0007l1j3pd3vpljjlpv3&quot;,&quot;status&quot;:&quot;invalid&quot;}</p>
@@ -294,7 +303,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String errorParams;
 
         /**
-         * <p>The list of events for the protection group. The events are stored as JSON strings in the database and are deserialized upon output.</p>
+         * <p>The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.</p>
          */
         @NameInMap("Events")
         public java.util.List<DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents> events;
@@ -336,7 +345,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The actual recovery time objective (RTO) of the most recent failover or failback, in seconds.</p>
+         * <p>The actual recovery time objective (RTO) of the last failover or failback, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -399,7 +408,7 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String productStorageSetName;
 
         /**
-         * <p>The actual current RPO of the protection group, in seconds. The minimum value is 5.</p>
+         * <p>The actual RPO of the protection group, in seconds. The minimum value is 5.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -444,7 +453,40 @@ public class DescribeProtectionGroupsResponseBody extends TeaModel {
         public String sitePairId;
 
         /**
-         * <p>The status of the protection group. Valid values: initial: initializing; addingEntities: adding instances; addingEntitiesError: failed to add instances; removingEntities: removing instances; removingEntitiesError: failed to remove instances; enableReplicating: starting replication; enableReplicatingError: failed to start replication; disableReplicating: stopping replication; disableReplicatingError: failed to stop replication; fullReplicating: performing full replication; replicating: performing incremental replication; replicatingError: replication error; failovering: performing failover; failoverError: failover error; failovered: failover completed; committing: confirming failover; commitError: failover confirmation error; committed: failover confirmation completed; reversedRegistering: performing reverse registration (continuous replication only); reversedRegistered: reverse registration completed (continuous replication only); reversedRegisterError: reverse registration error (continuous replication only); reversedFullReplicating: performing reverse full replication; reversedReplicatingError: reverse replication error; reversedReplicating: performing reverse incremental replication; reversedEnableReplicating: starting reverse replication; reversedEnableReplicatingError: failed to start reverse replication; reversedDisableReplicating: stopping reverse replication; reversedDisableReplicatingError: failed to stop reverse replication; failbacking: performing failback; failbacked: failback completed; failbackError: failback failed.</p>
+         * <p>The status of the protection group. Valid values:</p>
+         * <ul>
+         * <li>initial: initializing</li>
+         * <li>addingEntities: adding instances</li>
+         * <li>addingEntitiesError: failed to add instances</li>
+         * <li>removingEntities: removing instances</li>
+         * <li>removingEntitiesError: failed to remove instances</li>
+         * <li>enableReplicating: enabling replication</li>
+         * <li>enableReplicatingError: failed to enable replication</li>
+         * <li>disableReplicating: disabling replication</li>
+         * <li>disableReplicatingError: failed to disable replication</li>
+         * <li>fullReplicating: performing full replication</li>
+         * <li>replicating: performing incremental replication</li>
+         * <li>replicatingError: replication error</li>
+         * <li>failovering: performing failover</li>
+         * <li>failoverError: failover error</li>
+         * <li>failovered: failover completed</li>
+         * <li>committing: committing failover</li>
+         * <li>commitError: failover commit error</li>
+         * <li>committed: failover committed</li>
+         * <li>reversedRegistering: performing reverse registration (continuous replication only)</li>
+         * <li>reversedRegistered: reverse registration completed (continuous replication only)</li>
+         * <li>reversedRegisterError: reverse registration error (continuous replication only)</li>
+         * <li>reversedFullReplicating: performing reverse full replication</li>
+         * <li>reversedReplicatingError: reverse replication error</li>
+         * <li>reversedReplicating: performing reverse incremental replication</li>
+         * <li>reversedEnableReplicating: enabling reverse replication</li>
+         * <li>reversedEnableReplicatingError: failed to enable reverse replication</li>
+         * <li>reversedDisableReplicating: disabling reverse replication</li>
+         * <li>reversedDisableReplicatingError: failed to disable reverse replication</li>
+         * <li>failbacking: performing failback</li>
+         * <li>failbacked: failback completed</li>
+         * <li>failbackError: failback failed</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>initial</p>

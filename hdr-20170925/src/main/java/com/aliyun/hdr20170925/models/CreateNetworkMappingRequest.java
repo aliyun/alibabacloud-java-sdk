@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateNetworkMappingRequest extends TeaModel {
     /**
-     * <p>The ID of the primary site infrastructure. Used for non-cloud disaster recovery.</p>
+     * <p>The ID of the production site infrastructure. Used for non-cloud disaster recovery.</p>
      * 
      * <strong>example:</strong>
      * <p>is-000ycsaug4umgcaacgmu</p>
@@ -14,7 +14,7 @@ public class CreateNetworkMappingRequest extends TeaModel {
     public String primaryInfrastructureId;
 
     /**
-     * <p>The ID of the vSwitch at the primary site.</p>
+     * <p>The ID of the production site vSwitch.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-bp1fzplnv9tjfhp3nd9</p>
@@ -23,7 +23,7 @@ public class CreateNetworkMappingRequest extends TeaModel {
     public String primaryNetworkId;
 
     /**
-     * <p>The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.</p>
+     * <p>The ID of the disaster recovery site infrastructure. Used for non-cloud disaster recovery.</p>
      * 
      * <strong>example:</strong>
      * <p>is-0005jzh1nb1tnjhhjnt1</p>
@@ -32,7 +32,7 @@ public class CreateNetworkMappingRequest extends TeaModel {
     public String secondaryInfrastructureId;
 
     /**
-     * <p>The ID of the vSwitch at the secondary site.</p>
+     * <p>The ID of the disaster recovery site vSwitch.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-j6cqa0wy6k4uqs0eyok</p>
@@ -51,7 +51,7 @@ public class CreateNetworkMappingRequest extends TeaModel {
     public String sitePairId;
 
     /**
-     * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+     * <p>The resource mapping type. Valid values: DR: from production to disaster recovery; DRILL: from production to drill; PRODUCT: from non-cloud to Alibaba Cloud. Default value: DR.</p>
      * 
      * <strong>example:</strong>
      * <p>DR</p>
@@ -60,7 +60,7 @@ public class CreateNetworkMappingRequest extends TeaModel {
     public String siteScopeType;
 
     /**
-     * <p>VSWITCH and SECURITY_GROUP</p>
+     * <p>The ID of the zone mapping to which the network mapping belongs. A vSwitch mapping must belong to an existing zone mapping.</p>
      * 
      * <strong>example:</strong>
      * <p>zm-000zdtbvh5vnhdbbdhnv</p>

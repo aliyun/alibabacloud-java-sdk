@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteSecurityGroupMappingResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 for a successful call, or a numeric string representing the error code for a failed call.</p>
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class DeleteSecurityGroupMappingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the result to an API error based on the Code and Message values.</p>
+     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
      */
     @NameInMap("Success")
     public Boolean success;

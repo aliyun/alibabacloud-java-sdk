@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateProtectionGroupResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
+     * <p>The return code. The value is 200 if the call succeeds. If the call fails, the value is the numeric string of the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class CreateProtectionGroupResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message. The value is successful if the call is successful, or an error description if the call fails.</p>
+     * <p>The return message. The value is successful if the call succeeds. If the call fails, the value is the error description.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +32,7 @@ public class CreateProtectionGroupResponseBody extends TeaModel {
     public String protectionGroupId;
 
     /**
-     * <p>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * <p>The request ID. The ID is generated and forwarded by the POP gateway for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -41,7 +41,7 @@ public class CreateProtectionGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message fields to an API error.</p>
      */
     @NameInMap("Success")
     public Boolean success;

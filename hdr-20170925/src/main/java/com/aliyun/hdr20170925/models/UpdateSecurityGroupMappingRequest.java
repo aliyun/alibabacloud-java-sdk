@@ -11,7 +11,7 @@ public class UpdateSecurityGroupMappingRequest extends TeaModel {
     public Boolean autoCreateSecurityGroup;
 
     /**
-     * <p>Specifies whether to automatically synchronize security group rules. If the value is true, changes to the production site rules are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.</p>
+     * <p>Specifies whether to automatically synchronize security group rules. If set to true, changes to the rules at the production site are automatically synchronized to the disaster recovery site. Only synchronization from the production site to the disaster recovery site is supported.</p>
      */
     @NameInMap("AutoSyncRule")
     public Boolean autoSyncRule;
@@ -83,7 +83,13 @@ public class UpdateSecurityGroupMappingRequest extends TeaModel {
     public String sitePairId;
 
     /**
-     * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+     * <p>The resource mapping type. Valid values:</p>
+     * <ul>
+     * <li>DR: production to disaster recovery</li>
+     * <li>DRILL: production to drill</li>
+     * <li>PRODUCT: non-cloud to Alibaba Cloud
+     * Default value: DR.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>DR</p>

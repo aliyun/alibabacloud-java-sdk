@@ -11,7 +11,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public Boolean autoCreateDrVpc;
 
     /**
-     * <p>The ID of the production cloud.</p>
+     * <p>The ID of the primary cloud.</p>
      * 
      * <strong>example:</strong>
      * <p>uniq</p>
@@ -20,7 +20,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteCloudId;
 
     /**
-     * <p>The name of the production site.</p>
+     * <p>The name of the primary site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteName;
 
     /**
-     * <p>The region of the production site.</p>
+     * <p>The region of the primary site.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -39,7 +39,11 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteRegionId;
 
     /**
-     * <p>on_premise, cloud</p>
+     * <p>The type of the primary site. Valid values:</p>
+     * <ul>
+     * <li>cloud: Cloud.</li>
+     * <li>on_premise: On-premises data center.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +53,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteType;
 
     /**
-     * <p>The VPC ID of the production site.</p>
+     * <p>The VPC ID of the primary site.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp1yi846esc2y08m6ws</p>
@@ -58,7 +62,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteVpcId;
 
     /**
-     * <p>The zone ID of the production site.</p>
+     * <p>The zone ID of the primary site.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>
@@ -67,7 +71,11 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String primarySiteZoneId;
 
     /**
-     * <p>hdr_cdp: CDP with agent, hdr_ebs: base on ebs block replication</p>
+     * <p>The replication technology type. Valid values:</p>
+     * <ul>
+     * <li>hdr_ebs: Cloud disk asynchronous replication disaster recovery.</li>
+     * <li>hdr_cdp: Continuous replication disaster recovery.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -77,7 +85,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String replicationType;
 
     /**
-     * <p>The ID of the disaster recovery cloud.</p>
+     * <p>The ID of the secondary cloud.</p>
      * 
      * <strong>example:</strong>
      * <p>uniq</p>
@@ -86,7 +94,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteCloudId;
 
     /**
-     * <p>The name of the disaster recovery site.</p>
+     * <p>The name of the secondary site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -96,7 +104,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteName;
 
     /**
-     * <p>The region of the disaster recovery site.</p>
+     * <p>The region of the secondary site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -106,7 +114,11 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteRegionId;
 
     /**
-     * <p>on_premise, cloud</p>
+     * <p>The type of the secondary site. Valid values:</p>
+     * <ul>
+     * <li>cloud: Cloud.</li>
+     * <li>on_premise: On-premises data center.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>cloud</p>
@@ -115,7 +127,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteType;
 
     /**
-     * <p>The VPC ID of the disaster recovery site.</p>
+     * <p>The VPC ID of the secondary site.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-j6c9tjfhp3nd9bjxh73</p>
@@ -124,7 +136,7 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteVpcId;
 
     /**
-     * <p>The zone ID of the disaster recovery site.</p>
+     * <p>The zone ID of the secondary site.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai-b</p>
@@ -133,7 +145,13 @@ public class CreateDrSitePairRequest extends TeaModel {
     public String secondarySiteZoneId;
 
     /**
-     * <p>onpremise2cloud: non-cloud to aliyun, cloud2cloud: means region2region actually, but i18n key is already released, just follow., cross2cloud, zone2zone</p>
+     * <p>The disaster recovery type. Valid values:</p>
+     * <ul>
+     * <li>zone2zone: Cross-zone disaster recovery.</li>
+     * <li>cloud2cloud: Cross-region disaster recovery.</li>
+     * <li>cross2cloud: Cross-cloud disaster recovery.</li>
+     * <li>onpremise2cloud: On-premises to Alibaba Cloud disaster recovery.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

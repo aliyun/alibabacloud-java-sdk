@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReversedRegisterServerRequest extends TeaModel {
     /**
-     * <p>The client version.</p>
+     * <p>The agent version.</p>
      * 
      * <strong>example:</strong>
      * <p>3.7.3</p>

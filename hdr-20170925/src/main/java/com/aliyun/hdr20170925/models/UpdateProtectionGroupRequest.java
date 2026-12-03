@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateProtectionGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the production site storage set.</p>
+     * <p>The ID of the storage set at the production site.</p>
      * 
      * <strong>example:</strong>
      * <p>ss-000000000002</p>
@@ -34,7 +34,7 @@ public class UpdateProtectionGroupRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The ID of the production site storage set.</p>
+     * <p>The ID of the storage set at the production site.</p>
      * 
      * <strong>example:</strong>
      * <p>ss-000000000001</p>
@@ -52,7 +52,7 @@ public class UpdateProtectionGroupRequest extends TeaModel {
     public Long replicaBandwidth;
 
     /**
-     * <p>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for production.</p>
+     * <p>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value: 900 for the production site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

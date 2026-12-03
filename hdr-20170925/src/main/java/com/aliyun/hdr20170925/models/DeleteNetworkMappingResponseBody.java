@@ -32,7 +32,7 @@ public class DeleteNetworkMappingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on Code and Message.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
      */
     @NameInMap("Success")
     public Boolean success;

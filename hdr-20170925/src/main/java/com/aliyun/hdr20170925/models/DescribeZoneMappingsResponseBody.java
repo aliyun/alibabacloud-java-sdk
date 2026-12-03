@@ -120,7 +120,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
          * <p>The zone name of the production site.</p>
          * 
          * <strong>example:</strong>
-         * <p>China (Zhangjiakou) Zone A</p>
+         * <p>China North 3 Zone A</p>
          */
         @NameInMap("PrimaryZoneName")
         public String primaryZoneName;
@@ -156,7 +156,7 @@ public class DescribeZoneMappingsResponseBody extends TeaModel {
          * <p>The zone name of the disaster recovery site.</p>
          * 
          * <strong>example:</strong>
-         * <p>China (Hong Kong) Zone B</p>
+         * <p>Hong Kong Zone B</p>
          */
         @NameInMap("SecondaryZoneName")
         public String secondaryZoneName;

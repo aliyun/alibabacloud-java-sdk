@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateNetworkMappingResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class CreateNetworkMappingResponseBody extends TeaModel {
     public String networkMappingId;
 
     /**
-     * <p>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * <p>The ID of the request. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -41,7 +41,7 @@ public class CreateNetworkMappingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
      */
     @NameInMap("Success")
     public Boolean success;

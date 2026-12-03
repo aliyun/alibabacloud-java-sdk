@@ -15,7 +15,13 @@ public class DescribeNetworkMappingsRequest extends TeaModel {
     public String sitePairId;
 
     /**
-     * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+     * <p>The resource mapping type. Valid values:</p>
+     * <ul>
+     * <li>DR: Production to disaster recovery.</li>
+     * <li>DRILL: Production to drill.</li>
+     * <li>PRODUCT: Non-cloud to Alibaba Cloud.
+     * Default value: DR.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>DR</p>

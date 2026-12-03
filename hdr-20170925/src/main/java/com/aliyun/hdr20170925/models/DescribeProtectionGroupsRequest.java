@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeProtectionGroupsRequest extends TeaModel {
     /**
-     * <p>Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values: FORWARD: forward replication (from production to disaster recovery); REVERSED: reverse replication (from disaster recovery to production).</p>
+     * <p>Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values:</p>
+     * <ul>
+     * <li>FORWARD: forward replication (from production to disaster recovery)</li>
+     * <li>REVERSED: reverse replication (from disaster recovery to production)</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>FORWARD,REVERSED</p>
@@ -32,7 +36,7 @@ public class DescribeProtectionGroupsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The current page number for paging query. Default value: 1.</p>
+     * <p>The page number of the current page in a paged query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +45,7 @@ public class DescribeProtectionGroupsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paging query. Default value: 10.</p>
+     * <p>The number of entries to return on each page in a paged query. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +63,11 @@ public class DescribeProtectionGroupsRequest extends TeaModel {
     public String remoteCloudId;
 
     /**
-     * <p>Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values: hdr_ebs: cloud disk asynchronous replication disaster recovery; hdr_cdp: continuous replication disaster recovery.</p>
+     * <p>Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values:</p>
+     * <ul>
+     * <li>hdr_ebs: cloud disk asynchronous replication disaster recovery</li>
+     * <li>hdr_cdp: continuous replication disaster recovery</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>hdr_ebs,hdr_cdp</p>
@@ -77,7 +85,13 @@ public class DescribeProtectionGroupsRequest extends TeaModel {
     public String sitePairId;
 
     /**
-     * <p>Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values: zone2zone: cross-zone disaster recovery; cloud2cloud: cross-region disaster recovery; cross2cloud: cross-cloud disaster recovery; onpremise2cloud: on-premises to Alibaba Cloud.</p>
+     * <p>Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values:</p>
+     * <ul>
+     * <li>zone2zone: cross-zone disaster recovery</li>
+     * <li>cloud2cloud: cross-region disaster recovery</li>
+     * <li>cross2cloud: cross-cloud disaster recovery</li>
+     * <li>onpremise2cloud: on-premises to Alibaba Cloud</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>zone2zone,cloud2cloud</p>

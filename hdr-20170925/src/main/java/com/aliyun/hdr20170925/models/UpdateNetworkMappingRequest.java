@@ -14,7 +14,7 @@ public class UpdateNetworkMappingRequest extends TeaModel {
     public String drInfrastructureId;
 
     /**
-     * <p>The ID of the network mapping.</p>
+     * <p>The network mapping ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateNetworkMappingRequest extends TeaModel {
     public String networkMappingId;
 
     /**
-     * <p>The ID of the production site vSwitch.</p>
+     * <p>The vSwitch ID of the production site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class UpdateNetworkMappingRequest extends TeaModel {
     public String productInfrastructureId;
 
     /**
-     * <p>The ID of the disaster recovery site vSwitch.</p>
+     * <p>The vSwitch ID of the disaster recovery site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class UpdateNetworkMappingRequest extends TeaModel {
     public String secondaryNetworkId;
 
     /**
-     * <p>The ID of the site pair.</p>
+     * <p>The site pair ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,13 @@ public class UpdateNetworkMappingRequest extends TeaModel {
     public String sitePairId;
 
     /**
-     * <p>PRODUCT: non-cloud to aliyun, DR: product site on aliyun, also disaster site, DRILL</p>
+     * <p>The resource mapping type. Valid values:</p>
+     * <ul>
+     * <li>DR: production to disaster recovery</li>
+     * <li>DRILL: production to drill</li>
+     * <li>PRODUCT: non-cloud to Alibaba Cloud
+     * Default value: DR.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>DR</p>

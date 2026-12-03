@@ -31,6 +31,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Adds instances to a protection group.</p>
+     * 
+     * @param request AddProtectionEntitiesIntoGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    public AddProtectionEntitiesIntoGroupResponse addProtectionEntitiesIntoGroupWithOptions(AddProtectionEntitiesIntoGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentPort)) {
+            body.put("AgentPort", request.agentPort);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deletionProtection)) {
+            body.put("DeletionProtection", request.deletionProtection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceIds)) {
+            body.put("InstanceIds", request.instanceIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageSetId)) {
+            body.put("StorageSetId", request.storageSetId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageSetPartitionNumber)) {
+            body.put("StorageSetPartitionNumber", request.storageSetPartitionNumber);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddProtectionEntitiesIntoGroup"),
+            new TeaPair("version", "2017-09-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddProtectionEntitiesIntoGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Adds instances to a protection group.</p>
+     * 
+     * @param request AddProtectionEntitiesIntoGroupRequest
+     * @return AddProtectionEntitiesIntoGroupResponse
+     */
+    public AddProtectionEntitiesIntoGroupResponse addProtectionEntitiesIntoGroup(AddProtectionEntitiesIntoGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addProtectionEntitiesIntoGroupWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Replaces the recovery point.</p>
      * 
      * @param request ChangeRecoveryPointRequest
@@ -190,9 +254,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The disaster recovery site type.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a site pair.</p>
      * 
@@ -281,9 +342,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The disaster recovery site type.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a site pair.</p>
      * 
@@ -296,9 +354,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a network mapping.</p>
      * 
@@ -355,9 +410,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a network mapping.</p>
      * 
@@ -371,7 +423,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a protection group.</p>
+     * <p>Create a protection group.</p>
      * 
      * @param request CreateProtectionGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -439,7 +491,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a protection group.</p>
+     * <p>Create a protection group.</p>
      * 
      * @param request CreateProtectionGroupRequest
      * @return CreateProtectionGroupResponse
@@ -506,15 +558,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Creates a security group mapping.</p>
      * 
@@ -583,15 +626,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Creates a security group mapping.</p>
      * 
@@ -692,9 +726,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The zone ID of the production site.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a zone mapping.</p>
      * 
@@ -735,9 +766,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The zone ID of the production site.</p>
-     * 
      * <b>summary</b> : 
      * <p>Creates a zone mapping.</p>
      * 
@@ -794,9 +822,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Deletes a network mapping.</p>
      * 
@@ -837,9 +862,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Deletes a network mapping.</p>
      * 
@@ -940,9 +962,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Deletes a security group mapping.</p>
      * 
@@ -983,9 +1002,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
      * <p>Deletes a security group mapping.</p>
      * 
@@ -1186,11 +1202,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the disaster recovery site pairs.</p>
+     * <p>Queries the list of disaster recovery site pairs.</p>
      * 
      * @param request DescribeDrSitePairsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1237,11 +1250,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The replication technology type. hdr_ebs: cloud disk asynchronous replication-based disaster recovery. hdr_cdp: continuous replication-based disaster recovery.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the disaster recovery site pairs.</p>
+     * <p>Queries the list of disaster recovery site pairs.</p>
      * 
      * @param request DescribeDrSitePairsRequest
      * @return DescribeDrSitePairsResponse
@@ -1308,9 +1318,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</p>
-     * 
      * <b>summary</b> : 
      * <p>Queries network mappings.</p>
      * 
@@ -1351,9 +1358,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The mapping consistency status. Valid values: compliant: Consistent. notcompliant: Inconsistent. creating: Creating.</p>
-     * 
      * <b>summary</b> : 
      * <p>Queries network mappings.</p>
      * 
@@ -1366,9 +1370,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</p>
+     * <b>summary</b> : 
+     * <p>Queries a list of protected instances.</p>
      * 
+     * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+     * 
+     * @param request DescribeProtectionEntitiesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeProtectionEntitiesResponse
+     */
+    @Deprecated
+    // Deprecated
+    public DescribeProtectionEntitiesResponse describeProtectionEntitiesWithOptions(DescribeProtectionEntitiesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            body.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceName)) {
+            body.put("InstanceName", request.instanceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.protectionInstanceId)) {
+            body.put("ProtectionInstanceId", request.protectionInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.statuses)) {
+            body.put("Statuses", request.statuses);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeProtectionEntities"),
+            new TeaPair("version", "2017-09-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeProtectionEntitiesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a list of protected instances.</p>
+     * 
+     * @deprecated OpenAPI DescribeProtectionEntities is deprecated, please use hdr::2017-09-25::DescribeProtectionInstances instead.
+     * 
+     * @param request DescribeProtectionEntitiesRequest
+     * @return DescribeProtectionEntitiesResponse
+     */
+    @Deprecated
+    // Deprecated
+    public DescribeProtectionEntitiesResponse describeProtectionEntities(DescribeProtectionEntitiesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeProtectionEntitiesWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries protection groups.</p>
      * 
@@ -1437,9 +1514,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The event level. Valid values: CRITICAL: critical; WARNING: warning; INFO: information.</p>
-     * 
      * <b>summary</b> : 
      * <p>Queries protection groups.</p>
      * 
@@ -1796,17 +1870,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: Production to disaster recovery.</li>
-     * <li>DRILL: Production to drill.</li>
-     * <li>PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the security group mappings of a site pair.</p>
+     * <p>Queries the list of security group mappings for a site pair.</p>
      * 
      * @param request DescribeSitePairSecurityGroupMappingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1841,17 +1906,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: Production to disaster recovery.</li>
-     * <li>DRILL: Production to drill.</li>
-     * <li>PRODUCT: Non-cloud to Alibaba Cloud.
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the security group mappings of a site pair.</p>
+     * <p>Queries the list of security group mappings for a site pair.</p>
      * 
      * @param request DescribeSitePairSecurityGroupMappingsRequest
      * @return DescribeSitePairSecurityGroupMappingsResponse
@@ -2111,7 +2167,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of zone mappings.</p>
+     * <p>Queries the zone mapping list.</p>
      * 
      * @param request DescribeZoneMappingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2143,7 +2199,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of zone mappings.</p>
+     * <p>Queries the zone mapping list.</p>
      * 
      * @param request DescribeZoneMappingsRequest
      * @return DescribeZoneMappingsResponse
@@ -2523,6 +2579,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Removes protected instances from a protection group.</p>
+     * 
+     * @param request RemoveProtectionEntitiesFromGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    public RemoveProtectionEntitiesFromGroupResponse removeProtectionEntitiesFromGroupWithOptions(RemoveProtectionEntitiesFromGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deletionProtection)) {
+            body.put("DeletionProtection", request.deletionProtection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.entityIds)) {
+            body.put("EntityIds", request.entityIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveProtectionEntitiesFromGroup"),
+            new TeaPair("version", "2017-09-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveProtectionEntitiesFromGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Removes protected instances from a protection group.</p>
+     * 
+     * @param request RemoveProtectionEntitiesFromGroupRequest
+     * @return RemoveProtectionEntitiesFromGroupResponse
+     */
+    public RemoveProtectionEntitiesFromGroupResponse removeProtectionEntitiesFromGroup(RemoveProtectionEntitiesFromGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeProtectionEntitiesFromGroupWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Stops reverse replication.</p>
      * 
      * @param request ReversedDisableReplicationRequest
@@ -2679,7 +2787,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reverse-registers a protected instance.</p>
+     * <p>Reverses the registration of a protected instance.</p>
      * 
      * @param request ReversedRegisterServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2763,7 +2871,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reverse-registers a protected instance.</p>
+     * <p>Reverses the registration of a protected instance.</p>
      * 
      * @param request ReversedRegisterServerRequest
      * @return ReversedRegisterServerResponse
@@ -3027,7 +3135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates site pair information.</p>
+     * <p>Updates the site pair information.</p>
      * 
      * @param request UpdateDrSitePairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3067,7 +3175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates site pair information.</p>
+     * <p>Updates the site pair information.</p>
      * 
      * @param request UpdateDrSitePairRequest
      * @return UpdateDrSitePairResponse
@@ -3078,15 +3186,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Updates a network mapping.</p>
      * 
@@ -3143,15 +3242,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. Valid values:</p>
-     * <ul>
-     * <li>DR: production to disaster recovery</li>
-     * <li>DRILL: production to drill</li>
-     * <li>PRODUCT: non-cloud to Alibaba Cloud
-     * Default value: DR.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Updates a network mapping.</p>
      * 
@@ -3280,11 +3370,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Updates a security group mapping.</p>
+     * <p>Updates the security group mapping.</p>
      * 
      * @param request UpdateSecurityGroupMappingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3351,11 +3438,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The resource mapping type. DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Updates a security group mapping.</p>
+     * <p>Updates the security group mapping.</p>
      * 
      * @param request UpdateSecurityGroupMappingRequest
      * @return UpdateSecurityGroupMappingResponse
