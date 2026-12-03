@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDatasetResponseBody extends TeaModel {
     /**
-     * <p>The name of the agent workspace.</p>
+     * <p>The name of the agent space.</p>
      * 
      * <strong>example:</strong>
      * <p>sop-agent</p>
@@ -14,7 +14,7 @@ public class GetDatasetResponseBody extends TeaModel {
     public String agentSpace;
 
     /**
-     * <p>The creation time.</p>
+     * <p>The time when the resource was created, in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -43,12 +43,20 @@ public class GetDatasetResponseBody extends TeaModel {
 
     /**
      * <p>Indicates whether the dataset is added to favorites.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("isFavorite")
     public Boolean isFavorite;
 
     /**
      * <p>The labels of the dataset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+     * }</p>
      */
     @NameInMap("labels")
     public java.util.Map<String, java.util.List<String>> labels;
@@ -73,12 +81,27 @@ public class GetDatasetResponseBody extends TeaModel {
 
     /**
      * <p>The table schema of the dataset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;field1&quot;: {
+     *         &quot;chn&quot;: false,
+     *         &quot;embedding&quot;: null,
+     *         &quot;jsonKeys&quot;: {
+     *             &quot;test&quot;: {
+     *                 &quot;chn&quot;: true,
+     *                 &quot;type&quot;: &quot;text&quot;
+     *             }
+     *         },
+     *         &quot;type&quot;: &quot;json&quot;
+     *     }
+     * }</p>
      */
     @NameInMap("schema")
     public java.util.Map<String, IndexKey> schema;
 
     /**
-     * <p>The update time.</p>
+     * <p>The time when the resource was last updated, in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>

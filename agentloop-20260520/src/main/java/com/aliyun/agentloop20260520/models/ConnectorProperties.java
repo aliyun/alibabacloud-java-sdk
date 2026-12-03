@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConnectorProperties extends TeaModel {
     /**
-     * <p>The channel type. Valid values: custom and apig. This parameter is optional for model_service. Default value: custom.</p>
+     * <p>The channel type. Valid values: custom, apig. This parameter is optional for model_service. Default value: custom.</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -14,7 +14,7 @@ public class ConnectorProperties extends TeaModel {
     public String channelType;
 
     /**
-     * <p>Specifies the sample request body provided by the user to verify endpoint connectivity. This parameter is required when dryRun is set to All and type is set to agent_app. The request body is not persisted.</p>
+     * <p>The sample request body provided by the user to verify endpoint connectivity. This parameter is required when dryRun is set to All and type is set to agent_app, and is not persisted.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;input&quot;:&quot;Hello&quot;}</p>
@@ -23,7 +23,7 @@ public class ConnectorProperties extends TeaModel {
     public String dryRunRequestBody;
 
     /**
-     * <p>The number of retry attempts after a failed service invocation when you invoke the synthetic monitoring registration service. Valid values: 0 to 10. Default value: 3.</p>
+     * <p>The number of retry attempts to invoke the dial test registration service after a service invocation has failed. Valid values: 0 to 10. Default value: 3.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -32,7 +32,7 @@ public class ConnectorProperties extends TeaModel {
     public String maxRetries;
 
     /**
-     * <p>The list of supported models in comma-separated format. This parameter is required for model_service.</p>
+     * <p>The supported model list in comma-separated format. This parameter is required for model_service.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen-max</p>
@@ -41,7 +41,7 @@ public class ConnectorProperties extends TeaModel {
     public String modelList;
 
     /**
-     * <p>The network type. Valid values: internet and aliyun-vpc.</p>
+     * <p>The network type. Valid values: internet, aliyun-vpc.</p>
      * 
      * <strong>example:</strong>
      * <p>internet</p>
@@ -50,7 +50,7 @@ public class ConnectorProperties extends TeaModel {
     public String network;
 
     /**
-     * <p>The protocol type. Valid values: openai, openai-compatible, and anthropic. This parameter is required for model_service.</p>
+     * <p>The protocol type. Valid values: openai, openai-compatible, anthropic. This parameter is required for model_service.</p>
      * 
      * <strong>example:</strong>
      * <p>openai-compatible</p>
@@ -59,7 +59,7 @@ public class ConnectorProperties extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The queries per second (QPS) limit for the dial test registration service. A value of 0 indicates no throttling. Otherwise, valid values are 0.1 to 1000. Default value: 20 for agent_app and 100 for model_service.</p>
+     * <p>The QPS limit for the dial test registration service. A value of 0 indicates no throttling. Otherwise, valid values are 0.1 to 1000. Default value: 20 for agent_app and 100 for model_service.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -77,7 +77,7 @@ public class ConnectorProperties extends TeaModel {
     public String region;
 
     /**
-     * <p>The JSONPath extraction path for the response body. This parameter is optional for agent_app.</p>
+     * <p>The JSON Path extraction path for the response body. This parameter is optional for agent_app.</p>
      * 
      * <strong>example:</strong>
      * <p>$.choices[0].message.content</p>
@@ -86,13 +86,16 @@ public class ConnectorProperties extends TeaModel {
     public String responseBodyPath;
 
     /**
-     * <p>The ID of the security group. This parameter is optional for agent_app.</p>
+     * <p>The security group ID. This parameter is optional for agent_app.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sg-bp1fg655nh68xyz9****</p>
      */
     @NameInMap("securityGroupId")
     public String securityGroupId;
 
     /**
-     * <p>The timeout period for a single call in milliseconds. Valid values: 1000 to 1800000. Default value: 300000.</p>
+     * <p>The timeout for a single call in milliseconds. Valid values: 1000 to 1800000. Default value: 300000.</p>
      * 
      * <strong>example:</strong>
      * <p>30000</p>
@@ -101,13 +104,19 @@ public class ConnectorProperties extends TeaModel {
     public String timeoutMs;
 
     /**
-     * <p>The ID of the vSwitch. This parameter is optional for agent_app.</p>
+     * <p>The vSwitch ID. This parameter is optional for agent_app.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1s5fnvk4gn2tws0****</p>
      */
     @NameInMap("vSwitchId")
     public String vSwitchId;
 
     /**
-     * <p>The ID of the virtual private cloud (VPC). This parameter is optional for agent_app.</p>
+     * <p>The VPC ID. This parameter is optional for agent_app.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-bp1qpo0x2n5g0a4tz****</p>
      */
     @NameInMap("vpcId")
     public String vpcId;

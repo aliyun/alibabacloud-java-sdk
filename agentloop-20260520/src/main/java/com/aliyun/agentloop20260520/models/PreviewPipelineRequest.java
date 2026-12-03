@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PreviewPipelineRequest extends TeaModel {
     /**
-     * <p>The start time of the preview data window, in UNIX seconds.</p>
+     * <p>The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660800</p>
@@ -14,7 +14,7 @@ public class PreviewPipelineRequest extends TeaModel {
     public Long fromTime;
 
     /**
-     * <p>The pipeline configuration, including node orchestration.</p>
+     * <p>The pipeline configuration, which defines the node orchestration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;nodes&quot;:[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{&quot;question&quot;:&quot;user_query&quot;}}]}</p>
@@ -23,7 +23,7 @@ public class PreviewPipelineRequest extends TeaModel {
     public PreviewPipelineRequestPipeline pipeline;
 
     /**
-     * <p>The data source of the pipeline.</p>
+     * <p>The pipeline data source.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;logstore&quot;,&quot;logstore&quot;:{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;},&quot;inputFields&quot;:[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]}</p>
@@ -32,7 +32,7 @@ public class PreviewPipelineRequest extends TeaModel {
     public PreviewPipelineRequestSource source;
 
     /**
-     * <p>The end time of the preview data window, in UNIX seconds.</p>
+     * <p>The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>1735747200</p>
@@ -79,7 +79,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestPipelineNodes extends TeaModel {
         /**
-         * <p>The ID of the node.</p>
+         * <p>The node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>node-1</p>
@@ -88,7 +88,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The parameters of the node. This is a key-value structure and varies based on the node type.</p>
+         * <p>The node parameters. This is a key-value structure that varies depending on the node type.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;:&quot;ID&quot;}</p>
@@ -97,7 +97,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public java.util.Map<String, ?> parameters;
 
         /**
-         * <p>The type of the node.</p>
+         * <p>The node type.</p>
          * 
          * <strong>example:</strong>
          * <p>transform</p>
@@ -138,7 +138,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestPipeline extends TeaModel {
         /**
-         * <p>The list of nodes. For non-OSS sources, a non-empty array must be passed. For LeRobot sources, an empty array can be passed for direct preview. For MCAP sources, an empty array must be passed.</p>
+         * <p>The node list. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{}}]</p>
@@ -163,7 +163,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestSourceDataset extends TeaModel {
         /**
-         * <p>The name of the source dataset.</p>
+         * <p>The name of the source Dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>my-dataset</p>
@@ -172,13 +172,22 @@ public class PreviewPipelineRequest extends TeaModel {
         public String dataset;
 
         /**
-         * <p>The data filtering conditions for the dataset.</p>
+         * <p>The data filter condition for the Dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>status = &quot;pending&quot;</p>
          */
         @NameInMap("filter")
         public String filter;
+
+        /**
+         * <p>The version of the source Dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        @NameInMap("version")
+        public String version;
 
         public static PreviewPipelineRequestSourceDataset build(java.util.Map<String, ?> map) throws Exception {
             PreviewPipelineRequestSourceDataset self = new PreviewPipelineRequestSourceDataset();
@@ -201,11 +210,19 @@ public class PreviewPipelineRequest extends TeaModel {
             return this.filter;
         }
 
+        public PreviewPipelineRequestSourceDataset setVersion(String version) {
+            this.version = version;
+            return this;
+        }
+        public String getVersion() {
+            return this.version;
+        }
+
     }
 
     public static class PreviewPipelineRequestSourceInputFields extends TeaModel {
         /**
-         * <p>The name of the field.</p>
+         * <p>The field name.</p>
          * 
          * <strong>example:</strong>
          * <p>question</p>
@@ -214,7 +231,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The type of the field. Valid values: text, long, double, and json.</p>
+         * <p>The field type. Valid values: text, long, double, and json.</p>
          * 
          * <strong>example:</strong>
          * <p>text</p>
@@ -265,7 +282,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>The filtered query statement, which uses the SLS query and analysis syntax.</p>
+         * <p>The filtered query statement (SLS query and analysis syntax).</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -308,7 +325,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestSourceTrajectoryEnrich extends TeaModel {
         /**
-         * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column agent_trajectory, and this parameter no longer affects the output.</p>
+         * <p>The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column <code>agent_trajectory</code>, and this parameter no longer affects the output.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</p>
@@ -350,7 +367,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestSourceTrajectory extends TeaModel {
         /**
-         * <p>Trajectory enrichment: mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, the data is carried in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
+         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by <code>trace_id</code>. When writing to a dataset, it uses the fixed column <code>agent_trajectory</code> to carry the data, where the column value is the trajectory JSON content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -375,7 +392,7 @@ public class PreviewPipelineRequest extends TeaModel {
 
     public static class PreviewPipelineRequestSource extends TeaModel {
         /**
-         * <p>The datasource config for the dataset in the current AgentSpace.</p>
+         * <p>The Dataset datasource config under the current AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</p>
@@ -384,7 +401,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public PreviewPipelineRequestSourceDataset dataset;
 
         /**
-         * <p>The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit source.inputFields.</p>
+         * <p>The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit <code>source.inputFields</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;question&quot;,&quot;type&quot;:&quot;text&quot;}]</p>
@@ -393,7 +410,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public java.util.List<PreviewPipelineRequestSourceInputFields> inputFields;
 
         /**
-         * <p>The datasource config for Simple Log Service (SLS) Logstore.</p>
+         * <p>The SLS Logstore datasource config.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</p>
@@ -402,7 +419,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public PreviewPipelineRequestSourceLogstore logstore;
 
         /**
-         * <p>When source.type is oss, format, region, roleArn, and uri in source.oss are required. formatOptions can be omitted or passed as an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
+         * <p>The OSS data source configuration. When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. <code>formatOptions</code> can be omitted or passed as an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</p>
@@ -411,7 +428,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public PipelineOssSource oss;
 
         /**
-         * <p>The trajectory data configuration. This parameter is optional and takes effect only when type is trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
+         * <p>The trajectory data configuration. This parameter is optional and takes effect when <code>type</code> is <code>trace</code>. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enrich&quot;:{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}}</p>
@@ -420,7 +437,7 @@ public class PreviewPipelineRequest extends TeaModel {
         public PreviewPipelineRequestSourceTrajectory trajectory;
 
         /**
-         * <p>The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If oss is selected, specify source.oss.</p>
+         * <p>The data source type. Valid values: <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. <code>trace</code> indicates the trajectory signal-driven processing mode. If <code>oss</code> is selected, specify <code>source.oss</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>

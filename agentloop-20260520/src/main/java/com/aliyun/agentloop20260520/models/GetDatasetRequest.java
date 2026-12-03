@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDatasetRequest extends TeaModel {
     /**
-     * <p>The version number.</p>
+     * <p>The version number of the dataset to read. If this parameter is omitted, the current dataset is read.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0.0</p>

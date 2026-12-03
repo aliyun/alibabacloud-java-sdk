@@ -33,13 +33,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</li>
-     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</li>
-     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</li>
-     * <li>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</li>
-     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</li>
-     * <li>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</li>
-     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</li>
+     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.</li>
+     * <li>Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.</li>
+     * <li>You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.</li>
+     * <li>The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.</li>
+     * <li>The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -73,13 +73,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.</li>
-     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.</li>
-     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.</li>
-     * <li>Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.</li>
-     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.</li>
-     * <li>The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.</li>
-     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.</li>
+     * <li>PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.</li>
+     * <li>Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.</li>
+     * <li>You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.</li>
+     * <li>An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.</li>
+     * <li>The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.</li>
+     * <li>The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1147,10 +1147,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
      * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
-     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
-     * <li>A successful creation indicates that the submission has been accepted. Call <code>ListPipelineRuns</code> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</li>
+     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores the time window. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission is accepted. Call <code>ListPipelineRuns</code> with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
      * </ul>
-     * <h3>Sample OSS creation request</h3>
+     * <h3>OSS creation request example</h3>
      * <pre><code class="language-json">{
      *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
      *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
@@ -1229,10 +1229,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>When <code>source.type</code> is <code>oss</code>, <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code> are required. You can omit <code>formatOptions</code> or pass an empty object <code>{}</code>. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit <code>source.inputFields</code>. When LeRobot has no processing nodes, you can pass <code>pipeline.nodes: []</code>. For MCAP, you must pass an empty array.</li>
      * <li><code>sink.type</code> must be <code>dataset</code>, and <code>sink.dataset</code> must point to an existing dataset.</li>
-     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
-     * <li>A successful creation indicates that the submission has been accepted. Call <code>ListPipelineRuns</code> by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.</li>
+     * <li><code>executePolicy.mode</code> must be <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS ignores the time window. If a time field is passed, the value must be an integer.</li>
+     * <li>A successful creation indicates that the submission is accepted. Call <code>ListPipelineRuns</code> with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
      * </ul>
-     * <h3>Sample OSS creation request</h3>
+     * <h3>OSS creation request example</h3>
      * <pre><code class="language-json">{
      *   &quot;pipelineName&quot;: &quot;robot_import_example&quot;,
      *   &quot;pipeline&quot;: {&quot;nodes&quot;: []},
@@ -2028,11 +2028,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</li>
-     * <li>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</li>
+     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
      * <li>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</li>
-     * <li>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</li>
-     * <li>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.</li>
+     * <li>An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2066,11 +2066,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.</li>
-     * <li>Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.</li>
+     * <li>GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
      * <li>Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.</li>
-     * <li>An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.</li>
-     * <li>The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.</li>
+     * <li>An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2168,8 +2168,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a dataset.</p>
+     * <p>Queries the description, field structure, labels, and favorite status of a dataset.</p>
      * 
      * @param request GetDatasetRequest
      * @param headers map
@@ -2202,8 +2205,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a dataset.</p>
+     * <p>Queries the description, field structure, labels, and favorite status of a dataset.</p>
      * 
      * @param request GetDatasetRequest
      * @return GetDatasetResponse
@@ -2966,8 +2972,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a list of datasets.</p>
+     * <p>Performs a paging query for datasets in a specified AgentSpace.</p>
      * 
      * @param tmpReq ListDatasetsRequest
      * @param headers map
@@ -3018,8 +3027,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries a list of datasets.</p>
+     * <p>Performs a paging query for datasets in a specified AgentSpace.</p>
      * 
      * @param request ListDatasetsRequest
      * @return ListDatasetsResponse
@@ -3836,11 +3848,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>agentSpace must be an AgentSpace created under the current account.</li>
-     * <li>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
-     * <li>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</li>
-     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</li>
-     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</li>
+     * <li><code>agentSpace</code> must be an AgentSpace created under the current account.</li>
+     * <li><code>source.type</code> supports <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. If <code>logstore</code> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If <code>oss</code> is selected, configure <code>source.oss</code> and omit <code>source.inputFields</code>. The server derives the schema from the source. For LeRobot, you can pass <code>pipeline.nodes: []</code> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <code>fromTime</code> and <code>toTime</code>.</li>
+     * <li>For other sources, you must pass a non-empty <code>pipeline.nodes</code> array and provide Unix timestamps in seconds for <code>fromTime</code> and <code>toTime</code>, where <code>fromTime</code> must be less than <code>toTime</code>.</li>
+     * <li>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <code>meta.schema</code> is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3892,11 +3904,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>agentSpace must be an AgentSpace created under the current account.</li>
-     * <li>source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
-     * <li>If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.</li>
-     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.</li>
-     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.</li>
+     * <li><code>agentSpace</code> must be an AgentSpace created under the current account.</li>
+     * <li><code>source.type</code> supports <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. If <code>logstore</code> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If <code>oss</code> is selected, configure <code>source.oss</code> and omit <code>source.inputFields</code>. The server derives the schema from the source. For LeRobot, you can pass <code>pipeline.nodes: []</code> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <code>fromTime</code> and <code>toTime</code>.</li>
+     * <li>For other sources, you must pass a non-empty <code>pipeline.nodes</code> array and provide Unix timestamps in seconds for <code>fromTime</code> and <code>toTime</code>, where <code>fromTime</code> must be less than <code>toTime</code>.</li>
+     * <li>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <code>meta.schema</code> is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3915,12 +3927,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</li>
-     * <li>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
-     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</li>
+     * <li>DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.</li>
      * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</li>
-     * <li>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
-     * <li>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
+     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3954,12 +3966,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.</li>
-     * <li>Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
-     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.</li>
+     * <li>DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.</li>
+     * <li>Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.</li>
+     * <li>If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.</li>
      * <li>An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.</li>
-     * <li>The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
-     * <li>The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
+     * <li>The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.</li>
+     * <li>The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.</li>
      * </ul>
      * 
      * <b>summary</b> : 

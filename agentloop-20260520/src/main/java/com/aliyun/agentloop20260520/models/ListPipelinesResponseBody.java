@@ -747,6 +747,13 @@ public class ListPipelinesResponseBody extends TeaModel {
         @NameInMap("filter")
         public String filter;
 
+        /**
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        @NameInMap("version")
+        public String version;
+
         public static ListPipelinesResponseBodyPipelinesSourceDataset build(java.util.Map<String, ?> map) throws Exception {
             ListPipelinesResponseBodyPipelinesSourceDataset self = new ListPipelinesResponseBodyPipelinesSourceDataset();
             return TeaModel.build(map, self);
@@ -766,6 +773,14 @@ public class ListPipelinesResponseBody extends TeaModel {
         }
         public String getFilter() {
             return this.filter;
+        }
+
+        public ListPipelinesResponseBodyPipelinesSourceDataset setVersion(String version) {
+            this.version = version;
+            return this;
+        }
+        public String getVersion() {
+            return this.version;
         }
 
     }

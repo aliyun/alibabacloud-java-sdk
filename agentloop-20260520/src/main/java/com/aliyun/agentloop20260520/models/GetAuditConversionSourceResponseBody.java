@@ -15,10 +15,10 @@ public class GetAuditConversionSourceResponseBody extends TeaModel {
     public String id;
 
     /**
-     * <p>Indicates whether the object is selected for the transformation list of the current type. Valid values:</p>
+     * <p>Indicates whether the object is included in the transformation list of the current type. Valid values:</p>
      * <ul>
-     * <li>true: The object is selected.</li>
-     * <li>false: The object is not selected. This value is also returned when no audit configuration exists. It does not indicate whether the object is online or the task is healthy.</li>
+     * <li>true: The object is included.</li>
+     * <li>false: The object is not included. If no audit configuration exists, false is returned. This does not indicate whether the object is online or the task is healthy.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

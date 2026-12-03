@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPipelineResponseBody extends TeaModel {
     /**
-     * <p>The committed watermark, specified as a UNIX timestamp in seconds.</p>
+     * <p>The committed watermark. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660800</p>
@@ -33,7 +33,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The execution policy.</p>
+     * <p>The scheduling policy.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;mode&quot;:&quot;RunOnce&quot;,&quot;runOnce&quot;:{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}}</p>
@@ -60,7 +60,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public String lastRunStatus;
 
     /**
-     * <p>The next schedule trigger time, specified as a UNIX timestamp in seconds.</p>
+     * <p>The next scheduling trigger time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735661100</p>
@@ -69,7 +69,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public Long nextTriggerTime;
 
     /**
-     * <p>The pipeline configuration, including node orchestration.</p>
+     * <p>The pipeline configuration, which defines the node orchestration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;nodes&quot;:[{&quot;id&quot;:&quot;select-fields&quot;,&quot;type&quot;:&quot;project&quot;,&quot;parameters&quot;:{&quot;question&quot;:&quot;user_query&quot;}}]}</p>
@@ -78,7 +78,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public GetPipelineResponseBodyPipeline pipeline;
 
     /**
-     * <p>The pipeline kind.</p>
+     * <p>The pipeline type.</p>
      * 
      * <strong>example:</strong>
      * <p>ORCHESTRATION</p>
@@ -114,7 +114,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The schedule status. Valid values: None (no schedule), Active (active), Paused (paused), and Terminated (terminated).</p>
+     * <p>The scheduling status. Valid values: None (no scheduling), Active (active), Paused (paused), and Terminated (terminated).</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -123,7 +123,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public String scheduleStatus;
 
     /**
-     * <p>The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution driven by trace source signals).</p>
+     * <p>The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution, driven by trace source signals).</p>
      * 
      * <strong>example:</strong>
      * <p>RunOnce</p>
@@ -132,7 +132,7 @@ public class GetPipelineResponseBody extends TeaModel {
     public String scheduleType;
 
     /**
-     * <p>The sink of the pipeline, which specifies the destination for writing data.</p>
+     * <p>The pipeline sink, which specifies the destination for writing data.</p>
      */
     @NameInMap("sink")
     public GetPipelineResponseBodySink sink;
@@ -333,7 +333,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodyExecutePolicyContinuous extends TeaModel {
         /**
-         * <p>The bootstrap history start time, specified as a UNIX timestamp in seconds. It shares the same precision as runOnce.fromTime or scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time, aligns with the grid, and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
+         * <p>The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute-level intervals. By default, it starts from the current time and processes only incremental data.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800</p>
@@ -358,7 +358,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodyExecutePolicyRunOnce extends TeaModel {
         /**
-         * <p>The start time of data processing, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of data processing. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800000</p>
@@ -367,7 +367,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public Long fromTime;
 
         /**
-         * <p>The end time of data processing, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of data processing. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735747200000</p>
@@ -400,7 +400,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodyExecutePolicyScheduled extends TeaModel {
         /**
-         * <p>The scheduling start time, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The scheduling start time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800000</p>
@@ -409,7 +409,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public Long fromTime;
 
         /**
-         * <p>The scheduling interval, such as 1h.</p>
+         * <p>The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.</p>
          * 
          * <strong>example:</strong>
          * <p>1h</p>
@@ -442,7 +442,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodyExecutePolicy extends TeaModel {
         /**
-         * <p>The continuous execution configuration. This configuration is used when the type is set to trace. The processing frequency is a fixed value managed by the server.</p>
+         * <p>The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fromTime&quot;:1735660800}</p>
@@ -451,7 +451,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public GetPipelineResponseBodyExecutePolicyContinuous continuous;
 
         /**
-         * <p>The scheduling mode, such as Scheduled or RunOnce.</p>
+         * <p>The scheduling mode. Valid values: RunOnce, Scheduled, and Continuous. Continuous is supported only for trace data sources. The processing frequency is a fixed value managed by the server, and traces are automatically processed at minute-level intervals after completion.</p>
          * 
          * <strong>example:</strong>
          * <p>Scheduled</p>
@@ -460,7 +460,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The configuration for running the task only once.</p>
+         * <p>The run-once configuration. This parameter is required only when mode is set to RunOnce.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fromTime&quot;:1735660800,&quot;toTime&quot;:1735664400}</p>
@@ -722,7 +722,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodySinkConditionRoutesSink extends TeaModel {
         /**
-         * <p>The destination dataset for the route.</p>
+         * <p>The destination dataset of the route.</p>
          */
         @NameInMap("dataset")
         public GetPipelineResponseBodySinkConditionRoutesSinkDataset dataset;
@@ -781,7 +781,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The write destination for the route.</p>
+         * <p>The write destination of the route.</p>
          */
         @NameInMap("sink")
         public GetPipelineResponseBodySinkConditionRoutesSink sink;
@@ -914,7 +914,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodySink extends TeaModel {
         /**
-         * <p>The conditional routing configuration. This configuration is used only when sink.type is set to condition.</p>
+         * <p>The conditional routing configuration. This parameter is used only when sink.type is set to condition.</p>
          */
         @NameInMap("condition")
         public GetPipelineResponseBodySinkCondition condition;
@@ -926,7 +926,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public GetPipelineResponseBodySinkDataset dataset;
 
         /**
-         * <p>The type of the sink, such as dataset.</p>
+         * <p>The sink type. Valid values: dataset and condition.</p>
          * 
          * <strong>example:</strong>
          * <p>Dataset</p>
@@ -984,6 +984,15 @@ public class GetPipelineResponseBody extends TeaModel {
         @NameInMap("filter")
         public String filter;
 
+        /**
+         * <p>The version of the source dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        @NameInMap("version")
+        public String version;
+
         public static GetPipelineResponseBodySourceDataset build(java.util.Map<String, ?> map) throws Exception {
             GetPipelineResponseBodySourceDataset self = new GetPipelineResponseBodySourceDataset();
             return TeaModel.build(map, self);
@@ -1005,6 +1014,14 @@ public class GetPipelineResponseBody extends TeaModel {
             return this.filter;
         }
 
+        public GetPipelineResponseBodySourceDataset setVersion(String version) {
+            this.version = version;
+            return this;
+        }
+        public String getVersion() {
+            return this.version;
+        }
+
     }
 
     public static class GetPipelineResponseBodySourceInputFields extends TeaModel {
@@ -1018,7 +1035,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The type of the field. Valid values: text, long, double, and json.</p>
+         * <p>The field type. Valid values: text, long, double, and json.</p>
          * 
          * <strong>example:</strong>
          * <p>text</p>
@@ -1112,7 +1129,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodySourceTrajectoryEnrich extends TeaModel {
         /**
-         * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.</p>
+         * <p>The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;input&quot;,&quot;output&quot;,&quot;session_id&quot;]</p>
@@ -1154,7 +1171,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodySourceTrajectory extends TeaModel {
         /**
-         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on the trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.</p>
+         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -1179,7 +1196,7 @@ public class GetPipelineResponseBody extends TeaModel {
 
     public static class GetPipelineResponseBodySource extends TeaModel {
         /**
-         * <p>The dataset datasource config under the current AgentSpace.</p>
+         * <p>The Dataset datasource config under the current AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dataset&quot;:&quot;my-dataset&quot;,&quot;filter&quot;:&quot;status = &quot;pending&quot;&quot;}</p>
@@ -1197,7 +1214,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public java.util.List<GetPipelineResponseBodySourceInputFields> inputFields;
 
         /**
-         * <p>The Simple Log Service (SLS) Logstore datasource config.</p>
+         * <p>The SLS Logstore datasource config.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;project&quot;:&quot;my-sls-project&quot;,&quot;logstore&quot;:&quot;agent-logs&quot;}</p>
@@ -1206,7 +1223,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public GetPipelineResponseBodySourceLogstore logstore;
 
         /**
-         * <p>The OSS data source configuration. This parameter is returned when <code>source.type</code> is set to <code>oss</code>. The <code>source.oss</code> parameter echoes <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code>. The initial version does not have available <code>formatOptions</code> configuration keys, and empty configurations are not included in the response.</p>
+         * <p>The OSS data source configuration. This parameter is returned when source.type is set to oss. The source.oss object echoes format, region, roleArn, and uri. The initial version does not support formatOptions configuration keys, and empty configurations are not included in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;format&quot;:&quot;lerobot&quot;,&quot;region&quot;:&quot;cn-beijing&quot;,&quot;roleArn&quot;:&quot;acs:ram::1234567890123456:role/oss-reader&quot;,&quot;uri&quot;:&quot;oss://example-bucket/robot-datasets/example/&quot;}</p>
@@ -1224,7 +1241,7 @@ public class GetPipelineResponseBody extends TeaModel {
         public GetPipelineResponseBodySourceTrajectory trajectory;
 
         /**
-         * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.</p>
+         * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the enum values.</p>
          * 
          * <strong>example:</strong>
          * <p>logstore</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDatasetsResponseBody extends TeaModel {
     /**
-     * <p>The result set.</p>
+     * <p>The list of datasets on the current page.</p>
      */
     @NameInMap("datasets")
     public java.util.List<ListDatasetsResponseBodyDatasets> datasets;
 
     /**
-     * <p>The maximum number of entries returned for this request.</p>
+     * <p>The maximum number of entries to return for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -21,7 +21,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     /**
      * <p>The token for the next page of query results.</p>
-     * <p>If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
+     * <p>If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
      * 
      * <strong>example:</strong>
      * <p>umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=</p>
@@ -94,7 +94,7 @@ public class ListDatasetsResponseBody extends TeaModel {
 
     public static class ListDatasetsResponseBodyDatasets extends TeaModel {
         /**
-         * <p>The name of the agent workspace.</p>
+         * <p>The name of the AgentSpace.</p>
          * 
          * <strong>example:</strong>
          * <p>sop-agent</p>
@@ -103,7 +103,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String agentSpace;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The time when the resource was created. The time follows the RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -131,13 +131,18 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the dataset is added to favorites.</p>
+         * <p>Indicates whether the dataset is favorited.</p>
          */
         @NameInMap("isFavorite")
         public Boolean isFavorite;
 
         /**
          * <p>The labels of the dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+         * }</p>
          */
         @NameInMap("labels")
         public java.util.Map<String, java.util.List<String>> labels;
@@ -152,7 +157,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The update time.</p>
+         * <p>The time when the resource was last updated. The time follows the RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>

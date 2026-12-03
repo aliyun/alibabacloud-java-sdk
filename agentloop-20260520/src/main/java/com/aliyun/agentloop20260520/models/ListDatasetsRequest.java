@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDatasetsRequest extends TeaModel {
     /**
-     * <p>The name of the dataset.</p>
+     * <p>Filters datasets by substring of the dataset name. If omitted, no name filtering is applied. Wildcards are treated as literals.</p>
      * 
      * <strong>example:</strong>
      * <p>product_faq_dataset</p>
@@ -15,12 +15,17 @@ public class ListDatasetsRequest extends TeaModel {
 
     /**
      * <p>Filters datasets by labels.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;Agent&quot;: [&quot;Member Marketing&quot;]
+     * }</p>
      */
     @NameInMap("labels")
     public java.util.Map<String, java.util.List<String>> labels;
 
     /**
-     * <p>The maximum number of results to return.</p>
+     * <p>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -29,7 +34,7 @@ public class ListDatasetsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next token. You do not need to set this parameter for the first request. For subsequent requests, pass the nextToken value returned in the previous response.</p>
+     * <p>The pagination token. You do not need to specify this parameter for the first request. For subsequent requests, pass the nextToken returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>RsfoUqpOJd5nd0F1e4OquY/7dKNGp1JMgsKtvCagmtY=</p>
