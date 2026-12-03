@@ -82,6 +82,9 @@ public class AddTerminalsResponseBody extends TeaModel {
         @NameInMap("SerialNumber")
         public String serialNumber;
 
+        @NameInMap("Uuid")
+        public String uuid;
+
         public static AddTerminalsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             AddTerminalsResponseBodyData self = new AddTerminalsResponseBodyData();
             return TeaModel.build(map, self);
@@ -101,6 +104,14 @@ public class AddTerminalsResponseBody extends TeaModel {
         }
         public String getSerialNumber() {
             return this.serialNumber;
+        }
+
+        public AddTerminalsResponseBodyData setUuid(String uuid) {
+            this.uuid = uuid;
+            return this;
+        }
+        public String getUuid() {
+            return this.uuid;
         }
 
     }

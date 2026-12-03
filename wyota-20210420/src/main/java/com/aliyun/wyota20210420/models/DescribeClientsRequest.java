@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeClientsRequest extends TeaModel {
     /**
-     * <p>The Alibaba Cloud account ID.</p>
+     * <p>aliuid</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>1234567890123456</p>
      */
     @NameInMap("CallerAliUid")
     public String callerAliUid;
@@ -24,7 +24,7 @@ public class DescribeClientsRequest extends TeaModel {
     public Integer clientType;
 
     /**
-     * <p>The custom task ID.</p>
+     * <p>The ID of the custom task.</p>
      * 
      * <strong>example:</strong>
      * <p>cr-***</p>
@@ -33,12 +33,7 @@ public class DescribeClientsRequest extends TeaModel {
     public String customResourceId;
 
     /**
-     * <p>The effective status of the custom task. Valid values:</p>
-     * <ul>
-     * <li>true: effective.</li>
-     * <li>false: ineffective.</li>
-     * <li>null: all.</li>
-     * </ul>
+     * <p>The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).</p>
      */
     @NameInMap("CustomResourceStatus")
     public Boolean customResourceStatus;
@@ -62,7 +57,7 @@ public class DescribeClientsRequest extends TeaModel {
     public Boolean includeSubGroups;
 
     /**
-     * <p>The maximum number of results to return.</p>
+     * <p>The maximum number of results.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -71,7 +66,7 @@ public class DescribeClientsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The device model.</p>
+     * <p>The model.</p>
      * 
      * <strong>example:</strong>
      * <p>US02-2BFXG</p>
@@ -89,7 +84,7 @@ public class DescribeClientsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The soft client status.</p>
+     * <p>The status of the software client.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -98,7 +93,7 @@ public class DescribeClientsRequest extends TeaModel {
     public Boolean onlineStatus;
 
     /**
-     * <p>The soft client platform.</p>
+     * <p>The platform of the software client.</p>
      * 
      * <strong>example:</strong>
      * <p>linux</p>
@@ -107,7 +102,7 @@ public class DescribeClientsRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The fuzzy search parameter. Supports fuzzy search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</p>
+     * <p>The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>061</p>
@@ -131,7 +126,7 @@ public class DescribeClientsRequest extends TeaModel {
     public java.util.List<String> uuids;
 
     /**
-     * <p>Specifies whether to return bound users.</p>
+     * <p>Specifies whether to return the bound users.</p>
      */
     @NameInMap("WithBindUser")
     public Boolean withBindUser;

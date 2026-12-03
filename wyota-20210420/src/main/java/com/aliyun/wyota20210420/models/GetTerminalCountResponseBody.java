@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTerminalCountResponseBody extends TeaModel {
     /**
-     * <p>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</p>
+     * <p>The status code. 200 indicates success, and an error code indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -14,7 +14,7 @@ public class GetTerminalCountResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The terminal count statistics information.</p>
+     * <p>The statistics information on the number of terminals.</p>
      */
     @NameInMap("Data")
     public GetTerminalCountResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetTerminalCountResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message. This parameter is empty if the call is successful.</p>
+     * <p>The error message. This field is empty if the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>parameter error</p>
@@ -107,7 +107,7 @@ public class GetTerminalCountResponseBody extends TeaModel {
 
     public static class GetTerminalCountResponseBodyData extends TeaModel {
         /**
-         * <p>The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.</p>
+         * <p>The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>

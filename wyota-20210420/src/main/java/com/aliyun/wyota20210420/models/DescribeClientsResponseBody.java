@@ -38,7 +38,7 @@ public class DescribeClientsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The token for the next query. If the results are not fully returned in a single query, a non-empty NextToken is returned. You can pass the returned NextToken in subsequent queries to continue retrieving results.</p>
+     * <p>The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdEdsXbwG2ZlbWCzN4wTTg6wQvfp7u1BJl4bxCAby41POSaYAlCvfULQpkAnb0ff****</p>
@@ -56,7 +56,7 @@ public class DescribeClientsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,7 +144,7 @@ public class DescribeClientsResponseBody extends TeaModel {
 
     public static class DescribeClientsResponseBodyDataFunctionSupport extends TeaModel {
         /**
-         * <p>Indicates whether standalone policy is supported.</p>
+         * <p>Specifies whether standalone policies are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -153,7 +153,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean enablePolicy;
 
         /**
-         * <p>The reason why password-free logon is forbidden.</p>
+         * <p>The reason why password-free logon is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>Reason</p>
@@ -162,7 +162,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String passwordFreeLoginForbiddenReason;
 
         /**
-         * <p>Indicates whether assisted logon is supported.</p>
+         * <p>Specifies whether assisted logon is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -180,7 +180,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportDiagnose;
 
         /**
-         * <p>Indicates whether restricting logon users is supported.</p>
+         * <p>Specifies whether restricting logon users is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -189,7 +189,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportLimitLoginUser;
 
         /**
-         * <p>Indicates whether localDeviceSn is supported.</p>
+         * <p>Specifies whether localDeviceSn is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -198,7 +198,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportLocalDeviceSn;
 
         /**
-         * <p>Indicates whether management is supported.</p>
+         * <p>Specifies whether management is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -207,7 +207,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportManage;
 
         /**
-         * <p>Indicates whether policy modification is supported.</p>
+         * <p>Specifies whether modifying policies is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -243,7 +243,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportReset;
 
         /**
-         * <p>Indicates whether the clear PIN button is grayed out.</p>
+         * <p>Specifies whether the option to clear the PIN is grayed out.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -270,7 +270,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean supportUpgrade;
 
         /**
-         * <p>The reason why assisted logon is forbidden.</p>
+         * <p>The reason why assisted logon is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>Reason</p>
@@ -279,7 +279,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String unsupportAssistLoginReason;
 
         /**
-         * <p>The reason why management is forbidden.</p>
+         * <p>The reason why management is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>Reason</p>
@@ -288,7 +288,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String unsupportManageReason;
 
         /**
-         * <p>The reason why localDeviceSn is forbidden.</p>
+         * <p>The reason why localDeviceSn is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>Reason</p>
@@ -297,7 +297,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String unsupportedLocalDeviceSnReason;
 
         /**
-         * <p>Indicates whether the version is supported (V7.12.0 or later).</p>
+         * <p>Specifies whether the version is supported (V7.12.0 and later).</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -306,7 +306,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean versionSupported;
 
         /**
-         * <p>Indicates whether the version is too low and an upgrade is recommended.</p>
+         * <p>Specifies whether the version is outdated and an upgrade is recommended.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -620,7 +620,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String alias;
 
         /**
-         * <p>The area site.</p>
+         * <p>The regional site.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-southeast-1</p>
@@ -638,7 +638,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Integer bindUserCount;
 
         /**
-         * <p>The password-free logon user.</p>
+         * <p>The account-free logon user.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -674,7 +674,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String clientVersion;
 
         /**
-         * <p>The currently used desktop.</p>
+         * <p>The ID of the current desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-drqmaogzbmbdf****</p>
@@ -683,7 +683,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String currentConnectDesktop;
 
         /**
-         * <p>The currently logged-on user.</p>
+         * <p>The current logon user.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -695,13 +695,13 @@ public class DescribeClientsResponseBody extends TeaModel {
          * <p>The reason why the custom resource is invalid.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>The resource is invalid</p>
          */
         @NameInMap("CustomResInvalidReason")
         public String customResInvalidReason;
 
         /**
-         * <p>The custom resource ID.</p>
+         * <p>The ID of the custom resource.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -710,16 +710,16 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String customResourceId;
 
         /**
-         * <p>The custom resource name.</p>
+         * <p>The name of the custom resource.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>Sample custom resource</p>
          */
         @NameInMap("CustomResourceName")
         public String customResourceName;
 
         /**
-         * <p>The custom resource status.</p>
+         * <p>The status of the custom resource.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -728,7 +728,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean customResourceStatus;
 
         /**
-         * <p>The currently used desktop.</p>
+         * <p>The ID of the current desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-9ior729dcvn91uo9i</p>
@@ -737,7 +737,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String desktopId;
 
         /**
-         * <p>The desktop region.</p>
+         * <p>The region of the desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -746,7 +746,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String desktopRegionId;
 
         /**
-         * <p>The device operating system.</p>
+         * <p>The operating system of the device.</p>
          * 
          * <strong>example:</strong>
          * <p>Windows</p>
@@ -755,7 +755,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String deviceOs;
 
         /**
-         * <p>The features and support information.</p>
+         * <p>The supported features.</p>
          */
         @NameInMap("FunctionSupport")
         public DescribeClientsResponseBodyDataFunctionSupport functionSupport;
@@ -767,7 +767,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public DescribeClientsResponseBodyDataHardwareInfo hardwareInfo;
 
         /**
-         * <p>The host operating system information.</p>
+         * <p>The operating system of the host.</p>
          * 
          * <strong>example:</strong>
          * <p>Windows</p>
@@ -776,7 +776,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String hostOsInfo;
 
         /**
-         * <p>Indicates whether the client is managed.</p>
+         * <p>Indicates whether the terminal is managed.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -785,7 +785,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean inManage;
 
         /**
-         * <p>The geolocation of the public IP address.</p>
+         * <p>The geographic location of the public IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>CN-Zhejiang</p>
@@ -803,16 +803,16 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String ipv4;
 
         /**
-         * <p>The most recently logged-on user.</p>
+         * <p>The last logon user.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>demouser-alpha-A</p>
          */
         @NameInMap("LastLoginUser")
         public String lastLoginUser;
 
         /**
-         * <p>The on-premises device SN.</p>
+         * <p>The serial number (SN) of the on-premises device.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -821,16 +821,16 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String localDeviceSn;
 
         /**
-         * <p>The location remarks.</p>
+         * <p>The location remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>杭州市</p>
+         * <p>Hangzhou</p>
          */
         @NameInMap("LocationInfo")
         public String locationInfo;
 
         /**
-         * <p>The currently logged-on user.</p>
+         * <p>The current logon user.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -839,7 +839,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String loginUser;
 
         /**
-         * <p>The main business type.</p>
+         * <p>The primary business type.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise</p>
@@ -848,7 +848,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String mainBizType;
 
         /**
-         * <p>The time when the client was managed.</p>
+         * <p>The time when the terminal was managed.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-01-01 00:00:00</p>
@@ -857,7 +857,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String manageTime;
 
         /**
-         * <p>The timestamp when the client was managed.</p>
+         * <p>The timestamp when the terminal was managed.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -866,7 +866,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Long manageTimestamp;
 
         /**
-         * <p>The device model.</p>
+         * <p>The model.</p>
          * 
          * <strong>example:</strong>
          * <p>US01</p>
@@ -875,7 +875,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String model;
 
         /**
-         * <p>The preview image URL of the device type.</p>
+         * <p>The preview image of the device type.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -884,7 +884,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String modelPreviewUrl;
 
         /**
-         * <p>Indicates whether the client is online.</p>
+         * <p>Indicates whether the terminal is online.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -893,7 +893,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public Boolean online;
 
         /**
-         * <p>Indicates whether the client is online.</p>
+         * <p>Indicates whether the terminal is online.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -911,7 +911,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String passwordFreeLoginUser;
 
         /**
-         * <p>The device type.</p>
+         * <p>The type of the device.</p>
          * 
          * <strong>example:</strong>
          * <p>123123</p>
@@ -956,7 +956,7 @@ public class DescribeClientsResponseBody extends TeaModel {
         public String terminalGroupId;
 
         /**
-         * <p>The upgrade type. Valid values: internet and lan.</p>
+         * <p>The upgrade type, such as Internet or LAN.</p>
          * 
          * <strong>example:</strong>
          * <p>internet</p>

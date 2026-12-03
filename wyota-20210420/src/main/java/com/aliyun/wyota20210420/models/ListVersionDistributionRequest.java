@@ -5,17 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVersionDistributionRequest extends TeaModel {
     /**
-     * <p>The terminal type. Valid values:</p>
-     * <ul>
-     * <li>1: hardware terminal.</li>
-     * <li>2: software terminal.</li>
-     * <li>3: secure browser plugin.</li>
-     * <li>4: GuestOS application.</li>
-     * <li>5: DingTalk Wuying plugin.</li>
-     * <li>6: cloud application component.</li>
-     * <li>7: Cloud Hub.</li>
-     * <li>8: H5.</li>
-     * </ul>
+     * <p>The endpoint type. Valid values: 1: hardware endpoint. 2: software endpoint. 3: secure browser plug-in. 4: GuestOS application. 5: DingTalk Wuying plug-in. 6: cloud application component. 7: Cloud Hub. 8: H5.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +15,7 @@ public class ListVersionDistributionRequest extends TeaModel {
     public Integer clientType;
 
     /**
-     * <p>The management status. A value of true indicates managed, and a value of false indicates unmanaged. If this parameter is not specified, all terminals are queried.</p>
+     * <p>Specifies whether the endpoint is managed. Valid values: true: The endpoint is managed. false: The endpoint is not managed. If you do not specify this parameter, all endpoints are queried.</p>
      */
     @NameInMap("InManage")
     public Boolean inManage;
@@ -40,7 +30,7 @@ public class ListVersionDistributionRequest extends TeaModel {
     public String mainBizType;
 
     /**
-     * <p>The terminal model.</p>
+     * <p>The endpoint model.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,11 +40,7 @@ public class ListVersionDistributionRequest extends TeaModel {
     public String model;
 
     /**
-     * <p>The version type. Valid values:</p>
-     * <ul>
-     * <li>SYS: system version.</li>
-     * <li>APP: application version.</li>
-     * </ul>
+     * <p>The version type. Valid values: SYS: system version. APP: application version.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

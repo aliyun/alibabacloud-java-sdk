@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVersionDistributionResponseBody extends TeaModel {
     /**
-     * <p>The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.</p>
+     * <p>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAMETER_MISSING</p>
@@ -47,7 +47,7 @@ public class ListVersionDistributionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -107,7 +107,7 @@ public class ListVersionDistributionResponseBody extends TeaModel {
 
     public static class ListVersionDistributionResponseBodyData extends TeaModel {
         /**
-         * <p>The number of terminals corresponding to this version.</p>
+         * <p>The number of endpoints that run this version.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>

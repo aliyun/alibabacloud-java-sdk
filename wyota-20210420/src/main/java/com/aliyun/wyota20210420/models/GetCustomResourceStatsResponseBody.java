@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCustomResourceStatsResponseBody extends TeaModel {
     /**
-     * <p>The status code. 200 is returned if the call is successful. An error code is returned if the call fails.</p>
+     * <p>The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -29,7 +29,7 @@ public class GetCustomResourceStatsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message. This parameter is empty if the call is successful.</p>
+     * <p>The error message. This field is empty if the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>parameter error</p>
@@ -107,7 +107,7 @@ public class GetCustomResourceStatsResponseBody extends TeaModel {
 
     public static class GetCustomResourceStatsResponseBodyData extends TeaModel {
         /**
-         * <p>The number of terminals with custom resources configured.</p>
+         * <p>The number of endpoints configured with custom resources.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -116,7 +116,7 @@ public class GetCustomResourceStatsResponseBody extends TeaModel {
         public Long customResourceCount;
 
         /**
-         * <p>The number of terminals on which custom resources have taken effect.</p>
+         * <p>The number of endpoints for which custom resources have taken effect.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -125,7 +125,7 @@ public class GetCustomResourceStatsResponseBody extends TeaModel {
         public Long effectiveCount;
 
         /**
-         * <p>The number of terminals without custom resources configured.</p>
+         * <p>The number of endpoints not configured with custom resources.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -134,7 +134,7 @@ public class GetCustomResourceStatsResponseBody extends TeaModel {
         public Long noCustomResourceCount;
 
         /**
-         * <p>The number of terminals on which custom resources have not taken effect.</p>
+         * <p>The number of endpoints for which custom resources have not taken effect.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

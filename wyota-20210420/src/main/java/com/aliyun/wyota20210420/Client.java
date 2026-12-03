@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "wyota";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("wyota", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -253,7 +256,137 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes managed terminal devices by UUID.</p>
+     * <p>Closes a feedback record by issue ID and specifies the reason for closing.</p>
+     * 
+     * @param request CloseFeedbackIssueRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CloseFeedbackIssueResponse
+     */
+    public CloseFeedbackIssueResponse closeFeedbackIssueWithOptions(CloseFeedbackIssueRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.closeReason)) {
+            body.put("CloseReason", request.closeReason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.issueId)) {
+            body.put("IssueId", request.issueId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CloseFeedbackIssue"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CloseFeedbackIssueResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Closes a feedback record by issue ID and specifies the reason for closing.</p>
+     * 
+     * @param request CloseFeedbackIssueRequest
+     * @return CloseFeedbackIssueResponse
+     */
+    public CloseFeedbackIssueResponse closeFeedbackIssue(CloseFeedbackIssueRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.closeFeedbackIssueWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Usage notes</h2>
+     * <ul>
+     * <li>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</li>
+     * <li>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</li>
+     * <li>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</li>
+     * <li>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</li>
+     * <li>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</li>
+     * <li>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</li>
+     * <li>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</li>
+     * <li>This operation does not have a ClientToken parameter for business idempotence. Resending a creation request may generate a new management code. If you encounter uncertain results such as timeouts, check whether the code has been created before retrying unconditionally.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.</p>
+     * 
+     * @param request CreateUserInvitationCodeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateUserInvitationCodeResponse
+     */
+    public CreateUserInvitationCodeResponse createUserInvitationCodeWithOptions(CreateUserInvitationCodeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            body.put("EndUserId", request.endUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserIds)) {
+            body.put("EndUserIds", request.endUserIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.terminalGroupId)) {
+            body.put("TerminalGroupId", request.terminalGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.validityMinutes)) {
+            body.put("ValidityMinutes", request.validityMinutes);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateUserInvitationCode"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateUserInvitationCodeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Usage notes</h2>
+     * <ul>
+     * <li>Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.</li>
+     * <li>You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.</li>
+     * <li>Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.</li>
+     * <li>Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.</li>
+     * <li>A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.</li>
+     * <li>The returned Data is always an array, even if only one code is created, in which case it is a single-element array. Creating a code does not mean that the terminal has completed management. A UUID and binding time are generated only after the device uses the code to complete management.</li>
+     * <li>Status indicates only the usage status: ACTIVE means unused, and USED means used. To determine whether a code has expired, refer to the Expired field returned by the server. The EXPIRED status is not used.</li>
+     * <li>This operation does not have a ClientToken parameter for business idempotence. Resending a creation request may generate a new management code. If you encounter uncertain results such as timeouts, check whether the code has been created before retrying unconditionally.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.</p>
+     * 
+     * @param request CreateUserInvitationCodeRequest
+     * @return CreateUserInvitationCodeResponse
+     */
+    public CreateUserInvitationCodeResponse createUserInvitationCode(CreateUserInvitationCodeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createUserInvitationCodeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Removes endpoint devices from management based on their UUIDs.</p>
      * 
      * @param request DeleteClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -300,7 +433,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes managed terminal devices by UUID.</p>
+     * <p>Removes endpoint devices from management based on their UUIDs.</p>
      * 
      * @param request DeleteClientsRequest
      * @return DeleteClientsResponse
@@ -312,7 +445,147 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about all managed clients.</p>
+     * <p>Deletes a custom resource.</p>
+     * 
+     * @param request DeleteCustomResourceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteCustomResourceResponse
+     */
+    public DeleteCustomResourceResponse deleteCustomResourceWithOptions(DeleteCustomResourceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.customResourceId)) {
+            body.put("CustomResourceId", request.customResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mainBizType)) {
+            body.put("MainBizType", request.mainBizType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteCustomResource"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteCustomResourceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a custom resource.</p>
+     * 
+     * @param request DeleteCustomResourceRequest
+     * @return DeleteCustomResourceResponse
+     */
+    public DeleteCustomResourceResponse deleteCustomResource(DeleteCustomResourceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteCustomResourceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified terminal group by terminal group ID.</p>
+     * 
+     * @param request DeleteTerminalGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteTerminalGroupResponse
+     */
+    public DeleteTerminalGroupResponse deleteTerminalGroupWithOptions(DeleteTerminalGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.mainBizType)) {
+            body.put("MainBizType", request.mainBizType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.terminalGroupId)) {
+            body.put("TerminalGroupId", request.terminalGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteTerminalGroup"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteTerminalGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified terminal group by terminal group ID.</p>
+     * 
+     * @param request DeleteTerminalGroupRequest
+     * @return DeleteTerminalGroupResponse
+     */
+    public DeleteTerminalGroupResponse deleteTerminalGroup(DeleteTerminalGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteTerminalGroupWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an endpoint policy.</p>
+     * 
+     * @param request DeleteTerminalPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteTerminalPolicyResponse
+     */
+    public DeleteTerminalPolicyResponse deleteTerminalPolicyWithOptions(DeleteTerminalPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.terminalPolicyId)) {
+            body.put("TerminalPolicyId", request.terminalPolicyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteTerminalPolicy"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteTerminalPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an endpoint policy.</p>
+     * 
+     * @param request DeleteTerminalPolicyRequest
+     * @return DeleteTerminalPolicyResponse
+     */
+    public DeleteTerminalPolicyResponse deleteTerminalPolicy(DeleteTerminalPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteTerminalPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the information of all managed clients.</p>
      * 
      * @param request DescribeClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -407,7 +680,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about all managed clients.</p>
+     * <p>Queries the information of all managed clients.</p>
      * 
      * @param request DescribeClientsRequest
      * @return DescribeClientsResponse
@@ -463,9 +736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves or creates an invitation code for desktop device enrollment.
-     * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-     * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</p>
+     * <p>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</p>
      * 
      * @param request GetOrCreateInvitationCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -509,9 +780,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves or creates an invitation code for desktop device enrollment.
-     * Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-     * Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.</p>
+     * <p>Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.</p>
      * 
      * @param request GetOrCreateInvitationCodeRequest
      * @return GetOrCreateInvitationCodeResponse
@@ -659,7 +928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version distribution of terminals.</p>
+     * <p>Queries the distribution of endpoint versions.</p>
      * 
      * @param request ListVersionDistributionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -707,7 +976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version distribution of terminals.</p>
+     * <p>Queries the distribution of endpoint versions.</p>
      * 
      * @param request ListVersionDistributionRequest
      * @return ListVersionDistributionResponse
@@ -790,6 +1059,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Sets the location remark.</p>
+     * 
+     * @param request SetLocationInfoRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SetLocationInfoResponse
+     */
+    public SetLocationInfoResponse setLocationInfoWithOptions(SetLocationInfoRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.locationInfo)) {
+            body.put("LocationInfo", request.locationInfo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serialNumber)) {
+            body.put("SerialNumber", request.serialNumber);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SetLocationInfo"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SetLocationInfoResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sets the location remark.</p>
+     * 
+     * @param request SetLocationInfoRequest
+     * @return SetLocationInfoResponse
+     */
+    public SetLocationInfoResponse setLocationInfo(SetLocationInfoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.setLocationInfoWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>解绑免账号登录用户</p>
      * 
      * @param request UnbindAccountLessLoginUserRequest
@@ -834,6 +1151,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UnbindAccountLessLoginUserResponse unbindAccountLessLoginUser(UnbindAccountLessLoginUserRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.unbindAccountLessLoginUserWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Dissociates the specified custom access domain name.</p>
+     * 
+     * @param request UnbindCustomDomainRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UnbindCustomDomainResponse
+     */
+    public UnbindCustomDomainResponse unbindCustomDomainWithOptions(UnbindCustomDomainRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.customDomain)) {
+            body.put("CustomDomain", request.customDomain);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mainBizType)) {
+            body.put("MainBizType", request.mainBizType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UnbindCustomDomain"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UnbindCustomDomainResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Dissociates the specified custom access domain name.</p>
+     * 
+     * @param request UnbindCustomDomainRequest
+     * @return UnbindCustomDomainResponse
+     */
+    public UnbindCustomDomainResponse unbindCustomDomain(UnbindCustomDomainRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.unbindCustomDomainWithOptions(request, runtime);
     }
 
     /**

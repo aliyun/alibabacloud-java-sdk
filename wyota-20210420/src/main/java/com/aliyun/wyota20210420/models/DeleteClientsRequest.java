@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteClientsRequest extends TeaModel {
     /**
-     * <p>The Alibaba Cloud account ID.</p>
+     * <p>aliuid</p>
      * 
      * <strong>example:</strong>
      * <hr>
@@ -24,7 +24,7 @@ public class DeleteClientsRequest extends TeaModel {
     public Boolean inManage;
 
     /**
-     * <p>The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,).</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Uuids")

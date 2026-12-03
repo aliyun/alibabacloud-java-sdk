@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOrCreateInvitationCodeRequest extends TeaModel {
     /**
-     * <p>The validity period in days, calculated from the current time. Set to -1 for permanent validity.</p>
+     * <p>The validity period in days from the current time. A value of -1 indicates that the code is permanently valid.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class GetOrCreateInvitationCodeRequest extends TeaModel {
     public Integer expireDays;
 
     /**
-     * <p>The validity period in minutes, calculated from the current time. Set to -1 for permanent validity.</p>
+     * <p>The validity period in minutes from the current time. A value of -1 indicates that the code is permanently valid.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,14 +32,10 @@ public class GetOrCreateInvitationCodeRequest extends TeaModel {
     public String terminalGroupId;
 
     /**
-     * <p>The validity period type. Valid values:</p>
-     * <ul>
-     * <li>1: The response returns the expiration in days. This is the default value if Type is not specified.</li>
-     * <li>2: The response returns the expiration in minutes.</li>
-     * </ul>
+     * <p>The validity period type. If this parameter is not specified or is set to 1, the expiration time is calculated in days. If this parameter is set to 2, the expiration time is calculated in minutes.</p>
      * 
      * <strong>example:</strong>
-     * <p>cron</p>
+     * <p>1</p>
      */
     @NameInMap("Type")
     public Integer type;
