@@ -32,7 +32,7 @@ public class CreateUsersRequest extends TeaModel {
     public Boolean isLocalAdmin;
 
     /**
-     * <p>The initial password. If you do not specify this parameter, a password reset email is sent to the user\&quot;s email address.</p>
+     * <p>The initial password. If you do not specify this parameter, a password reset email is sent to the user&quot;s email address.</p>
      * 
      * <strong>example:</strong>
      * <p>Test123****</p>

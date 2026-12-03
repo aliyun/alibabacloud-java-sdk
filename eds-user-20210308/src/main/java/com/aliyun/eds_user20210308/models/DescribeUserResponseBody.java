@@ -185,6 +185,9 @@ public class DescribeUserResponseBody extends TeaModel {
 
         /**
          * <p>The extended information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("Extras")
         public java.util.Map<String, String> extras;
@@ -199,7 +202,7 @@ public class DescribeUserResponseBody extends TeaModel {
         public Long gmtCreate;
 
         /**
-         * <p>The display nickname of the convenience user.</p>
+         * <p>The display nickname of the convenience account.</p>
          * 
          * <strong>example:</strong>
          * <p>Li**</p>
@@ -220,7 +223,7 @@ public class DescribeUserResponseBody extends TeaModel {
         public java.util.List<String> orgPaths;
 
         /**
-         * <p>The mobile phone number.</p>
+         * <p>The phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>1888888****</p>

@@ -14,7 +14,7 @@ public class DescribeResourceGroupsRequest extends TeaModel {
     public String agentType;
 
     /**
-     * <p>The IDs of the cloud platform resource groups.</p>
+     * <p>The cloud platform resource group IDs.</p>
      */
     @NameInMap("AliyunResourceGroupIds")
     public java.util.List<String> aliyunResourceGroupIds;
@@ -30,7 +30,7 @@ public class DescribeResourceGroupsRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is not publicly available.</p>
+     * <p>This parameter is not available for public use.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class DescribeResourceGroupsRequest extends TeaModel {
      * <blockquote>
      * <p>Fixed value: AliyunConsole.</p>
      * <ul>
-     * <li>For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.</li>
+     * <li>For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.</li>
      * </ul>
      * </blockquote>
      * 
@@ -81,7 +81,7 @@ public class DescribeResourceGroupsRequest extends TeaModel {
     public String resourceClassification;
 
     /**
-     * <p>The IDs of the resource groups.</p>
+     * <p>The list of resource group IDs.</p>
      */
     @NameInMap("ResourceGroupIds")
     public java.util.List<String> resourceGroupIds;

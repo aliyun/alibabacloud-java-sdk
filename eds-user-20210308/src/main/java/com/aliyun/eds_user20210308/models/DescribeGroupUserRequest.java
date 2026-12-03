@@ -43,7 +43,7 @@ public class DescribeGroupUserRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The number of entries to return per page for paging in a paged query.</p>
+     * <p>The number of entries to return per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -52,7 +52,7 @@ public class DescribeGroupUserRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. You can obtain the token from the response parameters of the previous call to this operation.</p>
+     * <p>The pagination token for the next query. You can obtain this token from the response parameters of the previous call to this operation.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK****</p>

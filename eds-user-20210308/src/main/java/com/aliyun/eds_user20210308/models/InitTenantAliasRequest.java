@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InitTenantAliasRequest extends TeaModel {
     /**
-     * <p>The channel.</p>
+     * <p>The business channel.</p>
      * 
      * <strong>example:</strong>
      * <p>ENTERPRISE</p>

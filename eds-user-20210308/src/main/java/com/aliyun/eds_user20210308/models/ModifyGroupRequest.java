@@ -23,7 +23,7 @@ public class ModifyGroupRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the user group.</p>
+     * <p>The user group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

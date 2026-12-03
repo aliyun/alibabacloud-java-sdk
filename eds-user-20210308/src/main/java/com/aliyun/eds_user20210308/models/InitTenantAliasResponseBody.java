@@ -86,7 +86,7 @@ public class InitTenantAliasResponseBody extends TeaModel {
         public String aliasSourceType;
 
         /**
-         * <p>The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-17 20:31:48</p>

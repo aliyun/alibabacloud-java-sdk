@@ -20,7 +20,7 @@ public class FilterUsersRequest extends TeaModel {
     public java.util.List<String> excludeEndUserIds;
 
     /**
-     * <p>The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (<em>) are supported. For example, if you set this parameter to a</em>m, all results where the username or email address starts with a and ends with m are returned.</p>
+     * <p>The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>a*m</p>
@@ -29,13 +29,16 @@ public class FilterUsersRequest extends TeaModel {
     public String filter;
 
     /**
-     * <p>The fuzzy match condition mapping for user information. This parameter supports fields such as the username, remarks, phone number, email address, nickname, and employee ID.</p>
+     * <p>The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;nameFilter&quot;:&quot;alice&quot;}</p>
      */
     @NameInMap("FilterMap")
     public java.util.Map<String, String> filterMap;
 
     /**
-     * <p>Specifies whether to return the number of cloud computers assigned to the user.</p>
+     * <p>Specifies whether to return the number of cloud desktops assigned to the user.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,7 +47,7 @@ public class FilterUsersRequest extends TeaModel {
     public Boolean includeDesktopCount;
 
     /**
-     * <p>Specifies whether to return the number of cloud computer pools assigned to the user.</p>
+     * <p>Specifies whether to return the number of cloud desktop pools assigned to the user.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -77,7 +80,7 @@ public class FilterUsersRequest extends TeaModel {
     public Boolean isQueryAllSubOrgs;
 
     /**
-     * <p>The number of entries per page in a paged query. If the value exceeds 100, it is automatically reset to 100.</p>
+     * <p>The number of entries to return per page. If the value is greater than 100, it is automatically reset to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -86,7 +89,7 @@ public class FilterUsersRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The token for the next query. You do not need to specify this parameter when you call this operation for the first time. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to obtain the remaining results.</p>
+     * <p>The token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent queries to retrieve the remaining results.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -119,7 +122,7 @@ public class FilterUsersRequest extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>The list of user attributes for fuzzy queries.</p>
+     * <p>The list of user attributes to use for fuzzy search.</p>
      */
     @NameInMap("PropertyFilterParam")
     public java.util.List<FilterUsersRequestPropertyFilterParam> propertyFilterParam;
@@ -131,13 +134,16 @@ public class FilterUsersRequest extends TeaModel {
     public java.util.List<FilterUsersRequestPropertyKeyValueFilterParam> propertyKeyValueFilterParam;
 
     /**
-     * <p>The switch mapping for additional response information. This parameter controls whether to include desktop policy information.</p>
+     * <p>The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;resourcePolicy&quot;:&quot;true&quot;}</p>
      */
     @NameInMap("ShowExtras")
     public java.util.Map<String, String> showExtras;
 
     /**
-     * <p>The user status used to filter results.</p>
+     * <p>The status used to filter users.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -304,7 +310,7 @@ public class FilterUsersRequest extends TeaModel {
 
     public static class FilterUsersRequestOrderParam extends TeaModel {
         /**
-         * <p>The field by which to sort.</p>
+         * <p>The field by which to sort the results.</p>
          * 
          * <strong>example:</strong>
          * <p>id</p>
@@ -313,7 +319,7 @@ public class FilterUsersRequest extends TeaModel {
         public String orderField;
 
         /**
-         * <p>The sort order, which can be ascending or descending.</p>
+         * <p>The sort order.</p>
          * 
          * <strong>example:</strong>
          * <p>DESC</p>

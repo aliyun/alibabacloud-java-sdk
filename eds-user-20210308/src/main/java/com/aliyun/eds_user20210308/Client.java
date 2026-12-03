@@ -30,6 +30,95 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Associates the specified user groups with the specified logon policy.</p>
+     * 
+     * @param request AttachUserLoginPolicyUserGroupsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AttachUserLoginPolicyUserGroupsResponse
+     */
+    public AttachUserLoginPolicyUserGroupsResponse attachUserLoginPolicyUserGroupsWithOptions(AttachUserLoginPolicyUserGroupsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.policyId)) {
+            query.put("PolicyId", request.policyId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userGroupIds)) {
+            query.put("UserGroupIds", request.userGroupIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AttachUserLoginPolicyUserGroups"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AttachUserLoginPolicyUserGroupsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Associates the specified user groups with the specified logon policy.</p>
+     * 
+     * @param request AttachUserLoginPolicyUserGroupsRequest
+     * @return AttachUserLoginPolicyUserGroupsResponse
+     */
+    public AttachUserLoginPolicyUserGroupsResponse attachUserLoginPolicyUserGroups(AttachUserLoginPolicyUserGroupsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.attachUserLoginPolicyUserGroupsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Grants SASE service authorization.</p>
+     * 
+     * @param request AuthorizeSaseRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AuthorizeSaseResponse
+     */
+    public AuthorizeSaseResponse authorizeSaseWithOptions(AuthorizeSaseRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AuthorizeSase"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AuthorizeSaseResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Grants SASE service authorization.</p>
+     * 
+     * @param request AuthorizeSaseRequest
+     * @return AuthorizeSaseResponse
+     */
+    public AuthorizeSaseResponse authorizeSase(AuthorizeSaseRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.authorizeSaseWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>A convenience account with local administrator permissions can install software or modify specific system settings on the cloud desktop.</p>
      * 
@@ -137,6 +226,43 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ChangeUserPasswordResponse changeUserPassword(ChangeUserPasswordRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.changeUserPasswordWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries whether the current caller has SASE service authorization.</p>
+     * 
+     * @param request CheckSasePermissionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CheckSasePermissionResponse
+     */
+    public CheckSasePermissionResponse checkSasePermissionWithOptions(CheckSasePermissionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CheckSasePermission"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CheckSasePermissionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries whether the current caller has SASE service authorization.</p>
+     * 
+     * @param request CheckSasePermissionRequest
+     * @return CheckSasePermissionResponse
+     */
+    public CheckSasePermissionResponse checkSasePermission(CheckSasePermissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.checkSasePermissionWithOptions(request, runtime);
     }
 
     /**
@@ -625,6 +751,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>初始化TenantAlias</p>
+     * 
+     * @param request DeleteSamlIdpMetadataRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSamlIdpMetadataResponse
+     */
+    public DeleteSamlIdpMetadataResponse deleteSamlIdpMetadataWithOptions(DeleteSamlIdpMetadataRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            body.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idpId)) {
+            body.put("IdpId", request.idpId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSamlIdpMetadata"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSamlIdpMetadataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>初始化TenantAlias</p>
+     * 
+     * @param request DeleteSamlIdpMetadataRequest
+     * @return DeleteSamlIdpMetadataResponse
+     */
+    public DeleteSamlIdpMetadataResponse deleteSamlIdpMetadata(DeleteSamlIdpMetadataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteSamlIdpMetadataWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Dissociates a user from a user property.</p>
      * 
      * @param request DeleteUserPropertyValueRequest
@@ -677,6 +851,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteUserPropertyValueResponse deleteUserPropertyValue(DeleteUserPropertyValueRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteUserPropertyValueWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of bound RAM user IDs.</p>
+     * 
+     * @param request DescribeBoundRamUsersRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeBoundRamUsersResponse
+     */
+    public DescribeBoundRamUsersResponse describeBoundRamUsersWithOptions(DescribeBoundRamUsersRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeBoundRamUsers"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeBoundRamUsersResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of bound RAM user IDs.</p>
+     * 
+     * @param request DescribeBoundRamUsersRequest
+     * @return DescribeBoundRamUsersResponse
+     */
+    public DescribeBoundRamUsersResponse describeBoundRamUsers(DescribeBoundRamUsersRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeBoundRamUsersWithOptions(request, runtime);
     }
 
     /**
@@ -1117,6 +1335,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries applications.</p>
+     * 
+     * @param request DescribeThirdAppsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeThirdAppsResponse
+     */
+    public DescribeThirdAppsResponse describeThirdAppsWithOptions(DescribeThirdAppsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appKeys)) {
+            query.put("AppKeys", request.appKeys);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeThirdApps"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeThirdAppsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries applications.</p>
+     * 
+     * @param request DescribeThirdAppsRequest
+     * @return DescribeThirdAppsResponse
+     */
+    public DescribeThirdAppsResponse describeThirdApps(DescribeThirdAppsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeThirdAppsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the basic information of a user.</p>
      * 
      * @param request DescribeUserRequest
@@ -1349,7 +1627,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries convenience account information by filtering based on user property.</p>
+     * <p>Dissociates the specified user groups from the logon policy.</p>
+     * 
+     * @param request DetachUserLoginPolicyUserGroupsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DetachUserLoginPolicyUserGroupsResponse
+     */
+    public DetachUserLoginPolicyUserGroupsResponse detachUserLoginPolicyUserGroupsWithOptions(DetachUserLoginPolicyUserGroupsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userGroupIds)) {
+            query.put("UserGroupIds", request.userGroupIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DetachUserLoginPolicyUserGroups"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DetachUserLoginPolicyUserGroupsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Dissociates the specified user groups from the logon policy.</p>
+     * 
+     * @param request DetachUserLoginPolicyUserGroupsRequest
+     * @return DetachUserLoginPolicyUserGroupsResponse
+     */
+    public DetachUserLoginPolicyUserGroupsResponse detachUserLoginPolicyUserGroups(DetachUserLoginPolicyUserGroupsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.detachUserLoginPolicyUserGroupsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries convenience account information filtered by user property.</p>
      * 
      * @param tmpReq FilterUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1463,7 +1789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries convenience account information by filtering based on user property.</p>
+     * <p>Queries convenience account information filtered by user property.</p>
      * 
      * @param request FilterUsersRequest
      * @return FilterUsersResponse
@@ -1477,7 +1803,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the <code>Status</code> value in the returned data is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the returned <code>Status</code> value is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1525,7 +1851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the <code>Status</code> value in the returned data is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/283609.html">DescribeUsers</a> to query convenience account information. If the returned <code>Status</code> value is 0, the convenience account is not locked. If the <code>Status</code> value is 9, the convenience account is locked.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1541,7 +1867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information about the currently logged-on administrator based on the authorization code.</p>
+     * <p>Retrieves the information of the currently logged-on administrator based on the authorization code.</p>
      * 
      * @param request GetManagerInfoByAuthCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1573,7 +1899,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information about the currently logged-on administrator based on the authorization code.</p>
+     * <p>Retrieves the information of the currently logged-on administrator based on the authorization code.</p>
      * 
      * @param request GetManagerInfoByAuthCodeRequest
      * @return GetManagerInfoByAuthCodeResponse
@@ -1581,6 +1907,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetManagerInfoByAuthCodeResponse getManagerInfoByAuthCode(GetManagerInfoByAuthCodeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getManagerInfoByAuthCodeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the password configuration of a tenant.</p>
+     * 
+     * @param request GetTenantPasswordStrategyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetTenantPasswordStrategyResponse
+     */
+    public GetTenantPasswordStrategyResponse getTenantPasswordStrategyWithOptions(GetTenantPasswordStrategyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetTenantPasswordStrategy"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetTenantPasswordStrategyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the password configuration of a tenant.</p>
+     * 
+     * @param request GetTenantPasswordStrategyRequest
+     * @return GetTenantPasswordStrategyResponse
+     */
+    public GetTenantPasswordStrategyResponse getTenantPasswordStrategy(GetTenantPasswordStrategyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getTenantPasswordStrategyWithOptions(request, runtime);
     }
 
     /**
@@ -1911,7 +2281,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a user group.</p>
+     * <p>Updates the name and description of a user group.</p>
      * 
      * @param request ModifyGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1955,7 +2325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a user group.</p>
+     * <p>Updates the name and description of a user group.</p>
      * 
      * @param request ModifyGroupRequest
      * @return ModifyGroupResponse
@@ -1963,6 +2333,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyGroupResponse modifyGroup(ModifyGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyGroupWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the status of an identity source.</p>
+     * 
+     * @param request ModifyIdpStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyIdpStatusResponse
+     */
+    public ModifyIdpStatusResponse modifyIdpStatusWithOptions(ModifyIdpStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idpId)) {
+            query.put("IdpId", request.idpId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyIdpStatus"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyIdpStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the status of an identity source.</p>
+     * 
+     * @param request ModifyIdpStatusRequest
+     * @return ModifyIdpStatusResponse
+     */
+    public ModifyIdpStatusResponse modifyIdpStatus(ModifyIdpStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyIdpStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the logon method associated with a specified identity source.</p>
+     * 
+     * @param request ModifyLoginMethodStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyLoginMethodStatusResponse
+     */
+    public ModifyLoginMethodStatusResponse modifyLoginMethodStatusWithOptions(ModifyLoginMethodStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enable)) {
+            query.put("Enable", request.enable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idpId)) {
+            query.put("IdpId", request.idpId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyLoginMethodStatus"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyLoginMethodStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the logon method associated with a specified identity source.</p>
+     * 
+     * @param request ModifyLoginMethodStatusRequest
+     * @return ModifyLoginMethodStatusResponse
+     */
+    public ModifyLoginMethodStatusResponse modifyLoginMethodStatus(ModifyLoginMethodStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyLoginMethodStatusWithOptions(request, runtime);
     }
 
     /**
@@ -2071,6 +2545,118 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyUserResponse modifyUser(ModifyUserRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyUserWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the basic information of a user.</p>
+     * 
+     * @param request ModifyUserBasicInfoRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyUserBasicInfoResponse
+     */
+    public ModifyUserBasicInfoResponse modifyUserBasicInfoWithOptions(ModifyUserBasicInfoRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.email)) {
+            query.put("Email", request.email);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            query.put("EndUserId", request.endUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.phone)) {
+            query.put("Phone", request.phone);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.realNickName)) {
+            query.put("RealNickName", request.realNickName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
+            query.put("Remark", request.remark);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyUserBasicInfo"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyUserBasicInfoResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the basic information of a user.</p>
+     * 
+     * @param request ModifyUserBasicInfoRequest
+     * @return ModifyUserBasicInfoResponse
+     */
+    public ModifyUserBasicInfoResponse modifyUserBasicInfo(ModifyUserBasicInfoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyUserBasicInfoWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.</p>
+     * 
+     * @param request ModifyUserLoginPolicyOrderRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyUserLoginPolicyOrderResponse
+     */
+    public ModifyUserLoginPolicyOrderResponse modifyUserLoginPolicyOrderWithOptions(ModifyUserLoginPolicyOrderRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.policyIds)) {
+            query.put("PolicyIds", request.policyIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyUserLoginPolicyOrder"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyUserLoginPolicyOrderResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.</p>
+     * 
+     * @param request ModifyUserLoginPolicyOrderRequest
+     * @return ModifyUserLoginPolicyOrderResponse
+     */
+    public ModifyUserLoginPolicyOrderResponse modifyUserLoginPolicyOrder(ModifyUserLoginPolicyOrderRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyUserLoginPolicyOrderWithOptions(request, runtime);
     }
 
     /**
@@ -2433,6 +3019,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Removes an organization and its child organizations.</p>
+     * 
+     * @param request RemoveOrgChildrenRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveOrgChildrenResponse
+     */
+    public RemoveOrgChildrenResponse removeOrgChildrenWithOptions(RemoveOrgChildrenRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            body.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orgId)) {
+            body.put("OrgId", request.orgId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveOrgChildren"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveOrgChildrenResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Removes an organization and its child organizations.</p>
+     * 
+     * @param request RemoveOrgChildrenRequest
+     * @return RemoveOrgChildrenResponse
+     */
+    public RemoveOrgChildrenResponse removeOrgChildren(RemoveOrgChildrenRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeOrgChildrenWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Deletes a set of user properties.</p>
      * 
      * @param request RemovePropertyRequest
@@ -2479,6 +3113,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RemovePropertyResponse removeProperty(RemovePropertyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.removePropertyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an application.</p>
+     * 
+     * @param request RemoveThirdAppsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveThirdAppsResponse
+     */
+    public RemoveThirdAppsResponse removeThirdAppsWithOptions(RemoveThirdAppsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appKeys)) {
+            query.put("AppKeys", request.appKeys);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveThirdApps"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveThirdAppsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an application.</p>
+     * 
+     * @param request RemoveThirdAppsRequest
+     * @return RemoveThirdAppsResponse
+     */
+    public RemoveThirdAppsResponse removeThirdApps(RemoveThirdAppsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeThirdAppsWithOptions(request, runtime);
     }
 
     /**
@@ -2585,6 +3267,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes an administrator.</p>
+     * 
+     * @param request RemoveWaIdsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveWaIdsResponse
+     */
+    public RemoveWaIdsResponse removeWaIdsWithOptions(RemoveWaIdsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.platform)) {
+            query.put("Platform", request.platform);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.waIds)) {
+            query.put("WaIds", request.waIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveWaIds"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveWaIdsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an administrator.</p>
+     * 
+     * @param request RemoveWaIdsRequest
+     * @return RemoveWaIdsResponse
+     */
+    public RemoveWaIdsResponse removeWaIds(RemoveWaIdsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeWaIdsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Resets the password of a convenience user, including generating a password reset token and sending a password reset email to the email address of the convenience user.</p>
      * 
      * @param request ResetUserPasswordRequest
@@ -2633,6 +3367,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ResetUserPasswordResponse resetUserPassword(ResetUserPasswordRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.resetUserPasswordWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sets the tenant administrator status for a specified convenience account.</p>
+     * 
+     * @param request SetManagerUserRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SetManagerUserResponse
+     */
+    public SetManagerUserResponse setManagerUserWithOptions(SetManagerUserRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            query.put("EndUserId", request.endUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isTenantManager)) {
+            query.put("IsTenantManager", request.isTenantManager);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SetManagerUser"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SetManagerUserResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sets the tenant administrator status for a specified convenience account.</p>
+     * 
+     * @param request SetManagerUserRequest
+     * @return SetManagerUserResponse
+     */
+    public SetManagerUserResponse setManagerUser(SetManagerUserRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.setManagerUserWithOptions(request, runtime);
     }
 
     /**
@@ -2693,6 +3479,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SetUserPropertyValueResponse setUserPropertyValue(SetUserPropertyValueRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.setUserPropertyValueWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the workspace logon feature.</p>
+     * 
+     * @param request SwitchOfficeSiteLoginRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SwitchOfficeSiteLoginResponse
+     */
+    public SwitchOfficeSiteLoginResponse switchOfficeSiteLoginWithOptions(SwitchOfficeSiteLoginRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            query.put("Enabled", request.enabled);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SwitchOfficeSiteLogin"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SwitchOfficeSiteLoginResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the workspace logon feature.</p>
+     * 
+     * @param request SwitchOfficeSiteLoginRequest
+     * @return SwitchOfficeSiteLoginResponse
+     */
+    public SwitchOfficeSiteLoginResponse switchOfficeSiteLogin(SwitchOfficeSiteLoginRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.switchOfficeSiteLoginWithOptions(request, runtime);
     }
 
     /**
@@ -3134,5 +3968,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UserBatchQuitGroupResponse userBatchQuitGroup(UserBatchQuitGroupRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.userBatchQuitGroupWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks whether the resource ownership in a resource group is unique.</p>
+     * 
+     * @param request VerifyResourceOwnershipUniqueRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return VerifyResourceOwnershipUniqueResponse
+     */
+    public VerifyResourceOwnershipUniqueResponse verifyResourceOwnershipUniqueWithOptions(VerifyResourceOwnershipUniqueRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            query.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupIds)) {
+            query.put("ResourceGroupIds", request.resourceGroupIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "VerifyResourceOwnershipUnique"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new VerifyResourceOwnershipUniqueResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks whether the resource ownership in a resource group is unique.</p>
+     * 
+     * @param request VerifyResourceOwnershipUniqueRequest
+     * @return VerifyResourceOwnershipUniqueResponse
+     */
+    public VerifyResourceOwnershipUniqueResponse verifyResourceOwnershipUnique(VerifyResourceOwnershipUniqueRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.verifyResourceOwnershipUniqueWithOptions(request, runtime);
     }
 }

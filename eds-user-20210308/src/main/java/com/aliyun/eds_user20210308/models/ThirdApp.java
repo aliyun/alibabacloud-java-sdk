@@ -6,12 +6,18 @@ import com.aliyun.tea.*;
 public class ThirdApp extends TeaModel {
     /**
      * <p>The application ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>app-example</p>
      */
     @NameInMap("AppKey")
     public String appKey;
 
     /**
      * <p>The application name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>示例业务应用</p>
      */
     @NameInMap("Name")
     public String name;
@@ -68,30 +74,45 @@ public class ThirdApp extends TeaModel {
     public static class ThirdAppOidcSsoConfigEndpoints extends TeaModel {
         /**
          * <p>The authorization endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://eds-local.wuying.aliyuncs.com/login">https://eds-local.wuying.aliyuncs.com/login</a></p>
          */
         @NameInMap("AuthorizationEndpoint")
         public String authorizationEndpoint;
 
         /**
          * <p>The discovery endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/app-example/oidc/.well-known/openid-configuration">https://example.com/app/app-example/oidc/.well-known/openid-configuration</a></p>
          */
         @NameInMap("DiscoveryEndpoint")
         public String discoveryEndpoint;
 
         /**
          * <p>The guest authorization endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://eds-local.wuying.aliyuncs.com/authorize_native">https://eds-local.wuying.aliyuncs.com/authorize_native</a></p>
          */
         @NameInMap("GuestAuthorizationEndpoint")
         public String guestAuthorizationEndpoint;
 
         /**
          * <p>Issuer</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc">https://example.com/app/login/app-example/oidc</a></p>
          */
         @NameInMap("Issuer")
         public String issuer;
 
         /**
          * <p>The signature public key endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc/jwks">https://example.com/app/login/app-example/oidc/jwks</a></p>
          */
         @NameInMap("JwksEndpoint")
         public String jwksEndpoint;
@@ -110,12 +131,18 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The token endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc/token">https://example.com/app/login/app-example/oidc/token</a></p>
          */
         @NameInMap("TokenEndpoint")
         public String tokenEndpoint;
 
         /**
          * <p>The user information endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc/userinfo">https://example.com/app/login/app-example/oidc/userinfo</a></p>
          */
         @NameInMap("UserinfoEndpoint")
         public String userinfoEndpoint;
@@ -202,12 +229,18 @@ public class ThirdApp extends TeaModel {
     public static class ThirdAppOidcSsoConfig extends TeaModel {
         /**
          * <p>1</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1200</p>
          */
         @NameInMap("AccessTokenEffectiveTime")
         public Integer accessTokenEffectiveTime;
 
         /**
          * <p>1</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
          */
         @NameInMap("CodeEffectiveTime")
         public Integer codeEffectiveTime;
@@ -238,12 +271,18 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The signature type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RSA-SHA256</p>
          */
         @NameInMap("IdTokenAlgorithmType")
         public String idTokenAlgorithmType;
 
         /**
          * <p>1</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
          */
         @NameInMap("IdTokenEffectiveTime")
         public Integer idTokenEffectiveTime;
@@ -256,6 +295,9 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>1</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86400</p>
          */
         @NameInMap("RefreshTokenEffective")
         public Integer refreshTokenEffective;
@@ -356,6 +398,9 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The ciphertext.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A1b2C3d4E5f6G7****j0K1l2M3n4O5p6</p>
          */
         @NameInMap("Secret")
         public String secret;

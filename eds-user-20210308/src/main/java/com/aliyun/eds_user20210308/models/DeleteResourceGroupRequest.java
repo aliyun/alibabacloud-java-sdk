@@ -26,7 +26,7 @@ public class DeleteResourceGroupRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The list of IDs of the resource groups to delete.</p>
+     * <p>The IDs of the resource groups to delete.</p>
      * <blockquote>
      * <p>If the <code>ResourceGroupIds</code> parameter is not empty, both parameters take effect.</p>
      * </blockquote>

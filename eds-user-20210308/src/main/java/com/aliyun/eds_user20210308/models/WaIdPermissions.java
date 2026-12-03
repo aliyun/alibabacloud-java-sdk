@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class WaIdPermissions extends TeaModel {
     /**
      * <p>code</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DESKTOP_LIST</p>
      */
     @NameInMap("Code")
     public String code;
@@ -18,6 +21,9 @@ public class WaIdPermissions extends TeaModel {
 
     /**
      * <p>name</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Cloud computer list</p>
      */
     @NameInMap("Name")
     public String name;
@@ -30,6 +36,9 @@ public class WaIdPermissions extends TeaModel {
 
     /**
      * <p>type</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ConsoleAction</p>
      */
     @NameInMap("Type")
     public String type;

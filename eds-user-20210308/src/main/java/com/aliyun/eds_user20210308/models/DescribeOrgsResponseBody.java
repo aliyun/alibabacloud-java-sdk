@@ -60,12 +60,18 @@ public class DescribeOrgsResponseBody extends TeaModel {
     public static class DescribeOrgsResponseBodyOrgsResourcePolicyList extends TeaModel {
         /**
          * <p>The resource policy ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>policy-example</p>
          */
         @NameInMap("PolicyId")
         public String policyId;
 
         /**
          * <p>The Policy Name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>示例资源策略</p>
          */
         @NameInMap("PolicyName")
         public String policyName;

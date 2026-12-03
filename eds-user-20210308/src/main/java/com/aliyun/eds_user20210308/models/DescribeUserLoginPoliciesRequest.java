@@ -23,7 +23,7 @@ public class DescribeUserLoginPoliciesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The list of policy IDs. This is a filter condition for the query.</p>
+     * <p>The list of policy IDs used as a filter condition for the query.</p>
      */
     @NameInMap("PolicyIds")
     public java.util.List<String> policyIds;

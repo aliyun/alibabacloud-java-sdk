@@ -37,7 +37,7 @@ public class CreateGroupRequest extends TeaModel {
      * <p>The name of the user group.</p>
      * 
      * <strong>example:</strong>
-     * <p>Development Group</p>
+     * <p>Development group</p>
      */
     @NameInMap("GroupName")
     public String groupName;

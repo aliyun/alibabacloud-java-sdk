@@ -63,6 +63,9 @@ public class DescribeOrgsRequest extends TeaModel {
 
     /**
      * <p>The switch mapping for additional response information. This parameter controls whether to return organization paths and resource policy information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;OrgPath&quot;:true}</p>
      */
     @NameInMap("ShowExtras")
     public java.util.Map<String, ?> showExtras;

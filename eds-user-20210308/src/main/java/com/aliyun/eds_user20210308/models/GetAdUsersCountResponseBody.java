@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAdUsersCountResponseBody extends TeaModel {
     /**
-     * <p>The number of Active Directory (AD) users.</p>
+     * <p>The number of Active Directory users.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

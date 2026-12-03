@@ -13,7 +13,7 @@ public class DescribeGroupUserResponseBody extends TeaModel {
     public java.util.List<DescribeGroupUserResponseBodyGroups> groups;
 
     /**
-     * <p>The token for the next query. If NextToken is empty, all results have been returned.</p>
+     * <p>The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK****</p>
@@ -87,7 +87,7 @@ public class DescribeGroupUserResponseBody extends TeaModel {
          * <p>The name of the user group.</p>
          * 
          * <strong>example:</strong>
-         * <p>Development team</p>
+         * <p>Development group</p>
          */
         @NameInMap("GroupName")
         public String groupName;
@@ -174,7 +174,7 @@ public class DescribeGroupUserResponseBody extends TeaModel {
         public String endUserId;
 
         /**
-         * <p>The time when the user was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-08-26T02:59:22.000+00:00</p>
@@ -212,7 +212,7 @@ public class DescribeGroupUserResponseBody extends TeaModel {
         public String nickName;
 
         /**
-         * <p>The mobile phone number.</p>
+         * <p>The phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>138****1111</p>

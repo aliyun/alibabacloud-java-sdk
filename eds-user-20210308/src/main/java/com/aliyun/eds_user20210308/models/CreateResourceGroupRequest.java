@@ -58,7 +58,7 @@ public class CreateResourceGroupRequest extends TeaModel {
     public String resourceClassification;
 
     /**
-     * <p>The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as-is.</p>
+     * <p>The description of the resource group. This parameter is optional. The description can be up to 500 characters in length and is saved as the original value.</p>
      * 
      * <strong>example:</strong>
      * <p>Department A resource group</p>

@@ -20,7 +20,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
     public java.util.List<DescribeGroupsResponseBodyGroups> groups;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -60,12 +60,18 @@ public class DescribeGroupsResponseBody extends TeaModel {
     public static class DescribeGroupsResponseBodyGroupsAttachedLoginPolicy extends TeaModel {
         /**
          * <p>The Policy Name of the logon policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>示例登录策略</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
          * <p>The ID of the logon policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>up-example123456****</p>
          */
         @NameInMap("PolicyId")
         public String policyId;
@@ -102,12 +108,15 @@ public class DescribeGroupsResponseBody extends TeaModel {
 
         /**
          * <p>The list of allocated resources.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("AuthedResources")
         public java.util.Map<String, String> authedResources;
 
         /**
-         * <p>The creation time in the ISO 8601 standard in the UTC+08:00 time zone.</p>
+         * <p>The creation time in the ISO 8601 format in the UTC+08:00 time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-07T13:40:40+08:00</p>
@@ -125,7 +134,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether approval is required for downloads.</p>
+         * <p>Specifies whether approval is required for downloads.</p>
          */
         @NameInMap("DownloadNeedApproval")
         public Boolean downloadNeedApproval;
@@ -158,7 +167,7 @@ public class DescribeGroupsResponseBody extends TeaModel {
         public Boolean transferFileNeedApproval;
 
         /**
-         * <p>Indicates whether approval is required for uploads.</p>
+         * <p>Specifies whether approval is required for uploads.</p>
          */
         @NameInMap("UploadNeedApproval")
         public Boolean uploadNeedApproval;
