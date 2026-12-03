@@ -14,7 +14,7 @@ public class VerifyWithFusionAuthTokenRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The unified verification token that is returned by the client SDKs.</p>
+     * <p>The unified authentication token returned by the client SDK.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

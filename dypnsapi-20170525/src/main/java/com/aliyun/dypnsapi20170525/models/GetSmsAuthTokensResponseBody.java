@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetSmsAuthTokensResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>If OK is returned, the request is successful.</li>
-     * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+     * <li><p>A value of OK indicates that the request is successful.</p>
+     * </li>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API response codes</a>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,16 +20,16 @@ public class GetSmsAuthTokensResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response parameters.</p>
+     * <p>The struct.</p>
      */
     @NameInMap("Data")
     public GetSmsAuthTokensResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Success</p>
+     * <p>Request succeeded</p>
      */
     @NameInMap("Message")
     public String message;
@@ -89,7 +91,7 @@ public class GetSmsAuthTokensResponseBody extends TeaModel {
         public String bizToken;
 
         /**
-         * <p>The time when the token expired. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The expiration time. The value is a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1631526326000</p>
@@ -98,7 +100,7 @@ public class GetSmsAuthTokensResponseBody extends TeaModel {
         public Long expireTime;
 
         /**
-         * <p>The AccessKey ID.</p>
+         * <p>The access key ID.</p>
          * 
          * <strong>example:</strong>
          * <p>STS.NSqC****</p>
@@ -107,7 +109,7 @@ public class GetSmsAuthTokensResponseBody extends TeaModel {
         public String stsAccessKeyId;
 
         /**
-         * <p>The AccessKey secret.</p>
+         * <p>The access key secret.</p>
          * 
          * <strong>example:</strong>
          * <p>VboZ4xbZ****</p>

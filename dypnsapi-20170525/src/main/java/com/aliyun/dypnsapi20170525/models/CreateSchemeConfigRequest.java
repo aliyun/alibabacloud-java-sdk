@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSchemeConfigRequest extends TeaModel {
     /**
-     * <p>The package name. This parameter is required when Platform is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+     * <p>The package name. This parameter is required when Platform is set to Android. The package name can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>com.aliyun.android</p>
@@ -14,7 +14,7 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public String androidPackageName;
 
     /**
-     * <p>The package signature. This parameter is required when Platform is set to Android. The signature must be 32 characters in length and can contain digits and letters.</p>
+     * <p>The package signature. This parameter is required when Platform is set to Android. The signature can contain digits and letters and must be 32 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>dfsfaawklll1*<em><strong>olkweklk</strong></em></p>
@@ -23,16 +23,16 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public String androidPackageSign;
 
     /**
-     * <p>The app name, which can be up to 20 characters in length and can contain letters.</p>
+     * <p>The name of the app for the scheme. The name can contain only Chinese and English letters and must be up to 20 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>Alibaba Cloud Communications</p>
+     * <p>Alibaba Cloud Communication</p>
      */
     @NameInMap("AppName")
     public String appName;
 
     /**
-     * <p>The reserved field. HTML5 apps are not supported.</p>
+     * <p>Reserved. H5 schemes are not supported.</p>
      * 
      * <strong>example:</strong>
      * <ul>
@@ -43,7 +43,7 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public String h5Origin;
 
     /**
-     * <p>The reserved field. HTML5 apps are not supported.</p>
+     * <p>Reserved. H5 schemes are not supported.</p>
      * 
      * <strong>example:</strong>
      * <ul>
@@ -54,7 +54,7 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public String h5Url;
 
     /**
-     * <p>The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).</p>
+     * <p>The bundle ID. This parameter is required when osType is set to iOS. The bundle ID can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>com.aliyun.ios</p>
@@ -66,12 +66,7 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The app platform.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>Android</li>
-     * <li>iOS</li>
-     * </ul>
+     * <p>The platform to which the scheme applies.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,11 +82,11 @@ public class CreateSchemeConfigRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The service name, which can be up to 10 characters in length and can contain letters.</p>
+     * <p>The scheme name. The name can contain only Chinese and English letters and must be up to 10 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Aliyun</p>
+     * <p>App test scheme</p>
      */
     @NameInMap("SchemeName")
     public String schemeName;

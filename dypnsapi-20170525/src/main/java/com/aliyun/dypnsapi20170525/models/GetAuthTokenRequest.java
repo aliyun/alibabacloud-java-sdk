@@ -4,20 +4,45 @@ package com.aliyun.dypnsapi20170525.models;
 import com.aliyun.tea.*;
 
 public class GetAuthTokenRequest extends TeaModel {
+    /**
+     * <p>The business type. Valid values:</p>
+     * <ul>
+     * <li>0: Local phone number verification.</li>
+     * <li>1: One-click logon.<blockquote>
+     * <p>Due to business process optimization, the number of calls to the client authentication API operation is reduced. This parameter is <strong>required</strong>.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("BizType")
     public Integer bizType;
 
+    /**
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("CmApiCode")
     public Integer cmApiCode;
 
+    /**
+     * <strong>example:</strong>
+     * <p>8</p>
+     */
     @NameInMap("CtApiCode")
     public Integer ctApiCode;
 
+    /**
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("CuApiCode")
     public Integer cuApiCode;
 
     /**
-     * <p>The requested domain name.</p>
+     * <p>The origin URL of the request. Specify the origin URL that you entered when creating the authentication scheme in the console. The format is <strong>protocol + // + domain name</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,11 +60,23 @@ public class GetAuthTokenRequest extends TeaModel {
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
+    /**
+     * <p>The scheme code.</p>
+     * <blockquote>
+     * <p>Due to scheme upgrades, this parameter is <strong>required</strong>. Create an authentication scheme in the console and specify the scheme code. For more information, see <a href="https://help.aliyun.com/document_detail/615129.html">Manage authentication schemes</a>.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>FC10000010643****</p>
+     */
     @NameInMap("SceneCode")
     public String sceneCode;
 
     /**
-     * <p>The URL of the requested web page.</p>
+     * <p>The URL of the requested page. Specify the page URL that you entered when creating the authentication scheme in the console. The format is <strong>protocol + // + domain name + /</strong>.</p>
+     * <blockquote>
+     * <p>For testing purposes, you can temporarily specify a public IP address. Use a domain name when the service goes live.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

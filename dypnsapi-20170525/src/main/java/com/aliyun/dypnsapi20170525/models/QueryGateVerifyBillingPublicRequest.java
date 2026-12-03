@@ -5,13 +5,18 @@ import com.aliyun.tea.*;
 
 public class QueryGateVerifyBillingPublicRequest extends TeaModel {
     /**
-     * <p>The verification method. Valid values:</p>
+     * <p>The authentication method. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: phone number verification</li>
-     * <li><strong>1</strong>: one-click logon</li>
-     * <li><strong>2</strong>: all</li>
-     * <li><strong>3</strong>: facial recognition</li>
-     * <li><strong>4</strong>: SMS verification</li>
+     * <li><p><strong>0</strong>: Local phone number verification.</p>
+     * </li>
+     * <li><p><strong>1</strong>: One-click logon.</p>
+     * </li>
+     * <li><p><strong>2</strong>: All.</p>
+     * </li>
+     * <li><p><strong>3</strong>: Liveness verification.</p>
+     * </li>
+     * <li><p><strong>4</strong>: SMS verification.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -22,7 +27,7 @@ public class QueryGateVerifyBillingPublicRequest extends TeaModel {
     public Integer authenticationType;
 
     /**
-     * <p>The month in which the bill is generated. Specify this parameter in the YYYYMM format. Example: 202111.</p>
+     * <p>The billing month. The format is YYYYMM. Example: 202111.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

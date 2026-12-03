@@ -23,7 +23,7 @@ public class DescribeVerifySchemeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The service code.</p>
+     * <p>The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the <a href="~~CreateVerifyScheme~~">CreateVerifyScheme</a> API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

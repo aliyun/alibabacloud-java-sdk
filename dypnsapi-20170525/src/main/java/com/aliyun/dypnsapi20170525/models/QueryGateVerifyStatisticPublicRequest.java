@@ -5,12 +5,16 @@ import com.aliyun.tea.*;
 
 public class QueryGateVerifyStatisticPublicRequest extends TeaModel {
     /**
-     * <p>The verification method. Valid values:</p>
+     * <p>The authentication method. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: one-click logon</li>
-     * <li><strong>2</strong>: phone number verification, including the verification of the phone number used in HTML5 pages</li>
-     * <li><strong>3</strong>: SMS verification</li>
-     * <li><strong>4</strong>: facial recognition</li>
+     * <li><p><strong>1</strong>: One-click logon.</p>
+     * </li>
+     * <li><p><strong>2</strong>: Local phone number verification (including H5 local phone number verification).</p>
+     * </li>
+     * <li><p><strong>3</strong>: SMS authentication.</p>
+     * </li>
+     * <li><p><strong>4</strong>: Liveness detection.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +25,7 @@ public class QueryGateVerifyStatisticPublicRequest extends TeaModel {
     public Integer authenticationType;
 
     /**
-     * <p>The end date. Specify this parameter in the YYYYMMDD format. Example: 20220106.</p>
+     * <p>The end date. The format is YYYYMMDD, such as 20220106.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,10 +35,12 @@ public class QueryGateVerifyStatisticPublicRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The type of the operating system. Valid values:</p>
+     * <p>The operating system type. Valid values:</p>
      * <ul>
-     * <li><strong>Android</strong></li>
-     * <li><strong>iOS</strong></li>
+     * <li><p><strong>Android</strong></p>
+     * </li>
+     * <li><p><strong>iOS</strong></p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +56,7 @@ public class QueryGateVerifyStatisticPublicRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The service code.</p>
+     * <p>The solution code.</p>
      * 
      * <strong>example:</strong>
      * <p>FC100000038194004</p>
@@ -59,7 +65,7 @@ public class QueryGateVerifyStatisticPublicRequest extends TeaModel {
     public String sceneCode;
 
     /**
-     * <p>The start date. Specify this parameter in the YYYYMMDD format. Example: 20220101.</p>
+     * <p>The start date. The format is YYYYMMDD, such as 20220101.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

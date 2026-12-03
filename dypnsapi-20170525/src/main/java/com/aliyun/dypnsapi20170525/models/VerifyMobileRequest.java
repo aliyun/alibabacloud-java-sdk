@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class VerifyMobileRequest extends TeaModel {
     /**
-     * <p>The token obtained by the SDK for your app.</p>
+     * <p>The value of the AccessCode parameter obtained by the client SDK, which is the token for local mobile phone number verification.
+     * Token validity period and usage limits:</p>
+     * <ul>
+     * <li>China Telecom: 10 minutes. The token can be used only once.</li>
+     * <li>China Unicom: 30 minutes. The token can be used only once.</li>
+     * <li>China Mobile: 2 minutes. The token can be used only once.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +21,7 @@ public class VerifyMobileRequest extends TeaModel {
     public String accessCode;
 
     /**
-     * <p>The external ID.</p>
+     * <p>The external serial number.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -27,7 +33,7 @@ public class VerifyMobileRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The phone number.</p>
+     * <p>The mobile phone number to be verified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

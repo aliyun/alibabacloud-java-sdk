@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VerifySmsCodeRequest extends TeaModel {
     /**
-     * <p>The phone number, which is used to receive SMS verification codes.</p>
+     * <p>The mobile phone number. This parameter is returned when the SMS verification code is obtained.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class VerifySmsCodeRequest extends TeaModel {
     public String phoneNumber;
 
     /**
-     * <p>The SMS verification code.</p>
+     * <p>The verification code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,8 @@ public class VerifySmsCodeRequest extends TeaModel {
     public String smsCode;
 
     /**
-     * <p>The text message verification code. After you successfully call the corresponding API operation to send the SMS verification code, the end users receive the SMS verification code. SmsToken is returned by the SDK for SMS verification for you to verify the text message verification code. For an Android client, sendVerifyCode is called to send the verification code. For an iOS client, sendVerifyCodeWithTimeout is called to send the verification code. For more information, see <a href="https://help.aliyun.com/document_detail/400434.html">Overview</a>.</p>
+     * <p>The SMS token.
+     * When you successfully call the operation for sending verification codes in the SMS verification code SDK, the end user receives an SMS verification code, and the SDK returns an SmsToken for SMS verification code validation. For Android clients, call the sendVerifyCode operation to send the verification code. For iOS clients, call the sendVerifyCodeWithTimeout operation to send the verification code. For more information, see <a href="https://help.aliyun.com/document_detail/400434.html">Integration overview</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

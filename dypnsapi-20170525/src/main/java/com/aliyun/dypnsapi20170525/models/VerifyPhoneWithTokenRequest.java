@@ -8,7 +8,7 @@ public class VerifyPhoneWithTokenRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The phone number.</p>
+     * <p>The phone number to be verified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,12 @@ public class VerifyPhoneWithTokenRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The token for phone number verification that is obtained by the JavaScript SDK.</p>
+     * <p>The phone number verification token obtained from JSSDK. The validity period and usage limits of the token are as follows:</p>
+     * <ul>
+     * <li>China Telecom: 10 minutes, can be used only once.</li>
+     * <li>China Unicom: 30 minutes, can be used only once.</li>
+     * <li>China Mobile: 2 minutes, can be used only once.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

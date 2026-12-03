@@ -27,7 +27,7 @@ public class GetPhoneWithTokenResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Success</p>
+     * <p>请求成功</p>
      */
     @NameInMap("Message")
     public String message;

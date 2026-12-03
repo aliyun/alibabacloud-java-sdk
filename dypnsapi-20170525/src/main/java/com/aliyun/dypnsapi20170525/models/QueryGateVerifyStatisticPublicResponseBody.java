@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
     /**
-     * <p>The response code. Valid values:</p>
+     * <p>The status code. Valid values:</p>
      * <ul>
-     * <li>If OK is returned, the request is successful.</li>
-     * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+     * <li><p>OK: The request succeeded.</p>
+     * </li>
+     * <li><p>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/85198.html">Server API error codes</a>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,16 +20,16 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The information about the calls of Phone Number Verification Service, including the total calls, the successful calls, failed calls, unknown calls, and daily calls within the statistical date range.</p>
+     * <p>The data that includes the total call volume, successful calls, failed calls, and unknown calls within the specified date range, along with daily usage statistics.</p>
      */
     @NameInMap("Data")
     public QueryGateVerifyStatisticPublicResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>successful</p>
+     * <p>The request succeeded</p>
      */
     @NameInMap("Message")
     public String message;
@@ -80,7 +82,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
 
     public static class QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic extends TeaModel {
         /**
-         * <p>The date. This field is accurate to the day. The value of this field is in the YYYYMMDD format. Example: 20220103.</p>
+         * <p>The date, accurate to the day. The format is YYYYMMDD, such as 20220103.</p>
          * 
          * <strong>example:</strong>
          * <p>20220103</p>
@@ -89,7 +91,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public String statisticDateStr;
 
         /**
-         * <p>The failed calls on the day.</p>
+         * <p>The number of failed calls on the date.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -98,7 +100,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public Long totalFail;
 
         /**
-         * <p>The successful calls on the day.</p>
+         * <p>The number of successful calls on the date.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -107,7 +109,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public Long totalSuccess;
 
         /**
-         * <p>The unknown calls on the day.</p>
+         * <p>The number of unknown calls on the date.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -156,13 +158,13 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
 
     public static class QueryGateVerifyStatisticPublicResponseBodyData extends TeaModel {
         /**
-         * <p>The information about the daily calls.</p>
+         * <p>The daily call details.</p>
          */
         @NameInMap("DayStatistic")
         public java.util.List<QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic> dayStatistic;
 
         /**
-         * <p>The total calls.</p>
+         * <p>The total number of calls within the date range.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -171,7 +173,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public Long total;
 
         /**
-         * <p>The failed calls.</p>
+         * <p>The number of failed calls within the date range.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -180,7 +182,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public Long totalFail;
 
         /**
-         * <p>The successful calls.</p>
+         * <p>The number of successful calls within the date range.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -189,7 +191,7 @@ public class QueryGateVerifyStatisticPublicResponseBody extends TeaModel {
         public Long totalSuccess;
 
         /**
-         * <p>The unknown calls.</p>
+         * <p>The number of unknown calls within the date range.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

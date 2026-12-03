@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Dypnsapi";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dypnsapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verifies SMS verification codes.</p>
+     * <p>Verifies an SMS verification code and returns the verification result.</p>
      * 
      * @param request CheckSmsVerifyCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -49,20 +52,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("OutId", request.outId);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.ownerId)) {
-            query.put("OwnerId", request.ownerId);
-        }
-
         if (!com.aliyun.teautil.Common.isUnset(request.phoneNumber)) {
             query.put("PhoneNumber", request.phoneNumber);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerAccount)) {
-            query.put("ResourceOwnerAccount", request.resourceOwnerAccount);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
-            query.put("ResourceOwnerId", request.resourceOwnerId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.schemeName)) {
@@ -92,7 +83,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verifies SMS verification codes.</p>
+     * <p>Verifies an SMS verification code and returns the verification result.</p>
      * 
      * @param request CheckSmsVerifyCodeRequest
      * @return CheckSmsVerifyCodeResponse
@@ -104,7 +95,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a code for a converged communication authentication service.</p>
+     * <p>Creates a unified authentication scheme and retrieves the scheme code. A unified authentication scheme identifies the authentication scenario for an app. Typically, one scheme corresponds to one app package name and package signature.</p>
      * 
      * @param request CreateSchemeConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -176,7 +167,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a code for a converged communication authentication service.</p>
+     * <p>Creates a unified authentication scheme and retrieves the scheme code. A unified authentication scheme identifies the authentication scenario for an app. Typically, one scheme corresponds to one app package name and package signature.</p>
      * 
      * @param request CreateSchemeConfigRequest
      * @return CreateSchemeConfigResponse
@@ -188,11 +179,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a verification service.</p>
+     * <p>Creates an authentication scheme. An authentication scheme identifies the authentication scenario for an app. Typically, one authentication scheme corresponds to information such as the app name, package name, and package signature. The required parameters vary based on the client type.</p>
      * 
      * @param request CreateVerifySchemeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -308,11 +299,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a verification service.</p>
+     * <p>Creates an authentication scheme. An authentication scheme identifies the authentication scenario for an app. Typically, one authentication scheme corresponds to information such as the app name, package name, and package signature. The required parameters vary based on the client type.</p>
      * 
      * @param request CreateVerifySchemeRequest
      * @return CreateVerifySchemeResponse
@@ -324,11 +315,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>After the scheme is deleted, authentication can no longer be initiated based on this scheme. Proceed with caution.</li>
+     * <li>Newly added authentication schemes cannot be modified. If necessary, call this operation to delete the original scheme, create a new one, and integrate your application based on the parameters of the new scheme.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a verification service.</p>
+     * <p>Deletes an authentication scheme. If you no longer use an authentication scheme, call this operation or delete the scheme in the Phone  Number Verification Service console.</p>
      * 
      * @param request DeleteVerifySchemeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -376,11 +371,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>After the scheme is deleted, authentication can no longer be initiated based on this scheme. Proceed with caution.</li>
+     * <li>Newly added authentication schemes cannot be modified. If necessary, call this operation to delete the original scheme, create a new one, and integrate your application based on the parameters of the new scheme.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a verification service.</p>
+     * <p>Deletes an authentication scheme. If you no longer use an authentication scheme, call this operation or delete the scheme in the Phone  Number Verification Service console.</p>
      * 
      * @param request DeleteVerifySchemeRequest
      * @return DeleteVerifySchemeResponse
@@ -392,11 +391,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a verification service.</p>
+     * <p>Retrieves the authentication scheme key information required for calling other API operations.</p>
      * 
      * @param request DescribeVerifySchemeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -444,11 +443,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a verification service.</p>
+     * <p>Retrieves the authentication scheme key information required for calling other API operations.</p>
      * 
      * @param request DescribeVerifySchemeRequest
      * @return DescribeVerifySchemeResponse
@@ -460,13 +459,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">Use the phone number verification feature for HTML5 pages</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Before you begin, complete the registration of an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://www.alibabacloud.com/help/en/pnvs/getting-started/h5-page-integration">H5 local phone number verification workflow</a>.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the authorization token used for the authentication of the phone number verification for HTML5 pages. You can obtain AccessToken and JwtToken after a successful call.</p>
+     * <p>Retrieves an authorization token for H5 local phone number verification authentication. The response includes an AccessToken and a JwtToken.</p>
      * 
      * @param request GetAuthTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -538,13 +537,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">Use the phone number verification feature for HTML5 pages</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Before you begin, complete the registration of an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://www.alibabacloud.com/help/en/pnvs/getting-started/h5-page-integration">H5 local phone number verification workflow</a>.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the authorization token used for the authentication of the phone number verification for HTML5 pages. You can obtain AccessToken and JwtToken after a successful call.</p>
+     * <p>Retrieves an authorization token for H5 local phone number verification authentication. The response includes an AccessToken and a JwtToken.</p>
      * 
      * @param request GetAuthTokenRequest
      * @return GetAuthTokenResponse
@@ -556,13 +555,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account and obtain an Alibaba Cloud AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/196922.html">Process of communication authorization</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Complete the Alibaba Cloud account registration and obtain the Alibaba Cloud access key pair. For more information, see <a href="https://help.aliyun.com/document_detail/196922.html">Procedure for using Communication Authorization Service</a>.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 1,000 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the URL for the Alipay account authorization.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request GetAuthorizationUrlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -614,13 +613,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account and obtain an Alibaba Cloud AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/196922.html">Process of communication authorization</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Complete the Alibaba Cloud account registration and obtain the Alibaba Cloud access key pair. For more information, see <a href="https://help.aliyun.com/document_detail/196922.html">Procedure for using Communication Authorization Service</a>.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user is 1,000 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the URL for the Alipay account authorization.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request GetAuthorizationUrlRequest
      * @return GetAuthorizationUrlResponse
@@ -632,7 +631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the verification results by using the token that is obtained from the client SDKs.</p>
+     * <p>Obtains an authentication token after the integrated authentication client completes initialization. The developer server calls this operation to obtain the authentication token, which is then passed to the SDK for authentication.</p>
      * 
      * @param request GetFusionAuthTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -696,7 +695,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the verification results by using the token that is obtained from the client SDKs.</p>
+     * <p>Obtains an authentication token after the integrated authentication client completes initialization. The developer server calls this operation to obtain the authentication token, which is then passed to the SDK for authentication.</p>
      * 
      * @param request GetFusionAuthTokenRequest
      * @return GetFusionAuthTokenResponse
@@ -708,16 +707,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Getting Started</a>.</p>
-     * <blockquote>
-     * <p> This operation is applicable only to one-click logon or registration. You can call this operation only after you confirm the authorization on the authorization page provided by the SDK for one-click logon. You are prohibited from simulating or bypassing the authorization process. Alibaba Cloud reserves the right to terminate our services and take legal actions against such violations.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of the Phone  Number Verification Service before you invoke this operation.</li>
+     * <li>Complete operations such as creating an Alibaba Cloud account, obtaining an Alibaba Cloud AccessKey pair, and creating an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Quick Start</a>.<blockquote>
+     * <p>This operation applies only to one-click logon or registration scenarios. It can be invoked only after the end user confirms authorization on the authorization page provided by the one-click logon SDK. Developers must not impersonate or bypass authorization by any means. Otherwise, we reserve the right to terminate the service and pursue corresponding legal liabilities.</p>
      * </blockquote>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * </li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user for this operation is 5,000 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API appropriately.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains a phone number for one-click logon.</p>
+     * <p>Retrieves the mobile phone number for one-click logon on the server side of the Phone  Number Verification Service and returns the number upon success.</p>
      * 
      * @param request GetMobileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -765,16 +767,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Getting Started</a>.</p>
-     * <blockquote>
-     * <p> This operation is applicable only to one-click logon or registration. You can call this operation only after you confirm the authorization on the authorization page provided by the SDK for one-click logon. You are prohibited from simulating or bypassing the authorization process. Alibaba Cloud reserves the right to terminate our services and take legal actions against such violations.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of the Phone  Number Verification Service before you invoke this operation.</li>
+     * <li>Complete operations such as creating an Alibaba Cloud account, obtaining an Alibaba Cloud AccessKey pair, and creating an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Quick Start</a>.<blockquote>
+     * <p>This operation applies only to one-click logon or registration scenarios. It can be invoked only after the end user confirms authorization on the authorization page provided by the one-click logon SDK. Developers must not impersonate or bypass authorization by any means. Otherwise, we reserve the right to terminate the service and pursue corresponding legal liabilities.</p>
      * </blockquote>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * </li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit per user for this operation is 5,000 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API appropriately.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains a phone number for one-click logon.</p>
+     * <p>Retrieves the mobile phone number for one-click logon on the server side of the Phone  Number Verification Service and returns the number upon success.</p>
      * 
      * @param request GetMobileRequest
      * @return GetMobileResponse
@@ -860,13 +865,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">Use the SMS verification feature</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Complete Alibaba Cloud account registration, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">SMS authentication workflow</a>.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the authorization token for an SMS verification code.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request GetSmsAuthTokensRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -938,13 +943,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">Use the SMS verification feature</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Complete Alibaba Cloud account registration, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">SMS authentication workflow</a>.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the authorization token for an SMS verification code.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request GetSmsAuthTokensRequest
      * @return GetSmsAuthTokensResponse
@@ -956,11 +961,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit per user is 500. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the fees generated by a verification service.</p>
+     * <p>Queries the monthly billing details for a specific authentication method.</p>
      * 
      * @param request QueryGateVerifyBillingPublicRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1004,11 +1009,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit per user is 500. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the fees generated by a verification service.</p>
+     * <p>Queries the monthly billing details for a specific authentication method.</p>
      * 
      * @param request QueryGateVerifyBillingPublicRequest
      * @return QueryGateVerifyBillingPublicResponse
@@ -1020,11 +1025,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user calling this API operation is 500 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the calls of Phone Number Verification Service.</p>
+     * <p>Queries the total call volume, successful calls, failed calls, and unknown calls for a specific authentication method within a specified date range, as well as the daily usage statistics.</p>
      * 
      * @param request QueryGateVerifyStatisticPublicRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1080,11 +1085,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user calling this API operation is 500 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the calls of Phone Number Verification Service.</p>
+     * <p>Queries the total call volume, successful calls, failed calls, and unknown calls for a specific authentication method within a specified date range, as well as the daily usage statistics.</p>
      * 
      * @param request QueryGateVerifyStatisticPublicRequest
      * @return QueryGateVerifyStatisticPublicResponse
@@ -1095,88 +1100,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Due to recent stricter control over SMS signatures by carriers, custom signatures may fail to be delivered. Use the complimentary SMS signatures and templates provided in the Phone  Number Verification Service console for SMS verification. Complimentary signatures must be used with complimentary templates.</li>
+     * <li>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service. The SMS verification service charges only SMS sending fees (billed based on the carrier receipt status. No fee is charged if the SMS commit succeeds but the carrier receipt failed). The verification service is free of charge.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the delivery status of the SMS verification code. You can query only the delivery status of the SMS verification code that is sent by calling corresponding API operations.</p>
-     * 
-     * @deprecated OpenAPI QuerySendDetails is deprecated
-     * 
-     * @param request QuerySendDetailsRequest
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return QuerySendDetailsResponse
-     */
-    @Deprecated
-    // Deprecated
-    public QuerySendDetailsResponse querySendDetailsWithOptions(QuerySendDetailsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
-            query.put("BizId", request.bizId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
-            query.put("CurrentPage", request.currentPage);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.ownerId)) {
-            query.put("OwnerId", request.ownerId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
-            query.put("PageSize", request.pageSize);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.phoneNumber)) {
-            query.put("PhoneNumber", request.phoneNumber);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerAccount)) {
-            query.put("ResourceOwnerAccount", request.resourceOwnerAccount);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
-            query.put("ResourceOwnerId", request.resourceOwnerId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.sendDate)) {
-            query.put("SendDate", request.sendDate);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "QuerySendDetails"),
-            new TeaPair("version", "2017-05-25"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "RPC"),
-            new TeaPair("reqBodyType", "formData"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new QuerySendDetailsResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Queries the delivery status of the SMS verification code. You can query only the delivery status of the SMS verification code that is sent by calling corresponding API operations.</p>
-     * 
-     * @deprecated OpenAPI QuerySendDetails is deprecated
-     * 
-     * @param request QuerySendDetailsRequest
-     * @return QuerySendDetailsResponse
-     */
-    @Deprecated
-    // Deprecated
-    public QuerySendDetailsResponse querySendDetails(QuerySendDetailsRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.querySendDetailsWithOptions(request, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Sends SMS verification codes.</p>
+     * <p>Sends an SMS verification code.</p>
      * 
      * @param request SendSmsVerifyCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1275,8 +1206,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Due to recent stricter control over SMS signatures by carriers, custom signatures may fail to be delivered. Use the complimentary SMS signatures and templates provided in the Phone  Number Verification Service console for SMS verification. Complimentary signatures must be used with complimentary templates.</li>
+     * <li>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service. The SMS verification service charges only SMS sending fees (billed based on the carrier receipt status. No fee is charged if the SMS commit succeeds but the carrier receipt failed). The verification service is free of charge.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>Sends SMS verification codes.</p>
+     * <p>Sends an SMS verification code.</p>
      * 
      * @param request SendSmsVerifyCodeRequest
      * @return SendSmsVerifyCodeResponse
@@ -1288,16 +1225,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Getting Started</a>.</p>
-     * <blockquote>
-     * <p> This operation is applicable to only the verification of thephone number that you use. To obtain a phone number for one-click logon, call <a href="https://help.aliyun.com/document_detail/189865.html">GetMobile</a>.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service before you call this operation.</li>
+     * <li>Register an Alibaba Cloud account, obtain an AccessKey pair, and create a verification scheme. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Quick Start</a>.<blockquote>
+     * <p>This operation applies only to local mobile phone number verification. If you want to use one-click logon, see <a href="https://help.aliyun.com/document_detail/189865.html">GetMobile</a>.</p>
      * </blockquote>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * </li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the phone number that you use.</p>
+     * <p>Verifies the mobile phone number of the current device and returns the verification result.</p>
      * 
      * @param request VerifyMobileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1349,16 +1289,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Getting Started</a>.</p>
-     * <blockquote>
-     * <p> This operation is applicable to only the verification of thephone number that you use. To obtain a phone number for one-click logon, call <a href="https://help.aliyun.com/document_detail/189865.html">GetMobile</a>.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service before you call this operation.</li>
+     * <li>Register an Alibaba Cloud account, obtain an AccessKey pair, and create a verification scheme. For more information, see <a href="https://help.aliyun.com/document_detail/84541.html">Quick Start</a>.<blockquote>
+     * <p>This operation applies only to local mobile phone number verification. If you want to use one-click logon, see <a href="https://help.aliyun.com/document_detail/189865.html">GetMobile</a>.</p>
      * </blockquote>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * </li>
+     * </ul>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the phone number that you use.</p>
+     * <p>Verifies the mobile phone number of the current device and returns the verification result.</p>
      * 
      * @param request VerifyMobileRequest
      * @return VerifyMobileResponse
@@ -1370,13 +1313,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">Use the phone number verification feature for HTML5 pages</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service before you call this operation.</li>
+     * <li>Register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification scheme. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">H5 local phone number verification workflow</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the phone number used in HTML5 pages.</p>
+     * <p>Verifies a local phone number on an H5 page and returns the verification result.</p>
      * 
      * @param request VerifyPhoneWithTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1424,13 +1370,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">Use the phone number verification feature for HTML5 pages</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <ul>
+     * <li>Ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/85132.html">pricing</a> of Phone  Number Verification Service before you call this operation.</li>
+     * <li>Register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification scheme. For more information, see <a href="https://help.aliyun.com/document_detail/169786.html">H5 local phone number verification workflow</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies the phone number used in HTML5 pages.</p>
+     * <p>Verifies a local phone number on an H5 page and returns the verification result.</p>
      * 
      * @param request VerifyPhoneWithTokenRequest
      * @return VerifyPhoneWithTokenResponse
@@ -1442,13 +1391,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">Use the SMS verification feature</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Before you begin, create an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">SMS authentication procedure</a>.</p>
+     * <h3>Rate limit</h3>
+     * <p>The QPS limit per user is 500 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies SMS verification codes.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request VerifySmsCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1488,13 +1437,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Preparations</h3>
-     * <p>You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">Use the SMS verification feature</a>.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>Preparations</h3>
+     * <p>Before you begin, create an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see <a href="https://help.aliyun.com/document_detail/313209.html">SMS authentication procedure</a>.</p>
+     * <h3>Rate limit</h3>
+     * <p>The QPS limit per user is 500 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Verifies SMS verification codes.</p>
+     * <p>This API operation is offline.</p>
      * 
      * @param request VerifySmsCodeRequest
      * @return VerifySmsCodeResponse
@@ -1506,7 +1455,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the verification results by using the verification token that is obtained by using the authentication token.</p>
+     * <p>Retrieves the authentication result of integrated authentication initiated by the client. The developer server calls this operation by using an authentication token exchanged for an authorization token.</p>
      * 
      * @param request VerifyWithFusionAuthTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1550,7 +1499,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the verification results by using the verification token that is obtained by using the authentication token.</p>
+     * <p>Retrieves the authentication result of integrated authentication initiated by the client. The developer server calls this operation by using an authentication token exchanged for an authorization token.</p>
      * 
      * @param request VerifyWithFusionAuthTokenRequest
      * @return VerifyWithFusionAuthTokenResponse

@@ -14,7 +14,7 @@ public class GetFusionAuthTokenRequest extends TeaModel {
     public String bundleId;
 
     /**
-     * <p>The validity period of the token. Unit: seconds. Valid values: 900 to 43200.</p>
+     * <p>The validity period of the token. Unit: seconds. Minimum value: 900. Maximum value: 43200.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class GetFusionAuthTokenRequest extends TeaModel {
     public String packageSign;
 
     /**
-     * <p>The platform type. Valid values: Android and iOS.</p>
+     * <p>The platform. Valid values: Android and iOS.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class GetFusionAuthTokenRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The service code.</p>
+     * <p>The scheme code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

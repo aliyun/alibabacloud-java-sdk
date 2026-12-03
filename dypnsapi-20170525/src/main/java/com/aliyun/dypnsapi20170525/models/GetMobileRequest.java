@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetMobileRequest extends TeaModel {
     /**
-     * <p>The logon token obtained by the SDK for your app.</p>
+     * <p>The logon token obtained by the client SDK. The validity period and usage limits of the token are as follows:</p>
+     * <ul>
+     * <li>China Telecom: 10 minutes, can be used only once.</li>
+     * <li>China Unicom: 30 minutes, can be used only once.</li>
+     * <li>China Mobile: 2 minutes, can be used only once.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +20,7 @@ public class GetMobileRequest extends TeaModel {
     public String accessToken;
 
     /**
-     * <p>The external ID.</p>
+     * <p>The external serial number.</p>
      * 
      * <strong>example:</strong>
      * <p>22345****</p>

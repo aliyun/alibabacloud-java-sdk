@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class VerifyPhoneWithTokenResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The status code.</p>
      * <ul>
-     * <li>If OK is returned, the request is successful.</li>
-     * <li>For more information about other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">API response codes</a>.</li>
+     * <li><p>If OK is returned, the request is successful.</p>
+     * </li>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/85198.html">Server-side API response codes</a>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,16 +20,16 @@ public class VerifyPhoneWithTokenResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response parameters.</p>
+     * <p>The struct.</p>
      */
     @NameInMap("GateVerify")
     public VerifyPhoneWithTokenResponseBodyGateVerify gateVerify;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Success</p>
+     * <p>Request successful</p>
      */
     @NameInMap("Message")
     public String message;
@@ -80,7 +82,7 @@ public class VerifyPhoneWithTokenResponseBody extends TeaModel {
 
     public static class VerifyPhoneWithTokenResponseBodyGateVerify extends TeaModel {
         /**
-         * <p>The external ID.</p>
+         * <p>The serial number.</p>
          * 
          * <strong>example:</strong>
          * <p>12134****</p>
@@ -89,11 +91,14 @@ public class VerifyPhoneWithTokenResponseBody extends TeaModel {
         public String verifyId;
 
         /**
-         * <p>The verification results. Valid values:</p>
+         * <p>The verification result. Valid values:</p>
          * <ul>
-         * <li>PASS: The input phone number is consistent with the phone number used in HTML5 pages.</li>
-         * <li>REJECT: The input phone number is different from the phone number used in HTML5 pages.</li>
-         * <li>UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number used in HTML5 pages.</li>
+         * <li><p>PASS: Consistent.</p>
+         * </li>
+         * <li><p>REJECT: Inconsistent.</p>
+         * </li>
+         * <li><p>UNKNOWN: Unable to determine.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
