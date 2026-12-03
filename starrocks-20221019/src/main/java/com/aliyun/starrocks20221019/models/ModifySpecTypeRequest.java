@@ -23,7 +23,7 @@ public class ModifySpecTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to restart in fast restart mode. Default value: false.</p>
      * <ul>
-     * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</li>
+     * <li>true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.</li>
      * <li>false: Restarts compute nodes in rolling restart mode.</li>
      * </ul>
      * 

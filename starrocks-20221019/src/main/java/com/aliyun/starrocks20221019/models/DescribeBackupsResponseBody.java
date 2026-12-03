@@ -56,7 +56,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of query results.</p>
+     * <p>The total number of entries returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -127,7 +127,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
 
     public static class DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups extends TeaModel {
         /**
-         * <p>The compute group type. Valid values:</p>
+         * <p>The type of the compute group. Valid values:</p>
          * <ul>
          * <li>FE</li>
          * <li>BE</li>
@@ -143,7 +143,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String componentType;
 
         /**
-         * <p>The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.</p>
+         * <p>The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -161,7 +161,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String diskNumber;
 
         /**
-         * <p>The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.</p>
+         * <p>The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -181,11 +181,11 @@ public class DescribeBackupsResponseBody extends TeaModel {
         /**
          * <p>The specification type of the compute group. Valid values:</p>
          * <ul>
-         * <li>standard: standard edition</li>
-         * <li>localSSD: local SSD</li>
-         * <li>bigData: large-capacity storage</li>
-         * <li>ramEnhanced: memory-enhanced instance family</li>
-         * <li>networkEnhanced: network-enhanced</li>
+         * <li>standard: Standard Edition.</li>
+         * <li>localSSD: local SSD.</li>
+         * <li>bigData: large-capacity storage.</li>
+         * <li>ramEnhanced: memory-enhanced instance family.</li>
+         * <li>networkEnhanced: network-enhanced.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -377,8 +377,8 @@ public class DescribeBackupsResponseBody extends TeaModel {
         /**
          * <p>The running mode of the cluster. Valid values:</p>
          * <ul>
-         * <li>shared_nothing: integrated storage and computing</li>
-         * <li>shared_data: disaggregated storage and computing</li>
+         * <li>shared_nothing: integrated storage and computing.</li>
+         * <li>shared_data: decoupled storage and computing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -390,11 +390,11 @@ public class DescribeBackupsResponseBody extends TeaModel {
         /**
          * <p>The specification type of the compute group. Valid values:</p>
          * <ul>
-         * <li>standard: standard edition</li>
-         * <li>localSSD: local SSD</li>
-         * <li>bigData: large-capacity storage</li>
-         * <li>ramEnhanced: memory-enhanced instance family</li>
-         * <li>networkEnhanced: network-enhanced</li>
+         * <li>standard: Standard Edition.</li>
+         * <li>localSSD: local SSD.</li>
+         * <li>bigData: large-capacity storage.</li>
+         * <li>ramEnhanced: memory-enhanced instance family.</li>
+         * <li>networkEnhanced: network-enhanced.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -534,7 +534,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String detail;
 
         /**
-         * <p>The task end time. The time is a UNIX timestamp in seconds.</p>
+         * <p>The end time of the task. The time is a UNIX timestamp measured in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1747718190</p>
@@ -561,7 +561,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String snapshotName;
 
         /**
-         * <p>The task start time. The time is a UNIX timestamp in seconds.</p>
+         * <p>The start time of the task. The time is a UNIX timestamp measured in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1747708190</p>
@@ -570,7 +570,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The backup task status.</p>
+         * <p>The status of the backup task.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -660,7 +660,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
 
     public static class DescribeBackupsResponseBodyData extends TeaModel {
         /**
-         * <p>The end time of the current backup. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742179028000</p>
@@ -669,7 +669,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public Long backupFinishedTime;
 
         /**
-         * <p>The start time of the current backup. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742179018000</p>
@@ -689,8 +689,8 @@ public class DescribeBackupsResponseBody extends TeaModel {
         /**
          * <p>The backup type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: quick backup</li>
-         * <li><strong>1</strong>: consistent backup</li>
+         * <li><strong>0</strong>: quick backup.</li>
+         * <li><strong>1</strong>: consistent backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -709,7 +709,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742189008000</p>
@@ -742,7 +742,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The cloud disk size. Unit: GiB.</p>
+         * <p>The size of the cloud disk, in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -751,7 +751,7 @@ public class DescribeBackupsResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The backup task status.</p>
+         * <p>The status of the backup task.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>

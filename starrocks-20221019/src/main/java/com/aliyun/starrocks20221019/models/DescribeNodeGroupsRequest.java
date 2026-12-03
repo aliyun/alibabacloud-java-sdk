@@ -14,7 +14,16 @@ public class DescribeNodeGroupsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number for a paged query. Default value: 1.</p>
+     * <p>Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("IncludeStorageVolumeIds")
+    public Boolean includeStorageVolumeIds;
+
+    /**
+     * <p>The page number for paging. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +32,7 @@ public class DescribeNodeGroupsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. Default value: 10.</p>
+     * <p>The number of entries per page for paging. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -91,7 +100,7 @@ public class DescribeNodeGroupsRequest extends TeaModel {
      * <li>UPGRADING: Upgrading.</li>
      * <li>ENABLE_PUBLIC_NETWORK: Enabling public network access.</li>
      * <li>DISABLE_PUBLIC_NETWORK: Disabling public network access.</li>
-     * <li>SWITCH_AZ: Switching the zone.</li>
+     * <li>SWITCH_AZ: Switching zones.</li>
      * <li>DISABLE: Disabled.</li>
      * <li>DELETING: Deleting.</li>
      * <li>DELETED: Deleted.</li>
@@ -120,6 +129,14 @@ public class DescribeNodeGroupsRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public DescribeNodeGroupsRequest setIncludeStorageVolumeIds(Boolean includeStorageVolumeIds) {
+        this.includeStorageVolumeIds = includeStorageVolumeIds;
+        return this;
+    }
+    public Boolean getIncludeStorageVolumeIds() {
+        return this.includeStorageVolumeIds;
     }
 
     public DescribeNodeGroupsRequest setPageNumber(Integer pageNumber) {

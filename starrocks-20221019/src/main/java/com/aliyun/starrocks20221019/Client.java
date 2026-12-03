@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "starrocks";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("starrocks", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -99,7 +102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</p>
+     * <p>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a gateway.</p>
@@ -144,7 +147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The AddGateway operation requires software stack version 1.7.6 or later and at least three front-end (FE) nodes.</p>
+     * <p>Creating a gateway requires a software stack version of 1.7.6 or later and at least three FE nodes.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a gateway.</p>
@@ -160,7 +163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation changes the resource group of a Serverless StarRocks instance.</p>
+     * <p>Modifies the resource group of a Serverless StarRocks instance.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param headers map
@@ -206,7 +209,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation changes the resource group of a Serverless StarRocks instance.</p>
+     * <p>Modifies the resource group of a Serverless StarRocks instance.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -219,7 +222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check the inventory of resources.</p>
+     * <p>Validates the resource inventory.</p>
      * 
      * @param request CheckInventoryRequest
      * @param headers map
@@ -257,7 +260,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check the inventory of resources.</p>
+     * <p>Validates the resource inventory.</p>
      * 
      * @param request CheckInventoryRequest
      * @return CheckInventoryResponse
@@ -526,19 +529,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * Take note of the following items when you call this operation:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+     * When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is standard support increasing the number of disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with the standard compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an elastic rule.</p>
+     * <p>Creates an elastic scaling rule.</p>
      * 
      * @param request CreateScalingRuleRequest
      * @param headers map
@@ -584,19 +587,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * Take note of the following items when you call this operation:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+     * When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is standard support increasing the number of disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of compute units (CUs) in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with the standard compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the number of remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an elastic rule.</p>
+     * <p>Creates an elastic scaling rule.</p>
      * 
      * @param request CreateScalingRuleRequest
      * @return CreateScalingRuleResponse
@@ -609,7 +612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation creates the AliyunServiceRoleForEMRStarRocks role.</p>
+     * <p>Creates the AliyunServiceRoleForEMRStarRocks role.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -635,7 +638,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation creates the AliyunServiceRoleForEMRStarRocks role.</p>
+     * <p>Creates the AliyunServiceRoleForEMRStarRocks role.</p>
      * @return CreateServiceLinkedRoleResponse
      */
     public CreateServiceLinkedRoleResponse createServiceLinkedRole() throws Exception {
@@ -764,10 +767,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</p>
+     * <p>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deleting a gateway</p>
+     * <p>Deletes a gateway.</p>
      * 
      * @param request DeleteGatewayRequest
      * @param headers map
@@ -805,10 +808,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a gateway group. After the gateway group is deleted, its FE nodes are automatically assigned to the default gateway group.</p>
+     * <p>Deletes a gateway group. After the gateway group is deleted, the FE nodes under the gateway are automatically assigned to the default gateway group.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deleting a gateway</p>
+     * <p>Deletes a gateway.</p>
      * 
      * @param request DeleteGatewayRequest
      * @return DeleteGatewayResponse
@@ -873,14 +876,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-     * Note the following when you call this operation:</p>
+     * Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -931,14 +934,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
-     * Note the following when you call this operation:</p>
+     * Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of CUs for a node group. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances whose node group specification type is Standard Edition (standard) support adding disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -955,7 +958,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available zones in a region.</p>
+     * <p>Queries the list of regions and zones.</p>
      * 
      * @param request DescribeAvailableZonesRequest
      * @param headers map
@@ -989,7 +992,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available zones in a region.</p>
+     * <p>Queries the list of regions and zones.</p>
      * 
      * @param request DescribeAvailableZonesRequest
      * @return DescribeAvailableZonesResponse
@@ -1063,10 +1066,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</p>
+     * <p>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a backup.</p>
+     * <p>Retrieves backup details.</p>
      * 
      * @param request DescribeBackupsRequest
      * @param headers map
@@ -1128,10 +1131,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</p>
+     * <p>This operation is asynchronous. The restart of the instance is not completed immediately. After a successful call, the instance enters the restarting state. When the returned state is running, the restart is successful.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a backup.</p>
+     * <p>Retrieves backup details.</p>
      * 
      * @param request DescribeBackupsRequest
      * @return DescribeBackupsResponse
@@ -1144,7 +1147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the configuration history of an instance.</p>
@@ -1205,7 +1208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance first enters the restarting state. When the returned state is running, the restart is successful.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the configuration history of an instance.</p>
@@ -1221,7 +1224,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the cluster event name.</p>
+     * <p>Retrieves the names of cluster events.</p>
      * 
      * @param request DescribeEventNamesRequest
      * @param headers map
@@ -1255,7 +1258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the cluster event name.</p>
+     * <p>Retrieves the names of cluster events.</p>
      * 
      * @param request DescribeEventNamesRequest
      * @return DescribeEventNamesResponse
@@ -1268,7 +1271,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the whitelist groups for a private network.</p>
+     * <p>Queries the internal network whitelist groups.</p>
      * 
      * @param request DescribeInnerIpWhitelistGroupsRequest
      * @param headers map
@@ -1302,7 +1305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the whitelist groups for a private network.</p>
+     * <p>Queries the internal network whitelist groups.</p>
      * 
      * @param request DescribeInnerIpWhitelistGroupsRequest
      * @return DescribeInnerIpWhitelistGroupsResponse
@@ -1461,7 +1464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the meta token for a StarRocks instance.</p>
+     * <p>Retrieves the meta token of a StarRocks instance.</p>
      * 
      * @param request DescribeInstanceMetaTokenRequest
      * @param headers map
@@ -1495,7 +1498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the meta token for a StarRocks instance.</p>
+     * <p>Retrieves the meta token of a StarRocks instance.</p>
      * 
      * @param request DescribeInstanceMetaTokenRequest
      * @return DescribeInstanceMetaTokenResponse
@@ -1513,7 +1516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</p>
+     * <p>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</p>
      * 
      * @param tmpReq DescribeInstancesRequest
      * @param headers map
@@ -1586,7 +1589,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries Serverless StarRocks instances and supports filtering by instance name or tags.</p>
+     * <p>Queries Serverless StarRocks instances. You can filter the results by instance name or tags.</p>
      * 
      * @param request DescribeInstancesRequest
      * @return DescribeInstancesResponse
@@ -1611,6 +1614,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clusterId)) {
             query.put("ClusterId", request.clusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeStorageVolumeIds)) {
+            query.put("IncludeStorageVolumeIds", request.includeStorageVolumeIds);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
@@ -1778,7 +1785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the system time zone of a StarRocks instance</p>
+     * <p>Retrieves the system time zone of a StarRocks instance.</p>
      * 
      * @param request DescribeSystemTimezoneRequest
      * @param headers map
@@ -1812,7 +1819,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the system time zone of a StarRocks instance</p>
+     * <p>Retrieves the system time zone of a StarRocks instance.</p>
      * 
      * @param request DescribeSystemTimezoneRequest
      * @return DescribeSystemTimezoneResponse
@@ -1872,7 +1879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables SSL for a StarRocks connection.</p>
+     * <p>Disables SSL for StarRocks connections.</p>
      * 
      * @param request DisableSSLConnectionRequest
      * @param headers map
@@ -1906,7 +1913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables SSL for a StarRocks connection.</p>
+     * <p>Disables SSL for StarRocks connections.</p>
      * 
      * @param request DisableSSLConnectionRequest
      * @return DisableSSLConnectionResponse
@@ -1922,7 +1929,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</p>
+     * <p>Enables internal SLB for the default gateway.</p>
      * 
      * @param request EnableInternalSlbRequest
      * @param headers map
@@ -1959,7 +1966,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables the internal Server Load Balancer (SLB) for the default gateway of an EMR Serverless StarRocks instance.</p>
+     * <p>Enables internal SLB for the default gateway.</p>
      * 
      * @param request EnableInternalSlbRequest
      * @return EnableInternalSlbResponse
@@ -1972,7 +1979,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables Multi-AZ deployment.</p>
+     * <p>Enables multi-zone deployment.</p>
      * 
      * @param request EnableMultiAzRequest
      * @param headers map
@@ -2014,7 +2021,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables Multi-AZ deployment.</p>
+     * <p>Enables multi-zone deployment.</p>
      * 
      * @param request EnableMultiAzRequest
      * @return EnableMultiAzResponse
@@ -2103,7 +2110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the feature switches of a StarRocks cluster instance.</p>
+     * <p>Retrieves the feature toggles of a StarRocks cluster instance.</p>
      * 
      * @param request GetInstanceFeatureGateRequest
      * @param headers map
@@ -2140,7 +2147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the feature switches of a StarRocks cluster instance.</p>
+     * <p>Retrieves the feature toggles of a StarRocks cluster instance.</p>
      * 
      * @param request GetInstanceFeatureGateRequest
      * @return GetInstanceFeatureGateResponse
@@ -2153,7 +2160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the feature gate for a StarRocks compute group instance.</p>
+     * <p>Retrieves the feature switches of a StarRocks compute group instance.</p>
      * 
      * @param request GetNodeGroupFeatureGateRequest
      * @param headers map
@@ -2191,7 +2198,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the feature gate for a StarRocks compute group instance.</p>
+     * <p>Retrieves the feature switches of a StarRocks compute group instance.</p>
      * 
      * @param request GetNodeGroupFeatureGateRequest
      * @return GetNodeGroupFeatureGateResponse
@@ -2204,10 +2211,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the running state when you call this operation.</p>
+     * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</p>
+     * <p>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</p>
      * 
      * @param request IsolateLeaderRequest
      * @param headers map
@@ -2245,10 +2252,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the running state when you call this operation.</p>
+     * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</p>
+     * <p>Enables or disables read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</p>
      * 
      * @param request IsolateLeaderRequest
      * @return IsolateLeaderResponse
@@ -2365,7 +2372,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation history of a cluster.</p>
+     * <p>Retrieves the operation history of a cluster.</p>
      * 
      * @param request ListOperationHistoryRequest
      * @param headers map
@@ -2427,7 +2434,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation history of a cluster.</p>
+     * <p>Retrieves the operation history of a cluster.</p>
      * 
      * @param request ListOperationHistoryRequest
      * @return ListOperationHistoryResponse
@@ -2584,11 +2591,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+     * Note the following when calling this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
@@ -2650,11 +2657,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
+     * Note the following when calling this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of CUs for compute groups. Starter Standard instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
@@ -2675,7 +2682,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</p>
+     * <p>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</p>
      * 
      * @param request ModifyCuPreCheckRequest
      * @param headers map
@@ -2717,7 +2724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the number of compute units (CUs) for nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance can be scaled up or down.</p>
+     * <p>Performs a pre-check for modifying the number of compute units (CUs) of nodes in the FE, BE, or CN compute group of a Serverless StarRocks instance to determine whether the CU scale-up or scale-down operation can be performed.</p>
      * 
      * @param request ModifyCuPreCheckRequest
      * @return ModifyCuPreCheckResponse
@@ -2730,19 +2737,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</li>
+     * <li>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
-     * After you increase the disk count, billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new disk type.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * After the number of disks is increased, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: Billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</p>
+     * <p>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskNumberRequest
      * @param headers map
@@ -2754,6 +2760,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.autoPay)) {
             query.put("AutoPay", request.autoPay);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskRole)) {
+            query.put("DiskRole", request.diskRole);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fastMode)) {
@@ -2796,19 +2806,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support increasing the disk count. Entry-level instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</li>
+     * <li>Only Standard Standard instances support increasing the number of disks. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the number of disks.</li>
      * <li>The instance must be in the Running state.
-     * After you increase the disk count, billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new disk type.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * After the number of disks is increased, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: Billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Increases the number of disk blocks for a compute group node in a Serverless StarRocks instance.</p>
+     * <p>Increases the number of node disk blocks in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskNumberRequest
      * @return ModifyDiskNumberResponse
@@ -2821,20 +2830,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</li>
+     * <li>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</li>
+     * <li>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>Downgrading a disk to PL0 is not supported.</li>
-     * <li>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+     * <li>Downgrading the disk performance level to PL0 is not supported.</li>
+     * <li>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
      * After the disk specification is changed, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: The disk is billed based on the new disk type.</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
      * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</p>
+     * <p>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskPerformanceLevelRequest
      * @param headers map
@@ -2884,20 +2893,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Note the following when calling this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support disk specification changes. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support disk specification changes.</li>
+     * <li>Only Standard Standard instances support disk specification changes, whereas Starter Standard instances do not.</li>
+     * <li>Only instances with a compute group specification type of Standard (standard) support disk specification changes.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>Downgrading a disk to PL0 is not supported.</li>
-     * <li>The performance level (PL) of a standard SSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+     * <li>Downgrading the disk performance level to PL0 is not supported.</li>
+     * <li>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
      * After the disk specification is changed, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: The disk is billed based on the new disk type.</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
      * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the disk performance level (PL) of nodes in a compute group of a Serverless StarRocks instance.</p>
+     * <p>Modifies the cloud disk performance level of nodes in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskPerformanceLevelRequest
      * @return ModifyDiskPerformanceLevelResponse
@@ -2910,19 +2919,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</li>
+     * <li>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</li>
+     * <li>Disk expansion is supported only for instances with the standard compute group specification type.</li>
      * <li>The instance must be in the Running state.
-     * After the disk is scaled up, billing changes are as follows:</li>
+     * After the disk is expanded, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</p>
+     * <p>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskSizeRequest
      * @param headers map
@@ -2934,6 +2942,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.autoPay)) {
             query.put("AutoPay", request.autoPay);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskRole)) {
+            query.put("DiskRole", request.diskRole);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.fastMode)) {
@@ -2956,6 +2968,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Target", request.target);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.walTarget)) {
+            query.put("WalTarget", request.walTarget);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers),
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
@@ -2976,19 +2992,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this operation, take note of the following items:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-up. Entry-level instances do not support this operation.</li>
-     * <li>Only instances whose compute group specification type is Standard (standard) support disk scale-up.</li>
+     * <li>Disk expansion is supported only for Standard Standard instances, not for Starter Standard instances.</li>
+     * <li>Disk expansion is supported only for instances with the standard compute group specification type.</li>
      * <li>The instance must be in the Running state.
-     * After the disk is scaled up, billing changes are as follows:</li>
+     * After the disk is expanded, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Scales up the disk capacity of compute group nodes in a Serverless StarRocks instance.</p>
+     * <p>Expands the disk capacity of compute group nodes in a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyDiskSizeRequest
      * @return ModifyDiskSizeResponse
@@ -3143,7 +3158,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This API modifies the configuration of a Serverless StarRocks instance.</p>
+     * <p>Modifies the configurations of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyInstanceConfigRequest
      * @param headers map
@@ -3215,7 +3230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This API modifies the configuration of a Serverless StarRocks instance.</p>
+     * <p>Modifies the configurations of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyInstanceConfigRequest
      * @return ModifyInstanceConfigResponse
@@ -3228,7 +3243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</p>
+     * <p>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyInstanceConfigPreCheckRequest
      * @param headers map
@@ -3276,7 +3291,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation pre-checks modifications to the instance configuration of a Serverless StarRocks instance.</p>
+     * <p>Performs a dry run for modifying the configuration of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyInstanceConfigPreCheckRequest
      * @return ModifyInstanceConfigPreCheckResponse
@@ -3289,7 +3304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the maintenance window for a StarRocks instance.</p>
+     * <p>Modifies the maintenance window of a StarRocks instance.</p>
      * 
      * @param request ModifyMaintainableTimeRequest
      * @param headers map
@@ -3327,7 +3342,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the maintenance window for a StarRocks instance.</p>
+     * <p>Modifies the maintenance window of a StarRocks instance.</p>
      * 
      * @param request ModifyMaintainableTimeRequest
      * @return ModifyMaintainableTimeResponse
@@ -3340,15 +3355,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When calling this operation, note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</li>
+     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-     * After modifying the node count, billing changes are as follows:</li>
-     * <li>Pay-as-you-go: Billed based on the new node count.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * <li>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+     * After you modify the number of nodes, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of nodes.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3410,15 +3424,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this operation, make sure that you fully understand the billing method and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When calling this operation, note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Entry Standard instances do not support this operation.</li>
+     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this operation.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>The number of FE nodes cannot be an even number, and FE nodes do not support scale-in.
-     * After modifying the node count, billing changes are as follows:</li>
-     * <li>Pay-as-you-go: Billed based on the new node count.</li>
-     * <li>Subscription: Within the billing cycle, the supplemental fee is calculated based on the price difference between the old and new configurations and the remaining days (from 00:00 of the next day to the end of the validity period).</li>
+     * <li>The number of FE nodes cannot be an even number, and you cannot scale in FE nodes.
+     * After you modify the number of nodes, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of nodes.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3435,7 +3448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</p>
+     * <p>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyNodeNumberPreCheckRequest
      * @param headers map
@@ -3477,7 +3490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a precheck before you modify the number of nodes in a warehouse of an E-MapReduce (EMR) Serverless StarRocks instance.</p>
+     * <p>Performs a precheck for modifying the number of nodes in a compute group of a Serverless StarRocks instance.</p>
      * 
      * @param request ModifyNodeNumberPreCheckRequest
      * @return ModifyNodeNumberPreCheckResponse
@@ -3703,7 +3716,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the password for a StarRocks user.</p>
+     * <p>Modifies the password of a StarRocks user.</p>
      * 
      * @param request ModifyUserPasswordRequest
      * @param headers map
@@ -3741,7 +3754,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the password for a StarRocks user.</p>
+     * <p>Modifies the password of a StarRocks user.</p>
      * 
      * @param request ModifyUserPasswordRequest
      * @return ModifyUserPasswordResponse
@@ -3809,7 +3822,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the latest minor version for the current major version.</p>
+     * <p>Queries the latest minor version number corresponding to the current major version.</p>
      * 
      * @param request QueryMinorVersionRequest
      * @param headers map
@@ -3847,7 +3860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the latest minor version for the current major version.</p>
+     * <p>Queries the latest minor version number corresponding to the current major version.</p>
      * 
      * @param request QueryMinorVersionRequest
      * @return QueryMinorVersionResponse
@@ -3951,19 +3964,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-     * When you call this operation, note the following:</p>
+     * <p>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+     * Note the following when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</li>
      * <li>Only instances with the standard compute group specification type support adding disks.</li>
      * <li>The instance must be in the Running state.
-     * After you modify the CU count, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are billed based on the new CU count.</li>
+     * After you modify the number of CUs, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
      * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the compute units (CUs) of a compute group node.</p>
+     * <p>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</p>
      * 
      * @param request QueryModifyCuPriceRequest
      * @param headers map
@@ -4009,19 +4022,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
-     * When you call this operation, note the following:</p>
+     * <p>Before calling this operation, ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
+     * Note the following when you call this operation:</p>
      * <ul>
-     * <li>Only Standard Standard instances support modifying the CU count of a compute group. Starter Standard instances do not support this operation.</li>
+     * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this operation.</li>
      * <li>Only instances with the standard compute group specification type support adding disks.</li>
      * <li>The instance must be in the Running state.
-     * After you modify the CU count, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are billed based on the new CU count.</li>
+     * After you modify the number of CUs, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
      * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the compute units (CUs) of a compute group node.</p>
+     * <p>Queries the price for modifying the compute units (CUs) of nodes in a compute group.</p>
      * 
      * @param request QueryModifyCuPriceRequest
      * @return QueryModifyCuPriceResponse
@@ -4034,18 +4047,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</li>
-     * <li>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</li>
+     * <li>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</li>
      * <li>The instance must be in the Running state.
-     * After you increase the disk count, billing changes as follows:</li>
-     * <li>Pay-as-you-go: Billing is based on the new disk type.</li>
-     * <li>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</li>
+     * After you increase the disk count, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve the price for changing the number of disks in a compute group node</p>
+     * <p>Queries the price for modifying the disk count of compute group nodes.</p>
      * 
      * @param request QueryModifyDiskNumberPriceRequest
      * @param headers map
@@ -4055,6 +4068,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public QueryModifyDiskNumberPriceResponse queryModifyDiskNumberPriceWithOptions(QueryModifyDiskNumberPriceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.diskRole)) {
+            query.put("DiskRole", request.diskRole);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
         }
@@ -4091,18 +4108,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, review the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You can increase the disk count only for Standard Edition instances. You cannot increase the disk count for Starter Edition instances.</li>
-     * <li>You can increase the disk count only for instances with a compute group specification type of Standard Edition (standard).</li>
+     * <li>Only Standard Standard instances support increasing the disk count. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support increasing the disk count.</li>
      * <li>The instance must be in the Running state.
-     * After you increase the disk count, billing changes as follows:</li>
-     * <li>Pay-as-you-go: Billing is based on the new disk type.</li>
-     * <li>Subscription: During the billing cycle, the additional fee is calculated based on the price difference between the new and original configurations and the remaining days—from 00:00 the next day to the end of the validity period.</li>
+     * After you increase the disk count, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve the price for changing the number of disks in a compute group node</p>
+     * <p>Queries the price for modifying the disk count of compute group nodes.</p>
      * 
      * @param request QueryModifyDiskNumberPriceRequest
      * @return QueryModifyDiskNumberPriceResponse
@@ -4115,21 +4132,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-     * Note the following when you call this operation:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</li>
-     * <li>Only instances with a standard compute group specification support disk upgrade or downgrade.</li>
-     * <li>The instance must be in the running state.</li>
-     * <li>You cannot downgrade the disk to performance level (PL) 0.</li>
-     * <li>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-     * After you upgrade or downgrade a disk, the billing changes as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new disk type.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</li>
+     * <li>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</li>
+     * <li>Only instances with the standard compute group specification type support disk specification changes.</li>
+     * <li>The instance must be in the Running state.</li>
+     * <li>Downgrading a disk to PL0 is not supported.</li>
+     * <li>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+     * After you change the disk specifications, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price of changing the disk performance level for a compute group node.</p>
+     * <p>Queries the price for modifying the disk performance level of a compute group node.</p>
      * 
      * @param request QueryModifyDiskPerformanceLevelPriceRequest
      * @param headers map
@@ -4175,21 +4191,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks.
-     * Note the following when you call this operation:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.1837281f3hbi2d#/ecs/detail/vm">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/ecs?_p_lc=1#pricing">pricing</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk upgrade or downgrade. Entry-level instances do not.</li>
-     * <li>Only instances with a standard compute group specification support disk upgrade or downgrade.</li>
-     * <li>The instance must be in the running state.</li>
-     * <li>You cannot downgrade the disk to performance level (PL) 0.</li>
-     * <li>The performance level of an Enhanced SSD (ESSD) is limited by its capacity. If you cannot upgrade the performance level, scale out the disk and try again. For more information, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSDs</a>.
-     * After you upgrade or downgrade a disk, the billing changes as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new disk type.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days in the subscription period, starting from 00:00 on the following day.</li>
+     * <li>Only Standard Standard instances support disk specification changes. Starter Standard instances do not.</li>
+     * <li>Only instances with the standard compute group specification type support disk specification changes.</li>
+     * <li>The instance must be in the Running state.</li>
+     * <li>Downgrading a disk to PL0 is not supported.</li>
+     * <li>The performance level (PL) of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essds">ESSD cloud disks</a>.
+     * After you change the disk specifications, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk type.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price of changing the disk performance level for a compute group node.</p>
+     * <p>Queries the price for modifying the disk performance level of a compute group node.</p>
      * 
      * @param request QueryModifyDiskPerformanceLevelPriceRequest
      * @return QueryModifyDiskPerformanceLevelPriceResponse
@@ -4202,18 +4217,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</li>
-     * <li>Disk scale-out is supported only for instances that use the standard compute group specification.</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support disk expansion.</li>
      * <li>The instance must be in the Running state.
-     * After you scale out the disk, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are billed for the new disk size.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</li>
+     * After disk expansion, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the disk size of a single node in a compute group.</p>
+     * <p>Queries the price for modifying the single-disk storage size of a compute group node.</p>
      * 
      * @param request QueryModifyDiskSizePriceRequest
      * @param headers map
@@ -4223,6 +4238,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public QueryModifyDiskSizePriceResponse queryModifyDiskSizePriceWithOptions(QueryModifyDiskSizePriceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.diskRole)) {
+            query.put("DiskRole", request.diskRole);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
         }
@@ -4237,6 +4256,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.target)) {
             query.put("Target", request.target);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.walTarget)) {
+            query.put("WalTarget", request.walTarget);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -4259,18 +4282,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. When you call this operation, note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Disk scale-out is supported only for standard instances. It is not supported for entry-level instances.</li>
-     * <li>Disk scale-out is supported only for instances that use the standard compute group specification.</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support this feature.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support disk expansion.</li>
      * <li>The instance must be in the Running state.
-     * After you scale out the disk, the billing changes are as follows:</li>
-     * <li>Pay-as-you-go: You are billed for the new disk size.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the remaining days in your subscription. The remaining days are calculated from 00:00 on the next day until the subscription expires.</li>
+     * After disk expansion, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the disk size of a single node in a compute group.</p>
+     * <p>Queries the price for modifying the single-disk storage size of a compute group node.</p>
      * 
      * @param request QueryModifyDiskSizePriceRequest
      * @return QueryModifyDiskSizePriceResponse
@@ -4283,18 +4306,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-out. Entry-level instances do not.</li>
-     * <li>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</li>
-     * <li>Instances must be in the running (Running) state.
-     * After a disk scale-out, the billing changes as follows:</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support disk expansion.</li>
+     * <li>The instance must be in the Running state.
+     * After disk expansion, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the disk type of nodes in a compute group.</p>
+     * <p>Queries the price for modifying the disk type of a compute group node.</p>
      * 
      * @param request QueryModifyDiskTypePriceRequest
      * @param headers map
@@ -4344,18 +4367,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of the Serverless StarRocks product. Take note of the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-out. Entry-level instances do not.</li>
-     * <li>Only instances that have a compute group of the Standard Edition (standard) specification type support disk scale-out.</li>
-     * <li>Instances must be in the running (Running) state.
-     * After a disk scale-out, the billing changes as follows:</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support disk expansion.</li>
+     * <li>The instance must be in the Running state.
+     * After disk expansion, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: A supplemental fee is calculated based on the price difference between the new and old configurations for the remaining duration of the subscription. The remaining duration is calculated from 00:00 on the next day until the subscription expires.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for modifying the disk type of nodes in a compute group.</p>
+     * <p>Queries the price for modifying the disk type of a compute group node.</p>
      * 
      * @param request QueryModifyDiskTypePriceRequest
      * @return QueryModifyDiskTypePriceResponse
@@ -4368,19 +4391,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this API, note the following:</p>
+     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</p>
      * <ul>
-     * <li>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</li>
+     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-     * After you change the number of nodes, billing is affected as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new number of nodes.</li>
-     * <li>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</li>
+     * <li>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+     * After the number of nodes is modified, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of nodes.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for changing the number of nodes in a compute group.</p>
+     * <p>Queries the price for modifying the number of nodes in a compute group.</p>
      * 
      * @param request QueryModifyNodeNumberPriceRequest
      * @param headers map
@@ -4426,19 +4448,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.
-     * When you call this API, note the following:</p>
+     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks before calling this operation. Note the following when calling this operation:</p>
      * <ul>
-     * <li>You can change the number of nodes in a compute group only for standard instances. This operation is not supported for entry-level instances.</li>
+     * <li>Only Standard Standard instances support modifying the number of nodes in a compute group. Starter Standard instances do not support this feature.</li>
      * <li>The instance must be in the Running state.</li>
-     * <li>The number of frontend (FE) nodes cannot be an even number. You cannot scale in FE nodes.
-     * After you change the number of nodes, billing is affected as follows:</li>
-     * <li>Pay-as-you-go: You are charged based on the new number of nodes.</li>
-     * <li>Subscription: A supplemental fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period. The remaining period is calculated from 00:00 of the next day until the subscription expires.</li>
+     * <li>The number of frontend (FE) nodes cannot be an even number, and FE nodes cannot be scaled in.
+     * After the number of nodes is modified, the billing changes are as follows:</li>
+     * <li>Pay-as-you-go: You are billed based on the new number of nodes.</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price for changing the number of nodes in a compute group.</p>
+     * <p>Queries the price for modifying the number of nodes in a compute group.</p>
      * 
      * @param request QueryModifyNodeNumberPriceRequest
      * @return QueryModifyNodeNumberPriceResponse
@@ -4451,18 +4472,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-out. Basic instances do not.</li>
-     * <li>Only instances with the Standard (standard) compute group specification type support disk scale-out.</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</li>
+     * <li>Only instances whose compute group specification type is standard support disk expansion.</li>
      * <li>The instance must be in the Running state.
-     * After a disk scale-out, the billing changes are as follows:</li>
+     * After disk expansion, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price to change the specification type of a compute group.</p>
+     * <p>Queries the price for modifying the specification type of a compute group.</p>
      * 
      * @param request QueryModifySpecTypePriceRequest
      * @param headers map
@@ -4508,18 +4529,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Note the following:</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks. Take note of the following items when you call this operation:</p>
      * <ul>
-     * <li>Only standard instances support disk scale-out. Basic instances do not.</li>
-     * <li>Only instances with the Standard (standard) compute group specification type support disk scale-out.</li>
+     * <li>Only Standard Standard instances support disk expansion. Starter Standard instances do not support disk expansion.</li>
+     * <li>Only instances whose compute group specification type is standard support disk expansion.</li>
      * <li>The instance must be in the Running state.
-     * After a disk scale-out, the billing changes are as follows:</li>
+     * After disk expansion, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new disk size.</li>
-     * <li>Subscription: A supplementary fee is calculated based on the price difference between the old and new configurations and the number of remaining days in the subscription period (from 00:00 on the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the price to change the specification type of a compute group.</p>
+     * <p>Queries the price for modifying the specification type of a compute group.</p>
      * 
      * @param request QueryModifySpecTypePriceRequest
      * @return QueryModifySpecTypePriceResponse
@@ -4532,10 +4553,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</p>
      * 
      * <b>summary</b> : 
-     * <p>An API for querying the price of new StarRocks purchases.</p>
+     * <p>Queries the pricing for a new Serverless StarRocks purchase.</p>
      * 
      * @param request QueryPriceV1Request
      * @param headers map
@@ -4609,10 +4630,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this API, review the billing model and &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c4g.11186623.help-menu-28066.d_0_1_1.4db82b05p3Gg0G">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> for Serverless StarRocks.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of Serverless StarRocks.</p>
      * 
      * <b>summary</b> : 
-     * <p>An API for querying the price of new StarRocks purchases.</p>
+     * <p>Queries the pricing for a new Serverless StarRocks purchase.</p>
      * 
      * @param request QueryPriceV1Request
      * @return QueryPriceV1Response
@@ -4626,12 +4647,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Danger: 
-     * After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</p>
+     * <p>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Pricing information for unsubscribing from StarRocks subscription instances</p>
+     * <p>Queries the refund price for unsubscribing from subscription StarRocks instances.</p>
      * 
      * @param request QueryRefundPriceRequest
      * @param headers map
@@ -4670,12 +4690,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Danger: 
-     * After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</p>
+     * <p>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Pricing information for unsubscribing from StarRocks subscription instances</p>
+     * <p>Queries the refund price for unsubscribing from subscription StarRocks instances.</p>
      * 
      * @param request QueryRefundPriceRequest
      * @return QueryRefundPriceResponse
@@ -4688,7 +4707,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the renewal price for a StarRocks billing instance.</p>
+     * <p>Queries the renewal prices of StarRocks billing instances.</p>
      * 
      * @param request QueryRenewPriceRequest
      * @param headers map
@@ -4738,7 +4757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the renewal price for a StarRocks billing instance.</p>
+     * <p>Queries the renewal prices of StarRocks billing instances.</p>
      * 
      * @param request QueryRenewPriceRequest
      * @return QueryRenewPriceResponse
@@ -4812,7 +4831,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</p>
+     * <p>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</p>
      * 
      * @param request QueryUpgradableVersionsRequest
      * @param headers map
@@ -4850,7 +4869,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available upgrade versions for an EMR Serverless StarRocks instance. StarRocks instances have two version layers: a major version and a minor version. You can view both versions in the Version Information section on the Instance Details page in the EMR console. Use the Minor parameter to specify whether to query upgradable minor versions or major versions.</p>
+     * <p>Queries the list of upgradable versions for a Serverless StarRocks instance. Serverless StarRocks defines versions at two levels: the major version displayed as Version on the cluster details page, and the minor version displayed as Minor Version on the cluster details page. This operation queries both upgradable minor versions and upgradable major versions.</p>
      * 
      * @param request QueryUpgradableVersionsRequest
      * @return QueryUpgradableVersionsResponse
@@ -4863,10 +4882,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</p>
+     * <p>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reboot ECS instances in a cluster.</p>
+     * <p>Restarts an ECS instance in a cluster.</p>
      * 
      * @param request RebootECSRequest
      * @param headers map
@@ -4908,10 +4927,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance does not reboot immediately. After a successful call, the instance enters the Rebooting state. The reboot is complete when the instance status changes to Running.</p>
+     * <p>This operation is asynchronous. The instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state is running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reboot ECS instances in a cluster.</p>
+     * <p>Restarts an ECS instance in a cluster.</p>
      * 
      * @param request RebootECSRequest
      * @return RebootECSResponse
@@ -4924,12 +4943,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li><strong>Warning:</strong> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</li>
-     * </ul>
+     * <blockquote>
+     * <p>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</p>
+     * <p>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</p>
      * 
      * @param request ReleaseInstanceRequest
      * @param headers map
@@ -4963,12 +4982,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li><strong>Warning:</strong> After an instance is released, all physical resources used by the instance are recycled. Relevant data is erased and cannot be restored.</li>
-     * </ul>
+     * <blockquote>
+     * <p>Danger: After the instance is released, the physical resources used by the instance are reclaimed. All related data is lost and cannot be recovered.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Releases a pay-as-you-go E-MapReduce (EMR) Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscribe page of the Expenses and Costs console.</p>
+     * <p>Releases a pay-as-you-go Serverless StarRocks instance. To unsubscribe from a subscription instance, go to the Unsubscription Management page in the User Center.</p>
      * 
      * @param request ReleaseInstanceRequest
      * @return ReleaseInstanceResponse
@@ -5109,7 +5128,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a specified node group.</p>
@@ -5154,7 +5173,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is asynchronous. The instance does not restart immediately. After you call the operation successfully, the instance enters the restarting state. When the instance status changes to running, the restart is complete.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a specified node group.</p>
@@ -5170,10 +5189,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</p>
+     * <p>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restart nodes in a cluster.</p>
+     * <p>Restarts nodes in a cluster.</p>
      * 
      * @param request RestartNodesRequest
      * @param headers map
@@ -5213,10 +5232,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is asynchronous. The instance restart is not immediate. After a successful call, the instance enters the restarting state. The restart is complete when the returned status is running.</p>
+     * <p>This operation is asynchronous. The instance is not restarted immediately. After a successful call, the instance enters the restarting state. The restart is successful when the instance state changes to running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restart nodes in a cluster.</p>
+     * <p>Restarts nodes in a cluster.</p>
      * 
      * @param request RestartNodesRequest
      * @return RestartNodesResponse
@@ -5229,10 +5248,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restore an instance from a backup</p>
+     * <p>Restores an instance from a backup.</p>
      * 
      * @param request RestoreInstanceRequest
      * @param headers map
@@ -5310,10 +5329,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous API. The instance does not restart immediately. After you call this API successfully, the instance enters the restarting state. When the instance status changes to running, the restore is complete.</p>
+     * <p>This operation is asynchronous and the instance restart is not completed immediately. After a successful call, the instance enters the restarting state. The restart is successful when the returned state changes to running.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restore an instance from a backup</p>
+     * <p>Restores an instance from a backup.</p>
      * 
      * @param request RestoreInstanceRequest
      * @return RestoreInstanceResponse
@@ -5327,12 +5346,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Danger: 
-     * When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</p>
+     * <p>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Resumes an instance automatically stopped by openlake.</p>
+     * <p>Resumes an instance that was automatically stopped by OpenLake.</p>
      * 
      * @param request ResumeInstanceRequest
      * @param headers map
@@ -5367,12 +5385,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Danger: 
-     * When you release an instance, its physical resources are reclaimed. All data on the instance is lost and cannot be recovered.</p>
+     * <p>Danger: After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Resumes an instance automatically stopped by openlake.</p>
+     * <p>Resumes an instance that was automatically stopped by OpenLake.</p>
      * 
      * @param request ResumeInstanceRequest
      * @return ResumeInstanceResponse
@@ -5385,7 +5402,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rolls back a configuration modification that is currently in progress.</p>
+     * <p>Rolls back ongoing configuration changes.</p>
      * 
      * @param request RollbackConfigModificationRequest
      * @param headers map
@@ -5427,7 +5444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rolls back a configuration modification that is currently in progress.</p>
+     * <p>Rolls back ongoing configuration changes.</p>
      * 
      * @param request RollbackConfigModificationRequest
      * @return RollbackConfigModificationResponse
@@ -5440,10 +5457,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Switches the active and standby zones.</p>
+     * <p>Switches the primary and secondary zones.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches the active and standby zones.</p>
+     * <p>Switches the primary and secondary zones.</p>
      * 
      * @param request SwitchActiveStandbyZonesRequest
      * @param headers map
@@ -5481,10 +5498,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Switches the active and standby zones.</p>
+     * <p>Switches the primary and secondary zones.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches the active and standby zones.</p>
+     * <p>Switches the primary and secondary zones.</p>
      * 
      * @param request SwitchActiveStandbyZonesRequest
      * @return SwitchActiveStandbyZonesResponse
@@ -5607,13 +5624,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Danger: 
-     * After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</p>
-     * </blockquote>
+     * <p><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></p>
      * 
      * <b>summary</b> : 
-     * <p>Switches an Internet-facing SLB instance on or off.</p>
+     * <p>Enables or disables the Internet-facing SLB.</p>
      * 
      * @param request TogglePublicSlbRequest
      * @param headers map
@@ -5655,13 +5669,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Danger: 
-     * After you release an instance, Alibaba Cloud reclaims all physical resources used by the instance. All associated data is permanently lost and cannot be recovered.</p>
-     * </blockquote>
+     * <p><danger>After an instance is released, the physical resources used by the instance are reclaimed, and all related data is lost and unrecoverable.</danger></p>
      * 
      * <b>summary</b> : 
-     * <p>Switches an Internet-facing SLB instance on or off.</p>
+     * <p>Enables or disables the Internet-facing SLB.</p>
      * 
      * @param request TogglePublicSlbRequest
      * @return TogglePublicSlbResponse
@@ -5674,7 +5685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detaches tags from multiple resources.</p>
+     * <p>Removes tags from a specified list of resources.</p>
      * 
      * @param tmpReq UnTagResourcesRequest
      * @param headers map
@@ -5734,7 +5745,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detaches tags from multiple resources.</p>
+     * <p>Removes tags from a specified list of resources.</p>
      * 
      * @param request UnTagResourcesRequest
      * @return UnTagResourcesResponse
@@ -5747,7 +5758,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the description of a backup job.</p>
+     * <p>Updates the description of a backup task.</p>
      * 
      * @param request UpdateBackupRequest
      * @param headers map
@@ -5791,7 +5802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the description of a backup job.</p>
+     * <p>Updates the description of a backup task.</p>
      * 
      * @param request UpdateBackupRequest
      * @return UpdateBackupResponse
@@ -5995,7 +6006,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</p>
+     * <p>Modifies the name of a Serverless StarRocks instance.</p>
      * 
      * @param request UpdateInstanceNameRequest
      * @param headers map
@@ -6033,7 +6044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of an E-MapReduce (EMR) Serverless StarRocks instance.</p>
+     * <p>Modifies the name of a Serverless StarRocks instance.</p>
      * 
      * @param request UpdateInstanceNameRequest
      * @return UpdateInstanceNameResponse
@@ -6101,7 +6112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</p>
+     * <p>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</p>
      * 
      * @param request UpdatePublicNetworkStatusRequest
      * @param headers map
@@ -6147,7 +6158,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or performs shutdown of the Internet-facing SLB for FE and BE nodes.</p>
+     * <p>Enables or initiates a shutdown of the Internet-facing SLB for FE and BE nodes.</p>
      * 
      * @param request UpdatePublicNetworkStatusRequest
      * @return UpdatePublicNetworkStatusResponse
@@ -6163,7 +6174,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</p>
+     * <p>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</p>
      * 
      * @param request UpgradeVersionRequest
      * @param headers map
@@ -6212,7 +6223,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance must be in the Running state when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks has two levels of version definition: the major version displayed in the &quot;Version&quot; field on the cluster details page, and the minor version displayed in the &quot;Minor Version&quot; field on the cluster details page. This operation can be used to upgrade either the minor version or the major version. You can call the QueryUpgradableVersions operation to query the versions to which a cluster can be upgraded.</p>
+     * <p>Upgrades the version of a Serverless StarRocks instance. Serverless StarRocks uses a two-tier versioning system: the major version displayed as &quot;Version&quot; and the minor version displayed as &quot;Minor Version&quot; on the cluster details page. This operation upgrades either the major or minor version. Call the QueryUpgradableVersions operation to query the available upgrades for the cluster.</p>
      * 
      * @param request UpgradeVersionRequest
      * @return UpgradeVersionResponse

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteGatewayResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>24151320976****</p>
+     * <p>true</p>
      */
     @NameInMap("Data")
     public Boolean data;
@@ -50,7 +50,7 @@ public class DeleteGatewayResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

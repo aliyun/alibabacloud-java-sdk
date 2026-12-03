@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeNodeGroupsResponseBody extends TeaModel {
     /**
-     * <p>The details of the permission check failure.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -38,7 +38,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The HTTP status code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -65,7 +65,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of returned entries.</p>
+     * <p>The total number of query results.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -209,6 +209,90 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone extends TeaModel {
+        /**
+         * <p>The vSwitch ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-example-k</p>
+         */
+        @NameInMap("vswId")
+        public String vswId;
+
+        /**
+         * <p>The zone ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-k</p>
+         */
+        @NameInMap("zoneId")
+        public String zoneId;
+
+        public static DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone build(java.util.Map<String, ?> map) throws Exception {
+            DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone self = new DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone setVswId(String vswId) {
+            this.vswId = vswId;
+            return this;
+        }
+        public String getVswId() {
+            return this.vswId;
+        }
+
+        public DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone setZoneId(String zoneId) {
+            this.zoneId = zoneId;
+            return this;
+        }
+        public String getZoneId() {
+            return this.zoneId;
+        }
+
+    }
+
+    public static class DescribeNodeGroupsResponseBodyDataScaleOutZones extends TeaModel {
+        /**
+         * <p>The vSwitch ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-example-k</p>
+         */
+        @NameInMap("vswId")
+        public String vswId;
+
+        /**
+         * <p>The zone ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-k</p>
+         */
+        @NameInMap("zoneId")
+        public String zoneId;
+
+        public static DescribeNodeGroupsResponseBodyDataScaleOutZones build(java.util.Map<String, ?> map) throws Exception {
+            DescribeNodeGroupsResponseBodyDataScaleOutZones self = new DescribeNodeGroupsResponseBodyDataScaleOutZones();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeNodeGroupsResponseBodyDataScaleOutZones setVswId(String vswId) {
+            this.vswId = vswId;
+            return this;
+        }
+        public String getVswId() {
+            return this.vswId;
+        }
+
+        public DescribeNodeGroupsResponseBodyDataScaleOutZones setZoneId(String zoneId) {
+            this.zoneId = zoneId;
+            return this;
+        }
+        public String getZoneId() {
+            return this.zoneId;
+        }
+
+    }
+
     public static class DescribeNodeGroupsResponseBodyData extends TeaModel {
         /**
          * <p>The account status. Valid values:</p>
@@ -224,11 +308,11 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String accountStatus;
 
         /**
-         * <p>The compute group architecture. Valid values:</p>
+         * <p>The architecture of the compute group. Valid values:</p>
          * <ul>
-         * <li>onEci: Deployed on ECI.</li>
-         * <li>onECS: Deployed on ECS.</li>
-         * <li>onBareMetal: Deployed on a bare metal resource pool.</li>
+         * <li>onEci: Deployed based on Elastic Container Instance (ECI).</li>
+         * <li>onECS: Deployed based on Elastic Compute Service (ECS).</li>
+         * <li>onBareMetal: Deployed based on a bare metal resource pool.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +322,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String architecture;
 
         /**
-         * <p>The creation time of the compute group. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the compute group was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742179008000</p>
@@ -247,7 +331,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public Long beginTime;
 
         /**
-         * <p>The instance ID corresponding to the bill. For the default compute groups (the FE compute group and the default BE compute group), the value of this field is the instance ID. Otherwise, the value is the compute group ID.</p>
+         * <p>The ID of the instance associated with the bill. For the default compute groups (the FE compute group and the default BE compute group), the value is the instance ID. Otherwise, the value is the compute group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-96f3bc7f04b2****</p>
@@ -281,7 +365,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String componentType;
 
         /**
-         * <p>The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU consists of one CPU core and 4 GiB of memory. When SpecType is set to memory-enhanced instance family, one CU consists of one CPU core and 8 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -299,7 +383,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public Boolean defaultGroup;
 
         /**
-         * <p>The compute group description.</p>
+         * <p>The description of the compute group.</p>
          * 
          * <strong>example:</strong>
          * <p>ETL compute group</p>
@@ -335,7 +419,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public Boolean enablePublicNetwork;
 
         /**
-         * <p>The compute group endpoint.</p>
+         * <p>The endpoint of the compute group.</p>
          * 
          * <strong>example:</strong>
          * <p>be-c-79b0bb9f58ef****-internal.starrocks.aliyuncs.com</p>
@@ -344,7 +428,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>The expiration time of the compute group. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the compute group expires. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742179008000</p>
@@ -371,7 +455,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is localSSD or bigData.</p>
+         * <p>The local SSD instance type of the node group. This value is valid only when the compute group is deployed based on ECS instances and SpecType is set to localSSD or bigData.</p>
          * 
          * <strong>example:</strong>
          * <p>local_ssd_4_4xlarge</p>
@@ -380,7 +464,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String localStorageInstanceType;
 
         /**
-         * <p>The ratio of memory size to the number of CUs. The value is 8 when SpecType is the memory-enhanced instance family, and 4 for other specification types.</p>
+         * <p>The ratio of memory size to the number of CUs. The value is 8 when SpecType is set to memory-enhanced instance family, and 4 for other specification types.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -407,7 +491,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public String nodeGroupName;
 
         /**
-         * <p>The information about the nodes contained in the compute group.</p>
+         * <p>The information about the nodes in the compute group.</p>
          */
         @NameInMap("NodeInfo")
         public java.util.List<DescribeNodeGroupsResponseBodyDataNodeInfo> nodeInfo;
@@ -415,8 +499,8 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ol>
-         * <li>Subscription (prePaid).</li>
-         * <li>Pay-as-you-go (postPaid).</li>
+         * <li>prePaid: subscription.</li>
+         * <li>postPaid: pay-as-you-go.</li>
          * </ol>
          * 
          * <strong>example:</strong>
@@ -462,7 +546,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public Long runningTime;
 
         /**
-         * <p>The compute group specification type. Valid values:</p>
+         * <p>The specification type of the compute group. Valid values:</p>
          * <ul>
          * <li>standard: Standard Edition.</li>
          * <li>localSSD: Local SSD.</li>
@@ -497,7 +581,7 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
          * <li>UPGRADING: Upgrading.</li>
          * <li>ENABLE_PUBLIC_NETWORK: Enabling public network access.</li>
          * <li>DISABLE_PUBLIC_NETWORK: Disabling public network access.</li>
-         * <li>SWITCH_AZ: Switching the zone.</li>
+         * <li>SWITCH_AZ: Switching zones.</li>
          * <li>DISABLE: Disabled.</li>
          * <li>DELETING: Deleting.</li>
          * <li>DELETED: Deleted.</li>
@@ -512,10 +596,10 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         /**
          * <p>The performance level (PL) of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>pl0: Up to 10,000 random read/write IOPS per disk.</li>
-         * <li>pl1: Up to 50,000 random read/write IOPS per disk.</li>
-         * <li>pl2: Up to 100,000 random read/write IOPS per disk.</li>
-         * <li>pl3: Up to 1,000,000 random read/write IOPS per disk.</li>
+         * <li>pl0: A single disk delivers up to 10,000 random read/write IOPS.</li>
+         * <li>pl1: A single disk delivers up to 50,000 random read/write IOPS.</li>
+         * <li>pl2: A single disk delivers up to 100,000 random read/write IOPS.</li>
+         * <li>pl3: A single disk delivers up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -549,6 +633,33 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
         public Integer targetElasticNodeNumber;
 
         /**
+         * <p>The number of WAL disks per node in a dual-disk KV compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("WalDiskNumber")
+        public Integer walDiskNumber;
+
+        /**
+         * <p>The ESSD performance level of the WAL disks in a dual-disk KV compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        @NameInMap("WalStoragePerformanceLevel")
+        public String walStoragePerformanceLevel;
+
+        /**
+         * <p>The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
+        @NameInMap("WalStorageSize")
+        public Integer walStorageSize;
+
+        /**
          * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
@@ -556,6 +667,51 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
          */
         @NameInMap("ZoneId")
         public String zoneId;
+
+        /**
+         * <p>The ID of the data storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000000001</p>
+         */
+        @NameInMap("dataStorageVolumeId")
+        public String dataStorageVolumeId;
+
+        /**
+         * <p>Indicates whether the compute group is associated with a managed KV storage volume.</p>
+         */
+        @NameInMap("managedKvStorage")
+        public Boolean managedKvStorage;
+
+        /**
+         * <p>The preferred zone and vSwitch for scaling out the compute group.</p>
+         */
+        @NameInMap("preferredScaleOutZone")
+        public DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone preferredScaleOutZone;
+
+        /**
+         * <p>The list of zones and vSwitches available for scaling out the compute group.</p>
+         */
+        @NameInMap("scaleOutZones")
+        public java.util.List<DescribeNodeGroupsResponseBodyDataScaleOutZones> scaleOutZones;
+
+        /**
+         * <p>The ID of the WAL storage volume bound to the current KV compute group. This parameter is returned when you query a specific KV compute group and the request includes the storage volume ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>00000000-0000-0000-0000-000000000002</p>
+         */
+        @NameInMap("walStorageVolumeId")
+        public String walStorageVolumeId;
+
+        /**
+         * <p>The type of the compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GENERAL</p>
+         */
+        @NameInMap("warehouseType")
+        public String warehouseType;
 
         public static DescribeNodeGroupsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             DescribeNodeGroupsResponseBodyData self = new DescribeNodeGroupsResponseBodyData();
@@ -818,12 +974,84 @@ public class DescribeNodeGroupsResponseBody extends TeaModel {
             return this.targetElasticNodeNumber;
         }
 
+        public DescribeNodeGroupsResponseBodyData setWalDiskNumber(Integer walDiskNumber) {
+            this.walDiskNumber = walDiskNumber;
+            return this;
+        }
+        public Integer getWalDiskNumber() {
+            return this.walDiskNumber;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setWalStoragePerformanceLevel(String walStoragePerformanceLevel) {
+            this.walStoragePerformanceLevel = walStoragePerformanceLevel;
+            return this;
+        }
+        public String getWalStoragePerformanceLevel() {
+            return this.walStoragePerformanceLevel;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setWalStorageSize(Integer walStorageSize) {
+            this.walStorageSize = walStorageSize;
+            return this;
+        }
+        public Integer getWalStorageSize() {
+            return this.walStorageSize;
+        }
+
         public DescribeNodeGroupsResponseBodyData setZoneId(String zoneId) {
             this.zoneId = zoneId;
             return this;
         }
         public String getZoneId() {
             return this.zoneId;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setDataStorageVolumeId(String dataStorageVolumeId) {
+            this.dataStorageVolumeId = dataStorageVolumeId;
+            return this;
+        }
+        public String getDataStorageVolumeId() {
+            return this.dataStorageVolumeId;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setManagedKvStorage(Boolean managedKvStorage) {
+            this.managedKvStorage = managedKvStorage;
+            return this;
+        }
+        public Boolean getManagedKvStorage() {
+            return this.managedKvStorage;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setPreferredScaleOutZone(DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone preferredScaleOutZone) {
+            this.preferredScaleOutZone = preferredScaleOutZone;
+            return this;
+        }
+        public DescribeNodeGroupsResponseBodyDataPreferredScaleOutZone getPreferredScaleOutZone() {
+            return this.preferredScaleOutZone;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setScaleOutZones(java.util.List<DescribeNodeGroupsResponseBodyDataScaleOutZones> scaleOutZones) {
+            this.scaleOutZones = scaleOutZones;
+            return this;
+        }
+        public java.util.List<DescribeNodeGroupsResponseBodyDataScaleOutZones> getScaleOutZones() {
+            return this.scaleOutZones;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setWalStorageVolumeId(String walStorageVolumeId) {
+            this.walStorageVolumeId = walStorageVolumeId;
+            return this;
+        }
+        public String getWalStorageVolumeId() {
+            return this.walStorageVolumeId;
+        }
+
+        public DescribeNodeGroupsResponseBodyData setWarehouseType(String warehouseType) {
+            this.warehouseType = warehouseType;
+            return this;
+        }
+        public String getWarehouseType() {
+            return this.warehouseType;
         }
 
     }

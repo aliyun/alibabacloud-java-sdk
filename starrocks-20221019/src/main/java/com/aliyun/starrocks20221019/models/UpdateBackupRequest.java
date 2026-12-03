@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateBackupRequest extends TeaModel {
     /**
-     * <p>The ID of the region where the cluster is located.</p>
+     * <p>The region ID of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,7 +14,7 @@ public class UpdateBackupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the backup job.</p>
+     * <p>The ID of the backup task.</p>
      * 
      * <strong>example:</strong>
      * <p>bk-t1232839</p>
@@ -23,7 +23,7 @@ public class UpdateBackupRequest extends TeaModel {
     public String backupTaskId;
 
     /**
-     * <p>The description of the backup.</p>
+     * <p>The backup description.</p>
      * 
      * <strong>example:</strong>
      * <p>backupTask-desc1</p>

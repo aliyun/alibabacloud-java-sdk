@@ -14,7 +14,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Instance information.</p>
+     * <p>The instance information.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -23,7 +23,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>Error code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParams</p>
@@ -32,7 +32,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>Error message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid params: [instance not exists].</p>
@@ -41,7 +41,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B1DBBA4E-6CD4-54F7-81E4-12C3425AB519</p>
@@ -59,7 +59,7 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

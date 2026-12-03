@@ -8,7 +8,7 @@ public class IsolateLeaderResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>24151320976****</p>
+     * <p>true</p>
      */
     @NameInMap("Data")
     public Boolean data;
@@ -32,7 +32,7 @@ public class IsolateLeaderResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class IsolateLeaderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

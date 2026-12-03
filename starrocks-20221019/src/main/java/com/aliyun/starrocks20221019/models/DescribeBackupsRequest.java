@@ -59,7 +59,7 @@ public class DescribeBackupsRequest extends TeaModel {
     public String statuses;
 
     /**
-     * <p>The end time of the backup task query. The time is a UNIX timestamp in seconds.</p>
+     * <p>The end time of the backup task query. The time is a UNIX timestamp measured in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1747728000</p>
@@ -68,7 +68,7 @@ public class DescribeBackupsRequest extends TeaModel {
     public Long timePeriodEndTime;
 
     /**
-     * <p>The start time of the backup task query. The time is a UNIX timestamp in seconds.</p>
+     * <p>The start time of the backup task query. The time is a UNIX timestamp measured in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1747708000</p>

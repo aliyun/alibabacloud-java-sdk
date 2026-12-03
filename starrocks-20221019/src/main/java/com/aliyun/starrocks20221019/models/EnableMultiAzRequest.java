@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableMultiAzRequest extends TeaModel {
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>c-238sjh237s12***</p>
@@ -14,13 +14,13 @@ public class EnableMultiAzRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Multi-zone information.</p>
+     * <p>The multi-zone information.</p>
      */
     @NameInMap("observers")
     public java.util.List<EnableMultiAzRequestObservers> observers;
 
     /**
-     * <p>Coupon.</p>
+     * <p>The coupon.</p>
      * 
      * <strong>example:</strong>
      * <p>youhuiquan_12378dfj6</p>
@@ -59,7 +59,7 @@ public class EnableMultiAzRequest extends TeaModel {
 
     public static class EnableMultiAzRequestObservers extends TeaModel {
         /**
-         * <p>vSwitch ID.</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-x1232js012</p>
@@ -68,7 +68,7 @@ public class EnableMultiAzRequest extends TeaModel {
         public String vswId;
 
         /**
-         * <p>Zone ID.</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-h</p>

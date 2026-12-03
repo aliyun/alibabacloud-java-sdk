@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyCuRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:</p>
+     * <p>Specifies whether to automatically purchase and pay for all products specified in the Products parameter.</p>
      * <ul>
-     * <li>true: Enables automatic payment.</li>
-     * <li>false: Disables automatic payment.</li>
+     * <li>true: Automatically pays.</li>
+     * <li>false: Does not automatically pay.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,10 +22,9 @@ public class ModifyCuRequest extends TeaModel {
 
     /**
      * <p>Specifies whether to restart in fast restart mode. Default value: false.</p>
-     * <p>Valid values:</p>
      * <ul>
-     * <li>true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.</li>
-     * <li>false: Restarts the compute nodes in rolling restart mode.</li>
+     * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.</li>
+     * <li>false: Restarts compute nodes in rolling restart mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>

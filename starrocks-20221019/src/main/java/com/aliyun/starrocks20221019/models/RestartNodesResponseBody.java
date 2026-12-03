@@ -14,10 +14,10 @@ public class RestartNodesResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Instance information.</p>
+     * <p>Indicates whether the operation is successful.</p>
      * 
      * <strong>example:</strong>
-     * <p>24151320976****</p>
+     * <p>true</p>
      */
     @NameInMap("Data")
     public Boolean data;
@@ -41,7 +41,7 @@ public class RestartNodesResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -59,7 +59,7 @@ public class RestartNodesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

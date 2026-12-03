@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class QueryModifyDiskNumberPriceRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DATA</p>
+     */
+    @NameInMap("DiskRole")
+    public String diskRole;
+
+    /**
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +24,7 @@ public class QueryModifyDiskNumberPriceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the compute group.</p>
+     * <p>The compute group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +34,7 @@ public class QueryModifyDiskNumberPriceRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The ID of the coupon.</p>
+     * <p>The coupon ID.</p>
      * 
      * <strong>example:</strong>
      * <p>youhuiquan_12378dfj6</p>
@@ -38,7 +47,7 @@ public class QueryModifyDiskNumberPriceRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>500</p>
+     * <p>16</p>
      */
     @NameInMap("Target")
     public Integer target;
@@ -46,6 +55,14 @@ public class QueryModifyDiskNumberPriceRequest extends TeaModel {
     public static QueryModifyDiskNumberPriceRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryModifyDiskNumberPriceRequest self = new QueryModifyDiskNumberPriceRequest();
         return TeaModel.build(map, self);
+    }
+
+    public QueryModifyDiskNumberPriceRequest setDiskRole(String diskRole) {
+        this.diskRole = diskRole;
+        return this;
+    }
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     public QueryModifyDiskNumberPriceRequest setInstanceId(String instanceId) {

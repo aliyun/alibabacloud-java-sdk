@@ -14,7 +14,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The ID of the order.</p>
+     * <p>The order ID.</p>
      */
     @NameInMap("Data")
     public QueryModifyDiskNumberPriceResponseBodyData data;
@@ -38,7 +38,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP status code of the request.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -47,7 +47,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>
@@ -56,7 +56,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -127,7 +127,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskNumberPriceResponseBodyDataComponentPrices extends TeaModel {
         /**
-         * <p>The name of the component.</p>
+         * <p>The component name.</p>
          * 
          * <strong>example:</strong>
          * <p>disk</p>
@@ -136,7 +136,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public String componentName;
 
         /**
-         * <p>The discount amount for the order.</p>
+         * <p>The order discount amount.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -145,7 +145,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float discountAmount;
 
         /**
-         * <p>The original amount.</p>
+         * <p>The original price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -154,7 +154,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float originalAmount;
 
         /**
-         * <p>The final amount, which equals the original amount minus the discount.</p>
+         * <p>The final price, which is the original price minus the discount.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -203,7 +203,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo extends TeaModel {
         /**
-         * <p>The discount rate.</p>
+         * <p>The price reduction ratio.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -212,7 +212,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float cheapRate;
 
         /**
-         * <p>The total official price after discount.</p>
+         * <p>The total official website price after the price reduction.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -221,7 +221,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float cheapStandAmount;
 
         /**
-         * <p>Indicates whether to show the discount amount.</p>
+         * <p>Indicates whether to display the price reduction margin.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -230,7 +230,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Boolean isShow;
 
         /**
-         * <p>The original total official price.</p>
+         * <p>The original total official website price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -279,7 +279,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions extends TeaModel {
         /**
-         * <p>The description of the coupon.</p>
+         * <p>The coupon description.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_desc</p>
@@ -288,7 +288,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public String promotionDesc;
 
         /**
-         * <p>The name of the coupon.</p>
+         * <p>The coupon name.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -297,7 +297,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public String promotionName;
 
         /**
-         * <p>The ID of the coupon.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -338,7 +338,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskNumberPriceResponseBodyDataRules extends TeaModel {
         /**
-         * <p>The number of Elastic Compute Service (ECS) instances for which you want to query the price. Valid values: 1 to 1000. Default value: 1.</p>
+         * <p>The quantity used to query the price of bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.</p>
          * <p>Default value: 1.</p>
          * 
          * <strong>example:</strong>
@@ -348,7 +348,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float amount;
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_12hus92</p>
@@ -357,7 +357,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the rule.</p>
+         * <p>The rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6yhsi10223</p>
@@ -398,7 +398,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskNumberPriceResponseBodyData extends TeaModel {
         /**
-         * <p>The prices of components.</p>
+         * <p>The component prices.</p>
          */
         @NameInMap("ComponentPrices")
         public java.util.List<QueryModifyDiskNumberPriceResponseBodyDataComponentPrices> componentPrices;
@@ -413,16 +413,13 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The total official price after discount.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>17629</p>
+         * <p>The total official website price after the price reduction.</p>
          */
         @NameInMap("DepreciateInfo")
         public QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo depreciateInfo;
 
         /**
-         * <p>The discount amount = original amount − payable amount on the bill (including coupon deductions).</p>
+         * <p>The discount amount. Discount amount = Original amount - Payable amount (including coupon deductions).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -437,7 +434,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public java.util.List<QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions> optionalPromotions;
 
         /**
-         * <p>The original amount = catalog price × usage.</p>
+         * <p>The original price. Original amount = List price × Billable usage.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -446,13 +443,13 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float originalAmount;
 
         /**
-         * <p>The list of rules that match your request. Each item is a matching rule. Only matching rule information and the location of each matching rule are returned.</p>
+         * <p>The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the hit rules are returned.</p>
          */
         @NameInMap("Rules")
         public java.util.List<QueryModifyDiskNumberPriceResponseBodyDataRules> rules;
 
         /**
-         * <p>The discounted price.</p>
+         * <p>The discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -461,7 +458,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float standDiscountPrice;
 
         /**
-         * <p>The official discounted price.</p>
+         * <p>The official website discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -470,7 +467,7 @@ public class QueryModifyDiskNumberPriceResponseBody extends TeaModel {
         public Float standPrice;
 
         /**
-         * <p>The final amount.</p>
+         * <p>The transaction amount.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>

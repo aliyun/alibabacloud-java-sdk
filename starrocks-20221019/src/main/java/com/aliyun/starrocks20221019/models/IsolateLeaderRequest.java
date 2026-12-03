@@ -14,7 +14,7 @@ public class IsolateLeaderRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.</p>
+     * <p>Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

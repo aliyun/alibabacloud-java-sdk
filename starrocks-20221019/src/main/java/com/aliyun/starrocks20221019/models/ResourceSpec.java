@@ -23,7 +23,7 @@ public class ResourceSpec extends TeaModel {
     public Integer diskNumber;
 
     /**
-     * <p>Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \&quot;Local SSD / Large-capacity Storage\&quot;</p>
+     * <p>Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to &quot;Local SSD / Large-capacity Storage&quot;</p>
      * 
      * <strong>example:</strong>
      * <p>local_ssd_4_4xlarge</p>

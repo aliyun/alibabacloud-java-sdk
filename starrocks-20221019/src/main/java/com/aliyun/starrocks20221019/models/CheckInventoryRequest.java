@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckInventoryRequest extends TeaModel {
     /**
-     * <p>Cluster information.</p>
+     * <p>The cluster information.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -34,7 +34,7 @@ public class CheckInventoryRequest extends TeaModel {
     public String clusterInfo;
 
     /**
-     * <p>Zone.</p>
+     * <p>The zone.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>

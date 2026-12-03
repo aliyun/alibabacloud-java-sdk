@@ -14,10 +14,10 @@ public class ModifyUserPasswordRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The client\&quot;s new password.</p>
+     * <p>The new password for the client.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>12****</p>
      */
     @NameInMap("Password")
     public String password;

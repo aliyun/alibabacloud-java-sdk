@@ -14,7 +14,7 @@ public class RestartNodesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Information about compute group nodes to restart.</p>
+     * <p>The compute group nodes to restart.</p>
      */
     @NameInMap("RestartNodeGroups")
     public java.util.List<RestartNodesRequestRestartNodeGroups> restartNodeGroups;
@@ -42,12 +42,10 @@ public class RestartNodesRequest extends TeaModel {
 
     public static class RestartNodesRequestRestartNodeGroups extends TeaModel {
         /**
-         * <p>Whether to use fast restart mode. Default is false.</p>
+         * <p>Specifies whether to restart the nodes in fast restart mode. Default value: false.</p>
          * <ul>
-         * <li><p>true: Restart compute nodes in fast mode. Nodes restart in multiple batches. Within each batch, nodes restart in parallel. Batches execute sequentially.</p>
-         * </li>
-         * <li><p>false: Restart compute nodes using rolling restart.</p>
-         * </li>
+         * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</li>
+         * <li>false: Restarts compute nodes in rolling restart mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -66,7 +64,7 @@ public class RestartNodesRequest extends TeaModel {
         public String nodeGroupId;
 
         /**
-         * <p>List of node IDs.</p>
+         * <p>The list of node IDs.</p>
          */
         @NameInMap("NodeIds")
         public java.util.List<String> nodeIds;

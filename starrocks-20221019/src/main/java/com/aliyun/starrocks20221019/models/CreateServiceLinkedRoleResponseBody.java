@@ -14,7 +14,7 @@ public class CreateServiceLinkedRoleResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Indicates whether the role was successfully created.</p>
+     * <p>Indicates whether the role is created successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class CreateServiceLinkedRoleResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP status code of the request.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

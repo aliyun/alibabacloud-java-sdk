@@ -14,7 +14,7 @@ public class SwitchActiveStandbyZonesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the target zone.</p>
+     * <p>The target zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-k</p>

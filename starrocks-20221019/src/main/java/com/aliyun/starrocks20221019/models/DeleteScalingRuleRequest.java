@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteScalingRuleRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>c-b25e21e24388****</p>
@@ -14,7 +14,7 @@ public class DeleteScalingRuleRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The node group ID.</p>
+     * <p>The ID of the compute group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DeleteScalingRuleRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The ID of the scaling rule to be deleted.</p>
+     * <p>The ID of the scaling rule that you want to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryModifyDiskTypePriceRequest extends TeaModel {
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class QueryModifyDiskTypePriceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Compute group ID.</p>
+     * <p>The compute group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class QueryModifyDiskTypePriceRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>Coupon ID.</p>
+     * <p>The coupon ID.</p>
      * 
      * <strong>example:</strong>
      * <p>youhuiquan_12378dfj6</p>
@@ -34,7 +34,7 @@ public class QueryModifyDiskTypePriceRequest extends TeaModel {
     public String promotionOptionNo;
 
     /**
-     * <p>Target disk type.</p>
+     * <p>The target disk type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class QueryModifyDiskTypePriceRequest extends TeaModel {
     public String targetDiskType;
 
     /**
-     * <p>Target disk performance.</p>
+     * <p>The target disk performance level.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

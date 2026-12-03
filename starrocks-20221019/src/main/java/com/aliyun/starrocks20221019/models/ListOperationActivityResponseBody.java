@@ -166,6 +166,8 @@ public class ListOperationActivityResponseBody extends TeaModel {
         public String activityStatus;
 
         /**
+         * <p>The number of times the user manually retried the activity in the console.</p>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -182,8 +184,10 @@ public class ListOperationActivityResponseBody extends TeaModel {
         public Long endTime;
 
         /**
+         * <p>The error message of the activity.</p>
+         * 
          * <strong>example:</strong>
-         * <p>Operation ****** retry</p>
+         * <p>The operation timed out. Please try again</p>
          */
         @NameInMap("ErrMessage")
         public String errMessage;

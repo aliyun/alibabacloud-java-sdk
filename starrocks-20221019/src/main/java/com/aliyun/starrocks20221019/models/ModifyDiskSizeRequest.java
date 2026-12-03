@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyDiskSizeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.</p>
+     * <p>Specifies whether to automatically pay for all products specified in the Products parameter.</p>
      * <ul>
-     * <li>true: Automatic payment.</li>
-     * <li>false: No automatic payment.</li>
+     * <li>true: Enables automatic payment.</li>
+     * <li>false: Disables automatic payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,10 +21,19 @@ public class ModifyDiskSizeRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to use the fast restart mode for restart. Default value: false.</p>
+     * <p>The disk role to be adjusted for a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DATA</p>
+     */
+    @NameInMap("DiskRole")
+    public String diskRole;
+
+    /**
+     * <p>Specifies whether to restart in fast restart mode. Default value: false.</p>
      * <ul>
-     * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</li>
-     * <li>false: Restarts compute nodes in rolling restart mode.</li>
+     * <li>true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.</li>
+     * <li>false: Restarts the compute nodes in rolling restart mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,6 +81,15 @@ public class ModifyDiskSizeRequest extends TeaModel {
     @NameInMap("Target")
     public Integer target;
 
+    /**
+     * <p>The target capacity of a single WAL disk when you expand both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
+    @NameInMap("WalTarget")
+    public Integer walTarget;
+
     public static ModifyDiskSizeRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyDiskSizeRequest self = new ModifyDiskSizeRequest();
         return TeaModel.build(map, self);
@@ -83,6 +101,14 @@ public class ModifyDiskSizeRequest extends TeaModel {
     }
     public Boolean getAutoPay() {
         return this.autoPay;
+    }
+
+    public ModifyDiskSizeRequest setDiskRole(String diskRole) {
+        this.diskRole = diskRole;
+        return this;
+    }
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     public ModifyDiskSizeRequest setFastMode(Boolean fastMode) {
@@ -123,6 +149,14 @@ public class ModifyDiskSizeRequest extends TeaModel {
     }
     public Integer getTarget() {
         return this.target;
+    }
+
+    public ModifyDiskSizeRequest setWalTarget(Integer walTarget) {
+        this.walTarget = walTarget;
+        return this;
+    }
+    public Integer getWalTarget() {
+        return this.walTarget;
     }
 
 }

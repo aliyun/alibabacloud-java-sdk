@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateInstanceV1Request extends TeaModel {
     /**
-     * <p>The password of the instance administrator.</p>
+     * <p>The administrator password of the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,8 +23,8 @@ public class CreateInstanceV1Request extends TeaModel {
     /**
      * <p>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</p>
      * <ul>
-     * <li>true: Enables automatic payment.</li>
-     * <li>false: Disables automatic payment.</li>
+     * <li>true: Automatic payment.</li>
+     * <li>false: No automatic payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when PayType is set to PrePaid. Default value: false.</p>
+     * <p>Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -43,13 +43,13 @@ public class CreateInstanceV1Request extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The information about the BE or CN compute groups.</p>
+     * <p>The BE or CN compute group information.</p>
      */
     @NameInMap("BackendNodeGroups")
     public java.util.List<CreateInstanceV1RequestBackendNodeGroups> backendNodeGroups;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on your client, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -67,7 +67,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public String dlfCatalogName;
 
     /**
-     * <p>The type of the DLF catalog, such as paimon or iceberg.</p>
+     * <p>The type of the DLF catalog. Valid values: paimon and iceberg.</p>
      * 
      * <strong>example:</strong>
      * <p>paimon</p>
@@ -76,7 +76,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public String dlfCatalogType;
 
     /**
-     * <p>The subscription duration. This parameter takes effect only when PayType is set to PrePaid.</p>
+     * <p>The subscription duration. This parameter is valid only when PayType is set to PrePaid.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -106,7 +106,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public Boolean encrypted;
 
     /**
-     * <p>The information about the FE node groups.</p>
+     * <p>The FE node group information.</p>
      */
     @NameInMap("FrontendNodeGroups")
     public java.util.List<CreateInstanceV1RequestFrontendNodeGroups> frontendNodeGroups;
@@ -115,7 +115,7 @@ public class CreateInstanceV1Request extends TeaModel {
      * <p>The gateway type. Generally, the value is Slb or Privatezone.</p>
      * 
      * <strong>example:</strong>
-     * <p>Traditional\&quot;\&quot;</p>
+     * <p>Traditional&quot;&quot;</p>
      */
     @NameInMap("GatewayType")
     public String gatewayType;
@@ -179,7 +179,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public String packageType;
 
     /**
-     * <p>The billing method of the instance. Valid values:</p>
+     * <p>The billing method. Valid values:</p>
      * <ol>
      * <li>prePaid: subscription.</li>
      * <li>postPaid: pay-as-you-go.</li>
@@ -199,7 +199,7 @@ public class CreateInstanceV1Request extends TeaModel {
      * <li>Month</li>
      * <li>Year</li>
      * </ul>
-     * This parameter takes effect only when PayType is set to PrePaid.
+     * This parameter is valid only when PayType is set to PrePaid.
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -208,7 +208,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public String pricingCycle;
 
     /**
-     * <p>The RAM authentication type. A value of RS indicates a Resource Access Management (RAM) user, and a value of RR indicates a RAM role.</p>
+     * <p>The RAM authentication type. Valid values: RS for Resource Access Management (RAM) user and RR for RAM role.</p>
      * 
      * <strong>example:</strong>
      * <p>RR</p>
@@ -269,7 +269,7 @@ public class CreateInstanceV1Request extends TeaModel {
     public String runMode;
 
     /**
-     * <p>The tags of the instance.</p>
+     * <p>The instance tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<CreateInstanceV1RequestTags> tags;
@@ -581,7 +581,7 @@ public class CreateInstanceV1Request extends TeaModel {
 
     public static class CreateInstanceV1RequestAgentNodeGroup extends TeaModel {
         /**
-         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -606,7 +606,7 @@ public class CreateInstanceV1Request extends TeaModel {
 
     public static class CreateInstanceV1RequestBackendNodeGroups extends TeaModel {
         /**
-         * <p>The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic billing unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -615,7 +615,7 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The number of disks.</p>
+         * <p>The number of cloud disks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -627,13 +627,22 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer diskNumber;
 
         /**
-         * <p>The local SSD instance type of the node group. This parameter is valid only when the instance is based on ECS and SpecType is set to localSSD or bigData.</p>
+         * <p>The local SSD instance type of the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.</p>
          * 
          * <strong>example:</strong>
          * <p>local_ssd_4_4xlarge</p>
          */
         @NameInMap("localStorageInstanceType")
         public String localStorageInstanceType;
+
+        /**
+         * <p>The name of the compute group. The name of the first compute group is fixed as default_warehouse and can be omitted. Other compute groups must have unique names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>analytics</p>
+         */
+        @NameInMap("nodeGroupName")
+        public String nodeGroupName;
 
         /**
          * <p>The number of nodes.</p>
@@ -645,11 +654,11 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer residentNodeNumber;
 
         /**
-         * <p>The instance family category of the compute group. Valid values:</p>
+         * <p>The specification type of the compute group. Valid values:</p>
          * <ul>
          * <li>standard: Standard.</li>
          * <li>localSSD: Local SSD.</li>
-         * <li>bigData: Large storage.</li>
+         * <li>bigData: Large-capacity storage.</li>
          * <li>ramEnhanced: Memory-enhanced instance family.</li>
          * <li>networkEnhanced: Network-enhanced.</li>
          * </ul>
@@ -683,6 +692,42 @@ public class CreateInstanceV1Request extends TeaModel {
          */
         @NameInMap("storageSize")
         public Integer storageSize;
+
+        /**
+         * <p>The number of write-ahead log disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("walDiskNumber")
+        public Integer walDiskNumber;
+
+        /**
+         * <p>The ESSD performance level of the write-ahead log disks in a dual-disk KV compute group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        @NameInMap("walStoragePerformanceLevel")
+        public String walStoragePerformanceLevel;
+
+        /**
+         * <p>The capacity of a single write-ahead log disk in a dual-disk KV compute group. Unit: GiB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
+        @NameInMap("walStorageSize")
+        public Integer walStorageSize;
+
+        /**
+         * <p>The type of the initial compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE. Default value: GENERAL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GENERAL</p>
+         */
+        @NameInMap("warehouseType")
+        public String warehouseType;
 
         /**
          * <p>The zone ID.</p>
@@ -722,6 +767,14 @@ public class CreateInstanceV1Request extends TeaModel {
             return this.localStorageInstanceType;
         }
 
+        public CreateInstanceV1RequestBackendNodeGroups setNodeGroupName(String nodeGroupName) {
+            this.nodeGroupName = nodeGroupName;
+            return this;
+        }
+        public String getNodeGroupName() {
+            return this.nodeGroupName;
+        }
+
         public CreateInstanceV1RequestBackendNodeGroups setResidentNodeNumber(Integer residentNodeNumber) {
             this.residentNodeNumber = residentNodeNumber;
             return this;
@@ -754,6 +807,38 @@ public class CreateInstanceV1Request extends TeaModel {
             return this.storageSize;
         }
 
+        public CreateInstanceV1RequestBackendNodeGroups setWalDiskNumber(Integer walDiskNumber) {
+            this.walDiskNumber = walDiskNumber;
+            return this;
+        }
+        public Integer getWalDiskNumber() {
+            return this.walDiskNumber;
+        }
+
+        public CreateInstanceV1RequestBackendNodeGroups setWalStoragePerformanceLevel(String walStoragePerformanceLevel) {
+            this.walStoragePerformanceLevel = walStoragePerformanceLevel;
+            return this;
+        }
+        public String getWalStoragePerformanceLevel() {
+            return this.walStoragePerformanceLevel;
+        }
+
+        public CreateInstanceV1RequestBackendNodeGroups setWalStorageSize(Integer walStorageSize) {
+            this.walStorageSize = walStorageSize;
+            return this;
+        }
+        public Integer getWalStorageSize() {
+            return this.walStorageSize;
+        }
+
+        public CreateInstanceV1RequestBackendNodeGroups setWarehouseType(String warehouseType) {
+            this.warehouseType = warehouseType;
+            return this;
+        }
+        public String getWarehouseType() {
+            return this.warehouseType;
+        }
+
         public CreateInstanceV1RequestBackendNodeGroups setZoneId(String zoneId) {
             this.zoneId = zoneId;
             return this;
@@ -766,7 +851,7 @@ public class CreateInstanceV1Request extends TeaModel {
 
     public static class CreateInstanceV1RequestFrontendNodeGroups extends TeaModel {
         /**
-         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -775,7 +860,7 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The number of disks.</p>
+         * <p>The number of cloud disks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -811,7 +896,7 @@ public class CreateInstanceV1Request extends TeaModel {
         public String specType;
 
         /**
-         * <p>The performance level (PL) of the cloud disk. Only pl1 is supported, where a single disk delivers up to 50,000 random read/write IOPS.</p>
+         * <p>The performance level (PL) of the cloud disk. Only pl1 is supported. A single disk delivers up to 50,000 random read/write IOPS.</p>
          * 
          * <strong>example:</strong>
          * <p>pl1</p>
@@ -910,7 +995,7 @@ public class CreateInstanceV1Request extends TeaModel {
 
     public static class CreateInstanceV1RequestObserverNodeGroups extends TeaModel {
         /**
-         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.</p>
+         * <p>The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -919,7 +1004,7 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The number of disks.</p>
+         * <p>The number of cloud disks.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -928,7 +1013,7 @@ public class CreateInstanceV1Request extends TeaModel {
         public Integer diskNumber;
 
         /**
-         * <p>The instance specification for local SSDs. You do not need to specify this parameter for the Observer compute group.</p>
+         * <p>The instance type of the local SSD. You do not need to specify this parameter for the Observer compute group.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>

@@ -40,7 +40,7 @@ public class DescribeInstanceConfigsRequest extends TeaModel {
     public String configType;
 
     /**
-     * <p>The description of the configuration item\&quot;s feature.</p>
+     * <p>The description of the configuration item&quot;s feature.</p>
      * 
      * <strong>example:</strong>
      * <p>是否开启 UDF。</p>

@@ -38,7 +38,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -56,7 +56,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -127,7 +127,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskSizePriceResponseBodyDataComponentPrices extends TeaModel {
         /**
-         * <p>The component name. Defaults to the component ID.</p>
+         * <p>The component name. The default value is the component ID.</p>
          * 
          * <strong>example:</strong>
          * <p>disk_size</p>
@@ -221,10 +221,10 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         public Float cheapStandAmount;
 
         /**
-         * <p>Indicates whether to display the price reduction.</p>
+         * <p>Indicates whether the price reduction margin is displayed.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>false</p>
          */
         @NameInMap("IsShow")
         public Boolean isShow;
@@ -405,12 +405,9 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         /**
          * <p>The currency. Valid values:</p>
          * <ul>
-         * <li><p>CNY: Chinese Yuan.</p>
-         * </li>
-         * <li><p>USD: US Dollar.</p>
-         * </li>
-         * <li><p>JPY: Japanese Yen.</p>
-         * </li>
+         * <li>CNY: Chinese Yuan.</li>
+         * <li>USD: US Dollar.</li>
+         * <li>JPY: Japanese Yen.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,16 +417,13 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>Indicates whether to display the price reduction.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * <p>Indicates whether the price reduction margin is displayed.</p>
          */
         @NameInMap("DepreciateInfo")
         public QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo depreciateInfo;
 
         /**
-         * <p>The discount amount. Discount amount = original amount - billable amount (including coupon deductions).</p>
+         * <p>The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -444,7 +438,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         public java.util.List<QueryModifyDiskSizePriceResponseBodyDataOptionalPromotions> optionalPromotions;
 
         /**
-         * <p>The original price. Original amount = catalog price × billing usage.</p>
+         * <p>The original price, which equals the list price multiplied by the billable usage.</p>
          * 
          * <strong>example:</strong>
          * <p>9872</p>
@@ -459,7 +453,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         public java.util.List<QueryModifyDiskSizePriceResponseBodyDataRules> rules;
 
         /**
-         * <p>The discounted price based on the official website discount.</p>
+         * <p>The discounted price based on official website discounts.</p>
          * 
          * <strong>example:</strong>
          * <p>9872</p>
@@ -477,7 +471,7 @@ public class QueryModifyDiskSizePriceResponseBody extends TeaModel {
         public Float standPrice;
 
         /**
-         * <p>The amount.</p>
+         * <p>The transaction amount.</p>
          * 
          * <strong>example:</strong>
          * <p>9872</p>

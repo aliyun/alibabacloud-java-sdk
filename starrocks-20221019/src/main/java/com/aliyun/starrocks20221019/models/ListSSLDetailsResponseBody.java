@@ -146,7 +146,7 @@ public class ListSSLDetailsResponseBody extends TeaModel {
         public Boolean isValid;
 
         /**
-         * <p>The Distinguished Name (DN) of the certificate\&quot;s issuer. For a system-generated certificate, this value matches the <code>SubjectDN</code>. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.</p>
+         * <p>The Distinguished Name (DN) of the certificate&quot;s issuer. For a system-generated certificate, this value matches the <code>SubjectDN</code>. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>CN=fe-sr-cn-xxx123-internal.starrocks.aliyuncs.com, OU=Aliyun Big Data Platform EMR StarRocks, O=Aliyun, L=BJ, ST=CN, C=CN</p>
@@ -155,7 +155,7 @@ public class ListSSLDetailsResponseBody extends TeaModel {
         public String issuerDN;
 
         /**
-         * <p>The end time of the certificate\&quot;s validity period.</p>
+         * <p>The end time of the certificate&quot;s validity period.</p>
          * 
          * <strong>example:</strong>
          * <p>1751010702000</p>
@@ -164,7 +164,7 @@ public class ListSSLDetailsResponseBody extends TeaModel {
         public Long notAfter;
 
         /**
-         * <p>The start time of the certificate\&quot;s validity period.</p>
+         * <p>The start time of the certificate&quot;s validity period.</p>
          * 
          * <strong>example:</strong>
          * <p>1751000702000</p>
@@ -202,7 +202,7 @@ public class ListSSLDetailsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The subject\&quot;s Distinguished Name (DN), which includes the following information:</p>
+         * <p>The subject&quot;s Distinguished Name (DN), which includes the following information:</p>
          * <ul>
          * <li><p><strong>C</strong>: The country code where the organization is located.</p>
          * </li>

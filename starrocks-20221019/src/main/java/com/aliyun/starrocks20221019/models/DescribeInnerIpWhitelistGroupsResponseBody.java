@@ -23,7 +23,7 @@ public class DescribeInnerIpWhitelistGroupsResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP status code of the request.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class DescribeInnerIpWhitelistGroupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -50,7 +50,7 @@ public class DescribeInnerIpWhitelistGroupsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>List of devices.</p>
+     * <p>The list of devices.</p>
      */
     @NameInMap("data")
     public java.util.List<DescribeInnerIpWhitelistGroupsResponseBodyData> data;

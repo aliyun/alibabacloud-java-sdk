@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDiskNumberRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.</p>
+     * <p>Specifies whether to automatically pay for all products specified in the Products parameter.</p>
      * <ul>
      * <li>true: Automatic payment.</li>
      * <li>false: No automatic payment.</li>
@@ -21,10 +21,19 @@ public class ModifyDiskNumberRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to use the fast restart mode. Default value: false.</p>
+     * <p>The disk role to be adjusted for a dual-disk KV compute group. DATA indicates a data cloud disk, and WAL indicates a write-ahead log disk. Omit this parameter for a single-disk compute group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DATA</p>
+     */
+    @NameInMap("DiskRole")
+    public String diskRole;
+
+    /**
+     * <p>Specifies whether to restart in fast restart mode. Default value: false.</p>
      * <ul>
-     * <li>true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.</li>
-     * <li>false: Restarts compute nodes in rolling restart mode.</li>
+     * <li>true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.</li>
+     * <li>false: Restarts the compute nodes in rolling restart mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,6 +92,14 @@ public class ModifyDiskNumberRequest extends TeaModel {
     }
     public Boolean getAutoPay() {
         return this.autoPay;
+    }
+
+    public ModifyDiskNumberRequest setDiskRole(String diskRole) {
+        this.diskRole = diskRole;
+        return this;
+    }
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     public ModifyDiskNumberRequest setFastMode(Boolean fastMode) {

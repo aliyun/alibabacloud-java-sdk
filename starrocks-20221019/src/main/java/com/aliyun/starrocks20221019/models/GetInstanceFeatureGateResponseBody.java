@@ -142,9 +142,85 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         return this.total;
     }
 
+    public static class GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets extends TeaModel {
+        /**
+         * <p>The name of the data storage volume in the volume set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example_data_volume</p>
+         */
+        @NameInMap("dataVolume")
+        public String dataVolume;
+
+        /**
+         * <p>The ID of the reserved volume set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-volume-set</p>
+         */
+        @NameInMap("setId")
+        public String setId;
+
+        /**
+         * <p>The name of the write-ahead log storage volume in the volume set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example_wal_volume</p>
+         */
+        @NameInMap("walVolume")
+        public String walVolume;
+
+        /**
+         * <p>The name of the compute group associated with the volume set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>analytics</p>
+         */
+        @NameInMap("warehouseName")
+        public String warehouseName;
+
+        public static GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets build(java.util.Map<String, ?> map) throws Exception {
+            GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets self = new GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets();
+            return TeaModel.build(map, self);
+        }
+
+        public GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets setDataVolume(String dataVolume) {
+            this.dataVolume = dataVolume;
+            return this;
+        }
+        public String getDataVolume() {
+            return this.dataVolume;
+        }
+
+        public GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets setSetId(String setId) {
+            this.setId = setId;
+            return this;
+        }
+        public String getSetId() {
+            return this.setId;
+        }
+
+        public GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets setWalVolume(String walVolume) {
+            this.walVolume = walVolume;
+            return this;
+        }
+        public String getWalVolume() {
+            return this.walVolume;
+        }
+
+        public GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets setWarehouseName(String warehouseName) {
+            this.warehouseName = warehouseName;
+            return this;
+        }
+        public String getWarehouseName() {
+            return this.warehouseName;
+        }
+
+    }
+
     public static class GetInstanceFeatureGateResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the restart process can be controlled from the console.</p>
+         * <p>Specifies whether controlling the restart process from the console is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -153,7 +229,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean consoleControlRestart;
 
         /**
-         * <p>Indicates whether materialized view management is supported.</p>
+         * <p>Specifies whether managing materialized views is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -162,7 +238,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean enableManageMv;
 
         /**
-         * <p>Indicates whether fully managed security groups are supported.</p>
+         * <p>Specifies whether fully managed security groups are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -171,7 +247,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean fullManagedSecurityGroup;
 
         /**
-         * <p>Indicates whether mounting DLF meta tokens is supported.</p>
+         * <p>Specifies whether mounting DLF meta tokens is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -198,11 +274,14 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         @NameInMap("SupportBackup")
         public Boolean supportBackup;
 
+        /**
+         * <p>Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.</p>
+         */
         @NameInMap("SupportConvertComputeFreeToPostPaid")
         public Boolean supportConvertComputeFreeToPostPaid;
 
         /**
-         * <p>Indicates whether agent creation is supported.</p>
+         * <p>Specifies whether creating agents is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -211,7 +290,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportCreateAgent;
 
         /**
-         * <p>Indicates whether compute groups of non-standard specifications can be created.</p>
+         * <p>Specifies whether creating compute groups of instance types other than standard is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -220,7 +299,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportCreateNonStandardNodeGroup;
 
         /**
-         * <p>Indicates whether elastic ephemeral disks are supported.</p>
+         * <p>Specifies whether elastic ephemeral disks are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -229,7 +308,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportEed;
 
         /**
-         * <p>Indicates whether AI functions are supported.</p>
+         * <p>Specifies whether AI functions are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -238,7 +317,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportEnableAi;
 
         /**
-         * <p>Indicates whether SSL can be enabled.</p>
+         * <p>Specifies whether enabling SSL is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -247,7 +326,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportEnableSSL;
 
         /**
-         * <p>Indicates whether fast restart is supported during configuration changes.</p>
+         * <p>Specifies whether fast restart is supported during configuration changes.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -256,7 +335,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportFastModeModifyConfig;
 
         /**
-         * <p>Indicates whether resources can be modified by using fast restart.</p>
+         * <p>Specifies whether modifying resources by using fast restart is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -265,7 +344,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportFastModeModifyResource;
 
         /**
-         * <p>Indicates whether fast restart is supported.</p>
+         * <p>Specifies whether fast restart is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -274,7 +353,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportFastRestart;
 
         /**
-         * <p>Indicates whether FE gateways are supported.</p>
+         * <p>Specifies whether FE gateways are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -283,7 +362,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportFeGateway;
 
         /**
-         * <p>Indicates whether custom domain names are supported.</p>
+         * <p>Specifies whether custom domain names are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -292,7 +371,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportHostAlias;
 
         /**
-         * <p>Indicates whether the time zone can be modified.</p>
+         * <p>Specifies whether modifying the time zone is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -301,7 +380,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportModifyTimezone;
 
         /**
-         * <p>Indicates whether multi-zone deployment of Observers is supported.</p>
+         * <p>Specifies whether deploying Observers across multiple zones is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -310,7 +389,7 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportMultiAZ;
 
         /**
-         * <p>Indicates whether compute nodes are used.</p>
+         * <p>Specifies whether using compute nodes is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -319,13 +398,37 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean useComputeNode;
 
         /**
-         * <p>Specifies whether the compaction service is supported.</p>
+         * <p>The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UNSUPPORTED_VERSION</p>
+         */
+        @NameInMap("kvComputeGroupUnavailableReason")
+        public String kvComputeGroupUnavailableReason;
+
+        /**
+         * <p>The list of reserved managed KV volume sets. This list is not returned in the current version.</p>
+         */
+        @NameInMap("managedKvVolumeSets")
+        public java.util.List<GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets> managedKvVolumeSets;
+
+        /**
+         * <p>The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UNSUPPORTED_VERSION</p>
+         */
+        @NameInMap("multimodalComputeGroupUnavailableReason")
+        public String multimodalComputeGroupUnavailableReason;
+
+        /**
+         * <p>Specifies whether Compaction Service is supported.</p>
          */
         @NameInMap("supportCompactionService")
         public Boolean supportCompactionService;
 
         /**
-         * <p>Specifies whether the compaction service whitelist feature is supported.</p>
+         * <p>Specifies whether the Compaction Service whitelist feature is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -334,10 +437,43 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
         public Boolean supportCompactionServiceWhiteList;
 
         /**
-         * <p>Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.</p>
+         * <p>Specifies whether the current instance supports creating KV compute groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("supportKvComputeGroup")
+        public Boolean supportKvComputeGroup;
+
+        /**
+         * <p>Specifies whether load-based auto scaling rules are supported.</p>
          */
         @NameInMap("supportLoadBasedAutoScaling")
         public Boolean supportLoadBasedAutoScaling;
+
+        /**
+         * <p>Specifies whether the current instance supports creating multimodal compute groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("supportMultimodalComputeGroup")
+        public Boolean supportMultimodalComputeGroup;
+
+        /**
+         * <p>Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("supportSplitKvDisks")
+        public Boolean supportSplitKvDisks;
+
+        /**
+         * <p>The types of compute groups that can be created in the current DPI engine version.</p>
+         */
+        @NameInMap("supportedWarehouseTypes")
+        public java.util.List<String> supportedWarehouseTypes;
 
         public static GetInstanceFeatureGateResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetInstanceFeatureGateResponseBodyData self = new GetInstanceFeatureGateResponseBodyData();
@@ -504,6 +640,30 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
             return this.useComputeNode;
         }
 
+        public GetInstanceFeatureGateResponseBodyData setKvComputeGroupUnavailableReason(String kvComputeGroupUnavailableReason) {
+            this.kvComputeGroupUnavailableReason = kvComputeGroupUnavailableReason;
+            return this;
+        }
+        public String getKvComputeGroupUnavailableReason() {
+            return this.kvComputeGroupUnavailableReason;
+        }
+
+        public GetInstanceFeatureGateResponseBodyData setManagedKvVolumeSets(java.util.List<GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets> managedKvVolumeSets) {
+            this.managedKvVolumeSets = managedKvVolumeSets;
+            return this;
+        }
+        public java.util.List<GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets> getManagedKvVolumeSets() {
+            return this.managedKvVolumeSets;
+        }
+
+        public GetInstanceFeatureGateResponseBodyData setMultimodalComputeGroupUnavailableReason(String multimodalComputeGroupUnavailableReason) {
+            this.multimodalComputeGroupUnavailableReason = multimodalComputeGroupUnavailableReason;
+            return this;
+        }
+        public String getMultimodalComputeGroupUnavailableReason() {
+            return this.multimodalComputeGroupUnavailableReason;
+        }
+
         public GetInstanceFeatureGateResponseBodyData setSupportCompactionService(Boolean supportCompactionService) {
             this.supportCompactionService = supportCompactionService;
             return this;
@@ -520,12 +680,44 @@ public class GetInstanceFeatureGateResponseBody extends TeaModel {
             return this.supportCompactionServiceWhiteList;
         }
 
+        public GetInstanceFeatureGateResponseBodyData setSupportKvComputeGroup(Boolean supportKvComputeGroup) {
+            this.supportKvComputeGroup = supportKvComputeGroup;
+            return this;
+        }
+        public Boolean getSupportKvComputeGroup() {
+            return this.supportKvComputeGroup;
+        }
+
         public GetInstanceFeatureGateResponseBodyData setSupportLoadBasedAutoScaling(Boolean supportLoadBasedAutoScaling) {
             this.supportLoadBasedAutoScaling = supportLoadBasedAutoScaling;
             return this;
         }
         public Boolean getSupportLoadBasedAutoScaling() {
             return this.supportLoadBasedAutoScaling;
+        }
+
+        public GetInstanceFeatureGateResponseBodyData setSupportMultimodalComputeGroup(Boolean supportMultimodalComputeGroup) {
+            this.supportMultimodalComputeGroup = supportMultimodalComputeGroup;
+            return this;
+        }
+        public Boolean getSupportMultimodalComputeGroup() {
+            return this.supportMultimodalComputeGroup;
+        }
+
+        public GetInstanceFeatureGateResponseBodyData setSupportSplitKvDisks(Boolean supportSplitKvDisks) {
+            this.supportSplitKvDisks = supportSplitKvDisks;
+            return this;
+        }
+        public Boolean getSupportSplitKvDisks() {
+            return this.supportSplitKvDisks;
+        }
+
+        public GetInstanceFeatureGateResponseBodyData setSupportedWarehouseTypes(java.util.List<String> supportedWarehouseTypes) {
+            this.supportedWarehouseTypes = supportedWarehouseTypes;
+            return this;
+        }
+        public java.util.List<String> getSupportedWarehouseTypes() {
+            return this.supportedWarehouseTypes;
         }
 
     }

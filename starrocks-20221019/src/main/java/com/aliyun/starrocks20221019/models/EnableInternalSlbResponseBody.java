@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableInternalSlbResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the internal SLB was enabled. Valid values: true, false.</p>
+     * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -50,7 +50,7 @@ public class EnableInternalSlbResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values: true, false.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

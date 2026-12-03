@@ -127,7 +127,7 @@ public class ModifySpecTypePreCheckResponseBody extends TeaModel {
 
     public static class ModifySpecTypePreCheckResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the number of CUs can be modified.</p>
+         * <p>Indicates whether the number of compute units (CUs) can be modified.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

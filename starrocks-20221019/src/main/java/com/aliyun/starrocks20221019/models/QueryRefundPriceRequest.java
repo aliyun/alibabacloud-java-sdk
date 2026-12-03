@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryRefundPriceRequest extends TeaModel {
     /**
-     * <p>A comma-separated list of instance IDs to cancel.</p>
+     * <p>The IDs of the instances to unsubscribe from. Separate multiple instance IDs with commas.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-1syeu23,ng-81293sa</p>
@@ -14,7 +14,7 @@ public class QueryRefundPriceRequest extends TeaModel {
     public String billingInstanceIds;
 
     /**
-     * <p>The instance ID. This field is deprecated.</p>
+     * <p>The instance ID. <strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>c-82su12s0kl12</p>

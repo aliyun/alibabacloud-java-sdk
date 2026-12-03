@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryRefundPriceResponseBody extends TeaModel {
     /**
-     * <p>The access denied detail.</p>
+     * <p>AccessDeniedDetail</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -59,7 +59,7 @@ public class QueryRefundPriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>The request result.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

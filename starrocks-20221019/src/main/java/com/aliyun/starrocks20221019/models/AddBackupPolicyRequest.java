@@ -43,13 +43,14 @@ public class AddBackupPolicyRequest extends TeaModel {
     /**
      * <p>Specifies the execution type of the time rule. Valid values:</p>
      * <ul>
-     * <li>DAILY: Repeats daily.</li>
-     * <li>WEEKLY: Repeats weekly.</li>
-     * <li>MONTHLY: Repeats monthly.</li>
+     * <li>Daily: Repeats daily.</li>
+     * <li>Weekly: Repeats weekly.</li>
+     * <li>Monthly: Repeats monthly.</li>
+     * <li>Once: Executes only once.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>MONTHLY</p>
+     * <p>Monthly</p>
      */
     @NameInMap("RecurrenceType")
     public String recurrenceType;

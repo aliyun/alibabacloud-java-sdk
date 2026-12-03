@@ -125,6 +125,31 @@ public class DescribeInstancesResponseBody extends TeaModel {
         return this.total;
     }
 
+    public static class DescribeInstancesResponseBodyDataStorageVolumes extends TeaModel {
+        /**
+         * <p>The name of the storage volume.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>builtin_storage_volume</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        public static DescribeInstancesResponseBodyDataStorageVolumes build(java.util.Map<String, ?> map) throws Exception {
+            DescribeInstancesResponseBodyDataStorageVolumes self = new DescribeInstancesResponseBodyDataStorageVolumes();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeInstancesResponseBodyDataStorageVolumes setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+    }
+
     public static class DescribeInstancesResponseBodyDataTags extends TeaModel {
         /**
          * <p>The tag key.</p>
@@ -228,7 +253,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
 
     public static class DescribeInstancesResponseBodyData extends TeaModel {
         /**
-         * <p>The network access control list (ACL) ID.</p>
+         * <p>The network ACL ID.</p>
          * 
          * <strong>example:</strong>
          * <p>acl-bp1xc6b9vs013jjtp****</p>
@@ -237,7 +262,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String aclId;
 
         /**
-         * <p>The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.</p>
+         * <p>The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>af-498ae4af</p>
@@ -246,7 +271,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String aiFunctionClusterId;
 
         /**
-         * <p>The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.</p>
+         * <p>The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>fe-af-498ae4af-internal.starrocks.aliyuncs.com</p>
@@ -266,9 +291,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
         /**
          * <p>The instance architecture. Valid values:</p>
          * <ul>
-         * <li>onEci: Deployed based on Elastic Container Instance (ECI).</li>
-         * <li>onECS: Deployed based on Elastic Compute Service (ECS).</li>
-         * <li>onBareMetal: Deployed based on bare metal resource pools.</li>
+         * <li>onEci: Deployed on ECI.</li>
+         * <li>onECS: Deployed on ECS.</li>
+         * <li>onBareMetal: Deployed on bare metal resource pools.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -278,7 +303,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String architecture;
 
         /**
-         * <p>The time when the cluster was created.</p>
+         * <p>The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>1733292921000</p>
@@ -286,6 +311,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
         @NameInMap("BeginTime")
         public Long beginTime;
 
+        /**
+         * <p>Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.</p>
+         */
         @NameInMap("ComputeFree")
         public Boolean computeFree;
 
@@ -338,16 +366,16 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Boolean encrypted;
 
         /**
-         * <p>The end-of-support date for the cluster version.</p>
+         * <p>The expiration date of the cluster version support. The date format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
-         * <p>2026-07</p>
+         * <p>2026-07-30</p>
          */
         @NameInMap("EosDate")
         public String eosDate;
 
         /**
-         * <p>The expiration time of the cluster.</p>
+         * <p>The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>4889001600000</p>
@@ -377,16 +405,16 @@ public class DescribeInstancesResponseBody extends TeaModel {
          * <p>The instance status. Valid values:</p>
          * <ul>
          * <li>not_init: Not initialized.</li>
-         * <li>unpaid: Unpaid.</li>
+         * <li>unpaid: Pending payment.</li>
          * <li>paid: Paid.</li>
          * <li>creating: Creating.</li>
          * <li>creating_failed: Creation failed.</li>
          * <li>created: Created.</li>
          * <li>running: Running.</li>
-         * <li>updating: Upgrading.</li>
+         * <li>updating: Updating.</li>
          * <li>agent_creating: Creating the agent.</li>
          * <li>agent_scaling_up: Scaling up the agent.</li>
-         * <li>modifying_config: Updating configurations.</li>
+         * <li>modifying_config: Updating the configuration.</li>
          * <li>scaling_out: Scaling out.</li>
          * <li>restarting: Restarting.</li>
          * <li>scaling_in: Scaling in.</li>
@@ -398,8 +426,8 @@ public class DescribeInstancesResponseBody extends TeaModel {
          * <li>convert_from_trial_to_official: Converting the edition.</li>
          * <li>migration_cluster_to_serverless: Migrating the cluster.</li>
          * <li>modifying_timezone: Modifying the time zone.</li>
-         * <li>switch_az: Switching the primary and secondary zones.</li>
-         * <li>enabling: Recovering.</li>
+         * <li>switch_az: Switching between primary and secondary zones.</li>
+         * <li>enabling: Resuming.</li>
          * <li>disable: Unavailable.</li>
          * <li>actively_disabled: Unavailable.</li>
          * <li>deleting: Deleting.</li>
@@ -415,7 +443,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String instanceStatus;
 
         /**
-         * <p>Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.</p>
+         * <p>Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -548,7 +576,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String runMode;
 
         /**
-         * <p>The running time of the cluster. Unit: seconds.</p>
+         * <p>The duration for which the cluster has been running. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3645445</p>
@@ -557,7 +585,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Long runningTime;
 
         /**
-         * <p>Indicates whether the managed security group is used.</p>
+         * <p>Indicates whether it is a managed security group.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -575,13 +603,19 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String sgId;
 
         /**
+         * <p>The list of storage volumes.</p>
+         */
+        @NameInMap("StorageVolumes")
+        public java.util.List<DescribeInstancesResponseBodyDataStorageVolumes> storageVolumes;
+
+        /**
          * <p>The tags bound to the instance.</p>
          */
         @NameInMap("Tags")
         public java.util.List<DescribeInstancesResponseBodyDataTags> tags;
 
         /**
-         * <p>The vSwitches.</p>
+         * <p>The list of vSwitches.</p>
          */
         @NameInMap("VSwitches")
         public java.util.List<DescribeInstancesResponseBodyDataVSwitches> vSwitches;
@@ -872,6 +906,14 @@ public class DescribeInstancesResponseBody extends TeaModel {
         }
         public String getSgId() {
             return this.sgId;
+        }
+
+        public DescribeInstancesResponseBodyData setStorageVolumes(java.util.List<DescribeInstancesResponseBodyDataStorageVolumes> storageVolumes) {
+            this.storageVolumes = storageVolumes;
+            return this;
+        }
+        public java.util.List<DescribeInstancesResponseBodyDataStorageVolumes> getStorageVolumes() {
+            return this.storageVolumes;
         }
 
         public DescribeInstancesResponseBodyData setTags(java.util.List<DescribeInstancesResponseBodyDataTags> tags) {

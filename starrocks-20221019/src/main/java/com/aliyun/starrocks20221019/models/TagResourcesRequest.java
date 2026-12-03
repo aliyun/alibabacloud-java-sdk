@@ -15,7 +15,7 @@ public class TagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>A list of resource IDs. The list can contain up to 50 IDs.</p>
+     * <p>The list of resource IDs. Up to 50 items are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ResourceId")
@@ -32,7 +32,7 @@ public class TagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>A list of tags to add. The list can contain up to 20 tags.</p>
+     * <p>The list of tags to add. Up to 20 items are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Tag")

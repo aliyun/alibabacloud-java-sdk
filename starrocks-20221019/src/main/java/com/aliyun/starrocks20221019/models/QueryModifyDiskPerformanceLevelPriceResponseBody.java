@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
     /**
-     * <p>The details about access denial.</p>
+     * <p>AccessDeniedDetail</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;PolicyType&quot;: &quot;AccountLevelIdentityBasedPolicy&quot;,     &quot;AuthPrincipalOwnerId&quot;: &quot;xxx&quot;,     &quot;EncodedDiagnosticMessage&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalType&quot;: &quot;xxx&quot;,     &quot;AuthPrincipalDisplayName&quot;: &quot;xxx&quot;,     &quot;NoPermissionType&quot;: &quot;ImplicitDeny&quot;,     &quot;AuthAction&quot;: &quot;sr:xxx&quot;   }</p>
@@ -38,7 +38,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP status code of the request.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -56,7 +56,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -127,7 +127,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskPerformanceLevelPriceResponseBodyDataComponentPrices extends TeaModel {
         /**
-         * <p>Resource group ID</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>disk_type</p>
@@ -212,7 +212,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Float cheapRate;
 
         /**
-         * <p>The total official price after the price reduction.</p>
+         * <p>The total official website price after the price reduction.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -221,7 +221,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Float cheapStandAmount;
 
         /**
-         * <p>Indicates whether to display the price reduction range.</p>
+         * <p>Indicates whether the price reduction margin is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -230,7 +230,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Boolean isShow;
 
         /**
-         * <p>The original total official price.</p>
+         * <p>The original total official website price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -338,7 +338,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
 
     public static class QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules extends TeaModel {
         /**
-         * <p>The number of purchased resources.</p>
+         * <p>The quantity of purchased resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -405,12 +405,9 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         /**
          * <p>The currency. Valid values:</p>
          * <ul>
-         * <li><p>CNY: Chinese Yuan.</p>
-         * </li>
-         * <li><p>USD: US Dollar.</p>
-         * </li>
-         * <li><p>JPY: Japanese Yen.</p>
-         * </li>
+         * <li>CNY: Chinese yuan.</li>
+         * <li>USD: US dollar.</li>
+         * <li>JPY: Japanese yen.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,16 +417,13 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The total official price after the price reduction.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>17629</p>
+         * <p>The total official website price after the price reduction.</p>
          */
         @NameInMap("DepreciateInfo")
         public QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo depreciateInfo;
 
         /**
-         * <p>The discount amount. Discount amount = Original price - Amount payable (including the amount deducted by coupons).</p>
+         * <p>The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -444,7 +438,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public java.util.List<QueryModifyDiskPerformanceLevelPriceResponseBodyDataOptionalPromotions> optionalPromotions;
 
         /**
-         * <p>The original price. Original price = List price × Usage.</p>
+         * <p>The original price. Original amount = List price × Billable usage.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -453,13 +447,13 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Float originalAmount;
 
         /**
-         * <p>A list of hit rules. Each item is a rule. Only information about the hit rules and their locations is returned.</p>
+         * <p>The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the rule hits are returned.</p>
          */
         @NameInMap("Rules")
         public java.util.List<QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules> rules;
 
         /**
-         * <p>The discounted price based on the official discount.</p>
+         * <p>The discount price based on the official website discount.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -468,7 +462,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Float standDiscountPrice;
 
         /**
-         * <p>The official discounted price.</p>
+         * <p>The official website discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>
@@ -477,7 +471,7 @@ public class QueryModifyDiskPerformanceLevelPriceResponseBody extends TeaModel {
         public Float standPrice;
 
         /**
-         * <p>The amount.</p>
+         * <p>The transaction amount.</p>
          * 
          * <strong>example:</strong>
          * <p>17629</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RebootECSResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the reboot succeeded.</p>
+     * <p>Indicates whether the restart is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -50,7 +50,7 @@ public class RebootECSResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

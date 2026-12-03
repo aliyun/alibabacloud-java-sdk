@@ -24,7 +24,7 @@ public class UpdatePublicNetworkStatusRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the compute group.</p>
+     * <p>The compute group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-3d5ce6454354****</p>

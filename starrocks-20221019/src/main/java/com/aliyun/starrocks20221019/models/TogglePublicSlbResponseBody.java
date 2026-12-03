@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class TogglePublicSlbResponseBody extends TeaModel {
     /**
-     * <p>Returned data.</p>
+     * <p>Indicates whether the operation is successful.</p>
      * 
      * <strong>example:</strong>
-     * <p>24151320976****</p>
+     * <p>true</p>
      */
     @NameInMap("Data")
     public Boolean data;
 
     /**
-     * <p>Error code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParams</p>
@@ -23,7 +23,7 @@ public class TogglePublicSlbResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>Error message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid params: [instance not exists].</p>
@@ -32,7 +32,7 @@ public class TogglePublicSlbResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class TogglePublicSlbResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>32A44F0D-BFF6-5664-999A-218BBDE7****</p>
@@ -50,7 +50,7 @@ public class TogglePublicSlbResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Is the request successful?</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

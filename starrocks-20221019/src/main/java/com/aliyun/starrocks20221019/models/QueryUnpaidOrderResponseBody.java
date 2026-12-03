@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryUnpaidOrderResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The returned order ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>4125345****</p>
      */
     @NameInMap("Data")
     public Long data;
@@ -50,7 +50,7 @@ public class QueryUnpaidOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

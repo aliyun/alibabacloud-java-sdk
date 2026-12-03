@@ -23,7 +23,7 @@ public class RebootECSRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The reboot time for the instance.</p>
+     * <p>The restart time of the instance, specified as a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1772076782</p>

@@ -15,12 +15,10 @@ public class QueryUpgradableVersionsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to query the minor versions that you can upgrade to. Default value: true. Valid values:</p>
+     * <p>Specifies whether to query the list of upgradable minor versions. Default value: true. Valid values:</p>
      * <ul>
-     * <li><p>true: The minor versions that you can upgrade to.</p>
-     * </li>
-     * <li><p>false: The major versions that you can upgrade to.</p>
-     * </li>
+     * <li>true: Queries the list of upgradable minor versions.</li>
+     * <li>false: Queries the list of upgradable major versions.</li>
      * </ul>
      * 
      * <strong>example:</strong>

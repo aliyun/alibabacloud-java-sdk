@@ -34,7 +34,7 @@ public class QueryModifyCuPriceRequest extends TeaModel {
     public String promotionOptionNo;
 
     /**
-     * <p>The target CU count.</p>
+     * <p>The target number of CUs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

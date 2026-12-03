@@ -215,7 +215,7 @@ public class DescribeInstanceConfigsResponseBody extends TeaModel {
         public String defaultValue;
 
         /**
-         * <p>The description of the configuration item\&quot;s feature.</p>
+         * <p>The description of the configuration item&quot;s feature.</p>
          * 
          * <strong>example:</strong>
          * <p>是否开启 UDF。</p>
@@ -284,7 +284,7 @@ public class DescribeInstanceConfigsResponseBody extends TeaModel {
         public String valueRange;
 
         /**
-         * <p>The data type of the configuration item\&quot;s value.</p>
+         * <p>The data type of the configuration item&quot;s value.</p>
          * 
          * <strong>example:</strong>
          * <p>INT</p>

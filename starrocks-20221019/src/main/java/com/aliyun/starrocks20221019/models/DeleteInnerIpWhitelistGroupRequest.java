@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class DeleteInnerIpWhitelistGroupRequest extends TeaModel {
     /**
-     * <p>Internal network whitelist group name.</p>
+     * <p>The name of the internal network whitelist group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test-g1</p>
+     * <p>t1</p>
      */
     @NameInMap("InnerIpWhitelistGroupId")
     public String innerIpWhitelistGroupId;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

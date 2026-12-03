@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyNodeNumberRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:</p>
+     * <p>Specifies whether automatic payment is enabled for all products specified in the Products parameter.</p>
      * <ul>
-     * <li>true: Automatic payment.</li>
-     * <li>false: No automatic payment.</li>
+     * <li>true: Enables automatic payment.</li>
+     * <li>false: Disables automatic payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class ModifyNodeNumberRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.</p>
+     * <p>The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -69,7 +69,7 @@ public class ModifyNodeNumberRequest extends TeaModel {
     public Integer target;
 
     /**
-     * <p>The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.</p>
+     * <p>The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>

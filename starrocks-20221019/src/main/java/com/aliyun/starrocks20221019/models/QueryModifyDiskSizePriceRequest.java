@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class QueryModifyDiskSizePriceRequest extends TeaModel {
     /**
-     * <p>Instance ID.</p>
+     * <p>The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DATA</p>
+     */
+    @NameInMap("DiskRole")
+    public String diskRole;
+
+    /**
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +24,7 @@ public class QueryModifyDiskSizePriceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Compute group ID.</p>
+     * <p>The compute group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +34,7 @@ public class QueryModifyDiskSizePriceRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>Coupon ID.</p>
+     * <p>The coupon ID.</p>
      * 
      * <strong>example:</strong>
      * <p>youhuiquan_12378dfj6</p>
@@ -34,7 +43,7 @@ public class QueryModifyDiskSizePriceRequest extends TeaModel {
     public String promotionOptionNo;
 
     /**
-     * <p>Target disk size. Unit: GB.</p>
+     * <p>The target disk size. Unit: GB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,9 +52,26 @@ public class QueryModifyDiskSizePriceRequest extends TeaModel {
     @NameInMap("Target")
     public Integer target;
 
+    /**
+     * <p>The target capacity of a single WAL disk when you query the price for expanding both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
+    @NameInMap("WalTarget")
+    public Integer walTarget;
+
     public static QueryModifyDiskSizePriceRequest build(java.util.Map<String, ?> map) throws Exception {
         QueryModifyDiskSizePriceRequest self = new QueryModifyDiskSizePriceRequest();
         return TeaModel.build(map, self);
+    }
+
+    public QueryModifyDiskSizePriceRequest setDiskRole(String diskRole) {
+        this.diskRole = diskRole;
+        return this;
+    }
+    public String getDiskRole() {
+        return this.diskRole;
     }
 
     public QueryModifyDiskSizePriceRequest setInstanceId(String instanceId) {
@@ -78,6 +104,14 @@ public class QueryModifyDiskSizePriceRequest extends TeaModel {
     }
     public Integer getTarget() {
         return this.target;
+    }
+
+    public QueryModifyDiskSizePriceRequest setWalTarget(Integer walTarget) {
+        this.walTarget = walTarget;
+        return this;
+    }
+    public Integer getWalTarget() {
+        return this.walTarget;
     }
 
 }

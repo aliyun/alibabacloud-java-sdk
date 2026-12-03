@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class QueryRenewPriceResponseBody extends TeaModel {
     /**
-     * <p>Response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public java.util.List<QueryRenewPriceResponseBodyData> data;
 
     /**
-     * <p>Error code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParams</p>
@@ -20,7 +20,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>Error message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -29,7 +29,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>HTTP status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>32A44F0D-BFF6-5664-999A-218BBDE74XXX</p>
@@ -47,7 +47,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -110,7 +110,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
 
     public static class QueryRenewPriceResponseBodyDataDepreciateInfo extends TeaModel {
         /**
-         * <p>Discount rate.</p>
+         * <p>The price reduction rate.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -119,7 +119,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float cheapRate;
 
         /**
-         * <p>Total official price after discount.</p>
+         * <p>The total official price after the price reduction.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>
@@ -128,7 +128,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float cheapStandAmount;
 
         /**
-         * <p>Indicates whether the discount amount is displayed.</p>
+         * <p>Indicates whether the price reduction margin is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -137,7 +137,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Boolean isShow;
 
         /**
-         * <p>Original total official price.</p>
+         * <p>The original total official price.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>
@@ -186,7 +186,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
 
     public static class QueryRenewPriceResponseBodyDataOptionalPromotions extends TeaModel {
         /**
-         * <p>Coupon description.</p>
+         * <p>The coupon description.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_desc</p>
@@ -195,7 +195,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public String promotionDesc;
 
         /**
-         * <p>Coupon name.</p>
+         * <p>The coupon name.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -204,7 +204,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public String promotionName;
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The coupon ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_12378dfj6</p>
@@ -245,7 +245,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
 
     public static class QueryRenewPriceResponseBodyDataRules extends TeaModel {
         /**
-         * <p>Resource count.</p>
+         * <p>The resource count.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -254,7 +254,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float amount;
 
         /**
-         * <p>Rule name.</p>
+         * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>rule_8syh2j121ns</p>
@@ -263,7 +263,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Rule ID.</p>
+         * <p>The rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8su2i3hsdf128</p>
@@ -304,7 +304,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
 
     public static class QueryRenewPriceResponseBodyData extends TeaModel {
         /**
-         * <p>Billing instance ID. For the default compute group (FE compute group and default BE compute group), this value is the instance ID. Otherwise, it is the compute group ID.</p>
+         * <p>The instance ID corresponding to the bill. For the default compute groups, including the FE compute group and the default BE compute group, the value of this field is the instance ID. Otherwise, the value is the compute group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-96f3bc7f04b2****</p>
@@ -313,7 +313,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public String billingInstanceId;
 
         /**
-         * <p>Currency.</p>
+         * <p>The currency.</p>
          * 
          * <strong>example:</strong>
          * <p>CNY</p>
@@ -322,16 +322,13 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>Total official price after discount.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>9812</p>
+         * <p>The total official price after the price reduction.</p>
          */
         @NameInMap("DepreciateInfo")
         public QueryRenewPriceResponseBodyDataDepreciateInfo depreciateInfo;
 
         /**
-         * <p>Discount amount = original amount − billable amount (including coupon discounts).</p>
+         * <p>The discount amount. The discount amount equals the original amount minus the payable amount, including coupon deductions.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -340,13 +337,13 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float discountAmount;
 
         /**
-         * <p>Coupon ID.</p>
+         * <p>The coupon IDs.</p>
          */
         @NameInMap("OptionalPromotions")
         public java.util.List<QueryRenewPriceResponseBodyDataOptionalPromotions> optionalPromotions;
 
         /**
-         * <p>Original amount = catalog price × usage.</p>
+         * <p>The original price. The original amount equals the list price × the billable usage.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>
@@ -355,13 +352,13 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float originalAmount;
 
         /**
-         * <p>Data structure of the response.</p>
+         * <p>The returned data structure.</p>
          */
         @NameInMap("Rules")
         public java.util.List<QueryRenewPriceResponseBodyDataRules> rules;
 
         /**
-         * <p>Discounted price based on the official discount.</p>
+         * <p>The discounted price based on official website discounts.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>
@@ -370,7 +367,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float standDiscountPrice;
 
         /**
-         * <p>Official discounted price.</p>
+         * <p>The official discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>
@@ -379,7 +376,7 @@ public class QueryRenewPriceResponseBody extends TeaModel {
         public Float standPrice;
 
         /**
-         * <p>Amount.</p>
+         * <p>The amount.</p>
          * 
          * <strong>example:</strong>
          * <p>9812</p>

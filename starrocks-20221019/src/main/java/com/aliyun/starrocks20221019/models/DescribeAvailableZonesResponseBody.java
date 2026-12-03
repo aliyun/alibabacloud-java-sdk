@@ -38,7 +38,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The HTTP request status code.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -56,7 +56,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -127,13 +127,13 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
 
     public static class DescribeAvailableZonesResponseBodyData extends TeaModel {
         /**
-         * <p>The official version.</p>
+         * <p>The official edition.</p>
          */
         @NameInMap("OfficialAvailableZones")
         public java.util.List<String> officialAvailableZones;
 
         /**
-         * <p>The trial version.</p>
+         * <p>The trial edition.</p>
          */
         @NameInMap("TrialAvailableZones")
         public java.util.List<String> trialAvailableZones;
