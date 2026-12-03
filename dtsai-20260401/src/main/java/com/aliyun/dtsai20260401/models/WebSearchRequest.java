@@ -43,13 +43,22 @@ public class WebSearchRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>This parameter is reserved and does not need to be specified.</p>
+     * <p>Reserved for the system. You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
      */
     @NameInMap("Reserved")
     public java.util.Map<String, ?> reserved;
+
+    /**
+     * <p>The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>baidu</p>
+     */
+    @NameInMap("SearchEngine")
+    public String searchEngine;
 
     /**
      * <p>A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.</p>
@@ -61,7 +70,7 @@ public class WebSearchRequest extends TeaModel {
     public String urlScopeDomains;
 
     /**
-     * <p>The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.</p>
+     * <p>The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.</p>
      * 
      * <strong>example:</strong>
      * <p>allowOnly</p>
@@ -112,6 +121,14 @@ public class WebSearchRequest extends TeaModel {
     }
     public java.util.Map<String, ?> getReserved() {
         return this.reserved;
+    }
+
+    public WebSearchRequest setSearchEngine(String searchEngine) {
+        this.searchEngine = searchEngine;
+        return this;
+    }
+    public String getSearchEngine() {
+        return this.searchEngine;
     }
 
     public WebSearchRequest setUrlScopeDomains(String urlScopeDomains) {

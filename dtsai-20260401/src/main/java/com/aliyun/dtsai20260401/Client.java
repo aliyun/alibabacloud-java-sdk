@@ -669,13 +669,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Region: Only China North 2 (Beijing) is supported.</li>
      * <li>Billing: Free to use during the public preview. No fees are charged.</li>
-     * <li>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+     * <li>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
      * General notes:</li>
-     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </li>
-     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </li>
+     * <li>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </li>
      * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
-     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
-     * <li>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
+     * <li>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -714,6 +714,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Reserved", request.reservedShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.searchEngine)) {
+            query.put("SearchEngine", request.searchEngine);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.urlScopeDomains)) {
             query.put("UrlScopeDomains", request.urlScopeDomains);
         }
@@ -744,13 +748,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Region: Only China North 2 (Beijing) is supported.</li>
      * <li>Billing: Free to use during the public preview. No fees are charged.</li>
-     * <li>SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
+     * <li>SLA: This feature is not covered by the Data Transmission Service (DTS) Service-Level Agreement (SLA) protocol.
      * General notes:</li>
-     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur. </li>
-     * <li>The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content. </li>
+     * <li>WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Deviations, omissions, or errors in understanding may occur. </li>
+     * <li>The information returned by both features is sourced from the public third-party web. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality. </li>
      * <li>DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free. </li>
-     * <li>You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
-     * <li>The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
+     * <li>You must independently evaluate and assume the risks of using the results. Before using the results for decision-making, citation, public release, or commercial purposes, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.</li>
+     * <li>The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.</li>
      * </ul>
      * 
      * <b>summary</b> : 
