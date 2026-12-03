@@ -1,3 +1,6 @@
+2026-12-03 Version: 7.4.0
+- Generated java 2021-02-04 for AIWorkSpace.
+
 2026-11-23 Version: 7.3.7
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DataSources.
 - Update API CreateImageBuild: add request parameters body.BuildConfig.DockerfilePath.

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFeaturesResponseBody extends TeaModel {
     /**
-     * <p>The list of features.</p>
+     * <p>The list of attributes.</p>
      */
     @NameInMap("Features")
     public java.util.List<String> features;
@@ -20,7 +20,7 @@ public class ListFeaturesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of features.</p>
+     * <p>The total number of attributes.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

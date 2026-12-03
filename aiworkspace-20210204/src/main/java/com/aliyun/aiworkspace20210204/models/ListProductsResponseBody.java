@@ -56,7 +56,7 @@ public class ListProductsResponseBody extends TeaModel {
 
     public static class ListProductsResponseBodyProducts extends TeaModel {
         /**
-         * <p>Indicates whether the user has permission to purchase the product.</p>
+         * <p>Whether user has permission to purchase</p>
          */
         @NameInMap("HasPermissionToPurchase")
         public Boolean hasPermissionToPurchase;
@@ -71,7 +71,7 @@ public class ListProductsResponseBody extends TeaModel {
         public Boolean isPurchased;
 
         /**
-         * <p>The product code.</p>
+         * <p>The commodity code.</p>
          * 
          * <strong>example:</strong>
          * <p>DataWorks_isolate</p>
@@ -79,6 +79,12 @@ public class ListProductsResponseBody extends TeaModel {
         @NameInMap("ProductCode")
         public String productCode;
 
+        /**
+         * <p>The product ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PAI_share</p>
+         */
         @NameInMap("ProductId")
         public String productId;
 
@@ -150,6 +156,9 @@ public class ListProductsResponseBody extends TeaModel {
 
         /**
          * <p>The activation URL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://common-buy.aliyun.com/?commodityCode=oss">https://common-buy.aliyun.com/?commodityCode=oss</a></p>
          */
         @NameInMap("OpenUrl")
         public String openUrl;

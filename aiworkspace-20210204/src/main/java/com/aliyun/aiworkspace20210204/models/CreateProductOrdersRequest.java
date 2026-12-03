@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateProductOrdersRequest extends TeaModel {
     /**
-     * <p>Specifies whether automatic payment is applied to all products specified in the Products parameter. Valid values:</p>
+     * <p>Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:</p>
      * <ul>
-     * <li>true: automatic payment</li>
-     * <li>false: no automatic payment</li>
+     * <li>true: Enables automatic payment.</li>
+     * <li>false: Disables automatic payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,8 +107,8 @@ public class CreateProductOrdersRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable auto-renewal. Valid values:</p>
          * <ul>
-         * <li>true: Auto-renewal is enabled.</li>
-         * <li>false: Auto-renewal is disabled.</li>
+         * <li>true: Enables auto-renewal.</li>
+         * <li>false: Disables auto-renewal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class CreateProductOrdersRequest extends TeaModel {
         public Long duration;
 
         /**
-         * <p>The list of instance property information.</p>
+         * <p>The list of instance properties.</p>
          * <ul>
          * <li>DataWorks_share:
          * [ {
@@ -153,7 +153,7 @@ public class CreateProductOrdersRequest extends TeaModel {
          * {
          * &quot;Code&quot;: &quot;ord_time&quot;,
          * &quot;Value&quot;: &quot;1:Hour&quot;,
-         * &quot;Name&quot;: &quot;1 hour&quot;
+         * &quot;Name&quot;: &quot;1 Hour&quot;
          * }
          * ]</li>
          * <li>PAI_share: None</li>
@@ -200,8 +200,8 @@ public class CreateProductOrdersRequest extends TeaModel {
         /**
          * <p>The pricing unit. Valid values:</p>
          * <ul>
-         * <li>Month: Monthly pricing. Only DataWorks_share supports this value.</li>
-         * <li>Hour: Hourly pricing. Only OSS_share and MaxCompute_share support this value.</li>
+         * <li>Month: billed by month. Only DataWorks_share supports Month.</li>
+         * <li>Hour: billed by hour. Only OSS_share and MaxCompute_share support Hour.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,10 +213,10 @@ public class CreateProductOrdersRequest extends TeaModel {
         /**
          * <p>The product code. Valid values:</p>
          * <ul>
-         * <li>DataWorks_share: Pay-as-you-go DataWorks.</li>
-         * <li>MaxCompute_share: Pay-as-you-go MaxCompute.</li>
-         * <li>PAI_share: Pay-as-you-go PAI.</li>
-         * <li>OSS_share: Pay-as-you-go OSS.</li>
+         * <li>DataWorks_share: pay-as-you-go DataWorks.</li>
+         * <li>MaxCompute_share: pay-as-you-go MaxCompute.</li>
+         * <li>PAI_share: pay-as-you-go PAI.</li>
+         * <li>OSS_share: pay-as-you-go OSS.</li>
          * </ul>
          * 
          * <strong>example:</strong>

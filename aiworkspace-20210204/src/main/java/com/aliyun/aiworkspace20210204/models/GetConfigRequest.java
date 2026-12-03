@@ -5,14 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetConfigRequest extends TeaModel {
     /**
-     * <p>The category of the configuration item. The following categories are supported:</p>
+     * <p>The categorization of the configuration item. Valid values:</p>
      * <ul>
-     * <li>CommonResourceConfig: common resource configuration</li>
-     * <li>DLCAutoRecycle: DLC automatic reclamation</li>
+     * <li>CommonResourceConfig: general resource configuration</li>
+     * <li>DLCAutoRecycle: automatic DLC revoke</li>
      * <li>DLCPriorityConfig: DLC priority settings</li>
      * <li>DSWPriorityConfig: DSW priority settings</li>
-     * <li>QuotaMaximumDuration: maximum runtime duration configuration for DLC jobs in a quota</li>
-     * <li>CommonTagConfig: tag settings</li>
+     * <li>QuotaMaximumDuration: maximum runtime of DLC nodes for a quota</li>
+     * <li>CommonTagConfig: label settings
+     * This parameter is required. If you do not specify this parameter, the API returns error code 100100001 (system error).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,13 +23,14 @@ public class GetConfigRequest extends TeaModel {
     public String categoryName;
 
     /**
-     * <p>The key of the configuration item. The following keys are supported:</p>
+     * <p>The key of the configuration item. Valid values:</p>
      * <ul>
-     * <li>tempStoragePath: the temporary storage path. This key is valid only when CategoryName is set to CommonResourceConfig.</li>
-     * <li>isAutoRecycle: the automatic reclamation configuration. This key is valid only when CategoryName is set to DLCAutoRecycle.</li>
-     * <li>priorityConfig: the priority configuration. This key is valid only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig.</li>
-     * <li>quotaMaximumDuration: the maximum runtime duration configuration for DLC jobs in a quota. This key is valid only when CategoryName is set to QuotaMaximumDuration.</li>
-     * <li>predefinedTags: the preset tags for the workspace. Resources created in the workspace must include these tags.</li>
+     * <li>tempStoragePath: temporary storage path, which can be used only when CategoryName is set to CommonResourceConfig</li>
+     * <li>isAutoRecycle: automatic revoke configuration, which can be used only when CategoryName is set to DLCAutoRecycle</li>
+     * <li>priorityConfig: priority configuration, which can be used only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig</li>
+     * <li>quotaMaximumDuration: maximum runtime of DLC nodes for a quota, which can be used only when CategoryName is set to QuotaMaximumDuration</li>
+     * <li>predefinedTags: preset labels for the workspace, which must be added to created resources
+     * This parameter is required. If you do not specify this parameter, the API returns error code 100100001 (system error).</li>
      * </ul>
      * 
      * <strong>example:</strong>

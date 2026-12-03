@@ -102,7 +102,7 @@ public class UpdateConfigsRequest extends TeaModel {
         /**
          * <p>The configuration value.</p>
          * <ul>
-         * <li>If ConfigKey is set to predefinedTags, the ConfigValue format is [{&quot;Type&quot;:&quot;Tag&quot;,&quot;Key&quot;:&quot;Key1&quot;,&quot;Value&quot;:&quot;{\&quot;Products\&quot;:\&quot;DLC,DSW,EAS\&quot;,\&quot;Values\&quot;:\&quot;value1,value2,value3\&quot;}&quot;}]. Products specifies which products use the preset tags.</li>
+         * <li>If ConfigKey is set to predefinedTags, the ConfigValue format is [{&quot;Type&quot;:&quot;Tag&quot;,&quot;Key&quot;:&quot;Key1&quot;,&quot;Value&quot;:&quot;{&quot;Products&quot;:&quot;DLC,DSW,EAS&quot;,&quot;Values&quot;:&quot;value1,value2,value3&quot;}&quot;}]. Products specifies which products use the preset tags.</li>
          * </ul>
          * 
          * <strong>example:</strong>

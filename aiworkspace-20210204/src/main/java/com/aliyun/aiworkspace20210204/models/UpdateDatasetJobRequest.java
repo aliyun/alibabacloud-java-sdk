@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDatasetJobRequest extends TeaModel {
     /**
-     * <p>The name of the dataset version.</p>
+     * <p>The dataset version name.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -14,7 +14,7 @@ public class UpdateDatasetJobRequest extends TeaModel {
     public String datasetVersion;
 
     /**
-     * <p>The description of the dataset job.</p>
+     * <p>The description of the dataset task.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a job description of a dataset.</p>
@@ -23,7 +23,7 @@ public class UpdateDatasetJobRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the workspace. For more information about how to obtain a workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
+     * <p>The workspace ID. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>478**</p>

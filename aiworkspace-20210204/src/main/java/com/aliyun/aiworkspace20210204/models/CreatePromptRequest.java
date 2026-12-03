@@ -33,8 +33,8 @@ public class CreatePromptRequest extends TeaModel {
      * <p>{
      *   &quot;context&quot;:&quot;You are an experienced driver with ten years of driving experience. Please analyze and evaluate the following image scenario.&quot;,
      *   &quot;inputData&quot;:&quot;{
-     *     \&quot;Reflective tape\&quot;: \&quot;Usually yellow or alternating yellow and black, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them.\&quot;,
-     *     \&quot;Parking lock\&quot;: \&quot;Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, be sure to output whether it is in the raised or lowered state.\&quot;,
+     *     &quot;Reflective tape&quot;: &quot;Usually yellow or alternating yellow and black, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them.&quot;,
+     *     &quot;Parking lock&quot;: &quot;Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, be sure to output whether it is in the raised or lowered state.&quot;,
      *   }&quot;
      * }</p>
      */

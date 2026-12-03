@@ -33,6 +33,9 @@ public class CreateProductOrdersResponseBody extends TeaModel {
 
     /**
      * <p>The list of IDs of the successfully purchased products.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;PAI_share&quot;]</p>
      */
     @NameInMap("ProductIds")
     public java.util.List<String> productIds;

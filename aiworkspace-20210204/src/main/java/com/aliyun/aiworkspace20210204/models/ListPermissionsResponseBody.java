@@ -20,7 +20,7 @@ public class ListPermissionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of entries that meet the filter conditions.</p>
+     * <p>The total number of entries that meet the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -61,12 +61,9 @@ public class ListPermissionsResponseBody extends TeaModel {
         /**
          * <p>The access type. Valid values:</p>
          * <ul>
-         * <li><p>PUBLIC: All members in the current workspace can perform the operation.</p>
-         * </li>
-         * <li><p>PRIVATE: Only the creator can perform the operation.</p>
-         * </li>
-         * <li><p>ANY: Both the creator and non-creators can perform the operation.</p>
-         * </li>
+         * <li>PUBLIC: All members in the current workspace can perform operations.</li>
+         * <li>PRIVATE: Only the creator can perform operations.</li>
+         * <li>ANY: Both the creator and non-creators can perform operations.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -76,14 +73,12 @@ public class ListPermissionsResponseBody extends TeaModel {
         public String accessibility;
 
         /**
-         * <p>The entity access type.
-         * This parameter is invalid if Accessibility is set to PUBLIC. In this case, all users can perform the operation.
-         * If Accessibility is set to PRIVATE, the permission is determined by the value of EntityAccessType. Valid values:</p>
+         * <p>The access type.
+         * If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
+         * If Accessibility is set to PRIVATE, the permissions are determined by the value of EntityAccessType. Valid values of EntityAccessType:</p>
          * <ul>
-         * <li><p>CREATOR: Only the creator can perform the operation.</p>
-         * </li>
-         * <li><p>ANY: Both the creator and non-creators can perform the operation.</p>
-         * </li>
+         * <li>CREATOR: Only the creator can perform operations.</li>
+         * <li>ANY: Both the creator and non-creators can perform operations.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -117,8 +112,7 @@ public class ListPermissionsResponseBody extends TeaModel {
 
     public static class ListPermissionsResponseBodyPermissions extends TeaModel {
         /**
-         * <p>The name of the permission point. The name is unique within the same region. For more information about permission points, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.
-         * For example, the value PaiDLC:GetTensorboard grants the permission to view Tensorboard details for the DLC feature.</p>
+         * <p>The name of the permission point, which is unique within a region. For more information about permission points, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>. For example, the sample value PaiDLC:GetTensorboard indicates the permission to view TensorBoard details in the DLC module.</p>
          * 
          * <strong>example:</strong>
          * <p>PaiDLC:GetTensorboard</p>

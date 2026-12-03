@@ -7,8 +7,8 @@ public class UpdateCodeSourceRequest extends TeaModel {
     /**
      * <p>The clone mode. Valid values:</p>
      * <ul>
-     * <li>0 (default): Create a subdirectory.</li>
-     * <li>1: Tile to the current directory.</li>
+     * <li>0 (default): Creates a subdirectory.</li>
+     * <li>1: Tiles to the current directory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UpdateCodeSourceRequest extends TeaModel {
     public String codeCommit;
 
     /**
-     * <p>The URL of the code repository.</p>
+     * <p>The address of the code repository.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://code.aliyun.com/">https://code.aliyun.com/</a>******</p>
@@ -48,7 +48,7 @@ public class UpdateCodeSourceRequest extends TeaModel {
      * <p>The access token corresponding to the username.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>RAT01********</p>
      */
     @NameInMap("CodeRepoAccessToken")
     public String codeRepoAccessToken;

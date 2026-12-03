@@ -246,7 +246,7 @@ public class ModelVersion extends TeaModel {
     /**
      * <p>The model version, unique within the model. If not specified, the first version defaults to <code>0.1.0</code>, and subsequent versions increment the minor version number by 1. For example, the second version defaults to <code>0.2.0</code>.</p>
      * <p>The version number consists of a major version number, a minor version number, and a stage version number, separated by <code>.</code>. The major and minor version numbers are numeric. The stage version number starts with a digit, followed by <code>_</code> and letters. Examples: 1.1.0 or 2.3.4_beta.</p>
-     * <p>Regular expression reference: <code>&quot;^\\d+\\.\\d+\\.\\d+(_\\w+)?$&quot;</code></p>
+     * <p>Regular expression reference: <code>&quot;^\d+\.\d+\.\d+(_\w+)?$&quot;</code></p>
      * 
      * <strong>example:</strong>
      * <p>0.1.0</p>

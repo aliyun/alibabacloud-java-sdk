@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPermissionResponseBody extends TeaModel {
     /**
-     * <p>The name of the permission. The name is unique within a region. For more information about permissions, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.</p>
+     * <p>The name of the permission. The name is unique within the same region. For more information about permissions, see <a href="https://help.aliyun.com/document_detail/2840449.html">Appendix: Roles and permissions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>PaiDLC:ListJobs</p>
@@ -73,7 +73,7 @@ public class GetPermissionResponseBody extends TeaModel {
         public String accessibility;
 
         /**
-         * <p>The entity access type.
+         * <p>The access type.
          * If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
          * If Accessibility is set to PRIVATE, EntityAccessType supports the following values:</p>
          * <ul>

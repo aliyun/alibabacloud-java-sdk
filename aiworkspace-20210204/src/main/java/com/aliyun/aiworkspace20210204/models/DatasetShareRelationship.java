@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DatasetShareRelationship extends TeaModel {
     /**
-     * <p>The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is \<code>[&quot;RO&quot;]\\</code>.</p>
+     * <p>The allowed permissions for the shared dataset. When a user accesses the shared dataset, their permissions are limited to this list. The default value is `[&quot;RO&quot;]`.</p>
      * <ul>
      * <li><p>RO: Read-only permission. The recipient can only read the dataset.</p>
      * </li>

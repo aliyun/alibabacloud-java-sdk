@@ -7,7 +7,7 @@ public class Dataset extends TeaModel {
     /**
      * <p>The visibility of the dataset in the workspace. Valid values:</p>
      * <ul>
-     * <li><p><code>PRIVATE</code>: Visible only to the dataset\&quot;s owner and administrators.</p>
+     * <li><p><code>PRIVATE</code>: Visible only to the dataset&quot;s owner and administrators.</p>
      * </li>
      * <li><p><code>PUBLIC</code>: The dataset is visible to all users in the workspace.</p>
      * </li>

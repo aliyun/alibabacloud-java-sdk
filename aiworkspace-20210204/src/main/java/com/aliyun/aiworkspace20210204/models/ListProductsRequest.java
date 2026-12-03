@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProductsRequest extends TeaModel {
     /**
-     * <p>The product codes, separated by commas.</p>
+     * <p>The comma-separated commodity codes.</p>
      * 
      * <strong>example:</strong>
      * <p>PAI_isolate</p>
@@ -14,7 +14,7 @@ public class ListProductsRequest extends TeaModel {
     public String productCodes;
 
     /**
-     * <p>The service codes, separated by commas.</p>
+     * <p>The comma-separated service codes.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>
@@ -22,6 +22,12 @@ public class ListProductsRequest extends TeaModel {
     @NameInMap("ServiceCodes")
     public String serviceCodes;
 
+    /**
+     * <p>Specifies whether to return detailed information. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("Verbose")
     public Boolean verbose;
 

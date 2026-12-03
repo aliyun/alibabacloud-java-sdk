@@ -29,7 +29,7 @@ public class Prompt extends TeaModel {
      * <strong>example:</strong>
      * <p>{
      *   &quot;context&quot;: &quot;你是一个拥有十年驾龄的老司机，请你针对以下图片场景做出你的分析判断。&quot;,
-     *   &quot;inputData&quot;: &quot;{\n  \&quot;反光贴条\&quot;: \&quot; 通常为黄色，或者黄黑间隔，贴在墙角等永久的突出障碍物上，用于提示车主避让。为条带状，不是锥筒，不是地锁，不是水马！\&quot;,\n  \&quot;地锁\&quot;: \&quot;也叫车位锁，升起时可以阻止车位被占用。存在地锁时，务必输出地锁为升起还是降下状态。有升起架子时为升起状态,否则为降下状态。\&quot;\n}&quot;
+     *   &quot;inputData&quot;: &quot;{\n  &quot;反光贴条&quot;: &quot; 通常为黄色，或者黄黑间隔，贴在墙角等永久的突出障碍物上，用于提示车主避让。为条带状，不是锥筒，不是地锁，不是水马！&quot;,\n  &quot;地锁&quot;: &quot;也叫车位锁，升起时可以阻止车位被占用。存在地锁时，务必输出地锁为升起还是降下状态。有升起架子时为升起状态,否则为降下状态。&quot;\n}&quot;
      * }</p>
      */
     @NameInMap("FrameworkContent")

@@ -199,7 +199,7 @@ public class CreateConnectionRequest extends TeaModel {
         public Boolean supportReasoning;
 
         /**
-         * <p>Specifies whether the model supports structured output in the OpenAI API\&quot;s JSON Schema format.</p>
+         * <p>Specifies whether the model supports structured output in the OpenAI API&quot;s JSON Schema format.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

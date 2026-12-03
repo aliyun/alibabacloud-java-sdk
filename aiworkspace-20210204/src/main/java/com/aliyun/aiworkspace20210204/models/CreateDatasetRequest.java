@@ -7,9 +7,9 @@ public class CreateDatasetRequest extends TeaModel {
     /**
      * <p>The workspace visibility. Valid values:</p>
      * <ul>
-     * <li>PRIVATE: Visible only to the creator and administrators in the workspace. This is the default value.</li>
+     * <li>PRIVATE: Visible only to you and administrators in the workspace. This is the default value.</li>
      * <li>PUBLIC: Visible to all users in the workspace.</li>
-     * <li>ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility regardless of the specified roles.</li>
+     * <li>ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility under this condition.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateDatasetRequest extends TeaModel {
     public String accessibility;
 
     /**
-     * <p>Takes effect only when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.</p>
+     * <p>Takes effect when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.</p>
      */
     @NameInMap("AccessibleRoleIdList")
     public java.util.List<String> accessibleRoleIdList;
@@ -45,13 +45,13 @@ public class CreateDatasetRequest extends TeaModel {
     /**
      * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li>OSS: Alibaba Cloud Object Storage Service (OSS).</li>
-     * <li>NAS: Alibaba Cloud File Storage NAS (General-purpose).</li>
-     * <li>EXTREMENAS: Alibaba Cloud File Storage NAS (Extreme).</li>
-     * <li>CPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (General-purpose).</li>
-     * <li>BMCPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (AI-optimized). </li>
-     * <li>MAXCOMPUTE: Alibaba Cloud MaxCompute.</li>
-     * <li>URL: A public HTTP or HTTPS URL.</li>
+     * <li>OSS: Object Storage Service (OSS).</li>
+     * <li>NAS: File Storage NAS (General-purpose).</li>
+     * <li>EXTREMENAS: File Storage NAS (Extreme).</li>
+     * <li>CPFS: Cloud Paralleled File System (CPFS) (General-purpose).</li>
+     * <li>BMCPFS: Cloud Paralleled File System (CPFS) (AI-optimized). </li>
+     * <li>MAXCOMPUTE: MaxCompute.</li>
+     * <li>URL: Public HTTP or HTTPS URL.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -64,11 +64,11 @@ public class CreateDatasetRequest extends TeaModel {
     /**
      * <p>The data type of the dataset. Default value: COMMON. Valid values:</p>
      * <ul>
-     * <li>COMMON: Common data.</li>
-     * <li>PIC: Image data.</li>
-     * <li>TEXT: Text data.</li>
-     * <li>VIDEO: Video data.</li>
-     * <li>AUDIO: Audio data.</li>
+     * <li>COMMON: Common.</li>
+     * <li>PIC: Image.</li>
+     * <li>TEXT: Text.</li>
+     * <li>VIDEO: Video.</li>
+     * <li>AUDIO: Audio.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class CreateDatasetRequest extends TeaModel {
     public String datasetTaskRamRole;
 
     /**
-     * <p>The custom description of the dataset, which is used to distinguish it from other datasets.</p>
+     * <p>The custom description of the dataset to distinguish it from other datasets.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a description of the dataset.</p>
@@ -96,7 +96,10 @@ public class CreateDatasetRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to perform only a dry run without actually creating the dataset.</p>
+     * <p>Specifies whether to perform a dry run without actually creating the dataset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -105,8 +108,8 @@ public class CreateDatasetRequest extends TeaModel {
      * <p>The dataset edition. Default value: BASIC. Valid values:</p>
      * <ul>
      * <li>BASIC: Basic edition. Does not support file metadata management for the dataset.</li>
-     * <li>ADVANCED: Advanced edition. Only OSS datasets are supported. Each version supports metadata management for up to 1 million files.</li>
-     * <li>LOGICAL: Logical edition. Only OSS datasets are supported. Each version supports metadata management for up to 3 million files.</li>
+     * <li>ADVANCED: Advanced edition. Only supported for OSS datasets. Supports file metadata management for up to 1 million files per version.</li>
+     * <li>LOGICAL: Logical edition. Only supported for OSS datasets. Supports file metadata management for up to 3 million files per version.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -203,7 +206,7 @@ public class CreateDatasetRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The extended fields in JSON string format. When DLC uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.</p>
+     * <p>The extended field in JSON string format. When Deep Learning Containers (DLC) uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -250,7 +253,7 @@ public class CreateDatasetRequest extends TeaModel {
     public String providerType;
 
     /**
-     * <p>The ID of the source dataset from which the labeled dataset is generated.</p>
+     * <p>The ID of the source dataset for the labeled dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>d-bvfasdfxxxxj8o411</p>
@@ -259,7 +262,7 @@ public class CreateDatasetRequest extends TeaModel {
     public String sourceDatasetId;
 
     /**
-     * <p>The version of the source dataset from which the labeled dataset is generated.</p>
+     * <p>The version of the source dataset for the labeled dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
@@ -271,8 +274,8 @@ public class CreateDatasetRequest extends TeaModel {
      * <p>The ID of the data source.</p>
      * <ul>
      * <li>When SourceType is set to USER, SourceId can be customized.</li>
-     * <li>When SourceType is set to ITAG, which indicates that the dataset is generated from the labeling results of the iTAG module, SourceId is the iTAG task ID.</li>
-     * <li>When SourceType is set to PAI_PUBLIC_DATASET, which indicates that the dataset is created from a PAI public dataset, SourceId is empty by default.</li>
+     * <li>When SourceType is set to ITAG, which indicates a dataset generated from iTAG labeling results, SourceId is the iTAG task ID.</li>
+     * <li>When SourceType is set to PAI_PUBLIC_DATASET, which indicates a dataset created from a PAI public dataset, SourceId is empty by default.</li>
      * </ul>
      * 
      * <strong>example:</strong>

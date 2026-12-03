@@ -11,7 +11,7 @@ public class ListQuotasResponseBody extends TeaModel {
     public java.util.List<ListQuotasResponseBodyQuotas> quotas;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -20,7 +20,7 @@ public class ListQuotasResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of resource quotas that meet the filter condition.</p>
+     * <p>The number of resource quotas that meet the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,7 +59,7 @@ public class ListQuotasResponseBody extends TeaModel {
 
     public static class ListQuotasResponseBodyQuotasSpecs extends TeaModel {
         /**
-         * <p>The specification name.</p>
+         * <p>The name of the specification.</p>
          * 
          * <strong>example:</strong>
          * <p>cu</p>
@@ -68,7 +68,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The type. This parameter can be empty.</p>
+         * <p>The type. This field can be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -77,7 +77,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The specification value.</p>
+         * <p>The value of the specification.</p>
          * 
          * <strong>example:</strong>
          * <p>11500</p>
@@ -121,13 +121,13 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The alias of the resource quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>默认Quota。</p>
+         * <p>Default quota</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
 
         /**
-         * <p>The quota ID.</p>
+         * <p>The ID of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>1828233</p>
@@ -136,12 +136,10 @@ public class ListQuotasResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The billing method. Valid values:</p>
+         * <p>The billing mode. Valid values:</p>
          * <ul>
-         * <li><p>isolate: subscription.</p>
-         * </li>
-         * <li><p>share: pay-as-you-go.</p>
-         * </li>
+         * <li>isolate: subscription.</li>
+         * <li>share: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -151,7 +149,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The quota name.</p>
+         * <p>The name of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>quota-name</p>
@@ -162,10 +160,8 @@ public class ListQuotasResponseBody extends TeaModel {
         /**
          * <p>The product name. Valid values:</p>
          * <ul>
-         * <li><p>PAI_isolate: a subscription PAI resource group (PAI CPU).</p>
-         * </li>
-         * <li><p>PAI_share: a pay-as-you-go PAI resource group (PAI GPU).</p>
-         * </li>
+         * <li>PAI_isolate: PAI subscription resource group (PAI CPU).</li>
+         * <li>PAI_share: PAI pay-as-you-go resource group (PAI GPU).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,8 +171,10 @@ public class ListQuotasResponseBody extends TeaModel {
         public String productCode;
 
         /**
-         * <p>The type of the resource quota. Valid value:</p>
-         * <p>PAI: a GPU resource group cluster of MaxCompute.</p>
+         * <p>The type of the resource quota. Valid values:</p>
+         * <ul>
+         * <li>PAI: MaxCompute GPU resource group clusters.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PAI</p>
@@ -188,7 +186,7 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The list of specification descriptions.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;cu\&quot;:\&quot;11500\&quot;,\&quot;minCu\&quot;:\&quot;2300\&quot;,\&quot;parentId\&quot;:\&quot;0\&quot;}</p>
+         * <p>{&quot;cu&quot;:&quot;11500&quot;,&quot;minCu&quot;:&quot;2300&quot;,&quot;parentId&quot;:&quot;0&quot;}</p>
          */
         @NameInMap("Specs")
         public java.util.List<ListQuotasResponseBodyQuotasSpecs> specs;

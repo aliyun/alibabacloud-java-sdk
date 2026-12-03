@@ -66,7 +66,7 @@ public class CreateDatasetJobRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;modelId\&quot;:\&quot;xxx\&quot;}</p>
+     * <p>{&quot;modelId&quot;:&quot;xxx&quot;}</p>
      */
     @NameInMap("JobSpec")
     public String jobSpec;

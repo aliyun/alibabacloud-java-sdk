@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMemberRequest extends TeaModel {
     /**
-     * <p>The member UID. You must specify either UserId or MemberId. You cannot specify both at the same time.</p>
+     * <p>The member ID. You must specify either UserId or MemberId, but not both.</p>
      * 
      * <strong>example:</strong>
      * <p>145883-21513926******88039</p>
@@ -14,8 +14,7 @@ public class GetMemberRequest extends TeaModel {
     public String memberId;
 
     /**
-     * <p>The user UID. For information about how to view the user UID, see <a href="https://help.aliyun.com/document_detail/449133.html">ListWorkspaceUsers</a>.
-     * You must specify either UserId or MemberId. You cannot specify both at the same time.</p>
+     * <p>The user ID. For more information about how to view a user ID, see <a href="https://help.aliyun.com/document_detail/449133.html">ListWorkspaceUsers</a>. You must specify either UserId or MemberId, but not both.</p>
      * 
      * <strong>example:</strong>
      * <p>21513926******88039</p>

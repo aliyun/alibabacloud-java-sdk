@@ -369,7 +369,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</p>
+     * <p>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</p>
      * 
      * @param request CreateCodeSourceRequest
      * @param headers map
@@ -443,7 +443,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.</p>
+     * <p>Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.</p>
      * 
      * @param request CreateCodeSourceRequest
      * @return CreateCodeSourceResponse
@@ -1150,7 +1150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description.</h2>
      * 
      * <b>summary</b> : 
-     * <p>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</p>
+     * <p>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</p>
      * 
      * @param request CreateImageBuildRequest
      * @param headers map
@@ -1179,6 +1179,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.imageBuildJobName)) {
             body.put("ImageBuildJobName", request.imageBuildJobName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.imageBuildJobTags)) {
+            body.put("ImageBuildJobTags", request.imageBuildJobTags);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.overwriteImageTag)) {
@@ -1229,7 +1233,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description.</h2>
      * 
      * <b>summary</b> : 
-     * <p>Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.</p>
+     * <p>Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.</p>
      * 
      * @param request CreateImageBuildRequest
      * @return CreateImageBuildResponse
@@ -2186,7 +2190,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a dataset Job.</p>
+     * <p>Deletes a dataset task.</p>
      * 
      * @param request DeleteDatasetJobRequest
      * @param headers map
@@ -2214,7 +2218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a dataset Job.</p>
+     * <p>Deletes a dataset task.</p>
      * 
      * @param request DeleteDatasetJobRequest
      * @return DeleteDatasetJobResponse
@@ -3063,7 +3067,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a code source configuration.</p>
+     * <p>Retrieves the details of a code configuration.</p>
      * 
      * @param request GetCodeSourceRequest
      * @param headers map
@@ -3091,7 +3095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a code source configuration.</p>
+     * <p>Retrieves the details of a code configuration.</p>
      * 
      * @param request GetCodeSourceRequest
      * @return GetCodeSourceResponse
@@ -3104,7 +3108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the workspace configuration.</p>
+     * <p>Retrieves workspace configurations.</p>
      * 
      * @param request GetConfigRequest
      * @param headers map
@@ -3146,7 +3150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the workspace configuration.</p>
+     * <p>Retrieves workspace configurations.</p>
      * 
      * @param request GetConfigRequest
      * @return GetConfigResponse
@@ -3639,6 +3643,47 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getImageWithOptions(ImageId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of an image build.</p>
+     * 
+     * @param request GetImageBuildRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetImageBuildResponse
+     */
+    public GetImageBuildResponse getImageBuildWithOptions(String ImageBuildId, GetImageBuildRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetImageBuild"),
+            new TeaPair("version", "2021-02-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/imagebuilds/" + com.aliyun.openapiutil.Client.getEncodeParam(ImageBuildId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetImageBuildResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of an image build.</p>
+     * 
+     * @param request GetImageBuildRequest
+     * @return GetImageBuildResponse
+     */
+    public GetImageBuildResponse getImageBuild(String ImageBuildId, GetImageBuildRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getImageBuildWithOptions(ImageBuildId, request, headers, runtime);
     }
 
     /**
@@ -4957,7 +5002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of features.</p>
+     * <p>Lists attributes.</p>
      * 
      * @param request ListFeaturesRequest
      * @param headers map
@@ -4991,7 +5036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of features.</p>
+     * <p>Lists attributes.</p>
      * 
      * @param request ListFeaturesRequest
      * @return ListFeaturesResponse
@@ -5004,7 +5049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of image labels.</p>
+     * <p>Retrieves a list of image labels.</p>
      * 
      * @param request ListImageLabelsRequest
      * @param headers map
@@ -5054,7 +5099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of image labels.</p>
+     * <p>Retrieves a list of image labels.</p>
      * 
      * @param request ListImageLabelsRequest
      * @return ListImageLabelsResponse
@@ -5425,7 +5470,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of user permissions in a workspace.</p>
+     * <p>Queries the permissions of a user in a workspace.</p>
      * 
      * @param request ListPermissionsRequest
      * @param headers map
@@ -5453,7 +5498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of user permissions in a workspace.</p>
+     * <p>Queries the permissions of a user in a workspace.</p>
      * 
      * @param request ListPermissionsRequest
      * @return ListPermissionsResponse
@@ -5635,7 +5680,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists resources associated with a workspace.</p>
+     * <p>Lists the resources associated with a workspace.</p>
      * 
      * @param request ListResourcesRequest
      * @param headers map
@@ -5713,7 +5758,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists resources associated with a workspace.</p>
+     * <p>Lists the resources associated with a workspace.</p>
      * 
      * @param request ListResourcesRequest
      * @return ListResourcesResponse
@@ -6632,7 +6677,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the code configuration.</p>
+     * <p>Updates a code configuration.</p>
      * 
      * @param request UpdateCodeSourceRequest
      * @param headers map
@@ -6698,7 +6743,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the code configuration.</p>
+     * <p>Updates a code configuration.</p>
      * 
      * @param request UpdateCodeSourceRequest
      * @return UpdateCodeSourceResponse
@@ -7010,7 +7055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a dataset job.</p>
+     * <p>Updates a dataset task.</p>
      * 
      * @param request UpdateDatasetJobRequest
      * @param headers map
@@ -7052,7 +7097,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a dataset job.</p>
+     * <p>Updates a dataset task.</p>
      * 
      * @param request UpdateDatasetJobRequest
      * @return UpdateDatasetJobResponse

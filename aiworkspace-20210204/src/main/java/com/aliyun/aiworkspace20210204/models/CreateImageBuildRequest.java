@@ -14,7 +14,7 @@ public class CreateImageBuildRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The visibility. Valid values:</p>
+     * <p>The visibility.</p>
      * <ul>
      * <li><strong>PUBLIC</strong>: Public.</li>
      * <li><strong>PRIVATE</strong>: Private.</li>
@@ -27,7 +27,7 @@ public class CreateImageBuildRequest extends TeaModel {
     public String accessibility;
 
     /**
-     * <p><strong>The build configuration, which specifies the content of the Dockerfile to be built.</strong></p>
+     * <p><strong>The build configuration. Specifies the content of the Dockerfile to be built.</strong></p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("BuildConfig")
@@ -41,7 +41,7 @@ public class CreateImageBuildRequest extends TeaModel {
     public CreateImageBuildRequestImage image;
 
     /**
-     * <p>The name of the image build task.</p>
+     * <p>The name of the image build job.</p>
      * 
      * <strong>example:</strong>
      * <p>build-my-image</p>
@@ -50,7 +50,16 @@ public class CreateImageBuildRequest extends TeaModel {
     public String imageBuildJobName;
 
     /**
-     * <p>Specifies whether to overwrite the existing image version in the image repository.</p>
+     * <p>The custom tags for the image build job.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;labelKey&quot;:&quot;labelValue&quot;}</p>
+     */
+    @NameInMap("ImageBuildJobTags")
+    public java.util.Map<String, ?> imageBuildJobTags;
+
+    /**
+     * <p>Specifies whether to overwrite an existing image version in the image repository.</p>
      */
     @NameInMap("OverwriteImageTag")
     public Boolean overwriteImageTag;
@@ -65,14 +74,14 @@ public class CreateImageBuildRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resources used to run the task.</p>
+     * <p>The runtime resources for the task.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Resource")
     public CreateImageBuildRequestResource resource;
 
     /**
-     * <p><strong>The target registry configuration.</strong></p>
+     * <p><strong>The target image service configuration.</strong></p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TargetRegistry")
@@ -137,6 +146,14 @@ public class CreateImageBuildRequest extends TeaModel {
     }
     public String getImageBuildJobName() {
         return this.imageBuildJobName;
+    }
+
+    public CreateImageBuildRequest setImageBuildJobTags(java.util.Map<String, ?> imageBuildJobTags) {
+        this.imageBuildJobTags = imageBuildJobTags;
+        return this;
+    }
+    public java.util.Map<String, ?> getImageBuildJobTags() {
+        return this.imageBuildJobTags;
     }
 
     public CreateImageBuildRequest setOverwriteImageTag(Boolean overwriteImageTag) {
@@ -225,7 +242,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The mount property for the custom dataset. Only OSS is supported. Example: {&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}.</p>
+         * <p>The custom mount property for the custom dataset. Only OSS is supported. Example: {&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}</p>
@@ -234,7 +251,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public String options;
 
         /**
-         * <p>The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.</p>
+         * <p>The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/</p>
@@ -338,7 +355,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public String dockerfilePath;
 
         /**
-         * <p>The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {&quot;user_registry_domain&quot;:{&quot;Auth&quot;:&quot;base64 encoded auth&quot;}}.</p>
+         * <p>The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {&quot;user_registry_domain&quot;:{&quot;Auth&quot;:&quot;base64 encoded auth&quot;}}.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -456,7 +473,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public java.util.List<CreateImageBuildRequestImageLabels> labels;
 
         /**
-         * <p>The image name. The naming rules are as follows:</p>
+         * <p>The naming rules are as follows:</p>
          * <ul>
          * <li>The name must be 1 to 50 characters in length.</li>
          * <li>The name can contain lowercase letters, digits, and hyphens (-), and must start with a letter.</li>
@@ -563,7 +580,7 @@ public class CreateImageBuildRequest extends TeaModel {
 
     public static class CreateImageBuildRequestResource extends TeaModel {
         /**
-         * <p>The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.</p>
+         * <p>The pay-as-you-go resource specification. This parameter is required when you use a public resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c6.large</p>
@@ -578,7 +595,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public CreateImageBuildRequestResourceResourceConfig resourceConfig;
 
         /**
-         * <p>The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.</p>
+         * <p>The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.</p>
          * 
          * <strong>example:</strong>
          * <p>quotaadzoqup693z</p>
@@ -636,7 +653,7 @@ public class CreateImageBuildRequest extends TeaModel {
 
     public static class CreateImageBuildRequestTargetRegistry extends TeaModel {
         /**
-         * <p>The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.</p>
+         * <p>The image service instance ID. This parameter is required when you use ACR as the image service.</p>
          * 
          * <strong>example:</strong>
          * <p>cri-**abcd</p>
@@ -645,7 +662,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The registry type. Only Container Registry Enterprise Edition is supported as the target registry.</p>
+         * <p>Only ACR Enterprise Edition is supported as the target image service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -679,9 +696,9 @@ public class CreateImageBuildRequest extends TeaModel {
 
     public static class CreateImageBuildRequestUserVpc extends TeaModel {
         /**
-         * <p>The default routing of the network interface controller (NIC). Valid values:</p>
+         * <p>The default routing.</p>
          * <ul>
-         * <li>eth1: Uses the user\&quot;s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to <a href="https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway">Configure a DSW instance to access the Internet through a private NAT gateway</a>.</li>
+         * <li>eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to <a href="https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway">Configure a DSW instance to access the Internet through a private NAT gateway</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -719,7 +736,7 @@ public class CreateImageBuildRequest extends TeaModel {
         public String switchId;
 
         /**
-         * <p>The VPC ID. When the build task accesses a user\&quot;s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.</p>
+         * <p>The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-abcdef**</p>

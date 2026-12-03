@@ -30,27 +30,27 @@ public class AddImageLabelsRequest extends TeaModel {
          * <ul>
          * <li><p>system.chipType</p>
          * </li>
-         * <li><p>system.dsw\.cudaVersion</p>
+         * <li><p>system.dsw.cudaVersion</p>
          * </li>
-         * <li><p>system.dsw\.fromImageId</p>
+         * <li><p>system.dsw.fromImageId</p>
          * </li>
-         * <li><p>system.dsw\.fromInstanceId</p>
+         * <li><p>system.dsw.fromInstanceId</p>
          * </li>
-         * <li><p>system.dsw\.id</p>
+         * <li><p>system.dsw.id</p>
          * </li>
-         * <li><p>system.dsw\.os</p>
+         * <li><p>system.dsw.os</p>
          * </li>
-         * <li><p>system.dsw\.osVersion</p>
+         * <li><p>system.dsw.osVersion</p>
          * </li>
-         * <li><p>system.dsw\.resourceType</p>
+         * <li><p>system.dsw.resourceType</p>
          * </li>
-         * <li><p>system.dsw\.rootImageId</p>
+         * <li><p>system.dsw.rootImageId</p>
          * </li>
-         * <li><p>system.dsw\.stage</p>
+         * <li><p>system.dsw.stage</p>
          * </li>
-         * <li><p>system.dsw\.tag</p>
+         * <li><p>system.dsw.tag</p>
          * </li>
-         * <li><p>system.dsw\.type</p>
+         * <li><p>system.dsw.type</p>
          * </li>
          * <li><p>system.framework</p>
          * </li>
