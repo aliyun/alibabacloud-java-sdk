@@ -14,7 +14,7 @@ public class ListQuotasRequest extends TeaModel {
     public String billingType;
 
     /**
-     * <p>The marker after which the results are returned in alphabetical order.</p>
+     * <p>Specifies the marker after which results are returned in alphabetical order.</p>
      * 
      * <strong>example:</strong>
      * <p>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</p>
@@ -23,7 +23,7 @@ public class ListQuotasRequest extends TeaModel {
     public String marker;
 
     /**
-     * <p>The maximum number of items to return.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -31,16 +31,32 @@ public class ListQuotasRequest extends TeaModel {
     @NameInMap("maxItem")
     public Long maxItem;
 
+    /**
+     * <p>The quota type. Default value: odps. Valid values:</p>
+     * <ul>
+     * <li>ODPS: compute quota.</li>
+     * <li>TUNNEL: Data Transfer Service quota.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>ODPS</p>
+     */
     @NameInMap("productId")
     @Deprecated
     public String productId;
 
+    /**
+     * <p>The region ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-beijing</p>
+     */
     @NameInMap("region")
     @Deprecated
     public String region;
 
     /**
-     * <p>The billing tags used to filter quota objects. Billing tags are created by users for cloud products.</p>
+     * <p>Filters quotas by billing tags. Billing tags are created by users for cloud resources.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;tag&quot;:&quot;this_is_tag_demo&quot;}</p>
@@ -48,6 +64,12 @@ public class ListQuotasRequest extends TeaModel {
     @NameInMap("saleTags")
     public String saleTags;
 
+    /**
+     * <p>The tenant ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456789012345</p>
+     */
     @NameInMap("tenantId")
     @Deprecated
     public String tenantId;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteQuotaPlanRequest extends TeaModel {
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,7 +14,7 @@ public class DeleteQuotaPlanRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>416441016836866</p>

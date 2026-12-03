@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateMmsDataSourceRequest extends TeaModel {
     /**
-     * <p>The type of the update operation:</p>
-     * <ol>
-     * <li>UPDATE_CONFIG: updates the data source configuration.</li>
-     * <li>START: starts the data source instance.</li>
-     * <li>STOP: shuts down the data source instance.</li>
-     * <li>RENAME: renames the data source.</li>
-     * </ol>
+     * <p>The type of update operation. Valid values:</p>
+     * <ul>
+     * <li>UPDATE_CONFIG: Updates the data source configuration.</li>
+     * <li>START: Starts the data source instance.</li>
+     * <li>STOP: Stops the data source instance.</li>
+     * <li>RENAME: Renames the data source.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>UPDATE_CONFIG</p>
@@ -20,7 +20,10 @@ public class UpdateMmsDataSourceRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>The data source configuration. The configuration items vary based on the data source.</p>
+     * <p>The data source configuration. Configuration items vary depending on the data source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;mc.sql.hints&quot;:{&quot;odps.sql.decimal.odps2&quot;:true}}</p>
      */
     @NameInMap("config")
     public java.util.Map<String, ?> config;
@@ -35,7 +38,7 @@ public class UpdateMmsDataSourceRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Tests the data source configuration.</p>
+     * <p>Specifies whether to test the data source configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetStorageSummaryComparedRequest extends TeaModel {
     /**
-     * <p>The start date.</p>
+     * <p>The start date.
+     * The format is YYYYMMDD.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +16,8 @@ public class GetStorageSummaryComparedRequest extends TeaModel {
     public String beginDate;
 
     /**
-     * <p>The end date.</p>
+     * <p>The end date.
+     * The format is YYYYMMDD.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +42,7 @@ public class GetStorageSummaryComparedRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The tenant ID. You can log on to the MaxCompute console and choose <strong>Tenant Property</strong> in the navigation pane on the left to view the tenant ID.</p>
+     * <p>The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose <strong>Tenant Management</strong> &gt; <strong>Tenant Properties</strong> in the left-side navigation pane.</p>
      * 
      * <strong>example:</strong>
      * <p>483212237127906</p>

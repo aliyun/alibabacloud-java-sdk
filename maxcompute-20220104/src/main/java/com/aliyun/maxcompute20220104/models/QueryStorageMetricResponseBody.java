@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryStorageMetricResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public QueryStorageMetricResponseBodyData data;
@@ -31,16 +31,11 @@ public class QueryStorageMetricResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: Informational - The request was received and is being processed.</p>
-     * </li>
-     * <li><p>2xx: Success - The request was successfully received, understood, and accepted by the server.</p>
-     * </li>
-     * <li><p>3xx: Redirection - The request was redirected. Further action is needed to complete the request.</p>
-     * </li>
-     * <li><p>4xx: Client error - The request contains incorrect parameters or syntax, or cannot be fulfilled.</p>
-     * </li>
-     * <li><p>5xx: Server error - The server failed to fulfill the request for other reasons.</p>
-     * </li>
+     * <li>1xx: Informational response. The request was received and is being processed.</li>
+     * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
+     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.</li>
+     * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,13 +100,16 @@ public class QueryStorageMetricResponseBody extends TeaModel {
 
     public static class QueryStorageMetricResponseBodyDataMetrics extends TeaModel {
         /**
-         * <p>The metadata of the metric.</p>
+         * <p>The metric metadata.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;:&quot;standardStorage&quot;,&quot;project&quot;:&quot;example_project&quot;,&quot;unit&quot;:&quot;GB&quot;}</p>
          */
         @NameInMap("metric")
         public java.util.Map<String, String> metric;
 
         /**
-         * <p>The time series data.</p>
+         * <p>The observability time series data.</p>
          */
         @NameInMap("values")
         public java.util.List<java.util.List<Double>> values;
@@ -141,7 +139,7 @@ public class QueryStorageMetricResponseBody extends TeaModel {
 
     public static class QueryStorageMetricResponseBodyData extends TeaModel {
         /**
-         * <p>The category of the metric.</p>
+         * <p>The category of the observability metric.</p>
          * 
          * <strong>example:</strong>
          * <p>storage</p>
@@ -156,7 +154,7 @@ public class QueryStorageMetricResponseBody extends TeaModel {
         public java.util.List<QueryStorageMetricResponseBodyDataMetrics> metrics;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The name of the observability metric.</p>
          * 
          * <strong>example:</strong>
          * <p>summary</p>

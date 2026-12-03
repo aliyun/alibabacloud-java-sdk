@@ -13,7 +13,7 @@ public class UpdateComputeQuotaScheduleRequest extends TeaModel {
     /**
      * <p>The time zone.</p>
      * <blockquote>
-     * <p>The default value is UTC+8.</p>
+     * <p>Default value: UTC+8.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class UpdateComputeQuotaScheduleRequest extends TeaModel {
 
     public static class UpdateComputeQuotaScheduleRequestBodyCondition extends TeaModel {
         /**
-         * <p>The time when the plan takes effect.</p>
+         * <p>The effective period.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class UpdateComputeQuotaScheduleRequest extends TeaModel {
 
     public static class UpdateComputeQuotaScheduleRequestBody extends TeaModel {
         /**
-         * <p>The condition for the plan to take effect.</p>
+         * <p>The effective condition value.</p>
          */
         @NameInMap("condition")
         public UpdateComputeQuotaScheduleRequestBodyCondition condition;
@@ -89,9 +89,8 @@ public class UpdateComputeQuotaScheduleRequest extends TeaModel {
         /**
          * <p>The type.</p>
          * <blockquote>
-         * <p>Notice: </p>
+         * <p>Notice: Currently, only daily is supported.</notice></p>
          * </blockquote>
-         * <p>Only daily is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

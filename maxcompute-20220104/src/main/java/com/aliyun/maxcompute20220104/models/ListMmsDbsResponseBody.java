@@ -69,7 +69,7 @@ public class ListMmsDbsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.</p>
+         * <p>The MaxCompute schema corresponding to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. The default value is the same as the source database name.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -524,7 +524,7 @@ public class ListMmsDbsResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

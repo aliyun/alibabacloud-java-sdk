@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateComputeQuotaPlanResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>Returns success if the operation is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -34,16 +34,11 @@ public class CreateComputeQuotaPlanResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: informational response. The request is received and is being processed.</p>
-     * </li>
-     * <li><p>2xx: success. The request is successfully received, understood, and accepted by the server.</p>
-     * </li>
-     * <li><p>3xx: redirection. The request is redirected, and further actions are required to complete the request.</p>
-     * </li>
-     * <li><p>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</p>
-     * </li>
-     * <li><p>5xx: server error. The server cannot meet requirements due to other reasons.</p>
-     * </li>
+     * <li>1xx: Informational - The request was received and is being processed.</li>
+     * <li>2xx: Success - The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection - The request was redirected, and further action is required to complete it.</li>
+     * <li>4xx: Client error - The request contains bad syntax, invalid parameters, or cannot be fulfilled due to specific request conditions.</li>
+     * <li>5xx: Server error - The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +48,7 @@ public class CreateComputeQuotaPlanResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0b87b7e716665825896565060e87a4</p>

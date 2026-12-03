@@ -31,10 +31,10 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code. Valid values:</p>
      * <ul>
-     * <li>1xx: Informational response. The request was received and is being processed.</li>
-     * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
-     * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
-     * <li>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</li>
+     * <li>1xx: Informational response. The request has been received and is being processed.</li>
+     * <li>2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request was redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
      * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
@@ -127,7 +127,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public String fileSizeUnit;
 
         /**
-         * <p>Indicates whether the table is partitioned. This API operation returns only partition information. You can ignore this field.</p>
+         * <p>Specifies whether the table is partitioned. This operation returns only partition information. You can ignore this field.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -136,9 +136,9 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public Boolean isPartitioned;
 
         /**
-         * <p>The last access time of the data in the partition.</p>
+         * <p>The last access time of the partition data.</p>
          * <blockquote>
-         * <p>The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected if the partition has not been accessed after the upgrade or if it is accessed through ALGO jobs or Hologres direct read.</p>
+         * <p>The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected for partitions that have not been accessed since the upgrade, or for accesses made through ALGO jobs or Hologres direct read.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public Long lastAccessTime;
 
         /**
-         * <p>The partition name.</p>
+         * <p>The name of the partition.</p>
          * 
          * <strong>example:</strong>
          * <p>ds=20241201</p>
@@ -157,7 +157,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public String partition;
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * 
          * <strong>example:</strong>
          * <p>odps_project</p>
@@ -166,16 +166,16 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The year-over-year comparison of the total storage capacity over the recent {$recentDays} days. This API operation does not return this value.</p>
+         * <p>The period-over-period comparison of the total storage volume over the recent {$recentDays} days. This operation does not return this value.</p>
          * 
          * <strong>example:</strong>
-         * <p>1%</p>
+         * <p>0.01</p>
          */
         @NameInMap("rate")
         public Double rate;
 
         /**
-         * <p>The schema name.</p>
+         * <p>The name of the schema.</p>
          * 
          * <strong>example:</strong>
          * <p>schema</p>
@@ -186,9 +186,9 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         /**
          * <p>The storage type. Valid values:</p>
          * <ul>
-         * <li>standard: Standard storage.</li>
-         * <li>lowfrequency: Low-frequency storage.</li>
-         * <li>longterm: Long-term storage.</li>
+         * <li>standard: standard storage</li>
+         * <li>lowfrequency: low-frequency storage</li>
+         * <li>longterm: long-term storage</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>bank_data</p>
@@ -218,7 +218,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
          * </ul>
          * </blockquote>
          * </li>
-         * <li>The statistics for this data have been gradually upgraded since July 2023. Accesses that did not occur after the upgrade or accesses made through ALGO jobs or Hologres direct read cannot be counted in the access frequency.</li>
+         * <li>The statistics for this data have been gradually upgraded since July 2023. Accesses that occurred before the upgrade, or accesses made through ALGO jobs or Hologres direct read, are not included in the access frequency.</li>
          * </ul>
          * </blockquote>
          * 
@@ -231,7 +231,7 @@ public class ListStoragePartitionsInfoResponseBody extends TeaModel {
         /**
          * <p>The total amount of accessed data.</p>
          * <blockquote>
-         * <p>The amount of data read by all access behaviors.</p>
+         * <p>The total volume of data read by all access behaviors.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

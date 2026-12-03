@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListQuotasPlansRequest extends TeaModel {
     /**
-     * <p>The ID of the region.</p>
+     * <p>The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -14,7 +14,7 @@ public class ListQuotasPlansRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.</p>
      * 
      * <strong>example:</strong>
      * <p>478403690625249</p>

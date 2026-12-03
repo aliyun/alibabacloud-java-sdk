@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTunnelMetricDetailResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public QueryTunnelMetricDetailResponseBodyData data;
@@ -23,13 +23,13 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>plan \&quot;***\&quot; does not exist</p>
+     * <p>plan &quot;***&quot; does not exist</p>
      */
     @NameInMap("errorMsg")
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The HTTP status code returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,16 +93,19 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
 
     public static class QueryTunnelMetricDetailResponseBodyDataMetrics extends TeaModel {
         /**
-         * <p>The metric metadata.</p>
+         * <p>The metric metadata information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;project&quot;:&quot;prjName&quot;}</p>
          */
         @NameInMap("metric")
         public java.util.Map<String, String> metric;
 
         /**
-         * <p>The metric\&quot;s numerical values.</p>
+         * <p>The metric value information.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;avgValue&quot;:&quot;11.5&quot;</p>
+         * <p>{&quot;avgValue&quot;:&quot;11.5&quot;}</p>
          */
         @NameInMap("value")
         public java.util.Map<String, ?> value;
@@ -138,7 +141,7 @@ public class QueryTunnelMetricDetailResponseBody extends TeaModel {
         public java.util.List<QueryTunnelMetricDetailResponseBodyDataMetrics> metrics;
 
         /**
-         * <p>The metric name.</p>
+         * <p>The name of the observation metric.</p>
          * 
          * <strong>example:</strong>
          * <p>tableA</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMmsDataSourceResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetMmsDataSourceResponseBodyData data;
@@ -42,16 +42,16 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
 
     public static class GetMmsDataSourceResponseBodyDataConfig extends TeaModel {
         /**
-         * <p>The description of the configuration.</p>
+         * <p>The configuration description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Range partition table migration method</p>
+         * <p>Migration method for range-partitioned tables</p>
          */
         @NameInMap("desc")
         public String desc;
 
         /**
-         * <p>The enumeration values of the configuration.</p>
+         * <p>The enumerated values of the configuration.</p>
          */
         @NameInMap("enums")
         public java.util.List<String> enums;
@@ -75,16 +75,16 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The name of the configuration.</p>
+         * <p>The configuration name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Range partition table migration method</p>
+         * <p>Migration method for range-partitioned tables</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The example value of the configuration.</p>
+         * <p>The placeholder text for the configuration input.</p>
          * 
          * <strong>example:</strong>
          * <p>Cluster or Partition</p>
@@ -102,13 +102,13 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Boolean required;
 
         /**
-         * <p>Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.</p>
+         * <p>The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.</p>
          */
         @NameInMap("subItems")
         public java.util.Map<String, ?> subItems;
 
         /**
-         * <p>If the type is file, this parameter specifies the file type, such as .keytab.</p>
+         * <p>The specific file type when the type is file, such as .keytab.</p>
          * 
          * <strong>example:</strong>
          * <p>.keytab</p>
@@ -117,7 +117,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public String subType;
 
         /**
-         * <p>The type of the configuration. Valid values: boolean, int, map, string, password, and file.</p>
+         * <p>The configuration type. Valid values: boolean, int, map, string, password, and file.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -126,7 +126,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the configuration.</p>
+         * <p>The configuration value.</p>
          * 
          * <strong>example:</strong>
          * <p>Partition</p>
@@ -231,7 +231,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
 
     public static class GetMmsDataSourceResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the data source instance or its associated agent is started.</p>
+         * <p>Specifies whether the data source instance or the associated agent is online.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -240,13 +240,13 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Boolean agentIsOnline;
 
         /**
-         * <p>The configurations of the data source.</p>
+         * <p>The configurations related to the data source.</p>
          */
         @NameInMap("config")
         public java.util.List<GetMmsDataSourceResponseBodyDataConfig> config;
 
         /**
-         * <p>The time when the data source was created.</p>
+         * <p>The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 09:29:58</p>
@@ -264,7 +264,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer dbNum;
 
         /**
-         * <p>The default MaxCompute destination project name.</p>
+         * <p>The name of the default MaxCompute destination project.</p>
          * 
          * <strong>example:</strong>
          * <p>mms_test</p>
@@ -279,7 +279,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public java.util.List<String> dstProjects;
 
         /**
-         * <p>The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.</p>
+         * <p>The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>unexpected exception</p>
@@ -288,7 +288,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public String errMsg;
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2000015</p>
@@ -297,7 +297,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The last time when the metadata was synchronized.</p>
+         * <p>The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:17</p>
@@ -315,7 +315,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the MaxCompute network connectivity, which is the region ID.</p>
+         * <p>The mapping of the MaxCompute network connectivity ID to the region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-2zebqp6uojhdla46677tl:cn-shanghai</p>
@@ -342,7 +342,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer partitionsDoingNum;
 
         /**
-         * <p>The number of partitions that are migrated.</p>
+         * <p>The number of partitions that have been migrated.</p>
          * 
          * <strong>example:</strong>
          * <p>11113</p>
@@ -351,7 +351,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer partitionsDoneNum;
 
         /**
-         * <p>The number of partitions that failed to be migrated.</p>
+         * <p>The number of partitions that failed to migrate.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>
@@ -405,7 +405,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer tablesDoingNum;
 
         /**
-         * <p>The number of tables that are migrated.</p>
+         * <p>The number of tables that have been migrated.</p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -414,7 +414,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer tablesDoneNum;
 
         /**
-         * <p>The number of tables that failed to be migrated.</p>
+         * <p>The number of tables that failed to migrate.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -432,7 +432,7 @@ public class GetMmsDataSourceResponseBody extends TeaModel {
         public Integer tablesPartDoneNum;
 
         /**
-         * <p>The type of the data source.</p>
+         * <p>The data source type.</p>
          * 
          * <strong>example:</strong>
          * <p>BIGQUERY</p>

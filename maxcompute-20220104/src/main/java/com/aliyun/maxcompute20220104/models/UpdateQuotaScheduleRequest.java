@@ -5,42 +5,26 @@ import com.aliyun.tea.*;
 
 public class UpdateQuotaScheduleRequest extends TeaModel {
     /**
-     * <p>The request body parameters.</p>
+     * <p>A JSON array. For daily schedule items, specify type=daily, plan, condition.at, and timezone. Both condition.at and the optional condition.after use the 24-hour HH:mm format. The timezone defaults to UTC+8. To manually trigger an execution, send a separate item with type=once and plan. A maximum of one once item is allowed per request.</p>
      * 
      * <strong>example:</strong>
-     * <h1>The quota plan immediately takes effect.</h1>
      * <p>[
-     *   {
-     *     &quot;type&quot;: &quot;once&quot;,
-     *     &quot;plan&quot;: &quot;planA&quot;,
-     *     &quot;operator&quot;: &quot;userA&quot;
-     *   }
-     * ]</p>
-     * <h1>The quota plan is scheduled on a regular basis.</h1>
-     * <p>[
-     *   {
-     *     &quot;id&quot;: &quot;etl_time&quot;,
-     *     &quot;type&quot;: &quot;daily&quot;,
-     *     &quot;condition&quot;: {
-     *       &quot;at&quot;: &quot;0800&quot;
-     *     },
-     *     &quot;plan&quot;: &quot;planA&quot;
-     *   },
-     *   {
-     *     &quot;id&quot;: &quot;bi&quot;,
-     *     &quot;type&quot;: &quot;daily&quot;,
-     *     &quot;condition&quot;: {
-     *       &quot;at&quot;: &quot;0900&quot;
-     *     },
-     *     &quot;plan&quot;: &quot;planB&quot;
-     *   }
+     *   {
+     *     &quot;id&quot;: &quot;business_hours&quot;,
+     *     &quot;type&quot;: &quot;daily&quot;,
+     *     &quot;condition&quot;: {
+     *       &quot;at&quot;: &quot;08:30&quot;
+     *     },
+     *     &quot;plan&quot;: &quot;business_hours&quot;,
+     *     &quot;timezone&quot;: &quot;UTC+8&quot;
+     *   }
      * ]</p>
      */
     @NameInMap("body")
     public String body;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-chengdu</p>
@@ -49,7 +33,7 @@ public class UpdateQuotaScheduleRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>478403690625249</p>

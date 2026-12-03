@@ -42,7 +42,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
 
     public static class GetMmsPartitionResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.</p>
+         * <p>The ID of the database where the partition resides. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -51,7 +51,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public Long dbId;
 
         /**
-         * <p>The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.</p>
+         * <p>The database name. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
          * 
          * <strong>example:</strong>
          * <p>d1</p>
@@ -60,7 +60,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public String dbName;
 
         /**
-         * <p>The name of the destination MaxCompute project.</p>
+         * <p>The destination MaxCompute project name.</p>
          * 
          * <strong>example:</strong>
          * <p>mms_test</p>
@@ -69,7 +69,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public String dstProjectName;
 
         /**
-         * <p>The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.</p>
+         * <p>The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -78,7 +78,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public String dstSchemaName;
 
         /**
-         * <p>The name of the destination MaxCompute table.</p>
+         * <p>The destination MaxCompute table.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -87,7 +87,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public String dstTableName;
 
         /**
-         * <p>The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.</p>
+         * <p>The destination MaxCompute partition value. By default, this value is the same as the source partition value.</p>
          * 
          * <strong>example:</strong>
          * <p>p1=1/p2=abc</p>
@@ -105,7 +105,7 @@ public class GetMmsPartitionResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time of the last DDL operation.</p>
+         * <p>lastDdlTime</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:42</p>

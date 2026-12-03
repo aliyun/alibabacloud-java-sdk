@@ -22,7 +22,7 @@ public class ListJobSnapshotInfosRequest extends TeaModel {
     /**
      * <p>The start timestamp.</p>
      * <blockquote>
-     * <p>This parameter is invalid. The end timestamp specifies the snapshot time to query.</p>
+     * <p>This parameter is invalid. The end timestamp is the snapshot time that you want to view.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class ListJobSnapshotInfosRequest extends TeaModel {
     public Long from;
 
     /**
-     * <p>The job instance Id.</p>
+     * <p>The job instance IDs.</p>
      */
     @NameInMap("instanceIdList")
     public java.util.List<String> instanceIdList;

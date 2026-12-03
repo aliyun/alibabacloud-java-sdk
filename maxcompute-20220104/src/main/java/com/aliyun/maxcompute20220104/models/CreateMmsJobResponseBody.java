@@ -42,7 +42,7 @@ public class CreateMmsJobResponseBody extends TeaModel {
 
     public static class CreateMmsJobResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the asynchronous task that is created for the migration job.</p>
+         * <p>The ID of the asynchronous task for creating the migration job.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

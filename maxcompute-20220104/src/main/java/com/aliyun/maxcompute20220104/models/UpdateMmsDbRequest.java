@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMmsDbRequest extends TeaModel {
     /**
-     * <p>The name of the destination schema in MaxCompute.</p>
+     * <p>The MaxCompute schema that corresponds to the source database.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>

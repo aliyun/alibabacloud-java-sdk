@@ -5,31 +5,26 @@ import com.aliyun.tea.*;
 
 public class QueryStorageMetricRequest extends TeaModel {
     /**
-     * <p>The names of the projects.</p>
+     * <p>The project name.</p>
      */
     @NameInMap("projectList")
     public java.util.List<String> projectList;
 
     /**
-     * <p>The storage class. Valid values include the following:</p>
+     * <p>The storage type. Valid values:</p>
      * <ul>
-     * <li><p>totalStorage</p>
-     * </li>
-     * <li><p>longTermStorage</p>
-     * </li>
-     * <li><p>lowFreqStorage</p>
-     * </li>
-     * <li><p>standardStorage</p>
-     * </li>
-     * <li><p>recycleBinStorage</p>
-     * </li>
+     * <li>totalStorage</li>
+     * <li>longTermStorage</li>
+     * <li>lowFreqStorage</li>
+     * <li>standardStorage</li>
+     * <li>recycleBinStorage</li>
      * </ul>
      */
     @NameInMap("typeList")
     public java.util.List<String> typeList;
 
     /**
-     * <p>The end of the time range to query.</p>
+     * <p>The end time of the query range. The value is a UNIX timestamp in seconds. The value must be later than the start time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,7 +34,7 @@ public class QueryStorageMetricRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The start of the time range to query.</p>
+     * <p>The start time of the query range. The value is a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the end time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

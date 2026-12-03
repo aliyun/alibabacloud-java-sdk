@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobMetricResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("data")
     public ListJobMetricResponseBodyData data;
@@ -31,11 +31,11 @@ public class ListJobMetricResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li>1xx: Informational response. The request was received and is being processed.</li>
-     * <li>2xx: Success. The request action was successfully received, understood, and accepted by the server.</li>
-     * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
-     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.</li>
-     * <li>5xx: Server error. The server failed to fulfill the request due to other reasons.</li>
+     * <li>1xx: Informational. The request was received and is being processed.</li>
+     * <li>2xx: Success. The request was successfully received, understood, and accepted.</li>
+     * <li>3xx: Redirection. Further action is required to complete the request.</li>
+     * <li>4xx: Client error. The request contains bad syntax or cannot be fulfilled.</li>
+     * <li>5xx: Server error. The server failed to fulfill the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,13 +100,16 @@ public class ListJobMetricResponseBody extends TeaModel {
 
     public static class ListJobMetricResponseBodyDataMetrics extends TeaModel {
         /**
-         * <p>The metric-related information.</p>
+         * <p>The metric information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;:&quot;total&quot;}</p>
          */
         @NameInMap("metric")
         public java.util.Map<String, String> metric;
 
         /**
-         * <p>The metric value information.</p>
+         * <p>The metric values.</p>
          */
         @NameInMap("values")
         public java.util.List<java.util.List<Double>> values;

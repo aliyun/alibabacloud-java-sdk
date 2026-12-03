@@ -102,7 +102,7 @@ public class ListMmsDataSourcesResponseBody extends TeaModel {
         public Boolean required;
 
         /**
-         * <p>The specific file type when the type is file, such as .keytab.</p>
+         * <p>The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.</p>
          * 
          * <strong>example:</strong>
          * <p>.keytab</p>
@@ -356,6 +356,9 @@ public class ListMmsDataSourcesResponseBody extends TeaModel {
 
         /**
          * <p>The cause of the metadata update task failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>unexpected exception</p>
          */
         @NameInMap("scanErrMsg")
         public String scanErrMsg;
@@ -372,10 +375,13 @@ public class ListMmsDataSourcesResponseBody extends TeaModel {
         /**
          * <p>The status of the metadata update task. Valid values:</p>
          * <ul>
-         * <li>DOING: The task is running.</li>
-         * <li>DONE: The task succeeded.</li>
-         * <li>FAILED: The task failed.</li>
+         * <li>DOING: Running.</li>
+         * <li>DONE: Successful.</li>
+         * <li>FAILED: Failed.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DONE</p>
          */
         @NameInMap("scanStatus")
         public String scanStatus;

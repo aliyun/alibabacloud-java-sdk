@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumStorageMetricsByDateResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("data")
     public java.util.List<SumStorageMetricsByDateResponseBodyData> data;
@@ -13,16 +13,11 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: Informational. The request is received and the process is continuing.</p>
-     * </li>
-     * <li><p>2xx: Success. The request is successfully received, understood, and accepted.</p>
-     * </li>
-     * <li><p>3xx: Redirection. Further action needs to be taken to complete the request.</p>
-     * </li>
-     * <li><p>4xx: Client Error. The request contains bad syntax or cannot be fulfilled.</p>
-     * </li>
-     * <li><p>5xx: Server Error. The server fails to fulfill an apparently valid request.</p>
-     * </li>
+     * <li>1xx: Informational response. The request is received and is being processed.</li>
+     * <li>2xx: Success. The request action is successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request is redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.</li>
+     * <li>5xx: Server error. The server cannot fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +66,7 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
 
     public static class SumStorageMetricsByDateResponseBodyDataItemStorageMetrics extends TeaModel {
         /**
-         * <p>If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.</p>
+         * <p>The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>prj</p>
@@ -130,7 +125,7 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
 
     public static class SumStorageMetricsByDateResponseBodyData extends TeaModel {
         /**
-         * <p>The date of the statistics. The format is yyyyMMdd.</p>
+         * <p>The statistics date. The format is yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20250719</p>
@@ -139,7 +134,7 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
         public String dateTime;
 
         /**
-         * <p>The list of storage usage of a specified type.</p>
+         * <p>The list of storage usage for the specified type.</p>
          */
         @NameInMap("itemStorageMetrics")
         public java.util.List<SumStorageMetricsByDateResponseBodyDataItemStorageMetrics> itemStorageMetrics;
@@ -147,12 +142,9 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
         /**
          * <p>The storage type. Valid values:</p>
          * <ul>
-         * <li><p>Storage: Standard.</p>
-         * </li>
-         * <li><p>LowFreqStorage: Infrequent Access (IA).</p>
-         * </li>
-         * <li><p>ColdStorage: Archive.</p>
-         * </li>
+         * <li>Storage: Standard storage.</li>
+         * <li>LowFreqStorage: Low-frequency storage.</li>
+         * <li>ColdStorage: Long-term storage.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,7 +154,7 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The unit of the total storage.</p>
+         * <p>The unit of the total storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>GB</p>
@@ -171,7 +163,7 @@ public class SumStorageMetricsByDateResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The total storage.</p>
+         * <p>The total storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>329.503338</p>

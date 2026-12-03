@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListQuotasResponseBody extends TeaModel {
     /**
-     * <p>The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</p>
+     * <p>The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2w6Olxc+cMPjUtUMo/CvPe4IK7f7kIQFrIZjyc</p>
@@ -20,7 +20,7 @@ public class ListQuotasResponseBody extends TeaModel {
     public ListQuotasResponseBodyData data;
 
     /**
-     * <p>The marker after which the results are returned in alphabetical order.</p>
+     * <p>Specifies the marker after which results are returned in alphabetical order.</p>
      * 
      * <strong>example:</strong>
      * <p>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</p>
@@ -151,8 +151,8 @@ public class ListQuotasResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>subscription: subscription quota.</li>
-         * <li>payasyougo: pay-as-you-go quota.</li>
+         * <li>subscription: Subscription quota.</li>
+         * <li>payasyougo: Pay-as-you-go quota.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +260,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>0800</p>
@@ -278,7 +278,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1700</p>
@@ -287,7 +287,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextTime;
 
         /**
-         * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</p>
+         * <p>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -296,7 +296,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1500</p>
@@ -397,8 +397,8 @@ public class ListQuotasResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>subscription: indicates a subscription quota.</li>
-         * <li>payasyougo: indicates a pay-as-you-go quota.</li>
+         * <li>subscription: subscription quota</li>
+         * <li>payasyougo: pay-as-you-go quota</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -457,9 +457,21 @@ public class ListQuotasResponseBody extends TeaModel {
     }
 
     public static class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter extends TeaModel {
+        /**
+         * <p>The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("adhocSlot")
         public Long adhocSlot;
 
+        /**
+         * <p>The CPU upper limit for automatic scaling.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("autoScaleCPULimit")
         public Long autoScaleCPULimit;
 
@@ -473,7 +485,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public Long elasticReservedCU;
 
         /**
-         * <p>Specifies whether priority is enabled.</p>
+         * <p>Specifies whether to enable priority.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -482,7 +494,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public Boolean enablePriority;
 
         /**
-         * <p>Specifies whether the quota is exclusive.</p>
+         * <p>Specifies whether the resources are exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -500,11 +512,17 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("maxCU")
         public Long maxCU;
 
+        /**
+         * <p>The upper limit of GPU resources for the secondary compute resource group, in GU.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("maxGu")
         public Long maxGu;
 
         /**
-         * <p>The minimum number of reserved CUs.</p>
+         * <p>The guaranteed amount of reserved CUs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -513,6 +531,12 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("minCU")
         public Long minCU;
 
+        /**
+         * <p>The guaranteed amount of GPU resources for the secondary compute resource group, in GU.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("minGu")
         public Long minGu;
 
@@ -526,7 +550,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String schedulerType;
 
         /**
-         * <p>The CU limit for a single job.</p>
+         * <p>The CU upper limit for a single job.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -534,6 +558,12 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("singleJobCULimit")
         public Long singleJobCULimit;
 
+        /**
+         * <p>The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("slotNum")
         public Long slotNum;
 
@@ -690,7 +720,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>0800</p>
@@ -708,7 +738,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1700</p>
@@ -717,7 +747,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextTime;
 
         /**
-         * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</p>
+         * <p>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -726,7 +756,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1500</p>
@@ -840,10 +870,10 @@ public class ListQuotasResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</p>
+         * <p>The time when the resource was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1768900730582</p>
          */
         @NameInMap("createTime")
         public Long createTime;
@@ -858,7 +888,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The ID of the secondary quota.</p>
+         * <p>The secondary quota ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000048</p>
@@ -867,7 +897,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the secondary quota.</p>
+         * <p>The secondary quota name.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -876,7 +906,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The nickname of the secondary quota.</p>
+         * <p>The nickname of the sub-quota.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -888,17 +918,13 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The description of the quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</p>
          */
         @NameInMap("parameter")
         public ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter parameter;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The parent resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -922,7 +948,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListSaleTag saleTag;
 
         /**
-         * <p>The time-sharing information.</p>
+         * <p>The schedule information.</p>
          */
         @NameInMap("scheduleInfo")
         public ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo scheduleInfo;
@@ -955,7 +981,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>Corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -1138,10 +1164,10 @@ public class ListQuotasResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</p>
+         * <p>The time when the resource was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1768900730582</p>
          */
         @NameInMap("createTime")
         public Long createTime;
@@ -1186,11 +1212,7 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The description of the quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;
@@ -1220,7 +1242,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public ListQuotasResponseBodyDataQuotaInfoListSaleTag saleTag;
 
         /**
-         * <p>The time-sharing information.</p>
+         * <p>The schedule information.</p>
          */
         @NameInMap("scheduleInfo")
         public ListQuotasResponseBodyDataQuotaInfoListScheduleInfo scheduleInfo;
@@ -1259,7 +1281,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>Corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -1437,7 +1459,7 @@ public class ListQuotasResponseBody extends TeaModel {
 
     public static class ListQuotasResponseBodyData extends TeaModel {
         /**
-         * <p>The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</p>
+         * <p>The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;abcde&quot;</p>
@@ -1446,7 +1468,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The marker after which the results are returned in alphabetical order.</p>
+         * <p>Specifies the marker after which results are returned in alphabetical order.</p>
          * 
          * <strong>example:</strong>
          * <p>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</p>
@@ -1554,8 +1576,8 @@ public class ListQuotasResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>subscription: subscription quota.</li>
-         * <li>payasyougo: pay-as-you-go quota.</li>
+         * <li>subscription: Subscription quota.</li>
+         * <li>payasyougo: Pay-as-you-go quota.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1663,7 +1685,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>0800</p>
@@ -1681,7 +1703,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1700</p>
@@ -1690,7 +1712,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextTime;
 
         /**
-         * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</p>
+         * <p>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -1699,7 +1721,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1500</p>
@@ -1800,8 +1822,8 @@ public class ListQuotasResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>subscription: subscription quota.</li>
-         * <li>payasyougo: pay-as-you-go quota.</li>
+         * <li>subscription: Subscription quota.</li>
+         * <li>payasyougo: Pay-as-you-go quota.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1860,9 +1882,21 @@ public class ListQuotasResponseBody extends TeaModel {
     }
 
     public static class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter extends TeaModel {
+        /**
+         * <p>The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("adhocSlot")
         public Long adhocSlot;
 
+        /**
+         * <p>The CPU upper limit for automatic scaling.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("autoScaleCPULimit")
         public Long autoScaleCPULimit;
 
@@ -1876,7 +1910,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public Long elasticReservedCU;
 
         /**
-         * <p>Specifies whether priority is enabled.</p>
+         * <p>Specifies whether to enable priority.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1885,7 +1919,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public Boolean enablePriority;
 
         /**
-         * <p>Specifies whether the quota is exclusive.</p>
+         * <p>Specifies whether the resources are exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1903,11 +1937,17 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("maxCU")
         public Long maxCU;
 
+        /**
+         * <p>The upper limit of GPU resources in the secondary compute resource group. Unit: GU.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("maxGu")
         public Long maxGu;
 
         /**
-         * <p>The minimum number of reserved CUs.</p>
+         * <p>The guaranteed amount of reserved CUs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1916,6 +1956,12 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("minCU")
         public Long minCU;
 
+        /**
+         * <p>The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("minGu")
         public Long minGu;
 
@@ -1929,7 +1975,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String schedulerType;
 
         /**
-         * <p>The CU limit for a single job.</p>
+         * <p>The CU upper limit for a single job.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1937,6 +1983,12 @@ public class ListQuotasResponseBody extends TeaModel {
         @NameInMap("singleJobCULimit")
         public Long singleJobCULimit;
 
+        /**
+         * <p>The total number of concurrent slots in the secondary data transfer EPS resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("slotNum")
         public Long slotNum;
 
@@ -2093,7 +2145,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>0800</p>
@@ -2111,7 +2163,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1700</p>
@@ -2120,7 +2172,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String nextTime;
 
         /**
-         * <p>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</p>
+         * <p>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -2129,7 +2181,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</p>
+         * <p>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>1500</p>
@@ -2246,7 +2298,7 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1662430484000</p>
          */
         @NameInMap("createTime")
         public Long createTime;
@@ -2261,7 +2313,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The ID of the secondary quota.</p>
+         * <p>The secondary quota ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000048</p>
@@ -2270,7 +2322,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the secondary quota.</p>
+         * <p>The secondary quota name.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -2279,7 +2331,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The alias of the secondary quota.</p>
+         * <p>The secondary quota alias.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -2291,17 +2343,13 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The description of the quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</p>
          */
         @NameInMap("parameter")
         public ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter parameter;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The parent resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2358,7 +2406,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>Corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -2544,7 +2592,7 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1662430484000</p>
          */
         @NameInMap("createTime")
         public Long createTime;
@@ -2589,17 +2637,13 @@ public class ListQuotasResponseBody extends TeaModel {
          * <p>The description of the quota.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The parent resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -2662,7 +2706,7 @@ public class ListQuotasResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>Corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>

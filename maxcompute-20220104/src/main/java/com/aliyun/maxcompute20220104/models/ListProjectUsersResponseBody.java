@@ -42,7 +42,7 @@ public class ListProjectUsersResponseBody extends TeaModel {
 
     public static class ListProjectUsersResponseBodyDataUsers extends TeaModel {
         /**
-         * <p>The name of the user.</p>
+         * <p>The username.</p>
          * 
          * <strong>example:</strong>
          * <p>userA</p>
@@ -67,7 +67,7 @@ public class ListProjectUsersResponseBody extends TeaModel {
 
     public static class ListProjectUsersResponseBodyData extends TeaModel {
         /**
-         * <p>An array that contains users.</p>
+         * <p>The list of users.</p>
          */
         @NameInMap("users")
         public java.util.List<ListProjectUsersResponseBodyDataUsers> users;

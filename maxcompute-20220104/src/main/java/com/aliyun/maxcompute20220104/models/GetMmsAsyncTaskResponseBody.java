@@ -42,7 +42,7 @@ public class GetMmsAsyncTaskResponseBody extends TeaModel {
 
     public static class GetMmsAsyncTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:00</p>
@@ -51,7 +51,7 @@ public class GetMmsAsyncTaskResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 17:44:17</p>
@@ -123,7 +123,7 @@ public class GetMmsAsyncTaskResponseBody extends TeaModel {
         public Long sourceId;
 
         /**
-         * <p>The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:17</p>

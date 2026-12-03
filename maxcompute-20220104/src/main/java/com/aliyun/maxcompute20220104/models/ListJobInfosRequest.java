@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobInfosRequest extends TeaModel {
     /**
-     * <p>Specifies whether to sort the results in ascending order.</p>
+     * <p>The sort order.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -36,13 +36,13 @@ public class ListJobInfosRequest extends TeaModel {
     public Long from;
 
     /**
-     * <p>The job instance Id.</p>
+     * <p>The job instance IDs.</p>
      */
     @NameInMap("instanceIdList")
     public java.util.List<String> instanceIdList;
 
     /**
-     * <p>The list of job owners.</p>
+     * <p>The job owners.</p>
      */
     @NameInMap("jobOwnerList")
     public java.util.List<String> jobOwnerList;
@@ -69,7 +69,7 @@ public class ListJobInfosRequest extends TeaModel {
     public String quotaNickname;
 
     /**
-     * <p>The intelligent diagnostics tags.</p>
+     * <p>The intelligent diagnosis tags.</p>
      */
     @NameInMap("sceneTagList")
     public java.util.List<String> sceneTagList;
@@ -139,7 +139,7 @@ public class ListJobInfosRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -11,7 +11,7 @@ public class ListRolesResponseBody extends TeaModel {
     public ListRolesResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0a06dfe716686526652451361e80ae</p>
@@ -42,7 +42,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclFunction extends TeaModel {
         /**
-         * <p>The operations that were performed on the function.</p>
+         * <p>The operations on the function.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -81,7 +81,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclInstance extends TeaModel {
         /**
-         * <p>The operations that were performed on the instance.</p>
+         * <p>The operations on the instance.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -120,7 +120,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclPackage extends TeaModel {
         /**
-         * <p>The operations that were performed on the package.</p>
+         * <p>The operations on the package.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -159,7 +159,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclProject extends TeaModel {
         /**
-         * <p>The operations that were performed on the project.</p>
+         * <p>The operations on the project.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -198,7 +198,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclResource extends TeaModel {
         /**
-         * <p>The operations that were performed on the resource.</p>
+         * <p>The operations on the resource.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -237,7 +237,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAclTable extends TeaModel {
         /**
-         * <p>The operations that were performed on the table.</p>
+         * <p>The operations on the table.</p>
          */
         @NameInMap("actions")
         public java.util.List<String> actions;
@@ -276,37 +276,37 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRolesAcl extends TeaModel {
         /**
-         * <p>The function.</p>
+         * <p>The functions.</p>
          */
         @NameInMap("function")
         public java.util.List<ListRolesResponseBodyDataRolesAclFunction> function;
 
         /**
-         * <p>The instance.</p>
+         * <p>The instances.</p>
          */
         @NameInMap("instance")
         public java.util.List<ListRolesResponseBodyDataRolesAclInstance> instance;
 
         /**
-         * <p>The package.</p>
+         * <p>Package</p>
          */
         @NameInMap("package")
         public java.util.List<ListRolesResponseBodyDataRolesAclPackage> _package;
 
         /**
-         * <p>The project.</p>
+         * <p>The projects.</p>
          */
         @NameInMap("project")
         public java.util.List<ListRolesResponseBodyDataRolesAclProject> project;
 
         /**
-         * <p>The resource.</p>
+         * <p>The resources.</p>
          */
         @NameInMap("resource")
         public java.util.List<ListRolesResponseBodyDataRolesAclResource> resource;
 
         /**
-         * <p>The table.</p>
+         * <p>The tables.</p>
          */
         @NameInMap("table")
         public java.util.List<ListRolesResponseBodyDataRolesAclTable> table;
@@ -368,7 +368,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyDataRoles extends TeaModel {
         /**
-         * <p>The ACL-based permissions that are granted to the role.</p>
+         * <p>The ACL authorization information of the role.</p>
          */
         @NameInMap("acl")
         public ListRolesResponseBodyDataRolesAcl acl;
@@ -383,7 +383,7 @@ public class ListRolesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The policy that is attached to the role.</p>
+         * <p>The policy authorization information of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -454,7 +454,7 @@ public class ListRolesResponseBody extends TeaModel {
 
     public static class ListRolesResponseBodyData extends TeaModel {
         /**
-         * <p>The MaxCompute project-level roles.</p>
+         * <p>The list of roles.</p>
          */
         @NameInMap("roles")
         public java.util.List<ListRolesResponseBodyDataRoles> roles;

@@ -9,7 +9,11 @@ public class GetQuotaRequest extends TeaModel {
     public String akProven;
 
     /**
-     * <p>Specifies whether to include submodules. Valid values: -true: includes submodules. -false (default): does not include submodules.</p>
+     * <p>Specifies whether to include submodules. Valid values:</p>
+     * <ul>
+     * <li>true: Includes submodules.</li>
+     * <li>false: Does not include submodules. This is the default value.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -17,10 +21,16 @@ public class GetQuotaRequest extends TeaModel {
     @NameInMap("mock")
     public Boolean mock;
 
+    /**
+     * <p>The region.</p>
+     */
     @NameInMap("region")
     @Deprecated
     public String region;
 
+    /**
+     * <p>The tenant ID.</p>
+     */
     @NameInMap("tenantId")
     @Deprecated
     public String tenantId;

@@ -3,7 +3,7 @@ package com.aliyun.maxcompute20220104.models;
 
 import com.aliyun.tea.*;
 
-public class UpdateTunnelQuotaTimerResponse extends TeaModel {
+public class GetMmsNetworkBandwidthResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class UpdateTunnelQuotaTimerResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public UpdateTunnelQuotaTimerResponseBody body;
+    public GetMmsNetworkBandwidthResponseBody body;
 
-    public static UpdateTunnelQuotaTimerResponse build(java.util.Map<String, ?> map) throws Exception {
-        UpdateTunnelQuotaTimerResponse self = new UpdateTunnelQuotaTimerResponse();
+    public static GetMmsNetworkBandwidthResponse build(java.util.Map<String, ?> map) throws Exception {
+        GetMmsNetworkBandwidthResponse self = new GetMmsNetworkBandwidthResponse();
         return TeaModel.build(map, self);
     }
 
-    public UpdateTunnelQuotaTimerResponse setHeaders(java.util.Map<String, String> headers) {
+    public GetMmsNetworkBandwidthResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class UpdateTunnelQuotaTimerResponse extends TeaModel {
         return this.headers;
     }
 
-    public UpdateTunnelQuotaTimerResponse setStatusCode(Integer statusCode) {
+    public GetMmsNetworkBandwidthResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class UpdateTunnelQuotaTimerResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public UpdateTunnelQuotaTimerResponse setBody(UpdateTunnelQuotaTimerResponseBody body) {
+    public GetMmsNetworkBandwidthResponse setBody(GetMmsNetworkBandwidthResponseBody body) {
         this.body = body;
         return this;
     }
-    public UpdateTunnelQuotaTimerResponseBody getBody() {
+    public GetMmsNetworkBandwidthResponseBody getBody() {
         return this.body;
     }
 

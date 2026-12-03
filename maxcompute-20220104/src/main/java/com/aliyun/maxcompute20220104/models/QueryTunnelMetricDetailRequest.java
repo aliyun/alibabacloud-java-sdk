@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTunnelMetricDetailRequest extends TeaModel {
     /**
-     * <p>Specifies whether to sort the results in ascending order. If you set this parameter to <code>true</code>, the results are sorted in ascending order. If you set this to <code>false</code> or leave it unspecified, the results are sorted in descending order.</p>
+     * <p>Specifies whether to sort in ascending order.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,19 +14,19 @@ public class QueryTunnelMetricDetailRequest extends TeaModel {
     public Boolean ascOrder;
 
     /**
-     * <p>A list of error codes to filter the results.</p>
+     * <p>The list of error codes.</p>
      */
     @NameInMap("codeList")
     public java.util.List<Long> codeList;
 
     /**
-     * <p>The list of grouping dimensions.</p>
+     * <p>The list of grouping criteria.</p>
      */
     @NameInMap("groupList")
     public java.util.List<String> groupList;
 
     /**
-     * <p>The maximum number of entries to return. Default: 10. Maximum: 100.</p>
+     * <p>The maximum number of query results to return. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class QueryTunnelMetricDetailRequest extends TeaModel {
     public Long limit;
 
     /**
-     * <p>A list of operation types.</p>
+     * <p>The list of operation types.</p>
      */
     @NameInMap("operationList")
     public java.util.List<String> operationList;
@@ -59,9 +59,9 @@ public class QueryTunnelMetricDetailRequest extends TeaModel {
     public String project;
 
     /**
-     * <p>The nickname of the level-2 tunnel quota.</p>
-     * <p>The nickname for a shared quota is <code>default</code>.</p>
-     * <p>For an exclusive quota, the nickname is in the <code>quotaNickname#subQuotaNickname</code> format.</p>
+     * <p>The nickname of the Tunnel level-2 quota.</p>
+     * <p>The nickname of a shared quota is default.</p>
+     * <p>The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.</p>
      * 
      * <strong>example:</strong>
      * <p>quota_A</p>
@@ -70,14 +70,14 @@ public class QueryTunnelMetricDetailRequest extends TeaModel {
     public String quotaNickname;
 
     /**
-     * <p>A list of table names.</p>
-     * <p>The <code>project</code> parameter is required if you specify a list of tables. All tables must belong to the specified project.</p>
+     * <p>The list of table names.</p>
+     * <p>Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.</p>
      */
     @NameInMap("tableList")
     public java.util.List<String> tableList;
 
     /**
-     * <p>The end of the query time range. This is a Unix timestamp in seconds.</p>
+     * <p>The end time of the query time range. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class QueryTunnelMetricDetailRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The start of the query time range. This is a Unix timestamp in seconds.</p>
+     * <p>The start time of the query time range. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

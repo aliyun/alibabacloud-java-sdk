@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateQuotaResponseBody extends TeaModel {
     /**
-     * <p>The response parameters.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public CreateQuotaResponseBodyData data;

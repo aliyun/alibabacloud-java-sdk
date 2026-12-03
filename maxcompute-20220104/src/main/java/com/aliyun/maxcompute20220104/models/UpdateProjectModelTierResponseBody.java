@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateProjectModelTierResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;data&quot;:{
@@ -18,9 +18,9 @@ public class UpdateProjectModelTierResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the request fails, an error code is returned.</p>
+     * <li><p>The business error code returned when success is false.</p>
      * </li>
-     * <li><p>If the request is successful, this parameter is empty.</p>
+     * <li><p>An empty value returned when success is true.</p>
      * </li>
      * </ul>
      * 
@@ -40,7 +40,7 @@ public class UpdateProjectModelTierResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.</p>
+     * <p>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -49,7 +49,7 @@ public class UpdateProjectModelTierResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>73207140-0FD5-588A-B11A-3CE093924196</p>

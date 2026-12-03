@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumStorageMetricsByTypeResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public java.util.List<SumStorageMetricsByTypeResponseBodyData> data;
@@ -14,10 +14,10 @@ public class SumStorageMetricsByTypeResponseBody extends TeaModel {
      * <p>The HTTP status code.</p>
      * <ul>
      * <li>1xx: Informational response. The request has been received and is being processed.</li>
-     * <li>2xx: Success. The request has been successfully received, understood, and accepted by the server.</li>
-     * <li>3xx: Redirection. The request is redirected. Further action is required to complete the request.</li>
-     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be fulfilled.</li>
-     * <li>5xx: Server error. The server cannot fulfill the request due to other reasons.</li>
+     * <li>2xx: Success. The request action has been successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request has been redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
+     * <li>5xx: Server error. The server is unable to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class SumStorageMetricsByTypeResponseBody extends TeaModel {
 
     public static class SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics extends TeaModel {
         /**
-         * <p>The statistics date. Format: yyyyMMdd.</p>
+         * <p>The statistical date. The format is yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20260410</p>
@@ -75,7 +75,7 @@ public class SumStorageMetricsByTypeResponseBody extends TeaModel {
         public String dateTime;
 
         /**
-         * <p>The storage usage percentage.</p>
+         * <p>The percentage of storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateQuotaScheduleResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>Returns success if the operation succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class UpdateQuotaScheduleResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0a06dfe516691014920015940e1c9d</p>

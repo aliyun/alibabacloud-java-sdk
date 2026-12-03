@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListStorageTablesInfoResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListStorageTablesInfoResponseBodyData data;
@@ -31,16 +31,11 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: informational response. The request is received and is being processed.</p>
-     * </li>
-     * <li><p>2xx: success. The request is successfully received, understood, and accepted by the server.</p>
-     * </li>
-     * <li><p>3xx: redirection. The request is redirected, and further actions are required to complete the request.</p>
-     * </li>
-     * <li><p>4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.</p>
-     * </li>
-     * <li><p>5xx: server error. The server cannot meet requirements due to other reasons.</p>
-     * </li>
+     * <li>1xx: Informational. The request was received and is being processed.</li>
+     * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request was redirected, and further action is required to complete it.</li>
+     * <li>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</li>
+     * <li>5xx: Server error. The server failed to fulfill the request due to an internal error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,7 +100,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
 
     public static class ListStorageTablesInfoResponseBodyDataStorageTableInfoList extends TeaModel {
         /**
-         * <p>The date on which the statistics are collected. This value is not returned.</p>
+         * <p>The statistical date. This field is not returned. The format is YYYYMMDD.</p>
          * 
          * <strong>example:</strong>
          * <p>20241205</p>
@@ -123,9 +118,9 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Boolean isPartitioned;
 
         /**
-         * <p>The time when the table was last accessed. This value is returned when the table is a non-partitioned table.</p>
+         * <p>The last time the table data was accessed. This field is returned only for non-partitioned tables.</p>
          * <blockquote>
-         * <p>The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.</p>
+         * <p>The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -135,7 +130,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Long lastAccessTime;
 
         /**
-         * <p>The storage usage at the long-term storage tier.</p>
+         * <p>The long-term storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -144,7 +139,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Double longTermStorage;
 
         /**
-         * <p>The number of long-term storage files.</p>
+         * <p>The number of files in long-term storage.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -153,7 +148,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Long longTermStorageFileCount;
 
         /**
-         * <p>The unit of the storage usage at the long-term storage tier.</p>
+         * <p>The unit of long-term storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>B</p>
@@ -162,7 +157,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String longTermStorageUnit;
 
         /**
-         * <p>The storage usage at the low-frequency tier.</p>
+         * <p>The infrequent access storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -171,7 +166,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Double lowFreqStorage;
 
         /**
-         * <p>The number of low-frequency storage files.</p>
+         * <p>The number of files in infrequent access storage.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -180,7 +175,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Long lowFreqStorageFileCount;
 
         /**
-         * <p>The unit of the storage usage at the low-frequency storage tier.</p>
+         * <p>The unit of infrequent access storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>B</p>
@@ -189,7 +184,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String lowFreqStorageUnit;
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * 
          * <strong>example:</strong>
          * <p>odps_project</p>
@@ -198,16 +193,16 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The change rate of the total storage usage compared with that of the recent {$recentDays} days.</p>
+         * <p>The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>0.25</p>
          */
         @NameInMap("rate")
         public Double rate;
 
         /**
-         * <p>The schema name.</p>
+         * <p>The name of the schema.</p>
          * 
          * <strong>example:</strong>
          * <p>schema</p>
@@ -216,7 +211,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String schemaName;
 
         /**
-         * <p>The storage usage at the standard storage tier.</p>
+         * <p>The standard storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -225,7 +220,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Double standardStorage;
 
         /**
-         * <p>The number of standard storage files.</p>
+         * <p>The number of files in standard storage.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -234,7 +229,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Long standardStorageFileCount;
 
         /**
-         * <p>The unit of the storage usage at the standard storage tier.</p>
+         * <p>The unit of standard storage usage.</p>
          * 
          * <strong>example:</strong>
          * <p>KB</p>
@@ -243,16 +238,12 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String standardStorageUnit;
 
         /**
-         * <p>The table storage type.</p>
+         * <p>The storage type of the table. Valid values:</p>
          * <ul>
-         * <li><p>standard</p>
-         * </li>
-         * <li><p>lowfrequency</p>
-         * </li>
-         * <li><p>longterm</p>
-         * </li>
-         * <li><p>unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.</p>
-         * </li>
+         * <li>standard: standard storage</li>
+         * <li>lowfrequency: infrequent access storage</li>
+         * <li>longterm: long-term storage</li>
+         * <li>unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -262,7 +253,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>bank_data</p>
@@ -273,19 +264,18 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         /**
          * <p>The access frequency.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>Access behaviors include:</p>
-         * </li>
-         * <li><p>The table is used as the input table of an SQL task.</p>
-         * </li>
-         * <li><p>The table is downloaded by Tunnel.</p>
-         * </li>
-         * <li><p>The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.</p>
-         * </li>
-         * <li><p>The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.</p>
-         * </li>
+         * <li>Access behaviors include:<blockquote>
+         * <ul>
+         * <li>The table is used as an input table in SQL computing tasks.</li>
+         * <li>The table is downloaded through Tunnel.</li>
+         * <li>The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.</li>
          * </ul>
+         * </blockquote>
+         * </li>
+         * <li>The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.</li>
+         * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -296,7 +286,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         /**
          * <p>The total amount of accessed data.</p>
          * <blockquote>
-         * <p>The amount of data that is read by all access behaviors.</p>
+         * <p>The total volume of data read by all access behaviors.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -315,7 +305,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public String totalInputAmountUnit;
 
         /**
-         * <p>The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.</p>
+         * <p>The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -534,7 +524,7 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
 
     public static class ListStorageTablesInfoResponseBodyData extends TeaModel {
         /**
-         * <p>The date on which the statistics are collected.</p>
+         * <p>The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20241205</p>
@@ -561,13 +551,13 @@ public class ListStorageTablesInfoResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The table storage information.</p>
+         * <p>The table storage details on the current page. An empty list is returned if no matching results are found.</p>
          */
         @NameInMap("storageTableInfoList")
         public java.util.List<ListStorageTablesInfoResponseBodyDataStorageTableInfoList> storageTableInfoList;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

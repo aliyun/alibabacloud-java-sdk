@@ -78,7 +78,7 @@ public class ListMmsTaskLogsResponseBody extends TeaModel {
         public String msg;
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2000015</p>
@@ -87,7 +87,7 @@ public class ListMmsTaskLogsResponseBody extends TeaModel {
         public Long sourceId;
 
         /**
-         * <p>The status of the migration task.</p>
+         * <p>The migration task status.</p>
          * 
          * <strong>example:</strong>
          * <p>DATA_DOING</p>
@@ -96,7 +96,7 @@ public class ListMmsTaskLogsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the migration task.</p>
+         * <p>The migration task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>4023</p>

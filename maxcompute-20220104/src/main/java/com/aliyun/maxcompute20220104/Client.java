@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "MaxCompute";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("ap-northeast-1", "maxcompute.aliyuncs.com"),
@@ -84,11 +87,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
      * 
      * <b>summary</b> : 
-     * <p>Activate a Quota Plan Immediately.</p>
+     * <p>Immediately activates a quota plan.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -114,11 +117,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
      * 
      * <b>summary</b> : 
-     * <p>Activate a Quota Plan Immediately.</p>
+     * <p>Immediately activates a quota plan.</p>
      * @return ApplyComputeQuotaPlanResponse
      */
     public ApplyComputeQuotaPlanResponse applyComputeQuotaPlan(String nickname, String planName) throws Exception {
@@ -128,12 +131,188 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</p>
+     * 
+     * @param request CancelAgentChatRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelAgentChatResponse
+     */
+    public CancelAgentChatResponse cancelAgentChatWithOptions(CancelAgentChatRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentType)) {
+            body.put("agentType", request.agentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
+            body.put("conversationId", request.conversationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedTurnId)) {
+            body.put("expectedTurnId", request.expectedTurnId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelAgentChat"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/chat/cancel"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelAgentChatResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</p>
+     * 
+     * @param request CancelAgentChatRequest
+     * @return CancelAgentChatResponse
+     */
+    public CancelAgentChatResponse cancelAgentChat(CancelAgentChatRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.cancelAgentChatWithOptions(request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a quota plan.</p>
+     * <p>Provides the public endpoint for the MaxAgent service.</p>
+     * 
+     * @param request ChatSseRequest
+     * @param headers ChatSseHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ChatSseResponse
+     */
+    public ChatSseResponse chatSseWithOptions(ChatSseRequest request, ChatSseHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentType)) {
+            query.put("agentType", request.agentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisMode)) {
+            query.put("analysisMode", request.analysisMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisRunId)) {
+            query.put("analysisRunId", request.analysisRunId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.chatId)) {
+            query.put("chatId", request.chatId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.commandId)) {
+            query.put("commandId", request.commandId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardContext)) {
+            query.put("dashboardContext", request.dashboardContext);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectSchemaModel)) {
+            query.put("projectSchemaModel", request.projectSchemaModel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.prompt)) {
+            query.put("prompt", request.prompt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportOnCompletion)) {
+            query.put("reportOnCompletion", request.reportOnCompletion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaName)) {
+            query.put("schemaName", request.schemaName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.semanticPackId)) {
+            query.put("semanticPackId", request.semanticPackId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("source", request.source);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.akProven)) {
+            realHeaders.put("AkProven", com.aliyun.teautil.Common.toJSONString(headers.akProven));
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.xAcsAcceptLanguage)) {
+            realHeaders.put("x-acs-accept-language", com.aliyun.teautil.Common.toJSONString(headers.xAcsAcceptLanguage));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ChatSse"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/chat/sse"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "string")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ChatSseResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Provides the public endpoint for the MaxAgent service.</p>
+     * 
+     * @param request ChatSseRequest
+     * @return ChatSseResponse
+     */
+    public ChatSseResponse chatSse(ChatSseRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        ChatSseHeaders headers = new ChatSseHeaders();
+        return this.chatSseWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The level-2 quota CU configuration in the request failed validation.
+     * <strong>Solution</strong> The sum of <code>minCU</code> for all level-2 quotas must equal the <code>minCU</code> of the level-1 quota, and the <code>maxCU</code> of each level-2 quota must be greater than or equal to its <code>minCU</code>. Modify the request based on the specific values in the <code>Message</code> and try again.</p>
+     * <h3><code>QUOTA_PLAN_DUPLICATE</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The sub-quota configuration of the plan to be created duplicates an existing plan.
+     * <strong>Solution</strong> The <code>Message</code> provides the names of the existing plan and the plan to be created. Call <code>ListComputeQuotaPlan</code> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <code>UpdateComputeSubQuota</code>, re-query the Default plan and compare again.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</p>
      * 
      * @param request CreateComputeQuotaPlanRequest
      * @param headers map
@@ -171,11 +350,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The level-2 quota CU configuration in the request failed validation.
+     * <strong>Solution</strong> The sum of <code>minCU</code> for all level-2 quotas must equal the <code>minCU</code> of the level-1 quota, and the <code>maxCU</code> of each level-2 quota must be greater than or equal to its <code>minCU</code>. Modify the request based on the specific values in the <code>Message</code> and try again.</p>
+     * <h3><code>QUOTA_PLAN_DUPLICATE</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The sub-quota configuration of the plan to be created duplicates an existing plan.
+     * <strong>Solution</strong> The <code>Message</code> provides the names of the existing plan and the plan to be created. Call <code>ListComputeQuotaPlan</code> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <code>UpdateComputeSubQuota</code>, re-query the Default plan and compare again.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a quota plan.</p>
+     * <p>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</p>
      * 
      * @param request CreateComputeQuotaPlanRequest
      * @return CreateComputeQuotaPlanResponse
@@ -188,7 +374,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</p>
+     * <p>Creates a data source for data migration from the data source to MaxCompute by using MMA.</p>
      * 
      * @param request CreateMmsDataSourceRequest
      * @param headers map
@@ -234,7 +420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</p>
+     * <p>Creates a data source for data migration from the data source to MaxCompute by using MMA.</p>
      * 
      * @param request CreateMmsDataSourceRequest
      * @return CreateMmsDataSourceResponse
@@ -246,8 +432,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The JSON request body is missing or fails validation.
+     * <strong>Solution</strong> Send a JSON object. If you do not need to limit the scan scope, use an empty object <code>{}</code>. If you specify <code>dbName</code> or <code>tableNames</code>, make sure that the former is a string and the latter is an array of strings.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a job to pull metadata from a data source.</p>
+     * <p>Pulls the metadata of a data source.</p>
      * 
      * @param request CreateMmsFetchMetadataJobRequest
      * @param headers map
@@ -284,8 +476,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The JSON request body is missing or fails validation.
+     * <strong>Solution</strong> Send a JSON object. If you do not need to limit the scan scope, use an empty object <code>{}</code>. If you specify <code>dbName</code> or <code>tableNames</code>, make sure that the former is a string and the latter is an array of strings.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a job to pull metadata from a data source.</p>
+     * <p>Pulls the metadata of a data source.</p>
      * 
      * @param request CreateMmsFetchMetadataJobRequest
      * @return CreateMmsFetchMetadataJobResponse
@@ -297,6 +495,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The migration job parameters failed validation. For example, the source objects referenced in <code>srcDbName</code> or <code>tables</code> are not within the visible scope of the current data source.
+     * <strong>Solution</strong> If <code>Message</code> is a JSON string, parse the <code>errors</code> field to view the specific fields and causes. Verify the databases and tables based on <code>sourceId</code>. If necessary, use <code>ListMmsDbs</code> and <code>ListMmsTables</code> to query the currently visible objects, correct the parameters, and retry.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a data migration task.</p>
      * 
@@ -415,6 +619,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The migration job parameters failed validation. For example, the source objects referenced in <code>srcDbName</code> or <code>tables</code> are not within the visible scope of the current data source.
+     * <strong>Solution</strong> If <code>Message</code> is a JSON string, parse the <code>errors</code> field to view the specific fields and causes. Verify the databases and tables based on <code>sourceId</code>. If necessary, use <code>ListMmsDbs</code> and <code>ListMmsTables</code> to query the currently visible objects, correct the parameters, and retry.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a data migration task.</p>
      * 
@@ -429,10 +639,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <h2>Prerequisites</h2>
+     * <p><code>srcDbName</code> must be the name of a database that has been imported under the data source <code>sourceId</code>. First, call UpdateMmsDataSource (<code>action=START</code>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <code>srcDbName</code>.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The parameters of the scheduled migration task failed validation. For example, <code>srcDbName</code> is missing, or the referenced database or table cannot be found in the specified data source.
+     * <strong>Solution</strong> If <code>Message</code> is a JSON string, parse the <code>errors</code> field to locate the specific field. Check whether the database and table referenced by <code>srcDbName</code> have completed metadata import based on the preceding prerequisites, and then retry.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scheduled data migration task.</p>
+     * <p>Creates a scheduled task for data migration.</p>
      * 
      * @param request CreateMmsTimerRequest
      * @param headers map
@@ -526,10 +743,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <h2>Prerequisites</h2>
+     * <p><code>srcDbName</code> must be the name of a database that has been imported under the data source <code>sourceId</code>. First, call UpdateMmsDataSource (<code>action=START</code>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <code>srcDbName</code>.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The parameters of the scheduled migration task failed validation. For example, <code>srcDbName</code> is missing, or the referenced database or table cannot be found in the specified data source.
+     * <strong>Solution</strong> If <code>Message</code> is a JSON string, parse the <code>errors</code> field to locate the specific field. Check whether the database and table referenced by <code>srcDbName</code> have completed metadata import based on the preceding prerequisites, and then retry.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scheduled data migration task.</p>
+     * <p>Creates a scheduled task for data migration.</p>
      * 
      * @param request CreateMmsTimerRequest
      * @return CreateMmsTimerResponse
@@ -632,10 +856,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</p>
+     * <p>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</p>
      * 
      * @param request CreateQuotaRequest
      * @param headers map
@@ -681,10 +905,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</p>
+     * <p>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</p>
      * 
      * @param request CreateQuotaRequest
      * @return CreateQuotaResponse
@@ -749,7 +973,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a role at the MaxCompute project level.</p>
+     * <p>Creates a project-level role in MaxCompute.</p>
      * 
      * @param request CreateRoleRequest
      * @param headers map
@@ -778,7 +1002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a role at the MaxCompute project level.</p>
+     * <p>Creates a project-level role in MaxCompute.</p>
      * 
      * @param request CreateRoleRequest
      * @return CreateRoleResponse
@@ -791,7 +1015,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute quota plan.</p>
+     * <p>Deletes a MaxCompute compute quota plan.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -817,7 +1041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute quota plan.</p>
+     * <p>Deletes a MaxCompute compute quota plan.</p>
      * @return DeleteComputeQuotaPlanResponse
      */
     public DeleteComputeQuotaPlanResponse deleteComputeQuotaPlan(String nickname, String planName) throws Exception {
@@ -828,7 +1052,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</p>
+     * <p>Deletes an MMA data source, including its migration plans and metadata.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -854,7 +1078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</p>
+     * <p>Deletes an MMA data source, including its migration plans and metadata.</p>
      * @return DeleteMmsDataSourceResponse
      */
     public DeleteMmsDataSourceResponse deleteMmsDataSource(String sourceId) throws Exception {
@@ -865,7 +1089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</p>
+     * <p>Deletes an MMA data migration plan.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -891,7 +1115,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</p>
+     * <p>Deletes an MMA data migration plan.</p>
      * @return DeleteMmsJobResponse
      */
     public DeleteMmsJobResponse deleteMmsJob(String sourceId, String jobId) throws Exception {
@@ -902,11 +1126,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a timer from a specified data source.</p>
+     * <p>Deletes a scheduled task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -932,11 +1155,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a timer from a specified data source.</p>
+     * <p>Deletes a scheduled task.</p>
      * @return DeleteMmsTimerResponse
      */
     public DeleteMmsTimerResponse deleteMmsTimer(String sourceId, String timerId) throws Exception {
@@ -947,7 +1169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</p>
+     * <p>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</p>
      * 
      * @param request DeleteProjectRequest
      * @param headers map
@@ -981,7 +1203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</p>
+     * <p>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</p>
      * 
      * @param request DeleteProjectRequest
      * @return DeleteProjectResponse
@@ -1086,7 +1308,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>GetComputeEffectivePlan.</p>
+     * <p>Retrieves the active compute quota plan.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1112,7 +1334,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>GetComputeEffectivePlan.</p>
+     * <p>Retrieves the active compute quota plan.</p>
      * @return GetComputeEffectivePlanResponse
      */
     public GetComputeEffectivePlanResponse getComputeEffectivePlan(String nickname) throws Exception {
@@ -1123,7 +1345,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get detailed information of a single compute quota plan.</p>
+     * <p>Queries the details of a single compute quota plan.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1149,7 +1371,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get detailed information of a single compute quota plan.</p>
+     * <p>Queries the details of a single compute quota plan.</p>
      * @return GetComputeQuotaPlanResponse
      */
     public GetComputeQuotaPlanResponse getComputeQuotaPlan(String nickname, String planName) throws Exception {
@@ -1207,7 +1429,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic information about a job.</p>
+     * <p>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</p>
+     * 
+     * @param request GetConversationMessagesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetConversationMessagesResponse
+     */
+    public GetConversationMessagesResponse getConversationMessagesWithOptions(String conversationId, GetConversationMessagesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.refreshRuns)) {
+            query.put("refreshRuns", request.refreshRuns);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetConversationMessages"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/messages"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetConversationMessagesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</p>
+     * 
+     * @param request GetConversationMessagesRequest
+     * @return GetConversationMessagesResponse
+     */
+    public GetConversationMessagesResponse getConversationMessages(String conversationId, GetConversationMessagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getConversationMessagesWithOptions(conversationId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the basic information of a single job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1233,7 +1510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic information about a job.</p>
+     * <p>Retrieves the basic information of a single job.</p>
      * @return GetJobInfoResponse
      */
     public GetJobInfoResponse getJobInfo(String instanceId) throws Exception {
@@ -1317,24 +1594,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</p>
+     * <p>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</p>
      * <h2>Procedure</h2>
      * <ol>
-     * <li>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</li>
-     * <li>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</li>
-     * <li>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</li>
+     * <li>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</li>
+     * <li>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</li>
+     * <li>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</li>
      * </ol>
      * <h2>File and usage instructions</h2>
      * <ul>
-     * <li>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</li>
+     * <li>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</li>
      * <li>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</li>
-     * <li>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</li>
-     * <li>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</li>
-     * <li>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</li>
+     * <li>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</li>
+     * <li>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</li>
+     * <li>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</p>
+     * <p>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</p>
      * 
      * @param request GetLogviewDownloadUrlRequest
      * @param headers map
@@ -1368,24 +1645,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</p>
+     * <p>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</p>
      * <h2>Procedure</h2>
      * <ol>
-     * <li>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</li>
-     * <li>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</li>
-     * <li>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</li>
+     * <li>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</li>
+     * <li>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</li>
+     * <li>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</li>
      * </ol>
      * <h2>File and usage instructions</h2>
      * <ul>
-     * <li>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</li>
+     * <li>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</li>
      * <li>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</li>
-     * <li>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</li>
-     * <li>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</li>
-     * <li>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</li>
+     * <li>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</li>
+     * <li>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</li>
+     * <li>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</p>
+     * <p>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</p>
      * 
      * @param request GetLogviewDownloadUrlRequest
      * @return GetLogviewDownloadUrlResponse
@@ -1398,7 +1675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a single asynchronous task in MMA.</p>
+     * <p>Retrieves a single MMA asynchronous task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1424,7 +1701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a single asynchronous task in MMA.</p>
+     * <p>Retrieves a single MMA asynchronous task.</p>
      * @return GetMmsAsyncTaskResponse
      */
     public GetMmsAsyncTaskResponse getMmsAsyncTask(String sourceId, String asyncTaskId) throws Exception {
@@ -1435,7 +1712,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves the details of a single MMA data source.</p>
      * 
      * @param request GetMmsDataSourceRequest
      * @param headers map
@@ -1473,7 +1750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves the details of a single MMA data source.</p>
      * 
      * @param request GetMmsDataSourceRequest
      * @return GetMmsDataSourceResponse
@@ -1486,7 +1763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves a database in an MMA data source.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1512,7 +1789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves a database in an MMA data source.</p>
      * @return GetMmsDbResponse
      */
     public GetMmsDbResponse getMmsDb(String sourceId, String dbId) throws Exception {
@@ -1523,7 +1800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</p>
+     * <p>Retrieves the details of a single MMA metadata retrieval task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1549,7 +1826,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</p>
+     * <p>Retrieves the details of a single MMA metadata retrieval task.</p>
      * @return GetMmsFetchMetadataJobResponse
      */
     public GetMmsFetchMetadataJobResponse getMmsFetchMetadataJob(String sourceId, String scanId) throws Exception {
@@ -1559,6 +1836,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+     * <strong>Solution</strong> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a single MMA migration plan.</p>
      * 
@@ -1585,6 +1868,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+     * <strong>Solution</strong> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a single MMA migration plan.</p>
      * @return GetMmsJobResponse
@@ -1597,7 +1886,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</p>
+     * 
+     * @param request GetMmsNetworkBandwidthRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMmsNetworkBandwidthResponse
+     */
+    public GetMmsNetworkBandwidthResponse getMmsNetworkBandwidthWithOptions(GetMmsNetworkBandwidthRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.networklink)) {
+            query.put("networklink", request.networklink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMmsNetworkBandwidth"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/mms/observation/networkBandwidth"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetMmsNetworkBandwidthResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</p>
+     * 
+     * @param request GetMmsNetworkBandwidthRequest
+     * @return GetMmsNetworkBandwidthResponse
+     */
+    public GetMmsNetworkBandwidthResponse getMmsNetworkBandwidth(GetMmsNetworkBandwidthRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getMmsNetworkBandwidthWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+     * <strong>Solution</strong> Verify the <code>sourceId</code> and <code>partitionId</code> values. Call <code>ListMmsPartitions</code> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves a partition in an MMA data source.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1622,8 +1972,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+     * <strong>Solution</strong> Verify the <code>sourceId</code> and <code>partitionId</code> values. Call <code>ListMmsPartitions</code> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves a partition in an MMA data source.</p>
      * @return GetMmsPartitionResponse
      */
     public GetMmsPartitionResponse getMmsPartition(String sourceId, String partitionId) throws Exception {
@@ -1634,7 +1990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves a specific table in an MMA data source.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1660,7 +2016,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Retrieves a specific table in an MMA data source.</p>
      * @return GetMmsTableResponse
      */
     public GetMmsTableResponse getMmsTable(String sourceId, String tableId) throws Exception {
@@ -1671,7 +2027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specific migration task.</p>
+     * <p>Retrieves the details of a single migration task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1697,7 +2053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specific migration task.</p>
+     * <p>Retrieves the details of a single migration task.</p>
      * @return GetMmsTaskResponse
      */
     public GetMmsTaskResponse getMmsTask(String sourceId, String taskId) throws Exception {
@@ -1708,10 +2064,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</p>
+     * <p>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or scheduled task cannot be found in the current call scope.
+     * <strong>Solution</strong> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</p>
      * 
      * <b>summary</b> : 
-     * <p>GetMmsTimer</p>
+     * <p>Queries the configuration and status of a specified data migration scheduled task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1737,10 +2098,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</p>
+     * <p>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or scheduled task cannot be found in the current call scope.
+     * <strong>Solution</strong> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</p>
      * 
      * <b>summary</b> : 
-     * <p>GetMmsTimer</p>
+     * <p>Queries the configuration and status of a specified data migration scheduled task.</p>
      * @return GetMmsTimerResponse
      */
     public GetMmsTimerResponse getMmsTimer(String sourceId, String timerId) throws Exception {
@@ -1798,7 +2164,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the basic information about a MaxCompute project.</p>
+     * <p>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</p>
+     * 
+     * @param request GetProgressRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetProgressResponse
+     */
+    public GetProgressResponse getProgressWithOptions(GetProgressRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("pageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetProgress"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/mms/observation/progress"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetProgressResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</p>
+     * 
+     * @param request GetProgressRequest
+     * @return GetProgressResponse
+     */
+    public GetProgressResponse getProgress(GetProgressRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getProgressWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the basic information of a MaxCompute project.</p>
      * 
      * @param request GetProjectRequest
      * @param headers map
@@ -1840,7 +2257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the basic information about a MaxCompute project.</p>
+     * <p>Queries the basic information of a MaxCompute project.</p>
      * 
      * @param request GetProjectRequest
      * @return GetProjectResponse
@@ -1853,7 +2270,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <code>QueryQuota</code> operation. The request parameters, response parameters, and features of the two operations are the same.</p>
+     * <p>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</p>
      * 
      * @param request GetQuotaRequest
      * @param headers map
@@ -1899,7 +2316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <code>QueryQuota</code> operation. The request parameters, response parameters, and features of the two operations are the same.</p>
+     * <p>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</p>
      * 
      * @param request GetQuotaRequest
      * @return GetQuotaResponse
@@ -1912,7 +2329,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the information of a quota plan.</p>
+     * <p>Retrieves quota plan information.</p>
      * 
      * @param request GetQuotaPlanRequest
      * @param headers map
@@ -1950,7 +2367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the information of a quota plan.</p>
+     * <p>Retrieves quota plan information.</p>
      * 
      * @param request GetQuotaPlanRequest
      * @return GetQuotaPlanResponse
@@ -2195,7 +2612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the policy that is attached to a project-level role.</p>
+     * <p>Retrieves the policy authorization content of a project-level role.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -2221,7 +2638,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the policy that is attached to a project-level role.</p>
+     * <p>Retrieves the policy authorization content of a project-level role.</p>
      * @return GetRolePolicyResponse
      */
     public GetRolePolicyResponse getRolePolicy(String projectName, String roleName) throws Exception {
@@ -2309,6 +2726,61 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</p>
+     * 
+     * @param request GetSpeedRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSpeedResponse
+     */
+    public GetSpeedResponse getSpeedWithOptions(GetSpeedRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.end)) {
+            query.put("end", request.end);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.interval)) {
+            query.put("interval", request.interval);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.start)) {
+            query.put("start", request.start);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSpeed"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/mms/observation/speed"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSpeedResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</p>
+     * 
+     * @param request GetSpeedRequest
+     * @return GetSpeedResponse
+     */
+    public GetSpeedResponse getSpeed(GetSpeedRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSpeedWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves the total storage information.</p>
      * 
      * @param request GetStorageAmountSummaryRequest
@@ -2364,7 +2836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a summary of storage usage.</p>
+     * <p>Retrieves storage usage information.</p>
      * 
      * @param request GetStorageSizeSummaryRequest
      * @param headers map
@@ -2406,7 +2878,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a summary of storage usage.</p>
+     * <p>Retrieves storage usage information.</p>
      * 
      * @param request GetStorageSizeSummaryRequest
      * @return GetStorageSizeSummaryResponse
@@ -2419,7 +2891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the year-on-year (YoY) change in storage usage.</p>
+     * <p>Retrieves the year-over-year changes in storage trends.</p>
      * 
      * @param tmpReq GetStorageSummaryComparedRequest
      * @param headers map
@@ -2475,7 +2947,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the year-on-year (YoY) change in storage usage.</p>
+     * <p>Retrieves the year-over-year changes in storage trends.</p>
      * 
      * @param request GetStorageSummaryComparedRequest
      * @return GetStorageSummaryComparedResponse
@@ -2488,7 +2960,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</p>
+     * <p>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</p>
      * 
      * @param request GetTableInfoRequest
      * @param headers map
@@ -2526,7 +2998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</p>
+     * <p>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</p>
      * 
      * @param request GetTableInfoRequest
      * @return GetTableInfoResponse
@@ -2575,8 +3047,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong>: The <code>instanceId</code> in the request did not pass the MaxQA job validation.
+     * <strong>Solution</strong>: If you receive <code>invalid MaxQA job</code>, use <code>ListJobInfos</code> to verify the <code>instanceId</code> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Terminates a running job.</p>
+     * <p>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</p>
      * 
      * @param request KillJobsRequest
      * @param headers map
@@ -2614,8 +3092,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong>: The <code>instanceId</code> in the request did not pass the MaxQA job validation.
+     * <strong>Solution</strong>: If you receive <code>invalid MaxQA job</code>, use <code>ListJobInfos</code> to verify the <code>instanceId</code> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Terminates a running job.</p>
+     * <p>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</p>
      * 
      * @param request KillJobsRequest
      * @return KillJobsResponse
@@ -2624,6 +3108,77 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.killJobsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</p>
+     * 
+     * @param request ListArtifactsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListArtifactsResponse
+     */
+    public ListArtifactsResponse listArtifactsWithOptions(ListArtifactsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.archived)) {
+            query.put("archived", request.archived);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
+            query.put("conversationId", request.conversationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.managedOnly)) {
+            query.put("managedOnly", request.managedOnly);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.search)) {
+            query.put("search", request.search);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListArtifacts"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/artifacts"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListArtifactsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</p>
+     * 
+     * @param request ListArtifactsRequest
+     * @return ListArtifactsResponse
+     */
+    public ListArtifactsResponse listArtifacts(ListArtifactsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listArtifactsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2711,10 +3266,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Gets job details by signature.</p>
+     * <p>Queries the details of jobs by signature.</p>
      * 
      * <b>summary</b> : 
-     * <p>View detailed compute usage for jobs by Signature.</p>
+     * <p>Queries the details of job compute usage by signature.</p>
      * 
      * @param request ListComputeMetricsBySignatureRequest
      * @param headers map
@@ -2780,10 +3335,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Gets job details by signature.</p>
+     * <p>Queries the details of jobs by signature.</p>
      * 
      * <b>summary</b> : 
-     * <p>View detailed compute usage for jobs by Signature.</p>
+     * <p>Queries the details of job compute usage by signature.</p>
      * 
      * @param request ListComputeMetricsBySignatureRequest
      * @return ListComputeMetricsBySignatureResponse
@@ -2829,6 +3384,73 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listComputeQuotaPlanWithOptions(nickname, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</p>
+     * 
+     * @param request ListConversationsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListConversationsResponse
+     */
+    public ListConversationsResponse listConversationsWithOptions(ListConversationsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentType)) {
+            query.put("agentType", request.agentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
+            query.put("conversationId", request.conversationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListConversations"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/conversations"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListConversationsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</p>
+     * 
+     * @param request ListConversationsRequest
+     * @return ListConversationsResponse
+     */
+    public ListConversationsResponse listConversations(ListConversationsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listConversationsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2892,10 +3514,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the projects for which cost analysis is required.</p>
+     * <p>Retrieves the projects that require cost analysis.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of projects for cost analysis over a specified time period.</p>
+     * <p>Retrieves the list of instances that require cost analysis for a specific time period.</p>
      * 
      * @param request ListInstancesRequest
      * @param headers map
@@ -2933,10 +3555,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the projects for which cost analysis is required.</p>
+     * <p>Retrieves the projects that require cost analysis.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of projects for cost analysis over a specified time period.</p>
+     * <p>Retrieves the list of instances that require cost analysis for a specific time period.</p>
      * 
      * @param request ListInstancesRequest
      * @return ListInstancesResponse
@@ -2949,7 +3571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists jobs.</p>
+     * <p>Queries a list of jobs.</p>
      * 
      * @param request ListJobInfosRequest
      * @param headers map
@@ -3069,7 +3691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists jobs.</p>
+     * <p>Queries a list of jobs.</p>
      * 
      * @param request ListJobInfosRequest
      * @return ListJobInfosResponse
@@ -3280,8 +3902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</p>
+     * <p>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the configuration items for a specified data source type.</p>
@@ -3322,8 +3943,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</p>
+     * <p>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the configuration items for a specified data source type.</p>
@@ -3471,7 +4091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists migration jobs.</p>
+     * <p>Queries the list of migration jobs.</p>
      * 
      * @param request ListMmsJobsRequest
      * @param headers map
@@ -3545,7 +4165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists migration jobs.</p>
+     * <p>Queries the list of migration jobs.</p>
      * 
      * @param request ListMmsJobsRequest
      * @return ListMmsJobsResponse
@@ -3558,7 +4178,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Lists the partitions in an MMA data source.</p>
      * 
      * @param tmpReq ListMmsPartitionsRequest
      * @param headers map
@@ -3642,7 +4262,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Lists the partitions in an MMA data source.</p>
      * 
      * @param request ListMmsPartitionsRequest
      * @return ListMmsPartitionsResponse
@@ -3764,7 +4384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the execution logs of a single migration task.</p>
+     * <p>Lists the execution logs for a single migration task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3790,7 +4410,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the execution logs of a single migration task.</p>
+     * <p>Lists the execution logs for a single migration task.</p>
      * @return ListMmsTaskLogsResponse
      */
     public ListMmsTaskLogsResponse listMmsTaskLogs(String sourceId, String taskId) throws Exception {
@@ -3801,7 +4421,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of migration tasks.</p>
+     * <p>Retrieves a list of migration tasks.</p>
      * 
      * @param request ListMmsTasksRequest
      * @param headers map
@@ -3875,7 +4495,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of migration tasks.</p>
+     * <p>Retrieves a list of migration tasks.</p>
      * 
      * @param request ListMmsTasksRequest
      * @return ListMmsTasksResponse
@@ -3888,10 +4508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the logs of scheduled tasks.</p>
+     * <p>ListMmsTimerLogs</p>
      * 
      * @param request ListMmsTimerLogsRequest
      * @param headers map
@@ -3929,10 +4549,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the logs of scheduled tasks.</p>
+     * <p>ListMmsTimerLogs</p>
      * 
      * @param request ListMmsTimerLogsRequest
      * @return ListMmsTimerLogsResponse
@@ -3945,10 +4565,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists scheduled tasks for data migration.</p>
+     * <p>ListMmsTimers</p>
      * 
      * @param request ListMmsTimersRequest
      * @param headers map
@@ -4002,10 +4622,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists scheduled tasks for data migration.</p>
+     * <p>ListMmsTimers</p>
      * 
      * @param request ListMmsTimersRequest
      * @return ListMmsTimersResponse
@@ -4055,7 +4675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users in a project.</p>
+     * <p>Retrieves the list of users in a project.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4081,7 +4701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users in a project.</p>
+     * <p>Retrieves the list of users in a project.</p>
      * @return ListProjectUsersResponse
      */
     public ListProjectUsersResponse listProjectUsers(String projectName) throws Exception {
@@ -4092,7 +4712,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists MaxCompute projects</p>
+     * <p>Retrieves a list of MaxCompute projects.</p>
      * 
      * @param request ListProjectsRequest
      * @param headers map
@@ -4170,7 +4790,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists MaxCompute projects</p>
+     * <p>Retrieves a list of MaxCompute projects.</p>
      * 
      * @param request ListProjectsRequest
      * @return ListProjectsResponse
@@ -4254,7 +4874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains quota plans.</p>
+     * <p>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</p>
      * 
      * @param request ListQuotasPlansRequest
      * @param headers map
@@ -4292,7 +4912,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains quota plans.</p>
+     * <p>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</p>
      * 
      * @param request ListQuotasPlansRequest
      * @return ListQuotasPlansResponse
@@ -4364,7 +4984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains MaxCompute project-level roles.</p>
+     * <p>Retrieves the list of project-level roles in a MaxCompute project.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4390,7 +5010,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains MaxCompute project-level roles.</p>
+     * <p>Retrieves the list of project-level roles in a MaxCompute project.</p>
      * @return ListRolesResponse
      */
     public ListRolesResponse listRoles(String projectName) throws Exception {
@@ -4490,7 +5110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the storage details of MaxCompute projects.</p>
+     * <p>Retrieves the storage details of a project.</p>
      * 
      * @param request ListStorageProjectsInfoRequest
      * @param headers map
@@ -4556,7 +5176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the storage details of MaxCompute projects.</p>
+     * <p>Retrieves the storage details of a project.</p>
      * 
      * @param request ListStorageProjectsInfoRequest
      * @return ListStorageProjectsInfoResponse
@@ -4569,7 +5189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the table storage details of a MaxCompute project.</p>
+     * <p>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</p>
      * 
      * @param tmpReq ListStorageTablesInfoRequest
      * @param headers map
@@ -4649,7 +5269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the table storage details of a MaxCompute project.</p>
+     * <p>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</p>
      * 
      * @param request ListStorageTablesInfoRequest
      * @return ListStorageTablesInfoResponse
@@ -4662,7 +5282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains tables in a MaxCompute project.</p>
+     * <p>Retrieves a list of tables in a MaxCompute project.</p>
      * 
      * @param request ListTablesRequest
      * @param headers map
@@ -4712,7 +5332,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains tables in a MaxCompute project.</p>
+     * <p>Retrieves a list of tables in a MaxCompute project.</p>
      * 
      * @param request ListTablesRequest
      * @return ListTablesResponse
@@ -4725,44 +5345,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</p>
-     * 
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListTunnelQuotaTimerResponse
-     */
-    public ListTunnelQuotaTimerResponse listTunnelQuotaTimerWithOptions(String nickname, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListTunnelQuotaTimer"),
-            new TeaPair("version", "2022-01-04"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/tunnel/" + com.aliyun.openapiutil.Client.getEncodeParam(nickname) + "/timers"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTunnelQuotaTimerResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</p>
-     * @return ListTunnelQuotaTimerResponse
-     */
-    public ListTunnelQuotaTimerResponse listTunnelQuotaTimer(String nickname) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listTunnelQuotaTimerWithOptions(nickname, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Obtains users in a MaxCompute project.</p>
+     * <p>Retrieves all users under a tenant.</p>
      * 
      * @param request ListUsersRequest
      * @param headers map
@@ -4800,7 +5383,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains users in a MaxCompute project.</p>
+     * <p>Retrieves all users under a tenant.</p>
      * 
      * @param request ListUsersRequest
      * @return ListUsersResponse
@@ -4813,7 +5396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains information about the users who are assigned a project-level role.</p>
+     * <p>Retrieves the list of users bound to a project-level role.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4839,13 +5422,168 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains information about the users who are assigned a project-level role.</p>
+     * <p>Retrieves the list of users bound to a project-level role.</p>
      * @return ListUsersByRoleResponse
      */
     public ListUsersByRoleResponse listUsersByRole(String projectName, String roleName) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listUsersByRoleWithOptions(projectName, roleName, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</p>
+     * 
+     * @param request QueryDataAnalysisGraphRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryDataAnalysisGraphResponse
+     */
+    public QueryDataAnalysisGraphResponse queryDataAnalysisGraphWithOptions(QueryDataAnalysisGraphRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.datasourceId)) {
+            body.put("datasourceId", request.datasourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.datasourceName)) {
+            body.put("datasourceName", request.datasourceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.datasourceType)) {
+            body.put("datasourceType", request.datasourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.direction)) {
+            body.put("direction", request.direction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domain)) {
+            body.put("domain", request.domain);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domainRootsOnly)) {
+            body.put("domainRootsOnly", request.domainRootsOnly);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.hops)) {
+            body.put("hops", request.hops);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.key)) {
+            body.put("key", request.key);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.label)) {
+            body.put("label", request.label);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            body.put("limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.matchMode)) {
+            body.put("matchMode", request.matchMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxEdges)) {
+            body.put("maxEdges", request.maxEdges);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxNodes)) {
+            body.put("maxNodes", request.maxNodes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxTaskRoots)) {
+            body.put("maxTaskRoots", request.maxTaskRoots);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operation)) {
+            body.put("operation", request.operation);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            body.put("page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            body.put("query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.relationType)) {
+            body.put("relationType", request.relationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            body.put("scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.size)) {
+            body.put("size", request.size);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skeleton)) {
+            body.put("skeleton", request.skeleton);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceKey)) {
+            body.put("sourceKey", request.sourceKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetKey)) {
+            body.put("targetKey", request.targetKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskRoots)) {
+            body.put("taskRoots", request.taskRoots);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.usageFilter)) {
+            body.put("usageFilter", request.usageFilter);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.view)) {
+            body.put("view", request.view);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zone)) {
+            body.put("zone", request.zone);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zoneMode)) {
+            body.put("zoneMode", request.zoneMode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryDataAnalysisGraph"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/data-graphs/global-graph"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryDataAnalysisGraphResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</p>
+     * 
+     * @param request QueryDataAnalysisGraphRequest
+     * @return QueryDataAnalysisGraphResponse
+     */
+    public QueryDataAnalysisGraphResponse queryDataAnalysisGraph(QueryDataAnalysisGraphRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryDataAnalysisGraphWithOptions(request, headers, runtime);
     }
 
     /**
@@ -4982,7 +5720,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries time-series metrics of data storage.</p>
+     * <p>Retrieves the time series metrics for storage data.</p>
      * 
      * @param request QueryStorageMetricRequest
      * @param headers map
@@ -5030,7 +5768,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries time-series metrics of data storage.</p>
+     * <p>Retrieves the time series metrics for storage data.</p>
      * 
      * @param request QueryStorageMetricRequest
      * @return QueryStorageMetricResponse
@@ -5043,18 +5781,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>Request description</h2>
      * <ul>
-     * <li>You can use this API to query various Tunnel metrics, such as slot usage (<code>slot_usage</code>), slot usage limit (<code>slot_max</code>), throughput (<code>throughput</code>), throughput rate (<code>throughput_speed</code>), and number of requests (<code>request</code>).</li>
-     * <li>The <code>startTime</code> and <code>endTime</code> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</li>
-     * <li>The <code>metric</code> parameter is also required. It specifies the type of metric to query.</li>
-     * <li>Depending on the value of <code>metric</code>, you may need to specify additional parameters for filtering to refine your query. These parameters include <code>quotaNickname</code>, <code>project</code>, <code>tableList</code>, <code>operationList</code>, <code>codeList</code>, <code>groupList</code>, and <code>topN</code>.</li>
-     * <li>For some <code>metric</code> values, you must specify other parameters. For example, if <code>groupList</code> contains <code>table</code> or <code>ip</code>, you must specify the <code>project</code> parameter and other required parameters. In this case, the system returns only the top N results.</li>
-     * <li>The <code>strategy</code> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <code>max</code>.</li>
-     * <li>Ensure all parameters meet the requirements in this document to prevent request failures.</li>
+     * <li>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</li>
+     * <li>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</li>
+     * <li>The metric parameter is also required and is used to specify the exact metric type to query.</li>
+     * <li>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</li>
+     * <li>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</li>
+     * <li>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</li>
+     * <li>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</p>
+     * <p>Queries the metric data of the Tunnel data transfer service within a specified time range.</p>
      * 
      * @param request QueryTunnelMetricRequest
      * @param headers map
@@ -5126,18 +5865,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>Request description</h2>
      * <ul>
-     * <li>You can use this API to query various Tunnel metrics, such as slot usage (<code>slot_usage</code>), slot usage limit (<code>slot_max</code>), throughput (<code>throughput</code>), throughput rate (<code>throughput_speed</code>), and number of requests (<code>request</code>).</li>
-     * <li>The <code>startTime</code> and <code>endTime</code> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</li>
-     * <li>The <code>metric</code> parameter is also required. It specifies the type of metric to query.</li>
-     * <li>Depending on the value of <code>metric</code>, you may need to specify additional parameters for filtering to refine your query. These parameters include <code>quotaNickname</code>, <code>project</code>, <code>tableList</code>, <code>operationList</code>, <code>codeList</code>, <code>groupList</code>, and <code>topN</code>.</li>
-     * <li>For some <code>metric</code> values, you must specify other parameters. For example, if <code>groupList</code> contains <code>table</code> or <code>ip</code>, you must specify the <code>project</code> parameter and other required parameters. In this case, the system returns only the top N results.</li>
-     * <li>The <code>strategy</code> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <code>max</code>.</li>
-     * <li>Ensure all parameters meet the requirements in this document to prevent request failures.</li>
+     * <li>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</li>
+     * <li>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</li>
+     * <li>The metric parameter is also required and is used to specify the exact metric type to query.</li>
+     * <li>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</li>
+     * <li>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</li>
+     * <li>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</li>
+     * <li>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</p>
+     * <p>Queries the metric data of the Tunnel data transfer service within a specified time range.</p>
      * 
      * @param request QueryTunnelMetricRequest
      * @return QueryTunnelMetricResponse
@@ -5150,18 +5890,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>You can use this API to query Tunnel metrics, including slot usage details (<code>slot_usage_detail</code>), throughput details (<code>throughput_detail</code>), and a throughput summary (<code>throughput_summary</code>).</li>
-     * <li>The <code>quotaNickname</code> and <code>project</code> parameters cannot both be empty.</li>
-     * <li>If the <code>groupList</code> parameter includes <code>table</code> or <code>ip</code>, the <code>project</code> parameter is required. If groupList includes <code>ip</code>, the <code>tableList</code> parameter is also required.</li>
-     * <li>The <code>orderColumn</code> parameter supports <code>maxValue</code>, <code>minValue</code>, <code>avgValue</code>, and <code>sumValue</code> (only for <code>throughput_summary</code>). If this parameter is omitted, the results are not sorted.</li>
-     * <li>The <code>ascOrder</code> parameter defaults to <code>false</code> (descending order).</li>
-     * <li>The <code>limit</code> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</li>
+     * <li>This API supports querying various Tunnel metrics, including slot usage details (<code>slot_usage_detail</code>), throughput details (<code>throughput_detail</code>), and throughput summary (<code>throughput_summary</code>).</li>
+     * <li>The <code>quotaNickname</code> and <code>project</code> parameters cannot be empty at the same time.</li>
+     * <li>When <code>groupList</code> contains <code>table</code> or <code>ip</code>, the <code>project</code> parameter must be specified. If it contains <code>ip</code>, the <code>tableList</code> parameter must also be specified.</li>
+     * <li><code>orderColumn</code> supports <code>maxValue</code>, <code>minValue</code>, <code>avgValue</code>, and <code>sumValue</code> (only applicable to <code>throughput_summary</code>). The default value is empty, which means no sorting is applied.</li>
+     * <li>The default value of <code>ascOrder</code> is <code>false</code>, which indicates descending order.</li>
+     * <li>The <code>limit</code> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries details about the Tunnel Data Transmission Service for a specified time range.</p>
+     * <p>Queries the detailed data of the Tunnel data transfer service within a specified time range.</p>
      * 
      * @param request QueryTunnelMetricDetailRequest
      * @param headers map
@@ -5237,18 +5977,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>You can use this API to query Tunnel metrics, including slot usage details (<code>slot_usage_detail</code>), throughput details (<code>throughput_detail</code>), and a throughput summary (<code>throughput_summary</code>).</li>
-     * <li>The <code>quotaNickname</code> and <code>project</code> parameters cannot both be empty.</li>
-     * <li>If the <code>groupList</code> parameter includes <code>table</code> or <code>ip</code>, the <code>project</code> parameter is required. If groupList includes <code>ip</code>, the <code>tableList</code> parameter is also required.</li>
-     * <li>The <code>orderColumn</code> parameter supports <code>maxValue</code>, <code>minValue</code>, <code>avgValue</code>, and <code>sumValue</code> (only for <code>throughput_summary</code>). If this parameter is omitted, the results are not sorted.</li>
-     * <li>The <code>ascOrder</code> parameter defaults to <code>false</code> (descending order).</li>
-     * <li>The <code>limit</code> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</li>
+     * <li>This API supports querying various Tunnel metrics, including slot usage details (<code>slot_usage_detail</code>), throughput details (<code>throughput_detail</code>), and throughput summary (<code>throughput_summary</code>).</li>
+     * <li>The <code>quotaNickname</code> and <code>project</code> parameters cannot be empty at the same time.</li>
+     * <li>When <code>groupList</code> contains <code>table</code> or <code>ip</code>, the <code>project</code> parameter must be specified. If it contains <code>ip</code>, the <code>tableList</code> parameter must also be specified.</li>
+     * <li><code>orderColumn</code> supports <code>maxValue</code>, <code>minValue</code>, <code>avgValue</code>, and <code>sumValue</code> (only applicable to <code>throughput_summary</code>). The default value is empty, which means no sorting is applied.</li>
+     * <li>The default value of <code>ascOrder</code> is <code>false</code>, which indicates descending order.</li>
+     * <li>The <code>limit</code> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries details about the Tunnel Data Transmission Service for a specified time range.</p>
+     * <p>Queries the detailed data of the Tunnel data transfer service within a specified time range.</p>
      * 
      * @param request QueryTunnelMetricDetailRequest
      * @return QueryTunnelMetricDetailResponse
@@ -5260,6 +6000,87 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</p>
+     * 
+     * @param request RespondAgentActionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RespondAgentActionResponse
+     */
+    public RespondAgentActionResponse respondAgentActionWithOptions(RespondAgentActionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.actionId)) {
+            body.put("actionId", request.actionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.actionKind)) {
+            body.put("actionKind", request.actionKind);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.agentType)) {
+            body.put("agentType", request.agentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
+            body.put("conversationId", request.conversationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.decision)) {
+            body.put("decision", request.decision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.freeText)) {
+            body.put("freeText", request.freeText);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.optionIds)) {
+            body.put("optionIds", request.optionIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseText)) {
+            body.put("responseText", request.responseText);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RespondAgentAction"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/ai/chat/respond"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RespondAgentActionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</p>
+     * 
+     * @param request RespondAgentActionRequest
+     * @return RespondAgentActionResponse
+     */
+    public RespondAgentActionResponse respondAgentAction(RespondAgentActionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.respondAgentActionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+     * <strong>Solution</strong> Use <code>ListMmsJobs</code> to verify that the <code>jobId</code> belongs to the current <code>sourceId</code>. Check the job status and destination before calling the retry operation.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retries a data migration job.</p>
      * 
@@ -5286,6 +6107,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+     * <strong>Solution</strong> Use <code>ListMmsJobs</code> to verify that the <code>jobId</code> belongs to the current <code>sourceId</code>. Check the job status and destination before calling the retry operation.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retries a data migration job.</p>
      * @return RetryMmsJobResponse
@@ -5298,11 +6125,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retries a migration task.</p>
+     * <p>Retries a data migration task.</p>
      * 
      * @param request RetryMmsTaskRequest
      * @param headers map
@@ -5330,11 +6156,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</p>
+     * <p>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retries a migration task.</p>
+     * <p>Retries a data migration task.</p>
      * 
      * @param request RetryMmsTaskRequest
      * @return RetryMmsTaskResponse
@@ -5346,6 +6171,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or the migration job to be started cannot be found in the current call scope.
+     * <strong>Solution</strong> Identify the object to check based on the <code>Message</code>. First, verify the <code>sourceId</code>, and then use <code>ListMmsJobs</code> to confirm that the <code>jobId</code> belongs to the data source.</p>
+     * 
      * <b>summary</b> : 
      * <p>Starts a data migration job.</p>
      * 
@@ -5372,6 +6203,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or the migration job to be started cannot be found in the current call scope.
+     * <strong>Solution</strong> Identify the object to check based on the <code>Message</code>. First, verify the <code>sourceId</code>, and then use <code>ListMmsJobs</code> to confirm that the <code>jobId</code> belongs to the data source.</p>
+     * 
      * <b>summary</b> : 
      * <p>Starts a data migration job.</p>
      * @return StartMmsJobResponse
@@ -5421,10 +6258,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Summarizes cost information by instance or billable item.</p>
+     * <p>Queries cost information by instance or billable item.</p>
      * 
      * <b>summary</b> : 
-     * <p>Summarizes cost information by instance or billable item.</p>
+     * <p>Queries cost information by instance or billable item.</p>
      * 
      * @param request SumBillsRequest
      * @param headers map
@@ -5474,10 +6311,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Summarizes cost information by instance or billable item.</p>
+     * <p>Queries cost information by instance or billable item.</p>
      * 
      * <b>summary</b> : 
-     * <p>Summarizes cost information by instance or billable item.</p>
+     * <p>Queries cost information by instance or billable item.</p>
      * 
      * @param request SumBillsRequest
      * @return SumBillsResponse
@@ -5490,10 +6327,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a daily summary of costs, grouped by instance or billable item.</p>
+     * <p>Aggregates daily costs by instance or billing item.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a daily summary of costs, grouped by instance or billable item.</p>
+     * <p>Aggregates daily costs by instance or billing item.</p>
      * 
      * @param request SumBillsByDateRequest
      * @param headers map
@@ -5543,10 +6380,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a daily summary of costs, grouped by instance or billable item.</p>
+     * <p>Aggregates daily costs by instance or billing item.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a daily summary of costs, grouped by instance or billable item.</p>
+     * <p>Aggregates daily costs by instance or billing item.</p>
      * 
      * @param request SumBillsByDateRequest
      * @return SumBillsByDateResponse
@@ -5559,10 +6396,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calculates the total number of usage records over a specified time range.</p>
+     * <p>Counts the number of usage records.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calculates the total number of usage records.</p>
+     * <p>Counts the number of usage records.</p>
      * 
      * @param request SumComputeMetricsByRecordRequest
      * @param headers map
@@ -5604,10 +6441,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calculates the total number of usage records over a specified time range.</p>
+     * <p>Counts the number of usage records.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calculates the total number of usage records.</p>
+     * <p>Counts the number of usage records.</p>
      * 
      * @param request SumComputeMetricsByRecordRequest
      * @return SumComputeMetricsByRecordResponse
@@ -5620,10 +6457,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Aggregates compute usage by scanned data volume or CU usage.</p>
+     * <p>Queries the usage statistics of scan-based computing or CU-hour computing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Aggregates compute usage by scanned data volume or CU usage.</p>
+     * <p>Queries the usage statistics of scan-based computing or CU-hour computing.</p>
      * 
      * @param request SumComputeMetricsByUsageRequest
      * @param headers map
@@ -5669,10 +6506,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Aggregates compute usage by scanned data volume or CU usage.</p>
+     * <p>Queries the usage statistics of scan-based computing or CU-hour computing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Aggregates compute usage by scanned data volume or CU usage.</p>
+     * <p>Queries the usage statistics of scan-based computing or CU-hour computing.</p>
      * 
      * @param request SumComputeMetricsByUsageRequest
      * @return SumComputeMetricsByUsageResponse
@@ -5684,8 +6521,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the daily billing details by instance or billable item.</p>
+     * 
      * <b>summary</b> : 
-     * <p>View a daily breakdown of costs by instance or billable item.</p>
+     * <p>Queries the daily billing details by instance or billable item.</p>
      * 
      * @param request SumDailyBillsByItemRequest
      * @param headers map
@@ -5742,8 +6582,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the daily billing details by instance or billable item.</p>
+     * 
      * <b>summary</b> : 
-     * <p>View a daily breakdown of costs by instance or billable item.</p>
+     * <p>Queries the daily billing details by instance or billable item.</p>
      * 
      * @param request SumDailyBillsByItemRequest
      * @return SumDailyBillsByItemResponse
@@ -5756,7 +6599,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</p>
+     * <p>Queries the storage information for each category or project on a specified date.</p>
      * 
      * @param request SumStorageMetricsByDateRequest
      * @param headers map
@@ -5802,7 +6645,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</p>
+     * <p>Queries the storage information for each category or project on a specified date.</p>
      * 
      * @param request SumStorageMetricsByDateRequest
      * @return SumStorageMetricsByDateResponse
@@ -5815,10 +6658,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries storage usage statistics by storage type.</p>
+     * <p>Queries the storage usage by storage type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries storage usage statistics by storage type.</p>
+     * <p>Queries the storage usage by storage type.</p>
      * 
      * @param request SumStorageMetricsByTypeRequest
      * @param headers map
@@ -5864,10 +6707,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries storage usage statistics by storage type.</p>
+     * <p>Queries the storage usage by storage type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries storage usage statistics by storage type.</p>
+     * <p>Queries the storage usage by storage type.</p>
      * 
      * @param request SumStorageMetricsByTypeRequest
      * @return SumStorageMetricsByTypeResponse
@@ -5879,8 +6722,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+     * <strong>Solution</strong> Verify the <code>sourceId</code> based on the <code>Message</code>, and then call <code>ListMmsTimers</code> to query the visible <code>timerId</code> under the data source. Confirm the target task before triggering it.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Triggers a timer for a specific datasource.</p>
+     * <p>Triggers a scheduled data migration task immediately.</p>
      * 
      * @param request TriggerMmsTimerRequest
      * @param headers map
@@ -5907,8 +6756,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Error codes and troubleshooting</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+     * <strong>Solution</strong> Verify the <code>sourceId</code> based on the <code>Message</code>, and then call <code>ListMmsTimers</code> to query the visible <code>timerId</code> under the data source. Confirm the target task before triggering it.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Triggers a timer for a specific datasource.</p>
+     * <p>Triggers a scheduled data migration task immediately.</p>
      * 
      * @param request TriggerMmsTimerRequest
      * @return TriggerMmsTimerResponse
@@ -5921,11 +6776,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Update the ComputeQuotaPlan.</p>
+     * <p>Updates a quota plan.</p>
      * 
      * @param request UpdateComputeQuotaPlanRequest
      * @param headers map
@@ -5963,11 +6817,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Update the ComputeQuotaPlan.</p>
+     * <p>Updates a quota plan.</p>
      * 
      * @param request UpdateComputeQuotaPlanRequest
      * @return UpdateComputeQuotaPlanResponse
@@ -5980,10 +6833,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the time-based schedule for a computing quota.</p>
+     * <p>Updates the time-based plan for a compute quota.</p>
      * 
      * @param request UpdateComputeQuotaScheduleRequest
      * @param headers map
@@ -6018,10 +6871,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the time-based schedule for a computing quota.</p>
+     * <p>Updates the time-based plan for a compute quota.</p>
      * 
      * @param request UpdateComputeQuotaScheduleRequest
      * @return UpdateComputeQuotaScheduleResponse
@@ -6033,8 +6886,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</p>
+     * <p>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</p>
      * 
      * @param request UpdateComputeSubQuotaRequest
      * @param headers map
@@ -6067,8 +6923,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</p>
+     * <p>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</p>
      * 
      * @param request UpdateComputeSubQuotaRequest
      * @return UpdateComputeSubQuotaResponse
@@ -6081,7 +6940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Refetches the metadata of an MMA data source.</p>
      * 
      * @param request UpdateMmsDataSourceRequest
      * @param headers map
@@ -6127,7 +6986,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</p>
+     * <p>Refetches the metadata of an MMA data source.</p>
      * 
      * @param request UpdateMmsDataSourceRequest
      * @return UpdateMmsDataSourceResponse
@@ -6140,10 +6999,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</p>
+     * <p>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</p>
+     * <h2>Before you begin</h2>
+     * <ol>
+     * <li>Call CreateMmsDataSource to create a data source and obtain the <code>sourceId</code>.</li>
+     * <li>Make sure that the data source is in the <code>STARTED</code> state. You can call UpdateMmsDataSource and set <code>action=START</code> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</li>
+     * <li>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</li>
+     * <li>Call ListMmsDbs to query the database records generated by the scan and obtain the <code>dbId</code>, and then call this operation.
+     * MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</li>
+     * </ol>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+     * <strong>Solution</strong> Verify the <code>sourceId</code>. Use <code>ListMmsDbs</code> to obtain the IDs of databases visible under this data source, and confirm the <code>dbId</code> before updating.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the metadata of a specified database.</p>
+     * <p>Updates the destination and status of an MMS database.</p>
      * 
      * @param request UpdateMmsDbRequest
      * @param headers map
@@ -6185,10 +7057,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</p>
+     * <p>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</p>
+     * <h2>Before you begin</h2>
+     * <ol>
+     * <li>Call CreateMmsDataSource to create a data source and obtain the <code>sourceId</code>.</li>
+     * <li>Make sure that the data source is in the <code>STARTED</code> state. You can call UpdateMmsDataSource and set <code>action=START</code> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</li>
+     * <li>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</li>
+     * <li>Call ListMmsDbs to query the database records generated by the scan and obtain the <code>dbId</code>, and then call this operation.
+     * MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</li>
+     * </ol>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+     * <strong>Solution</strong> Verify the <code>sourceId</code>. Use <code>ListMmsDbs</code> to obtain the IDs of databases visible under this data source, and confirm the <code>dbId</code> before updating.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the metadata of a specified database.</p>
+     * <p>Updates the destination and status of an MMS database.</p>
      * 
      * @param request UpdateMmsDbRequest
      * @return UpdateMmsDbResponse
@@ -6201,8 +7086,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+     * <strong>Solution</strong> Check the <code>sourceId</code> and use <code>ListMmsTables</code> to obtain the visible <code>tableId</code>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates table metadata.</p>
@@ -6251,8 +7140,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>OBJECT_NOT_EXIST</code> (HTTP 404)</h3>
+     * <p><strong>Cause</strong> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+     * <strong>Solution</strong> Check the <code>sourceId</code> and use <code>ListMmsTables</code> to obtain the visible <code>tableId</code>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates table metadata.</p>
@@ -6268,8 +7161,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The structure or fields in the request body for updating tables failed validation.
+     * <strong>Solution</strong> Include <code>dbName</code>, <code>tableNames</code>, and the <code>status</code> to be updated in the JSON request body. Check whether <code>dbName</code> and <code>tableNames</code> are complete, correct the request, and try again.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates table metadata.</p>
@@ -6326,8 +7222,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</p>
+     * <p>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</p>
+     * <h2>Error codes and troubleshooting.</h2>
+     * <h3><code>ILLEGAL_ARGUMENT</code> (HTTP 400)</h3>
+     * <p><strong>Cause</strong> The structure or fields in the request body for updating tables failed validation.
+     * <strong>Solution</strong> Include <code>dbName</code>, <code>tableNames</code>, and the <code>status</code> to be updated in the JSON request body. Check whether <code>dbName</code> and <code>tableNames</code> are complete, correct the request, and try again.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates table metadata.</p>
@@ -6343,10 +7242,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a scheduled task.</p>
+     * <p>UpdateMmsTimer</p>
      * 
      * @param request UpdateMmsTimerRequest
      * @param headers map
@@ -6396,10 +7295,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</p>
+     * <p>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a scheduled task.</p>
+     * <p>UpdateMmsTimer</p>
      * 
      * @param request UpdateMmsTimerRequest
      * @return UpdateMmsTimerResponse
@@ -6552,7 +7451,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the IP address whitelist of a MaxCompute project.</p>
+     * <p>Updates the IP address whitelist for a MaxCompute project.</p>
      * 
      * @param request UpdateProjectIpWhiteListRequest
      * @param headers map
@@ -6581,7 +7480,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the IP address whitelist of a MaxCompute project.</p>
+     * <p>Updates the IP address whitelist for a MaxCompute project.</p>
      * 
      * @param request UpdateProjectIpWhiteListRequest
      * @return UpdateProjectIpWhiteListResponse
@@ -6594,7 +7493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</p>
+     * <p>Upgrades the two-level model of a project to a three-level model.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6620,7 +7519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</p>
+     * <p>Upgrades the two-level model of a project to a three-level model.</p>
      * @return UpdateProjectModelTierResponse
      */
     public UpdateProjectModelTierResponse updateProjectModelTier(String projectName) throws Exception {
@@ -6631,7 +7530,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a quota plan.</p>
+     * <p>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</p>
      * 
      * @param request UpdateQuotaPlanRequest
      * @param headers map
@@ -6670,7 +7569,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a quota plan.</p>
+     * <p>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</p>
      * 
      * @param request UpdateQuotaPlanRequest
      * @return UpdateQuotaPlanResponse
@@ -6683,7 +7582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scheduling plan for a quota plan.</p>
+     * <p>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</p>
      * 
      * @param request UpdateQuotaScheduleRequest
      * @param headers map
@@ -6722,7 +7621,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scheduling plan for a quota plan.</p>
+     * <p>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</p>
      * 
      * @param request UpdateQuotaScheduleRequest
      * @return UpdateQuotaScheduleResponse
@@ -6731,60 +7630,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateQuotaScheduleWithOptions(nickname, request, headers, runtime);
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</p>
-     * 
-     * @param request UpdateTunnelQuotaTimerRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return UpdateTunnelQuotaTimerResponse
-     */
-    public UpdateTunnelQuotaTimerResponse updateTunnelQuotaTimerWithOptions(String nickname, UpdateTunnelQuotaTimerRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.timezone)) {
-            query.put("timezone", request.timezone);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.teautil.Common.toArray(request.body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "UpdateTunnelQuotaTimer"),
-            new TeaPair("version", "2022-01-04"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/tunnel/" + com.aliyun.openapiutil.Client.getEncodeParam(nickname) + "/timers"),
-            new TeaPair("method", "PUT"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateTunnelQuotaTimerResponse());
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</p>
-     * 
-     * @param request UpdateTunnelQuotaTimerRequest
-     * @return UpdateTunnelQuotaTimerResponse
-     */
-    public UpdateTunnelQuotaTimerResponse updateTunnelQuotaTimer(String nickname, UpdateTunnelQuotaTimerRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.updateTunnelQuotaTimerWithOptions(nickname, request, headers, runtime);
     }
 
     /**

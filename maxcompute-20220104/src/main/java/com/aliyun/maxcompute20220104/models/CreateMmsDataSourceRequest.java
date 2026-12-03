@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateMmsDataSourceRequest extends TeaModel {
     /**
-     * <p>The data source configurations. Call ListMmsDataSourceConfigItems first to retrieve the valid and required configuration items for the target data source type, and then construct this object accordingly.</p>
+     * <p>The data source configurations. Call ListMmsDataSourceConfigItems to obtain valid and required configuration items based on the target data source type before constructing this object.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;bigquery.project.id&quot;:&quot;example-project&quot;}</p>
      */
     @NameInMap("config")
     public java.util.Map<String, ?> config;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLogviewDownloadUrlResponseBody extends TeaModel {
     /**
-     * <p>The presigned OSS download URL for the offline Logview file. The URL is valid for 10 minutes from the time it is generated. The file name extension is .txt and the content is JSON data in UTF-8 encoding. The download URL is determined by useVpcEndpoint. If the link expires, invoke this operation again. The sample URL is desensitized and cannot be used for actual downloads.</p>
+     * <p>The presigned OSS download URL for the offline Logview file. The URL is valid for 10 minutes from the time of generation. The file name extension is .txt, and the content is JSON data in UTF-8 encoding. The download URL is determined by useVpcEndpoint. If the link expires, invoke this operation again. The sample URL is desensitized and cannot be used for actual downloads.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/logview/offline/logview_detail_odps_project_20260409110419512gx6ofeaj8fb.txt?OSSAccessKeyId=LTAI5tExample****&Expires=1791777900&Signature=example">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/logview/offline/logview_detail_odps_project_20260409110419512gx6ofeaj8fb.txt?OSSAccessKeyId=LTAI5tExample****&amp;Expires=1791777900&amp;Signature=example</a>****</p>

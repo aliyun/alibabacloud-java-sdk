@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumComputeMetricsByRecordRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query, specified as a required Unix timestamp in milliseconds.</p>
+     * <p>The end time of the statistical period. This parameter is required and must be a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1718590596556</p>
@@ -14,13 +14,13 @@ public class SumComputeMetricsByRecordRequest extends TeaModel {
     public Long endDate;
 
     /**
-     * <p>The list of project names.</p>
+     * <p>The list of instance names.</p>
      */
     @NameInMap("projectNames")
     public java.util.List<String> projectNames;
 
     /**
-     * <p>The start of the time range to query, specified as a required Unix timestamp in milliseconds.</p>
+     * <p>The start time of the statistical period. This parameter is required and must be a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1715393576201</p>

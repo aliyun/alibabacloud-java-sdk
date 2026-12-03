@@ -29,7 +29,7 @@ public class QueryTunnelMetricResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.</p>
+     * <p>Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,13 +93,16 @@ public class QueryTunnelMetricResponseBody extends TeaModel {
 
     public static class QueryTunnelMetricResponseBodyDataMetrics extends TeaModel {
         /**
-         * <p>The metadata of the metric.</p>
+         * <p>The metadata information of the metric.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;project&quot;:&quot;prjName&quot;}</p>
          */
         @NameInMap("metric")
         public java.util.Map<String, String> metric;
 
         /**
-         * <p>A list of metric values.</p>
+         * <p>The list of metric values.</p>
          */
         @NameInMap("values")
         public java.util.List<java.util.List<Double>> values;
@@ -129,7 +132,7 @@ public class QueryTunnelMetricResponseBody extends TeaModel {
 
     public static class QueryTunnelMetricResponseBodyData extends TeaModel {
         /**
-         * <p>The category of the metric.</p>
+         * <p>The category to which the observation metric belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>tunnel</p>
@@ -144,7 +147,7 @@ public class QueryTunnelMetricResponseBody extends TeaModel {
         public java.util.List<QueryTunnelMetricResponseBodyDataMetrics> metrics;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The name of the observation metric.</p>
          * 
          * <strong>example:</strong>
          * <p>slot_usage</p>

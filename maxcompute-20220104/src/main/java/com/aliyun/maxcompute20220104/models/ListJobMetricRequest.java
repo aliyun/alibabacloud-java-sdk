@@ -5,16 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListJobMetricRequest extends TeaModel {
     /**
-     * <p>The grouping basis.</p>
-     * <blockquote>
-     * <p>Valid values:</p>
+     * <p>The grouping criterion. Valid values:</p>
      * <ul>
      * <li>project: grouping and aggregation by project</li>
      * <li>quota: grouping and aggregation by quota</li>
      * <li>type: grouping and aggregation by job type</li>
      * <li>status: grouping and aggregation by job status</li>
      * </ul>
-     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>project</p>
@@ -47,7 +44,7 @@ public class ListJobMetricRequest extends TeaModel {
     public java.util.List<String> project;
 
     /**
-     * <p>The list of compute quota nicknames used for filtering.</p>
+     * <p>The list of compute quota nicknames used for filtering jobs.</p>
      */
     @NameInMap("quota")
     public java.util.List<String> quota;

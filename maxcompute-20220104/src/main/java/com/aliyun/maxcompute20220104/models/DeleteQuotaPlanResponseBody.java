@@ -14,7 +14,7 @@ public class DeleteQuotaPlanResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0b57ff7616612271051086500ea3ce</p>

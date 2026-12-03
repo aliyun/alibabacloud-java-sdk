@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMmsFetchMetadataJobRequest extends TeaModel {
     /**
-     * <p>Updates metadata for the specified source database, schema, or dataset.</p>
+     * <p>Updates the metadata of the specified source database, schema, or dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -14,7 +14,7 @@ public class CreateMmsFetchMetadataJobRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>Updates metadata for the specified source tables.</p>
+     * <p>Specifies the source tables whose metadata you want to update.</p>
      */
     @NameInMap("tableNames")
     public java.util.List<String> tableNames;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStorageAmountSummaryRequest extends TeaModel {
     /**
-     * <p>The date for statistics collection. The value is at the day level and must be in the YYYYMMdd format.</p>
+     * <p>The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.</p>
      * 
      * <strong>example:</strong>
      * <p>20241205</p>

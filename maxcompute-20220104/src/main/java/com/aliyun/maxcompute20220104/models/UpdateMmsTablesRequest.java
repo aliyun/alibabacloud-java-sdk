@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMmsTablesRequest extends TeaModel {
     /**
-     * <p>The name of the database that contains the source tables to be updated.</p>
+     * <p>The name of the database to which the tables to be modified belong.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -14,7 +14,7 @@ public class UpdateMmsTablesRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The destination MaxCompute project.</p>
+     * <p>The name of the destination MaxCompute project.</p>
      * 
      * <strong>example:</strong>
      * <p>pj</p>
@@ -41,13 +41,13 @@ public class UpdateMmsTablesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The list of source tables to be updated.</p>
+     * <p>The list of names of the tables to be modified.</p>
      */
     @NameInMap("tableNames")
     public java.util.List<String> tableNames;
 
     /**
-     * <p>This parameter is deprecated.</p>
+     * <p>Deprecated</p>
      */
     @NameInMap("tables")
     public java.util.List<Long> tables;

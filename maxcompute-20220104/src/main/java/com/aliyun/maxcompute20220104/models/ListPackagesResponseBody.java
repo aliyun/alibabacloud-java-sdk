@@ -42,10 +42,10 @@ public class ListPackagesResponseBody extends TeaModel {
 
     public static class ListPackagesResponseBodyDataCreatedPackages extends TeaModel {
         /**
-         * <p>The creation time. The format is ISO 8601 and the time zone is UTC.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-08-02T02:30:34Z</p>
+         * <p>1789616106000</p>
          */
         @NameInMap("createTime")
         public Long createTime;
@@ -84,10 +84,10 @@ public class ListPackagesResponseBody extends TeaModel {
 
     public static class ListPackagesResponseBodyDataInstalledPackages extends TeaModel {
         /**
-         * <p>The installation time. The format is ISO 8601 and the time zone is UTC.</p>
+         * <p>The installation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-02T02:30:34Z</p>
+         * <p>1655262766000</p>
          */
         @NameInMap("installTime")
         public Long installTime;
@@ -102,7 +102,7 @@ public class ListPackagesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The project to which the package belongs. This parameter is required if the package is installed.</p>
+         * <p>The project to which the package belongs. If the package is installed, this parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>projectB</p>

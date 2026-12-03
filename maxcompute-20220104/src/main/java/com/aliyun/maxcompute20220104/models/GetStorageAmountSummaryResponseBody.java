@@ -11,11 +11,11 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
     public GetStorageAmountSummaryResponseBodyData data;
 
     /**
-     * <p>The business error code, or an empty value.</p>
+     * <p>The business error code or a null value.</p>
      * <ul>
      * <li><p>If success is false, a business error code is returned.</p>
      * </li>
-     * <li><p>If success is true, an empty value is returned.</p>
+     * <li><p>If success is true, a null value is returned.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +35,7 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.</p>
+     * <p>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -99,7 +99,7 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
 
     public static class GetStorageAmountSummaryResponseBodyData extends TeaModel {
         /**
-         * <p>The date for statistics collection, in the YYYYMMdd format.</p>
+         * <p>The statistical date in the YYYYMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20241205</p>
@@ -108,30 +108,34 @@ public class GetStorageAmountSummaryResponseBody extends TeaModel {
         public String date;
 
         /**
-         * <p>The timestamp. This API operation does not return this field.</p>
+         * <p>The timestamp. This API does not return this data.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1749090705919</p>
          */
         @NameInMap("timestamp")
         public Long timestamp;
 
         /**
-         * <p>The unit of the storage metric. This API operation does not return this field.</p>
+         * <p>The unit of the storage metric. This API does not return this data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("unit")
         public java.util.Map<String, String> unit;
 
         /**
-         * <p>The storage metrics. Valid values:</p>
+         * <p>The storage metrics, including:</p>
          * <ul>
          * <li>projectAmount</li>
          * <li>schemaAmount</li>
          * <li>tableAmount</li>
          * <li>partitionAmount</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;projectAmount&quot;:16}</p>
          */
         @NameInMap("value")
         public java.util.Map<String, Long> value;

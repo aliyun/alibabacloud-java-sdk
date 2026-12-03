@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateProjectBasicMetaResponseBody extends TeaModel {
     /**
-     * <p>The response result.</p>
+     * <p>The returned result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -34,11 +34,11 @@ public class UpdateProjectBasicMetaResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li>1xx: Informational responses - The request has been received and is being processed.</li>
-     * <li>2xx: Success - The request has been successfully received, understood, and accepted by the server.</li>
-     * <li>3xx: Redirection - The request has been redirected. Further action is required to complete the request.</li>
-     * <li>4xx: Client error - The request contains invalid parameters, syntax errors, or specific request conditions that cannot be met.</li>
-     * <li>5xx: Server error - The server is unable to fulfill the request due to other reasons.</li>
+     * <li>1xx: Informational - The request was received and is being processed.</li>
+     * <li>2xx: Success - The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection - The request was redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.</li>
+     * <li>5xx: Server error - The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -4,24 +4,64 @@ package com.aliyun.maxcompute20220104.models;
 import com.aliyun.tea.*;
 
 public class SumDailyBillsByItemRequest extends TeaModel {
+    /**
+     * <p>The end time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1718590596556</p>
+     */
     @NameInMap("endDate")
     public Long endDate;
 
+    /**
+     * <p>The page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("pageNumber")
     public Long pageNumber;
 
+    /**
+     * <p>The number of entries to return on each page. Default value: 10.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("pageSize")
     public Long pageSize;
 
+    /**
+     * <p>The list of instance names.</p>
+     */
     @NameInMap("projectNames")
     public java.util.List<String> projectNames;
 
+    /**
+     * <p>The start time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1715393576201</p>
+     */
     @NameInMap("startDate")
     public Long startDate;
 
+    /**
+     * <p>The statistics type. Valid values:</p>
+     * <ul>
+     * <li>PROJECT: instance</li>
+     * <li>FEE_ITEM: billable item</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>PROJECT</p>
+     */
     @NameInMap("statsType")
     public String statsType;
 
+    /**
+     * <p>The list of billable item types.</p>
+     */
     @NameInMap("types")
     public java.util.List<String> types;
 

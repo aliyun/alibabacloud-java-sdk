@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableInfoRequest extends TeaModel {
     /**
-     * <p>The name of the schema to which the table or view to be queried belongs.</p>
+     * <p>The name of the schema to which the table or view belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -14,11 +14,11 @@ public class GetTableInfoRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The type of the table or view to be queried. Valid values:</p>
+     * <p>The type of the table or view. Valid values:</p>
      * <ul>
      * <li><strong>internal</strong>: Internal table.</li>
      * <li><strong>external</strong>: External table.</li>
-     * <li><strong>view</strong>: View.</li>
+     * <li><strong>virtualView</strong>: View.</li>
      * <li><strong>materializedView</strong>: &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">Materialized view</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations">Materialized view</a>.</li>
      * </ul>

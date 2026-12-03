@@ -114,7 +114,7 @@ public class ListComputeMetricsByInstanceResponseBody extends TeaModel {
          * <p>The specification type. Valid values:</p>
          * <ul>
          * <li>OdpsStandard: the pay-as-you-go billing method Standard Edition.</li>
-         * <li>OdpsSpot: the pay-as-you-go billing method Off-peak Edition.</li>
+         * <li>OdpsSpot: the pay-as-you-go billing method Spot Edition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,9 +143,9 @@ public class ListComputeMetricsByInstanceResponseBody extends TeaModel {
          * </li>
          * <li><p>MapReduce: metering data of MapReduce jobs.</p>
          * </li>
-         * <li><p>spark: metering data of Spark jobs.</p>
+         * <li><p>Spark: metering data of Spark jobs.</p>
          * </li>
-         * <li><p>mars: metering data of Mars jobs.</p>
+         * <li><p>Mars: metering data of Mars jobs.</p>
          * </li>
          * </ul>
          * 

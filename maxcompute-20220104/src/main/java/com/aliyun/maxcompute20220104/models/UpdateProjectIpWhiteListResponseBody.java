@@ -14,7 +14,7 @@ public class UpdateProjectIpWhiteListResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0bc12e4316675560945192024e1044</p>

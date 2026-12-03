@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TriggerMmsTimerResponseBody extends TeaModel {
     /**
-     * <p>The ID of the timer.</p>
+     * <p>timer id</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

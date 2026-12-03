@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumComputeMetricsByUsageResponseBody extends TeaModel {
     /**
-     * <p>The usage data for each metering type.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public java.util.List<SumComputeMetricsByUsageResponseBodyData> data;
@@ -13,16 +13,11 @@ public class SumComputeMetricsByUsageResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p><code>1xx</code>: Informational response. The request is received and is being processed.</p>
-     * </li>
-     * <li><p><code>2xx</code>: Success. The request was successfully received, understood, and accepted.</p>
-     * </li>
-     * <li><p><code>3xx</code>: Redirection. Further action is required to complete the request.</p>
-     * </li>
-     * <li><p><code>4xx</code>: Client error. The request has invalid syntax or cannot be fulfilled.</p>
-     * </li>
-     * <li><p><code>5xx</code>: Server error. The server failed to fulfill an otherwise valid request.</p>
-     * </li>
+     * <li>1xx: Informational - The request was received and is being processed.</li>
+     * <li>2xx: Success - The request was successfully received, understood, and accepted.</li>
+     * <li>3xx: Redirection - Further action is needed to complete the request.</li>
+     * <li>4xx: Client error - The request contains bad syntax or cannot be fulfilled.</li>
+     * <li>5xx: Server error - The server failed to fulfill an apparently valid request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +66,7 @@ public class SumComputeMetricsByUsageResponseBody extends TeaModel {
 
     public static class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics extends TeaModel {
         /**
-         * <p>The date of the usage, in <code>yyyyMMdd</code> format.</p>
+         * <p>The statistics date. The format is yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20260413</p>
@@ -80,7 +75,7 @@ public class SumComputeMetricsByUsageResponseBody extends TeaModel {
         public String dateTime;
 
         /**
-         * <p>The unit of compute usage.</p>
+         * <p>The unit of computing usage.</p>
          * 
          * <strong>example:</strong>
          * <p>GBCplx</p>
@@ -89,7 +84,7 @@ public class SumComputeMetricsByUsageResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The total usage for the day.</p>
+         * <p>The usage.</p>
          * 
          * <strong>example:</strong>
          * <p>1.149683987</p>
@@ -130,19 +125,21 @@ public class SumComputeMetricsByUsageResponseBody extends TeaModel {
 
     public static class SumComputeMetricsByUsageResponseBodyData extends TeaModel {
         /**
-         * <p>The daily usage statistics.</p>
+         * <p>The list of daily usage statistics.</p>
          */
         @NameInMap("dailyComputeMetrics")
         public java.util.List<SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics> dailyComputeMetrics;
 
         /**
          * <p>The metering type.</p>
-         * <p><code>ComputationSql</code>: Metering data for SQL jobs on internal tables.</p>
-         * <p><code>ComputationSqlOTS</code>: Metering data for SQL jobs on OTS external tables.</p>
-         * <p><code>ComputationSqlOSS</code>: Metering data for SQL jobs on OSS external tables.</p>
-         * <p><code>MapReduce</code>: Metering data for MapReduce jobs.</p>
-         * <p><code>spark</code>: Metering data for Spark jobs.</p>
-         * <p><code>mars</code>: Metering data for Mars jobs.</p>
+         * <ul>
+         * <li>ComputationSql: Metering data for SQL jobs that operate on internal tables.</li>
+         * <li>ComputationSqlOTS: Metering data for SQL jobs that operate on OTS external tables.</li>
+         * <li>ComputationSqlOSS: Metering data for SQL jobs that operate on OSS external tables.</li>
+         * <li>MapReduce: Metering data for MapReduce jobs.</li>
+         * <li>spark: Metering data for Spark jobs.</li>
+         * <li>mars: Metering data for Mars jobs.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>ComputationSql</p>

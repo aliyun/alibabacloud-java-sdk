@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumStorageMetricsByTypeRequest extends TeaModel {
     /**
-     * <p>The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).</p>
+     * <p>The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>1718590596556</p>
@@ -14,13 +14,13 @@ public class SumStorageMetricsByTypeRequest extends TeaModel {
     public Long endDate;
 
     /**
-     * <p>The instance name.</p>
+     * <p>The instance names.</p>
      */
     @NameInMap("projectNames")
     public java.util.List<String> projectNames;
 
     /**
-     * <p>The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).</p>
+     * <p>The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>1715393576201</p>
@@ -29,7 +29,7 @@ public class SumStorageMetricsByTypeRequest extends TeaModel {
     public Long startDate;
 
     /**
-     * <p>The statistics type. Valid values:</p>
+     * <p>The statistical type. Valid values:</p>
      * <ul>
      * <li>PROJECT: instance.</li>
      * <li>STORAGE_TYPE: storage type.</li>

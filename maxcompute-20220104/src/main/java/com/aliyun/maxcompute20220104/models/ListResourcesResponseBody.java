@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListResourcesResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListResourcesResponseBodyData data;
@@ -45,7 +45,7 @@ public class ListResourcesResponseBody extends TeaModel {
          * <p>The comment.</p>
          * 
          * <strong>example:</strong>
-         * <p>file type resource</p>
+         * <p>File type resource</p>
          */
         @NameInMap("comment")
         public String comment;
@@ -60,10 +60,10 @@ public class ListResourcesResponseBody extends TeaModel {
         public String contentMD5;
 
         /**
-         * <p>The creation time in ISO 8601 format in the UTC time zone.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-01-29T03:34:09Z</p>
+         * <p>1792552276000</p>
          */
         @NameInMap("creationTime")
         public Long creationTime;
@@ -78,10 +78,10 @@ public class ListResourcesResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The last modification time in ISO 8601 format in the UTC time zone.</p>
+         * <p>The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2023-04-18T06:15:05Z</p>
+         * <p>1681798505000</p>
          */
         @NameInMap("lastModifiedTime")
         public Long lastModifiedTime;
@@ -123,7 +123,7 @@ public class ListResourcesResponseBody extends TeaModel {
         public String schema;
 
         /**
-         * <p>The size of the resource.</p>
+         * <p>The size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -132,7 +132,7 @@ public class ListResourcesResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The resource type.</p>
+         * <p>The type of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>file</p>

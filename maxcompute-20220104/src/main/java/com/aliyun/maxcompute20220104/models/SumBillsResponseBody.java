@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumBillsResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public SumBillsResponseBodyData data;
@@ -71,13 +71,13 @@ public class SumBillsResponseBody extends TeaModel {
          * <p>The currency.</p>
          * 
          * <strong>example:</strong>
-         * <p>CNY</p>
+         * <p>RMB</p>
          */
         @NameInMap("currency")
         public String currency;
 
         /**
-         * <p>The item name. When the request\&quot;s <code>statsType</code> is <code>PROJECT</code>, this is the instance name. When <code>statsType</code> is <code>FEE_ITEM</code>, this is the billable item type (for example, <code>DRStorage</code>, <code>ComputationSql</code>, or <code>Storage</code>).</p>
+         * <p>The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.</p>
          * 
          * <strong>example:</strong>
          * <p>projectName</p>
@@ -86,7 +86,7 @@ public class SumBillsResponseBody extends TeaModel {
         public String itemName;
 
         /**
-         * <p>The percentage of the total cost that this item represents. The value does not include a percent sign (%).</p>
+         * <p>The percentage of the cost relative to the total cost. The value does not include the percent sign.</p>
          * 
          * <strong>example:</strong>
          * <p>56.12</p>
@@ -135,22 +135,22 @@ public class SumBillsResponseBody extends TeaModel {
 
     public static class SumBillsResponseBodyData extends TeaModel {
         /**
-         * <p>The currency used for all cost values.</p>
+         * <p>The currency. This is a fixed value.</p>
          * 
          * <strong>example:</strong>
-         * <p>CNY</p>
+         * <p>RMB</p>
          */
         @NameInMap("currency")
         public String currency;
 
         /**
-         * <p>A list of billable items.</p>
+         * <p>The list of billable items.</p>
          */
         @NameInMap("itemBills")
         public java.util.List<SumBillsResponseBodyDataItemBills> itemBills;
 
         /**
-         * <p>The total cost of all returned billable items.</p>
+         * <p>The total cost of the billable items.</p>
          * 
          * <strong>example:</strong>
          * <p>123.56</p>

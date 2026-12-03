@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMmsPartitionsResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The data.</p>
      */
     @NameInMap("data")
     public ListMmsPartitionsResponseBodyData data;
@@ -42,7 +42,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
 
     public static class ListMmsPartitionsResponseBodyDataObjectList extends TeaModel {
         /**
-         * <p>The ID of the database that contains the partition. The term &quot;database&quot; refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
+         * <p>The ID of the database to which the partition belongs. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
          * 
          * <strong>example:</strong>
          * <p>196</p>
@@ -51,7 +51,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public Long dbId;
 
         /**
-         * <p>The database name. The term &quot;database&quot; refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
+         * <p>The database name. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</p>
          * 
          * <strong>example:</strong>
          * <p>d1</p>
@@ -60,7 +60,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public String dbName;
 
         /**
-         * <p>The destination MaxCompute project name.</p>
+         * <p>The name of the destination MaxCompute project.</p>
          * 
          * <strong>example:</strong>
          * <p>mms_test</p>
@@ -69,7 +69,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public String dstProjectName;
 
         /**
-         * <p>The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.</p>
+         * <p>The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -78,7 +78,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public String dstSchemaName;
 
         /**
-         * <p>The destination MaxCompute table name.</p>
+         * <p>The name of the destination MaxCompute table.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -87,7 +87,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public String dstTableName;
 
         /**
-         * <p>The destination MaxCompute partition value. By default, this matches the source partition value.</p>
+         * <p>The destination MaxCompute partition value. By default, this value is the same as the source partition value.</p>
          * 
          * <strong>example:</strong>
          * <p>p1=1/p2=abc</p>
@@ -105,7 +105,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the DDL was last changed.</p>
+         * <p>lastDdlTime</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:42</p>
@@ -339,7 +339,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
 
     public static class ListMmsPartitionsResponseBodyData extends TeaModel {
         /**
-         * <p>The list of partitions.</p>
+         * <p>The list of returned partitions.</p>
          */
         @NameInMap("objectList")
         public java.util.List<ListMmsPartitionsResponseBodyDataObjectList> objectList;
@@ -354,7 +354,7 @@ public class ListMmsPartitionsResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

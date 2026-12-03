@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListComputeMetricsBySignatureRequest extends TeaModel {
     /**
-     * <p>The end time for the query. This value is a UNIX timestamp representing milliseconds.</p>
+     * <p>The end date. The value is a UNIX timestamp in milliseconds. This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>1718590596556</p>
@@ -32,7 +32,7 @@ public class ListComputeMetricsBySignatureRequest extends TeaModel {
     public String jobOwner;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class ListComputeMetricsBySignatureRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The project names.</p>
+     * <p>The list of instance names.</p>
      */
     @NameInMap("projectNames")
     public java.util.List<String> projectNames;
@@ -65,7 +65,7 @@ public class ListComputeMetricsBySignatureRequest extends TeaModel {
     public String signature;
 
     /**
-     * <p>The start time for the query. This value is a UNIX timestamp representing milliseconds.</p>
+     * <p>The start date. The value is a UNIX timestamp in milliseconds. This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>1715393576201</p>
@@ -74,9 +74,9 @@ public class ListComputeMetricsBySignatureRequest extends TeaModel {
     public Long startDate;
 
     /**
-     * <p>The metering type.</p>
+     * <p>The metering type. Valid values:</p>
      * <ul>
-     * <li><code>ComputationSql</code>: the metering data of SQL jobs that are performed on internal tables.</li>
+     * <li>ComputationSql: the metering data of SQL jobs that operate on internal tables.</li>
      * </ul>
      */
     @NameInMap("types")

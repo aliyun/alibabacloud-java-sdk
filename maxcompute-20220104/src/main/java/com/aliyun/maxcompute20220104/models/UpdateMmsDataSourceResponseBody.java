@@ -42,7 +42,7 @@ public class UpdateMmsDataSourceResponseBody extends TeaModel {
 
     public static class UpdateMmsDataSourceResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the asynchronous task. When you test the data source configuration, this ID is used to obtain the test result.</p>
+         * <p>The ID of the asynchronous task. This ID is used to obtain the test result when testing the data source configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -51,7 +51,7 @@ public class UpdateMmsDataSourceResponseBody extends TeaModel {
         public Long asyncTaskId;
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The data source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2000017</p>

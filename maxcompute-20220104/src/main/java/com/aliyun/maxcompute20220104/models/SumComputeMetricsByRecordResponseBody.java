@@ -13,16 +13,11 @@ public class SumComputeMetricsByRecordResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: Informational. The server has received the request and is processing it.</p>
-     * </li>
-     * <li><p>2xx: Success. The server successfully received, understood, and accepted the request.</p>
-     * </li>
-     * <li><p>3xx: Redirection. The client must take further action to complete the request.</p>
-     * </li>
-     * <li><p>4xx: Client-side error. The request contains invalid syntax or parameters and cannot be fulfilled.</p>
-     * </li>
-     * <li><p>5xx: Server-side error. The server failed to fulfill a valid request.</p>
-     * </li>
+     * <li>1xx: Informational - The request was received and is being processed.</li>
+     * <li>2xx: Success - The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection - The request was redirected, and further action is required to complete it.</li>
+     * <li>4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
+     * <li>5xx: Server error - The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +66,7 @@ public class SumComputeMetricsByRecordResponseBody extends TeaModel {
 
     public static class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords extends TeaModel {
         /**
-         * <p>The statistics date. The format is yyyyMMdd.</p>
+         * <p>The statistical date. The format is yyyyMMdd.</p>
          * 
          * <strong>example:</strong>
          * <p>20260411</p>
@@ -80,7 +75,7 @@ public class SumComputeMetricsByRecordResponseBody extends TeaModel {
         public String dateTime;
 
         /**
-         * <p>This day\&quot;s usage as a percentage of the total usage for the specified period. The value does not include a percent sign (%).</p>
+         * <p>The percentage of the usage out of the total current usage. The value does not include the percent sign.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -89,7 +84,7 @@ public class SumComputeMetricsByRecordResponseBody extends TeaModel {
         public Double percentage;
 
         /**
-         * <p>The record count.</p>
+         * <p>The number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>1200</p>
@@ -130,13 +125,13 @@ public class SumComputeMetricsByRecordResponseBody extends TeaModel {
 
     public static class SumComputeMetricsByRecordResponseBodyData extends TeaModel {
         /**
-         * <p>A list of daily usage records.</p>
+         * <p>The list of daily usage records.</p>
          */
         @NameInMap("dailyComputeRecords")
         public java.util.List<SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords> dailyComputeRecords;
 
         /**
-         * <p>The usage type. For example: ComputationSql</p>
+         * <p>The usage type. Example: ComputationSql.</p>
          * 
          * <strong>example:</strong>
          * <p>ComputationSql</p>

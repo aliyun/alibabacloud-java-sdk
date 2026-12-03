@@ -11,7 +11,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
     public GetQuotaPlanResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -42,12 +42,10 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuotaBillingPolicy extends TeaModel {
         /**
-         * <p>The billing method of the quota. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><p>subscription: a subscription quota.</p>
-         * </li>
-         * <li><p>payasyougo: a pay-as-you-go quota.</p>
-         * </li>
+         * <li>subscription: Indicates a prepaid quota.</li>
+         * <li>payasyougo: Indicates a pay-as-you-go quota.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -57,7 +55,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String billingMethod;
 
         /**
-         * <p>The specifications of the order.</p>
+         * <p>The order specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>OdpsStandard</p>
@@ -66,7 +64,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String odpsSpecCode;
 
         /**
-         * <p>The ID of the order.</p>
+         * <p>The order ID.</p>
          * 
          * <strong>example:</strong>
          * <p>45245678</p>
@@ -107,7 +105,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuotaScheduleInfo extends TeaModel {
         /**
-         * <p>The quota plan that takes effect based on the scheduling plan.</p>
+         * <p>The quota plan that takes effect according to the schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>planA</p>
@@ -116,16 +114,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when the current quota plan is scheduled.</p>
+         * <p>The schedule time of the current plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>0800</p>
+         * <p>08:00:00</p>
          */
         @NameInMap("currTime")
         public String currTime;
 
         /**
-         * <p>The next quota plan that will take effect based on the scheduling plan.</p>
+         * <p>The quota plan that will take effect according to the schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>planB</p>
@@ -134,16 +132,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when the next quota plan is scheduled.</p>
+         * <p>The schedule time of the next plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>1700</p>
+         * <p>17:00:00</p>
          */
         @NameInMap("nextTime")
         public String nextTime;
 
         /**
-         * <p>If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.</p>
+         * <p>The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -152,16 +150,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the quota plan immediately takes effect.</p>
+         * <p>The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>1500</p>
+         * <p>15:00:00</p>
          */
         @NameInMap("onceTime")
         public String onceTime;
 
         /**
-         * <p>The name of the operator.</p>
+         * <p>The operator name.</p>
          * 
          * <strong>example:</strong>
          * <p>userA</p>
@@ -234,12 +232,10 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy extends TeaModel {
         /**
-         * <p>The billing method of the quota. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><p>subscription: a subscription quota.</p>
-         * </li>
-         * <li><p>payasyougo: a pay-as-you-go quota.</p>
-         * </li>
+         * <li>subscription: Indicates a prepaid quota.</li>
+         * <li>payasyougo: Indicates a pay-as-you-go quota.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -249,7 +245,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String billingMethod;
 
         /**
-         * <p>The specifications of the order.</p>
+         * <p>The order specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>OdpsStandard</p>
@@ -258,7 +254,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String odpsSpecCode;
 
         /**
-         * <p>The ID of the order.</p>
+         * <p>The order ID.</p>
          * 
          * <strong>example:</strong>
          * <p>45245678</p>
@@ -299,7 +295,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo extends TeaModel {
         /**
-         * <p>The quota plan that takes effect based on the scheduling plan.</p>
+         * <p>The quota plan that takes effect according to the schedule.</p>
          * 
          * <strong>example:</strong>
          * <p>planA</p>
@@ -308,16 +304,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String currPlan;
 
         /**
-         * <p>The time when the current quota plan is scheduled.</p>
+         * <p>The schedule time of the current plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>0800</p>
+         * <p>08:00:00</p>
          */
         @NameInMap("currTime")
         public String currTime;
 
         /**
-         * <p>The next quota plan that will take effect based on the scheduling plan.</p>
+         * <p>The quota plan that will take effect.</p>
          * 
          * <strong>example:</strong>
          * <p>planB</p>
@@ -326,16 +322,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String nextPlan;
 
         /**
-         * <p>The time when the next quota plan is scheduled.</p>
+         * <p>The schedule time of the next plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>1700</p>
+         * <p>17:00:00</p>
          */
         @NameInMap("nextTime")
         public String nextTime;
 
         /**
-         * <p>If the quota plan that immediately takes effect is different from the current quota plan, this parameter is not empty.</p>
+         * <p>The immediate plan. This parameter is not empty if the user triggers a plan to take effect immediately and it is different from the current plan.</p>
          * 
          * <strong>example:</strong>
          * <p>planC</p>
@@ -344,16 +340,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String oncePlan;
 
         /**
-         * <p>The time when the quota plan immediately takes effect.</p>
+         * <p>The trigger time of the immediate plan in the HH:mm:ss format (24-hour clock).</p>
          * 
          * <strong>example:</strong>
-         * <p>1500</p>
+         * <p>15:00:00</p>
          */
         @NameInMap("onceTime")
         public String onceTime;
 
         /**
-         * <p>The name of the operator.</p>
+         * <p>The operator name.</p>
          * 
          * <strong>example:</strong>
          * <p>userA</p>
@@ -426,13 +422,13 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends TeaModel {
         /**
-         * <p>The information of the order.</p>
+         * <p>The order information.</p>
          */
         @NameInMap("billingPolicy")
         public GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListBillingPolicy billingPolicy;
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>AT-120N</p>
@@ -441,16 +437,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the resource was created.</p>
+         * <p>The resource creation time. The time is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1662430484000</p>
          */
         @NameInMap("createTime")
         public Long createTime;
 
         /**
-         * <p>The ID of the user who created the quota plan.</p>
+         * <p>The creator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -459,7 +455,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The ID of the level-2 quota.</p>
+         * <p>The sub-quota ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000048</p>
@@ -468,7 +464,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the level-2 quota.</p>
+         * <p>The sub-quota name.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -477,7 +473,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The alias of the level-2 quota.</p>
+         * <p>The sub-quota alias.</p>
          * 
          * <strong>example:</strong>
          * <p>subquotaA</p>
@@ -487,12 +483,15 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
         /**
          * <p>The description of the quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;minCU&quot;:100,&quot;maxCU&quot;:100,&quot;adhocCU&quot;:0,&quot;schedulerType&quot;:&quot;Fifo&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The parent resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -501,7 +500,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String parentId;
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -510,13 +509,13 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The information of the scheduling plan.</p>
+         * <p>The time-sharing information.</p>
          */
         @NameInMap("scheduleInfo")
         public GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoListScheduleInfo scheduleInfo;
 
         /**
-         * <p>The status of the resource.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>
@@ -525,7 +524,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The tag of the resource for the quota.</p>
+         * <p>The resource tags of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>
@@ -534,7 +533,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String tag;
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>478403690625249</p>
@@ -543,7 +542,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -697,13 +696,13 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyDataQuota extends TeaModel {
         /**
-         * <p>The information of the order.</p>
+         * <p>The order information.</p>
          */
         @NameInMap("billingPolicy")
         public GetQuotaPlanResponseBodyDataQuotaBillingPolicy billingPolicy;
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>AT-120N</p>
@@ -712,16 +711,16 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the quota plan was created.</p>
+         * <p>The resource creation time. The time is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-09-06T02:14:44Z</p>
+         * <p>1662430484000</p>
          */
         @NameInMap("createTime")
         public Long createTime;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is used to create the resource.</p>
+         * <p>The resource creator. The value is the UID of the Alibaba Cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -730,7 +729,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The ID of the quota.</p>
+         * <p>quota ID</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -739,7 +738,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the quota.</p>
+         * <p>The quota name.</p>
          * 
          * <strong>example:</strong>
          * <p>quota_a</p>
@@ -748,7 +747,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The alias of the quota.</p>
+         * <p>The quota alias.</p>
          * 
          * <strong>example:</strong>
          * <p>quota_nickname</p>
@@ -758,12 +757,15 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
         /**
          * <p>The description of the quota.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;minCU&quot;:100,&quot;maxCU&quot;:100,&quot;adhocCU&quot;:0,&quot;schedulerType&quot;:&quot;Fifo&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The parent resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -772,7 +774,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String parentId;
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -781,13 +783,13 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The information of the scheduling plan.</p>
+         * <p>The time-sharing information.</p>
          */
         @NameInMap("scheduleInfo")
         public GetQuotaPlanResponseBodyDataQuotaScheduleInfo scheduleInfo;
 
         /**
-         * <p>The status of the resource.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>
@@ -796,13 +798,13 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The information of the level-2 quota.</p>
+         * <p>The sub-quota information.</p>
          */
         @NameInMap("subQuotaInfoList")
         public java.util.List<GetQuotaPlanResponseBodyDataQuotaSubQuotaInfoList> subQuotaInfoList;
 
         /**
-         * <p>The tag of the resource for the quota.</p>
+         * <p>The resource tags of the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>
@@ -811,7 +813,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String tag;
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>478403690625249</p>
@@ -820,7 +822,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The type of the resource system. This parameter corresponds to the resourceSystemType parameter of the cluster.</p>
+         * <p>The resourceSystemType field of the control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -982,7 +984,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
 
     public static class GetQuotaPlanResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the quota plan was created.</p>
+         * <p>The plan creation time. The example uses the ISO 8601 format in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-16T06:07:45Z</p>
@@ -991,7 +993,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The name of the quota plan.</p>
+         * <p>The quota plan name.</p>
          * 
          * <strong>example:</strong>
          * <p>planA</p>
@@ -1000,7 +1002,7 @@ public class GetQuotaPlanResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The details of the quota.</p>
+         * <p>The quota details.</p>
          */
         @NameInMap("quota")
         public GetQuotaPlanResponseBodyDataQuota quota;

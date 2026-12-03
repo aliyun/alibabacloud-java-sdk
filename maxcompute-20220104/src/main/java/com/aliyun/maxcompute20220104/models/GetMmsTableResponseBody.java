@@ -42,7 +42,7 @@ public class GetMmsTableResponseBody extends TeaModel {
 
     public static class GetMmsTableResponseBodyDataSchemaColumns extends TeaModel {
         /**
-         * <p>The comment of the column.</p>
+         * <p>The column comment.</p>
          * 
          * <strong>example:</strong>
          * <p>user id</p>
@@ -69,7 +69,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Indicates whether the column can be null.</p>
+         * <p>Specifies whether the column is nullable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -78,7 +78,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Boolean nullable;
 
         /**
-         * <p>The data type of the column.</p>
+         * <p>The column type.</p>
          * 
          * <strong>example:</strong>
          * <p>bigint</p>
@@ -135,7 +135,7 @@ public class GetMmsTableResponseBody extends TeaModel {
 
     public static class GetMmsTableResponseBodyDataSchemaPartitions extends TeaModel {
         /**
-         * <p>The comment of the column.</p>
+         * <p>The column comment.</p>
          * 
          * <strong>example:</strong>
          * <p>first partition level</p>
@@ -162,7 +162,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Indicates whether the column can be null.</p>
+         * <p>Specifies whether the column is nullable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -171,7 +171,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Boolean nullable;
 
         /**
-         * <p>The data type of the column.</p>
+         * <p>The column type.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -228,13 +228,13 @@ public class GetMmsTableResponseBody extends TeaModel {
 
     public static class GetMmsTableResponseBodyDataSchema extends TeaModel {
         /**
-         * <p>All common columns.</p>
+         * <p>All regular columns.</p>
          */
         @NameInMap("columns")
         public java.util.List<GetMmsTableResponseBodyDataSchemaColumns> columns;
 
         /**
-         * <p>The comment of the table.</p>
+         * <p>The table comment.</p>
          * 
          * <strong>example:</strong>
          * <p>for mms test</p>
@@ -252,7 +252,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>All partition key columns.</p>
+         * <p>All partition columns.</p>
          */
         @NameInMap("partitions")
         public java.util.List<GetMmsTableResponseBodyDataSchemaPartitions> partitions;
@@ -316,7 +316,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String dbName;
 
         /**
-         * <p>The destination MaxCompute table name. By default, this name matches the original table name.</p>
+         * <p>The name of the destination MaxCompute table. By default, this name is the same as the source table name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -325,7 +325,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String dstName;
 
         /**
-         * <p>The destination MaxCompute project name.</p>
+         * <p>The name of the destination MaxCompute project.</p>
          * 
          * <strong>example:</strong>
          * <p>mms_test</p>
@@ -334,7 +334,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String dstProjectName;
 
         /**
-         * <p>The destination MaxCompute schema name. This value is null if the destination MaxCompute project does not enable the schema layer.</p>
+         * <p>The name of the destination MaxCompute schema. If the schema layer is not enabled for the destination MaxCompute project, this value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -352,7 +352,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String extra;
 
         /**
-         * <p>Indicates whether the table is a partitioned table.</p>
+         * <p>Specifies whether the table is a partitioned table.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -361,7 +361,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Boolean hasPartitions;
 
         /**
-         * <p>The table ID.</p>
+         * <p>table ID</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -370,7 +370,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The input format.</p>
+         * <p>inputFormat</p>
          * 
          * <strong>example:</strong>
          * <p>org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat</p>
@@ -379,7 +379,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String inputFormat;
 
         /**
-         * <p>The last DDL time.</p>
+         * <p>lastDdlTime</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-17 15:44:42</p>
@@ -415,7 +415,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Long numRows;
 
         /**
-         * <p>The output format.</p>
+         * <p>outputFormat</p>
          * 
          * <strong>example:</strong>
          * <p>org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat</p>
@@ -424,7 +424,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String outputFormat;
 
         /**
-         * <p>The owner of the table.</p>
+         * <p>The table owner.</p>
          * 
          * <strong>example:</strong>
          * <p>Hive</p>
@@ -442,7 +442,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Integer partitions;
 
         /**
-         * <p>The number of partitions that are being migrated.</p>
+         * <p>The number of partitions being migrated.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -451,7 +451,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public Integer partitionsDoing;
 
         /**
-         * <p>The number of partitions that are migrated.</p>
+         * <p>The number of partitions that have been migrated.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -475,7 +475,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public GetMmsTableResponseBodyDataSchema schema;
 
         /**
-         * <p>The serializer/deserializer (SerDe).</p>
+         * <p>serde</p>
          * 
          * <strong>example:</strong>
          * <p>org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe</p>
@@ -529,7 +529,7 @@ public class GetMmsTableResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Indicates whether the metadata is updated.</p>
+         * <p>Specifies whether the metadata is updated.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

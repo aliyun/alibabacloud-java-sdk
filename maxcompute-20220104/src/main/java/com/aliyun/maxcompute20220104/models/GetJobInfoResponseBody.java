@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobInfoResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetJobInfoResponseBodyData data;
@@ -31,16 +31,11 @@ public class GetJobInfoResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: informational. The request is received and being processed.</p>
-     * </li>
-     * <li><p>2xx: success. The request was received, understood, and accepted.</p>
-     * </li>
-     * <li><p>3xx: redirection. Further action is required to complete the request.</p>
-     * </li>
-     * <li><p>4xx: client error. The request contains invalid parameters or syntax, or a precondition cannot be met.</p>
-     * </li>
-     * <li><p>5xx: server error. The server failed to fulfill the request.</p>
-     * </li>
+     * <li>1xx: Informational response. The request was received and is being processed.</li>
+     * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request was redirected and further action is required to complete it.</li>
+     * <li>4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.</li>
+     * <li>5xx: Server error. The server failed to fulfill the request for other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,7 +100,7 @@ public class GetJobInfoResponseBody extends TeaModel {
 
     public static class GetJobInfoResponseBodyDataJobSubStatusList extends TeaModel {
         /**
-         * <p>The substatus code.</p>
+         * <p>The code of the sub-status.</p>
          * 
          * <strong>example:</strong>
          * <p>1010</p>
@@ -114,7 +109,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public Integer code;
 
         /**
-         * <p>The description of the substatus.</p>
+         * <p>The description of the sub-status.</p>
          * 
          * <strong>example:</strong>
          * <p>Waiting for scheduling</p>
@@ -123,7 +118,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The start time of the substatus.</p>
+         * <p>The start time of the sub-status. The time is displayed in years, months, days, hours, minutes, and seconds, including six decimal places for seconds and a numeric time zone offset relative to UTC, such as +0800.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-03-05 00:04:15.717364 +0800</p>
@@ -164,7 +159,7 @@ public class GetJobInfoResponseBody extends TeaModel {
 
     public static class GetJobInfoResponseBodyDataSceneResults extends TeaModel {
         /**
-         * <p>The intelligent diagnostics result description.</p>
+         * <p>The details of the intelligent diagnostics result.</p>
          * 
          * <strong>example:</strong>
          * <p>This job uses annual and monthly computing resources. It may be that the job is waiting for resources due to the large amount of overall job running data, many resources requested, and low job priority. Please go to Resource Consumption to view the specific situation. You can also go to Cost Optimization to see if you need to adjust resource configuration.</p>
@@ -173,13 +168,16 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Node information for data skew or data expansion diagnostics. Returned only when the scenario is data skew or data expansion.</p>
+         * <p>The node information for data skew and data bloat. This parameter is returned only when the diagnostics scenario is data skew or data bloat.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;jobinsight_data_skew_node&quot;:&quot;M8_6_7&quot;}</p>
          */
         @NameInMap("params")
         public java.util.Map<String, String> params;
 
         /**
-         * <p>The intelligent diagnostics scenario.</p>
+         * <p>The scenario of the intelligent diagnostics result.</p>
          * 
          * <strong>example:</strong>
          * <p>LackResource</p>
@@ -188,7 +186,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String scene;
 
         /**
-         * <p>The intelligent diagnostics result tag.</p>
+         * <p>The tag of the intelligent diagnostics result.</p>
          * 
          * <strong>example:</strong>
          * <p>SubscriptionLackResource</p>
@@ -197,7 +195,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String sceneTag;
 
         /**
-         * <p>The intelligent diagnostics result summary.</p>
+         * <p>The brief description of the intelligent diagnostics result.</p>
          * 
          * <strong>example:</strong>
          * <p>Insufficient computing resources available for the job. Click to view details.</p>
@@ -206,7 +204,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String summary;
 
         /**
-         * <p>The intelligent diagnostics result type.</p>
+         * <p>The type of the intelligent diagnostics result.</p>
          * 
          * <strong>example:</strong>
          * <p>warning</p>
@@ -271,7 +269,7 @@ public class GetJobInfoResponseBody extends TeaModel {
 
     public static class GetJobInfoResponseBodyData extends TeaModel {
         /**
-         * <p>The resources consumed by the job. Returned only for completed jobs. Unit: 100\*Core\*s.</p>
+         * <p>The compute unit (CU) hours consumed by the job. This value is available only for completed jobs.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -280,7 +278,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public Long cuUsage;
 
         /**
-         * <p>The end time of the job.</p>
+         * <p>The time when the job finished running. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1672112913</p>
@@ -289,7 +287,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public Long endAtTime;
 
         /**
-         * <p>The ID of the ancestor node.</p>
+         * <p>The upstream node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>node_4</p>
@@ -298,7 +296,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String extNodeId;
 
         /**
-         * <p>The Alibaba Cloud account ID of the task owner.</p>
+         * <p>The account ID of the task owner.</p>
          * 
          * <strong>example:</strong>
          * <p>duty_2</p>
@@ -343,7 +341,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String jobOwner;
 
         /**
-         * <p>The job lifecycle substatuses.</p>
+         * <p>The list of sub-statuses in the job lifecycle.</p>
          */
         @NameInMap("jobSubStatusList")
         public java.util.List<GetJobInfoResponseBodyDataJobSubStatusList> jobSubStatusList;
@@ -358,7 +356,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String jobType;
 
         /**
-         * <p>The memory consumed by the job. Returned only for completed jobs. Unit: MB\*s.</p>
+         * <p>The memory hours consumed by the job. This value is available only for completed jobs.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -385,7 +383,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The nickname of the computing quota used by the job.</p>
+         * <p>The nickname of the compute quota used by the job.</p>
          * 
          * <strong>example:</strong>
          * <p>os_bigdata</p>
@@ -412,7 +410,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The time when the job received its first computing resources. For short-lived or resource-free jobs (such as DDL jobs), the submission time is used instead.</p>
+         * <p>The time when the job started running, specifically when it obtained the first compute resource. For jobs with a very short running time or those that do not consume compute resources, such as DDL statements, the job submission time is used instead.</p>
          * 
          * <strong>example:</strong>
          * <p>1672112113</p>
@@ -421,7 +419,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public Long runningAtTime;
 
         /**
-         * <p>The duration from job start to job end.</p>
+         * <p>The running duration from job execution start to completion. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>800</p>
@@ -436,7 +434,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public java.util.List<GetJobInfoResponseBodyDataSceneResults> sceneResults;
 
         /**
-         * <p>The SQL job signature. Use this value to locate all instances where an SQL statement was executed.</p>
+         * <p>The SQL job signature. You can use this signature to query the instances of each SQL execution.</p>
          * 
          * <strong>example:</strong>
          * <p>20c1efb4a7caca1865f4aa784bb500efae74af04</p>
@@ -454,7 +452,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the job was submitted.</p>
+         * <p>The time when the job was submitted. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1672112013</p>
@@ -472,7 +470,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The total duration from job submission to termination.</p>
+         * <p>The total running duration from job submission to completion. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -481,7 +479,7 @@ public class GetJobInfoResponseBody extends TeaModel {
         public Long totalTime;
 
         /**
-         * <p>The duration from job submission to execution start.</p>
+         * <p>The waiting duration from job submission to execution start. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

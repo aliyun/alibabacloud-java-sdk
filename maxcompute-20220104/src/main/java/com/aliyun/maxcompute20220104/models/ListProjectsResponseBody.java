@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProjectsResponseBody extends TeaModel {
     /**
-     * <p>The returned results.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListProjectsResponseBodyData data;
@@ -99,9 +99,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public String algorithm;
 
         /**
-         * <p>Specifies whether to enable data encryption for the project. For more information about data encryption, see 
-         * &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</p>
+         * <p>Specifies whether the data encryption feature is enabled for the project. For more information about data encryption, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -110,7 +109,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key is a default key created internally by MaxCompute.</p>
+         * <p>The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a default key created internally by MaxCompute.</p>
          * 
          * <strong>example:</strong>
          * <p>dafault</p>
@@ -151,8 +150,8 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyDataProjectsPropertiesExternalProjectProperties extends TeaModel {
         /**
-         * <p>Specifies whether the project is an external project of &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>.</p>
+         * <p>Specifies whether the project is an external project of &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -181,7 +180,7 @@ public class ListProjectsResponseBody extends TeaModel {
          * <ul>
          * <li><strong>mandatory</strong>: The LIFECYCLE clause is required. You must specify a lifecycle for the table.</li>
          * <li><strong>optional</strong>: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table never expires.</li>
-         * <li><strong>inherit</strong>: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of the odps.table.lifecycle.value parameter.</li>
+         * <li><strong>inherit</strong>: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is the value of the odps.table.lifecycle.value property.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -224,7 +223,7 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyDataProjectsProperties extends TeaModel {
         /**
-         * <p>Specifies whether to allow full table scans in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.</p>
+         * <p>Specifies whether full table scans are allowed in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -233,7 +232,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean allowFullScan;
 
         /**
-         * <p>Specifies whether to enable the DECIMAL data type of MaxCompute V2.0 for the project.</p>
+         * <p>Specifies whether the DECIMAL data type of MaxCompute V2.0 is enabled for the project.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -244,8 +243,8 @@ public class ListProjectsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to enable EPS resource group routing for the data transfer service.</p>
          * <ul>
-         * <li>true: Data transfer tasks submitted by default in the project use the bound EPS resource group for the data transfer service.</li>
-         * <li>false: Data transfer tasks submitted by default in the project use the shared EPS resource group for the data transfer service.</li>
+         * <li>true: Data transfer tasks submitted by default in this project use the attached EPS resource group for the data transfer service.</li>
+         * <li>false: Data transfer tasks submitted by default in this project use the shared EPS resource group for the data transfer service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,7 +290,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public ListProjectsResponseBodyDataProjectsPropertiesTableLifecycle tableLifecycle;
 
         /**
-         * <p>The time zone of the project, which is the odps.sql.timezone property.</p>
+         * <p>The time zone of the project, which corresponds to the <code>odps.sql.timezone</code> property.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -300,12 +299,12 @@ public class ListProjectsResponseBody extends TeaModel {
         public String timezone;
 
         /**
-         * <p>The EPS resource group of the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a> bound to the project.</p>
+         * <p>The EPS resource group of the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a> attached to the project.</p>
          * <ul>
-         * <li><p>Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription EPS resource group for the data transfer service. Regardless of the default EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.</p>
+         * <li><p>Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription data transfer EPS resource group. Regardless of the default data transfer EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.</p>
          * </li>
-         * <li><p>Subscription EPS resource group for the data transfer service: The project is allowed to use the subscription EPS resource group for the data transfer service.</p>
+         * <li><p>Subscription data transfer EPS resource group: The project is allowed to use the subscription data transfer EPS resource group.</p>
          * </li>
          * </ul>
          * 
@@ -316,14 +315,14 @@ public class ListProjectsResponseBody extends TeaModel {
         public String tunnelQuota;
 
         /**
-         * <p>The data type edition. Valid values:</p>
+         * <p>The data type version. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: MaxCompute V1.0 data type edition</li>
-         * <li><strong>2</strong>: MaxCompute V2.0 data type edition</li>
-         * <li><strong>hive</strong>: Hive-compatible data type edition</li>
+         * <li><strong>1</strong>: version 1.0</li>
+         * <li><strong>2</strong>: version 2.0</li>
+         * <li><strong>hive</strong>: Hive-compatible data types</li>
          * </ul>
-         * <p>For more information about the differences among the three data type editions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>.</p>
+         * <p>For more information about the differences among the three data type versions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -470,7 +469,7 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtection extends TeaModel {
         /**
-         * <p>If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</p>
+         * <p>If the data protection mechanism is enabled for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -498,8 +497,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public String exceptionPolicy;
 
         /**
-         * <p>Specifies whether to enable the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> for the project to prohibit or allow data stream out of the project. The default enabling status is disabled.</p>
+         * <p>Specifies whether to enable the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> for the project to prohibit or allow data streams to flow out of the project. The default enabling status is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -532,8 +531,8 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyDataProjectsSecurityProperties extends TeaModel {
         /**
-         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/download-control">download control</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">download control</a> feature. By default, this feature is disabled.</p>
+         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control">download control</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">download control</a> feature. By default, this feature is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -542,8 +541,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean enableDownloadPrivilege;
 
         /**
-         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">label-based access control</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">label-based access control</a> feature. By default, this feature is disabled.</p>
+         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">label-based access control</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">label-based access control</a> feature. By default, this feature is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -561,7 +560,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean objectCreatorHasAccessPermission;
 
         /**
-         * <p>Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.</p>
+         * <p>Specifies whether to allow object creators to grant permissions on the objects. By default, this is allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -570,15 +569,15 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean objectCreatorHasGrantPermission;
 
         /**
-         * <p>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> properties.</p>
+         * <p>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> properties.</p>
          */
         @NameInMap("projectProtection")
         public ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtection projectProtection;
 
         /**
-         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</p>
+         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -587,8 +586,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean usingAcl;
 
         /**
-         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</p>
+         * <p>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -670,7 +669,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The total storage size. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after data compression at the project level.</p>
+         * <p>The total storage usage. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after compression at the project level.</p>
          * 
          * <strong>example:</strong>
          * <p>16489027</p>
@@ -679,7 +678,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public String costStorage;
 
         /**
-         * <p>The creation time. The time is a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1704380838000</p>
@@ -688,9 +687,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public Long createdTime;
 
         /**
-         * <p>The default compute quota.
-         * This is used to allocate compute resources. If no compute quota is specified, jobs initiated in the project consume resources from the default quota. For more information about how to use compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of computing resources</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of computing resources</a>.</p>
+         * <p>The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume resources from the default quota. For more information about how to use compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>os_PayAsYouGoQuota</p>
@@ -705,7 +703,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public ListProjectsResponseBodyDataProjectsIpWhiteList ipWhiteList;
 
         /**
-         * <p>The project names.</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>odps_project</p>
@@ -765,9 +763,8 @@ public class ListProjectsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Specifies whether to support schema-based storage.
-         * MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>
-         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>.</p>
+         * <p>Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>
+         * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -909,7 +906,7 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyData extends TeaModel {
         /**
-         * <p>The pagination token. The current operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.</p>
+         * <p>The pagination token. This operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kvikyUl3ChyRxN+qLPvtOb</p>
@@ -918,7 +915,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.</p>
+         * <p>The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.</p>
          * 
          * <strong>example:</strong>
          * <p>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</p>

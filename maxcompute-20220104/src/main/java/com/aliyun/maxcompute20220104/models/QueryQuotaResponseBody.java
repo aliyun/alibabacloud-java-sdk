@@ -695,7 +695,7 @@ public class QueryQuotaResponseBody extends TeaModel {
          * <p>The quota description.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;maxCU\&quot;: 10, \&quot;minCU\&quot;: 10, \&quot;adhocCU\&quot;: 0, \&quot;schedulerType\&quot;: \&quot;Fifo\&quot;}</p>
+         * <p>{&quot;maxCU&quot;:10,&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;schedulerType&quot;:&quot;Fifo&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;
@@ -1000,11 +1000,7 @@ public class QueryQuotaResponseBody extends TeaModel {
          * <p>The quota description.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;minCU&quot;:10,	
-         * &quot;adhocCU&quot;:0,
-         * &quot;maxCU&quot;:10,
-         * &quot;schedulerType&quot;:&quot;Fair&quot;,
-         * }</p>
+         * <p>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</p>
          */
         @NameInMap("parameter")
         public java.util.Map<String, ?> parameter;

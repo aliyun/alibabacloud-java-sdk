@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SumBillsByDateRequest extends TeaModel {
     /**
-     * <p>The end time of the cost statistics period.</p>
+     * <p>The end time of the billing statistical period. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1718590596556</p>
@@ -14,13 +14,13 @@ public class SumBillsByDateRequest extends TeaModel {
     public Long endDate;
 
     /**
-     * <p>A list of instance names. In this context, an instance is a MaxCompute project.</p>
+     * <p>The list of instance names.</p>
      */
     @NameInMap("projectNames")
     public java.util.List<String> projectNames;
 
     /**
-     * <p>The start time of the cost statistics period.</p>
+     * <p>The start time of the billing statistical period. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1715393576201</p>
@@ -29,7 +29,7 @@ public class SumBillsByDateRequest extends TeaModel {
     public Long startDate;
 
     /**
-     * <p>The statistics type. Valid values: <code>PROJECT</code> (by instance) and <code>FEE_ITEM</code> (by billable item).</p>
+     * <p>The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billing item).</p>
      * 
      * <strong>example:</strong>
      * <p>PROJECT</p>
@@ -38,7 +38,7 @@ public class SumBillsByDateRequest extends TeaModel {
     public String statsType;
 
     /**
-     * <p>The number of top results to return, sorted by cost.</p>
+     * <p>The number of top items to return after sorting by cost.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>

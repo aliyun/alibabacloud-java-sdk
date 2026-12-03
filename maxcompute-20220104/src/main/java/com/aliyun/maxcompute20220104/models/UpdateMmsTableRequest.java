@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMmsTableRequest extends TeaModel {
     /**
-     * <p>The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.</p>
+     * <p>The name of the destination MaxCompute table. By default, the name is the same as the original table name.</p>
      * 
      * <strong>example:</strong>
      * <p>dst_table_name</p>
@@ -23,7 +23,7 @@ public class UpdateMmsTableRequest extends TeaModel {
     public String dstProjectName;
 
     /**
-     * <p>The schema of the destination MaxCompute project.</p>
+     * <p>The destination MaxCompute schema.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>

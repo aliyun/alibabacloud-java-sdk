@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetComputeQuotaPlanResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetComputeQuotaPlanResponseBodyData data;
@@ -23,7 +23,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>plan \&quot;***\&quot; does not exist</p>
+     * <p>plan &quot;***&quot; does not exist</p>
      */
     @NameInMap("errorMsg")
     public String errorMsg;
@@ -31,16 +31,11 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <ul>
-     * <li><p>1xx: informational response. The request is received and is being processed.</p>
-     * </li>
-     * <li><p>2xx: success. The request is successfully received, understood, and accepted by the server.</p>
-     * </li>
-     * <li><p>3xx: redirection. The request is redirected, and further actions are required to complete the request.</p>
-     * </li>
-     * <li><p>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</p>
-     * </li>
-     * <li><p>5xx: server error. The server cannot meet requirements due to other reasons.</p>
-     * </li>
+     * <li>1xx: Informational - The request has been received and is being processed.</li>
+     * <li>2xx: Success - The request action has been successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection - The request has been redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</li>
+     * <li>5xx: Server error - The server failed to fulfill the request due to other reasons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,7 +100,16 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class GetComputeQuotaPlanResponseBodyDataQuotaParameter extends TeaModel {
         /**
-         * <p>The value of elastic Reserved CUs.</p>
+         * <p>The auto-scaling upper limit for general-purpose CPU compute level-1 quotas, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit of a general-purpose CPU compute level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all general-purpose CPU compute level-2 quotas that originally had a positive upper limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        @NameInMap("autoScaleCPULimit")
+        public Long autoScaleCPULimit;
+
+        /**
+         * <p>The number of elastic reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -114,7 +118,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long elasticReservedCU;
 
         /**
-         * <p>The value of maxCU in Reserved CUs.</p>
+         * <p>The upper limit of reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -123,7 +127,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long maxCU;
 
         /**
-         * <p>The value of minCU in Reserved CUs.</p>
+         * <p>The minimum number of reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -134,6 +138,14 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public static GetComputeQuotaPlanResponseBodyDataQuotaParameter build(java.util.Map<String, ?> map) throws Exception {
             GetComputeQuotaPlanResponseBodyDataQuotaParameter self = new GetComputeQuotaPlanResponseBodyDataQuotaParameter();
             return TeaModel.build(map, self);
+        }
+
+        public GetComputeQuotaPlanResponseBodyDataQuotaParameter setAutoScaleCPULimit(Long autoScaleCPULimit) {
+            this.autoScaleCPULimit = autoScaleCPULimit;
+            return this;
+        }
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         public GetComputeQuotaPlanResponseBodyDataQuotaParameter setElasticReservedCU(Long elasticReservedCU) {
@@ -164,7 +176,16 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter extends TeaModel {
         /**
-         * <p>The value of elastic Reserved CUs.</p>
+         * <p>The auto-scaling upper limit for general-purpose CPU compute level-2 quotas, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit of a general-purpose CPU compute level-2 quota cannot be a positive number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("autoScaleCPULimit")
+        public Long autoScaleCPULimit;
+
+        /**
+         * <p>The number of elastic reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -173,7 +194,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long elasticReservedCU;
 
         /**
-         * <p>whether to enable the priority feature.</p>
+         * <p>Specifies whether priority is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true/false</p>
@@ -182,7 +203,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Boolean enablePriority;
 
         /**
-         * <p>Whether it is exclusive.</p>
+         * <p>Specifies whether the quota is exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>true/false</p>
@@ -191,7 +212,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Boolean forceReservedMin;
 
         /**
-         * <p>The value of maxCU in Reserved CUs.</p>
+         * <p>The upper limit of reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -200,7 +221,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long maxCU;
 
         /**
-         * <p>The value of minCU in Reserved CUs.</p>
+         * <p>The minimum number of reserved CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -209,7 +230,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long minCU;
 
         /**
-         * <p>Scheduling policy.</p>
+         * <p>The scheduling policy.</p>
          * 
          * <strong>example:</strong>
          * <p>Fifo/Fair</p>
@@ -218,7 +239,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String schedulerType;
 
         /**
-         * <p>The upper limit for CUs that can be concurrently used by a job scheduled to the quota.</p>
+         * <p>The CU upper limit for a single job.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -229,6 +250,14 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public static GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter build(java.util.Map<String, ?> map) throws Exception {
             GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter self = new GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter();
             return TeaModel.build(map, self);
+        }
+
+        public GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter setAutoScaleCPULimit(Long autoScaleCPULimit) {
+            this.autoScaleCPULimit = autoScaleCPULimit;
+            return this;
+        }
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         public GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter setElasticReservedCU(Long elasticReservedCU) {
@@ -291,7 +320,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList extends TeaModel {
         /**
-         * <p>Cluster ID.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>AT-120N</p>
@@ -300,7 +329,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>Creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1718155201628</p>
@@ -309,7 +338,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>Creator cloud account UID.</p>
+         * <p>The UID of the Alibaba Cloud account that created the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -345,13 +374,13 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String nickName;
 
         /**
-         * <p>The parameters of the level-2 quota.</p>
+         * <p>The CU parameters.</p>
          */
         @NameInMap("parameter")
         public GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter parameter;
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -360,7 +389,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>Resource status.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>
@@ -369,7 +398,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Tenant ID.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>478403690625249</p>
@@ -378,7 +407,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The type of quota.</p>
+         * <p>The resourceSystemType field of the corresponding control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -387,7 +416,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Version number.</p>
+         * <p>The version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1386</p>
@@ -500,7 +529,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class GetComputeQuotaPlanResponseBodyDataQuota extends TeaModel {
         /**
-         * <p>Cluster ID.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>AT-120N</p>
@@ -509,7 +538,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>Creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1719886322347</p>
@@ -518,7 +547,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>Creator\&quot;s cloud account UID.</p>
+         * <p>The UID of the Alibaba Cloud account that created the quota.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -554,13 +583,13 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String nickName;
 
         /**
-         * <p>CU value parameters for the level-1 quota.</p>
+         * <p>The compute unit (CU) parameters of the level-1 quota.</p>
          */
         @NameInMap("parameter")
         public GetComputeQuotaPlanResponseBodyDataQuotaParameter parameter;
 
         /**
-         * <p>Region ID.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -569,7 +598,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>Resource status.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>ON</p>
@@ -584,7 +613,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public java.util.List<GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList> subQuotaInfoList;
 
         /**
-         * <p>Tenant ID.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>478403690625249</p>
@@ -593,7 +622,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>Corresponds to the <code>resourceSystemType</code> field of the control cluster.</p>
+         * <p>The resourceSystemType field of the corresponding control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -602,7 +631,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Version number.</p>
+         * <p>The version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1964</p>
@@ -723,7 +752,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class GetComputeQuotaPlanResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the quota plan was created.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1730946421757</p>
@@ -732,10 +761,10 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>Whether it is currently effective.</p>
+         * <p>Specifies whether the quota plan is currently in effect.</p>
          * <blockquote>
          * <ul>
-         * <li>A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true</li>
+         * <li>An effective quota plan cannot be deleted, meaning isEffective is true.</li>
          * </ul>
          * </blockquote>
          * 
@@ -755,7 +784,7 @@ public class GetComputeQuotaPlanResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The details of the quota.</p>
+         * <p>The quota attributes.</p>
          */
         @NameInMap("quota")
         public GetComputeQuotaPlanResponseBodyDataQuota quota;

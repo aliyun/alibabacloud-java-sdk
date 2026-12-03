@@ -8,7 +8,7 @@ public class UpdateMmsDbResponseBody extends TeaModel {
      * <p>The returned result.</p>
      * 
      * <strong>example:</strong>
-     * <p>success</p>
+     * <p>123456</p>
      */
     @NameInMap("data")
     public Long data;

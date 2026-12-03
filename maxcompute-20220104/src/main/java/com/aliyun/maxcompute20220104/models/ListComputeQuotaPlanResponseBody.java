@@ -92,18 +92,53 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
     }
 
     public static class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter extends TeaModel {
+        /**
+         * <p>The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        @NameInMap("autoScaleCPULimit")
+        public Long autoScaleCPULimit;
+
+        /**
+         * <p>The number of elastic reserved CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("elasticReservedCU")
         public Long elasticReservedCU;
 
+        /**
+         * <p>The maximum number of CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("maxCU")
         public Long maxCU;
 
+        /**
+         * <p>The minimum number of CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("minCU")
         public Long minCU;
 
         public static ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter build(java.util.Map<String, ?> map) throws Exception {
             ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter self = new ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter();
             return TeaModel.build(map, self);
+        }
+
+        public ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter setAutoScaleCPULimit(Long autoScaleCPULimit) {
+            this.autoScaleCPULimit = autoScaleCPULimit;
+            return this;
+        }
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         public ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter setElasticReservedCU(Long elasticReservedCU) {
@@ -133,18 +168,53 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
     }
 
     public static class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter extends TeaModel {
+        /**
+         * <p>The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("autoScaleCPULimit")
+        public Long autoScaleCPULimit;
+
+        /**
+         * <p>The number of elastic reserved CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("elasticReservedCU")
         public Long elasticReservedCU;
 
+        /**
+         * <p>The maximum number of CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("maxCU")
         public Long maxCU;
 
+        /**
+         * <p>The minimum number of CUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("minCU")
         public Long minCU;
 
         public static ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter build(java.util.Map<String, ?> map) throws Exception {
             ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter self = new ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter();
             return TeaModel.build(map, self);
+        }
+
+        public ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter setAutoScaleCPULimit(Long autoScaleCPULimit) {
+            this.autoScaleCPULimit = autoScaleCPULimit;
+            return this;
+        }
+        public Long getAutoScaleCPULimit() {
+            return this.autoScaleCPULimit;
         }
 
         public ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter setElasticReservedCU(Long elasticReservedCU) {
@@ -184,7 +254,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the quota was created.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1730946421757</p>
@@ -193,7 +263,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The creator of the resource. This is the UID of an Alibaba Cloud account.</p>
+         * <p>The UID of the Alibaba Cloud account that created the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -404,7 +474,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         public String cluster;
 
         /**
-         * <p>The time when the quota was created.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1730247361356</p>
@@ -413,7 +483,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The creator of the resource. This is the UID of an Alibaba Cloud account.</p>
+         * <p>The UID of the Alibaba Cloud account that created the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>672863518</p>
@@ -499,7 +569,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>This corresponds to the resourceSystemType field of the control cluster.</p>
+         * <p>The resourceSystemType field of the corresponding control cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>FUXI_ONLINE</p>
@@ -629,7 +699,7 @@ public class ListComputeQuotaPlanResponseBody extends TeaModel {
 
     public static class ListComputeQuotaPlanResponseBodyDataPlanList extends TeaModel {
         /**
-         * <p>The time when the plan was created.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1731394621890</p>

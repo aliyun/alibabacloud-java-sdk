@@ -63,7 +63,7 @@ public class CreateQuotaPlanRequest extends TeaModel {
     public String body;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -72,7 +72,7 @@ public class CreateQuotaPlanRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>228451885265153</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMmsTimerLogsResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListMmsTimerLogsResponseBodyData data;
@@ -60,7 +60,7 @@ public class ListMmsTimerLogsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The ID of the asynchronous task created by the scheduled task to create a migration job.</p>
+         * <p>The asynchronous task ID of the migration job created by the scheduled task</p>
          * 
          * <strong>example:</strong>
          * <p>1003476</p>

@@ -3,7 +3,7 @@ package com.aliyun.maxcompute20220104.models;
 
 import com.aliyun.tea.*;
 
-public class ListTunnelQuotaTimerResponse extends TeaModel {
+public class QueryDataAnalysisGraphResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class ListTunnelQuotaTimerResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public ListTunnelQuotaTimerResponseBody body;
+    public QueryDataAnalysisGraphResponseBody body;
 
-    public static ListTunnelQuotaTimerResponse build(java.util.Map<String, ?> map) throws Exception {
-        ListTunnelQuotaTimerResponse self = new ListTunnelQuotaTimerResponse();
+    public static QueryDataAnalysisGraphResponse build(java.util.Map<String, ?> map) throws Exception {
+        QueryDataAnalysisGraphResponse self = new QueryDataAnalysisGraphResponse();
         return TeaModel.build(map, self);
     }
 
-    public ListTunnelQuotaTimerResponse setHeaders(java.util.Map<String, String> headers) {
+    public QueryDataAnalysisGraphResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class ListTunnelQuotaTimerResponse extends TeaModel {
         return this.headers;
     }
 
-    public ListTunnelQuotaTimerResponse setStatusCode(Integer statusCode) {
+    public QueryDataAnalysisGraphResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class ListTunnelQuotaTimerResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public ListTunnelQuotaTimerResponse setBody(ListTunnelQuotaTimerResponseBody body) {
+    public QueryDataAnalysisGraphResponse setBody(QueryDataAnalysisGraphResponseBody body) {
         this.body = body;
         return this;
     }
-    public ListTunnelQuotaTimerResponseBody getBody() {
+    public QueryDataAnalysisGraphResponseBody getBody() {
         return this.body;
     }
 

@@ -5,24 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
     /**
-     * <p>The data payload of the response.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ListComputeMetricsBySignatureResponseBodyData data;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The HTTP status code. Valid values:</p>
      * <ul>
-     * <li><p><code>1xx</code>: Informational - The server has received the request and is processing it.</p>
-     * </li>
-     * <li><p><code>2xx</code>: Success - The server successfully received, understood, and accepted the request.</p>
-     * </li>
-     * <li><p><code>3xx</code>: Redirection - Further action is required to complete the request.</p>
-     * </li>
-     * <li><p><code>4xx</code>: Client Error - The request contains invalid syntax or cannot be fulfilled.</p>
-     * </li>
-     * <li><p><code>5xx</code>: Server Error - The server failed to fulfill a valid request.</p>
-     * </li>
+     * <li>1xx: Informational response. The request was received and is being processed.</li>
+     * <li>2xx: Success. The request was successfully received, understood, and accepted by the server.</li>
+     * <li>3xx: Redirection. The request was redirected, and further action is required to complete the request.</li>
+     * <li>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.</li>
+     * <li>5xx: Server error. The server failed to fulfill the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +66,7 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
 
     public static class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances extends TeaModel {
         /**
-         * <p>The end time of the instance.</p>
+         * <p>The end time of the job execution. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1766780295000</p>
@@ -89,7 +84,7 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The start time of the instance.</p>
+         * <p>The start time of the job execution. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1765765291000</p>
@@ -130,19 +125,19 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
 
     public static class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics extends TeaModel {
         /**
-         * <p>A list of instances.</p>
+         * <p>The list of instances.</p>
          */
         @NameInMap("instances")
         public java.util.List<ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances> instances;
 
         /**
-         * <p>A list of project names.</p>
+         * <p>The list of instance names.</p>
          */
         @NameInMap("projectNames")
         public java.util.List<String> projectNames;
 
         /**
-         * <p>The signature of the SQL job.</p>
+         * <p>The SQL job signature.</p>
          * 
          * <strong>example:</strong>
          * <p>YF3JMiEXEvZVmGzUXz6G4MtWVJk=</p>
@@ -160,7 +155,7 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The compute usage.</p>
+         * <p>The usage.</p>
          * 
          * <strong>example:</strong>
          * <p>32.67767215706408</p>
@@ -226,7 +221,7 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The number of entries on the current page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -235,13 +230,13 @@ public class ListComputeMetricsBySignatureResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>An array containing the compute metrics for each signature.</p>
+         * <p>The list of signature-level statistics.</p>
          */
         @NameInMap("signatureComputeMetrics")
         public java.util.List<ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics> signatureComputeMetrics;
 
         /**
-         * <p>The total number of entries that match the query.</p>
+         * <p>The total number of returned entries.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>

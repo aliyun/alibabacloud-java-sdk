@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMmsTableResponseBody extends TeaModel {
     /**
-     * <p>The ID of the table.</p>
+     * <p>The returned table ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class UpdateMmsTableResponseBody extends TeaModel {
     public Long data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EA1320AB-7766-5EC7-B0F6-8B20E2298567</p>

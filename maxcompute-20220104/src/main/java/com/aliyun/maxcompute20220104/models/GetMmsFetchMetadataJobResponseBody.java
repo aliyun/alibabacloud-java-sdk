@@ -42,7 +42,7 @@ public class GetMmsFetchMetadataJobResponseBody extends TeaModel {
 
     public static class GetMmsFetchMetadataJobResponseBodyData extends TeaModel {
         /**
-         * <p>The time when metadata synchronization ended.</p>
+         * <p>The time when the metadata synchronization ended. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-16 19:10:07</p>
@@ -69,7 +69,7 @@ public class GetMmsFetchMetadataJobResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The progress of metadata synchronization. Valid values: 1 to 10000.</p>
+         * <p>The metadata synchronization progress. Valid values: 1 to 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>5000</p>
@@ -78,7 +78,7 @@ public class GetMmsFetchMetadataJobResponseBody extends TeaModel {
         public Float progress;
 
         /**
-         * <p>The result of metadata synchronization.</p>
+         * <p>The metadata synchronization result.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;databases&quot;:5,&quot;tables&quot;:75,&quot;partitions&quot;:215}</p>
@@ -96,7 +96,7 @@ public class GetMmsFetchMetadataJobResponseBody extends TeaModel {
         public Long sourceId;
 
         /**
-         * <p>The time when metadata synchronization started.</p>
+         * <p>The time when the metadata synchronization started. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-16 19:09:37</p>
@@ -105,7 +105,7 @@ public class GetMmsFetchMetadataJobResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The status of the asynchronous task for metadata synchronization.</p>
+         * <p>The status of the asynchronous node for metadata synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>SCAN_DOING</p>

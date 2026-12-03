@@ -42,7 +42,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
 
     public static class GetMmsTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time of the task.</p>
+         * <p>The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-25 04:21:01</p>
@@ -87,7 +87,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public String dstTableName;
 
         /**
-         * <p>The end time of the task.</p>
+         * <p>The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-25 07:21:01</p>
@@ -123,7 +123,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public String jobName;
 
         /**
-         * <p>The number of times the task has been retried.</p>
+         * <p>The number of retries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -132,7 +132,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public Integer retriedTimes;
 
         /**
-         * <p>Indicates if the task is running.</p>
+         * <p>Indicates whether the task is running.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -168,7 +168,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public String srcDbName;
 
         /**
-         * <p>The name of the source schema. This refers to the schema in a Layer 3 namespace.</p>
+         * <p>The source schema name in the three-level namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -186,7 +186,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public String srcTableName;
 
         /**
-         * <p>The start time of the task.</p>
+         * <p>The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-25 06:21:01</p>
@@ -204,7 +204,7 @@ public class GetMmsTaskResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Indicates if the task is stopped.</p>
+         * <p>Indicates whether the task is stopped.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

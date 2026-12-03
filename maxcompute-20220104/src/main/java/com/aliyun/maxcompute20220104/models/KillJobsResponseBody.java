@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class KillJobsResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>Returns success if the operation is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class KillJobsResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>Indicates whether the operation was successful. If the value is not empty and is not 200, the operation failed.</p>
+     * <p>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
