@@ -1,0 +1,71 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.ats20261111.models;
+
+import com.aliyun.tea.*;
+
+public class DeleteSessionResponseBody extends TeaModel {
+    /**
+     * <p>本次操作返回的业务数据，字段含义见下级参数。</p>
+     * <p>This parameter is required.</p>
+     */
+    @NameInMap("Data")
+    public DeleteSessionResponseBodyData data;
+
+    /**
+     * <p>请求的唯一标识，可用于定位本次调用。</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>072a44b4-39bf-52c5-8427-55e9e2636c18</p>
+     */
+    @NameInMap("RequestId")
+    public String requestId;
+
+    public static DeleteSessionResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        DeleteSessionResponseBody self = new DeleteSessionResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public DeleteSessionResponseBody setData(DeleteSessionResponseBodyData data) {
+        this.data = data;
+        return this;
+    }
+    public DeleteSessionResponseBodyData getData() {
+        return this.data;
+    }
+
+    public DeleteSessionResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public static class DeleteSessionResponseBodyData extends TeaModel {
+        /**
+         * <p>会话 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b2a5b118-684c-513f-80c0-5265081790a8</p>
+         */
+        @NameInMap("SessionId")
+        public String sessionId;
+
+        public static DeleteSessionResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
+            DeleteSessionResponseBodyData self = new DeleteSessionResponseBodyData();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteSessionResponseBodyData setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+    }
+
+}
