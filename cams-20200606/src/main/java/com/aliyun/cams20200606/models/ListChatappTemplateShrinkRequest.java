@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListChatappTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>The audit status. Valid values:</p>
+     * <p>The review status. Valid values:</p>
      * <ul>
      * <li><p><strong>pass</strong>: Approved.</p>
      * </li>
@@ -13,7 +13,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
      * </li>
      * <li><p><strong>auditing</strong>: Under review.</p>
      * </li>
-     * <li><p><strong>unaudit</strong>: Review suspended.</p>
+     * <li><p><strong>unaudit</strong>: Review paused.</p>
      * </li>
      * </ul>
      * 
@@ -24,7 +24,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String auditStatus;
 
     /**
-     * <p>The template category.</p>
+     * <p>The category of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>AUTHENTICATION</p>
@@ -33,7 +33,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The template code.</p>
+     * <p>The code of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>838888822*****</p>
@@ -42,7 +42,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String code;
 
     /**
-     * <p>The SpaceId of the ISV sub-customer or the instance ID of the direct customer.</p>
+     * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
      * 
      * <strong>example:</strong>
      * <p>28251486512358****</p>
@@ -51,9 +51,9 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The WabaId of the ISV customer.</p>
+     * <p>The WABA ID of the ISV customer.</p>
      * <blockquote>
-     * <p>This parameter is deprecated. Use CustSpaceId instead.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. Use CustSpaceId instead.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String custWabaId;
 
     /**
-     * <p>The ISV verification code, used to verify whether a sub-account is authorized by the ISV.</p>
+     * <p>The verification code of the ISV, which is used to verify whether the RAM user is authorized by the ISV.</p>
      * 
      * <strong>example:</strong>
      * <p>skdi3kksloslikdkkdk</p>
@@ -73,7 +73,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String isvCode;
 
     /**
-     * <p>The template language. For language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+     * <p>The language of the template. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -82,7 +82,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The template name.</p>
+     * <p>The name of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>hello_whatsapp</p>
@@ -94,10 +94,7 @@ public class ListChatappTemplateShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The pagination settings.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;page&quot;: &quot;{\&quot;index\&quot;: 1,\&quot;size\&quot;: 20}</p>
+     * <p>The pagination parameters.</p>
      */
     @NameInMap("Page")
     public String pageShrink;

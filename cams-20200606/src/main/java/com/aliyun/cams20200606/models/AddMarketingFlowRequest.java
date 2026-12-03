@@ -8,7 +8,7 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The description of the campaign.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("ActivityDesc")
     public String activityDesc;
@@ -18,7 +18,7 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("ActivityName")
     public String activityName;
@@ -27,13 +27,13 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The business code.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("BizCode")
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -45,30 +45,30 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The cron expression.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("CronExpression")
     public String cronExpression;
 
     /**
-     * <p>The end time in the YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("EndDate")
     public String endDate;
 
     /**
-     * <p>The trigger method of the baseline scan. Valid values:</p>
+     * <p>The trigger method for baseline scans. Valid values:</p>
      * <ul>
-     * <li><strong>Schedule</strong>: Triggered by a periodic configuration task.</li>
+     * <li><strong>Schedule</strong>: Triggered by a scheduled task.</li>
      * <li><strong>Manual</strong>: Manually triggered.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("ExecutionType")
     public String executionType;
@@ -80,7 +80,7 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The parameter flag.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("ParamFlag")
     public String paramFlag;
@@ -98,7 +98,7 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The code of the associated flow.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("RelatedFlowCode")
     public String relatedFlowCode;
@@ -107,7 +107,7 @@ public class AddMarketingFlowRequest extends TeaModel {
      * <p>The name of the associated flow.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("RelatedFlowName")
     public String relatedFlowName;
@@ -128,10 +128,10 @@ public class AddMarketingFlowRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start time in the YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("StartDate")
     public String startDate;

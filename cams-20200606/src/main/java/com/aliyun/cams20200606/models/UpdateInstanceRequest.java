@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateInstanceRequest extends TeaModel {
     /**
-     * <p>The contact email address.</p>
+     * <p>The email address of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:123@alibaba.com">123@alibaba.com</a></p>
@@ -14,9 +14,9 @@ public class UpdateInstanceRequest extends TeaModel {
     public String contactMail;
 
     /**
-     * <p>The country code.</p>
+     * <p>The country code ID.</p>
      * <blockquote>
-     * <p>For a list of country codes, see <a href="https://help.aliyun.com/document_detail/608210.html">Country Codes</a>.</p>
+     * <p>For detailed country codes, refer to <a href="https://help.aliyun.com/document_detail/608210.html">Country codes</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String countryId;
 
     /**
-     * <p>The Facebook Business Manager ID.</p>
+     * <p>fb bmId</p>
      * 
      * <strong>example:</strong>
      * <p>393998****</p>
@@ -44,7 +44,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String instanceDescription;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID, which uniquely identifies the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>Specifies whether to enable automatic audit confirmation.</p>
+     * <p>Specifies whether to automatically confirm.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -73,7 +73,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String isConfirmAudit;
 
     /**
-     * <p>The URL of the Independent Software Vendor (ISV) agreement file.</p>
+     * <p>The ISV/client agreement file name.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://aa.com/a.pdf">https://aa.com/a.pdf</a></p>
@@ -82,7 +82,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String isvTerms;
 
     /**
-     * <p>The company address.</p>
+     * <p>The enterprise address.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

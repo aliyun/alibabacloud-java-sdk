@@ -8,13 +8,13 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>The business code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("BizCode")
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The extended business information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -27,7 +27,7 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("ContactDetails")
     public String contactDetails;
@@ -37,7 +37,7 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("ContactId")
     public String contactId;
@@ -47,7 +47,7 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("ContactName")
     public String contactName;
@@ -57,7 +57,7 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Country")
     public String country;
@@ -66,7 +66,7 @@ public class UpdateContactByIdRequest extends TeaModel {
      * <p>The email address.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Email")
     public String email;

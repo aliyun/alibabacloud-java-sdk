@@ -14,7 +14,7 @@ public class FlowUnbindPhoneResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code.</p>
+     * <p>The request status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -32,7 +32,7 @@ public class FlowUnbindPhoneResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the result is successful. Valid values:</p>
      * <ul>
      * <li><p>true: Yes.</p>
      * </li>

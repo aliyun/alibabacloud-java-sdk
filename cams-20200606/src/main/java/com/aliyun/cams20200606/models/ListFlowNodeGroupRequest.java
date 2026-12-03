@@ -18,7 +18,7 @@ public class ListFlowNodeGroupRequest extends TeaModel {
     public Long pageNo;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

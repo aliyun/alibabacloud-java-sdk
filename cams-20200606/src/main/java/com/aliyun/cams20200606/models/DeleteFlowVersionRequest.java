@@ -23,7 +23,7 @@ public class DeleteFlowVersionRequest extends TeaModel {
     public java.util.Map<String, ?> bizExtend;
 
     /**
-     * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a>.</p>
+     * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -32,7 +32,7 @@ public class DeleteFlowVersionRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. Click a flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> to go to the canvas page and view the flow version.</p>
+     * <p>The flow version. You can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page of the flow editor and view the flow version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

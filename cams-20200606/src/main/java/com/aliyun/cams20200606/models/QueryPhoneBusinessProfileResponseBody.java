@@ -16,7 +16,7 @@ public class QueryPhoneBusinessProfileResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>A value of OK indicates that the request is successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -156,7 +156,7 @@ public class QueryPhoneBusinessProfileResponseBody extends TeaModel {
         public String email;
 
         /**
-         * <p>The URL of the profile picture.</p>
+         * <p>The profile picture.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.img">https://example.img</a></p>

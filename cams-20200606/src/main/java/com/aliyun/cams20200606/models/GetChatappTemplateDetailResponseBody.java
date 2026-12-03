@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetChatappTemplateDetailResponseBody extends TeaModel {
     /**
-     * <p>The access denied details.</p>
+     * <p>The details of the access denied error.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,7 +16,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>A return value of OK indicates that the request is successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -32,7 +32,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
      * <p>The response data.</p>
      * 
      * <strong>example:</strong>
-     * <p>{ 		&quot;category&quot;: &quot;ACCOUNT_UPDATE&quot;, 		&quot;name&quot;: &quot;account_notice&quot;, 		&quot;language&quot;: &quot;en_US&quot;, 		&quot;templateCode&quot;: &quot;744c4b5c79c9432497a075bdfca3****&quot;, 		&quot;auditStatus&quot;: &quot;APPROVED&quot;, 		&quot;components&quot;: &quot;[{\&quot;type\&quot;:\&quot;BODY\&quot;,\&quot;text\&quot;:\&quot;body_text$(textVariable)\&quot;},{\&quot;type\&quot;:\&quot;HEADER\&quot;,\&quot;formate\&quot;:\&quot;IMAGE\&quot;,\&quot;url\&quot;:\&quot;$(linkVariable)\&quot;},{\&quot;type\&quot;:\&quot;FOOTER\&quot;,\&quot;text\&quot;:\&quot;footer-text\&quot;},{\&quot;type\&quot;:\&quot;BUTTONS\&quot;,\&quot;buttons\&quot;:[{\&quot;type\&quot;:\&quot;PHONE_NUMBER\&quot;,\&quot;text\&quot;:\&quot;phone-button-text\&quot;,\&quot;phone_number\&quot;:\&quot;+861388888****\&quot;},{\&quot;type\&quot;:\&quot;URL\&quot;,\&quot;text\&quot;:\&quot;url-button-text\&quot;,\&quot;url\&quot;:\&quot;<a href="https://www.website.com/%5C%5C%22%7D%5D%7D%5D">https://www.website.com/\\&quot;}]}]</a>&quot;, 		&quot;example&quot;: &quot;{\&quot;textVariable\&quot;: \&quot;text\&quot;, \&quot;linkVariable\&quot;: \&quot;link\&quot;}&quot; 	}</p>
+     * <p>{ 		&quot;category&quot;: &quot;ACCOUNT_UPDATE&quot;, 		&quot;name&quot;: &quot;account_notice&quot;, 		&quot;language&quot;: &quot;en_US&quot;, 		&quot;templateCode&quot;: &quot;744c4b5c79c9432497a075bdfca3****&quot;, 		&quot;auditStatus&quot;: &quot;APPROVED&quot;, 		&quot;components&quot;: &quot;[{&quot;type&quot;:&quot;BODY&quot;,&quot;text&quot;:&quot;body_text$(textVariable)&quot;},{&quot;type&quot;:&quot;HEADER&quot;,&quot;formate&quot;:&quot;IMAGE&quot;,&quot;url&quot;:&quot;$(linkVariable)&quot;},{&quot;type&quot;:&quot;FOOTER&quot;,&quot;text&quot;:&quot;footer-text&quot;},{&quot;type&quot;:&quot;BUTTONS&quot;,&quot;buttons&quot;:[{&quot;type&quot;:&quot;PHONE_NUMBER&quot;,&quot;text&quot;:&quot;phone-button-text&quot;,&quot;phone_number&quot;:&quot;+861388888****&quot;},{&quot;type&quot;:&quot;URL&quot;,&quot;text&quot;:&quot;url-button-text&quot;,&quot;url&quot;:&quot;<a href="https://www.website.com/%5C%22%7D%5D%7D%5D">https://www.website.com/\&quot;}]}]</a>&quot;, 		&quot;example&quot;: &quot;{&quot;textVariable&quot;: &quot;text&quot;, &quot;linkVariable&quot;: &quot;link&quot;}&quot; 	}</p>
      */
     @NameInMap("Data")
     public GetChatappTemplateDetailResponseBodyData data;
@@ -137,7 +137,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String intentCode;
 
         /**
-         * <p>The language code of the next template.</p>
+         * <p>The language of the next template.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -254,7 +254,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
 
     public static class GetChatappTemplateDetailResponseBodyDataComponentsButtons extends TeaModel {
         /**
-         * <p>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.</p>
+         * <p>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>Autofill</p>
@@ -302,7 +302,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String flowId;
 
         /**
-         * <p>Indicates whether the button is a marketing opt-out button. If a customer clicks this button and sending control is configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where the category is Marketing and the button type is QUICK_REPLY.</p>
+         * <p>Indicates whether the button is a marketing opt-out button. This parameter is valid only for WhatsApp templates whose category is MARKETING and button type is QUICK_REPLY. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -320,7 +320,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String navigateScreen;
 
         /**
-         * <p>The package name of the application invoked by WhatsApp. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.</p>
+         * <p>The package name of the application invoked by WhatsApp. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun</p>
@@ -338,7 +338,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String phoneNumber;
 
         /**
-         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.</p>
+         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>2993839</p>
@@ -347,7 +347,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String signatureHash;
 
         /**
-         * <p>The applications supported by the ONE_TAP or ZERO_TAP verification code button.</p>
+         * <p>The applications supported by the ONE_TAP or ZERO_TAP verification code.</p>
          */
         @NameInMap("SupportedApps")
         public java.util.List<GetChatappTemplateDetailResponseBodyDataComponentsButtonsSupportedApps> supportedApps;
@@ -381,20 +381,20 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>COPY_CODE</strong>: Copy verification code or coupon code button.</p>
          * </li>
-         * <li><p><strong>ONE_TAP</strong>: Autofill button for authentication templates.</p>
+         * <li><p><strong>ONE_TAP</strong>: Autofill button for AUTHENTICATION templates.</p>
          * </li>
-         * <li><p><strong>ZERO_TAP</strong>: Autofill button for authentication templates.</p>
+         * <li><p><strong>ZERO_TAP</strong>: Autofill button for AUTHENTICATION templates.</p>
          * </li>
-         * <li><p><strong>MPM</strong>: Multi-product message button.</p>
+         * <li><p><strong>MPM</strong>: Multi-product message.</p>
          * </li>
-         * <li><p><strong>CATALOG</strong>: Catalog button.</p>
+         * <li><p><strong>CATALOG</strong>: Catalog.</p>
          * </li>
-         * <li><p><strong>FLOW</strong>: WhatsApp flow button.</p>
+         * <li><p><strong>FLOW</strong>: Open WhatsApp flow.</p>
          * </li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>For WhatsApp templates where the category is AUTHENTICATION, only one button is allowed, and the type must be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target application is not installed on the device, representing the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.</li>
+         * <li>For WhatsApp templates whose category is AUTHENTICATION, only one button is allowed, and the type must be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target application is not installed on the terminal, indicating the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.</li>
          * <li>For Viber templates, only one button is allowed, and the type must be URL.</li>
          * </ul>
          * </blockquote>
@@ -406,7 +406,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The URL to be accessed when the URL button is clicked.</p>
+         * <p>The URL to be accessed when the link button is clicked.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com">https://example.com</a></p>
@@ -604,10 +604,8 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         /**
          * <p>The URL type. Valid values:</p>
          * <ul>
-         * <li><p>static: Static URL.</p>
-         * </li>
-         * <li><p>dynamic: Dynamic URL.</p>
-         * </li>
+         * <li>static: Static.</li>
+         * <li>dynamic: Dynamic.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -755,7 +753,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
 
     public static class GetChatappTemplateDetailResponseBodyDataComponentsCards extends TeaModel {
         /**
-         * <p>The list of card components.</p>
+         * <p>The list of card controls.</p>
          */
         @NameInMap("CardComponents")
         public java.util.List<GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponents> cardComponents;
@@ -777,7 +775,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
 
     public static class GetChatappTemplateDetailResponseBodyDataComponents extends TeaModel {
         /**
-         * <p>Indicates whether to display a security recommendation above the body to warn users not to share the verification code with others. This parameter is valid only for WhatsApp templates where the category is Authentication and the component type is Body.</p>
+         * <p>Indicates whether to display a security recommendation above the body to remind users not to share the verification code with others. This parameter is valid only for WhatsApp templates whose category is AUTHENTICATION and component type is BODY.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -793,7 +791,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
          * <li>For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.</li>
          * <li>Only one PHONE_NUMBER button is allowed.</li>
          * <li>A maximum of two URL buttons are allowed.</li>
-         * <li>QUICK_REPLY buttons must not be interspersed with PHONE_NUMBER or URL buttons.</li>
+         * <li>QUICK_REPLY buttons cannot be mixed with PHONE_NUMBER or URL buttons in an unordered manner.</li>
          * </ul>
          * </blockquote>
          */
@@ -816,7 +814,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public java.util.List<GetChatappTemplateDetailResponseBodyDataComponentsCards> cards;
 
         /**
-         * <p>The expiration time of the verification code in minutes for WhatsApp authentication templates. This is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.</p>
+         * <p>The validity period of the verification code in minutes for WhatsApp authentication templates. This is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -825,7 +823,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public Integer codeExpirationMinutes;
 
         /**
-         * <p>The duration of the video in seconds for Viber video messages. Valid values: 0 to 600.</p>
+         * <p>The video duration in seconds for Viber video messages. Valid values: 0 to 600.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -897,7 +895,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String longitude;
 
         /**
-         * <p>The expiration variable of the offer code for limited-time offer (LTO) templates.</p>
+         * <p>The offer expiration variable for limited-time offer (LTO) templates.</p>
          * 
          * <strong>example:</strong>
          * <p>$(offerExpirationTimeMs)</p>
@@ -963,7 +961,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String url;
 
         /**
-         * <p>Indicates whether the offer code has an expiration time in LTO templates.</p>
+         * <p>Specifies whether the offer code has an expiration time in LTO templates.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1160,22 +1158,22 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String auditStatus;
 
         /**
-         * <p>The WhatsApp template category. Valid values:</p>
+         * <p>The WhatsApp template categorization. Valid values:</p>
          * <ul>
          * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
          * </li>
          * <li><p><strong>MARKETING</strong>: Marketing template.</p>
          * </li>
-         * <li><p><strong>AUTHENTICATION</strong>: Authentication.</p>
+         * <li><p><strong>AUTHENTICATION</strong>: Identity verification.</p>
          * </li>
          * </ul>
-         * <p>The Viber template category. Valid values:</p>
+         * <p>Viber template categorization:</p>
          * <ul>
          * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
          * </li>
          * <li><p><strong>MARKETING</strong>: Marketing template.</p>
          * </li>
-         * <li><p><strong>AUTHENTICATION</strong>: Authentication.</p>
+         * <li><p><strong>AUTHENTICATION</strong>: Identity verification.</p>
          * </li>
          * </ul>
          * 
@@ -1186,7 +1184,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>Indicates whether the template sending is paused when a utility template is changed to a marketing template.</p>
+         * <p>Indicates whether the sending of the template is paused when a utility template is changed to a marketing template.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1202,12 +1200,15 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
 
         /**
          * <p>The variable example.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;textVariable&quot;:&quot;text&quot;}</p>
          */
         @NameInMap("Example")
         public java.util.Map<String, String> example;
 
         /**
-         * <p>The template language. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+         * <p>The language of the template. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>en_US</p>
@@ -1216,7 +1217,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String language;
 
         /**
-         * <p>The time-to-live (TTL) of the message in seconds when sending messages by using WhatsApp authentication templates.</p>
+         * <p>The time-to-live (TTL) in seconds for messages sent by using WhatsApp authentication templates.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -1225,7 +1226,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public Integer messageSendTtlSeconds;
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>hello_whatsapp</p>
@@ -1243,7 +1244,7 @@ public class GetChatappTemplateDetailResponseBody extends TeaModel {
         public String productSetId;
 
         /**
-         * <p>The quality of the template. Valid values:</p>
+         * <p>The template quality. Valid values:</p>
          * <ul>
          * <li>RED: Low quality.</li>
          * <li>YELLOW: Medium quality.</li>

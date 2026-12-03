@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReadChatFlowResponseBody extends TeaModel {
     /**
-     * <p>The detailed reason why access was denied.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -41,13 +41,16 @@ public class ReadChatFlowResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The response content.</p>
+     * <p>The response data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Response")
     public java.util.Map<String, ?> response;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
      * <li><p>true: Successful.</p>
      * </li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChatappBindWabaResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,7 +14,7 @@ public class ChatappBindWabaResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * <ul>
      * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
@@ -53,7 +53,7 @@ public class ChatappBindWabaResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful.</p>
      * <ul>
      * <li><strong>true</strong>: The call was successful.</li>
      * <li><strong>false</strong>: The call failed.</li>

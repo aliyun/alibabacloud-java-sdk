@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteChatGroupParticipantsResponseBody extends TeaModel {
     /**
-     * <p>Details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,11 +14,11 @@ public class DeleteChatGroupParticipantsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code. Valid values:</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
      * <li><p>OK: The request is successful.</p>
      * </li>
-     * <li><p>For other error codes, see the <a href="https://help.aliyun.com/document_detail/196974.html">error code list</a>.</p>
+     * <li><p>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -29,7 +29,7 @@ public class DeleteChatGroupParticipantsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -47,7 +47,7 @@ public class DeleteChatGroupParticipantsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of rows affected.</p>
+     * <p>The number of affected rows.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -56,12 +56,10 @@ public class DeleteChatGroupParticipantsResponseBody extends TeaModel {
     public Long result;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The call was successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The call failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class WhatsappCallResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,7 +16,7 @@ public class WhatsappCallResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -38,7 +38,7 @@ public class WhatsappCallResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The response result.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Model")
     public WhatsappCallResponseBodyModel model;
@@ -53,9 +53,9 @@ public class WhatsappCallResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
      * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 

@@ -23,7 +23,7 @@ public class OnlineFlowVersionShrinkRequest extends TeaModel {
     public String bizExtendShrink;
 
     /**
-     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page.</p>
+     * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>f4912c16943b4dfba44bd6fedacf****</p>
@@ -32,7 +32,7 @@ public class OnlineFlowVersionShrinkRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. You can click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas page and view the flow version.</p>
+     * <p>The flow version. You can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page and view the flow version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,10 +44,10 @@ public class OnlineFlowVersionShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The flow remark. You can view the flow remark on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page.</p>
+     * <p>The flow remark. You can view the flow remark in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>Trigger verification template delivery through API.</p>
+     * <p>Trigger verification template delivery through API</p>
      */
     @NameInMap("Remark")
     public String remark;

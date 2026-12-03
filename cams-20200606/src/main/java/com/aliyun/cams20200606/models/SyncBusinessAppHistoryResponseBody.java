@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SyncBusinessAppHistoryResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,9 +14,9 @@ public class SyncBusinessAppHistoryResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The request status code. Valid values:</p>
+     * <p>The status code of the request.</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -38,7 +38,7 @@ public class SyncBusinessAppHistoryResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

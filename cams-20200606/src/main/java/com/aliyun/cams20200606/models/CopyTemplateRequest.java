@@ -8,7 +8,7 @@ public class CopyTemplateRequest extends TeaModel {
      * <p>The space ID of the ISV sub-customer.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("CustSpaceId")
     public String custSpaceId;
@@ -17,7 +17,7 @@ public class CopyTemplateRequest extends TeaModel {
      * <p>The language.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("Language")
     public String language;
@@ -46,7 +46,7 @@ public class CopyTemplateRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("SceneTemplateName")
     public String sceneTemplateName;

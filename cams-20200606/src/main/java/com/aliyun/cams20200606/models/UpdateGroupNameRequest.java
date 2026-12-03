@@ -9,7 +9,7 @@ public class UpdateGroupNameRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("GroupId")
     public String groupId;
@@ -19,7 +19,7 @@ public class UpdateGroupNameRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("GroupName")
     public String groupName;

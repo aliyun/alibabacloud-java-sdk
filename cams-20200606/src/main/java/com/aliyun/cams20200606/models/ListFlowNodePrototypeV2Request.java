@@ -15,15 +15,15 @@ public class ListFlowNodePrototypeV2Request extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The component group code. Valid values:</p>
+     * <p>The code of the component group. Valid values:</p>
      * <ul>
-     * <li><p>Messaging: messaging components.</p>
+     * <li><p>Messaging: messaging components</p>
      * </li>
-     * <li><p>Core: core components.</p>
+     * <li><p>Core: core components</p>
      * </li>
-     * <li><p>Intelligence: intelligent components.</p>
+     * <li><p>Intelligence: intelligent components</p>
      * </li>
-     * <li><p>Contact: contact management components.</p>
+     * <li><p>Contact: contact management components</p>
      * </li>
      * </ul>
      * 
@@ -34,7 +34,7 @@ public class ListFlowNodePrototypeV2Request extends TeaModel {
     public String groupCode;
 
     /**
-     * <p>The search keyword. This parameter is used for fuzzy match based on the flow component name.</p>
+     * <p>The search keyword. This parameter is used to perform a fuzzy match based on the flow component name.</p>
      * 
      * <strong>example:</strong>
      * <p>WhatsApp</p>

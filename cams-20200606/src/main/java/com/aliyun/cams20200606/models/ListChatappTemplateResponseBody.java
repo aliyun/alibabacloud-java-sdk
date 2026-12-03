@@ -14,11 +14,11 @@ public class ListChatappTemplateResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The request status code.</p>
+     * <p>The status code of the request.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error code list</a>.</p>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -55,7 +55,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call succeeded.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
      * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
@@ -137,7 +137,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
 
     public static class ListChatappTemplateResponseBodyListTemplate extends TeaModel {
         /**
-         * <p>The audit status. Valid values:</p>
+         * <p>The review status. Valid values:</p>
          * <ul>
          * <li><p><strong>pass</strong>: Approved.</p>
          * </li>
@@ -145,7 +145,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>auditing</strong>: Under review.</p>
          * </li>
-         * <li><p><strong>unaudit</strong>: Review suspended.</p>
+         * <li><p><strong>unaudit</strong>: Review paused.</p>
          * </li>
          * </ul>
          * 
@@ -156,22 +156,22 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String auditStatus;
 
         /**
-         * <p>The WhatsApp template category. Valid values:</p>
+         * <p>The categorization of the WhatsApp template. Valid values:</p>
          * <ul>
-         * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
+         * <li><p><strong>UTILITY</strong>: Transactional.</p>
          * </li>
-         * <li><p><strong>MARKETING</strong>: Marketing template.</p>
+         * <li><p><strong>MARKETING</strong>: Marketing.</p>
          * </li>
-         * <li><p><strong>AUTHENTICATION</strong>: Identity verification.</p>
+         * <li><p><strong>AUTHENTICATION</strong>: authenticate.</p>
          * </li>
          * </ul>
-         * <p>Viber template category:</p>
+         * <p>The categorization of Viber templates. Valid values:</p>
          * <ul>
-         * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
+         * <li><p><strong>UTILITY</strong>: Transactional.</p>
          * </li>
-         * <li><p><strong>MARKETING</strong>: Marketing template.</p>
+         * <li><p><strong>MARKETING</strong>: Marketing.</p>
          * </li>
-         * <li><p><strong>AUTHENTICATION</strong>: Identity verification.</p>
+         * <li><p><strong>AUTHENTICATION</strong>: authenticate.</p>
          * </li>
          * </ul>
          * 
@@ -182,7 +182,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The template language. For language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+         * <p>The language of the template. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -191,7 +191,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String language;
 
         /**
-         * <p>The last modification time, expressed as a UNIX timestamp in milliseconds.</p>
+         * <p>The last modification time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1711006633000</p>
@@ -200,7 +200,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public Long lastUpdateTime;
 
         /**
-         * <p>The reason the template audit was rejected.</p>
+         * <p>The reason why the template was rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -209,7 +209,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>The template code.</p>
+         * <p>The code of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>744c4b5c79c9432497a075bdfca3****</p>
@@ -218,7 +218,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String templateCode;
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>hello_whatsapp</p>
@@ -227,7 +227,7 @@ public class ListChatappTemplateResponseBody extends TeaModel {
         public String templateName;
 
         /**
-         * <p>The templatetype. Valid values: WHATSAPP or VIBER.</p>
+         * <p>The templatetype. Valid values: WHATSAPP and VIBER.</p>
          * 
          * <strong>example:</strong>
          * <p>WHATSAPP</p>

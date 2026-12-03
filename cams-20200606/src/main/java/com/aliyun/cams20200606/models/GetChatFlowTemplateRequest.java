@@ -15,7 +15,7 @@ public class GetChatFlowTemplateRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The template ID. You can obtain the template ID by calling the <a href="https://help.aliyun.com/document_detail/2937208.html">ListChatFlowTemplate</a> operation.</p>
+     * <p>The template ID. You can obtain the template ID by calling the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatFlowTemplate">ListChatFlowTemplate</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

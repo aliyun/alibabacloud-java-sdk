@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateChatFlowLogSettingResponseBody extends TeaModel {
     /**
-     * <p>The access denied detail.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -24,6 +24,9 @@ public class CreateChatFlowLogSettingResponseBody extends TeaModel {
 
     /**
      * <p>The returned data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
@@ -47,11 +50,11 @@ public class CreateChatFlowLogSettingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: successful.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: failed.</p>
      * </li>
      * </ul>
      * 

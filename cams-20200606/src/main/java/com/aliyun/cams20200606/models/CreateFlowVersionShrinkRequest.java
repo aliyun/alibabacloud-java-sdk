@@ -23,7 +23,7 @@ public class CreateFlowVersionShrinkRequest extends TeaModel {
     public String bizExtendShrink;
 
     /**
-     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page.</p>
+     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -32,7 +32,7 @@ public class CreateFlowVersionShrinkRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version to copy. Click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to enter the canvas orchestration page and view historical flow versions.</p>
+     * <p>The flow version to copy. You can click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page and view the historical versions of the flow.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,10 +44,10 @@ public class CreateFlowVersionShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The version remarks.</p>
+     * <p>The version remark.</p>
      * 
      * <strong>example:</strong>
-     * <p>Fix WhatsApp message sending error.</p>
+     * <p>Fixed WhatsApp message sending errors</p>
      */
     @NameInMap("Remark")
     public String remark;

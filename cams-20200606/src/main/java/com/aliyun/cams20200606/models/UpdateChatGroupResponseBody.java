@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateChatGroupResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,9 +14,9 @@ public class UpdateChatGroupResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The response code. Valid values:</p>
+     * <p>The status code of the request. Valid values:</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>

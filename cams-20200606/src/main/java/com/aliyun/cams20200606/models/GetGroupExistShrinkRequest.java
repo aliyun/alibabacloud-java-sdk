@@ -14,7 +14,7 @@ public class GetGroupExistShrinkRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: &quot;{}&quot;.</p>
+     * <p>The business extension information. Default value: {}.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>

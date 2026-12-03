@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryChatappBindWabaResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,7 +16,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>A return value of OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -29,7 +29,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public QueryChatappBindWabaResponseBodyData data;
@@ -53,10 +53,10 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call succeeded.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,11 +120,11 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
 
     public static class QueryChatappBindWabaResponseBodyData extends TeaModel {
         /**
-         * <p>The review status of the WABA. Valid values:</p>
+         * <p>The WABA review status. Valid values:</p>
          * <ul>
          * <li>PENDING: Pending review.</li>
-         * <li>APPROVED: Review approved.</li>
-         * <li>REJECTED: Review rejected.</li>
+         * <li>APPROVED: Approved.</li>
+         * <li>REJECTED: Rejected.</li>
          * <li>DISABLED: Disabled.</li>
          * </ul>
          * 
@@ -136,6 +136,9 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
 
         /**
          * <p>The WABA-related information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;exception_countries&quot;:[{&quot;country_code&quot;:&quot;ID&quot;,&quot;start_time&quot;:1721952000}]}</p>
          */
         @NameInMap("AuthInternationalRateEligibility")
         public java.util.Map<String, ?> authInternationalRateEligibility;
@@ -159,6 +162,15 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         public String businessName;
 
         /**
+         * <p>Indicates whether templates can be synchronized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("CanSyncTemplate")
+        public Boolean canSyncTemplate;
+
+        /**
          * <p>The currency.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +189,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the phone number is in use in the WhatsApp Business app.</p>
+         * <p>Indicates whether the phone number is being used in the WhatsApp Business app.</p>
          * 
          * <strong>example:</strong>
          * <p>N</p>
@@ -213,7 +225,7 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The international rate eligibility.</p>
+         * <p>The international rate capability eligibility.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;start_time&quot;:1721952000</p>
@@ -256,6 +268,14 @@ public class QueryChatappBindWabaResponseBody extends TeaModel {
         }
         public String getBusinessName() {
             return this.businessName;
+        }
+
+        public QueryChatappBindWabaResponseBodyData setCanSyncTemplate(Boolean canSyncTemplate) {
+            this.canSyncTemplate = canSyncTemplate;
+            return this;
+        }
+        public Boolean getCanSyncTemplate() {
+            return this.canSyncTemplate;
         }
 
         public QueryChatappBindWabaResponseBodyData setCurrency(String currency) {

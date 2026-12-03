@@ -14,7 +14,7 @@ public class ListCustomAudienceShrinkRequest extends TeaModel {
     public String adAccountId;
 
     /**
-     * <p>The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
+     * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListCustomAudienceShrinkRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The custom audience ID.</p>
+     * <p>The ID of the custom audience.</p>
      * 
      * <strong>example:</strong>
      * <p>239**</p>
@@ -33,7 +33,7 @@ public class ListCustomAudienceShrinkRequest extends TeaModel {
     public String customAudienceId;
 
     /**
-     * <p>The custom audience name.</p>
+     * <p>The name of the custom audience.</p>
      * 
      * <strong>example:</strong>
      * <p>name</p>
@@ -52,7 +52,7 @@ public class ListCustomAudienceShrinkRequest extends TeaModel {
     public String pageShrink;
 
     /**
-     * <p>The page ID of Messenger.</p>
+     * <p>The Page ID of Messenger.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

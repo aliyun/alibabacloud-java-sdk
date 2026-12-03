@@ -15,8 +15,7 @@ public class CreateCustomAudienceRequest extends TeaModel {
     public String adAccountId;
 
     /**
-     * <p>The Space ID of the ISV sub-customer, or the instance ID of the direct customer. View the Space ID on the</p>
-     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
+     * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +56,7 @@ public class CreateCustomAudienceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The Page ID for Messenger.</p>
+     * <p>The Page ID of Messenger.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,7 +72,7 @@ public class CreateCustomAudienceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The upload method.</p>
+     * <p>The user upload type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

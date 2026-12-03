@@ -15,7 +15,7 @@ public class ListChatFlowTemplateRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The search keyword. Used for fuzzy match of template names.</p>
+     * <p>The search keyword. This parameter is used to fuzzy match template names.</p>
      * 
      * <strong>example:</strong>
      * <p>LLM</p>
@@ -36,7 +36,7 @@ public class ListChatFlowTemplateRequest extends TeaModel {
     public Long pageNo;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

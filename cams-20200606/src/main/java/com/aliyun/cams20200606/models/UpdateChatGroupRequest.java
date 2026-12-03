@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateChatGroupRequest extends TeaModel {
     /**
-     * <p>The business phone number. You can view the business phone number by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+     * <p>The business phone number. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to query the business phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,10 +17,10 @@ public class UpdateChatGroupRequest extends TeaModel {
     /**
      * <p>The channel type. Valid values:</p>
      * <ul>
-     * <li><strong>WHATSAPP</strong>.</li>
+     * <li><strong>WHATSAPP</strong></li>
      * </ul>
      * <blockquote>
-     * <p>Only the WhatsApp channel type is supported.</p>
+     * <p>Currently, only the WhatsApp channel is supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class UpdateChatGroupRequest extends TeaModel {
     public String channelType;
 
     /**
-     * <p>The space ID of the ISV sub-customer, which is also the instance ID. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+     * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class UpdateChatGroupRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The group ID. You can view the group ID by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+     * <p>The group ID. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to query the group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,11 +64,11 @@ public class UpdateChatGroupRequest extends TeaModel {
     /**
      * <p>The group profile picture.</p>
      * <blockquote>
-     * <p>Image restrictions:</p>
+     * <p>Image limits:</p>
      * <ul>
-     * <li>Supported MIME type: image/jpeg</li>
-     * <li>Maximum image size: 5 MB</li>
-     * <li>The image must be square with a minimum dimension of 192 × 192 pixels.</li>
+     * <li>Supported MIME type: image/jpeg.</li>
+     * <li>Maximum image size: 5 MB.</li>
+     * <li>The image must be square, with a minimum width and height of 192 × 192 pixels.</li>
      * </ul>
      * </blockquote>
      */

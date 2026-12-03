@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddAddressRecoverSuspendResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -17,7 +17,7 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
      * <p>The status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -26,16 +26,16 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
 
     /**
-     * <p>The returned message. If the request succeeds, a success message is returned. If the request fails, the failure reason is returned.</p>
+     * <p>The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -44,13 +44,13 @@ public class AddAddressRecoverSuspendResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Example value example value example value</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.</p>
+     * <p>Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

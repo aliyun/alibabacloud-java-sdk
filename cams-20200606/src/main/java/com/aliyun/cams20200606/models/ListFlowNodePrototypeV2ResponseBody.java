@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
     /**
-     * <p>The access denied details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -38,7 +38,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>90E63D28-E31D-1EB2-8939-A94866411B2O</p>
@@ -47,11 +47,11 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: successful</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: failed</p>
      * </li>
      * </ul>
      * 
@@ -116,7 +116,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
 
     public static class ListFlowNodePrototypeV2ResponseBodyDataModel extends TeaModel {
         /**
-         * <p>The component prototype code.</p>
+         * <p>The code of the component prototype.</p>
          * 
          * <strong>example:</strong>
          * <p>SendWhatsAppMessageNode</p>
@@ -125,7 +125,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The component group code.</p>
+         * <p>The code of the component group.</p>
          * 
          * <strong>example:</strong>
          * <p>Core</p>
@@ -134,7 +134,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
         public String groupCode;
 
         /**
-         * <p>The public extension information. This is used by the frontend to display extended information of flow components. The value is a JSON string. The first parameter in the string represents the flow component title. The following section describes the other fields:</p>
+         * <p>The public extension information. This information is used to display the extension information of the flow component on the frontend. It is a string in JSON format. The first parameter in the string represents the title of the flow component. The other fields are described as follows:</p>
          * <ul>
          * <li><p>en: the English information of the flow component.</p>
          * </li>
@@ -148,7 +148,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
          * </li>
          * <li><p>style: the style of the flow component.</p>
          * </li>
-         * <li><p>svg: the icon URL of the flow component.</p>
+         * <li><p>svg: the URL of the flow component icon.</p>
          * </li>
          * <li><p>icon: a deprecated field.</p>
          * </li>
@@ -157,13 +157,13 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;i18n\&quot;: {\&quot;en\&quot;: {\&quot;name\&quot;: \&quot;Send a WhatsApp Message\&quot;, \&quot;remark\&quot;: \&quot;Send a message with the ability for the user to reply utilizing WhatsApp specific features.\&quot;}, \&quot;zh\&quot;: {\&quot;name\&quot;: \&quot;Send WhatsApp messages\&quot;, \&quot;remark\&quot;: \&quot;Send a message that allows users to reply using specific features of WhatsApp\&quot;}}, \&quot;order\&quot;: \&quot;9000\&quot;, \&quot;style\&quot;: {\&quot;svg\&quot;: \&quot;<a href="https://img.alicdn.com/***********************************%5C%5C">https://img.alicdn.com/***********************************\\</a>&quot;, \&quot;icon\&quot;: \&quot;<a href="https://img.alicdn.com/***********************************%5C%5C">https://img.alicdn.com/***********************************\\</a>&quot;, \&quot;bgcolor\&quot;: \&quot;blue\&quot;}}</p>
+         * <p>{&quot;i18n&quot;: {&quot;en&quot;: {&quot;name&quot;: &quot;Send a WhatsApp Message&quot;, &quot;remark&quot;: &quot;Send a message with the ability for the user to reply utilizing WhatsApp specific features.&quot;}, &quot;zh&quot;: {&quot;name&quot;: &quot;Send WhatsApp messages&quot;, &quot;remark&quot;: &quot;Send a message that allows users to reply using specific features of WhatsApp&quot;}}, &quot;order&quot;: &quot;9000&quot;, &quot;style&quot;: {&quot;svg&quot;: &quot;<a href="https://img.alicdn.com/***********************************%5C">https://img.alicdn.com/***********************************\</a>&quot;, &quot;icon&quot;: &quot;<a href="https://img.alicdn.com/***********************************%5C">https://img.alicdn.com/***********************************\</a>&quot;, &quot;bgcolor&quot;: &quot;blue&quot;}}</p>
          */
         @NameInMap("PublicExtend")
         public String publicExtend;
 
         /**
-         * <p>The component prototype status. Default value: NORMAL.</p>
+         * <p>The status of the component prototype. Default value: NORMAL (normal).</p>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -212,7 +212,7 @@ public class ListFlowNodePrototypeV2ResponseBody extends TeaModel {
 
     public static class ListFlowNodePrototypeV2ResponseBodyData extends TeaModel {
         /**
-         * <p>The list of request result data.</p>
+         * <p>The list of result data.</p>
          */
         @NameInMap("Model")
         public java.util.List<ListFlowNodePrototypeV2ResponseBodyDataModel> model;

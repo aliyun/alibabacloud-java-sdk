@@ -16,9 +16,9 @@ public class ListCustomAudienceResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>A return value of OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error code list</a>.</p>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +35,7 @@ public class ListCustomAudienceResponseBody extends TeaModel {
     public java.util.List<ListCustomAudienceResponseBodyData> data;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -53,10 +53,10 @@ public class ListCustomAudienceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ListCustomAudienceResponseBody extends TeaModel {
         public String adAccountId;
 
         /**
-         * <p>The creation time, expressed as a UNIX timestamp in seconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1720356898</p>
@@ -155,7 +155,7 @@ public class ListCustomAudienceResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The custom audience ID.</p>
+         * <p>The ID of the custom audience.</p>
          * 
          * <strong>example:</strong>
          * <p>339**</p>
@@ -164,7 +164,7 @@ public class ListCustomAudienceResponseBody extends TeaModel {
         public String customAudienceId;
 
         /**
-         * <p>The custom audience name.</p>
+         * <p>The name of the custom audience.</p>
          * 
          * <strong>example:</strong>
          * <p>custom audience name</p>
@@ -182,7 +182,7 @@ public class ListCustomAudienceResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The page ID of Messenger.</p>
+         * <p>The Page ID of Messenger.</p>
          * 
          * <strong>example:</strong>
          * <p>239**</p>

@@ -14,7 +14,7 @@ public class MoveContactToGroupRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class MoveContactToGroupRequest extends TeaModel {
     public java.util.Map<String, ?> bizExtend;
 
     /**
-     * <p>The list of contacts whose group associations are to be modified.</p>
+     * <p>The list of contacts whose groups are to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class MoveContactToGroupRequest extends TeaModel {
     public String contacts;
 
     /**
-     * <p>The list of existing group IDs to associate with.</p>
+     * <p>The list of existing group IDs to associate with the contacts.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;id&quot;:1}]</p>
@@ -42,7 +42,7 @@ public class MoveContactToGroupRequest extends TeaModel {
     public String linkExistGroups;
 
     /**
-     * <p>The list of new group names to associate with.</p>
+     * <p>The list of new group names to associate with the contacts.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;groupName&quot;:&quot;aaa&quot;}]</p>

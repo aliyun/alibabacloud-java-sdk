@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BindMessengerPageResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>

@@ -5,21 +5,25 @@ import com.aliyun.tea.*;
 
 public class UpdateGroupNameResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>None.</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
      * <p>The request status code. Valid values:</p>
-     * <p>OK: The request was successful.</p>
-     * <p>For other error codes, see the error code list.</p>
+     * <ul>
+     * <li><p>OK: The request is successful.</p>
+     * </li>
+     * <li><p>Other error codes: For more information, see Error codes.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -28,7 +32,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
      * <p>The returned data object.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Data")
     public String data;
@@ -37,7 +41,7 @@ public class UpdateGroupNameResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -46,13 +50,13 @@ public class UpdateGroupNameResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
      * <li><p>true: Successful.</p>
      * </li>

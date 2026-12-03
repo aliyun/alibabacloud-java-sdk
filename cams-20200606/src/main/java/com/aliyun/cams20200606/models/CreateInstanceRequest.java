@@ -7,7 +7,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The channel type.</p>
      * <blockquote>
-     * <p>Notice: The Singapore site supports all channels, and the Germany site currently supports only WhatsApp.</notice></p>
+     * <p>Notice: The Singapore site supports all channels. The Germany site currently supports only WhatsApp.</notice></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -73,7 +73,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String isConfirmAudit;
 
     /**
-     * <p>The name of the ISV/client agreement file.</p>
+     * <p>The name of the ISV/Client agreement file.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://a.com/1.pdf">https://a.com/1.pdf</a></p>

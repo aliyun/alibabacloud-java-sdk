@@ -18,7 +18,7 @@ public class SyncBusinessAppHistoryRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The phone number of the business.</p>
+     * <p>The phone number of the merchant.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

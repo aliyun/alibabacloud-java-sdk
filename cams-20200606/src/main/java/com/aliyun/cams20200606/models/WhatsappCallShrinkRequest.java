@@ -34,7 +34,7 @@ public class WhatsappCallShrinkRequest extends TeaModel {
     public String callId;
 
     /**
-     * <p>The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
+     * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,6 +45,15 @@ public class WhatsappCallShrinkRequest extends TeaModel {
 
     @NameInMap("OwnerId")
     public Long ownerId;
+
+    /**
+     * <p>The recipient type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>individual</p>
+     */
+    @NameInMap("RecipientType")
+    public String recipientType;
 
     @NameInMap("ResourceOwnerAccount")
     public String resourceOwnerAccount;
@@ -110,6 +119,14 @@ public class WhatsappCallShrinkRequest extends TeaModel {
     }
     public Long getOwnerId() {
         return this.ownerId;
+    }
+
+    public WhatsappCallShrinkRequest setRecipientType(String recipientType) {
+        this.recipientType = recipientType;
+        return this;
+    }
+    public String getRecipientType() {
+        return this.recipientType;
     }
 
     public WhatsappCallShrinkRequest setResourceOwnerAccount(String resourceOwnerAccount) {

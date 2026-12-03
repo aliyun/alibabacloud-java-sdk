@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteContactsByIdsRequest extends TeaModel {
     /**
-     * <p>The list of contact codes, separated by commas (,).</p>
+     * <p>The list of contact codes, separated by commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Example value example value example value</p>
      */
     @NameInMap("Contacts")
     public String contacts;

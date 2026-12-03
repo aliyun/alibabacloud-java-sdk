@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListChatGroupRequest extends TeaModel {
     /**
-     * <p>The business phone number.</p>
+     * <p>The business number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class ListChatGroupRequest extends TeaModel {
     /**
      * <p>The channel type. Valid values: <strong>WHATSAPP</strong>.</p>
      * <blockquote>
-     * <p>Only the WhatsApp channel type is supported.</p>
+     * <p>Currently, only messages of the WhatsApp channel type are supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListChatGroupRequest extends TeaModel {
     public String channelType;
 
     /**
-     * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+     * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,17 +48,17 @@ public class ListChatGroupRequest extends TeaModel {
     /**
      * <p>The group status. Valid values:</p>
      * <ul>
-     * <li><p>ACTIVE: In use.</p>
+     * <li><p>ACTIVE: The group is in use.</p>
      * </li>
-     * <li><p>INACTIVE: Not activated.</p>
+     * <li><p>INACTIVE: The group is inactive.</p>
      * </li>
-     * <li><p>SUSPENDED: Suspended.</p>
+     * <li><p>SUSPENDED: The group is suspended.</p>
      * </li>
-     * <li><p>CREATING: Being created.</p>
+     * <li><p>CREATING: The group is being created.</p>
      * </li>
-     * <li><p>DELETING: Being deleted.</p>
+     * <li><p>DELETING: The group is being deleted.</p>
      * </li>
-     * <li><p>UPDATING: Being updated.</p>
+     * <li><p>UPDATING: The group is being updated.</p>
      * </li>
      * </ul>
      * 

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CopyTemplateResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
@@ -17,7 +17,7 @@ public class CopyTemplateResponseBody extends TeaModel {
      * <p>The status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,7 +32,7 @@ public class CopyTemplateResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -41,7 +41,7 @@ public class CopyTemplateResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -117,7 +117,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The template code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         @NameInMap("SceneTemplateCode")
         public String sceneTemplateCode;
@@ -126,7 +126,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值示例值</p>
+         * <p>Example value</p>
          */
         @NameInMap("SceneTemplateName")
         public String sceneTemplateName;
@@ -135,7 +135,7 @@ public class CopyTemplateResponseBody extends TeaModel {
          * <p>The WhatsApp category.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Example value</p>
          */
         @NameInMap("WhatsappCatagory")
         public String whatsappCatagory;

@@ -545,6 +545,12 @@ public class SendChatappMessageRequest extends TeaModel {
 
     /**
      * <p>The collection of template parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *   &quot;param1&quot;: &quot;value1&quot;,
+     *   &quot;param2&quot;: &quot;value2&quot;
+     * }</p>
      */
     @NameInMap("TemplateParams")
     public java.util.Map<String, String> templateParams;
@@ -904,6 +910,11 @@ public class SendChatappMessageRequest extends TeaModel {
     public static class SendChatappMessageRequestFlowAction extends TeaModel {
         /**
          * <p>The collection of Flow default parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;name&quot;: &quot;name&quot;
+         * }</p>
          */
         @NameInMap("FlowActionData")
         public java.util.Map<String, ?> flowActionData;

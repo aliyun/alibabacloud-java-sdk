@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMarketingFLowShrinkRequest extends TeaModel {
     /**
-     * <p>The code of the campaign to modify.</p>
+     * <p>The code of the campaign to be updated.</p>
      * 
      * <strong>example:</strong>
      * <p>115311507XXXX49888</p>
@@ -23,7 +23,7 @@ public class UpdateMarketingFLowShrinkRequest extends TeaModel {
     public String activityDesc;
 
     /**
-     * <p>The ID of the campaign to modify.</p>
+     * <p>The ID of the campaign to be updated.</p>
      * 
      * <strong>example:</strong>
      * <p>674574575658675XX</p>
@@ -56,7 +56,7 @@ public class UpdateMarketingFLowShrinkRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The execution method. Set this parameter to 1 (cron).</p>
+     * <p>The execution method. Set the value to 1, which indicates cron.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class UpdateMarketingFLowShrinkRequest extends TeaModel {
     public String paramFlag;
 
     /**
-     * <p>The custom parameters to pass.</p>
+     * <p>The custom parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;testEmail&quot;:&quot;wy****<a href="mailto:999@alibaba-inc.com">999@alibaba-inc.com</a>&quot;}</p>

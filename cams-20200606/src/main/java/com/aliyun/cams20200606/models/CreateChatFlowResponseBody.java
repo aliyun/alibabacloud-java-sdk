@@ -24,6 +24,9 @@ public class CreateChatFlowResponseBody extends TeaModel {
 
     /**
      * <p>The returned data object.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
@@ -38,7 +41,7 @@ public class CreateChatFlowResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>90E63D28-E31D-1EB2-8939-A94866411B2O</p>
@@ -48,6 +51,9 @@ public class CreateChatFlowResponseBody extends TeaModel {
 
     /**
      * <p>The response data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Response")
     public java.util.Map<String, ?> response;

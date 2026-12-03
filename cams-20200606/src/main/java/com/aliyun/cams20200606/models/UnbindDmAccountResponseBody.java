@@ -16,7 +16,7 @@ public class UnbindDmAccountResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request succeeded.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -56,9 +56,9 @@ public class UnbindDmAccountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>true</strong>: The call succeeded.</li>
      * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 

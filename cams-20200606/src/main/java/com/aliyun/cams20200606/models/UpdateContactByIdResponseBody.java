@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateContactByIdResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
-     * <p>None.</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
@@ -16,14 +16,14 @@ public class UpdateContactByIdResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request succeeded.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,7 +32,7 @@ public class UpdateContactByIdResponseBody extends TeaModel {
      * <p>The returned data object.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Data")
     public String data;
@@ -41,7 +41,7 @@ public class UpdateContactByIdResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -50,13 +50,13 @@ public class UpdateContactByIdResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value.</p>
+     * <p>Example value</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation succeeded. Valid values:</p>
      * <ul>
      * <li><p>true: Successful.</p>
      * </li>

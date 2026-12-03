@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyChatappTemplatePropertiesResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,10 +16,8 @@ public class ModifyChatappTemplatePropertiesResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes">Error codes</a>.</p>
-     * </li>
+     * <li>A return value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,9 +54,9 @@ public class ModifyChatappTemplatePropertiesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
      * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 

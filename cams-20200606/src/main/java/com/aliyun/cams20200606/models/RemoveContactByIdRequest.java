@@ -15,7 +15,7 @@ public class RemoveContactByIdRequest extends TeaModel {
     public String contactId;
 
     /**
-     * <p>The contact group ID.</p>
+     * <p>The group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

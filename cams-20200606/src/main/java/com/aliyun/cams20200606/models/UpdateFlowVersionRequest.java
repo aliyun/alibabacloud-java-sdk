@@ -23,7 +23,7 @@ public class UpdateFlowVersionRequest extends TeaModel {
     public java.util.Map<String, ?> bizExtend;
 
     /**
-     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page.</p>
+     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -32,7 +32,7 @@ public class UpdateFlowVersionRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. You can click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to go to the flow editor canvas page and view the flow version.</p>
+     * <p>The flow version. You can click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas page and view the flow version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class UpdateFlowVersionRequest extends TeaModel {
     public String flowVersion;
 
     /**
-     * <p>The DSL data of the flow version. This is a JSON-formatted data string. You can orchestrate flow components on the flow editor canvas in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas orchestration page to export a JSON-formatted data file for viewing.</p>
+     * <p>The DSL data of the flow version. The data is in JSON format. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas to export the data as a JSON data file for viewing.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -63,10 +63,10 @@ public class UpdateFlowVersionRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The version remarks.</p>
+     * <p>The version remark.</p>
      * 
      * <strong>example:</strong>
-     * <p>Fix WhatsApp message sending error</p>
+     * <p>Fix the error in sending WhatsApp messages</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -81,7 +81,7 @@ public class UpdateFlowVersionRequest extends TeaModel {
      * <p>The save type.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Sample value sample value sample value</p>
      */
     @NameInMap("Type")
     public String type;

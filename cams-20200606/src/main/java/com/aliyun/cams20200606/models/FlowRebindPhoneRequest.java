@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FlowRebindPhoneRequest extends TeaModel {
     /**
-     * <p>The message channel code, which is the channel ID. You can view the channel ID in the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> console.</p>
+     * <p>The message channel code, which is the channel ID. You can view the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
      * 
      * <strong>example:</strong>
      * <p>cams-8c8*********</p>
@@ -33,7 +33,7 @@ public class FlowRebindPhoneRequest extends TeaModel {
     public String channelType;
 
     /**
-     * <p>The flow code. You can view this in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> console.</p>
+     * <p>The flow code. You can view it in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class FlowRebindPhoneRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. In the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a> console, click the flow name to open the flow editor canvas and view the flow version.</p>
+     * <p>The flow version. You can view the flow version by clicking the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -52,7 +52,7 @@ public class FlowRebindPhoneRequest extends TeaModel {
     public String flowVersion;
 
     /**
-     * <p>The multi-WABA binding configurations.</p>
+     * <p>The multi-WABA binding.</p>
      */
     @NameInMap("MultiWabaPhoneNumbers")
     public java.util.List<FlowRebindPhoneRequestMultiWabaPhoneNumbers> multiWabaPhoneNumbers;
@@ -61,7 +61,7 @@ public class FlowRebindPhoneRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The list of phone numbers, PageIds, or AccountIds&lt;props=&quot;intl&quot;&gt;, or ServiceIds under the channel instance.</p>
+     * <p>The list of phone numbers, PageIds, AccountIds&lt;props=&quot;intl&quot;&gt;, or ServiceIds under the channel instance.</p>
      */
     @NameInMap("PhoneNumbers")
     public java.util.List<String> phoneNumbers;
@@ -73,11 +73,11 @@ public class FlowRebindPhoneRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The WABA account ID, PageId, or AccountId&lt;props=&quot;intl&quot;&gt;, or ServiceId.</p>
+     * <p>The WABA account ID, PageId, AccountId&lt;props=&quot;intl&quot;&gt;, or ServiceId.</p>
      * <ul>
-     * <li><p>If ChannelType is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID in Channel Management &gt; Manage &gt; WABA Management.</p>
+     * <li><p>When the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID on the Channel Management &gt; Management &gt; WABA Management page.</p>
      * </li>
-     * <li><p>If ChannelType is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM&lt;props=&quot;intl&quot;&gt;, or the ServiceId for VIBER.</p>
+     * <li><p>When the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM&lt;props=&quot;intl&quot;&gt;, or the ServiceId for VIBER.</p>
      * </li>
      * </ul>
      * 
@@ -177,13 +177,13 @@ public class FlowRebindPhoneRequest extends TeaModel {
          * <p>The channel code.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value Sample value</p>
          */
         @NameInMap("ChannelCode")
         public String channelCode;
 
         /**
-         * <p>The list of phone numbers.</p>
+         * <p>The phone number list.</p>
          */
         @NameInMap("PhoneNumbers")
         public java.util.List<String> phoneNumbers;
@@ -192,7 +192,7 @@ public class FlowRebindPhoneRequest extends TeaModel {
          * <p>wabaId</p>
          * 
          * <strong>example:</strong>
-         * <p>示例值示例值</p>
+         * <p>Sample value Sample value</p>
          */
         @NameInMap("WabaId")
         public String wabaId;

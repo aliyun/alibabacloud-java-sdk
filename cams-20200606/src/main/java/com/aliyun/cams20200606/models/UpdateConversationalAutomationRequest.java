@@ -33,7 +33,7 @@ public class UpdateConversationalAutomationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The business phone number.</p>
+     * <p>The merchant phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class UpdateConversationalAutomationRequest extends TeaModel {
     public String phoneNumber;
 
     /**
-     * <p>The list of conversation starters.</p>
+     * <p>The list of prompts.</p>
      */
     @NameInMap("Prompts")
     public java.util.List<String> prompts;
@@ -125,7 +125,7 @@ public class UpdateConversationalAutomationRequest extends TeaModel {
 
     public static class UpdateConversationalAutomationRequestCommands extends TeaModel {
         /**
-         * <p>The command description.</p>
+         * <p>The description of the command.</p>
          * 
          * <strong>example:</strong>
          * <p>Command 1</p>
@@ -134,7 +134,7 @@ public class UpdateConversationalAutomationRequest extends TeaModel {
         public String commandDescription;
 
         /**
-         * <p>The command name.</p>
+         * <p>The name of the command.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

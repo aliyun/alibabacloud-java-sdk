@@ -16,14 +16,14 @@ public class RemoveContactByIdResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A return value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>SampleValueSampleValueSampleValue.</p>
+     * <p>Sample value Sample value Sample value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,16 +32,16 @@ public class RemoveContactByIdResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleValueSampleValue.</p>
+     * <p>Sample value Sample value</p>
      */
     @NameInMap("Data")
     public String data;
 
     /**
-     * <p>The returned message. A success message is returned if the request succeeds. A failure reason is returned if the request fails.</p>
+     * <p>The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleValueSampleValueSampleValue.</p>
+     * <p>Sample value Sample value Sample value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -50,13 +50,13 @@ public class RemoveContactByIdResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleValueSampleValueSampleValue.</p>
+     * <p>Sample value Sample value Sample value</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
      * <li><p>true: Successful.</p>
      * </li>

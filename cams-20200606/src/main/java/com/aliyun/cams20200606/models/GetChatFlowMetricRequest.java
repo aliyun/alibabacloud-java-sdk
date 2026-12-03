@@ -14,7 +14,7 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -32,7 +32,7 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. On the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page, click the flow name to enter the flow editor canvas page and view the flow version.</p>
+     * <p>The flow version. To view the flow version, click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas page of the flow editor.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public String flowVersion;
 
     /**
-     * <p>The start time. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1751299200</p>
@@ -50,11 +50,11 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public Long from;
 
     /**
-     * <p>The metric name. Valid values:</p>
+     * <p>The name of the monitoring metric. Valid values:</p>
      * <ul>
-     * <li><p>nodeUsageStatistics: node usage statistics.</p>
+     * <li><p>nodeUsageStatistics: node usage statistics</p>
      * </li>
-     * <li><p>nodeErrorDetails: node error details.</p>
+     * <li><p>nodeErrorDetails: node error details</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -66,13 +66,13 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The extended parameter for the metric query. When MetricName is set to nodeErrorDetails, pass in a JSON string. Valid JSON fields:</p>
+     * <p>The extended parameters for querying the monitoring metric. When MetricName is set to nodeErrorDetails, you must pass a JSON string. Valid JSON fields:</p>
      * <ul>
-     * <li><p>pageNo: the current page number.</p>
+     * <li><p>pageNo: the current page number</p>
      * </li>
-     * <li><p>pageSize: the number of entries per page.</p>
+     * <li><p>pageSize: the number of entries per page</p>
      * </li>
-     * <li><p>nodeId: the node ID. On the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page, click the flow name to enter the canvas orchestration page and copy the node ID.</p>
+     * <li><p>nodeId: the node ID. To copy the node ID, click the flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> page to go to the canvas orchestration page.</p>
      * </li>
      * </ul>
      * 
@@ -96,7 +96,7 @@ public class GetChatFlowMetricRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The end time. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1751385599</p>

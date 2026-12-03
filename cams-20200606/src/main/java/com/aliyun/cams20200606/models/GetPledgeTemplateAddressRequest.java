@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPledgeTemplateAddressRequest extends TeaModel {
     /**
-     * <p>The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> interface.</p>
+     * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
      * 
      * <strong>example:</strong>
      * <p>cams-x***</p>

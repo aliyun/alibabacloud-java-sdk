@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>The template category for Viber templates. This parameter is invalid for WhatsApp templates.</p>
+     * <p>The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.</p>
      * 
      * <strong>example:</strong>
      * <p>MARKETING</p>
@@ -14,7 +14,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>Specifies whether to pause sending the template when its category is changed from Utility to Marketing.</p>
+     * <p>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -25,7 +25,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     /**
      * <p>The list of message template components.</p>
      * <blockquote>
-     * <p>When Category is AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. When Type is BODY or FOOTER, if Text is empty, the content is automatically generated.</p>
+     * <p>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -33,7 +33,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String componentsShrink;
 
     /**
-     * <p>The Space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
+     * <p>The SpaceId of the ISV sub-customer or the instanceId of the direct customer.</p>
      * 
      * <strong>example:</strong>
      * <p>cams-did***</p>
@@ -42,7 +42,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The WABA ID of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</p>
+     * <p>The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</p>
      * 
      * <strong>example:</strong>
      * <p>939***</p>
@@ -52,12 +52,15 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
 
     /**
      * <p>The variables in a key-value structure.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Example")
     public String exampleShrink;
 
     /**
-     * <p>The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.</p>
+     * <p>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</p>
      * 
      * <strong>example:</strong>
      * <p>9393***</p>
@@ -77,7 +80,12 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The validity period for sending WhatsApp authentication template messages.</p>
+     * <p>The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:</p>
+     * <ul>
+     * <li>AUTHENTICATION: 30 to 900.</li>
+     * <li>UTILITY: 30 to 43200.</li>
+     * <li>MARKETING: 43200 to 2592000.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>120</p>
@@ -95,7 +103,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String productSetId;
 
     /**
-     * <p>The message template code.</p>
+     * <p>The code of the message template.</p>
      * 
      * <strong>example:</strong>
      * <p>93938**</p>
@@ -104,7 +112,7 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The template name.</p>
+     * <p>The name of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>test_name</p>
@@ -113,7 +121,12 @@ public class ModifyChatappTemplateShrinkRequest extends TeaModel {
     public String templateName;
 
     /**
-     * <p>The templatetype to modify. Valid values: WHATSAPP and VIBER. Default value: WHATSAPP.</p>
+     * <p>The templatetype to be modified. Valid values:</p>
+     * <ul>
+     * <li>WHATSAPP</li>
+     * <li>VIBER
+     * Default value: WHATSAPP.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>WHATSAPP</p>

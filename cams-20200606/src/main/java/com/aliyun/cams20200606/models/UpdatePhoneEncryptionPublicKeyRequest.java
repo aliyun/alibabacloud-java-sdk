@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePhoneEncryptionPublicKeyRequest extends TeaModel {
     /**
-     * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the
+     * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the
      * &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>
      * page.</p>
@@ -21,7 +21,11 @@ public class UpdatePhoneEncryptionPublicKeyRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0\n8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXw\/swzTMEopLORQV28uqN\/2\/x9hjU\****\/Zwa\/Vk5Svp4\niVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi\nkwIDAQAB\n-----END PUBLIC KEY-----&quot;</p>
+     * <p>-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+PMrYw4zUDEk+VeTrp0
+     * 8LZaoVpiVFErX7iuoDjUs4F9vkxMQuIABjcXwswzTMEopLORQV28uqN2x9hjU****ZwaVk5Svp4
+     * iVY4e22FsJCCWUEMvayO8Q+3UGq0eXXQ+8SlUWEMq1VaJ4pwCLsMnmgybA+VmJxi
+     * kwIDAQAB
+     * -----END PUBLIC KEY-----</p>
      */
     @NameInMap("EncryptionPublicKey")
     public String encryptionPublicKey;
@@ -30,9 +34,9 @@ public class UpdatePhoneEncryptionPublicKeyRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The phone number. You can view the phone number on the
+     * <p>The phone number. You can view the phone number on the <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Phone Number Management</strong> page in the
      * &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>&gt; <strong>Manage</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</p>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a> console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

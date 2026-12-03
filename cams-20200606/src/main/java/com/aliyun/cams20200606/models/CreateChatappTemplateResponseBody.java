@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateChatappTemplateResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The details of the access denied error.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,7 +16,7 @@ public class CreateChatappTemplateResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK: The request is successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes">Error codes</a>.</p>
      * </li>
@@ -30,9 +30,6 @@ public class CreateChatappTemplateResponseBody extends TeaModel {
 
     /**
      * <p>The returned data.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;templateCode&quot;: &quot;****4b5c79c9432497a075bdfca36bf5&quot;，&quot;templateName&quot;: &quot;hello_whatsapp&quot;}</p>
      */
     @NameInMap("Data")
     public CreateChatappTemplateResponseBodyData data;
@@ -56,6 +53,12 @@ public class CreateChatappTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

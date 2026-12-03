@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFlowVersionResponseBody extends TeaModel {
     /**
-     * <p>The access denied details.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -41,7 +41,10 @@ public class CreateFlowVersionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The response content.</p>
+     * <p>The returned data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Response")
     public java.util.Map<String, ?> response;

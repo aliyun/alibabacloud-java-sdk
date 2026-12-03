@@ -5,20 +5,20 @@ import com.aliyun.tea.*;
 
 public class GetWhatsappHealthStatusResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
     /**
-     * <p>The response code.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li><p>The value OK indicates that the request was successful.</p>
+     * <li><p>A return value of OK indicates that the request is successful.</p>
      * </li>
-     * <li><p>For more information about other response codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
+     * <li><p>For other error codes, see <a href="https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -29,7 +29,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetWhatsappHealthStatusResponseBodyData data;
@@ -38,7 +38,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>None</p>
      */
     @NameInMap("Message")
     public String message;
@@ -53,12 +53,10 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful.</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -131,7 +129,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The description of the error.</p>
+         * <p>The error description.</p>
          * 
          * <strong>example:</strong>
          * <p>There is an error with the payment method.</p>
@@ -140,7 +138,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String errorDescription;
 
         /**
-         * <p>The possible solution to the error.</p>
+         * <p>The possible solutions.</p>
          * 
          * <strong>example:</strong>
          * <p>There was an error with your payment method. Please add a new payment method to the account.</p>
@@ -181,7 +179,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
 
     public static class GetWhatsappHealthStatusResponseBodyDataEntities extends TeaModel {
         /**
-         * <p>The Business Manager ID.</p>
+         * <p>The business platform ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3992****</p>
@@ -190,7 +188,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String businessId;
 
         /**
-         * <p>Indicates whether the messages can be sent.</p>
+         * <p>Specifies whether messages can be sent.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -208,7 +206,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String entityType;
 
         /**
-         * <p>The reasons why the messages failed to be sent.</p>
+         * <p>The list of errors.</p>
          */
         @NameInMap("Errors")
         public java.util.List<GetWhatsappHealthStatusResponseBodyDataEntitiesErrors> errors;
@@ -223,7 +221,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String language;
 
         /**
-         * <p>The phone number to which the messages are sent.</p>
+         * <p>The sender phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>86138****</p>
@@ -232,7 +230,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String phoneNumber;
 
         /**
-         * <p>The template code. This parameter is returned when the NodeType parameter is set to <strong>template</strong>.</p>
+         * <p>The template code. This field is required when NodeType is set to <strong>template</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>939928****</p>
@@ -241,7 +239,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String templateCode;
 
         /**
-         * <p>The WABA ID. You can view the WABA ID in the Chat App Message Service console after you create the WABA.</p>
+         * <p>The WABA account ID. You can view the WABA ID in the <a href="https://cams.console.aliyun.com/">Chat App Message Service console</a> after WABA registration is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>39939***</p>
@@ -322,7 +320,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
 
     public static class GetWhatsappHealthStatusResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether the messages can be sent.</p>
+         * <p>Specifies whether messages can be sent.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -331,7 +329,7 @@ public class GetWhatsappHealthStatusResponseBody extends TeaModel {
         public String canSendMessage;
 
         /**
-         * <p>The queried entities.</p>
+         * <p>The retrieved entity data.</p>
          */
         @NameInMap("Entities")
         public java.util.List<GetWhatsappHealthStatusResponseBodyDataEntities> entities;

@@ -5,58 +5,64 @@ import com.aliyun.tea.*;
 
 public class CreateChatappTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This property is valid only when TemplateType is set to WHATSAPP.</p>
-     * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong> WhatsApp no longer supports this property.</notice></p>
-     * </blockquote>
+     * <p>Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>false</p>
      */
     @NameInMap("AllowCategoryChange")
     public Boolean allowCategoryChange;
 
     /**
-     * <p>WhatsApp template categories:</p>
+     * <p>The template category.</p>
+     * <details>
+     * <summary>Valid values for WHATSAPP</summary>
+     *  
      * <ul>
-     * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
-     * </li>
-     * <li><p><strong>MARKETING</strong>: Marketing templates.</p>
-     * </li>
-     * <li><p><strong>AUTHENTICATION</strong>: Authenticate identity.</p>
-     * </li>
+     * <li>AUTHENTICATION</li>
      * </ul>
-     * <p>Viber template categories:</p>
+     * <blockquote>
+     * <p>The body must contain a verificationCode variable.</p>
+     * </blockquote>
      * <ul>
-     * <li><p><strong>UTILITY</strong>: Transaction-related.</p>
-     * </li>
-     * <li><p><strong>MARKETING</strong>: Marketing templates.</p>
-     * </li>
-     * <li><p><strong>AUTHENTICATION</strong>: Authenticate identity.</p>
-     * </li>
+     * <li>UTILITY</li>
+     * <li>MARKETING</li>
      * </ul>
+     * </details>
+     * <details>
+     * <summary>Valid values for VIBER</summary>
+     *  
+     * <ul>
+     * <li>AUTHENTICATION</li>
+     * </ul>
+     * <blockquote>
+     * <p>The body must contain a pin variable.</p>
+     * </blockquote>
+     * <ul>
+     * <li>UTILITY</li>
+     * <li>MARKETING</li>
+     * </ul>
+     * </details>
+     * 
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>UTILITY</p>
+     * <p>MARKETING</p>
      */
     @NameInMap("Category")
     public String category;
 
     /**
-     * <p>Specifies whether to pause sending the template when a utility template is changed to a marketing template. This property is valid only for WhatsApp templates.</p>
+     * <p>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</p>
      * 
      * <strong>example:</strong>
-     * <p>false</p>
+     * <p>true</p>
      */
     @NameInMap("CategoryChangePaused")
     public Boolean categoryChangePaused;
 
     /**
-     * <p>The list of message template components.</p>
-     * <blockquote>
-     * <p>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. Additionally, when Type is set to BODY or FOOTER, the Text content must be empty.</p>
-     * </blockquote>
+     * <p>The template content.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Components")
@@ -66,29 +72,26 @@ public class CreateChatappTemplateShrinkRequest extends TeaModel {
      * <p>The SpaceId of the ISV sub-customer or the instance ID of the direct customer.</p>
      * 
      * <strong>example:</strong>
-     * <p>293483938849493</p>
+     * <p>cams-jd***</p>
      */
     @NameInMap("CustSpaceId")
     public String custSpaceId;
 
     /**
-     * <p>The WabaId of the ISV customer.</p>
-     * <blockquote>
-     * <p><strong>[Deprecated]</strong> Use CustSpaceId instead.</p>
-     * </blockquote>
+     * <p>The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.</p>
      * 
      * <strong>example:</strong>
-     * <p>65921621816****</p>
+     * <p>9393***</p>
      */
     @NameInMap("CustWabaId")
     @Deprecated
     public String custWabaId;
 
     /**
-     * <p>The example for creating a template.</p>
+     * <p>The variables in key-value format.</p>
      * 
      * <strong>example:</strong>
-     * <p>hello_whatsapp</p>
+     * <p>{}</p>
      */
     @NameInMap("Example")
     public String exampleShrink;
@@ -97,14 +100,14 @@ public class CreateChatappTemplateShrinkRequest extends TeaModel {
      * <p>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</p>
      * 
      * <strong>example:</strong>
-     * <p>skdi3kksloslikdkkdk</p>
+     * <p>idk***</p>
      */
     @NameInMap("IsvCode")
     @Deprecated
     public String isvCode;
 
     /**
-     * <p>The template language. For detailed language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+     * <p>The language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -114,14 +117,18 @@ public class CreateChatappTemplateShrinkRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The validity period for sending template messages in WhatsApp.</p>
+     * <p>The validity period of the template message sent in WhatsApp.</p>
+     * <blockquote>
+     * <p>Valid values:</p>
      * <ul>
-     * <li>AUTHENTICATION: 30 to 900. </li>
-     * <li>UTILITY: 30 to 43200.</li>
+     * <li>AUTHENTICATION: 30 to 900</li>
+     * <li>UTILITY: 30 to 43200</li>
+     * <li>MARKETING: 43200 to 2592000</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>120</p>
+     * <p>62</p>
      */
     @NameInMap("MessageSendTtlSeconds")
     public Integer messageSendTtlSeconds;
@@ -131,7 +138,7 @@ public class CreateChatappTemplateShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>hello_whatsapp</p>
+     * <p>test</p>
      */
     @NameInMap("Name")
     public String name;
@@ -147,12 +154,6 @@ public class CreateChatappTemplateShrinkRequest extends TeaModel {
 
     /**
      * <p>The templatetype.</p>
-     * <ul>
-     * <li><p><strong>WHATSAPP</strong></p>
-     * </li>
-     * <li><p><strong>VIBER</strong></p>
-     * </li>
-     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

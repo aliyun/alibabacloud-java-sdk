@@ -9,17 +9,17 @@ public class UpdateWabaMmlStatusRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
 
     /**
-     * <p>The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+     * <p>The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("CustSpaceId")
     public String custSpaceId;
@@ -34,11 +34,11 @@ public class UpdateWabaMmlStatusRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>waba Id。</p>
+     * <p>The WABA ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("WabaId")
     public String wabaId;

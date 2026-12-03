@@ -8,7 +8,7 @@ public class AddContactsShrinkRequest extends TeaModel {
      * <p>The business code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("BizCode")
     public String bizCode;
@@ -53,7 +53,7 @@ public class AddContactsShrinkRequest extends TeaModel {
      * <p>The email address.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Email")
     public String email;
@@ -62,7 +62,7 @@ public class AddContactsShrinkRequest extends TeaModel {
      * <p>The file path.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("FilePath")
     public String filePath;
@@ -72,13 +72,13 @@ public class AddContactsShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Groups")
     public String groups;
 
     /**
-     * <p>Specifies whether the whitelist of back-to-origin IP addresses needs to be updated. If the whitelist of back-to-origin IP addresses in use differs from the latest whitelist of back-to-origin IP addresses, the whitelist needs to be updated and this parameter returns true. Valid values:</p>
+     * <p>Specifies whether the whitelist for back-to-origin IP addresses needs to be updated. If the whitelist for back-to-origin IP addresses in use differs from the latest whitelist for back-to-origin IP addresses, it needs to be updated and this parameter returns true. Valid values:</p>
      * <ul>
      * <li>true: The whitelist needs to be updated.</li>
      * <li>false: The whitelist does not need to be updated.</li>

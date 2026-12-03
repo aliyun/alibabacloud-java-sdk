@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddCustomAudienceUserShrinkRequest extends TeaModel {
     /**
-     * <p>The Meta ad account ID.</p>
+     * <p>The ID of the Meta ad account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddCustomAudienceUserShrinkRequest extends TeaModel {
     public String adAccountId;
 
     /**
-     * <p>The last batch flag.</p>
+     * <p>The flag that indicates whether this is the last batch.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -37,7 +37,7 @@ public class AddCustomAudienceUserShrinkRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The custom audience ID.</p>
+     * <p>The ID of the custom audience.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class AddCustomAudienceUserShrinkRequest extends TeaModel {
     public String customAudienceId;
 
     /**
-     * <p>The estimated phone number data.</p>
+     * <p>The estimated number of phone numbers.</p>
      * 
      * <strong>example:</strong>
      * <p>26</p>
@@ -59,7 +59,7 @@ public class AddCustomAudienceUserShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The Page ID of Messenger.</p>
+     * <p>The PageId of Messenger.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

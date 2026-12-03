@@ -14,7 +14,7 @@ public class AddAddressRecoverSuspendShrinkRequest extends TeaModel {
      * <p>The customer space ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值示例值示例值</p>
+     * <p>Example value example value example value</p>
      */
     @NameInMap("CustSpaceId")
     public String custSpaceId;
@@ -26,7 +26,7 @@ public class AddAddressRecoverSuspendShrinkRequest extends TeaModel {
      * <p>The request type.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Example value</p>
      */
     @NameInMap("RequestType")
     public String requestType;

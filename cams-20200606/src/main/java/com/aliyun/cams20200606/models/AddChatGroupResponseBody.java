@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddChatGroupResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -18,7 +18,7 @@ public class AddChatGroupResponseBody extends TeaModel {
      * <ul>
      * <li><p>OK: The request is successful.</p>
      * </li>
-     * <li><p>Other error codes. For more information, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -49,8 +49,8 @@ public class AddChatGroupResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call is successful.</li>
-     * <li><strong>false</strong>: The call fails.</li>
+     * <li><strong>true</strong>: The call succeeded.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

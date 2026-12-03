@@ -64,7 +64,7 @@ public class ModifyPhoneBusinessProfileShrinkRequest extends TeaModel {
     public String phoneNumber;
 
     /**
-     * <p>The profile picture URL.</p>
+     * <p>The URL of the profile picture.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://a.img">http://a.img</a></p>
@@ -79,7 +79,7 @@ public class ModifyPhoneBusinessProfileShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The industry vertical.</p>
+     * <p>The industry.</p>
      * 
      * <strong>example:</strong>
      * <p>OTHER</p>

@@ -15,7 +15,7 @@ public class DeleteMessageCampaignRequest extends TeaModel {
     public String adAccountId;
 
     /**
-     * <p>The campaign ID.</p>
+     * <p>The budget ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DeleteMessageCampaignRequest extends TeaModel {
     public String campaignId;
 
     /**
-     * <p>The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.</p>
+     * <p>The Space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class DeleteMessageCampaignRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The Page ID of Messenger.</p>
+     * <p>The Messenger Page ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

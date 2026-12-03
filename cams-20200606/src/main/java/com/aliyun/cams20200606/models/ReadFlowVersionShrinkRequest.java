@@ -14,7 +14,7 @@ public class ReadFlowVersionShrinkRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -32,7 +32,7 @@ public class ReadFlowVersionShrinkRequest extends TeaModel {
     public String draftVersion;
 
     /**
-     * <p>The flow code. You can view the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page.</p>
+     * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -41,7 +41,7 @@ public class ReadFlowVersionShrinkRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. You can click a flow name on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page to go to the canvas orchestration page and view the flow version, or call <a href="https://help.aliyun.com/document_detail/2937202.html">ListFlowVersion</a> to retrieve the flow version.</p>
+     * <p>The flow version. You can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration page and view the flow version, or call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListFlowVersion">ListFlowVersion</a> operation to obtain the flow version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,12 +59,12 @@ public class ReadFlowVersionShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The flow version status. Valid values:</p>
+     * <p>The status of the flow version. Valid values:</p>
      * <ul>
-     * <li>DRAFT: draft.</li>
-     * <li>DELETED: deleted.</li>
-     * <li>ONLINE: online.</li>
-     * <li>OFFLINE: offline.</li>
+     * <li>DRAFT: Draft.</li>
+     * <li>DELETED: Deleted.</li>
+     * <li>ONLINE: Online.</li>
+     * <li>OFFLINE: Offline.</li>
      * </ul>
      * 
      * <strong>example:</strong>

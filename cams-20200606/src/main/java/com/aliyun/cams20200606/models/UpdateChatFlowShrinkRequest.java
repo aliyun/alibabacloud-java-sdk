@@ -14,7 +14,7 @@ public class UpdateChatFlowShrinkRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class UpdateChatFlowShrinkRequest extends TeaModel {
     public String bizExtendShrink;
 
     /**
-     * <p>The flow code. View the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Builder</a>.</p>
+     * <p>The flow code. You can view the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -35,10 +35,10 @@ public class UpdateChatFlowShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The updated flow remark.</p>
+     * <p>The updated flow remarks.</p>
      * 
      * <strong>example:</strong>
-     * <p>FlowRemark.</p>
+     * <p>Flow remarks</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -53,7 +53,7 @@ public class UpdateChatFlowShrinkRequest extends TeaModel {
      * <p>The updated flow name.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestFlow.</p>
+     * <p>Test flow</p>
      */
     @NameInMap("Title")
     public String title;

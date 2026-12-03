@@ -82,7 +82,7 @@ public class SendChatappMassMessageShrinkRequest extends TeaModel {
     public String fallBackRule;
 
     /**
-     * <p>The sender\&quot;s phone number.</p>
+     * <p>The sender&quot;s phone number.</p>
      * <ul>
      * <li>If ChannelType is <strong>whatsapp</strong>, this is the phone number registered and bound to WhatsApp. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Manage</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</li>
      * <li>If ChannelType is <strong>messenger</strong>, this is the Page ID of the public page. You can view it on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Manage</strong> &gt; <strong>Public Pages</strong> page.</li>

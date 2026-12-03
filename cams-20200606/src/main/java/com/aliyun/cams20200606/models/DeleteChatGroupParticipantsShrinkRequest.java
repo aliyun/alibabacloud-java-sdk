@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteChatGroupParticipantsShrinkRequest extends TeaModel {
     /**
-     * <p>The business number. You can obtain the business number by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+     * <p>The business number. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to view the business number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,12 @@ public class DeleteChatGroupParticipantsShrinkRequest extends TeaModel {
     public String businessNumber;
 
     /**
-     * <p>The channel type. Valid value:</p>
+     * <p>The channel type. Valid values:</p>
      * <ul>
      * <li><strong>WHATSAPP</strong></li>
      * </ul>
      * <blockquote>
-     * <p>Currently, only the WhatsApp channel is supported.</p>
+     * <p>Currently, only WhatsApp channel messages are supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DeleteChatGroupParticipantsShrinkRequest extends TeaModel {
     public String channelType;
 
     /**
-     * <p>The space ID of the ISV sub-customer or the instance ID. This ID is also the channel ID. You can find the channel ID on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a> page.</p>
+     * <p>The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the <a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channels Management</a> page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class DeleteChatGroupParticipantsShrinkRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The group ID. You can obtain the group ID by calling the <a href="https://help.aliyun.com/document_detail/2932629.html">ListChatGroup</a> operation.</p>
+     * <p>The group ID. You can call the <a href="https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup">ListChatGroup</a> operation to obtain the group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class DeleteChatGroupParticipantsShrinkRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>A list of group members to remove.</p>
+     * <p>The list of group members.</p>
      */
     @NameInMap("List")
     public String listShrink;

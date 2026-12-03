@@ -14,7 +14,7 @@ public class ListFlowVersionShrinkRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty collection.</p>
+     * <p>The business extension information. Default value: an empty set.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class ListFlowVersionShrinkRequest extends TeaModel {
     public String bizExtendShrink;
 
     /**
-     * <p>The flow code. You can query the flow code on the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">flow editor</a> page.</p>
+     * <p>The flow code. You can query the flow code in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>9ccc41**************************</p>
@@ -44,7 +44,7 @@ public class ListFlowVersionShrinkRequest extends TeaModel {
     public Long pageNo;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -59,12 +59,12 @@ public class ListFlowVersionShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The flow version status. Valid values:</p>
+     * <p>The status of the flow version. Valid values:</p>
      * <ul>
-     * <li>DRAFT: draft.</li>
-     * <li>DELETED: deleted.</li>
-     * <li>ONLINE: online.</li>
-     * <li>OFFLINE: offline.</li>
+     * <li>DRAFT: Draft.</li>
+     * <li>DELETED: Deleted.</li>
+     * <li>ONLINE: Online.</li>
+     * <li>OFFLINE: Offline.</li>
      * </ul>
      * 
      * <strong>example:</strong>

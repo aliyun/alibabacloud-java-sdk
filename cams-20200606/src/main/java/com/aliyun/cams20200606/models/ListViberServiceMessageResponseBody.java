@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListViberServiceMessageResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -16,7 +16,7 @@ public class ListViberServiceMessageResponseBody extends TeaModel {
     /**
      * <p>The request status code.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -44,7 +44,7 @@ public class ListViberServiceMessageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. This is used for troubleshooting when an error occurs.</p>
+     * <p>The request ID. You can use this ID to troubleshoot issues when errors occur.</p>
      * 
      * <strong>example:</strong>
      * <p>ddhjdn-dnjdnkdjknd**</p>
@@ -53,7 +53,7 @@ public class ListViberServiceMessageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
      * <li><p>true: Successful.</p>
      * </li>
@@ -125,28 +125,28 @@ public class ListViberServiceMessageResponseBody extends TeaModel {
          * <p>The business account name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test.</p>
+         * <p>Test</p>
          */
         @NameInMap("BusinessAccountName")
         public String businessAccountName;
 
         /**
-         * <p>The destination country or region ID.</p>
+         * <p>The ID of the destination country or region.</p>
          */
         @NameInMap("DestinationCountryId")
         public java.util.List<String> destinationCountryId;
 
         /**
-         * <p>The destination country or region ID.</p>
+         * <p>The ID of the destination country or region.</p>
          */
         @NameInMap("DestinationInternationalCountryId")
         public java.util.List<String> destinationInternationalCountryId;
 
         /**
-         * <p>The industry involved.</p>
+         * <p>The involved industry.</p>
          * 
          * <strong>example:</strong>
-         * <p>Healthcare.</p>
+         * <p>Healthcare</p>
          */
         @NameInMap("IndustryInvolved")
         public String industryInvolved;

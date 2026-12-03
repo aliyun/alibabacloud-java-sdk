@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListInstanceResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,9 +14,9 @@ public class ListInstanceResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The request status code.</p>
+     * <p>The status code of the request.</p>
      * <ul>
-     * <li><p>OK indicates that the request was successful.</p>
+     * <li><p>A value of OK indicates that the request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -35,7 +35,7 @@ public class ListInstanceResponseBody extends TeaModel {
     public java.util.List<ListInstanceResponseBodyData> data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The message returned by the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>NULL</p>
@@ -53,10 +53,10 @@ public class ListInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class ListInstanceResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records that meet the conditions.</p>
+     * <p>The total number of entries that meet the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -209,7 +209,7 @@ public class ListInstanceResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>The ISV/Client agreement file name.</p>
+         * <p>The name of the ISV or client agreement file.</p>
          * 
          * <strong>example:</strong>
          * <p>aa</p>
@@ -254,7 +254,7 @@ public class ListInstanceResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The submit time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The submission time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-12-12 00:00:00</p>

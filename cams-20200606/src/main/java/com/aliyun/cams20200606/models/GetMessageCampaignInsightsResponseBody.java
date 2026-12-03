@@ -16,9 +16,9 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
     /**
      * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
-     * <li><p>For other error codes, refer to <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
+     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
      * </ul>
      * 
@@ -53,11 +53,11 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: Successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: Failed.</p>
      * </li>
      * </ul>
      * 
@@ -122,7 +122,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
 
     public static class GetMessageCampaignInsightsResponseBodyData extends TeaModel {
         /**
-         * <p>The start date in the format of YYYY-MM-DD.</p>
+         * <p>The start date in YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-01</p>
@@ -131,7 +131,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String dateStart;
 
         /**
-         * <p>The end date in the format of YYYY-MM-DD.</p>
+         * <p>The end date in YYYY-MM-DD format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-29</p>
@@ -149,7 +149,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesCostPerDelivered;
 
         /**
-         * <p>The average cost per message link click. This metric does not include messages sent to Europe, Argentina, Türkiye, South Korea, or Japan.</p>
+         * <p>The average cost per message link click. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.</p>
          * 
          * <strong>example:</strong>
          * <p>268</p>
@@ -158,7 +158,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesCostPerLinkBtnClick;
 
         /**
-         * <p>The number of messages that the business sends to users and that are successfully delivered. Some messages may not be delivered, for example, when the user\&quot;s device is unavailable. This metric does not include messages delivered to Europe or Japan. In some cases, this metric may be an estimate, and its value may differ from the data shown on your billing statement because of minor differences in the data processing procedure, resulting in data inconsistency.</p>
+         * <p>The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user&quot;s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.</p>
          * 
          * <strong>example:</strong>
          * <p>2755</p>
@@ -176,7 +176,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesDeliveryRate;
 
         /**
-         * <p>The number of times users clicked or tapped within marketing messages, directing them to on-Meta or off-Meta destinations specified by the advertiser. This metric does not include messages sent to Europe, Argentina, Türkiye, South Korea, or Japan.</p>
+         * <p>The number of times users clicked or tapped links in marketing messages that directed them to on-platform or off-platform destinations specified by the advertiser. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.</p>
          * 
          * <strong>example:</strong>
          * <p>268</p>
@@ -185,7 +185,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesLinkBtnClick;
 
         /**
-         * <p>The percentage of delivered messages that received link clicks out of the total number of delivered messages. This metric does not include messages sent to Europe, Argentina, Türkiye, South Korea, or Japan.</p>
+         * <p>The percentage of delivered messages that received link clicks out of the total number of delivered messages. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.</p>
          * 
          * <strong>example:</strong>
          * <p>79.419238</p>
@@ -194,7 +194,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesLinkBtnClickRate;
 
         /**
-         * <p>The number of read messages divided by the number of delivered messages. The read status of some messages may not be captured, for example, when a customer disables read receipts. This metric does not include messages sent to Europe or Japan.</p>
+         * <p>The number of read messages divided by the number of delivered messages. The system may not capture the read status of some messages, such as when customers turn off read receipts. This metric excludes messages sent to Europe and Japan.</p>
          * 
          * <strong>example:</strong>
          * <p>79.419238</p>
@@ -203,7 +203,7 @@ public class GetMessageCampaignInsightsResponseBody extends TeaModel {
         public String marketingMessagesReadRate;
 
         /**
-         * <p>The total amount spent on a messaging campaign, message set, or message over the entire delivery period.</p>
+         * <p>The total amount spent on message campaigns, message sets, or messages over the entire delivery period.</p>
          * 
          * <strong>example:</strong>
          * <p>38.87</p>

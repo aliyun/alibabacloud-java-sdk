@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPhoneEncryptionPublicKeyRequest extends TeaModel {
     /**
-     * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the
-     * &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel Management</a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>
-     * page.</p>
+     * <p>The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement">Channel management</a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel management</a> page.</p>
      * 
      * <strong>example:</strong>
      * <p>cams-kei****</p>
@@ -20,9 +17,7 @@ public class GetPhoneEncryptionPublicKeyRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The phone number. You can view it on the
-     * &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel Management</strong></a>
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel Management</a>&gt; <strong>Manage</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</p>
+     * <p>The phone number. You can view the phone number on the <strong>Phone number management</strong> page by navigating to &lt;props=&quot;china&quot;&gt;<a href="https://chatapp.console.aliyun.com/ChannelsManagement"><strong>Channel management</strong></a>&lt;props=&quot;intl&quot;&gt;<a href="https://chatapp.console.alibabacloud.com/CustomerList">Channel management</a> &gt; <strong>Management</strong> &gt; <strong>WABA management</strong> &gt; <strong>Phone number management</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

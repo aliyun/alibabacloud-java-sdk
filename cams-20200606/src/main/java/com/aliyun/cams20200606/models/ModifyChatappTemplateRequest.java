@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyChatappTemplateRequest extends TeaModel {
     /**
-     * <p>The template category for Viber templates. This parameter is invalid for WhatsApp templates.</p>
+     * <p>The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.</p>
      * 
      * <strong>example:</strong>
      * <p>MARKETING</p>
@@ -14,7 +14,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>Specifies whether to pause sending the template when its category is changed from Utility to Marketing.</p>
+     * <p>Specifies whether to pause sending the template when a utility template is changed to a marketing template.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -25,7 +25,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     /**
      * <p>The list of message template components.</p>
      * <blockquote>
-     * <p>When Category is AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. When Type is BODY or FOOTER, if Text is empty, the content is automatically generated.</p>
+     * <p>When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -33,7 +33,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public java.util.List<ModifyChatappTemplateRequestComponents> components;
 
     /**
-     * <p>The Space ID of the ISV sub-customer or the instance ID of the direct customer.</p>
+     * <p>The SpaceId of the ISV sub-customer or the instanceId of the direct customer.</p>
      * 
      * <strong>example:</strong>
      * <p>cams-did***</p>
@@ -42,7 +42,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The WABA ID of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</p>
+     * <p>The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.</p>
      * 
      * <strong>example:</strong>
      * <p>939***</p>
@@ -52,12 +52,15 @@ public class ModifyChatappTemplateRequest extends TeaModel {
 
     /**
      * <p>The variables in a key-value structure.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Example")
     public java.util.Map<String, String> example;
 
     /**
-     * <p>The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.</p>
+     * <p>The ISV verification code used to verify whether the RAM user is authorized by the ISV.</p>
      * 
      * <strong>example:</strong>
      * <p>9393***</p>
@@ -77,7 +80,12 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The validity period for sending WhatsApp authentication template messages.</p>
+     * <p>The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:</p>
+     * <ul>
+     * <li>AUTHENTICATION: 30 to 900.</li>
+     * <li>UTILITY: 30 to 43200.</li>
+     * <li>MARKETING: 43200 to 2592000.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>120</p>
@@ -95,7 +103,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String productSetId;
 
     /**
-     * <p>The message template code.</p>
+     * <p>The code of the message template.</p>
      * 
      * <strong>example:</strong>
      * <p>93938**</p>
@@ -104,7 +112,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The template name.</p>
+     * <p>The name of the template.</p>
      * 
      * <strong>example:</strong>
      * <p>test_name</p>
@@ -113,7 +121,12 @@ public class ModifyChatappTemplateRequest extends TeaModel {
     public String templateName;
 
     /**
-     * <p>The templatetype to modify. Valid values: WHATSAPP and VIBER. Default value: WHATSAPP.</p>
+     * <p>The templatetype to be modified. Valid values:</p>
+     * <ul>
+     * <li>WHATSAPP</li>
+     * <li>VIBER
+     * Default value: WHATSAPP.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>WHATSAPP</p>
@@ -233,7 +246,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
 
     public static class ModifyChatappTemplateRequestComponentsButtonsSupportedApps extends TeaModel {
         /**
-         * <p>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</p>
+         * <p>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun.pack.***</p>
@@ -242,7 +255,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String packageName;
 
         /**
-         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</p>
+         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>kdikie9398k</p>
@@ -275,7 +288,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
 
     public static class ModifyChatappTemplateRequestComponentsButtons extends TeaModel {
         /**
-         * <p>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP.</p>
+         * <p>The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>Autofill</p>
@@ -311,7 +324,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String flowId;
 
         /**
-         * <p>Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where Category is Marketing and Button Type is QUICK_REPLY.</p>
+         * <p>Specifies whether the button is a marketing opt-out button. This parameter is valid only for WhatsApp templates where Category is set to Marketing and Button Type is set to QUICK_REPLY. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -320,7 +333,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public Boolean isOptOut;
 
         /**
-         * <p>The navigation screen. This parameter is required when FlowAction is NAVIGATE.</p>
+         * <p>The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.</p>
          * 
          * <strong>example:</strong>
          * <p>SIGN_UP</p>
@@ -329,7 +342,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String navigateScreen;
 
         /**
-         * <p>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</p>
+         * <p>The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyun.pack.***</p>
@@ -347,7 +360,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String phoneNumber;
 
         /**
-         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is Authentication and Button Type is ONE_TAP or ZERO_TAP.</p>
+         * <p>The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where Category is set to Authentication and Button Type is set to ONE_TAP or ZERO_TAP.</p>
          * 
          * <strong>example:</strong>
          * <p>kdikie9398k</p>
@@ -380,7 +393,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public Long ttlMinutes;
 
         /**
-         * <p>The button type. Valid values: PHONE_NUMBER, URL, and QUICK_REPLY.</p>
+         * <p>The button type. Valid values: PHONE_NUMBER (phone number), URL (web page button), and QUICK_REPLY (quick reply).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -554,7 +567,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String text;
 
         /**
-         * <p>The button type of the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REQLY.</p>
+         * <p>The button type of the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -630,13 +643,13 @@ public class ModifyChatappTemplateRequest extends TeaModel {
 
     public static class ModifyChatappTemplateRequestComponentsCardsCardComponents extends TeaModel {
         /**
-         * <p>The buttons in the carousel card. The button type, name, and order must be consistent across all cards. Each card can have a maximum of two buttons.</p>
+         * <p>The buttons in the carousel card. The button type, name, and order must be consistent across all cards. A maximum of two buttons are allowed per card.</p>
          */
         @NameInMap("Buttons")
         public java.util.List<ModifyChatappTemplateRequestComponentsCardsCardComponentsButtons> buttons;
 
         /**
-         * <p>The header type in the carousel template. Only IMAGE and VIDEO are supported. The header must be consistent across all cards. Valid values: IMGAGE and VIDEO.</p>
+         * <p>The format of the header in the carousel template. Only IMAGE and VIDEO are supported. The header must be consistent across all cards. Valid values: IMAGE (image) and VIDEO (video).</p>
          * 
          * <strong>example:</strong>
          * <p>IMAGE</p>
@@ -645,7 +658,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public String format;
 
         /**
-         * <p>The body content in the carousel card.</p>
+         * <p>The body content of the carousel card.</p>
          * 
          * <strong>example:</strong>
          * <p>body</p>
@@ -744,7 +757,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
 
     public static class ModifyChatappTemplateRequestComponents extends TeaModel {
         /**
-         * <p>The prompt displayed above the body that advises users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is Authentication and Component Type is Body.</p>
+         * <p>Specifies whether to display a prompt message above the body to remind users not to share the verification code with others. This parameter is valid only for WhatsApp templates where Category is set to Authentication and the component type is Body.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -757,7 +770,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
          * <blockquote>
          * <p>WhatsApp button limits</p>
          * <ul>
-         * <li>For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.</li>
+         * <li>For WhatsApp templates of the MARKETING or UTILITY type, a maximum of 10 buttons are allowed.</li>
          * <li>Only one PHONE_NUMBER button is allowed.</li>
          * <li>A maximum of two URL buttons are allowed.</li>
          * <li>QUICK_REPLY buttons must not be mixed with PHONE_NUMBER or URL buttons.</li>
@@ -768,7 +781,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public java.util.List<ModifyChatappTemplateRequestComponentsButtons> buttons;
 
         /**
-         * <p>The description. You can add a description when Type is Header and Format is IMGAGE, DOCUMENT, or VIDEO.</p>
+         * <p>The caption. You can add a caption when Type is set to Header and Format is set to IMAGE, DOCUMENT, or VIDEO.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -783,7 +796,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public java.util.List<ModifyChatappTemplateRequestComponentsCards> cards;
 
         /**
-         * <p>The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where Category is Authentication and Component Type is Footer. This information is displayed in the footer.</p>
+         * <p>The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where Category is set to Authentication and Component Type is set to Footer. This information is displayed in the footer.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -801,7 +814,7 @@ public class ModifyChatappTemplateRequest extends TeaModel {
         public Integer duration;
 
         /**
-         * <p>The file name. You can specify a file name when Type is Header and Format is DOCUMENT.</p>
+         * <p>The file name. You can specify a file name when Type is set to Header and Format is set to DOCUMENT.</p>
          * 
          * <strong>example:</strong>
          * <p>txt.txt</p>

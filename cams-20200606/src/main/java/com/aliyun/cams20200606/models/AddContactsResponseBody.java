@@ -17,7 +17,7 @@ public class AddContactsResponseBody extends TeaModel {
      * <p>The status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -35,7 +35,7 @@ public class AddContactsResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -44,7 +44,7 @@ public class AddContactsResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("RequestId")
     public String requestId;

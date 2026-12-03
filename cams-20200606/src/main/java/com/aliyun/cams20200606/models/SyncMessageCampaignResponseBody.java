@@ -15,8 +15,10 @@ public class SyncMessageCampaignResponseBody extends TeaModel {
 
     /**
      * <p>The request status code. Valid values:</p>
-     * <p>OK: The request is successful.</p>
-     * <p>For other error codes, see the error code list.</p>
+     * <ul>
+     * <li>OK: The request is successful.</li>
+     * </ul>
+     * <p>For other error codes, refer to the error code list.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

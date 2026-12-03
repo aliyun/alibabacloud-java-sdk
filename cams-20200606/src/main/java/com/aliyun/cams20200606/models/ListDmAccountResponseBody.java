@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDmAccountResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,9 +14,9 @@ public class ListDmAccountResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The response status code. Valid values:</p>
+     * <p>The status code of the request. Valid values:</p>
      * <ul>
-     * <li><p>OK: The request was successful.</p>
+     * <li><p>OK: The request is successful.</p>
      * </li>
      * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
      * </li>
@@ -53,9 +53,9 @@ public class ListDmAccountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
      * <li><p>false: The operation failed.</p>
      * </li>
@@ -68,7 +68,7 @@ public class ListDmAccountResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -148,7 +148,7 @@ public class ListDmAccountResponseBody extends TeaModel {
         public String accountName;
 
         /**
-         * <p>The time when the account was created. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1743579634000</p>

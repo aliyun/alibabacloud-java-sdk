@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyChatappTemplateResponseBody extends TeaModel {
     /**
-     * <p>The access denied details.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -16,10 +16,8 @@ public class ModifyChatappTemplateResponseBody extends TeaModel {
     /**
      * <p>The status code of the request.</p>
      * <ul>
-     * <li><p>A value of OK indicates that the request is successful.</p>
-     * </li>
-     * <li><p>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</p>
-     * </li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/196974.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class ModifyChatappTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public ModifyChatappTemplateResponseBodyData data;
@@ -44,7 +42,7 @@ public class ModifyChatappTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>90E63D28-E31D-1EB2-8939-A9486641****</p>
@@ -116,7 +114,7 @@ public class ModifyChatappTemplateResponseBody extends TeaModel {
 
     public static class ModifyChatappTemplateResponseBodyData extends TeaModel {
         /**
-         * <p>The template code.</p>
+         * <p>The code of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>8472929283883</p>
@@ -125,7 +123,7 @@ public class ModifyChatappTemplateResponseBody extends TeaModel {
         public String templateCode;
 
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>hello_whatsapp</p>

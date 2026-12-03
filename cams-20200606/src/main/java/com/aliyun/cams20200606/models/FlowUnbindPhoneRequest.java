@@ -45,7 +45,7 @@ public class FlowUnbindPhoneRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The list of phone numbers, PageIds, AccountIds&lt;props=&quot;intl&quot;&gt;, and ServiceIds under the channel instance.</p>
+     * <p>The list of phone numbers, PageIds, AccountIds&lt;props=&quot;intl&quot;&gt;, or ServiceIds under the channel instance.</p>
      */
     @NameInMap("PhoneNumbers")
     public java.util.List<String> phoneNumbers;

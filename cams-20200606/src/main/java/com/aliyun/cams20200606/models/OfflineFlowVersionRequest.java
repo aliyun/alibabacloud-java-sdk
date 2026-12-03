@@ -14,7 +14,7 @@ public class OfflineFlowVersionRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: an empty set.</p>
+     * <p>The business extension information. Default value: an empty collection.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -32,7 +32,7 @@ public class OfflineFlowVersionRequest extends TeaModel {
     public String flowCode;
 
     /**
-     * <p>The flow version. You can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page of the flow editor and view the flow version.</p>
+     * <p>The flow version. You can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas page and view the flow version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -33,7 +33,7 @@ public class UpdateConversationalAutomationShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The business phone number.</p>
+     * <p>The merchant phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class UpdateConversationalAutomationShrinkRequest extends TeaModel {
     public String phoneNumber;
 
     /**
-     * <p>The list of conversation starters.</p>
+     * <p>The list of prompts.</p>
      */
     @NameInMap("Prompts")
     public String promptsShrink;

@@ -27,7 +27,7 @@ public class SyncMessengerSubscriptionTokenRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The PageId of Messenger.</p>
+     * <p>The page ID of Messenger.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class GetDownloadExcelListRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: &quot;{}&quot;.</p>
+     * <p>The business extension information. Default value: {}.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class GetDownloadExcelListRequest extends TeaModel {
     public java.util.Map<String, ?> bizExtend;
 
     /**
-     * <p>The query condition.</p>
+     * <p>The query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>aa</p>
@@ -32,13 +32,13 @@ public class GetDownloadExcelListRequest extends TeaModel {
     public String condition;
 
     /**
-     * <p>The country name.</p>
+     * <p>The country names.</p>
      */
     @NameInMap("CountryNames")
     public java.util.List<String> countryNames;
 
     /**
-     * <p>The end date. Format: YYYY-MM-DD.</p>
+     * <p>The end time in the YYYY-MM-DD format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-12-01</p>
@@ -56,7 +56,7 @@ public class GetDownloadExcelListRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The contact group ID.</p>
+     * <p>The contact group IDs.</p>
      */
     @NameInMap("GroupIds")
     public java.util.List<String> groupIds;
@@ -71,7 +71,7 @@ public class GetDownloadExcelListRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start date. Format: YYYY-MM-DD.</p>
+     * <p>The start time in the YYYY-MM-DD format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-11-01</p>

@@ -4,6 +4,15 @@ package com.aliyun.cams20200606.models;
 import com.aliyun.tea.*;
 
 public class ChatappBindWabaRequest extends TeaModel {
+    /**
+     * <p>The currency type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Sample value</p>
+     */
+    @NameInMap("Currency")
+    public String currency;
+
     @NameInMap("OwnerId")
     public Long ownerId;
 
@@ -26,6 +35,14 @@ public class ChatappBindWabaRequest extends TeaModel {
     public static ChatappBindWabaRequest build(java.util.Map<String, ?> map) throws Exception {
         ChatappBindWabaRequest self = new ChatappBindWabaRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ChatappBindWabaRequest setCurrency(String currency) {
+        this.currency = currency;
+        return this;
+    }
+    public String getCurrency() {
+        return this.currency;
     }
 
     public ChatappBindWabaRequest setOwnerId(Long ownerId) {

@@ -14,7 +14,7 @@ public class ModifyChatappTemplatePropertiesRequest extends TeaModel {
     public Boolean allowSend;
 
     /**
-     * <p>Specifies whether to block sending after the Utility template category is changed.</p>
+     * <p>Specifies whether sending is blocked for utility templates after a category change.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -33,7 +33,7 @@ public class ModifyChatappTemplatePropertiesRequest extends TeaModel {
     public String custSpaceId;
 
     /**
-     * <p>The template language. For more information about language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
+     * <p>The template language. For detailed language codes, see <a href="https://help.aliyun.com/document_detail/463420.html">Language codes</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateFlowVersionResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -41,7 +41,7 @@ public class UpdateFlowVersionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The response content.</p>
+     * <p>The content of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>436489</p>
@@ -52,9 +52,9 @@ public class UpdateFlowVersionResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: Successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: Failed.</p>
      * </li>
      * </ul>
      * 

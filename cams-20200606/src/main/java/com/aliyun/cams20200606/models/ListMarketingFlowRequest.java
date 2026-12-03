@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMarketingFlowRequest extends TeaModel {
     /**
-     * <p>The campaign code. You can use the system-generated code or modify it to use a custom code.</p>
+     * <p>The operational activity code. You can use the system-generated code or modify it to use a custom code.</p>
      * 
      * <strong>example:</strong>
      * <p>rewrwerw</p>
@@ -23,7 +23,7 @@ public class ListMarketingFlowRequest extends TeaModel {
     public String activityName;
 
     /**
-     * <p>The campaign status.</p>
+     * <p>The operational activity status.</p>
      * 
      * <strong>example:</strong>
      * <p>sucess</p>
@@ -41,7 +41,7 @@ public class ListMarketingFlowRequest extends TeaModel {
     public String bizCode;
 
     /**
-     * <p>The business extension information. Default value: &quot;{}&quot;.</p>
+     * <p>The business extension information. Default value: {}.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -62,7 +62,7 @@ public class ListMarketingFlowRequest extends TeaModel {
     public String pageIndex;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

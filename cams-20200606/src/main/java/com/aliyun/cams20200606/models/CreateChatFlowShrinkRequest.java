@@ -23,25 +23,25 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     public String bizExtendShrink;
 
     /**
-     * <p>The source flowCode for creation.</p>
+     * <p>The source flow code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value</p>
+     * <p>Example value</p>
      */
     @NameInMap("CreateFromFlowCode")
     public String createFromFlowCode;
 
     /**
-     * <p>The source flowVersion for creation.</p>
+     * <p>The source flow version.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample value sample value sample value</p>
+     * <p>Example value example value example value</p>
      */
     @NameInMap("CreateFromFlowVersion")
     public String createFromFlowVersion;
 
     /**
-     * <p>The trigger type of the flow. Valid values:</p>
+     * <p>The flow trigger type. Valid values:</p>
      * <ul>
      * <li>TriggeredManually</li>
      * <li>TriggeredByWhatsApp</li>
@@ -73,10 +73,10 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The remarks for the flow.</p>
+     * <p>The flow remark.</p>
      * 
      * <strong>example:</strong>
-     * <p>Trigger verification template delivery via API</p>
+     * <p>Trigger and deliver a verification template through the API</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -88,10 +88,10 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The title of the flow.</p>
+     * <p>The flow title.</p>
      * 
      * <strong>example:</strong>
-     * <p>WhatsApp Auto-Reply</p>
+     * <p>WhatsApp auto-reply</p>
      */
     @NameInMap("Title")
     public String title;

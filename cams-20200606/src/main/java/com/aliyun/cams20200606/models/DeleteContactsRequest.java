@@ -32,7 +32,7 @@ public class DeleteContactsRequest extends TeaModel {
     public String contactDetails;
 
     /**
-     * <p>The contact name.</p>
+     * <p>The name of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>hahaha</p>
