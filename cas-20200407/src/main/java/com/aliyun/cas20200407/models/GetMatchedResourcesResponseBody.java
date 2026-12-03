@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMatchedResourcesResponseBody extends TeaModel {
     /**
-     * <p>请求接口返回的数据。</p>
+     * <p>The data returned by the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -14,7 +14,7 @@ public class GetMatchedResourcesResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>分页参数：结果集的最大数量，默认值为 20。</p>
+     * <p>The maximum number of entries in the result set. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class GetMatchedResourcesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>下一个查询开始 Token，NextToken 为空说明没有下一个。</p>
+     * <p>The token for the next query. If the value is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -32,7 +32,7 @@ public class GetMatchedResourcesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>本次请求的 ID。</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>26F62CED-1E0E-51AA-B8EB-BCD61C5B0C50</p>

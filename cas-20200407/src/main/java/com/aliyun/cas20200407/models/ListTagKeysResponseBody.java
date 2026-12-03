@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagKeysResponseBody extends TeaModel {
     /**
-     * <p>The page number of the current page displayed in a paged query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListTagKeysResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries returned in this query.</p>
+     * <p>The maximum number of results returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListTagKeysResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. An empty value of NextToken indicates that there is no next page.</p>
+     * <p>The token used to start the next query. An empty value indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -32,7 +32,7 @@ public class ListTagKeysResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The maximum number of entries per page in a paged query.</p>
+     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -56,7 +56,7 @@ public class ListTagKeysResponseBody extends TeaModel {
     public java.util.List<ListTagKeysResponseBodyTagKeys> tagKeys;
 
     /**
-     * <p>The total number of entries in the list.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

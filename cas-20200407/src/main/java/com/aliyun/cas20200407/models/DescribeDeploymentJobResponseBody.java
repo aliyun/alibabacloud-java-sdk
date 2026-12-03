@@ -40,7 +40,7 @@ public class DescribeDeploymentJobResponseBody extends TeaModel {
      * <p>The configurations of the deployment task.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;shareCertIds\&quot;:[],\&quot;certIds\&quot;:[12342649,12304338,12067351,9957285]}</p>
+     * <p>{&quot;shareCertIds&quot;:[],&quot;certIds&quot;:[12342649,12304338,12067351,9957285]}</p>
      */
     @NameInMap("Config")
     public String config;

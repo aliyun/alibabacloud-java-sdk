@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTrusteeOrderResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records to return in this request.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListTrusteeOrderResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. If NextToken is empty, no more results are available.</p>
+     * <p>The pagination token for the next query. If this parameter is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>1d2db86sca4384811e0b5e8707e68181f</p>

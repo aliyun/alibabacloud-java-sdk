@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetContactResponseBody extends TeaModel {
     /**
-     * <p>The contact ID.</p>
+     * <p>The ID of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>1352570</p>
@@ -32,7 +32,7 @@ public class GetContactResponseBody extends TeaModel {
     public Integer emailStatus;
 
     /**
-     * <p>The ID card number of the contact. This is required for the CFCA certificate brand and not required for other brands.</p>
+     * <p>The ID card number of the contact. This parameter is required for the CFCA certificate brand and is not required for other brands.</p>
      * 
      * <strong>example:</strong>
      * <p>142***************</p>
@@ -50,7 +50,7 @@ public class GetContactResponseBody extends TeaModel {
     public String mobile;
 
     /**
-     * <p>Indicates whether the phone number is verified.</p>
+     * <p>Indicates whether the mobile phone number is verified.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class GetContactResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>EECA10D5-BD0F-4EF1-B3EA-B4578E5C6F8E</p>
@@ -83,10 +83,10 @@ public class GetContactResponseBody extends TeaModel {
     public java.util.List<String> webhookList;
 
     /**
-     * <p>The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format as a string.</p>
+     * <p>The webhook URLs of DingTalk, WeCom, or Lark chatbots, formatted as a string in list format.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\\&quot;]</a></p>
+     * <p>[&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\&quot;]</a></p>
      */
     @NameInMap("Webhooks")
     public String webhooks;

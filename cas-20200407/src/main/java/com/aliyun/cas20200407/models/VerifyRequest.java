@@ -7,9 +7,9 @@ public class VerifyRequest extends TeaModel {
     /**
      * <p>The unique identifier of the certificate. To get this parameter, call the <a href="https://help.aliyun.com/document_detail/455806.html">ListCert</a> operation.</p>
      * <ul>
-     * <li><p>The identifier for an SSL certificate is typically in the format \<code>{Certificate ID}-cn-hangzhou\\</code>.</p>
+     * <li><p>The identifier for an SSL certificate is typically in the format `{Certificate ID}-cn-hangzhou`.</p>
      * </li>
-     * <li><p>For a PCA certificate, this is the value of the \<code>Identifier\\</code> field.</p>
+     * <li><p>For a PCA certificate, this is the value of the `Identifier` field.</p>
      * </li>
      * </ul>
      * 
@@ -29,11 +29,11 @@ public class VerifyRequest extends TeaModel {
     public String customIdentifier;
 
     /**
-     * <p>The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is \<code>[0x31, 0x32, 0x33, 0x34]\\</code>, the Base64-encoded value is \<code>MTIzNA==\\</code>. If you set \<code>MessageType\\</code> to \<code>RAW\\</code>, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set \<code>MessageType\\</code> to \<code>DIGEST\\</code>. Then, set \<code>Message\\</code> to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br></p>
+     * <p>The data to verify. The data must be Base64-encoded. For example, if the hexadecimal content of the data to sign is `[0x31, 0x32, 0x33, 0x34]`, the Base64-encoded value is `MTIzNA==`. If you set `MessageType` to `RAW`, the data size must be less than 4 KB. If the data to sign is larger than 4 KB, set `MessageType` to `DIGEST`. Then, set `Message` to the message digest, or hash, that you calculate locally. The hashing algorithm for the digest must be compatible with the signature algorithm:<br></p>
      * <ul>
-     * <li><p>The hashing algorithm for \<code>SHA256withRSA\\</code>, \<code>SHA256withRSA/PSS\\</code>, and \<code>SHA256withECDSA\\</code> is SHA-256.</p>
+     * <li><p>The hashing algorithm for `SHA256withRSA`, `SHA256withRSA/PSS`, and `SHA256withECDSA` is SHA-256.</p>
      * </li>
-     * <li><p>The hashing algorithm for \<code>SM3withSM2\\</code> is SM3.</p>
+     * <li><p>The hashing algorithm for `SM3withSM2` is SM3.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

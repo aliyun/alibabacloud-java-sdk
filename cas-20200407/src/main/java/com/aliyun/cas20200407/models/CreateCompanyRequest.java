@@ -29,7 +29,7 @@ public class CreateCompanyRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>91330100MA00000000</p>
      */
     @NameInMap("CompanyCode")
     public String companyCode;

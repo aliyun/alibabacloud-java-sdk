@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateContactRequest extends TeaModel {
     /**
-     * <p>The contact ID.</p>
+     * <p>The ID of the contact.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,10 +51,10 @@ public class UpdateContactRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The webhook URLs of DingTalk, WeCom, or Lark chatbots. The value is a string in list format.</p>
+     * <p>The webhook URLs for DingTalk, WeCom, or Lark bots, provided as a string in list format.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\\&quot;]</a></p>
+     * <p>[&quot;<a href="https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5%5C%22%5D">https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\&quot;]</a></p>
      */
     @NameInMap("Webhooks")
     public String webhooks;

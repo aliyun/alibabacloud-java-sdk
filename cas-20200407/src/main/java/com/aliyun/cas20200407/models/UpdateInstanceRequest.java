@@ -18,6 +18,12 @@ public class UpdateInstanceRequest extends TeaModel {
     public String autoReissue;
 
     /**
+     * <p>The auto-renewal status. Valid values:</p>
+     * <ul>
+     * <li><strong>enable</strong>: Automatic renewal.</li>
+     * <li><strong>disable</strong>: Manual renewal. You are notified by internal messages before the instance expires.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>enable</p>
      */
@@ -34,7 +40,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String certificateName;
 
     /**
-     * <p>The city where the company or organization of the certificate purchaser is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.</p>
+     * <p>The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.</p>
      * 
      * <strong>example:</strong>
      * <p>Beijing</p>
@@ -43,7 +49,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String city;
 
     /**
-     * <p>The company information ID. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.</p>
+     * <p>The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>44211</p>
@@ -52,13 +58,13 @@ public class UpdateInstanceRequest extends TeaModel {
     public Long companyId;
 
     /**
-     * <p>The list of contact IDs. If a contact already exists, you do not need to specify this parameter. If no contact has been configured, specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.</p>
+     * <p>The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.</p>
      */
     @NameInMap("ContactIdList")
     public java.util.List<Long> contactIdList;
 
     /**
-     * <p>The country or region code of the certificate organization. For example, CN indicates China and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.</p>
+     * <p>The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.</p>
      * 
      * <strong>example:</strong>
      * <p>CN</p>
@@ -67,7 +73,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String countryCode;
 
     /**
-     * <p>The CSR content. You can use OpenSSL or Keytool to generate a CSR. For more information, see <a href="https://help.aliyun.com/document_detail/42218.html">How do I create a CSR file?</a>.</p>
+     * <p>The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see <a href="https://help.aliyun.com/document_detail/42218.html">How to generate a CSR file</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----</p>
@@ -76,15 +82,15 @@ public class UpdateInstanceRequest extends TeaModel {
     public String csr;
 
     /**
-     * <p>The domain name to which the certificate is bound. Requirements:</p>
+     * <p>The domain name to be bound to the certificate. Requirements:</p>
      * <ul>
-     * <li>You can specify a single domain name or a wildcard domain name (for example, <code>*.aliyundoc.com</code>).</li>
-     * <li>You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is included is determined based on the first domain name.</li>
+     * <li>You can specify a single domain name or a wildcard domain name (such as <code>*.aliyundoc.com</code>).</li>
+     * <li>You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.</li>
      * </ul>
      * <blockquote>
      * <p>Notice:  </p>
      * </blockquote>
-     * <p>When the certificate is bound to multiple domain names, this parameter is required. This parameter and the <strong>Csr</strong> parameter cannot both be empty. If you specify both this parameter and the <strong>Csr</strong> parameter, the <strong>CN</strong> field value in the <strong>Csr</strong> parameter is used as the domain name to which the certificate is bound.</p>
+     * <p>When you bind multiple domain names to a certificate, this parameter is required. This parameter and the <strong>Csr</strong> parameter cannot be empty at the same time. If you specify both this parameter and the <strong>Csr</strong> parameter, the value of the <strong>CN</strong> field in the <strong>Csr</strong> parameter is used as the domain name bound to the certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>test.com</p>
@@ -95,8 +101,8 @@ public class UpdateInstanceRequest extends TeaModel {
     /**
      * <p>The method used to generate the certificate signing request (CSR). Default value: online. Valid values:</p>
      * <ul>
-     * <li>online: The system generates the CSR. The Csr parameter is ignored.</li>
-     * <li>upload: You upload the CSR. The Csr parameter is required.</li>
+     * <li>online: The system generates the CSR. In this case, the Csr parameter is ignored.</li>
+     * <li>upload: You upload the CSR. In this case, the Csr parameter is required.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,7 +112,7 @@ public class UpdateInstanceRequest extends TeaModel {
     public String generateCsrMethod;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -156,10 +162,10 @@ public class UpdateInstanceRequest extends TeaModel {
     public java.util.List<UpdateInstanceRequestTags> tags;
 
     /**
-     * <p>The validation method for the certificate application. Valid values:</p>
+     * <p>The verification method for the certificate application. Valid values:</p>
      * <ul>
-     * <li>DNS: DNS validation, which uses TXT or CNAME records.</li>
-     * <li>HTTP: File validation.</li>
+     * <li>DNS: DNS verification, which uses TXT or CNAME records.</li>
+     * <li>HTTP: File verification.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -303,8 +309,8 @@ public class UpdateInstanceRequest extends TeaModel {
 
     public static class UpdateInstanceRequestTags extends TeaModel {
         /**
-         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, the value cannot be an empty string.</p>
-         * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it cannot be an empty string.</p>
+         * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -313,8 +319,8 @@ public class UpdateInstanceRequest extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, the value can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

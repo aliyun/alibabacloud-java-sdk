@@ -279,7 +279,7 @@ public class ListDeploymentJobResourceResponseBody extends TeaModel {
          * <p>Other metadata about the cloud product resource.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;camera_model\&quot;:\&quot;GIFSHOW [1267087617][OnePlus</p>
+         * <p>{&quot;camera_model&quot;:&quot;GIFSHOW [1267087617][OnePlus</p>
          */
         @NameInMap("Remark")
         public String remark;

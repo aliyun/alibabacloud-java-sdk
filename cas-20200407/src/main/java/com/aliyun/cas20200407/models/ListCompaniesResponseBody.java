@@ -11,7 +11,7 @@ public class ListCompaniesResponseBody extends TeaModel {
     public java.util.List<ListCompaniesResponseBodyCompanyList> companyList;
 
     /**
-     * <p>Settings the page number of the current page in a paged query for paging. Default value: 1.</p>
+     * <p>The current page number during paging. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class ListCompaniesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of certificates to display per page in a paged query. Default value: 10.</p>
+     * <p>The number of certificates to display on each page during paging. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -114,7 +114,7 @@ public class ListCompaniesResponseBody extends TeaModel {
          * <p>The company code.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>91330100MA00000000</p>
          */
         @NameInMap("CompanyCode")
         public String companyCode;
@@ -138,7 +138,7 @@ public class ListCompaniesResponseBody extends TeaModel {
         public Long companyId;
 
         /**
-         * <p>The name of the company or organization.</p>
+         * <p>The company or organization name.</p>
          * 
          * <strong>example:</strong>
          * <p>testYanwen045</p>
@@ -156,10 +156,10 @@ public class ListCompaniesResponseBody extends TeaModel {
         public String companyPhone;
 
         /**
-         * <p>The company code.</p>
+         * <p>The company type.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>1</p>
          */
         @NameInMap("CompanyType")
         public Integer companyType;

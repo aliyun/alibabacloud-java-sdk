@@ -7,7 +7,7 @@ public class SignRequest extends TeaModel {
     /**
      * <p>The unique identifier of the certificate. You can get this value by calling the <a href="https://help.aliyun.com/document_detail/455806.html">ListCert</a> operation.</p>
      * <ul>
-     * <li><p>The identifier of an SSL certificate is typically in the format \&quot;{Certificate ID}-cn-hangzhou\&quot;.</p>
+     * <li><p>The identifier of an SSL certificate is typically in the format &quot;{Certificate ID}-cn-hangzhou&quot;.</p>
      * </li>
      * <li><p>For a PCA certificate, this is the Identifier from the corresponding private certificate.</p>
      * </li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteContactRequest extends TeaModel {
     /**
-     * <p>The contact ID.</p>
+     * <p>The ID of the contact.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

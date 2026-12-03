@@ -14,7 +14,7 @@ public class GetCompanyResponseBody extends TeaModel {
     public String city;
 
     /**
-     * <p>The address of the company.</p>
+     * <p>The company address.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -26,13 +26,13 @@ public class GetCompanyResponseBody extends TeaModel {
      * <p>The company code.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>91330100MA00000000</p>
      */
     @NameInMap("CompanyCode")
     public String companyCode;
 
     /**
-     * <p>The email address of the company.</p>
+     * <p>The company email address.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@163.com">test@163.com</a></p>
@@ -59,7 +59,7 @@ public class GetCompanyResponseBody extends TeaModel {
     public String companyName;
 
     /**
-     * <p>The phone number of the company.</p>
+     * <p>The company phone number.</p>
      * 
      * <strong>example:</strong>
      * <p>1511</p>

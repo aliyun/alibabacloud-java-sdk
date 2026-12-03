@@ -14,7 +14,7 @@ public class ListCompaniesRequest extends TeaModel {
     public Long companyId;
 
     /**
-     * <p>The page number of the current page. Default value: 1.</p>
+     * <p>The current page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListCompaniesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The search keyword. For example, a keyword for the company name, province, country code, or city.</p>
+     * <p>The search keyword, such as the company name, province, country code, or city.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -32,7 +32,7 @@ public class ListCompaniesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The number of contacts to display per page in a paged query.</p>
+     * <p>The number of contacts to display on each page during paging.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

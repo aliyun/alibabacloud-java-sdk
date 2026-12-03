@@ -5,10 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeCertificateStateRequest extends TeaModel {
     /**
-     * <p>The ID of the certificate request order to query.</p>
+     * <p>The ID of the certificate application order to query.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a> to obtain this ID.</p>
+     * <p>You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a> operation.</p>
      * </blockquote>
+     * <p>You must first purchase a certificate resource plan in the console, create a certificate application by using CreateCertificateForPackageRequest, and then use ListUserCertificateOrder (OrderType=CPACK or BUY) to obtain the OrderId. Make sure to distinguish between OrderId and CertificateId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

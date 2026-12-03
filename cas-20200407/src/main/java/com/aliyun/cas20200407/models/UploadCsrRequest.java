@@ -15,7 +15,7 @@ public class UploadCsrRequest extends TeaModel {
     public String csr;
 
     /**
-     * <p>The content of the certificate\&quot;s private key in PEM format.</p>
+     * <p>The content of the certificate&quot;s private key in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN RSA PRIVATE KEY----- MII.... -----END RSA PRIVATE KEY-----</p>

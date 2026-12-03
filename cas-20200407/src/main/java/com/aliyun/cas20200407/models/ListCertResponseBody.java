@@ -119,7 +119,7 @@ public class ListCertResponseBody extends TeaModel {
         public String algorithm;
 
         /**
-         * <p>The start date of the certificate\&quot;s validity period. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The start date of the certificate&quot;s validity period. This value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1665819958000</p>

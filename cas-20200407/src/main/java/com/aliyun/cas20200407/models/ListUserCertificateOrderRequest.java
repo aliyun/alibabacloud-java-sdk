@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUserCertificateOrderRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paginated query.</p>
+     * <p>The current page number for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The keyword for fuzzy search. Matches the domain name or the corresponding resource ID.</p>
+     * <p>The keyword for fuzzy search, which matches domain names or corresponding resource IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cert-instanceId</p>
@@ -25,10 +25,10 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     /**
      * <p>The resource type. Default value: <strong>CPACK</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>CPACK</strong>: resource virtual order. Only orders generated from quotas are returned.</li>
-     * <li><strong>BUY</strong>: purchase order. Only orders generated from purchases are returned. You can ignore this type in most cases.</li>
-     * <li><strong>UPLOAD</strong>: uploaded certificate. Only uploaded certificates are returned.</li>
-     * <li><strong>CERT</strong>: certificate. Both issued certificates and uploaded certificates are returned.</li>
+     * <li><strong>CPACK</strong>: Virtual resource order. Only orders generated from quotas are returned.</li>
+     * <li><strong>BUY</strong>: Sales order. Only orders generated from sales are returned. You can ignore this type in most cases.</li>
+     * <li><strong>UPLOAD</strong>: Uploaded certificate. Only uploaded certificates are returned.</li>
+     * <li><strong>CERT</strong>: Certificate. Both issued and uploaded certificates are returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     public String orderType;
 
     /**
-     * <p>The resource group ID. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation.</p>
+     * <p>The resource group ID. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-ae******4wia</p>
@@ -47,7 +47,7 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The number of entries per page in a paginated query. Default value: 50.</p>
+     * <p>The number of entries to return on each page. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -58,16 +58,16 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     /**
      * <p>The order status. Valid values:</p>
      * <ul>
-     * <li><strong>PAYED</strong>: Pending application. Valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>CHECKING</strong>: Under review. Valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>CHECKED_FAIL</strong>: Review failed. Valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>PAYED</strong>: Pending application. This value is valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>CHECKING</strong>: Under review. This value is valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>CHECKED_FAIL</strong>: Review failed. This value is valid when OrderType is set to CPACK or BUY.</li>
      * <li><strong>ISSUED</strong>: Issued.</li>
-     * <li><strong>WILLEXPIRED</strong>: About to expire.</li>
+     * <li><strong>WILLEXPIRED</strong>: Expiring soon.</li>
      * <li><strong>EXPIRED</strong>: Expired.</li>
-     * <li><strong>NOTACTIVATED</strong>: Not activated. Valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>REVOKED</strong>: Revoked. Valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>NOTACTIVATED</strong>: Not activated. This value is valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>REVOKED</strong>: Revoked. This value is valid when OrderType is set to CPACK or BUY.</li>
      * </ul>
-     * <p>If OrderType is set to CERT or UPLOAD and Status is empty, valid certificates are returned by default, including issued and about-to-expire certificates. If OrderType is set to CPACK or BUY and Status is empty, all orders are returned by default.</p>
+     * <p>If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.</p>
      * 
      * <strong>example:</strong>
      * <p>ISSUED</p>

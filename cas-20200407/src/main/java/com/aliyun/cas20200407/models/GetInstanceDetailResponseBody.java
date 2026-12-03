@@ -18,7 +18,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String autoReissue;
 
     /**
-     * <p>Specifies whether the current version includes automatic hosting. Valid values:</p>
+     * <p>Indicates whether the current version includes automatic hosting. Valid values:</p>
      * <ul>
      * <li>1: Included.</li>
      * <li>0: Not included.</li>
@@ -31,6 +31,12 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Integer autoReissueFlag;
 
     /**
+     * <p>The auto-renewal status. Valid values:</p>
+     * <ul>
+     * <li><strong>enable</strong>: Auto-renewal.</li>
+     * <li><strong>disable</strong>: Manual renewal. An internal message is sent to remind you before the instance expires.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>enable</p>
      */
@@ -56,12 +62,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String brand;
 
     /**
-     * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across Alibaba Cloud services.</p>
-     * <ul>
-     * <li>For the Chinese site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</li>
-     * <li>For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.
-     * For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</li>
-     * </ul>
+     * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;. For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;. For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and for the international site, it is &quot;123-ap-southeast-1&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>22783111-cn-hangzhou</p>
@@ -88,7 +89,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String certificateName;
 
     /**
-     * <p>The expiration time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
+     * <p>The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -97,7 +98,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Long certificateNotAfter;
 
     /**
-     * <p>The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
+     * <p>The start time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>1781568000000</p>
@@ -106,7 +107,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Long certificateNotBefore;
 
     /**
-     * <p>The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.</p>
+     * <p>The revocation time of the latest certificate. The value is a timestamp accurate to seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -190,7 +191,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Integer deploymentResourceCount;
 
     /**
-     * <p>The used quota for deployment to cloud servers.</p>
+     * <p>The used quota for cloud server deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -242,7 +243,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String generateCsrMethod;
 
     /**
-     * <p>The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
+     * <p>The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -260,7 +261,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
+     * <p>The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -298,7 +299,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String keyAlgorithm;
 
     /**
-     * <p>Specifies whether the quota for domain name monitoring can be expanded. Valid values:</p>
+     * <p>Indicates whether the domain name monitoring quota can be expanded. Valid values:</p>
      * <ul>
      * <li>1: Yes.</li>
      * <li>0: No.</li>
@@ -320,7 +321,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Integer monitorUseCount;
 
     /**
-     * <p>The end time of the instance purchase. The value is a UNIX timestamp used to determine the purchase duration of the instance.</p>
+     * <p>The end time of the instance purchase. The value is a timestamp used to determine the purchase duration of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -352,7 +353,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String orderProgress;
 
     /**
-     * <p>The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds, used to determine the time limit for refunds.</p>
+     * <p>The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.</p>
      * 
      * <strong>example:</strong>
      * <p>1801324800000</p>
@@ -361,7 +362,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public Long orderStartTime;
 
     /**
-     * <p>The result returned by the CA during the last operation on the certificate.</p>
+     * <p>The result returned by the CA during the last certificate operation.</p>
      * 
      * <strong>example:</strong>
      * <p>pending</p>
@@ -379,7 +380,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public String province;
 
     /**
-     * <p>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</p>
+     * <p>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>B2CE1D02-6D5E-56E5-A9BD-EE288255C7F9</p>
@@ -410,8 +411,8 @@ public class GetInstanceDetailResponseBody extends TeaModel {
      * <ul>
      * <li><strong>inactive</strong>: Pending use.</li>
      * <li><strong>pending</strong>: Under review. The latest certificate is committed for review.</li>
-     * <li><strong>willExpire</strong>: Expiring soon.</li>
-     * <li><strong>expired</strong>: Expired.</li>
+     * <li><strong>willExpire</strong>: The instance is expiring soon.</li>
+     * <li><strong>expired</strong>: The instance has expired.</li>
      * <li><strong>refund</strong>: Refunded.</li>
      * <li><strong>normal</strong>: Normal.</li>
      * <li><strong>closed</strong>: Shutdown and unavailable.</li>
@@ -430,7 +431,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     public java.util.List<GetInstanceDetailResponseBodyTags> tags;
 
     /**
-     * <p>The total quota for deployment to cloud servers.</p>
+     * <p>The total quota for cloud server deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -450,9 +451,12 @@ public class GetInstanceDetailResponseBody extends TeaModel {
     /**
      * <p>The upgrade status of the instance. Valid values:</p>
      * <ul>
-     * <li>none: The instance is not upgraded.</li>
-     * <li>payed: The instance upgrade is paid.</li>
-     * <li>issued: The latest certificate is issued for the instance upgrade.</li>
+     * <li><p>none: The instance is not upgraded.</p>
+     * </li>
+     * <li><p>payed: The instance upgrade has been paid.</p>
+     * </li>
+     * <li><p>issued: The latest certificate has been issued for the instance upgrade.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -967,7 +971,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
 
     public static class GetInstanceDetailResponseBodyDomainValidationList extends TeaModel {
         /**
-         * <p>The CNAME record value for verification-free authorization. This parameter may be empty.</p>
+         * <p>The CNAME record value for validation-free authorization. This value may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>123.com</p>
@@ -976,7 +980,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
         public String cname;
 
         /**
-         * <p>The prefix used for CNAME validation.</p>
+         * <p>The prefix for CNAME validation.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>

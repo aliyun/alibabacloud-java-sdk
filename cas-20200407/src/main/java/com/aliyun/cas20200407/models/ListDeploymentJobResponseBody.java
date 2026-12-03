@@ -119,7 +119,7 @@ public class ListDeploymentJobResponseBody extends TeaModel {
          * <p>The list of SSL certificates.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Type\&quot;: \&quot;Server\&quot;, \&quot;Id\&quot;: \&quot;22803164-cn-hangzhou\&quot;}]</p>
+         * <p>[{&quot;Type&quot;: &quot;Server&quot;, &quot;Id&quot;: &quot;22803164-cn-hangzhou&quot;}]</p>
          */
         @NameInMap("Certificates")
         public Object certificates;

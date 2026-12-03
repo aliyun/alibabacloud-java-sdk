@@ -15,7 +15,7 @@ public class ShareCertificateRequest extends TeaModel {
     public Long certificateId;
 
     /**
-     * <p>The UID of the user with whom the certificate is shared.</p>
+     * <p>The UID of the user who receives the shared certificate. The UID is the Alibaba Cloud account ID, not the PrincipalId of a RAM user. The target account must belong to the same company entity as the source account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

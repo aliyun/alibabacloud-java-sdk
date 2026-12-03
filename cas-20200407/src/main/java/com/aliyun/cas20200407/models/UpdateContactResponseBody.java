@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateContactResponseBody extends TeaModel {
     /**
-     * <p>The contact ID.</p>
+     * <p>The ID of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>1352570</p>
@@ -14,7 +14,7 @@ public class UpdateContactResponseBody extends TeaModel {
     public Long contactId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>71CE8C5B-3737-52A9-97D0-2A9746059A45</p>
