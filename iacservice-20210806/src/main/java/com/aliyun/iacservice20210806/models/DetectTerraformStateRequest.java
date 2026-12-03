@@ -15,7 +15,7 @@ public class DetectTerraformStateRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task identifier. For stack tasks, the format is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For tasks, the format is &lt;$TaskId&gt;.</p>
+     * <p>The task identifier. For a Stack task, the value is &lt;$stackId&gt;:&lt;$deploymentName&gt;. For a Task task, the value is &lt;$TaskId&gt;.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

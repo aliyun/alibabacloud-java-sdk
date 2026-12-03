@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteStackRequest extends TeaModel {
     /**
-     * <p>Specifies whether to synchronously clean up the resources managed by the stack. Default value: false.</p>
+     * <p>Specifies whether to clean up the resources managed by the stack. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

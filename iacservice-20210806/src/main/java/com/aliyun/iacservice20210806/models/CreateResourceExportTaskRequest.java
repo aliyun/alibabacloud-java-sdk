@@ -251,7 +251,7 @@ public class CreateResourceExportTaskRequest extends TeaModel {
          * <ul>
          * <li>ResourceType: required. The resource type. You can call the <strong>ListResourceTypes</strong> operation to query the supported resources. Example: ALIYUN::VPC::VPC.</li>
          * <li>RegionId: required. The region to which the resource belongs. Only one region is supported. Example: cn-chengdu.</li>
-         * <li>\<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.</li>
+         * <li>&lt;ResourceType&gt;:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.</li>
          * <li>ResourceGroupId: the resource group ID. Example: rg-1234.</li>
          * <li>ZoneId: the zone to which the resource belongs. Only one zone is supported. Example: cn-hangzhou-h.</li>
          * </ul>

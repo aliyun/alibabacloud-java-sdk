@@ -15,10 +15,10 @@ public class ExecuteRegistryModuleRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The set of parameters used by the template.</p>
+     * <p>The parameter set used by the template.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;region\&quot;: \&quot;cn-hangzhou\&quot;, \&quot;vpcId\&quot;: \&quot;vpc-bp145sc90s26q0qbkfb6i\&quot;, \&quot;functionName\&quot;: \&quot;filemgr-cn-hangzhou-063fd4aead\&quot;, \&quot;mountPointsServerAddr\&quot;: \&quot;063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com\&quot;}</p>
+     * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;,&quot;vpcId&quot;:&quot;vpc-bp145sc90s26q0qbkfb6i&quot;,&quot;functionName&quot;:&quot;filemgr-cn-hangzhou-063fd4aead&quot;,&quot;mountPointsServerAddr&quot;:&quot;063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com&quot;}</p>
      */
     @NameInMap("parameters")
     public java.util.Map<String, ?> parameters;

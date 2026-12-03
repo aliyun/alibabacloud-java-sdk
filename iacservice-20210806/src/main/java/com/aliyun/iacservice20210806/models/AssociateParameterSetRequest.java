@@ -12,7 +12,7 @@ public class AssociateParameterSetRequest extends TeaModel {
     public java.util.List<String> parameterSetIds;
 
     /**
-     * <p>The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the <moduleId>-<moduleversion> format, such as mod-34535345df123fr-v3.</p>
+     * <p>The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the format of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,10 +24,10 @@ public class AssociateParameterSetRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>Module: template</li>
-     * <li>ModuleVersion: template version</li>
-     * <li>Task: task</li>
-     * <li>Stack: resource stack</li>
+     * <li>Module: template.</li>
+     * <li>ModuleVersion: template version.</li>
+     * <li>Task: task.</li>
+     * <li>Stack: stack.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

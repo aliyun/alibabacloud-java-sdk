@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDetectConfigRelationsRequest extends TeaModel {
     /**
-     * <p>Drift detection configuration ID</p>
+     * <p>The ID of the drift detection configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>dc-xxxx</p>
@@ -14,7 +14,7 @@ public class ListDetectConfigRelationsRequest extends TeaModel {
     public String detectConfigId;
 
     /**
-     * <p>Target ID to associate. StackId or TaskId</p>
+     * <p>The ID of the associated target. The value is a stack ID or a task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>stack-xxxxx</p>
@@ -23,9 +23,9 @@ public class ListDetectConfigRelationsRequest extends TeaModel {
     public String targetId;
 
     /**
-     * <p>Type of the association target</p>
+     * <p>The type of the associated target. Valid values:</p>
      * <ul>
-     * <li>Task: orchestration Job  </li>
+     * <li>Task: orchestration task</li>
      * <li>Stack: resource stack</li>
      * </ul>
      * 

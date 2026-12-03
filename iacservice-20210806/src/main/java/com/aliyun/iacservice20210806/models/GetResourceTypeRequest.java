@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetResourceTypeRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language in which the response is returned. Valid values:</p>
      * <ul>
      * <li>zh-CN: Chinese.</li>
      * <li>en-US: English.</li>

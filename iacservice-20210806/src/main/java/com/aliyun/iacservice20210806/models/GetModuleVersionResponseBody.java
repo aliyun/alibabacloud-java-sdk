@@ -89,12 +89,12 @@ public class GetModuleVersionResponseBody extends TeaModel {
         /**
          * <p>The source of the version. Valid values:</p>
          * <ul>
-         * <li>OSS: imported from OSS</li>
-         * <li>Registry: created by using a template in the template center</li>
-         * <li>ExportTask: referenced from a template exported by a resource export task</li>
-         * <li>Upload: uploaded as a file</li>
-         * <li>Shared: cloned from a shared template</li>
-         * <li>Editor: edited online</li>
+         * <li>OSS: imported from OSS.</li>
+         * <li>Registry: created from a template in the template center.</li>
+         * <li>ExportTask: referenced from a template exported by a resource export task.</li>
+         * <li>Upload: uploaded as a file.</li>
+         * <li>Shared: cloned from a shared template.</li>
+         * <li>Editor: edited online.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class GetModuleVersionResponseBody extends TeaModel {
         public String sourcePath;
 
         /**
-         * <p>The path value of the state file corresponding to the template. Currently, only OSS paths are supported. The value is in the oss::<OSS path of the file>/terraform.tfstate format.</p>
+         * <p>The path value of the state file corresponding to the template. This parameter is applicable only to OSS paths. The value is in the oss::<OSS path of the file>/terraform.tfstate format.</p>
          * 
          * <strong>example:</strong>
          * <p>oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/terraform.tfstate">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/terraform.tfstate</a></p>
@@ -128,6 +128,9 @@ public class GetModuleVersionResponseBody extends TeaModel {
 
         /**
          * <p>The Terraform content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;variables&quot;:[{&quot;name&quot;:&quot;vpc_name&quot;,&quot;defaultValue&quot;:&quot;vpc-test&quot;}]}</p>
          */
         @NameInMap("terraformContext")
         public java.util.Map<String, ?> terraformContext;
@@ -135,8 +138,8 @@ public class GetModuleVersionResponseBody extends TeaModel {
         /**
          * <p>The version generation strategy. Valid values:</p>
          * <ul>
-         * <li>Manual: manually generated version (default)</li>
-         * <li>SourcePathUpdated: a new version is generated when sourcePath is modified</li>
+         * <li>Manual: manually generated version. This is the default value.</li>
+         * <li>SourcePathUpdated: a new version is generated when sourcePath is modified.</li>
          * </ul>
          * 
          * <strong>example:</strong>

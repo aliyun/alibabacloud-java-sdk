@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStackResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>C7070EC3-DF66-58BA-A1DD-A8574FF53143</p>
@@ -99,7 +99,7 @@ public class GetStackResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The current configuration version number, such as v1. The initial value is v1. The version number is incremented each time the stack is updated or refreshed and the configuration is changed.</p>
+         * <p>The current configuration version number, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -135,7 +135,7 @@ public class GetStackResponseBody extends TeaModel {
         public String ramRole;
 
         /**
-         * <p>Indicates whether to skip property constraint validation. Default value: false.</p>
+         * <p>Specifies whether to skip property constraint validation. Default value: false.</p>
          */
         @NameInMap("skipPropertyValidation")
         public Boolean skipPropertyValidation;
@@ -143,8 +143,8 @@ public class GetStackResponseBody extends TeaModel {
         /**
          * <p>The configuration source of the stack. Valid values:</p>
          * <ul>
-         * <li>OSS: templates from OSS.</li>
-         * <li>IAC_SERVICE_MODULE: templates created in the IaC service module.</li>
+         * <li>OSS: templates stored in Object Storage Service (OSS).</li>
+         * <li>IAC_SERVICE_MODULE: templates created in the IaC service console.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,9 +154,9 @@ public class GetStackResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The path value of the configuration source, which can be up to 1,000 characters in length.</p>
+         * <p>The path of the configuration source. The value can be up to 1,000 characters in length.</p>
          * <ul>
-         * <li>If the source is OSS, the value is in the oss::<file URL> format and must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</li>
+         * <li>If the source is OSS, the value is in the format of oss::<file URL>. The file must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</li>
          * <li>If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.</li>
          * </ul>
          * 
@@ -167,7 +167,7 @@ public class GetStackResponseBody extends TeaModel {
         public String sourcePath;
 
         /**
-         * <p>The unique identifier of the stack after creation.</p>
+         * <p>The unique identifier of the stack.</p>
          * 
          * <strong>example:</strong>
          * <p>stack-as1d4vld898ppnqxxxxxx</p>
@@ -186,43 +186,43 @@ public class GetStackResponseBody extends TeaModel {
          * </thead>
          * <tbody><tr>
          * <td>Creating</td>
-         * <td>Creating</td>
+         * <td>The stack is being created.</td>
          * </tr>
          * <tr>
          * <td>Created</td>
-         * <td>Created</td>
+         * <td>The stack is created.</td>
          * </tr>
          * <tr>
          * <td>Waiting</td>
-         * <td>Waiting for deployment</td>
+         * <td>The stack is waiting for deployment.</td>
          * </tr>
          * <tr>
          * <td>Deploying</td>
-         * <td>Deploying</td>
+         * <td>The stack is being deployed.</td>
          * </tr>
          * <tr>
          * <td>Deployed</td>
-         * <td>Deployed</td>
+         * <td>The stack is deployed.</td>
          * </tr>
          * <tr>
          * <td>Errored</td>
-         * <td>Deployment failed</td>
+         * <td>The stack deployment failed.</td>
          * </tr>
          * <tr>
          * <td>Deleting</td>
-         * <td>Deleting</td>
+         * <td>The stack is being deleted.</td>
          * </tr>
          * <tr>
          * <td>Deleted</td>
-         * <td>Deleted</td>
+         * <td>The stack is deleted.</td>
          * </tr>
          * <tr>
          * <td>DeleteFailed</td>
-         * <td>Deletion failed</td>
+         * <td>The stack deletion failed.</td>
          * </tr>
          * <tr>
          * <td>DetectTriggered</td>
-         * <td>Drift detection triggered successfully</td>
+         * <td>Drift detection is triggered.</td>
          * </tr>
          * </tbody></table>
          * 
@@ -233,7 +233,7 @@ public class GetStackResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The trigger method for stack deployment. This field is not available to the public. Valid values:</p>
+         * <p>The trigger strategy for stack deployment. This field is not publicly available. Valid values:</p>
          * <ul>
          * <li>SetUpdated: triggered by file changes.</li>
          * </ul>
@@ -245,7 +245,7 @@ public class GetStackResponseBody extends TeaModel {
         public String triggerStrategy;
 
         /**
-         * <p>The directory where the deployment and component configuration files of the stack are located. The value is / for the root directory.</p>
+         * <p>The directory where the deployment and component configuration files of the stack are located. Set to / for the root directory.</p>
          * 
          * <strong>example:</strong>
          * <p>/</p>

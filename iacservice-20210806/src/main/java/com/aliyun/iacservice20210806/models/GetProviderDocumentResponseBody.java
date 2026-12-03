@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetProviderDocumentResponseBody extends TeaModel {
     /**
-     * <p>The Terraform provider resource document.</p>
+     * <p>The Terraform provider resource documentation.</p>
+     * 
+     * <strong>example:</strong>
+     * <h1>alicloud_route_table</h1>
+     * <p>Terraform resource documentation.</p>
      */
     @NameInMap("document")
     public String document;

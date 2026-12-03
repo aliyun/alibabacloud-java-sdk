@@ -16,7 +16,7 @@ public class RemoveSharedAccountsShrinkRequest extends TeaModel {
      * <ul>
      * <li><p>If the type is Namespace, the value is the workspace name. </p>
      * </li>
-     * <li><p>If the type is RegistryModule, the value is \<namespaceName>/\<ModuleName>.</p>
+     * <li><p>If the type is RegistryModule, the value is &lt;namespaceName&gt;/&lt;ModuleName&gt;.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

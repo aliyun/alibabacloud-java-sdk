@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListStacksResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results returned.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListStacksResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. This parameter is empty if no more pages are available.</p>
+     * <p>The pagination token. This value is empty if there is no next page.</p>
      * 
      * <strong>example:</strong>
      * <p>LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=</p>
@@ -93,7 +93,7 @@ public class ListStacksResponseBody extends TeaModel {
 
     public static class ListStacksResponseBodyStacks extends TeaModel {
         /**
-         * <p>The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-07T02:21:28Z</p>
@@ -102,7 +102,7 @@ public class ListStacksResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the stack.</p>
+         * <p>The stack description.</p>
          * 
          * <strong>example:</strong>
          * <p>description of stack</p>
@@ -122,8 +122,8 @@ public class ListStacksResponseBody extends TeaModel {
         /**
          * <p>The creation source. Valid values:</p>
          * <ul>
-         * <li>OSS: a template stored in Object Storage Service (OSS).</li>
-         * <li>IAC_SERVICE_MODULE: a template created in the automation service console.</li>
+         * <li>OSS: Templates from OSS.</li>
+         * <li>IAC_SERVICE_MODULE: Templates created in the automation service desk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,10 +133,10 @@ public class ListStacksResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The path value of the configuration source. The value cannot exceed 1000 characters.</p>
+         * <p>The path value of the configuration source, which cannot exceed 1,000 characters.</p>
          * <ul>
-         * <li>If the source is OSS, the value is in the format oss::<file link> and must be a zip file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a></li>
-         * <li>If the source is IAC_SERVICE_MODULE, the value is a template ID. Example: mod-xxxxx</li>
+         * <li>If the source is OSS, the value is oss::<file URL>. The file must be a ZIP file, such as oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</li>
+         * <li>If the source is IAC_SERVICE_MODULE, the value is <template ID>, such as mod-xxxxx.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ListStacksResponseBody extends TeaModel {
         public String sourcePath;
 
         /**
-         * <p>The description of the stack.</p>
+         * <p>The stack description.</p>
          * 
          * <strong>example:</strong>
          * <p>description of stack</p>
@@ -155,7 +155,7 @@ public class ListStacksResponseBody extends TeaModel {
         public String stackDescription;
 
         /**
-         * <p>The stack ID, which is the unique identifier generated after the stack is created.</p>
+         * <p>The unique identifier of the stack after it is created.</p>
          * 
          * <strong>example:</strong>
          * <p>stack-as1d4vld898ppnqxxxxxx</p>
@@ -164,7 +164,7 @@ public class ListStacksResponseBody extends TeaModel {
         public String stackId;
 
         /**
-         * <p>The stack name (deprecated). Use name instead.</p>
+         * <p><strong>[Deprecated]</strong> The stack name. Use name instead.</p>
          * 
          * <strong>example:</strong>
          * <p>stack-test</p>
@@ -183,39 +183,39 @@ public class ListStacksResponseBody extends TeaModel {
          * </thead>
          * <tbody><tr>
          * <td>Creating</td>
-         * <td>Being created.</td>
+         * <td>Creating</td>
          * </tr>
          * <tr>
          * <td>Created</td>
-         * <td>Created.</td>
+         * <td>Created</td>
          * </tr>
          * <tr>
          * <td>Waiting</td>
-         * <td>Waiting for deployment.</td>
+         * <td>Waiting for deployment</td>
          * </tr>
          * <tr>
          * <td>Deploying</td>
-         * <td>Being deployed.</td>
+         * <td>Deploying</td>
          * </tr>
          * <tr>
          * <td>Deployed</td>
-         * <td>Deployed.</td>
+         * <td>Deployed</td>
          * </tr>
          * <tr>
          * <td>Errored</td>
-         * <td>Deployment failed.</td>
+         * <td>Deployment failed</td>
          * </tr>
          * <tr>
          * <td>Deleting</td>
-         * <td>Being deleted.</td>
+         * <td>Deleting</td>
          * </tr>
          * <tr>
          * <td>Deleted</td>
-         * <td>Deleted.</td>
+         * <td>Deleted</td>
          * </tr>
          * <tr>
          * <td>DeleteFailed</td>
-         * <td>Deletion failed.</td>
+         * <td>Deletion failed</td>
          * </tr>
          * </tbody></table>
          * 

@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class GetStackDeploymentsResponseBody extends TeaModel {
     /**
      * <p>The deployment results of the stack.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[]</p>
      */
     @NameInMap("deployments")
     public java.util.List<GetStackDeploymentsResponseBodyDeployments> deployments;
@@ -20,7 +23,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +62,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
 
     public static class GetStackDeploymentsResponseBodyDeploymentsConfig extends TeaModel {
         /**
-         * <p>Specifies whether to automatically execute the task. Default value: <strong>false</strong>. Valid values: <strong>false</strong>: no. <strong>true</strong>: yes.</p>
+         * <p>Specifies whether to automatically execute the task. Default value: false. Valid values: - <strong>false</strong>: No. - <strong>true</strong>: Yes.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -68,7 +71,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public Boolean autoApply;
 
         /**
-         * <p>Specifies whether the job is a destroy job.</p>
+         * <p>Specifies whether the job is a destruction job.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -110,7 +113,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The expression. You can reference component outputs in the format of component.{Component name}.{Component output name}.</p>
+         * <p>The expression. You can reference component outputs in the format of component.{component name}.{component output name}.</p>
          * 
          * <strong>example:</strong>
          * <p>component.sls.project_name</p>
@@ -221,11 +224,14 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the parameter is a sensitive parameter. The values of sensitive parameters are invisible in both the console and API responses. Valid values:</p>
+         * <p>Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:</p>
          * <ul>
-         * <li>true: The parameter is a sensitive parameter.</li>
-         * <li>false: The parameter is not a sensitive parameter.</li>
+         * <li>true: Sensitive value.</li>
+         * <li>false: Non-sensitive value.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         @NameInMap("sensitive")
         public Boolean sensitive;
@@ -367,13 +373,16 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * <p>The difference information of the resource change.</p>
          * 
          * <strong>example:</strong>
-         * <p>~ resource \&quot;alicloud_log_store\&quot; \&quot;default\&quot; {\n        id                    = \&quot;alb-log-project-v1-ph-xxxxx:alb-log-store-ph\&quot;\n      ~ max_split_shard_count = 64 -&gt; 32\n        name                  = \&quot;alb-log-store-ph\&quot;\n\n        # (13 unchanged attributes hidden)\n    }</p>
+         * <p>~ resource &quot;alicloud_log_store&quot; &quot;default&quot; {\n        id                    = &quot;alb-log-project-v1-ph-xxxxx:alb-log-store-ph&quot;\n      ~ max_split_shard_count = 64 -&gt; 32\n        name                  = &quot;alb-log-store-ph&quot;\n\n        # (13 unchanged attributes hidden)\n    }</p>
          */
         @NameInMap("change")
         public String change;
 
         /**
          * <p>The types of specific resource change actions included in this resource change.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>update</p>
          */
         @NameInMap("resourceActions")
         public java.util.List<String> resourceActions;
@@ -425,7 +434,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * <li>create: All resource changes in the component are creations.</li>
          * <li>delete: All resource changes in the component are deletions.</li>
          * <li>read: All resource changes in the component are reads.</li>
-         * <li>update: The resource changes in the component include two or more change types, such as creations, deletions, or reads.</li>
+         * <li>update: The resource changes in the component include two or more change types among creation, deletion, and read.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -436,12 +445,18 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
 
         /**
          * <p>The number of resources to be created, updated, and destroyed in this deployment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("moduleActionDetail")
         public GetStackDeploymentsResponseBodyDeploymentsPlanOutputsModuleActionDetail moduleActionDetail;
 
         /**
          * <p>The resource change information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("resourceChanges")
         public java.util.List<GetStackDeploymentsResponseBodyDeploymentsPlanOutputsResourceChanges> resourceChanges;
@@ -496,7 +511,37 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
 
     public static class GetStackDeploymentsResponseBodyDeployments extends TeaModel {
         /**
+         * <p>The code source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IAC_MODULE</p>
+         */
+        @NameInMap("codeSource")
+        public String codeSource;
+
+        /**
+         * <p>The code source path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iacservice:mod-xx</p>
+         */
+        @NameInMap("codeSourcePath")
+        public String codeSourcePath;
+
+        /**
+         * <p>The code version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        @NameInMap("codeVersion")
+        public String codeVersion;
+
+        /**
          * <p>The configuration items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("config")
         public GetStackDeploymentsResponseBodyDeploymentsConfig config;
@@ -520,7 +565,7 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The name of the deployment.</p>
+         * <p>The deployment name.</p>
          * 
          * <strong>example:</strong>
          * <p>production</p>
@@ -558,8 +603,10 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         /**
          * <p>The execution type. Valid values:</p>
          * <ul>
-         * <li>Manual: manual execution. This is the default value.</li>
-         * <li>Auto: automatic execution.</li>
+         * <li><p>Manual: Manual execution. This is the default value.</p>
+         * </li>
+         * <li><p>Auto: Automatic execution.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -569,10 +616,10 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public String executeType;
 
         /**
-         * <p>The cause of the failure.</p>
+         * <p>The cause of failure.</p>
          * 
          * <strong>example:</strong>
-         * <p>\n Error: Invalid value for input variable\n \n   on main.tf line 17, in module \&quot;alb\&quot;:\n   17:   log_project           = var.log_project.project_name\n \n The given value is not suitable for module.alb.var.log_project declared at\n modules/alb/main.tf:34,1-23: string required.\n╵\n</p>
+         * <p>\n Error: Invalid value for input variable\n \n   on main.tf line 17, in module &quot;alb&quot;:\n   17:   log_project           = var.log_project.project_name\n \n The given value is not suitable for module.alb.var.log_project declared at\n modules/alb/main.tf:34,1-23: string required.\n╵\n</p>
          */
         @NameInMap("failedReason")
         public String failedReason;
@@ -597,24 +644,33 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
 
         /**
          * <p>The outputs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("outputs")
         public java.util.List<GetStackDeploymentsResponseBodyDeploymentsOutputs> outputs;
 
         /**
          * <p>The content of the parameter set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;region&quot;: &quot;cn-hangzhou&quot;, &quot;vpcId&quot;: &quot;vpc-bp1loh2jw0gplg8li2ezn&quot;, &quot;functionName&quot;: &quot;filemgr-cn-hangzhou-080564b131&quot;, &quot;mountPointsServerAddr&quot;: &quot;080564b131-jkc81.cn-hangzhou.nas.aliyuncs.com&quot;}</p>
          */
         @NameInMap("parameters")
         public java.util.List<GetStackDeploymentsResponseBodyDeploymentsParameters> parameters;
 
         /**
          * <p>The output results of the state file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("planOutputs")
         public java.util.List<GetStackDeploymentsResponseBodyDeploymentsPlanOutputs> planOutputs;
 
         /**
-         * <p>The deployment status. Valid values:</p>
+         * <p>The deployment status.</p>
          * <table>
          * <thead>
          * <tr>
@@ -624,35 +680,35 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * </thead>
          * <tbody><tr>
          * <td>Pending</td>
-         * <td>The initial status after the deployment is created.</td>
+         * <td>The initial state after the deployment is created.</td>
          * </tr>
          * <tr>
          * <td>PriorityQueued</td>
-         * <td>The deployment is queued with priority.</td>
+         * <td>Queued with priority.</td>
          * </tr>
          * <tr>
          * <td>PlanQueued</td>
-         * <td>The deployment is queued and waiting for an available workflow after it is created.</td>
+         * <td>The deployment is queued and waiting because no workflow is available after creation.</td>
          * </tr>
          * <tr>
          * <td>ApplyQueued</td>
-         * <td>The deployment is queued and waiting for an available workflow during execution.</td>
+         * <td>The deployment is queued and waiting because no workflow is available during execution.</td>
          * </tr>
          * <tr>
          * <td>Planning</td>
-         * <td>The deployment is in the plan phase.</td>
+         * <td>The deployment is in the Plan phase.</td>
          * </tr>
          * <tr>
          * <td>Planned</td>
-         * <td>The deployment has completed the plan phase.</td>
+         * <td>The deployment has completed the Plan phase.</td>
          * </tr>
          * <tr>
          * <td>ConfigProactiveInProgress</td>
-         * <td>The compliance precheck is in progress.</td>
+         * <td>The compliance pre-check is in progress.</td>
          * </tr>
          * <tr>
          * <td>ConfigProactiveSuccess</td>
-         * <td>The compliance precheck is successful.</td>
+         * <td>The compliance pre-check succeeded.</td>
          * </tr>
          * <tr>
          * <td>DetectInProgress</td>
@@ -660,19 +716,19 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * </tr>
          * <tr>
          * <td>ImportQueued</td>
-         * <td>The deployment is queued and waiting for an available workflow during the import phase.</td>
+         * <td>The deployment is queued and waiting because no workflow is available during import.</td>
          * </tr>
          * <tr>
          * <td>Importing</td>
-         * <td>The deployment is in the import phase.</td>
+         * <td>The deployment is in the Import phase.</td>
          * </tr>
          * <tr>
          * <td>Imported</td>
-         * <td>The deployment has completed the import phase.</td>
+         * <td>The deployment has completed the Import phase.</td>
          * </tr>
          * <tr>
          * <td>StateQueued</td>
-         * <td>The deployment is queued and waiting for an available workflow during the state command execution.</td>
+         * <td>The deployment is queued and waiting because no workflow is available during state command execution.</td>
          * </tr>
          * <tr>
          * <td>Stating</td>
@@ -684,19 +740,19 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * </tr>
          * <tr>
          * <td>Confirmed</td>
-         * <td>The deployment is confirmed after the plan phase.</td>
+         * <td>The deployment is confirmed after the Plan phase.</td>
          * </tr>
          * <tr>
          * <td>PlannedAndFinished</td>
-         * <td>The deployment is in the final state because no differences are found after the plan phase.</td>
+         * <td>The deployment reaches the final state after the Plan phase because no differences are found.</td>
          * </tr>
          * <tr>
          * <td>Applying</td>
-         * <td>The deployment is in the apply phase.</td>
+         * <td>The deployment is in the Apply phase.</td>
          * </tr>
          * <tr>
          * <td>Applied</td>
-         * <td>The deployment has completed the apply phase.</td>
+         * <td>The deployment has completed the Apply phase.</td>
          * </tr>
          * <tr>
          * <td>Discarded</td>
@@ -704,15 +760,15 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
          * </tr>
          * <tr>
          * <td>Errored</td>
-         * <td>An error occurred during the deployment execution, and the deployment enters the final state.</td>
+         * <td>An error occurred during the execution of the deployment, and it enters the final state.</td>
          * </tr>
          * <tr>
          * <td>ConfigProactiveFailure</td>
-         * <td>The compliance precheck failed.</td>
+         * <td>The compliance pre-check failed.</td>
          * </tr>
          * <tr>
          * <td>Canceled</td>
-         * <td>The deployment execution is canceled, and the deployment enters the final state.</td>
+         * <td>The execution of the deployment is canceled, and it enters the final state.</td>
          * </tr>
          * </tbody></table>
          * 
@@ -734,6 +790,30 @@ public class GetStackDeploymentsResponseBody extends TeaModel {
         public static GetStackDeploymentsResponseBodyDeployments build(java.util.Map<String, ?> map) throws Exception {
             GetStackDeploymentsResponseBodyDeployments self = new GetStackDeploymentsResponseBodyDeployments();
             return TeaModel.build(map, self);
+        }
+
+        public GetStackDeploymentsResponseBodyDeployments setCodeSource(String codeSource) {
+            this.codeSource = codeSource;
+            return this;
+        }
+        public String getCodeSource() {
+            return this.codeSource;
+        }
+
+        public GetStackDeploymentsResponseBodyDeployments setCodeSourcePath(String codeSourcePath) {
+            this.codeSourcePath = codeSourcePath;
+            return this;
+        }
+        public String getCodeSourcePath() {
+            return this.codeSourcePath;
+        }
+
+        public GetStackDeploymentsResponseBodyDeployments setCodeVersion(String codeVersion) {
+            this.codeVersion = codeVersion;
+            return this;
+        }
+        public String getCodeVersion() {
+            return this.codeVersion;
         }
 
         public GetStackDeploymentsResponseBodyDeployments setConfig(GetStackDeploymentsResponseBodyDeploymentsConfig config) {

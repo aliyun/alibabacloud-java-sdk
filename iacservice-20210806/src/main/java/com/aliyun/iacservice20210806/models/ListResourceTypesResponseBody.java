@@ -96,7 +96,7 @@ public class ListResourceTypesResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Route Table</p>
+         * <p>Route table</p>
          */
         @NameInMap("description")
         public String description;
@@ -114,7 +114,7 @@ public class ListResourceTypesResponseBody extends TeaModel {
          * <p>The product name.</p>
          * 
          * <strong>example:</strong>
-         * <p>专有网络VPC</p>
+         * <p>VPC</p>
          */
         @NameInMap("productName")
         public String productName;
@@ -138,7 +138,7 @@ public class ListResourceTypesResponseBody extends TeaModel {
         public String resourceListPageUrl;
 
         /**
-         * <p>The Alibaba Cloud resource type in the format of ALIYUN::\<cloud service>::\<resource type>.</p>
+         * <p>The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.</p>
          * 
          * <strong>example:</strong>
          * <p>ALIYUN::VPC::VPC</p>
@@ -165,7 +165,7 @@ public class ListResourceTypesResponseBody extends TeaModel {
         public String statusStartVersion;
 
         /**
-         * <p>The product subcategory in Terraform.</p>
+         * <p>The subcategory of the product in Terraform.</p>
          * 
          * <strong>example:</strong>
          * <p>VPC</p>
@@ -204,7 +204,7 @@ public class ListResourceTypesResponseBody extends TeaModel {
          * <p>The title.</p>
          * 
          * <strong>example:</strong>
-         * <p>Route Table</p>
+         * <p>Route table</p>
          */
         @NameInMap("title")
         public String title;

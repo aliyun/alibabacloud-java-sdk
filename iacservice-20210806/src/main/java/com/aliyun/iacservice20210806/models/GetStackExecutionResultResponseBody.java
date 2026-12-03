@@ -29,7 +29,12 @@ public class GetStackExecutionResultResponseBody extends TeaModel {
     public String triggerId;
 
     /**
-     * <p>The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).</p>
+     * <p>The overall execution status of the current trigger task. Valid values:</p>
+     * <ul>
+     * <li>Waiting: Processing.</li>
+     * <li>Success: Processed successfully.</li>
+     * <li>Errored: Processing failed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -159,6 +164,9 @@ public class GetStackExecutionResultResponseBody extends TeaModel {
 
         /**
          * <p>The error code for the stack execution.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>InvalidOperation.StackStatus</p>
          */
         @NameInMap("errorCode")
         public String errorCode;
@@ -173,7 +181,7 @@ public class GetStackExecutionResultResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The unique ID of the stack.</p>
+         * <p>The unique identifier of the stack.</p>
          * 
          * <strong>example:</strong>
          * <p>stack-al181av2bloah5s53hacbp4</p>

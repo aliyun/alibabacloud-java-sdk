@@ -316,8 +316,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</p>
      * <ul>
-     * <li>Module: template</li>
-     * <li>ModuleVersion: template version</li>
+     * <li>Module: template.</li>
+     * <li>ModuleVersion: template version.</li>
      * <li>Task: task.</li>
      * </ul>
      * 
@@ -366,8 +366,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>After you create a parameter set, you must associate it with a resource. Valid values for the resource type:</p>
      * <ul>
-     * <li>Module: template</li>
-     * <li>ModuleVersion: template version</li>
+     * <li>Module: template.</li>
+     * <li>ModuleVersion: template version.</li>
      * <li>Task: task.</li>
      * </ul>
      * 
@@ -438,12 +438,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request Description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li>When <code>triggerType</code> is set to <code>Cron</code>, a valid <code>cronExpression</code> must be provided.  </li>
-     * <li>Each element in the <code>alarmConfigs</code> list must specify the alerting method <code>type</code> and the corresponding alerting address <code>address</code>.  </li>
-     * <li>If the <code>enabled</code> parameter is not explicitly set, its default value is <code>true</code>, meaning newly created detection configurations are enabled by default.  </li>
-     * <li>It is recommended to use a UUID as the value of <code>clientToken</code> to ensure request idempotence.</li>
+     * <li>If triggerType is set to Cron, a valid cronExpression must be provided.</li>
+     * <li>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</li>
+     * <li>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</li>
+     * <li>Use a UUID as the value of clientToken to ensure the idempotence of the request.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -505,12 +505,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request Description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li>When <code>triggerType</code> is set to <code>Cron</code>, a valid <code>cronExpression</code> must be provided.  </li>
-     * <li>Each element in the <code>alarmConfigs</code> list must specify the alerting method <code>type</code> and the corresponding alerting address <code>address</code>.  </li>
-     * <li>If the <code>enabled</code> parameter is not explicitly set, its default value is <code>true</code>, meaning newly created detection configurations are enabled by default.  </li>
-     * <li>It is recommended to use a UUID as the value of <code>clientToken</code> to ensure request idempotence.</li>
+     * <li>If triggerType is set to Cron, a valid cronExpression must be provided.</li>
+     * <li>Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.</li>
+     * <li>If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.</li>
+     * <li>Use a UUID as the value of clientToken to ensure the idempotence of the request.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -851,15 +851,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
-     * <li>This operation creates a new parameter set.</li>
+     * <li>This operation creates a parameter set.</li>
      * <li>The <code>name</code> field is required and can be up to 128 characters in length.</li>
      * <li>Each element in the <code>parameters</code> array must contain the <code>name</code> field. Other fields are optional.</li>
-     * <li>Use the <code>clientToken</code> field to ensure idempotence of the request.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The request header must contain authentication information to ensure secure access.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a new parameter set. You can set the name, description, and parameter list.</p>
+     * <p>Creates a parameter set.</p>
      * 
      * @param request CreateParameterSetRequest
      * @param headers map
@@ -907,15 +907,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
-     * <li>This operation creates a new parameter set.</li>
+     * <li>This operation creates a parameter set.</li>
      * <li>The <code>name</code> field is required and can be up to 128 characters in length.</li>
      * <li>Each element in the <code>parameters</code> array must contain the <code>name</code> field. Other fields are optional.</li>
-     * <li>Use the <code>clientToken</code> field to ensure idempotence of the request.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The request header must contain authentication information to ensure secure access.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a new parameter set. You can set the name, description, and parameter list.</p>
+     * <p>Creates a parameter set.</p>
      * 
      * @param request CreateParameterSetRequest
      * @return CreateParameterSetResponse
@@ -1621,7 +1621,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a parameter set.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified parameter set by its ID.</p>
+     * <p>Deletes a specified parameter set by parameter set ID.</p>
      * 
      * @param request DeleteParameterSetRequest
      * @param headers map
@@ -1652,7 +1652,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a parameter set.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified parameter set by its ID.</p>
+     * <p>Deletes a specified parameter set by parameter set ID.</p>
      * 
      * @param request DeleteParameterSetRequest
      * @return DeleteParameterSetResponse
@@ -2222,7 +2222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</p>
+     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</p>
      * 
      * <b>summary</b> : 
      * <p>Executes an official Alibaba Cloud Terraform module.</p>
@@ -2263,7 +2263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.</p>
+     * <p>This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.</p>
      * 
      * <b>summary</b> : 
      * <p>Executes an official Alibaba Cloud Terraform module.</p>
@@ -2586,7 +2586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve drift detection configuration</p>
+     * <p>Retrieves the drift detection configuration.</p>
      * 
      * @param request GetDetectConfigRequest
      * @param headers map
@@ -2614,7 +2614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve drift detection configuration</p>
+     * <p>Retrieves the drift detection configuration.</p>
      * 
      * @param request GetDetectConfigRequest
      * @return GetDetectConfigResponse
@@ -2756,7 +2756,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Rate limit per user: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves job information.</p>
@@ -2793,7 +2793,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Rate limit per user: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves job information.</p>
@@ -2859,7 +2859,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
+     * <p>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific version of a specified template.</p>
@@ -2891,7 +2891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
+     * <p>You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific version of a specified template.</p>
@@ -2906,16 +2906,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the download URL for the code of a template version.</p>
+     * 
+     * @param request GetModuleVersionCodeRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetModuleVersionCodeResponse
+     */
+    public GetModuleVersionCodeResponse getModuleVersionCodeWithOptions(String moduleId, String moduleVersion, GetModuleVersionCodeRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetModuleVersionCode"),
+            new TeaPair("version", "2021-08-06"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/modules/" + com.aliyun.openapiutil.Client.getEncodeParam(moduleId) + "/versions/" + com.aliyun.openapiutil.Client.getEncodeParam(moduleVersion) + "/code"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetModuleVersionCodeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the download URL for the code of a template version.</p>
+     * 
+     * @param request GetModuleVersionCodeRequest
+     * @return GetModuleVersionCodeResponse
+     */
+    public GetModuleVersionCodeResponse getModuleVersionCode(String moduleId, String moduleVersion, GetModuleVersionCodeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getModuleVersionCodeWithOptions(moduleId, moduleVersion, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation retrieves detailed parameter set information by specifying a <code>parameterSetId</code>.</li>
+     * <li>This operation retrieves detailed parameter set information by using the specified <code>parameterSetId</code>.</li>
      * <li>Authentication is required to access this operation.</li>
      * <li>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a parameter set by parameter set ID.</p>
+     * <p>Retrieves the details of a single parameter set based on the parameter set ID.</p>
      * 
      * @param request GetParameterSetRequest
      * @param headers map
@@ -2945,13 +2986,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation retrieves detailed parameter set information by specifying a <code>parameterSetId</code>.</li>
+     * <li>This operation retrieves detailed parameter set information by using the specified <code>parameterSetId</code>.</li>
      * <li>Authentication is required to access this operation.</li>
      * <li>If the request is successful, detailed data including the parameter set name, description, and parameter list is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a parameter set by parameter set ID.</p>
+     * <p>Retrieves the details of a single parameter set based on the parameter set ID.</p>
      * 
      * @param request GetParameterSetRequest
      * @return GetParameterSetResponse
@@ -3005,7 +3046,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the Terraform provider resource document.</p>
+     * <p>Retrieves the Terraform provider resource documentation.</p>
      * 
      * @param request GetProviderDocumentRequest
      * @param headers map
@@ -3043,7 +3084,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the Terraform provider resource document.</p>
+     * <p>Retrieves the Terraform provider resource documentation.</p>
      * 
      * @param request GetProviderDocumentRequest
      * @return GetProviderDocumentResponse
@@ -3425,7 +3466,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the stack trigger results.</p>
+     * <p>Retrieves the trigger results of a stack.</p>
      * 
      * @param request GetStackExecutionResultRequest
      * @param headers map
@@ -3453,7 +3494,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the stack trigger results.</p>
+     * <p>Retrieves the trigger results of a stack.</p>
      * 
      * @param request GetStackExecutionResultRequest
      * @return GetStackExecutionResultResponse
@@ -3513,10 +3554,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</p>
+     * <p>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the state file detection results.</p>
+     * <p>Retrieves the detection results of state files.</p>
      * 
      * @param request GetTerraformStateDetectionRequest
      * @param headers map
@@ -3544,10 +3585,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.</p>
+     * <p>This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the state file detection results.</p>
+     * <p>Retrieves the detection results of state files.</p>
      * 
      * @param request GetTerraformStateDetectionRequest
      * @return GetTerraformStateDetectionResponse
@@ -3560,7 +3601,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List drift detection associations</p>
+     * <p>Lists the associations for drift detection.</p>
      * 
      * @param request ListDetectConfigRelationsRequest
      * @param headers map
@@ -3602,7 +3643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List drift detection associations</p>
+     * <p>Lists the associations for drift detection.</p>
      * 
      * @param request ListDetectConfigRelationsRequest
      * @return ListDetectConfigRelationsResponse
@@ -3615,7 +3656,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List drift detection configurations</p>
+     * <p>Lists drift detection configurations.</p>
      * 
      * @param request ListDetectConfigsRequest
      * @param headers map
@@ -3657,7 +3698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List drift detection configurations</p>
+     * <p>Lists drift detection configurations.</p>
      * 
      * @param request ListDetectConfigsRequest
      * @return ListDetectConfigsResponse
@@ -4028,10 +4069,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Single-user call frequency: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of jobs.</p>
+     * <p>Queries the list of jobs.</p>
      * 
      * @param request ListJobsRequest
      * @param headers map
@@ -4081,10 +4122,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Single-user call frequency: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of jobs.</p>
+     * <p>Queries the list of jobs.</p>
      * 
      * @param request ListJobsRequest
      * @return ListJobsResponse
@@ -4259,7 +4300,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the parameter sets associated with a resource.</p>
+     * <p>Queries the parameter sets associated with a resource.</p>
      * 
      * @param request ListParameterSetRelationRequest
      * @param headers map
@@ -4297,7 +4338,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the parameter sets associated with a resource.</p>
+     * <p>Queries the parameter sets associated with a resource.</p>
      * 
      * @param request ListParameterSetRelationRequest
      * @return ListParameterSetRelationResponse
@@ -4310,16 +4351,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</p>
-     * <h3>Notes</h3>
+     * <h2>Request description</h2>
+     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</p>
+     * <h3>Special notes</h3>
      * <ul>
      * <li>The <code>keyword</code> parameter can be used to fuzzy match parameter sets by name or description.</li>
-     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</li>
+     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries and retrieves a paginated list of parameter sets with keyword search support.</p>
+     * <p>Queries a paginated list of parameter sets and supports keyword search.</p>
      * 
      * @param request ListParameterSetsRequest
      * @param headers map
@@ -4365,16 +4406,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.</p>
-     * <h3>Notes</h3>
+     * <h2>Request description</h2>
+     * <p>This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.</p>
+     * <h3>Special notes</h3>
      * <ul>
      * <li>The <code>keyword</code> parameter can be used to fuzzy match parameter sets by name or description.</li>
-     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.</li>
+     * <li>Pagination is controlled by <code>pageNumber</code> and <code>pageSize</code>. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries and retrieves a paginated list of parameter sets with keyword search support.</p>
+     * <p>Queries a paginated list of parameter sets and supports keyword search.</p>
      * 
      * @param request ListParameterSetsRequest
      * @return ListParameterSetsResponse
@@ -4878,11 +4919,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</p>
+     * <h2>Request description</h2>
+     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of resource types by filter conditions with pagination support.</p>
+     * <p>Retrieves a paginated list of resource types based on specified filter conditions.</p>
      * 
      * @param tmpReq ListResourceTypesRequest
      * @param headers map
@@ -4962,11 +5003,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.</p>
+     * <h2>Request description</h2>
+     * <p>This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of resource types by filter conditions with pagination support.</p>
+     * <p>Retrieves a paginated list of resource types based on specified filter conditions.</p>
      * 
      * @param request ListResourceTypesRequest
      * @return ListResourceTypesResponse
@@ -5042,7 +5083,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries stack configurations.</p>
+     * <p>Queries the stack configurations.</p>
      * 
      * @param request ListStackConfigsRequest
      * @param headers map
@@ -5088,7 +5129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries stack configurations.</p>
+     * <p>Queries the stack configurations.</p>
      * 
      * @param request ListStackConfigsRequest
      * @return ListStackConfigsResponse
@@ -5326,8 +5367,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-     * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
+     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+     * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
      * 
      * <b>summary</b> : 
      * <p>Imports and removes resources from state files.</p>
@@ -5384,8 +5425,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
-     * Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
+     * <p>This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
+     * Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.</p>
      * 
      * <b>summary</b> : 
      * <p>Imports and removes resources from state files.</p>
@@ -6057,10 +6098,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Operation description</h2>
      * <ul>
      * <li>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</li>
-     * <li>If the request includes the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
-     * <li>The <code>clientToken</code> field can be used to ensure the idempotence of the request.</li>
+     * <li>If the request contains the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The update operation requires a valid <code>parameterSetId</code> as a path parameter.</li>
-     * <li>The request must include authentication information to pass identity verification.</li>
+     * <li>The request must carry authentication information to pass identity verification.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6109,10 +6150,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Operation description</h2>
      * <ul>
      * <li>This operation allows you to modify the basic information of an existing parameter set, including the name and description.</li>
-     * <li>If the request includes the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
-     * <li>The <code>clientToken</code> field can be used to ensure the idempotence of the request.</li>
+     * <li>If the request contains the <code>parameters</code> field, the parameter list in the parameter set is updated.</li>
+     * <li>You can use the <code>clientToken</code> field to ensure the idempotence of the request.</li>
      * <li>The update operation requires a valid <code>parameterSetId</code> as a path parameter.</li>
-     * <li>The request must include authentication information to pass identity verification.</li>
+     * <li>The request must carry authentication information to pass identity verification.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6395,7 +6436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a stack and triggers stack deployment when configuration changes occur.</p>
+     * <p>Updates a stack and triggers stack deployment when configurations change.</p>
      * 
      * @param request UpdateStackRequest
      * @param headers map
@@ -6453,7 +6494,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a stack and triggers stack deployment when configuration changes occur.</p>
+     * <p>Updates a stack and triggers stack deployment when configurations change.</p>
      * 
      * @param request UpdateStackRequest
      * @return UpdateStackResponse
@@ -6714,7 +6755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -6722,7 +6763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             uploadModuleReq.url = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -6797,5 +6838,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.validateModuleWithOptions(request, headers, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

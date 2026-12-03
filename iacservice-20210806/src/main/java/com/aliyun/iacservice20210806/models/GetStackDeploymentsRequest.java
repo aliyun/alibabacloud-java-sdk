@@ -14,7 +14,7 @@ public class GetStackDeploymentsRequest extends TeaModel {
     public String configVersion;
 
     /**
-     * <p>The name of the deployment.</p>
+     * <p>The deployment name.</p>
      * 
      * <strong>example:</strong>
      * <p>production</p>
@@ -50,7 +50,7 @@ public class GetStackDeploymentsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The deployment status. Valid values:</p>
+     * <p>The deployment status.</p>
      * <table>
      * <thead>
      * <tr>
@@ -60,35 +60,35 @@ public class GetStackDeploymentsRequest extends TeaModel {
      * </thead>
      * <tbody><tr>
      * <td>Pending</td>
-     * <td>The initial status after the deployment is created.</td>
+     * <td>The initial state after the deployment is created.</td>
      * </tr>
      * <tr>
      * <td>PriorityQueued</td>
-     * <td>The deployment is queued with priority.</td>
+     * <td>Queued with priority.</td>
      * </tr>
      * <tr>
      * <td>PlanQueued</td>
-     * <td>The deployment is queued and waiting for an available workflow after it is created.</td>
+     * <td>The deployment is queued and waiting because no workflow is available after creation.</td>
      * </tr>
      * <tr>
      * <td>ApplyQueued</td>
-     * <td>The deployment is queued and waiting for an available workflow during execution.</td>
+     * <td>The deployment is queued and waiting because no workflow is available during execution.</td>
      * </tr>
      * <tr>
      * <td>Planning</td>
-     * <td>The deployment is in the plan phase.</td>
+     * <td>The deployment is in the Plan phase.</td>
      * </tr>
      * <tr>
      * <td>Planned</td>
-     * <td>The deployment has completed the plan phase.</td>
+     * <td>The deployment has completed the Plan phase.</td>
      * </tr>
      * <tr>
      * <td>ConfigProactiveInProgress</td>
-     * <td>The compliance precheck is in progress.</td>
+     * <td>The compliance pre-check is in progress.</td>
      * </tr>
      * <tr>
      * <td>ConfigProactiveSuccess</td>
-     * <td>The compliance precheck is successful.</td>
+     * <td>The compliance pre-check succeeded.</td>
      * </tr>
      * <tr>
      * <td>DetectInProgress</td>
@@ -96,19 +96,19 @@ public class GetStackDeploymentsRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>ImportQueued</td>
-     * <td>The deployment is queued and waiting for an available workflow during the import phase.</td>
+     * <td>The deployment is queued and waiting because no workflow is available during import.</td>
      * </tr>
      * <tr>
      * <td>Importing</td>
-     * <td>The deployment is in the import phase.</td>
+     * <td>The deployment is in the Import phase.</td>
      * </tr>
      * <tr>
      * <td>Imported</td>
-     * <td>The deployment has completed the import phase.</td>
+     * <td>The deployment has completed the Import phase.</td>
      * </tr>
      * <tr>
      * <td>StateQueued</td>
-     * <td>The deployment is queued and waiting for an available workflow during the state command execution.</td>
+     * <td>The deployment is queued and waiting because no workflow is available during state command execution.</td>
      * </tr>
      * <tr>
      * <td>Stating</td>
@@ -120,19 +120,19 @@ public class GetStackDeploymentsRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>Confirmed</td>
-     * <td>The deployment is confirmed after the plan phase.</td>
+     * <td>The deployment is confirmed after the Plan phase.</td>
      * </tr>
      * <tr>
      * <td>PlannedAndFinished</td>
-     * <td>The deployment is in the final state because no differences are found after the plan phase.</td>
+     * <td>The deployment reaches the final state after the Plan phase because no differences are found.</td>
      * </tr>
      * <tr>
      * <td>Applying</td>
-     * <td>The deployment is in the apply phase.</td>
+     * <td>The deployment is in the Apply phase.</td>
      * </tr>
      * <tr>
      * <td>Applied</td>
-     * <td>The deployment has completed the apply phase.</td>
+     * <td>The deployment has completed the Apply phase.</td>
      * </tr>
      * <tr>
      * <td>Discarded</td>
@@ -140,15 +140,15 @@ public class GetStackDeploymentsRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>Errored</td>
-     * <td>An error occurred during the deployment execution, and the deployment enters the final state.</td>
+     * <td>An error occurred during the execution of the deployment, and it enters the final state.</td>
      * </tr>
      * <tr>
      * <td>ConfigProactiveFailure</td>
-     * <td>The compliance precheck failed.</td>
+     * <td>The compliance pre-check failed.</td>
      * </tr>
      * <tr>
      * <td>Canceled</td>
-     * <td>The deployment execution is canceled, and the deployment enters the final state.</td>
+     * <td>The execution of the deployment is canceled, and it enters the final state.</td>
      * </tr>
      * </tbody></table>
      * 

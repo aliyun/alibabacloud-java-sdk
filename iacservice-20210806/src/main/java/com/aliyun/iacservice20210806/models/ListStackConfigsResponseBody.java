@@ -11,7 +11,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
     public java.util.List<ListStackConfigsResponseBodyConfigs> configs;
 
     /**
-     * <p>The maximum number of records returned for the current request.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>24</p>
@@ -20,7 +20,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.</p>
+     * <p>The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -222,7 +222,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:</p>
+         * <p>Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:</p>
          * <ul>
          * <li>true: The parameter is sensitive.</li>
          * <li>false: The parameter is not sensitive.</li>
@@ -387,7 +387,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The actual output value after the stack is deployed.</p>
+         * <p>The actual output value after the stack deployment is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>log-test</p>
@@ -405,7 +405,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.</p>
+         * <p>The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.</p>
          * 
          * <strong>example:</strong>
          * <p>deployment.production.project_name</p>
@@ -594,6 +594,9 @@ public class ListStackConfigsResponseBody extends TeaModel {
 
         /**
          * <p>The error message indicating that the configuration processing failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The upstream stack xxxx that this stack want to consume does not exist.</p>
          */
         @NameInMap("failedReason")
         public String failedReason;
@@ -645,7 +648,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
          * </tr>
          * <tr>
          * <td>DetectTriggered</td>
-         * <td>Drift detection triggered successfully</td>
+         * <td>Drift detection triggered</td>
          * </tr>
          * </tbody></table>
          * 
@@ -656,7 +659,7 @@ public class ListStackConfigsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.</p>
+         * <p>The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>

@@ -14,7 +14,7 @@ public class CreateRegistryModuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The template source, which is concatenated in the \<namespaceName>/\<ModuleName> format.</p>
+     * <p>The template source, which is concatenated in the &lt;namespaceName&gt;/&lt;ModuleName&gt; format.</p>
      * 
      * <strong>example:</strong>
      * <p>namespaceName/ModuleName</p>

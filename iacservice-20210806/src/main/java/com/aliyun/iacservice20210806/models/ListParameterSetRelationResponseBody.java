@@ -11,7 +11,7 @@ public class ListParameterSetRelationResponseBody extends TeaModel {
     public java.util.List<ListParameterSetRelationResponseBodyParameterSets> parameterSets;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2F24E990-E8D3-5C18-ABEA-C7A3F1831C57</p>
@@ -59,7 +59,7 @@ public class ListParameterSetRelationResponseBody extends TeaModel {
 
     public static class ListParameterSetRelationResponseBodyParameterSets extends TeaModel {
         /**
-         * <p>The time when the parameter set was created.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-14T10:05:19Z</p>
@@ -96,6 +96,9 @@ public class ListParameterSetRelationResponseBody extends TeaModel {
 
         /**
          * <p>The content of the parameter set.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;vpc_name&quot;:&quot;vpc-test&quot;}</p>
          */
         @NameInMap("parameters")
         public java.util.Map<String, String> parameters;

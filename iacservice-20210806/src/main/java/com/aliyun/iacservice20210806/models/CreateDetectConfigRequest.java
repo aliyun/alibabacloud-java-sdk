@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateDetectConfigRequest extends TeaModel {
     /**
-     * <p>List of alerting addresses</p>
+     * <p>The list of alert addresses.</p>
      */
     @NameInMap("alarmConfigs")
     public java.util.List<CreateDetectConfigRequestAlarmConfigs> alarmConfigs;
 
     /**
-     * <p>Idempotence token, format: <code>[0-9a-zA-Z-]{1,64}</code>. It is recommended to use a UUID.</p>
+     * <p>The idempotency token. Format: <code>[0-9a-zA-Z-]{1,64}</code>. Use a UUID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class CreateDetectConfigRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Cron expression (UTC+8). Required when trigger type is <code>Cron</code>.</p>
+     * <p>The cron expression (UTC+8). Required when the trigger type is Cron.</p>
      * 
      * <strong>example:</strong>
      * <p>0 0 0 ? * 1</p>
@@ -30,7 +30,7 @@ public class CreateDetectConfigRequest extends TeaModel {
     public String cronExpression;
 
     /**
-     * <p>Description, up to 256 characters in length.</p>
+     * <p>The description. The value cannot exceed 256 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -39,7 +39,7 @@ public class CreateDetectConfigRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Detection configuration Name</p>
+     * <p>The name of the detection configuration.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,16 +49,16 @@ public class CreateDetectConfigRequest extends TeaModel {
     public String detectConfigName;
 
     /**
-     * <p>Whether the Detection feature is Enabled. The default value is <code>true</code>.</p>
+     * <p>Specifies whether to enable the detection feature. Default value: true.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
-     * <p>Trigger type  </p>
+     * <p>The trigger type. Valid values:</p>
      * <ul>
-     * <li>Manual: Execute manually  </li>
-     * <li>Cron: Trigger on a schedule</li>
+     * <li>Manual: manual execution</li>
+     * <li>Cron: scheduled trigger</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class CreateDetectConfigRequest extends TeaModel {
 
     public static class CreateDetectConfigRequestAlarmConfigs extends TeaModel {
         /**
-         * <p>Alerting address.</p>
+         * <p>The alert address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx">https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx</a></p>
@@ -139,7 +139,7 @@ public class CreateDetectConfigRequest extends TeaModel {
         public String address;
 
         /**
-         * <p>Alerting method. Currently only <code>cms</code> is supported.</p>
+         * <p>The alert channel. Only cms is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cms</p>

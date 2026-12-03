@@ -171,7 +171,7 @@ public class CreateTaskRequest extends TeaModel {
      * <li>Manual: Manual trigger (default).</li>
      * <li>NewVersion: Triggered when a new template version is published.</li>
      * <li>ParameterSetUpdated: Triggered when the parameter set content changes or the parameter set binding relationship changes.</li>
-     * <li>Auto: Automatically triggered when the task\&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</li>
+     * <li>Auto: Automatically triggered when the task&quot;s own properties change, such as task creation, execution version change, or job trigger strategy change (when changed from another value to Auto).</li>
      * </ul>
      * <p>The <strong>ramRole</strong> parameter is required when the trigger method is not manual.</p>
      * 

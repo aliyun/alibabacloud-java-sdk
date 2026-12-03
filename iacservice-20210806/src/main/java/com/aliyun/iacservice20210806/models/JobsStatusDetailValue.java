@@ -23,7 +23,7 @@ public class JobsStatusDetailValue extends TeaModel {
     public String jobResult;
 
     /**
-     * <p>The time when the status was reached, in the format of YYYY-MM-DD HH:mm:ss. The returned value does not include a time zone identifier.</p>
+     * <p>The time when the status was reached. The time is in the YYYY-MM-DD HH:mm:ss format and does not include a time zone identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-06-13 17:11:34</p>

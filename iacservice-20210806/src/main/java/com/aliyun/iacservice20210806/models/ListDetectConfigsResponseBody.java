@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDetectConfigsResponseBody extends TeaModel {
     /**
-     * <p>List of drift detection configurations</p>
+     * <p>The list of drift detection configurations.</p>
      */
     @NameInMap("detectConfigs")
     public java.util.List<ListDetectConfigsResponseBodyDetectConfigs> detectConfigs;
 
     /**
-     * <p>Maximum number of records to retrieve in a single request.</p>
+     * <p>The maximum number of records to return at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Paging nextToken.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>30BaZ9ekYWXJdqshYecA++coNg7qT1Zbm3RfLyFIZeY=</p>
@@ -29,7 +29,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>79284133-D4BA-56B3-954C-D538256F7EAA</p>
@@ -38,7 +38,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Total number of records.</p>
+     * <p>The total number of records.</p>
      * 
      * <strong>example:</strong>
      * <p>82</p>
@@ -93,7 +93,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
 
     public static class ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs extends TeaModel {
         /**
-         * <p>Alerting address.</p>
+         * <p>The alert address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx">https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx</a></p>
@@ -102,7 +102,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String address;
 
         /**
-         * <p>Alerting method. Currently only <code>cms</code> is supported.</p>
+         * <p>The alert channel. Only <code>cms</code> is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cms</p>
@@ -135,13 +135,13 @@ public class ListDetectConfigsResponseBody extends TeaModel {
 
     public static class ListDetectConfigsResponseBodyDetectConfigs extends TeaModel {
         /**
-         * <p>List of alerting addresses</p>
+         * <p>The list of alert addresses.</p>
          */
         @NameInMap("alarmConfigs")
         public java.util.List<ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs> alarmConfigs;
 
         /**
-         * <p>Creation Time.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-10T02:30:04Z</p>
@@ -150,7 +150,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>Cron expression (UTC+8). Required when the trigger type is Cron.</p>
+         * <p>The cron expression in UTC+8. This parameter is required when the trigger type is Cron.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 0 ? * 1</p>
@@ -159,7 +159,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String cronExpression;
 
         /**
-         * <p>Description.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>this is a description</p>
@@ -168,7 +168,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Drift detection configuration ID</p>
+         * <p>The ID of the drift detection configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>dc-xxxx</p>
@@ -177,7 +177,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String detectConfigId;
 
         /**
-         * <p>Name of the drift detection configuration.</p>
+         * <p>The name of the drift detection configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -186,7 +186,7 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public String detectConfigName;
 
         /**
-         * <p>Whether drift detection is enabled.</p>
+         * <p>Specifies whether scheduled detection is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -195,10 +195,10 @@ public class ListDetectConfigsResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>Trigger type  </p>
+         * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Manual: Execute manually  </li>
-         * <li>Cron: Trigger on schedule</li>
+         * <li>Manual: manual execution.</li>
+         * <li>Cron: scheduled trigger.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class UploadModuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>If ResourceType is set to ModuleVersion, this parameter takes effect and returns the version ID after publishing.</p>
+     * <p>The published version ID. This parameter takes effect only when ResourceType is set to ModuleVersion.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>

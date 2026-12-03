@@ -15,7 +15,7 @@ public class AssociateDetectConfigRequest extends TeaModel {
     public String detectConfigId;
 
     /**
-     * <p>The ID of the association target. The value is a stack ID or a task ID.</p>
+     * <p>The ID of the association target. The value can be a stack ID or a task ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

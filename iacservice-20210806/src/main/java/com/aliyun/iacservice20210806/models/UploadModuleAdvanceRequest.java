@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class UploadModuleAdvanceRequest extends TeaModel {
     /**
      * <p>The template content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;main.tf&quot;:&quot;variable &quot;vpc_name&quot; {\n  type = string\n  default = &quot;terraform-vpc&quot;\n}\n&quot;}</p>
      */
     @NameInMap("code")
     public java.util.Map<String, String> code;
@@ -38,7 +41,7 @@ public class UploadModuleAdvanceRequest extends TeaModel {
     public String namespaceName;
 
     /**
-     * <p>The local zip file to upload. The file size cannot exceed 10 MB.</p>
+     * <p>The local ZIP file to upload. The file size cannot exceed 10 MB.</p>
      * 
      * <strong>example:</strong>
      * <p>url</p>

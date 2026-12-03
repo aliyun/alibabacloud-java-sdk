@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListStacksRequest extends TeaModel {
     /**
-     * <p>The keyword used to perform a fuzzy search by stack name.</p>
+     * <p>The keyword used for fuzzy search by stack name.</p>
      * 
      * <strong>example:</strong>
      * <p>key</p>
@@ -14,7 +14,7 @@ public class ListStacksRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The key ID.</p>
+     * <p>The KMS key ID.</p>
      * 
      * <strong>example:</strong>
      * <p>21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f</p>
@@ -32,7 +32,7 @@ public class ListStacksRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. This parameter is empty if no more pages are available.</p>
+     * <p>The pagination token. This value is empty if there is no next page.</p>
      * 
      * <strong>example:</strong>
      * <p>LC4NJL3Ru2bIiRdnbADPQp4dD+2BRJj42DLT6GrZysw=</p>
@@ -50,7 +50,7 @@ public class ListStacksRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
+     * <p>The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -69,43 +69,43 @@ public class ListStacksRequest extends TeaModel {
      * </thead>
      * <tbody><tr>
      * <td>Creating</td>
-     * <td>Being created.</td>
+     * <td>Creating</td>
      * </tr>
      * <tr>
      * <td>Created</td>
-     * <td>Created.</td>
+     * <td>Created</td>
      * </tr>
      * <tr>
      * <td>Waiting</td>
-     * <td>Waiting for deployment.</td>
+     * <td>Waiting for deployment</td>
      * </tr>
      * <tr>
      * <td>Deploying</td>
-     * <td>Being deployed.</td>
+     * <td>Deploying</td>
      * </tr>
      * <tr>
      * <td>Deployed</td>
-     * <td>Deployed.</td>
+     * <td>Deployed</td>
      * </tr>
      * <tr>
      * <td>Errored</td>
-     * <td>Deployment failed.</td>
+     * <td>Deployment failed</td>
      * </tr>
      * <tr>
      * <td>Deleting</td>
-     * <td>Being deleted.</td>
+     * <td>Deleting</td>
      * </tr>
      * <tr>
      * <td>Deleted</td>
-     * <td>Deleted.</td>
+     * <td>Deleted</td>
      * </tr>
      * <tr>
      * <td>DeleteFailed</td>
-     * <td>Deletion failed.</td>
+     * <td>Deletion failed</td>
      * </tr>
      * <tr>
      * <td>DetectTriggered</td>
-     * <td>Drift detection triggered.</td>
+     * <td>Drift detection triggered successfully</td>
      * </tr>
      * </tbody></table>
      * 

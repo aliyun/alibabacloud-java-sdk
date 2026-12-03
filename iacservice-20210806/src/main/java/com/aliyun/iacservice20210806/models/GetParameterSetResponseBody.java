@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class GetParameterSetResponseBody extends TeaModel {
     /**
      * <p>The parameter set details.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;relationList&quot;: [], &quot;parameters&quot;: [{&quot;type&quot;: &quot;string&quot;, &quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;name2&quot;}], &quot;createTime&quot;: &quot;2025-12-12T02:01:36Z&quot;, &quot;parameterSetId&quot;: &quot;pts-al121ol89j10unjl18d0ajt&quot;, &quot;name&quot;: &quot;FPbXlolxz&quot;}</p>
      */
     @NameInMap("parameterSet")
     public GetParameterSetResponseBodyParameterSet parameterSet;
@@ -42,7 +45,16 @@ public class GetParameterSetResponseBody extends TeaModel {
 
     public static class GetParameterSetResponseBodyParameterSetParameters extends TeaModel {
         /**
-         * <p>The name of the parameter.</p>
+         * <p>The parameter description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Auto created by CAP deployment.</p>
+         */
+        @NameInMap("description")
+        public String description;
+
+        /**
+         * <p>The parameter name.</p>
          * 
          * <strong>example:</strong>
          * <p>region</p>
@@ -51,16 +63,21 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.</p>
+         * <p>Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         @NameInMap("secret")
         public Boolean secret;
 
         /**
-         * <p>The parameter set status. Valid values:</p>
+         * <p>The parameter status. Valid values:</p>
          * <ul>
-         * <li>HAS_VALUE (default): A specific value is defined.</li>
-         * <li>EXPLICIT_NULL: Explicitly set to null.</li>
+         * <li><p>HAS_VALUE (default): A specific value is defined.</p>
+         * </li>
+         * <li><p>EXPLICIT_NULL: Explicitly set to null.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -70,7 +87,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type of the parameter (string/number/bool/map(string)/list(string)).</p>
+         * <p>The parameter type, such as string, number, bool, map(string), or list(string).</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -79,7 +96,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the parameter.</p>
+         * <p>The parameter value.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -90,6 +107,14 @@ public class GetParameterSetResponseBody extends TeaModel {
         public static GetParameterSetResponseBodyParameterSetParameters build(java.util.Map<String, ?> map) throws Exception {
             GetParameterSetResponseBodyParameterSetParameters self = new GetParameterSetResponseBodyParameterSetParameters();
             return TeaModel.build(map, self);
+        }
+
+        public GetParameterSetResponseBodyParameterSetParameters setDescription(String description) {
+            this.description = description;
+            return this;
+        }
+        public String getDescription() {
+            return this.description;
         }
 
         public GetParameterSetResponseBodyParameterSetParameters setName(String name) {
@@ -136,7 +161,7 @@ public class GetParameterSetResponseBody extends TeaModel {
 
     public static class GetParameterSetResponseBodyParameterSetRelationList extends TeaModel {
         /**
-         * <p>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+         * <p>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-04-24T22:58:50Z</p>
@@ -145,7 +170,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.</p>
+         * <p>The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.</p>
          * 
          * <strong>example:</strong>
          * <p>mod-433aead756057101546eb5d50c1</p>
@@ -156,9 +181,9 @@ public class GetParameterSetResponseBody extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>Module: template.</li>
-         * <li>ModuleVersion: template version.</li>
-         * <li>Task: task.</li>
+         * <li>Module: Template.</li>
+         * <li>ModuleVersion: Template version.</li>
+         * <li>Task: Node.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,7 +225,7 @@ public class GetParameterSetResponseBody extends TeaModel {
 
     public static class GetParameterSetResponseBodyParameterSet extends TeaModel {
         /**
-         * <p>The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+         * <p>The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-30T02:14:16Z</p>
@@ -209,7 +234,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the parameter set.</p>
+         * <p>The parameter set description.</p>
          * 
          * <strong>example:</strong>
          * <p>This is parameterSet</p>
@@ -218,7 +243,7 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the parameter set.</p>
+         * <p>The parameter set name.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -236,13 +261,19 @@ public class GetParameterSetResponseBody extends TeaModel {
         public String parameterSetId;
 
         /**
-         * <p>The parameters in the parameter set.</p>
+         * <p>The parameter set content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("parameters")
         public java.util.List<GetParameterSetResponseBodyParameterSetParameters> parameters;
 
         /**
          * <p>The association relationships.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("relationList")
         public java.util.List<GetParameterSetResponseBodyParameterSetRelationList> relationList;

@@ -51,7 +51,7 @@ public class GetJobResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.</p>
+         * <p>Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -198,7 +198,7 @@ public class GetJobResponseBody extends TeaModel {
         public Boolean autoApply;
 
         /**
-         * <p>Specifies whether this job performs a compliance pre-check.</p>
+         * <p>Specifies whether this job performs a compliance precheck.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -210,7 +210,7 @@ public class GetJobResponseBody extends TeaModel {
          * <p>Specifies whether to destroy resources.</p>
          * 
          * <strong>example:</strong>
-         * <p>fales</p>
+         * <p>false</p>
          */
         @NameInMap("isDestroy")
         public Boolean isDestroy;
@@ -299,13 +299,13 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyJob extends TeaModel {
         /**
-         * <p>The full set of job parameters, including sensitive and non-sensitive parameters.</p>
+         * <p>All job parameters, including sensitive and non-sensitive parameters.</p>
          */
         @NameInMap("allParameters")
         public java.util.List<GetJobResponseBodyJobAllParameters> allParameters;
 
         /**
-         * <p>The list of assertion checks, applicable to scenario-based testing tasks.</p>
+         * <p>The list of assertion checks, which applies to scenario-based testing tasks.</p>
          */
         @NameInMap("assertCheckDetail")
         public java.util.List<GetJobResponseBodyJobAssertCheckDetail> assertCheckDetail;
@@ -317,7 +317,7 @@ public class GetJobResponseBody extends TeaModel {
         public GetJobResponseBodyJobConfig config;
 
         /**
-         * <p>The job creation time.</p>
+         * <p>The time when the job was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-31T03:38:40Z</p>
@@ -338,7 +338,7 @@ public class GetJobResponseBody extends TeaModel {
          * <p>The download URL.</p>
          * 
          * <strong>example:</strong>
-         * <p>url</p>
+         * <p>{&quot;tf-plan.run.log&quot;:&quot;<a href="https://example.com/task/job/tf-plan.run.log%22%7D">https://example.com/task/job/tf-plan.run.log&quot;}</a></p>
          */
         @NameInMap("downloadUrl")
         public java.util.Map<String, ?> downloadUrl;
@@ -347,7 +347,7 @@ public class GetJobResponseBody extends TeaModel {
          * <p>The execution duration.</p>
          * 
          * <strong>example:</strong>
-         * <p>3s</p>
+         * <p>3000</p>
          */
         @NameInMap("elapsedTime")
         public Long elapsedTime;
@@ -393,14 +393,22 @@ public class GetJobResponseBody extends TeaModel {
         public String jobType;
 
         /**
-         * <p>The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:</p>
+         * <p>The runtime logs. The following log content (that is, the values of the key) can be returned:</p>
          * <ul>
-         * <li>tf-init.run.error.log</li>
-         * <li>tf-init.plan.log</li>
-         * <li>tf-plan.run.log</li>
-         * <li>tf-apply.run.log</li>
-         * <li>tf-init.apply.log</li>
+         * <li><p>tf-init.run.error.log</p>
+         * </li>
+         * <li><p>tf-init.plan.log</p>
+         * </li>
+         * <li><p>tf-plan.run.log</p>
+         * </li>
+         * <li><p>tf-apply.run.log</p>
+         * </li>
+         * <li><p>tf-init.apply.log</p>
+         * </li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;tf-plan.run.log&quot;:&quot;Plan: 1 to add, 0 to change, 0 to destroy.&quot;}</p>
          */
         @NameInMap("logFile")
         public java.util.Map<String, ?> logFile;
@@ -415,7 +423,7 @@ public class GetJobResponseBody extends TeaModel {
         public String output;
 
         /**
-         * <p>The change details of the Plan phase.</p>
+         * <p>The change details in the Plan phase.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -453,7 +461,7 @@ public class GetJobResponseBody extends TeaModel {
         public Object outputJsonPlan;
 
         /**
-         * <p>The parameter collection.</p>
+         * <p><strong>[Deprecated]</strong> The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.</p>
          */
         @NameInMap("parameters")
         public java.util.Map<String, String> parameters;
@@ -464,18 +472,18 @@ public class GetJobResponseBody extends TeaModel {
          * <li>Pending: The initial state after the job is created.</li>
          * <li>PlanQueued: The state where the job is queued and waiting because no workflow is available after creation.</li>
          * <li>Planning: The state where the job is in the Plan phase.</li>
-         * <li>ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.</li>
-         * <li>ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.</li>
+         * <li>ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.</li>
+         * <li>ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.</li>
          * <li>Planned: The state where the job has completed the Plan phase.</li>
          * <li>PlannedAndFinished: The final state where no differences are found after the Plan phase is completed.</li>
          * <li>Confirmed: The state where the job is waiting for confirmation after the Plan phase is completed.</li>
          * <li>ApplyQueued: The state where the job is queued and waiting because no workflow is available during execution.</li>
          * <li>Applying: The state where the job is in the Apply phase.</li>
          * <li>Applied: The final state where the job has completed the Apply phase.</li>
-         * <li>Errored: The final state where an error occurs during job execution.</li>
+         * <li>Errored: The final state where an error occurred during job execution.</li>
          * <li>Canceled: The final state where the job execution is canceled.</li>
          * <li>Discarded: The final state where the plan of the job is discarded.</li>
-         * <li>ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.</li>
+         * <li>ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -486,6 +494,9 @@ public class GetJobResponseBody extends TeaModel {
 
         /**
          * <p>The job status details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Planned&quot;:{&quot;jobResult&quot;:&quot;Plan: 1 to add, 0 to change, 0 to destroy.&quot;,&quot;timeStamps&quot;:&quot;2022-06-13 17:11:34&quot;}}</p>
          */
         @NameInMap("statusDetail")
         public java.util.Map<String, JobStatusDetailValue> statusDetail;

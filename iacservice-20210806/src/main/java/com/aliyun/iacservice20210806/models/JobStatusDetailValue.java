@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class JobStatusDetailValue extends TeaModel {
     /**
-     * <p>The remarks.</p>
+     * <p>The comment.</p>
      * 
      * <strong>example:</strong>
-     * <p>Remarks</p>
+     * <p>Comment</p>
      */
     @NameInMap("comment")
     public String comment;

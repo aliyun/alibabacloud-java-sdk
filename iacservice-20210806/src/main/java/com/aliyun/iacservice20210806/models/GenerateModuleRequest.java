@@ -21,6 +21,9 @@ public class GenerateModuleRequest extends TeaModel {
 
     /**
      * <p>The parameter set. Pass parameters in the key:value format, such as {&quot;vpc_name&quot;:&quot;vpc-test&quot;}.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;vpc_name&quot;:&quot;vpc-test&quot;}</p>
      */
     @NameInMap("parameters")
     public java.util.Map<String, ?> parameters;
@@ -35,9 +38,9 @@ public class GenerateModuleRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The syntax. Valid values:</p>
+     * <p>The syntax.</p>
      * <ul>
-     * <li>hcl: Default value.</li>
+     * <li>hcl (default)</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStackRequest extends TeaModel {
     /**
-     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.</p>
+     * <p>The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateStackRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the stack. The description can be up to 256 characters in length.</p>
+     * <p>The description of the stack. The description cannot exceed 256 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Stack to create ecs and related resource for multiple enviroments.</p>
@@ -39,7 +39,7 @@ public class CreateStackRequest extends TeaModel {
     public java.util.List<String> parameterSetIds;
 
     /**
-     * <p>The RAM role authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.</p>
+     * <p>The RAM role that is authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>TestIacRole</p>
@@ -57,7 +57,7 @@ public class CreateStackRequest extends TeaModel {
      * <p>The source of the stack. Valid values:</p>
      * <ul>
      * <li>OSS: a template stored in Object Storage Service (OSS).</li>
-     * <li>IAC_SERVICE_MODULE: a template created in the automation service console.</li>
+     * <li>IAC_SERVICE_MODULE: a template created in the automation service desk.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -68,10 +68,10 @@ public class CreateStackRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The path of the source. The value can be up to 1,000 characters in length.</p>
+     * <p>The path of the configuration source. The value cannot exceed 1,000 characters in length.</p>
      * <ul>
-     * <li>If the source is OSS, the value must be in the oss::<file URL> format and the file must be a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</li>
-     * <li>If the source is IAC_SERVICE_MODULE, the value must be the template ID. Example: mod-xxxxx.</li>
+     * <li>If the source is OSS, the value is in the oss::<file URL> format and must point to a ZIP file. Example: oss::<a href="https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip">https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip</a>.</li>
+     * <li>If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.</li>
      * </ul>
      * 
      * <strong>example:</strong>

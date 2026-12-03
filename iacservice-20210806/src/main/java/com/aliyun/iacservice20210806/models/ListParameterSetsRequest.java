@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListParameterSetsRequest extends TeaModel {
     /**
-     * <p>The keyword for exact match search. The search is case-insensitive.</p>
+     * <p>The keyword. The search is case-insensitive and performs an exact match.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc</p>
@@ -32,7 +32,7 @@ public class ListParameterSetsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
+     * <p>The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
