@@ -26,7 +26,7 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
      * <p>The source flow code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("CreateFromFlowCode")
     public String createFromFlowCode;
@@ -35,7 +35,7 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
      * <p>The source flow version.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value example value example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("CreateFromFlowVersion")
     public String createFromFlowVersion;
@@ -69,14 +69,23 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     @NameInMap("LifeCycleExtendDataV2")
     public String lifeCycleExtendDataV2Shrink;
 
+    /**
+     * <p>The creation mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AI</p>
+     */
+    @NameInMap("Mode")
+    public String mode;
+
     @NameInMap("OwnerId")
     public Long ownerId;
 
     /**
-     * <p>The flow remark.</p>
+     * <p>The remark of the flow.</p>
      * 
      * <strong>example:</strong>
-     * <p>Trigger and deliver a verification template through the API</p>
+     * <p>Trigger verification template delivery via API</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -88,7 +97,7 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The flow title.</p>
+     * <p>The title of the flow.</p>
      * 
      * <strong>example:</strong>
      * <p>WhatsApp auto-reply</p>
@@ -156,6 +165,14 @@ public class CreateChatFlowShrinkRequest extends TeaModel {
     }
     public String getLifeCycleExtendDataV2Shrink() {
         return this.lifeCycleExtendDataV2Shrink;
+    }
+
+    public CreateChatFlowShrinkRequest setMode(String mode) {
+        this.mode = mode;
+        return this;
+    }
+    public String getMode() {
+        return this.mode;
     }
 
     public CreateChatFlowShrinkRequest setOwnerId(Long ownerId) {

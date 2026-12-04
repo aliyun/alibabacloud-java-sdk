@@ -26,7 +26,7 @@ public class CreateChatFlowRequest extends TeaModel {
      * <p>The source flow code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("CreateFromFlowCode")
     public String createFromFlowCode;
@@ -35,7 +35,7 @@ public class CreateChatFlowRequest extends TeaModel {
      * <p>The source flow version.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value example value example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("CreateFromFlowVersion")
     public String createFromFlowVersion;
@@ -69,14 +69,23 @@ public class CreateChatFlowRequest extends TeaModel {
     @NameInMap("LifeCycleExtendDataV2")
     public java.util.Map<String, ?> lifeCycleExtendDataV2;
 
+    /**
+     * <p>The creation mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AI</p>
+     */
+    @NameInMap("Mode")
+    public String mode;
+
     @NameInMap("OwnerId")
     public Long ownerId;
 
     /**
-     * <p>The flow remark.</p>
+     * <p>The remark of the flow.</p>
      * 
      * <strong>example:</strong>
-     * <p>Trigger and deliver a verification template through the API</p>
+     * <p>Trigger verification template delivery via API</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -88,7 +97,7 @@ public class CreateChatFlowRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The flow title.</p>
+     * <p>The title of the flow.</p>
      * 
      * <strong>example:</strong>
      * <p>WhatsApp auto-reply</p>
@@ -156,6 +165,14 @@ public class CreateChatFlowRequest extends TeaModel {
     }
     public java.util.Map<String, ?> getLifeCycleExtendDataV2() {
         return this.lifeCycleExtendDataV2;
+    }
+
+    public CreateChatFlowRequest setMode(String mode) {
+        this.mode = mode;
+        return this;
+    }
+    public String getMode() {
+        return this.mode;
     }
 
     public CreateChatFlowRequest setOwnerId(Long ownerId) {

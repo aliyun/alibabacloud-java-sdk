@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ListChatappMessageRequest extends TeaModel {
     /**
-     * <p>The business number.</p>
+     * <p>The business phone number.</p>
      * <ul>
-     * <li>For a WhatsApp channel, you can view the business number on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</li>
+     * <li>For a WhatsApp channel, you can view the business phone number on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>WABA Management</strong> &gt; <strong>Number Management</strong> page.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;- For a Viber channel, you can view the Service ID on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Service Account Management</strong> page.</p>
      * <p>This parameter is required.</p>
@@ -21,9 +21,9 @@ public class ListChatappMessageRequest extends TeaModel {
     /**
      * <p>The channel type. Valid values:</p>
      * <ul>
-     * <li><p><strong>whatsapp</strong></p>
+     * <li><p><strong>whatsapp</strong>.</p>
      * </li>
-     * <li><p><strong>viber</strong></p>
+     * <li><p><strong>viber</strong>.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -74,8 +74,8 @@ public class ListChatappMessageRequest extends TeaModel {
     /**
      * <p>The message type. Valid values:</p>
      * <ul>
-     * <li>DOWN: downstream message.</li>
-     * <li>UP: upstream message.</li>
+     * <li>DOWN: Downstream message.</li>
+     * <li>UP: Upstream message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,7 +85,7 @@ public class ListChatappMessageRequest extends TeaModel {
     public String eventAction;
 
     /**
-     * <p>The batch message ID. You can view the batch message ID on the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> &gt; <strong>Batch Sending List</strong> page.</p>
+     * <p>The batch message ID. You can view the batch message ID on the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message List</strong> &gt; <strong>Batch Send List</strong> page.</p>
      * 
      * <strong>example:</strong>
      * <p>9292****</p>
@@ -94,8 +94,10 @@ public class ListChatappMessageRequest extends TeaModel {
     public String groupMessageId;
 
     /**
+     * <p>The message item.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例值</p>
+     * <p>Sample value</p>
      */
     @NameInMap("MessageItem")
     public String messageItem;
@@ -153,7 +155,7 @@ public class ListChatappMessageRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The user phone number. This refers to the user phone number that you imported when sending messages on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Message Sending</strong> page.</p>
+     * <p>The user phone number. This is the phone number that you imported when sending messages on the <a href="https://chatapp.console.aliyun.com/CustomerList"><strong>Channel Management</strong></a> &gt; <strong>Management</strong> &gt; <strong>Send Messages</strong> page.</p>
      * 
      * <strong>example:</strong>
      * <p>86138***</p>

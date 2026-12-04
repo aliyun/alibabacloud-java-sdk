@@ -23,7 +23,7 @@ public class CreateChatFlowByImportRequest extends TeaModel {
     public java.util.Map<String, ?> bizExtend;
 
     /**
-     * <p>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas to export and view it as a JSON data file.</p>
+     * <p>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click <strong>Settings</strong> &gt; <strong>Export</strong> in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -45,7 +45,7 @@ public class CreateChatFlowByImportRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The remark of the flow.</p>
+     * <p>The flow remark.</p>
      * 
      * <strong>example:</strong>
      * <p>Trigger subscription</p>
@@ -60,7 +60,16 @@ public class CreateChatFlowByImportRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The title of the flow.</p>
+     * <p>The template ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>12</p>
+     */
+    @NameInMap("TemplateId")
+    public Long templateId;
+
+    /**
+     * <p>The flow title.</p>
      * 
      * <strong>example:</strong>
      * <p>WhatsApp trigger subscription</p>
@@ -127,6 +136,14 @@ public class CreateChatFlowByImportRequest extends TeaModel {
     }
     public Long getResourceOwnerId() {
         return this.resourceOwnerId;
+    }
+
+    public CreateChatFlowByImportRequest setTemplateId(Long templateId) {
+        this.templateId = templateId;
+        return this;
+    }
+    public Long getTemplateId() {
+        return this.templateId;
     }
 
     public CreateChatFlowByImportRequest setTitle(String title) {

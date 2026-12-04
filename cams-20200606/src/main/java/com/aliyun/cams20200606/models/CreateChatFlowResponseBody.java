@@ -41,7 +41,7 @@ public class CreateChatFlowResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>90E63D28-E31D-1EB2-8939-A94866411B2O</p>
@@ -61,9 +61,9 @@ public class CreateChatFlowResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 
