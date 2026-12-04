@@ -3158,6 +3158,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Moves resources from the current IPAM scope to a destination IPAM scope.</p>
+     * 
+     * @param request UpdateIpamResourceCidrRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateIpamResourceCidrResponse
+     */
+    public UpdateIpamResourceCidrResponse updateIpamResourceCidrWithOptions(UpdateIpamResourceCidrRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currentIpamScopeId)) {
+            query.put("CurrentIpamScopeId", request.currentIpamScopeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.destinationIpamScopeId)) {
+            query.put("DestinationIpamScopeId", request.destinationIpamScopeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
+            query.put("OwnerAccount", request.ownerAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ownerId)) {
+            query.put("OwnerId", request.ownerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resource)) {
+            query.put("Resource", request.resource);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerAccount)) {
+            query.put("ResourceOwnerAccount", request.resourceOwnerAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
+            query.put("ResourceOwnerId", request.resourceOwnerId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateIpamResourceCidr"),
+            new TeaPair("version", "2023-02-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateIpamResourceCidrResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Moves resources from the current IPAM scope to a destination IPAM scope.</p>
+     * 
+     * @param request UpdateIpamResourceCidrRequest
+     * @return UpdateIpamResourceCidrResponse
+     */
+    public UpdateIpamResourceCidrResponse updateIpamResourceCidr(UpdateIpamResourceCidrRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateIpamResourceCidrWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <ul>
      * <li>You can add or remove operating regions only for custom resource discovery instances.</li>
