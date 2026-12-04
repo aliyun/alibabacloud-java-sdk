@@ -93,7 +93,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</p>
+     * <p>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a session.</p>
@@ -108,10 +108,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.title)) {
             body.put("title", request.title);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.uiEnabled)) {
-            body.put("uiEnabled", request.uiEnabled);
         }
 
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
@@ -143,7 +139,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</p>
+     * <p>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a session.</p>
@@ -309,7 +305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</p>
+     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a session.</p>
@@ -340,7 +336,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</p>
+     * <p>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a session.</p>
@@ -356,7 +352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</p>
+     * <p>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists messages.</p>
@@ -401,7 +397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</p>
+     * <p>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists messages.</p>
@@ -417,10 +413,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</p>
+     * <p>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists sessions.</p>
+     * <p>Lists the sessions.</p>
      * 
      * @param request ListSessionsRequest
      * @param headers map
@@ -458,10 +454,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</p>
+     * <p>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists sessions.</p>
+     * <p>Lists the sessions.</p>
      * 
      * @param request ListSessionsRequest
      * @return ListSessionsResponse
@@ -474,7 +470,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</p>
+     * <p>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</p>
      * 
      * <b>summary</b> : 
      * <p>Sends a message.</p>
@@ -497,6 +493,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.content)) {
             body.put("content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelId)) {
+            body.put("modelId", request.modelId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resume)) {
@@ -540,7 +540,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</p>
+     * <p>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</p>
      * 
      * <b>summary</b> : 
      * <p>Sends a message.</p>
@@ -609,7 +609,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</p>
+     * <p>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a session.</p>
@@ -628,10 +628,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.title)) {
             body.put("title", request.title);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.uiEnabled)) {
-            body.put("uiEnabled", request.uiEnabled);
         }
 
         java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
@@ -663,7 +659,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</p>
+     * <p>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a session.</p>

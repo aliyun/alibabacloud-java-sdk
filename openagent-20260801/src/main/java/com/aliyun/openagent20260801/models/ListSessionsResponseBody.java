@@ -77,13 +77,25 @@ public class ListSessionsResponseBody extends TeaModel {
         public String lastRunId;
 
         /**
-         * <p>The status of the most recent run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
+         * <p>The status of the most recent run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interruption handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
          */
         @NameInMap("lastRunStatus")
         public String lastRunStatus;
+
+        /**
+         * <p>The ID of the model most recently selected for the session. This field is not returned if no model has been selected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("modelId")
+        public String modelId;
 
         /**
          * <p>Indicates whether the session is pinned.</p>
@@ -104,7 +116,7 @@ public class ListSessionsResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user approval), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+         * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
          * 
          * <strong>example:</strong>
          * <p>IDLE</p>
@@ -120,15 +132,6 @@ public class ListSessionsResponseBody extends TeaModel {
          */
         @NameInMap("title")
         public String title;
-
-        /**
-         * <p>Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for regular sessions. If this field is not returned, the feature is considered disabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
-        @NameInMap("uiEnabled")
-        public Boolean uiEnabled;
 
         /**
          * <p>The time when the session was last updated, in RFC 3339 format.</p>
@@ -168,6 +171,14 @@ public class ListSessionsResponseBody extends TeaModel {
             return this.lastRunStatus;
         }
 
+        public ListSessionsResponseBodyDataSessions setModelId(String modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public String getModelId() {
+            return this.modelId;
+        }
+
         public ListSessionsResponseBodyDataSessions setPinned(Boolean pinned) {
             this.pinned = pinned;
             return this;
@@ -198,14 +209,6 @@ public class ListSessionsResponseBody extends TeaModel {
         }
         public String getTitle() {
             return this.title;
-        }
-
-        public ListSessionsResponseBodyDataSessions setUiEnabled(Boolean uiEnabled) {
-            this.uiEnabled = uiEnabled;
-            return this;
-        }
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
         }
 
         public ListSessionsResponseBodyDataSessions setUpdatedAt(String updatedAt) {

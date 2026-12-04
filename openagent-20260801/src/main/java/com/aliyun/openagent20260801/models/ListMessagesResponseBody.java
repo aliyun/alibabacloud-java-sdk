@@ -11,7 +11,7 @@ public class ListMessagesResponseBody extends TeaModel {
     public ListMessagesResponseBodyData data;
 
     /**
-     * <p>The ID of the request. You can use the ID to locate and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -57,6 +57,164 @@ public class ListMessagesResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class ListMessagesResponseBodyDataContextUsageVersion extends TeaModel {
+        /**
+         * <p>The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("observation")
+        public Long observation;
+
+        /**
+         * <p>The run version sequence number, which is used to compare the order of capacity snapshots across different runs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42</p>
+         */
+        @NameInMap("run")
+        public Long run;
+
+        public static ListMessagesResponseBodyDataContextUsageVersion build(java.util.Map<String, ?> map) throws Exception {
+            ListMessagesResponseBodyDataContextUsageVersion self = new ListMessagesResponseBodyDataContextUsageVersion();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMessagesResponseBodyDataContextUsageVersion setObservation(Long observation) {
+            this.observation = observation;
+            return this;
+        }
+        public Long getObservation() {
+            return this.observation;
+        }
+
+        public ListMessagesResponseBodyDataContextUsageVersion setRun(Long run) {
+            this.run = run;
+            return this;
+        }
+        public Long getRun() {
+            return this.run;
+        }
+
+    }
+
+    public static class ListMessagesResponseBodyDataContextUsage extends TeaModel {
+        /**
+         * <p>The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100000</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("limit")
+        public Long limit;
+
+        /**
+         * <p>The ID of the run to which the context capacity snapshot belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>run_example_001</p>
+         */
+        @NameInMap("runId")
+        public String runId;
+
+        /**
+         * <p>The unit. The value is fixed as token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>token</p>
+         */
+        @NameInMap("unit")
+        public String unit;
+
+        /**
+         * <p>The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>31000</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("used")
+        public Long used;
+
+        /**
+         * <p>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.31</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("usedPercentage")
+        public Double usedPercentage;
+
+        /**
+         * <p>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.</p>
+         */
+        @NameInMap("version")
+        public ListMessagesResponseBodyDataContextUsageVersion version;
+
+        public static ListMessagesResponseBodyDataContextUsage build(java.util.Map<String, ?> map) throws Exception {
+            ListMessagesResponseBodyDataContextUsage self = new ListMessagesResponseBodyDataContextUsage();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setLimit(Long limit) {
+            this.limit = limit;
+            return this;
+        }
+        public Long getLimit() {
+            return this.limit;
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setRunId(String runId) {
+            this.runId = runId;
+            return this;
+        }
+        public String getRunId() {
+            return this.runId;
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setUnit(String unit) {
+            this.unit = unit;
+            return this;
+        }
+        public String getUnit() {
+            return this.unit;
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setUsed(Long used) {
+            this.used = used;
+            return this;
+        }
+        public Long getUsed() {
+            return this.used;
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setUsedPercentage(Double usedPercentage) {
+            this.usedPercentage = usedPercentage;
+            return this;
+        }
+        public Double getUsedPercentage() {
+            return this.usedPercentage;
+        }
+
+        public ListMessagesResponseBodyDataContextUsage setVersion(ListMessagesResponseBodyDataContextUsageVersion version) {
+            this.version = version;
+            return this;
+        }
+        public ListMessagesResponseBodyDataContextUsageVersion getVersion() {
+            return this.version;
+        }
+
+    }
+
     public static class ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls extends TeaModel {
         /**
          * <p>The name of the API action.</p>
@@ -66,6 +224,15 @@ public class ListMessagesResponseBody extends TeaModel {
          */
         @NameInMap("action")
         public String action;
+
+        /**
+         * <p>待审批的命令原文</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyun ecs DescribeInstances</p>
+         */
+        @NameInMap("command")
+        public String command;
 
         /**
          * <p>The description of the operation pending approval.</p>
@@ -89,6 +256,14 @@ public class ListMessagesResponseBody extends TeaModel {
             return this.action;
         }
 
+        public ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls setCommand(String command) {
+            this.command = command;
+            return this;
+        }
+        public String getCommand() {
+            return this.command;
+        }
+
         public ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls setDescription(String description) {
             this.description = description;
             return this;
@@ -107,7 +282,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public java.util.List<ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls> apiCalls;
 
         /**
-         * <p>The ID of the associated approval ticket.</p>
+         * <p>The ID of the associated approval request.</p>
          * 
          * <strong>example:</strong>
          * <p>approval_example_001</p>
@@ -125,7 +300,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String approvalUrl;
 
         /**
-         * <p>Indicates whether the approval can be canceled.</p>
+         * <p>Specifies whether the approval can be canceled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -223,7 +398,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The ID of the interrupt.</p>
+         * <p>The interrupt ID.</p>
          * 
          * <strong>example:</strong>
          * <p>interrupt_example_001</p>
@@ -235,7 +410,7 @@ public class ListMessagesResponseBody extends TeaModel {
          * <p>The interrupt prompt displayed to the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>Provide the target region</p>
+         * <p>Specify the target region</p>
          */
         @NameInMap("message")
         public String message;
@@ -250,7 +425,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> metadata;
 
         /**
-         * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (the tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
+         * <p>The reason for the interrupt. Valid values: <code>tool_call</code> (a tool invocation needs to be processed), <code>input_required</code> (user input is required), <code>confirmation</code> (confirmation is required), and <code>out_of_band_approval</code> (waiting for out-of-band approval).</p>
          * 
          * <strong>example:</strong>
          * <p>input_required</p>
@@ -355,7 +530,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public java.util.List<ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts> interrupts;
 
         /**
-         * <p>The type of the interrupt result. The value is fixed to <code>interrupt</code>.</p>
+         * <p>The type of the interrupt result. The value is fixed as <code>interrupt</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>interrupt</p>
@@ -397,7 +572,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String interruptId;
 
         /**
-         * <p>The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.</p>
+         * <p>The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -577,7 +752,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public ListMessagesResponseBodyDataTimelineMessageToolCallsFunction function;
 
         /**
-         * <p>The ID of the tool invocation.</p>
+         * <p>The tool invocation ID.</p>
          * 
          * <strong>example:</strong>
          * <p>tool_call_example_001</p>
@@ -595,7 +770,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> metadata;
 
         /**
-         * <p>The type of the tool invocation. The value is fixed to <code>function</code>.</p>
+         * <p>The type of the tool invocation. The value is fixed as <code>function</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>function</p>
@@ -688,7 +863,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String error;
 
         /**
-         * <p>The ID of the message.</p>
+         * <p>The message ID.</p>
          * 
          * <strong>example:</strong>
          * <p>message_example_001</p>
@@ -894,6 +1069,15 @@ public class ListMessagesResponseBody extends TeaModel {
 
     public static class ListMessagesResponseBodyData extends TeaModel {
         /**
+         * <p>The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("contextUsage")
+        public ListMessagesResponseBodyDataContextUsage contextUsage;
+
+        /**
          * <p>The pagination token for the next page. A value of null indicates that no more data is available.</p>
          * 
          * <strong>example:</strong>
@@ -929,6 +1113,14 @@ public class ListMessagesResponseBody extends TeaModel {
         public static ListMessagesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListMessagesResponseBodyData self = new ListMessagesResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListMessagesResponseBodyData setContextUsage(ListMessagesResponseBodyDataContextUsage contextUsage) {
+            this.contextUsage = contextUsage;
+            return this;
+        }
+        public ListMessagesResponseBodyDataContextUsage getContextUsage() {
+            return this.contextUsage;
         }
 
         public ListMessagesResponseBodyData setNextToken(String nextToken) {

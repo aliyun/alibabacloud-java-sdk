@@ -11,7 +11,7 @@ public class UpdateSessionResponseBody extends TeaModel {
     public UpdateSessionResponseBodyData data;
 
     /**
-     * <p>The request ID, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -95,7 +95,7 @@ public class UpdateSessionResponseBody extends TeaModel {
         public Boolean pinned;
 
         /**
-         * <p>The session ID.</p>
+         * <p>The ID of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>session_example_001</p>
@@ -104,7 +104,7 @@ public class UpdateSessionResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+         * <p>The status of the session. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
          * 
          * <strong>example:</strong>
          * <p>IDLE</p>
@@ -113,22 +113,13 @@ public class UpdateSessionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The session title.</p>
+         * <p>The title of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>Cloud resource inspection example</p>
          */
         @NameInMap("title")
         public String title;
-
-        /**
-         * <p>Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
-        @NameInMap("uiEnabled")
-        public Boolean uiEnabled;
 
         /**
          * <p>The time when the session was last updated. The time is in RFC 3339 format.</p>
@@ -198,14 +189,6 @@ public class UpdateSessionResponseBody extends TeaModel {
         }
         public String getTitle() {
             return this.title;
-        }
-
-        public UpdateSessionResponseBodyData setUiEnabled(Boolean uiEnabled) {
-            this.uiEnabled = uiEnabled;
-            return this;
-        }
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
         }
 
         public UpdateSessionResponseBodyData setUpdatedAt(String updatedAt) {

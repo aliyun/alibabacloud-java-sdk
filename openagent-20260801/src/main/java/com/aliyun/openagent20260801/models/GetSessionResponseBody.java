@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetSessionResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetSessionResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -20,7 +20,7 @@ public class GetSessionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -68,7 +68,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The ID of the last run.</p>
+         * <p>The ID of the most recent run.</p>
          * 
          * <strong>example:</strong>
          * <p>run_example_001</p>
@@ -77,13 +77,34 @@ public class GetSessionResponseBody extends TeaModel {
         public String lastRunId;
 
         /**
-         * <p>The status of the last run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
+         * <p>The status of the most recent run. Valid values:</p>
+         * <ul>
+         * <li><code>PENDING</code>: Pending.</li>
+         * <li><code>RUNNING</code>: Running.</li>
+         * <li><code>WAITING_USER</code>: Waiting for interrupt handling.</li>
+         * <li><code>COMPLETED</code>: Completed.</li>
+         * <li><code>FAILED</code>: Failed.</li>
+         * <li><code>CANCELLED</code>: Cancelled.</li>
+         * <li><code>REJECTED</code>: Rejected.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
          */
         @NameInMap("lastRunStatus")
         public String lastRunStatus;
+
+        /**
+         * <p>The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("modelId")
+        public String modelId;
 
         /**
          * <p>Indicates whether the session is pinned.</p>
@@ -95,7 +116,7 @@ public class GetSessionResponseBody extends TeaModel {
         public Boolean pinned;
 
         /**
-         * <p>The ID of the session.</p>
+         * <p>The session ID.</p>
          * 
          * <strong>example:</strong>
          * <p>session_example_001</p>
@@ -104,7 +125,15 @@ public class GetSessionResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
+         * <p>The session status. Valid values:</p>
+         * <ul>
+         * <li><code>IDLE</code>: Idle.</li>
+         * <li><code>ACTIVE</code>: Running.</li>
+         * <li><code>WAITING_USER_INPUT</code>: Waiting for user input.</li>
+         * <li><code>WAITING_APPROVAL</code>: Waiting for user confirmation.</li>
+         * <li><code>WAITING_OUT_OF_BAND_APPROVAL</code>: Waiting for out-of-band approval.</li>
+         * <li><code>CLOSED</code>: Closed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>IDLE</p>
@@ -113,22 +142,13 @@ public class GetSessionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The title of the session.</p>
+         * <p>The session title.</p>
          * 
          * <strong>example:</strong>
          * <p>Cloud resource inspection example</p>
          */
         @NameInMap("title")
         public String title;
-
-        /**
-         * <p>Indicates whether session UI enhancement is enabled. Valid values: true (enabled) and false (disabled). This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
-        @NameInMap("uiEnabled")
-        public Boolean uiEnabled;
 
         /**
          * <p>The time when the session was last updated, in ISO 8601 format.</p>
@@ -168,6 +188,14 @@ public class GetSessionResponseBody extends TeaModel {
             return this.lastRunStatus;
         }
 
+        public GetSessionResponseBodyData setModelId(String modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public String getModelId() {
+            return this.modelId;
+        }
+
         public GetSessionResponseBodyData setPinned(Boolean pinned) {
             this.pinned = pinned;
             return this;
@@ -198,14 +226,6 @@ public class GetSessionResponseBody extends TeaModel {
         }
         public String getTitle() {
             return this.title;
-        }
-
-        public GetSessionResponseBodyData setUiEnabled(Boolean uiEnabled) {
-            this.uiEnabled = uiEnabled;
-            return this;
-        }
-        public Boolean getUiEnabled() {
-            return this.uiEnabled;
         }
 
         public GetSessionResponseBodyData setUpdatedAt(String updatedAt) {
