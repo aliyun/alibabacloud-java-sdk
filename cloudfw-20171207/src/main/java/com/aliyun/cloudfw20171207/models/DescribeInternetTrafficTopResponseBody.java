@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInternetTrafficTopResponseBody extends TeaModel {
     /**
-     * <p>The number of traffic data records.</p>
+     * <p>The number of traffic data entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
     public Integer dataCount;
 
     /**
-     * <p>The traffic data list.</p>
+     * <p>The list of traffic data entries.</p>
      */
     @NameInMap("DataList")
     public java.util.List<DescribeInternetTrafficTopResponseBodyDataList> dataList;
@@ -94,7 +94,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
         public String dataValue;
 
         /**
-         * <p>Indicates whether the item is subscribed.</p>
+         * <p>Indicates whether it is subscribed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -103,7 +103,7 @@ public class DescribeInternetTrafficTopResponseBody extends TeaModel {
         public Boolean isSubscribed;
 
         /**
-         * <p>The label list.</p>
+         * <p>The list of labels.</p>
          */
         @NameInMap("LabelList")
         public java.util.List<String> labelList;

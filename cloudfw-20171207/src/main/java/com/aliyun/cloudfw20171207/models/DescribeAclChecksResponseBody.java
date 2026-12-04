@@ -60,7 +60,7 @@ public class DescribeAclChecksResponseBody extends TeaModel {
         public Long aclTotalCount;
 
         /**
-         * <p>The name of the ACL check.</p>
+         * <p>The ACL check name.</p>
          * 
          * <strong>example:</strong>
          * <p>AddressBookDomainValid</p>
@@ -87,7 +87,16 @@ public class DescribeAclChecksResponseBody extends TeaModel {
         public String checkType;
 
         /**
-         * <p>The timestamp of the latest check. Unit: seconds.</p>
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Internal error</p>
+         */
+        @NameInMap("ErrorMessage")
+        public String errorMessage;
+
+        /**
+         * <p>The timestamp of the latest check, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724982259</p>
@@ -156,6 +165,14 @@ public class DescribeAclChecksResponseBody extends TeaModel {
         }
         public String getCheckType() {
             return this.checkType;
+        }
+
+        public DescribeAclChecksResponseBodyCheckRecordsRecords setErrorMessage(String errorMessage) {
+            this.errorMessage = errorMessage;
+            return this;
+        }
+        public String getErrorMessage() {
+            return this.errorMessage;
         }
 
         public DescribeAclChecksResponseBodyCheckRecordsRecords setLastCheckTime(String lastCheckTime) {

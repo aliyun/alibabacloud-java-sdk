@@ -44,7 +44,7 @@ public class DescribeIPSRulesRequest extends TeaModel {
     public String cve;
 
     /**
-     * <p>The enabling status.</p>
+     * <p>The enabled status.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -182,7 +182,7 @@ public class DescribeIPSRulesRequest extends TeaModel {
     public String sort;
 
     /**
-     * <p>The source IP address of the visitor.</p>
+     * <p>The source IP address of the requester.</p>
      * 
      * <strong>example:</strong>
      * <p>8.139.222.XXX</p>
@@ -191,7 +191,7 @@ public class DescribeIPSRulesRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The instance ID of the virtual private cloud (VPC) border firewalls.</p>
+     * <p>The instance ID of the virtual private cloud (VPC) firewalls.</p>
      * 
      * <strong>example:</strong>
      * <p>cen-rnbkqx4a8er21a****</p>

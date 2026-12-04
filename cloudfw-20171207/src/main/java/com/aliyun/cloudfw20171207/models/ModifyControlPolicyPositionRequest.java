@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyControlPolicyPositionRequest extends TeaModel {
     /**
-     * <p>The traffic direction of the IPv4 access control policy for the Internet firewall. Valid values:</p>
+     * <p>The traffic direction of the IPv4 access control policy for the Internet Border firewall. Valid values:</p>
      * <ul>
-     * <li><p>in: inbound traffic.</p>
-     * </li>
-     * <li><p>out: outbound traffic.</p>
-     * </li>
+     * <li>in: inbound traffic.</li>
+     * <li>out: outbound traffic.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,12 +19,10 @@ public class ModifyControlPolicyPositionRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The language of the response message. Valid values:</p>
+     * <p>The language of the message to receive. Valid values:</p>
      * <ul>
-     * <li><p>zh (default): Chinese.</p>
-     * </li>
-     * <li><p>en: English.</p>
-     * </li>
+     * <li>zh (default): Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,9 +32,11 @@ public class ModifyControlPolicyPositionRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The new priority for the IPv4 access control policy of the Internet firewall. The priority is a number. A smaller number indicates a higher priority. The value 1 indicates the highest priority.</p>
+     * <p>The new priority settings for the IPv4 access control policy for the Internet Border firewall.
+     * Policy priority is represented by a number. A value of 1 indicates the highest priority. A larger value indicates a lower priority.</p>
      * <blockquote>
-     * <p>The new priority value cannot be outside the range of existing priorities for IPv4 policies. Otherwise, the API call fails. Before you call this operation, call <a href="https://help.aliyun.com/document_detail/138862.html">DescribePolicyPriorUsed</a> to query the priority range of IPv4 policies for a specific traffic direction.</p>
+     * <p>The new priority value must be within the policy priority range of the existing IPv4 policies for the Internet Border firewall. Otherwise, an error occurs when you invoke this operation.
+     * Before invoking this operation, invoke the <a href="https://help.aliyun.com/document_detail/138862.html">DescribePolicyPriorUsed</a> operation to query the policy priority range of IPv4 policies for a specified traffic direction of the Internet Border firewall.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -49,7 +47,7 @@ public class ModifyControlPolicyPositionRequest extends TeaModel {
     public String newOrder;
 
     /**
-     * <p>The current priority of the IPv4 access control policy that you want to modify.</p>
+     * <p>The current priority of the IPv4 access control policy for the Internet Border firewall that you want to modify.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +57,7 @@ public class ModifyControlPolicyPositionRequest extends TeaModel {
     public String oldOrder;
 
     /**
-     * <p>The source IP address of the visitor.</p>
+     * <p>The source IP address of the requester.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.XX.XX</p>

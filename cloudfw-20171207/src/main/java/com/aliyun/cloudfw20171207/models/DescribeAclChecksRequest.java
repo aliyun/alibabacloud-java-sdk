@@ -15,7 +15,7 @@ public class DescribeAclChecksRequest extends TeaModel {
     public String aclType;
 
     /**
-     * <p>The language.</p>
+     * <p>The language type.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
