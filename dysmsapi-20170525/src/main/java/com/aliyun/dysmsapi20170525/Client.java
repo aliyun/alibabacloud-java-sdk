@@ -2857,14 +2857,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>You can query only the information of signatures that are <strong>created for the first time</strong> or <strong>most recently approved</strong>.</li>
      * <li>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</li>
-     * <li>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</li>
-     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
+     * <li>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</li>
+     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
      * <li>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</li>
-     * <li>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</li>
+     * <li>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the review details of a signature after the application is submitted.</p>
+     * <p>Queries the review details of a text message signature after the application is submitted.</p>
      * 
      * @param request GetSmsSignRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2911,14 +2911,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>You can query only the information of signatures that are <strong>created for the first time</strong> or <strong>most recently approved</strong>.</li>
      * <li>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</li>
-     * <li>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</li>
-     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
+     * <li>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</li>
+     * <li>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
      * <li>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</li>
-     * <li>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</li>
+     * <li>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the review details of a signature after the application is submitted.</p>
+     * <p>Queries the review details of a text message signature after the application is submitted.</p>
      * 
      * @param request GetSmsSignRequest
      * @return GetSmsSignResponse
@@ -4135,6 +4135,98 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the sending details of 5G messages.</p>
+     * 
+     * @param request QueryRCSSendRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryRCSSendRecordsResponse
+     */
+    public QueryRCSSendRecordsResponse queryRCSSendRecordsWithOptions(QueryRCSSendRecordsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.phoneNumber)) {
+            query.put("PhoneNumber", request.phoneNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rcsId)) {
+            query.put("RcsId", request.rcsId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.readStatus)) {
+            query.put("ReadStatus", request.readStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendStatus)) {
+            query.put("SendStatus", request.sendStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendTimeEnd)) {
+            query.put("SendTimeEnd", request.sendTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendTimeStart)) {
+            query.put("SendTimeStart", request.sendTimeStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendType)) {
+            query.put("SendType", request.sendType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.signName)) {
+            query.put("SignName", request.signName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateCode)) {
+            query.put("TemplateCode", request.templateCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateFormat)) {
+            query.put("TemplateFormat", request.templateFormat);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryRCSSendRecords"),
+            new TeaPair("version", "2017-05-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryRCSSendRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the sending details of 5G messages.</p>
+     * 
+     * @param request QueryRCSSendRecordsRequest
+     * @return QueryRCSSendRecordsResponse
+     */
+    public QueryRCSSendRecordsResponse queryRCSSendRecords(QueryRCSSendRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.queryRCSSendRecordsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
      * <p>A 5G message template has been created by calling the <a href="~~CreateRCSTemplate~~">CreateRCSTemplate</a> operation.</p>
@@ -4192,6 +4284,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public QueryRCSTemplateResponse queryRCSTemplate(QueryRCSTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.queryRCSTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of upstream 5G messages.</p>
+     * 
+     * @param request QueryRCSUpRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryRCSUpRecordsResponse
+     */
+    public QueryRCSUpRecordsResponse queryRCSUpRecordsWithOptions(QueryRCSUpRecordsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inReplyToRcsId)) {
+            query.put("InReplyToRcsId", request.inReplyToRcsId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.phoneNumber)) {
+            query.put("PhoneNumber", request.phoneNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendTimeEnd)) {
+            query.put("SendTimeEnd", request.sendTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sendTimeStart)) {
+            query.put("SendTimeStart", request.sendTimeStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.signName)) {
+            query.put("SignName", request.signName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateCode)) {
+            query.put("TemplateCode", request.templateCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.upType)) {
+            query.put("UpType", request.upType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryRCSUpRecords"),
+            new TeaPair("version", "2017-05-25"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryRCSUpRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of upstream 5G messages.</p>
+     * 
+     * @param request QueryRCSUpRecordsRequest
+     * @return QueryRCSUpRecordsResponse
+     */
+    public QueryRCSUpRecordsResponse queryRCSUpRecords(QueryRCSUpRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.queryRCSUpRecordsWithOptions(request, runtime);
     }
 
     /**
@@ -5740,33 +5908,33 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Supports sending 5G message templates such as plain text and rich media cards.</li>
-     * <li>The first downstream message does not need to be associated with an upstream message ID.</li>
+     * <li>Initial outbound messages do not need to be associated with an inbound message ID.</li>
      * <li>If the terminal does not support 5G messages, the message automatically falls back to a text message.</li>
-     * <li>The sending result is pushed through a receipt message, which carries the BizId and OutId.</li>
+     * <li>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</li>
      * </ul>
      * <h3>Supported scope</h3>
      * <ul>
      * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
-     * <li>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<ul>
-     * <li>iPhone 11 or later with iOS 18.1 or later.</li>
-     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
-     * <li>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</li>
-     * <li>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</li>
-     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</li>
-     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</li>
-     * <li>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</li>
+     * <li>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<ul>
+     * <li>iPhone 11 and later, with iOS 18.1 and later.</li>
+     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</li>
+     * <li>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</li>
+     * <li>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</li>
+     * <li>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</li>
+     * <li>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</li>
+     * <li>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</li>
      * </ul>
      * </li>
-     * <li>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</li>
+     * <li>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
+     * <li>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
      * <li>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sends the first downstream 5G message.</p>
+     * <p>Sends an initial outbound 5G message.</p>
      * 
      * @param request SendRCSRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5826,33 +5994,33 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Usage notes</h3>
      * <ul>
      * <li>Supports sending 5G message templates such as plain text and rich media cards.</li>
-     * <li>The first downstream message does not need to be associated with an upstream message ID.</li>
+     * <li>Initial outbound messages do not need to be associated with an inbound message ID.</li>
      * <li>If the terminal does not support 5G messages, the message automatically falls back to a text message.</li>
-     * <li>The sending result is pushed through a receipt message, which carries the BizId and OutId.</li>
+     * <li>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</li>
      * </ul>
      * <h3>Supported scope</h3>
      * <ul>
      * <li>Supported carriers: China Mobile, China Unicom, and China Telecom.</li>
-     * <li>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<ul>
-     * <li>iPhone 11 or later with iOS 18.1 or later.</li>
-     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</li>
-     * <li>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</li>
-     * <li>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</li>
-     * <li>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</li>
-     * <li>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</li>
-     * <li>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</li>
+     * <li>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<ul>
+     * <li>iPhone 11 and later, with iOS 18.1 and later.</li>
+     * <li>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</li>
+     * <li>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</li>
+     * <li>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</li>
+     * <li>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</li>
+     * <li>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</li>
+     * <li>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</li>
      * </ul>
      * </li>
-     * <li>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</li>
+     * <li>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
+     * <li>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</li>
      * <li>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sends the first downstream 5G message.</p>
+     * <p>Sends an initial outbound 5G message.</p>
      * 
      * @param request SendRCSRequest
      * @return SendRCSResponse

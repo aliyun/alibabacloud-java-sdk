@@ -14,9 +14,9 @@ public class GetSmsSignRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The name of the signature. The signature must be applied for by using the current account.</p>
+     * <p>The name of the signature. The signature must be a text message signature that has been applied for under the current account.</p>
      * <ul>
-     * <li>Obtain the name from the response parameters after you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation.</li>
+     * <li>Obtain it from the response parameters after you call the <a href="https://help.aliyun.com/document_detail/2807427.html">CreateSmsSign</a> operation.</li>
      * <li>View the signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</li>
      * </ul>
      * <p>This parameter is required.</p>

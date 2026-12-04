@@ -16,7 +16,7 @@ public class CreateDigitalSignOrderResponseBody extends TeaModel {
     /**
      * <p>The status code of the request.</p>
      * <ul>
-     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>A return value of OK indicates that the request was successful.</li>
      * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</li>
      * </ul>
      * 
@@ -29,20 +29,25 @@ public class CreateDigitalSignOrderResponseBody extends TeaModel {
     /**
      * <p>The response body of the API.</p>
      * <ul>
-     * <li>signName: the signature name, which is the name of the created signature.</li>
-     * <li>signOrderId: the order ID of the signature, which is the unique identifier of the associated signature order.</li>
-     * <li>signCode: the signature code, which is the unique numeric ID of the signature in the system.</li>
-     * <li>signId: the signature ID, which is the unique numeric ID of the signature in the system.</li>
+     * <li>signName: the signature name. The name of the created signature.</li>
+     * <li>signOrderId: the signature order ID. The unique identifier of the associated signature order.</li>
+     * <li>signCode: the signature code. The unique digital ID of the signature in the system.</li>
+     * <li>signId: the signature ID. The unique digital ID of the signature in the system.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;signId&quot;: &quot;2006746****&quot;, &quot;signCode&quot;: &quot;SIGN_100000184736042_174416475****_hpMd1&quot;, &quot;signOrderId&quot;: 2246979****, &quot;signName&quot;: u&quot;\u8d5b\u745e\u5a05\u808c\u80a4\u7ba1\u7406&quot;}</p>
+     * <p>{
+     *     &quot;signName&quot;: &quot;Test digital signature 202&quot;,
+     *     &quot;signOrderId&quot;: 34001,
+     *     &quot;signCode&quot;: &quot;DIGSIGN_110000009310001_1762276397669_kL6eq&quot;,
+     *     &quot;signId&quot;: 5376065
+     *   }</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
 
     /**
-     * <p>The message that indicates whether the API call is successful.</p>
+     * <p>The message that indicates whether the API call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -60,10 +65,10 @@ public class CreateDigitalSignOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Specifies whether the API call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call is successful.</li>
-     * <li><strong>false</strong>: The call fails.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

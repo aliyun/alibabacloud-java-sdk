@@ -23,7 +23,7 @@ public class SendRCSResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data. For more information, see the Data response data structure description below.</p>
+     * <p>The returned data. For more information, see the Data response structure description below.</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;
