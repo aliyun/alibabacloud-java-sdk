@@ -8,7 +8,7 @@ public class GetLogTicketResponseBody extends TeaModel {
      * <p>The Simple Log Service ticket.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>bpFk***********************************************************************************************************************************************************************************************************************************************************************cNp4</p>
      */
     @NameInMap("LogTicket")
     public String logTicket;

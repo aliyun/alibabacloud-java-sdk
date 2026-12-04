@@ -109,8 +109,8 @@ public class ListDetectionRulesRequest extends TeaModel {
      * <li>none: No events are generated.</li>
      * <li>graph_compute: Graph computing (supported by preset rules).</li>
      * <li>expert: Expert rules.</li>
-     * <li>passthrough: alerting pass-through (one-to-one).</li>
-     * <li>window: Similar aggregation (window).</li>
+     * <li>passthrough: Alerting pass-through (one-to-one).</li>
+     * <li>window: Same-type aggregation (window).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -125,7 +125,7 @@ public class ListDetectionRulesRequest extends TeaModel {
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
+     * <p>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -152,7 +152,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String logSchemaId;
 
     /**
-     * <p>The collection of log schema IDs, which matches any schema by its full ID. If this parameter is not provided, this condition is not applied. If an explicit empty array is provided, zero records are returned. If both this parameter and LogSchemaId are provided, the intersection is used.</p>
+     * <p>The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.</p>
      */
     @NameInMap("LogSchemaIds")
     public java.util.List<String> logSchemaIds;
@@ -167,7 +167,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to start the next query.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -220,7 +220,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
      * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
@@ -233,7 +233,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator assumes.</p>
+     * <p>The ID of the user whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

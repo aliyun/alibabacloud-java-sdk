@@ -11,7 +11,7 @@ public class ListDataIngestionsShrinkRequest extends TeaModel {
     public String dataIngestionIdsShrink;
 
     /**
-     * <p>The accessed state of data ingestion. Valid values:</p>
+     * <p>The data accessed state. Valid values:</p>
      * <ul>
      * <li>enabled: Enabled.</li>
      * <li>disabled: Disabled.</li>
@@ -30,10 +30,11 @@ public class ListDataIngestionsShrinkRequest extends TeaModel {
     public String dataIngestionTemplateIdsShrink;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English.
+     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,10 +59,10 @@ public class ListDataIngestionsShrinkRequest extends TeaModel {
     public String productId;
 
     /**
-     * <p>The data management center of the threat analysis feature. Specify this parameter based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Your assets reside outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +72,7 @@ public class ListDataIngestionsShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member to which the administrator switches the view.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>

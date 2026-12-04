@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetDataStorageResponseBody extends TeaModel {
     /**
-     * <p>The detailed response content.</p>
+     * <p>The detailed response data.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;DataStorageRegionId&quot;:&quot;cn-shanghai&quot;,&quot;DataStorageTotalCapacity&quot;:1000,&quot;DataStorageUsedCapacity&quot;:41.2,&quot;LogProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;SasLogStores&quot;:[{&quot;LogName&quot;:&quot;Client events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{\&quot;<strong>topic</strong>\&quot;:\&quot;aegis-log-client\&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3,&quot;AccountDeliveries&quot;:[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]}],&quot;NormalizationLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;UnusedLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;cloud-siem&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;RecordLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;alert-record&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogViews&quot;:[{&quot;CategoryName&quot;:&quot;Endpoint security&quot;,&quot;ActivityName&quot;:&quot;Host activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{\&quot;SCHEMA\&quot;:\&quot;host-activity\&quot;}]&quot;,&quot;LogViewExisted&quot;:true}],&quot;ColdStorageUsedCapacity&quot;:0.0,&quot;DataStorageUsedCapacityDetail&quot;:&quot;{\&quot;purchasedHotStorageCapacity\&quot;:1000,\&quot;usedHotStorageCapacity\&quot;:41.2,\&quot;usedColdStorageCapacity\&quot;:0.0,\&quot;usedHotStorageCapacityDetail\&quot;:{\&quot;cn-shanghai\&quot;:41.2},\&quot;usedColdStorageCapacityDetail\&quot;:{\&quot;cn-shanghai\&quot;:0.0}}&quot;,&quot;DataStorageRegionPermission&quot;:&quot;allow&quot;,&quot;LogServiceDisabled&quot;:false,&quot;LogProjectStateChangeAllowed&quot;:true,&quot;LogProjectState&quot;:&quot;ACTIVE&quot;,&quot;DeliverySettings&quot;:{&quot;PrerequisiteEnabled&quot;:true,&quot;CanConfigure&quot;:true,&quot;Enabled&quot;:true,&quot;Initialized&quot;:true,&quot;DaAccountId&quot;:&quot;1234567890123456&quot;,&quot;TargetProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;TargetRegion&quot;:&quot;cn-shanghai&quot;,&quot;ConfigurationVersion&quot;:1,&quot;Accounts&quot;:[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}],&quot;Types&quot;:[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]}}</p>
+     * <p>{&quot;DataStorageRegionId&quot;:&quot;cn-shanghai&quot;,&quot;DataStorageTotalCapacity&quot;:1000,&quot;DataStorageUsedCapacity&quot;:41.2,&quot;LogProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;SasLogStores&quot;:[{&quot;LogName&quot;:&quot;客户端事件&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<strong>topic</strong>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3,&quot;AccountDeliveries&quot;:[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]}],&quot;NormalizationLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;UnusedLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;cloud-siem&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;RecordLogStores&quot;:[{&quot;LogStoreName&quot;:&quot;alert-record&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}],&quot;NormalizationLogViews&quot;:[{&quot;CategoryName&quot;:&quot;终端安全&quot;,&quot;ActivityName&quot;:&quot;主机活动&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}],&quot;ColdStorageUsedCapacity&quot;:0.0,&quot;DataStorageUsedCapacityDetail&quot;:&quot;{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:41.2,&quot;usedColdStorageCapacity&quot;:0.0,&quot;usedHotStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:41.2},&quot;usedColdStorageCapacityDetail&quot;:{&quot;cn-shanghai&quot;:0.0}}&quot;,&quot;DataStorageRegionPermission&quot;:&quot;allow&quot;,&quot;LogServiceDisabled&quot;:false,&quot;LogProjectStateChangeAllowed&quot;:true,&quot;LogProjectState&quot;:&quot;ACTIVE&quot;,&quot;DeliverySettings&quot;:{&quot;PrerequisiteEnabled&quot;:true,&quot;CanConfigure&quot;:true,&quot;Enabled&quot;:true,&quot;Initialized&quot;:true,&quot;DaAccountId&quot;:&quot;1234567890123456&quot;,&quot;TargetProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;TargetRegion&quot;:&quot;cn-shanghai&quot;,&quot;ConfigurationVersion&quot;:1,&quot;Accounts&quot;:[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}],&quot;Types&quot;:[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]}}</p>
      */
     @NameInMap("Data")
     public GetDataStorageResponseBodyData data;
 
     /**
-     * <p>The request message ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>81FB0DEA-52C1-55A0-8631-8E1B9A9D****</p>
@@ -45,7 +45,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataDeliverySettingsAccounts extends TeaModel {
         /**
-         * <p>The UID of the source cloud account. The value is a decimal string.</p>
+         * <p>The UID of the source cloud account, represented as a decimal string.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -63,7 +63,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String accountName;
 
         /**
-         * <p>Indicates whether the account has the authorization required for log delivery. This parameter must be set to true when you add a member.</p>
+         * <p>Indicates whether the account currently has the authorization required for log delivery. This value must be true when you add a selected member.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -72,7 +72,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean authorized;
 
         /**
-         * <p>Indicates whether the account is the current management and delivery target account, which is the local account.</p>
+         * <p>Indicates whether the account is the current management and delivery target account, which is the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -121,7 +121,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions extends TeaModel {
         /**
-         * <p>The UID of the source account for this delivery record. The value is a decimal string.</p>
+         * <p>The UID of the source account for this delivery record, represented as a decimal string.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123457</p>
@@ -130,7 +130,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write operation.</p>
+         * <p>A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -139,12 +139,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The recorded delivery status. Valid values:</p>
-         * <ul>
-         * <li>RUNNING: The delivery is recorded as enabled after the last successful operation.</li>
-         * <li>STOPPED: The delivery is recorded as disabled.
-         * This field does not indicate real-time log arrival.</li>
-         * </ul>
+         * <p>The recorded delivery status. Valid values: RUNNING: Recorded as enabled after the last successful operation. STOPPED: Recorded as disabled. This field does not indicate real-time log arrival.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -153,7 +148,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the delivery status was last updated. The value is a UNIX timestamp in milliseconds. If the record has no update time, this field is empty or not returned.</p>
+         * <p>The last update time of the delivery status, in Unix milliseconds. This field is empty or not returned if the record has no update time.</p>
          * 
          * <strong>example:</strong>
          * <p>1792399200000</p>
@@ -202,7 +197,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataDeliverySettingsTypes extends TeaModel {
         /**
-         * <p>Indicates whether to automatically add subsequent new and available managed members to the selection scope of this log type.</p>
+         * <p>Indicates whether to automatically add subsequent new and available managed members to the selection scope for this log type.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -220,7 +215,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions> executions;
 
         /**
-         * <p>The unique identifier of the log type. This corresponds to UpdateDataStorageDelivery.LogCode.</p>
+         * <p>The unique identifier of the log type, which corresponds to UpdateDataStorageDelivery.LogCode.</p>
          * 
          * <strong>example:</strong>
          * <p>aegis-log-client</p>
@@ -229,7 +224,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logCode;
 
         /**
-         * <p>The array of UIDs of the source accounts selected for this log type, including the local account. The response is a JSON string array. When you write an array(simple) request, serialize the value as comma-separated values.</p>
+         * <p>The array of UIDs of the selected source accounts for this log type, including the current account. The response is a JSON string array. When you write an array(simple) request, you must serialize it into comma-separated values.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;1234567890123456&quot;]</p>
@@ -278,7 +273,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataDeliverySettings extends TeaModel {
         /**
-         * <p>The account directory of the current local account and managed members.</p>
+         * <p>The account directory of the current account and managed members.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}]</p>
@@ -287,7 +282,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataDeliverySettingsAccounts> accounts;
 
         /**
-         * <p>Indicates whether the current account meets the conditions for configuring delivery settings. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled parameter must also be set to true.</p>
+         * <p>Indicates whether the current account meets the conditions for delivery settings operations. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled condition must also be met.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -296,7 +291,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean canConfigure;
 
         /**
-         * <p>The version of the current delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as the ConfigurationVersion parameter. Query this value again after each modification. Do not use a fixed sample value.</p>
+         * <p>The current version of the delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as ConfigurationVersion. You must query this value again after each modification and cannot use a fixed sample value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -305,7 +300,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Long configurationVersion;
 
         /**
-         * <p>The UID of the current management and delivery target account. The value is a decimal string. This account is also the fixed local account in the account selection list.</p>
+         * <p>The UID of the current management and delivery target account, represented as a decimal string. This is also the current account that is permanently retained in the account selection list.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -314,7 +309,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String daAccountId;
 
         /**
-         * <p>The master switch for saved multi-account centralized delivery. A value of true indicates that the switch is turned on. A value of false indicates that the switch is turned off.</p>
+         * <p>The master switch for the saved multi-account centralized delivery. A value of true indicates that it is enabled. A value of false indicates that it is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -323,7 +318,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>Indicates whether the initialization of the account scope and automatic inclusion settings upon the first enabling is complete.</p>
+         * <p>Indicates whether the initialization of the account scope and auto-inclusion settings during the first enablement is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -332,7 +327,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean initialized;
 
         /**
-         * <p>Indicates whether the prerequisite of enabling multi-account security management in Security Center is met.</p>
+         * <p>Indicates whether the prerequisite for multi-account security management in Security Center is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -341,7 +336,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean prerequisiteEnabled;
 
         /**
-         * <p>The name of the current Simple Log Service project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.</p>
+         * <p>The name of the current Simple Log Service (SLS) project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-cloudsiem-data-1234567890123456-cn-shanghai</p>
@@ -350,7 +345,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String targetProject;
 
         /**
-         * <p>The region ID of the current Simple Log Service project for centralized delivery.</p>
+         * <p>The region ID of the current target project for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -359,7 +354,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String targetRegion;
 
         /**
-         * <p>The account selection, automatic inclusion settings, and existing delivery status categorized by log type.</p>
+         * <p>The account selection, auto-inclusion settings, and existing delivery status categorized by log type.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]</p>
@@ -368,14 +363,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataDeliverySettingsTypes> types;
 
         /**
-         * <p>The reason code for why the configuration is unavailable. Valid values:</p>
-         * <ul>
-         * <li>DA_UNAUTHORIZED: The management account is not authorized.</li>
-         * <li>TARGET_PROJECT_UNAVAILABLE: The target project is unavailable.</li>
-         * <li>LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists.</li>
-         * <li>NOT_CURRENT_ACCOUNT: The operation is not performed by the current account.
-         * If the conditions are met, this parameter is empty or not returned.</li>
-         * </ul>
+         * <p>The reason code for why the configuration is unavailable. Valid values: DA_UNAUTHORIZED: The management account is not authorized. TARGET_PROJECT_UNAVAILABLE: The target project is unavailable. LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists. NOT_CURRENT_ACCOUNT: The operation is not performed by the current account. This field is empty or not returned when the conditions are met.</p>
          * 
          * <strong>example:</strong>
          * <p>DA_UNAUTHORIZED</p>
@@ -480,7 +468,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataNormalizationLogStores extends TeaModel {
         /**
-         * <p>Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.</p>
+         * <p>Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -489,7 +477,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean autoKeyDetect;
 
         /**
-         * <p>Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and delivery is not enabled. In this case, automatic index discovery cannot be configured. This field is returned only when WithAutoKeyDetect=true is specified in the request.</p>
+         * <p>Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and log delivery is not enabled. In this case, you cannot configure automatic index discovery. This field is returned only when WithAutoKeyDetect=true is specified in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -507,7 +495,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logStoreName;
 
         /**
-         * <p>The storage duration for normalized data.</p>
+         * <p>The storage duration of normalized data.</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -573,7 +561,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataNormalizationLogViews extends TeaModel {
         /**
-         * <p>The log type of the normalized log.</p>
+         * <p>The log type of normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>API security risk log</p>
@@ -582,7 +570,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String activityName;
 
         /**
-         * <p>The category of the normalized log.</p>
+         * <p>The category of normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>Security Category</p>
@@ -591,7 +579,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String categoryName;
 
         /**
-         * <p>The number of times the normalized dataset is referenced in the threat analysis integration center.</p>
+         * <p>The number of times the normalized dataset is referenced in Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -600,7 +588,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Integer detectionRuleReferenceCount;
 
         /**
-         * <p>The list of products that reference the normalized dataset in the threat analysis integration center.</p>
+         * <p>The list of products that reference the normalized dataset in Threat Analysis.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sas&quot;]</p>
@@ -612,13 +600,13 @@ public class GetDataStorageResponseBody extends TeaModel {
          * <p>The query statement used to query log types in the normalized dataset.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;SCHEMA\&quot;:\&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\&quot;}]</p>
+         * <p>[{&quot;SCHEMA&quot;:&quot;AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY&quot;}]</p>
          */
         @NameInMap("LogSearchConditions")
         public String logSearchConditions;
 
         /**
-         * <p>The Logstore in threat analysis that stores normalized logs.</p>
+         * <p>The Logstore in Threat Analysis that stores normalized logs.</p>
          * 
          * <strong>example:</strong>
          * <p>risk-activity</p>
@@ -780,7 +768,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries extends TeaModel {
         /**
-         * <p>The UID of the source Alibaba Cloud account for the logs. This field is an int64 number.</p>
+         * <p>The UID of the source Alibaba Cloud account for the log. This field is an int64 number.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -789,7 +777,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Long accountId;
 
         /**
-         * <p>The display name of the source account. If the name is unavailable, the account UID string is used.</p>
+         * <p>The display name of the source account. If the name is not obtained, the account UID string is used.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -798,7 +786,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String accountName;
 
         /**
-         * <p>Indicates whether the account is the current management or target account. A value of true indicates the current account, and a value of false indicates a member source account.</p>
+         * <p>Indicates whether the account is the current management or target account. A value of true indicates the current account. A value of false indicates a member source account.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -807,7 +795,11 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean isDaAccount;
 
         /**
-         * <p>The recorded delivery status for the source account. Valid values: enable (enabled) and disable (disabled).</p>
+         * <p>The recorded delivery status of the source account. Valid values:</p>
+         * <ul>
+         * <li>enable: Enabled.</li>
+         * <li>disable: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>enable</p>
@@ -816,7 +808,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logDeliveryStatus;
 
         /**
-         * <p>The last update time of the delivery status for the source account. This field is empty or not returned if no records are generated.</p>
+         * <p>The last update time of the delivery status for the source account. This field is empty or not returned if no record is generated.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -874,7 +866,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyDataSasLogStores extends TeaModel {
         /**
-         * <p>The delivery records of the log type expanded by source account, including the current account and member accounts with existing records.</p>
+         * <p>The delivery records of this log type expanded by source account, including the current account and member accounts with existing records.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]</p>
@@ -883,7 +875,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries> accountDeliveries;
 
         /**
-         * <p>Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.</p>
+         * <p>Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -914,7 +906,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logDeliveryGroup;
 
         /**
-         * <p>Specifies whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:</p>
+         * <p>Indicates whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:</p>
          * <ul>
          * <li>allow: Allowed.</li>
          * <li>deny: Not allowed.</li>
@@ -929,8 +921,8 @@ public class GetDataStorageResponseBody extends TeaModel {
         /**
          * <p>The log delivery status. Valid values:</p>
          * <ul>
-         * <li>enable: Delivery is enabled for the log.</li>
-         * <li>disable: Delivery is disabled for the log.</li>
+         * <li>enable: Log delivery is enabled.</li>
+         * <li>disable: Log delivery is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -940,7 +932,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logDeliveryStatus;
 
         /**
-         * <p>The time of the last log delivery operation. The format is YYYY-MM-DDTHH:mm:ss.</p>
+         * <p>The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-16T15:10:29</p>
@@ -958,10 +950,10 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logName;
 
         /**
-         * <p>The default query conditions for the log. When multiple logs are stored in a single Logstore, you must use query conditions to perform a log query.</p>
+         * <p>The default query conditions for the log. When multiple logs are stored in the same Logstore, you must use query conditions to perform a log query for a specific log.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;<strong>topic</strong>\&quot;:\&quot;sas-net-block\&quot;}]</p>
+         * <p>[{&quot;<strong>topic</strong>&quot;:&quot;sas-net-block&quot;}]</p>
          */
         @NameInMap("LogSearchConditions")
         public String logSearchConditions;
@@ -969,8 +961,8 @@ public class GetDataStorageResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the Logstore where the log is stored exists. Valid values:</p>
          * <ul>
-         * <li>true: Exists.</li>
-         * <li>false: Does not exist.</li>
+         * <li>true: The Logstore exists.</li>
+         * <li>false: The Logstore does not exist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1178,7 +1170,7 @@ public class GetDataStorageResponseBody extends TeaModel {
 
     public static class GetDataStorageResponseBodyData extends TeaModel {
         /**
-         * <p>The amount of cold storage used for user logs.</p>
+         * <p>The used capacity of cold storage for user logs.</p>
          * 
          * <strong>example:</strong>
          * <p>100.0</p>
@@ -1196,7 +1188,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String dataStorageRegionId;
 
         /**
-         * <p>Indicates whether the storage region can be modified. By default, modification is not allowed. Contact the product manager to reset the region. The region can be reset only once. Valid values:</p>
+         * <p>Indicates whether the storage region can be modified. By default, the storage region cannot be modified. You can contact the product manager to reset the region, and the region can be reset only once. Valid values:</p>
          * <ul>
          * <li>allow: The storage region can be modified.</li>
          * <li>deny: The storage region cannot be modified.</li>
@@ -1209,7 +1201,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String dataStorageRegionPermission;
 
         /**
-         * <p>The storage capacity purchased in subscription scenarios.</p>
+         * <p>The storage capacity purchased for subscription resources.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -1227,16 +1219,16 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Double dataStorageUsedCapacity;
 
         /**
-         * <p>The details of storage usage by log management users.</p>
+         * <p>The storage usage details of the user in log management.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;purchasedHotStorageCapacity\&quot;:1000,\&quot;usedHotStorageCapacity\&quot;:4.2,\&quot;usedHotStorageCapacityDetail\&quot;:{\&quot;ap-southeast-1\&quot;:4.2,\&quot;cn-shenzhen\&quot;:0.0,\&quot;cn-shanghai\&quot;:0.0}}</p>
+         * <p>{&quot;purchasedHotStorageCapacity&quot;:1000,&quot;usedHotStorageCapacity&quot;:4.2,&quot;usedHotStorageCapacityDetail&quot;:{&quot;ap-southeast-1&quot;:4.2,&quot;cn-shenzhen&quot;:0.0,&quot;cn-shanghai&quot;:0.0}}</p>
          */
         @NameInMap("DataStorageUsedCapacityDetail")
         public String dataStorageUsedCapacityDetail;
 
         /**
-         * <p>The multi-account delivery settings for the current storage resource. This parameter is returned when the query is successful. If the read operation fails, refer to DeliverySettingsError.</p>
+         * <p>The multi-account delivery settings for the current storage resource. Returned when the query succeeds. If the read operation fails, see DeliverySettingsError.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;PrerequisiteEnabled&quot;:true,&quot;CanConfigure&quot;:true,&quot;Enabled&quot;:true,&quot;Initialized&quot;:true,&quot;DaAccountId&quot;:&quot;1234567890123456&quot;,&quot;TargetProject&quot;:&quot;aliyun-cloudsiem-data-1234567890123456-cn-shanghai&quot;,&quot;TargetRegion&quot;:&quot;cn-shanghai&quot;,&quot;ConfigurationVersion&quot;:1,&quot;Accounts&quot;:[{&quot;AccountId&quot;:&quot;1234567890123456&quot;,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;DaAccount&quot;:true,&quot;Authorized&quot;:true}],&quot;Types&quot;:[{&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;SelectedAccountIds&quot;:[&quot;1234567890123456&quot;],&quot;AutoIncludeNewAccounts&quot;:true,&quot;Executions&quot;:[]}]}</p>
@@ -1245,7 +1237,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public GetDataStorageResponseBodyDataDeliverySettings deliverySettings;
 
         /**
-         * <p>The read fault code for optional multi-account delivery settings. If the read failed, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read is successful, this field is empty or not returned and does not affect other storage fields.</p>
+         * <p>The read error code for optional multi-account delivery settings. If the read operation fails, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read operation succeeds, this field is empty or not returned and does not affect other storage fields.</p>
          * 
          * <strong>example:</strong>
          * <p>DELIVERY_SETTINGS_UNAVAILABLE</p>
@@ -1263,7 +1255,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logProject;
 
         /**
-         * <p>The status of the log project.</p>
+         * <p>The log project state.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -1272,7 +1264,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public String logProjectState;
 
         /**
-         * <p>Indicates whether the status of the log project can be changed.</p>
+         * <p>Indicates whether the log project state can be changed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1281,7 +1273,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean logProjectStateChangeAllowed;
 
         /**
-         * <p>Indicates whether the log service is disabled.</p>
+         * <p>Indicates whether Simple Log Service is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1290,7 +1282,7 @@ public class GetDataStorageResponseBody extends TeaModel {
         public Boolean logServiceDisabled;
 
         /**
-         * <p>The Logstore details for normalized data.</p>
+         * <p>The Logstore details of normalized data.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}]</p>
@@ -1302,13 +1294,13 @@ public class GetDataStorageResponseBody extends TeaModel {
          * <p>The details of normalized datasets.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;CategoryName&quot;:&quot;Endpoint security&quot;,&quot;ActivityName&quot;:&quot;Host activity&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{\&quot;SCHEMA\&quot;:\&quot;host-activity\&quot;}]&quot;,&quot;LogViewExisted&quot;:true}]</p>
+         * <p>[{&quot;CategoryName&quot;:&quot;终端安全&quot;,&quot;ActivityName&quot;:&quot;主机活动&quot;,&quot;LogViewName&quot;:&quot;host_activity&quot;,&quot;LogStoreName&quot;:&quot;host-activity&quot;,&quot;DetectionRuleReferenceCount&quot;:1,&quot;DetectionRuleReferenceProductIds&quot;:[&quot;sas&quot;],&quot;LogSearchConditions&quot;:&quot;[{&quot;SCHEMA&quot;:&quot;host-activity&quot;}]&quot;,&quot;LogViewExisted&quot;:true}]</p>
          */
         @NameInMap("NormalizationLogViews")
         public java.util.List<GetDataStorageResponseBodyDataNormalizationLogViews> normalizationLogViews;
 
         /**
-         * <p>The list of record Logstores.</p>
+         * <p>The list of Record Logstores.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;LogStoreName&quot;:&quot;alert-record&quot;,&quot;LogStoreTtl&quot;:180,&quot;UsedCapacity&quot;:10.3}]</p>
@@ -1317,10 +1309,10 @@ public class GetDataStorageResponseBody extends TeaModel {
         public java.util.List<GetDataStorageResponseBodyDataRecordLogStores> recordLogStores;
 
         /**
-         * <p>The storage details of raw logs from Security Center.</p>
+         * <p>The storage details of raw logs in Security Center.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;LogName&quot;:&quot;Client events&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{\&quot;<strong>topic</strong>\&quot;:\&quot;aegis-log-client\&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3,&quot;AccountDeliveries&quot;:[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]}]</p>
+         * <p>[{&quot;LogName&quot;:&quot;客户端事件&quot;,&quot;LogStoreName&quot;:&quot;aegis-log-client&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogStoreTtl&quot;:180,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00&quot;,&quot;LogDeliveryPermission&quot;:&quot;allow&quot;,&quot;LogDeliveryGroup&quot;:&quot;host&quot;,&quot;LogSearchConditions&quot;:&quot;[{&quot;<strong>topic</strong>&quot;:&quot;aegis-log-client&quot;}]&quot;,&quot;LogCode&quot;:&quot;aegis-log-client&quot;,&quot;LogStoreExisted&quot;:true,&quot;UsedCapacity&quot;:10.3,&quot;AccountDeliveries&quot;:[{&quot;AccountId&quot;:1234567890123456,&quot;AccountName&quot;:&quot;1234567890123456&quot;,&quot;LogDeliveryStatus&quot;:&quot;enable&quot;,&quot;LogDeliveryUpdateTime&quot;:&quot;2026-10-19T14:00:00Z&quot;,&quot;IsDaAccount&quot;:true}]}]</p>
          */
         @NameInMap("SasLogStores")
         public java.util.List<GetDataStorageResponseBodyDataSasLogStores> sasLogStores;

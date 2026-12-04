@@ -4,15 +4,47 @@ package com.aliyun.cloud_siem20241212.models;
 import com.aliyun.tea.*;
 
 public class DeleteDataIngestionRequest extends TeaModel {
+    /**
+     * <p>The data ingestion ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alibaba_cloud_sas_netstat_ingestion_173326*******</p>
+     */
     @NameInMap("DataIngestionId")
     public String dataIngestionId;
 
+    /**
+     * <p>The language of the response message. Valid values:</p>
+     * <ul>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <ul>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>173326*******</p>
+     */
     @NameInMap("RoleFor")
     public Long roleFor;
 

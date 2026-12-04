@@ -128,7 +128,7 @@ public class ListAlertsRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Type\&quot;:\&quot;cost\&quot;,\&quot;Max\&quot;:\&quot;200\&quot;}</p>
+     * <p>{&quot;Type&quot;:&quot;cost&quot;,&quot;Max&quot;:&quot;200&quot;}</p>
      */
     @NameInMap("QueryCondition")
     public String queryCondition;

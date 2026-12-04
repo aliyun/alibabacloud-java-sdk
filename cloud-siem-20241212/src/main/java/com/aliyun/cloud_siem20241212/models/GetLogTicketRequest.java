@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetLogTicketRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual calls. If this parameter is not specified, the service returns a 400 error &quot;The specified Lang can not be empty.&quot; Explicitly pass in the language code.</p>
+     * <p>Note: This parameter is required in actual calls. If you do not specify this parameter, the service returns a 400 error: &quot;The specified Lang can not be empty.&quot;. Explicitly specify the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -19,7 +19,7 @@ public class GetLogTicketRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The user ID for data access.</p>
+     * <p>The ID of the data ingestion user.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>
@@ -28,7 +28,7 @@ public class GetLogTicketRequest extends TeaModel {
     public Long logUserId;
 
     /**
-     * <p>The region where the Cloud Threat Detection and Response (CTDR) data management center is located. Specify the management center based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
      * <li>ap-southeast-1: The assets are located outside China.</li>
@@ -41,7 +41,7 @@ public class GetLogTicketRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID that the administrator switches to when viewing as another member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>

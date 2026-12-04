@@ -35,7 +35,7 @@ public class UpdateDataConnectorRequest extends TeaModel {
      * <p>The configuration information of the collector.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;regionId\&quot;:\&quot;cn-hangzhou\&quot;,\&quot;bucket\&quot;:\&quot;actiontrail-logs-1481501495248334-d776c375\&quot;,\&quot;format\&quot;:{\&quot;type\&quot;:\&quot;JSON\&quot;},\&quot;encoding\&quot;:\&quot;UTF-8\&quot;,\&quot;compressFormat\&quot;:\&quot;autoDetect\&quot;,\&quot;interval\&quot;:\&quot;5m\&quot;}</p>
+     * <p>{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;bucket&quot;:&quot;actiontrail-logs-1481501495248334-d776c375&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;JSON&quot;},&quot;encoding&quot;:&quot;UTF-8&quot;,&quot;compressFormat&quot;:&quot;autoDetect&quot;,&quot;interval&quot;:&quot;5m&quot;}</p>
      */
     @NameInMap("DataConnectorConfig")
     public String dataConnectorConfig;

@@ -6,6 +6,7 @@ import com.aliyun.tea.*;
 public class GetExportTaskRequest extends TeaModel {
     /**
      * <p>The ID of the export task.</p>
+     * <p>This parameter is the unique identifier for querying the export task. If it is not provided, the API returns a 500 error. The value is obtained from the Id returned by CreateExportTask.</p>
      * 
      * <strong>example:</strong>
      * <p>200013</p>
@@ -14,12 +15,12 @@ public class GetExportTaskRequest extends TeaModel {
     public Long exportId;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required. If you do not specify this parameter, the API returns a 400 error.</p>
+     * <p>Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -28,10 +29,10 @@ public class GetExportTaskRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Your assets reside outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +42,7 @@ public class GetExportTaskRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user to which the administrator switches the view.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

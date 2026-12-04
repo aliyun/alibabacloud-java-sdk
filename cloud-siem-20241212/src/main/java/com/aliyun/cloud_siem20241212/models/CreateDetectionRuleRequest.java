@@ -139,17 +139,17 @@ public class CreateDetectionRuleRequest extends TeaModel {
      * 
      * <strong>example:</strong>
      * <p>*|set session mode=scan;SELECT * FROM log
-     * WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+     * WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
      * AND (
-     *     proc_path LIKE \&quot;%/groups\&quot;
+     *     proc_path LIKE &quot;%/groups&quot;
      *     OR (
      *         (
-     *             proc_path LIKE \&quot;%/cat\&quot;
-     *             OR proc_path LIKE \&quot;%/head\&quot;
-     *             OR proc_path LIKE \&quot;%/tail\&quot;
-     *             OR proc_path LIKE \&quot;%/more\&quot;
+     *             proc_path LIKE &quot;%/cat&quot;
+     *             OR proc_path LIKE &quot;%/head&quot;
+     *             OR proc_path LIKE &quot;%/tail&quot;
+     *             OR proc_path LIKE &quot;%/more&quot;
      *         )
-     *         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+     *         AND cmdline LIKE &quot;%/etc/group%&quot;
      *     )
      * )</p>
      */
@@ -238,7 +238,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
      * <p>The entity mapping configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;NormalizationSchemaId\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldMappings\&quot;:[{\&quot;NormalizationFieldName\&quot;:\&quot;uuid\&quot;,\&quot;MappingFieldName\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldType\&quot;:\&quot;varchar\&quot;}]}]</p>
+     * <p>[{&quot;NormalizationSchemaId&quot;:&quot;host&quot;,&quot;NormalizationFieldMappings&quot;:[{&quot;NormalizationFieldName&quot;:&quot;uuid&quot;,&quot;MappingFieldName&quot;:&quot;host&quot;,&quot;NormalizationFieldType&quot;:&quot;varchar&quot;}]}]</p>
      */
     @NameInMap("EntityMappings")
     public String entityMappings;

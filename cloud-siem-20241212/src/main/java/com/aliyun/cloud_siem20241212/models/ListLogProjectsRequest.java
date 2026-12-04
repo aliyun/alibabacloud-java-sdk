@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListLogProjectsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.
-     * Note: Although this parameter is marked as optional in the schema, the API returns a 400 error if it is not provided. Therefore, this parameter is required in practice. Set the value to zh (Chinese) or en (English).</li>
+     * Note: Although this parameter is marked as optional in the schema, the API returns a 400 error if it is not provided. Therefore, it is actually required. Valid values are zh (Chinese) and en (English).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,6 +20,7 @@ public class ListLogProjectsRequest extends TeaModel {
 
     /**
      * <p>The log storage region ID.</p>
+     * <p>This parameter is actually required. If it is not provided, the server cannot construct the log storage endpoint (it will be concatenated as null.log.aliyuncs.com), and the API returns a 400 fault.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -28,7 +29,7 @@ public class ListLogProjectsRequest extends TeaModel {
     public String logRegionId;
 
     /**
-     * <p>The ID of the data access user.</p>
+     * <p>The ID of the data ingestion user.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>
@@ -49,7 +50,7 @@ public class ListLogProjectsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.</p>
+     * <p>The pagination token for the next query. If this is the first query or no subsequent query is required, leave this parameter empty. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -58,10 +59,10 @@ public class ListLogProjectsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region where the threat detection and response data management center resides. Specify the management center region based on the region of your assets. Valid values:</p>
+     * <p>The region where the data management center of threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Your assets reside outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

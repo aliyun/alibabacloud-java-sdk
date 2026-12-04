@@ -9,7 +9,7 @@ public class DeleteLogStoreRequest extends TeaModel {
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.
-     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</li>
+     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,11 +19,11 @@ public class DeleteLogStoreRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the Simple Log Service project.
-     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message &quot;SLS log project name is empty.&quot;.</p>
+     * <p>The name of the Simple Log Service project. Only channel-type projects are supported. The format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects.
+     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;SLS log project name is empty.&quot;</p>
      * 
      * <strong>example:</strong>
-     * <p>aliyun-cloudsiem-data-173326*******-cn-hangzhou</p>
+     * <p>aliyun-cloudsiem-channel-173326*******-cn-hangzhou</p>
      */
     @NameInMap("LogProjectName")
     public String logProjectName;
@@ -56,10 +56,10 @@ public class DeleteLogStoreRequest extends TeaModel {
     public Long logUserId;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

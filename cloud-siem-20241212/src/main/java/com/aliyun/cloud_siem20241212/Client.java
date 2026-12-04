@@ -414,8 +414,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a data ingestion policy to ingest log data from a data source into threat analysis.
+     * Prerequisites:</p>
+     * <ol>
+     * <li>Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).</li>
+     * <li>Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>创建数据源</p>
+     * <p>Creates a data ingestion policy.</p>
      * 
      * @param request CreateDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -502,8 +510,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a data ingestion policy to ingest log data from a data source into threat analysis.
+     * Prerequisites:</p>
+     * <ol>
+     * <li>Call the CreateDataSource operation to create a data source and obtain the data source ID (DataSourceId).</li>
+     * <li>Call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID (NormalizationRuleId).</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>创建数据源</p>
+     * <p>Creates a data ingestion policy.</p>
      * 
      * @param request CreateDataIngestionRequest
      * @return CreateDataIngestionResponse
@@ -515,7 +531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建数据集</p>
+     * <p>Creates a dataset.</p>
      * 
      * @param request CreateDataSetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -588,7 +604,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建数据集</p>
+     * <p>Creates a dataset.</p>
      * 
      * @param request CreateDataSetRequest
      * @return CreateDataSetResponse
@@ -1284,8 +1300,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>创建产品</p>
+     * <p>Creates a product.</p>
      * 
      * @param request CreateProductRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1332,8 +1351,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>创建产品</p>
+     * <p>Creates a product.</p>
      * 
      * @param request CreateProductRequest
      * @return CreateProductResponse
@@ -1442,8 +1464,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a vendor.
+     * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>创建厂商</p>
+     * <p>Creates a vendor.</p>
      * 
      * @param request CreateVendorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1486,8 +1512,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a vendor.
+     * Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>创建厂商</p>
+     * <p>Creates a vendor.</p>
      * 
      * @param request CreateVendorRequest
      * @return CreateVendorResponse
@@ -1498,8 +1528,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除数据接入</p>
+     * <p>Deletes an ingestion policy.</p>
      * 
      * @param request DeleteDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1542,8 +1575,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除数据接入</p>
+     * <p>Deletes an ingestion policy.</p>
      * 
      * @param request DeleteDataIngestionRequest
      * @return DeleteDataIngestionResponse
@@ -1555,7 +1591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除数据集</p>
+     * <p>Deletes a dataset.</p>
      * 
      * @param request DeleteDataSetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1599,7 +1635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除数据集</p>
+     * <p>Deletes a dataset.</p>
      * 
      * @param request DeleteDataSetRequest
      * @return DeleteDataSetResponse
@@ -1670,8 +1706,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified data source.
+     * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除数据源</p>
+     * <p>Deletes a data source.</p>
      * 
      * @param request DeleteDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1714,8 +1754,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified data source.
+     * Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除数据源</p>
+     * <p>Deletes a data source.</p>
      * 
      * @param request DeleteDataSourceRequest
      * @return DeleteDataSourceResponse
@@ -1727,7 +1771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除检测规则</p>
+     * <p>Deletes a detection rule.</p>
      * 
      * @param request DeleteDetectionRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1771,7 +1815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>删除检测规则</p>
+     * <p>Deletes a detection rule.</p>
      * 
      * @param request DeleteDetectionRuleRequest
      * @return DeleteDetectionRuleResponse
@@ -1783,7 +1827,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON Configurations. We provide a utility class as a supporting tool to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>Deletes a Logstore in a Simple Log Service project.
+     * Before you begin:</p>
+     * <ul>
+     * <li>LogProjectName and LogStoreName are required parameters.</li>
+     * <li>Only channel-type projects are supported. The project name format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects. Logstores in data-type projects cannot be deleted.</li>
+     * <li>The target Logstore must have been created by calling CreateLogStore.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Deletes a Logstore.</p>
@@ -1842,7 +1892,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON Configurations. We provide a utility class as a supporting tool to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>Deletes a Logstore in a Simple Log Service project.
+     * Before you begin:</p>
+     * <ul>
+     * <li>LogProjectName and LogStoreName are required parameters.</li>
+     * <li>Only channel-type projects are supported. The project name format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects. Logstores in data-type projects cannot be deleted.</li>
+     * <li>The target Logstore must have been created by calling CreateLogStore.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Deletes a Logstore.</p>
@@ -1856,8 +1912,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除标准化规则</p>
+     * <p>Deletes a normalization rule.</p>
      * 
      * @param request DeleteNormalizationRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1900,8 +1959,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除标准化规则</p>
+     * <p>Deletes a normalization rule.</p>
      * 
      * @param request DeleteNormalizationRuleRequest
      * @return DeleteNormalizationRuleResponse
@@ -1912,8 +1974,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除标准化规则版本</p>
+     * <p>Deletes a normalization rule version.</p>
      * 
      * @param request DeleteNormalizationRuleVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1960,8 +2025,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除标准化规则版本</p>
+     * <p>Deletes a normalization rule version.</p>
      * 
      * @param request DeleteNormalizationRuleVersionRequest
      * @return DeleteNormalizationRuleVersionResponse
@@ -2038,8 +2106,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除产品</p>
+     * <p>Deletes a product.</p>
      * 
      * @param request DeleteProductRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2082,8 +2153,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除产品</p>
+     * <p>Deletes a product.</p>
      * 
      * @param request DeleteProductRequest
      * @return DeleteProductResponse
@@ -2160,8 +2234,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除厂商</p>
+     * <p>Deletes a vendor.</p>
      * 
      * @param request DeleteVendorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2208,8 +2285,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>删除厂商</p>
+     * <p>Deletes a vendor.</p>
      * 
      * @param request DeleteVendorRequest
      * @return DeleteVendorResponse
@@ -2220,8 +2300,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>停止数据接入</p>
+     * <p>Stops a collection policy.</p>
      * 
      * @param request DisableDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2264,8 +2348,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>停止数据接入</p>
+     * <p>Stops a collection policy.</p>
      * 
      * @param request DisableDataIngestionRequest
      * @return DisableDataIngestionResponse
@@ -2276,8 +2364,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * <b>summary</b> : 
-     * <p>启动数据接入</p>
+     * <p>Starts the access policy.</p>
      * 
      * @param request EnableDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2324,8 +2415,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * <b>summary</b> : 
-     * <p>启动数据接入</p>
+     * <p>Starts the access policy.</p>
      * 
      * @param request EnableDataIngestionRequest
      * @return EnableDataIngestionResponse
@@ -2400,7 +2494,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The request parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Executes a data query.</p>
@@ -2483,7 +2577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The request parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class is provided to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Executes a data query.</p>
@@ -2940,10 +3034,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
+     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of user logs in log management.</p>
+     * <p>Queries the details of user logs in log management.</p>
      * 
      * @param request GetDataStorageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2987,10 +3081,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
+     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before you update the multi-account configuration, retrieve Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API unchanged. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is specified as a string. If the system fails to read the optional delivery settings, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of user logs in log management.</p>
+     * <p>Queries the details of user logs in log management.</p>
      * 
      * @param request GetDataStorageRequest
      * @return GetDataStorageResponse
@@ -3054,7 +3148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the progress of an export task.</p>
+     * <p>Queries the progress of an export task.</p>
      * 
      * @param request GetExportTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3098,7 +3192,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the progress of an export task.</p>
+     * <p>Queries the progress of an export task.</p>
      * 
      * @param request GetExportTaskRequest
      * @return GetExportTaskResponse
@@ -3258,7 +3352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration string. A utility class is provided to help with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter contains highly complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves log credentials.</p>
@@ -3305,7 +3399,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration string. A utility class is provided to help with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter contains highly complex JSON configurations. We provide a supporting utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves log credentials.</p>
@@ -3385,8 +3479,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取标准化规则指定版本信息</p>
+     * <p>Retrieves the normalization rule version information.</p>
      * 
      * @param request GetNormalizationRuleVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3433,8 +3530,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取标准化规则指定版本信息</p>
+     * <p>Retrieves the normalization rule version information.</p>
      * 
      * @param request GetNormalizationRuleVersionRequest
      * @return GetNormalizationRuleVersionResponse
@@ -3446,7 +3546,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the normalized schema.</p>
@@ -3497,7 +3597,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the normalized schema.</p>
@@ -4113,8 +4213,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询接入模板</p>
+     * <p>Queries data ingestion templates.</p>
      * 
      * @param request ListDataIngestionTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4173,8 +4276,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询接入模板</p>
+     * <p>Queries data ingestion templates.</p>
      * 
      * @param request ListDataIngestionTemplatesRequest
      * @return ListDataIngestionTemplatesResponse
@@ -4186,11 +4292,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time restrictions.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of data ingestion policies.</p>
+     * <p>Queries the list of data ingestion policies.</p>
      * 
      * @param tmpReq ListDataIngestionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4264,11 +4370,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time restrictions.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of data ingestion policies.</p>
+     * <p>Queries the list of data ingestion policies.</p>
      * 
      * @param request ListDataIngestionsRequest
      * @return ListDataIngestionsResponse
@@ -4364,7 +4470,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取数据集列表</p>
+     * <p>Retrieves a list of datasets.</p>
      * 
      * @param tmpReq ListDataSetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4454,7 +4560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取数据集列表</p>
+     * <p>Retrieves a list of datasets.</p>
      * 
      * @param request ListDataSetsRequest
      * @return ListDataSetsResponse
@@ -4465,8 +4571,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询数据源模板</p>
+     * <p>Queries data source templates.</p>
      * 
      * @param tmpReq ListDataSourceTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4523,8 +4633,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询数据源模板</p>
+     * <p>Queries data source templates.</p>
      * 
      * @param request ListDataSourceTemplatesRequest
      * @return ListDataSourceTemplatesResponse
@@ -4676,7 +4790,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of detection rules.</p>
@@ -4809,7 +4924,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of detection rules.</p>
@@ -4970,7 +5086,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a list of log projects associated with threat detection and response.</p>
+     * <p>This operation retrieves a list of log projects associated with threat analysis.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of log projects.</p>
@@ -5029,7 +5145,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a list of log projects associated with threat detection and response.</p>
+     * <p>This operation retrieves a list of log projects associated with threat analysis.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of log projects.</p>
@@ -5405,8 +5521,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取标准化规则版本列表</p>
+     * <p>Retrieves a list of normalization rule versions.</p>
      * 
      * @param request ListNormalizationRuleVersionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5457,8 +5576,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取标准化规则版本列表</p>
+     * <p>Retrieves a list of normalization rule versions.</p>
      * 
      * @param request ListNormalizationRuleVersionsRequest
      * @return ListNormalizationRuleVersionsResponse
@@ -5739,8 +5861,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取产品列表</p>
+     * <p>Retrieves a list of products.</p>
      * 
      * @param tmpReq ListProductsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5809,8 +5934,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取产品列表</p>
+     * <p>Retrieves a list of products.</p>
      * 
      * @param request ListProductsRequest
      * @return ListProductsResponse
@@ -6311,8 +6439,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取厂商列表</p>
+     * <p>Retrieves the list of vendors.</p>
      * 
      * @param tmpReq ListVendorsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6377,8 +6509,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time restrictions.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>获取厂商列表</p>
+     * <p>Retrieves the list of vendors.</p>
      * 
      * @param request ListVendorsRequest
      * @return ListVendorsResponse
@@ -7013,8 +7149,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据接入信息</p>
+     * <p>Updates a data ingestion policy.</p>
      * 
      * @param request UpdateDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7069,8 +7208,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据接入信息</p>
+     * <p>Updates a data ingestion policy.</p>
      * 
      * @param request UpdateDataIngestionRequest
      * @return UpdateDataIngestionResponse
@@ -7081,8 +7223,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新接入模板</p>
+     * <p>Updates a data ingestion template.</p>
      * 
      * @param request UpdateDataIngestionTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7137,8 +7282,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新接入模板</p>
+     * <p>Updates a data ingestion template.</p>
      * 
      * @param request UpdateDataIngestionTemplateRequest
      * @return UpdateDataIngestionTemplateResponse
@@ -7149,8 +7297,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据集</p>
+     * <p>Updates a dataset.</p>
      * 
      * @param request UpdateDataSetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7218,8 +7369,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据集</p>
+     * <p>Updates a dataset.</p>
      * 
      * @param request UpdateDataSetRequest
      * @return UpdateDataSetResponse
@@ -7300,8 +7454,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据源</p>
+     * <p>Updates a data source.</p>
      * 
      * @param request UpdateDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7385,8 +7542,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新数据源</p>
+     * <p>Updates a data source.</p>
      * 
      * @param request UpdateDataSourceRequest
      * @return UpdateDataSourceResponse
@@ -7397,8 +7557,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>修改数据源模板</p>
+     * <p>Modifies a data source template.</p>
      * 
      * @param tmpReq UpdateDataSourceTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7477,8 +7640,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>修改数据源模板</p>
+     * <p>Modifies a data source template.</p>
      * 
      * @param request UpdateDataSourceTemplateRequest
      * @return UpdateDataSourceTemplateResponse
@@ -7728,7 +7894,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a detection rule.</p>
@@ -7816,6 +7982,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("DetectionRuleStatus", request.detectionRuleStatus);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.detectionRuleTemplateId)) {
+            body.put("DetectionRuleTemplateId", request.detectionRuleTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.detectionRuleTemplateVersion)) {
+            body.put("DetectionRuleTemplateVersion", request.detectionRuleTemplateVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.detectionRuleType)) {
             body.put("DetectionRuleType", request.detectionRuleType);
         }
@@ -7854,6 +8028,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.scheduleBeginTime)) {
@@ -7899,7 +8077,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a detection rule.</p>
@@ -8119,8 +8297,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新产品品</p>
+     * <p>Updates a product.</p>
      * 
      * @param request UpdateProductRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8171,8 +8352,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新产品品</p>
+     * <p>Updates a product.</p>
      * 
      * @param request UpdateProductRequest
      * @return UpdateProductResponse
@@ -8281,8 +8465,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新厂商</p>
+     * <p>Updates a vendor.</p>
      * 
      * @param request UpdateVendorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8329,8 +8516,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * 
      * <b>summary</b> : 
-     * <p>更新厂商</p>
+     * <p>Updates a vendor.</p>
      * 
      * @param request UpdateVendorRequest
      * @return UpdateVendorResponse
@@ -8416,7 +8606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify the configuration process, a supporting utility class is provided with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Validates normalization rules.</p>
@@ -8495,7 +8685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. We provide a utility class to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter involves complex JSON configurations. To simplify the configuration process, a supporting utility class is provided with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Validates normalization rules.</p>

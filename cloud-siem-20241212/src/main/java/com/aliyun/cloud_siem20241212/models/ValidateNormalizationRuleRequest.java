@@ -14,7 +14,7 @@ public class ValidateNormalizationRuleRequest extends TeaModel {
     public String data;
 
     /**
-     * <p>The storage mode for extended fields. Valid values: flat, pack, and reject.</p>
+     * <p>The storage mode of extended fields. Valid values: flat, pack, and reject.</p>
      * 
      * <strong>example:</strong>
      * <p>flat</p>
@@ -28,7 +28,7 @@ public class ValidateNormalizationRuleRequest extends TeaModel {
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
+     * <p>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;. Explicitly specify the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -59,7 +59,7 @@ public class ValidateNormalizationRuleRequest extends TeaModel {
      * 
      * <strong>example:</strong>
      * <ul>
-     * <li></li>
+     * <li>| pack-fields -include=&quot;[\s\S]+&quot; as extend_content</li>
      * </ul>
      */
     @NameInMap("NormalizationRuleExpression")
@@ -75,7 +75,7 @@ public class ValidateNormalizationRuleRequest extends TeaModel {
     public String normalizationRuleMode;
 
     /**
-     * <p>The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.</p>
+     * <p>The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>HTTP_ACTIVITY</p>

@@ -4,42 +4,110 @@ package com.aliyun.cloud_siem20241212.models;
 import com.aliyun.tea.*;
 
 public class CreateDataSetRequest extends TeaModel {
+    /**
+     * <p>The description of the dataset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lmftest contains ip list</p>
+     */
     @NameInMap("DataSetDescription")
     public String dataSetDescription;
 
     /**
+     * <p>The name of the unique key for the dataset.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ip</p>
      */
     @NameInMap("DataSetFieldKeyName")
     public String dataSetFieldKeyName;
 
     /**
+     * <p>The name of the uploaded dataset file.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cloudsiem-dataset/1358117679873357_17433*****.csv</p>
      */
     @NameInMap("DataSetFileName")
     public String dataSetFileName;
 
     /**
+     * <p>The name of the dataset.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lmftest</p>
      */
     @NameInMap("DataSetName")
     public String dataSetName;
 
+    /**
+     * <p>The status of the dataset. Valid values:</p>
+     * <ul>
+     * <li>0: Deleted.</li>
+     * <li>1: Enabled.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("DataSetStatus")
     public Integer dataSetStatus;
 
+    /**
+     * <p>The type of the dataset. Valid values:</p>
+     * <ul>
+     * <li>custom: Custom.</li>
+     * <li>preset: Preset.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>custom</p>
+     */
     @NameInMap("DataSetType")
     public String dataSetType;
 
+    /**
+     * <p>The list of recognizers.</p>
+     */
     @NameInMap("IpWhitelistRecognizers")
     public java.util.List<CreateDataSetRequestIpWhitelistRecognizers> ipWhitelistRecognizers;
 
+    /**
+     * <p>The language of the response message. Valid values:</p>
+     * <ul>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.
+     * Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <ul>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the user whose perspective the administrator assumes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>113091674488****</p>
+     */
     @NameInMap("RoleFor")
     public Long roleFor;
 
@@ -129,12 +197,49 @@ public class CreateDataSetRequest extends TeaModel {
     }
 
     public static class CreateDataSetRequestIpWhitelistRecognizers extends TeaModel {
+        /**
+         * <p>The status of automatic recognition. Valid values:</p>
+         * <ul>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
+         */
         @NameInMap("AutoRecognizeStatus")
         public String autoRecognizeStatus;
 
+        /**
+         * <p>The type of IP address recognized by the recognizer. Valid values:</p>
+         * <ul>
+         * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.</li>
+         * <li>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</li>
+         * <li>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</li>
+         * <li>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</li>
+         * <li>ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).</li>
+         * <li>slb_public_ip: Public IP addresses of load balancing SLB instances.</li>
+         * <li>vpc_eip: Elastic IP addresses (EIPs).</li>
+         * <li>cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</li>
+         * <li>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>waf_back_source_ip</p>
+         */
         @NameInMap("IpWhitelistRecognizerType")
         public String ipWhitelistRecognizerType;
 
+        /**
+         * <p>The scope of recognition. Valid values:</p>
+         * <ul>
+         * <li>current_account: Only the current account.</li>
+         * <li>rd_accounts: Multiple accounts.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>current_account</p>
+         */
         @NameInMap("RecognizeScope")
         public String recognizeScope;
 

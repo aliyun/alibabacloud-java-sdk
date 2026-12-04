@@ -40,10 +40,10 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     /**
      * <p>The status of the incident. Valid values:</p>
      * <ul>
-     * <li>0: Unprocessed.</li>
+     * <li>0: Unhandled.</li>
      * <li>1: Processing.</li>
      * <li>5: Processing failed.</li>
-     * <li>10: Processed.</li>
+     * <li>10: Handled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,13 +65,13 @@ public class ListIncidentsShrinkRequest extends TeaModel {
      * <p>The tags of the incident.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;data_source\&quot;:[\&quot;sas\&quot;]}]</p>
+     * <p>[{&quot;data_source&quot;:[&quot;sas&quot;]}]</p>
      */
     @NameInMap("IncidentTags")
     public String incidentTags;
 
     /**
-     * <p>The list of incident UUIDs. Separate multiple UUIDs with commas.</p>
+     * <p>The UUIDs of the incidents. Separate multiple UUIDs with commas (,).</p>
      */
     @NameInMap("IncidentUuids")
     public String incidentUuidsShrink;
@@ -82,7 +82,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</p>
+     * <p>Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -91,7 +91,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return in this call.</p>
+     * <p>The maximum number of entries to return in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -100,7 +100,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.</p>
+     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</p>
@@ -122,9 +122,9 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public String orderDirection;
 
     /**
-     * <p>The name of the field used to sort the list. Valid values:</p>
+     * <p>The field used to sort the list. Valid values:</p>
      * <ul>
-     * <li>GmtModified: The time when the incident was updated. This is the default value.</li>
+     * <li>GmtModified: The time when the incident was updated (default).</li>
      * <li>ThreatScore: The threat score.</li>
      * </ul>
      * 
@@ -141,7 +141,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public java.util.List<String> owners;
 
     /**
-     * <p>The current page number.</p>
+     * <p>The page number of the current page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -161,10 +161,10 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: The assets are located outside China.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
     public String relateEntityId;
 
     /**
-     * <p>The ID of the user whose view the administrator switches to.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -233,7 +233,7 @@ public class ListIncidentsShrinkRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>5</p>
+     * <p>[&quot;5&quot;,&quot;4&quot;]</p>
      */
     @NameInMap("ThreatLevel")
     public java.util.List<String> threatLevel;

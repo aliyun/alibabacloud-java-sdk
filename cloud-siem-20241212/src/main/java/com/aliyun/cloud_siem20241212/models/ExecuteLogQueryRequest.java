@@ -14,7 +14,7 @@ public class ExecuteLogQueryRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether to pack non-standard fields into the extend_content field. Valid values:</p>
+     * <p>Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:</p>
      * <ul>
      * <li>enabled: Enabled.</li>
      * <li>disabled: Disabled.</li>
@@ -43,13 +43,13 @@ public class ExecuteLogQueryRequest extends TeaModel {
      * <p>The log query conditions.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;alert_level\&quot;:[\&quot;5\&quot;,\&quot;4\&quot;,\&quot;3\&quot;,\&quot;2\&quot;,\&quot;1\&quot;]}</p>
+     * <p>{&quot;alert_level&quot;:[&quot;5&quot;,&quot;4&quot;,&quot;3&quot;,&quot;2&quot;,&quot;1&quot;]}</p>
      */
     @NameInMap("LogCondition")
     public String logCondition;
 
     /**
-     * <p>The name of the Simple Log Service project. This parameter is required when executing a log query.</p>
+     * <p>The name of the Simple Log Service project. This parameter is actually required when you execute a log query.</p>
      * 
      * <strong>example:</strong>
      * <p>slsaudit-center-173326*******-cn-hangzhou</p>
@@ -61,9 +61,7 @@ public class ExecuteLogQueryRequest extends TeaModel {
      * <p>The Simple Log Service query statement.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>src_ip: 192.0.2.10 and dst_ip: 198.51.100.20 | select count(*) as total</p>
      */
     @NameInMap("LogQuery")
     public String logQuery;
@@ -78,7 +76,7 @@ public class ExecuteLogQueryRequest extends TeaModel {
     public String logRegionId;
 
     /**
-     * <p>The name of the Simple Log Service project. This parameter is required when executing a log query.</p>
+     * <p>The name of the Simple Log Service project. This parameter is actually required when you execute a log query.</p>
      * 
      * <strong>example:</strong>
      * <p>huawei-cn-cfw</p>
@@ -96,7 +94,7 @@ public class ExecuteLogQueryRequest extends TeaModel {
     public Long logUserId;
 
     /**
-     * <p>The normalization schema ID. This parameter is required if packing is enabled.</p>
+     * <p>The ID of the normalization schema. This parameter is required if packing is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>WAF_ALERT_ACTIVITY</p>
@@ -107,8 +105,8 @@ public class ExecuteLogQueryRequest extends TeaModel {
     /**
      * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

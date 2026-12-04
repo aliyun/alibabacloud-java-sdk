@@ -309,7 +309,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
         /**
          * <p>The collection of event source codes.</p>
          * <blockquote>
-         * <p>Example: [\\\&quot;MRM\\\&quot;]</p>
+         * <p>Example: [\&quot;MRM\&quot;]</p>
          * </blockquote>
          */
         @NameInMap("SourceCodes")
