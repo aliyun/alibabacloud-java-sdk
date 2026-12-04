@@ -14,9 +14,9 @@ public class IncreaseListRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The batch task ID.</p>
+     * <p>The ID of the batch task.</p>
      * <blockquote>
-     * <p>To obtain the batch task ID, call the <a href="https://help.aliyun.com/document_detail/377468.html">batch operation</a> first and retrieve the ID from the response.</p>
+     * <p>To obtain the batch task ID, you must first perform a <a href="https://help.aliyun.com/document_detail/377468.html">batch operation</a> and extract the ID from the response.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,10 @@ public class IncreaseListRequest extends TeaModel {
 
     /**
      * <p>The name of the Image Search instance. The name can be up to 20 characters in length.
-     * If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+     * If you have purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
      * If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</p>
      * <blockquote>
-     * <p>The instance name is not the instance ID. The instance name must be unique within the same region. Make sure you use the correct value.</p>
+     * <p>The instance name is not the instance ID. The instance name must be unique within a region. Distinguish between the two when you use them.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +41,7 @@ public class IncreaseListRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The page number of the first page to return. Default value: 1.</p>
+     * <p>The page number of the returned results. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class IncreaseListRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return. Default value: 10.</p>
+     * <p>The number of entries to return on each page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +59,7 @@ public class IncreaseListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and must not end with a forward slash (/).</p>
+     * <p>The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and cannot end with a forward slash.</p>
      * 
      * <strong>example:</strong>
      * <p>/xxx/xxx</p>

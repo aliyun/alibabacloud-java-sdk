@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DumpMetaResponseBody extends TeaModel {
     /**
-     * <p>The returned result of the task execution.</p>
+     * <p>The task execution result.</p>
      */
     @NameInMap("Data")
     public DumpMetaResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1</p>
@@ -73,7 +73,7 @@ public class DumpMetaResponseBody extends TeaModel {
         public String dumpMetaStatus;
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>

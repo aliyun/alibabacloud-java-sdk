@@ -14,19 +14,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ImageSearch";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("eu-central-1", "imagesearch.eu-central-1.aliyuncs.com"),
-            new TeaPair("cn-shenzhen", "imagesearch.cn-shenzhen.aliyuncs.com"),
-            new TeaPair("cn-shanghai", "imagesearch.cn-shanghai.aliyuncs.com"),
-            new TeaPair("cn-hongkong", "imagesearch.cn-hongkong.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "imagesearch.cn-hangzhou.aliyuncs.com"),
-            new TeaPair("cn-beijing", "imagesearch.cn-beijing.aliyuncs.com"),
-            new TeaPair("ap-southeast-2", "imagesearch.ap-southeast-2.aliyuncs.com"),
-            new TeaPair("ap-southeast-1", "imagesearch.ap-southeast-1.aliyuncs.com"),
-            new TeaPair("ap-south-1", "imagesearch.ap-south-1.aliyuncs.com"),
-            new TeaPair("ap-northeast-1", "imagesearch.ap-northeast-1.aliyuncs.com")
-        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("imagesearch", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -145,14 +136,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation adds image information to an Image Search instance.</p>
-     * <h2>QPS limit</h2>
-     * <p>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-     * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+     * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</p>
+     * <p>Adds image information to an Image Search instance.</p>
      * 
      * @param request AddImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -244,14 +235,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation adds image information to an Image Search instance.</p>
-     * <h2>QPS limit</h2>
-     * <p>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-     * Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+     * For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</p>
+     * <p>Adds image information to an Image Search instance.</p>
      * 
      * @param request AddImageRequest
      * @return AddImageResponse
@@ -333,7 +324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -341,7 +332,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             addImageReq.picContent = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -351,15 +342,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>How-To</h2>
-     * <p>This API is used to query image information in an Image Search instance based on an image.</p>
-     * <h2>QPS Limit</h2>
-     * <p>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</p>
-     * <h3>SDK Version Guide</h3>
-     * <p>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries image information in an Image Search instance based on an image.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</p>
+     * <h3>SDK version notes</h3>
+     * <p>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>CheckImageExists</p>
+     * <p>Checks whether an image exists.</p>
      * 
      * @param request CheckImageExistsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -399,15 +390,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>How-To</h2>
-     * <p>This API is used to query image information in an Image Search instance based on an image.</p>
-     * <h2>QPS Limit</h2>
-     * <p>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</p>
-     * <h3>SDK Version Guide</h3>
-     * <p>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries image information in an Image Search instance based on an image.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</p>
+     * <h3>SDK version notes</h3>
+     * <p>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>CheckImageExists</p>
+     * <p>Checks whether an image exists.</p>
      * 
      * @param request CheckImageExistsRequest
      * @return CheckImageExistsResponse
@@ -419,7 +410,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Compares two images and returns a similarity score.</p>
+     * <p>Compares the similarity between two images.</p>
      * 
      * @param request CompareSimilarByImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -459,7 +450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Compares two images and returns a similarity score.</p>
+     * <p>Compares the similarity between two images.</p>
      * 
      * @param request CompareSimilarByImageRequest
      * @return CompareSimilarByImageResponse
@@ -541,7 +532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -549,7 +540,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             compareSimilarByImageReq.primaryPicContent = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -565,7 +556,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -573,7 +564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             compareSimilarByImageReq.secondaryPicContent = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -583,18 +574,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to delete image information from an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation deletes image information from an Image Search instance.</p>
      * <blockquote>
      * <ul>
-     * <li>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</li>
+     * <li>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</li>
      * </ul>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</p>
+     * <p>Deletes image information from an Image Search instance.</p>
      * 
      * @param request DeleteImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -642,18 +633,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to delete image information from an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation deletes image information from an Image Search instance.</p>
      * <blockquote>
      * <ul>
-     * <li>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</li>
+     * <li>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</li>
      * </ul>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</p>
+     * <p>Deletes image information from an Image Search instance.</p>
      * 
      * @param request DeleteImageRequest
      * @return DeleteImageResponse
@@ -665,16 +656,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation queries instance information from an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</p>
+     * <p>Queries the information about an Image Search instance by name.</p>
      * 
      * @param request DetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -706,16 +697,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation queries instance information from an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</p>
+     * <p>Queries the information about an Image Search instance by name.</p>
      * 
      * @param request DetailRequest
      * @return DetailResponse
@@ -727,19 +718,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation submits a metadata export task to an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <p>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</p>
      * <blockquote>
-     * <p>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</p>
+     * <p>You cannot submit a new metadata export task until the previous one is completed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</p>
+     * <p>Creates a metadata export task for an Image Search instance based on the instance name.</p>
      * 
      * @param request DumpMetaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -771,19 +762,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation submits a metadata export task to an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <p>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</p>
      * <blockquote>
-     * <p>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</p>
+     * <p>You cannot submit a new metadata export task until the previous one is completed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</p>
+     * <p>Creates a metadata export task for an Image Search instance based on the instance name.</p>
      * 
      * @param request DumpMetaRequest
      * @return DumpMetaResponse
@@ -795,16 +786,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation queries metadata export tasks in an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</p>
+     * <p>Queries the metadata export tasks in an Image Search instance.</p>
      * 
      * @param request DumpMetaListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -848,16 +839,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Usage notes</h2>
      * <p>This operation queries metadata export tasks in an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</p>
+     * <p>Queries the metadata export tasks in an Image Search instance.</p>
      * 
      * @param request DumpMetaListRequest
      * @return DumpMetaListResponse
@@ -869,19 +860,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to submit a batch task to an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation submits a batch task to an Image Search instance.</p>
      * <blockquote>
-     * <p>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
+     * <h2>QPS limits</h2>
      * <p>Only one batch task can run at a time.</p>
      * <blockquote>
-     * <p>You cannot submit a new batch task until the previous batch task is complete.</p>
+     * <p>You cannot submit a new batch task if the previous batch task is not completed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</p>
+     * <p>Creates a batch task for an Image Search instance.</p>
      * 
      * @param request IncreaseInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -925,19 +916,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to submit a batch task to an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation submits a batch task to an Image Search instance.</p>
      * <blockquote>
-     * <p>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
+     * <h2>QPS limits</h2>
      * <p>Only one batch task can run at a time.</p>
      * <blockquote>
-     * <p>You cannot submit a new batch task until the previous batch task is complete.</p>
+     * <p>You cannot submit a new batch task if the previous batch task is not completed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</p>
+     * <p>Creates a batch task for an Image Search instance.</p>
      * 
      * @param request IncreaseInstanceRequest
      * @return IncreaseInstanceResponse
@@ -949,16 +940,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query batch tasks in an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries batch tasks in an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</p>
+     * <p>Queries the batch tasks in an Image Search instance.</p>
      * 
      * @param request IncreaseListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1010,16 +1001,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query batch tasks in an Image Search instance.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries batch tasks in an Image Search instance.</p>
      * <blockquote>
-     * <p>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</p>
+     * <p>Queries the batch tasks in an Image Search instance.</p>
      * 
      * @param request IncreaseListRequest
      * @return IncreaseListResponse
@@ -1031,7 +1022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</p>
+     * <p>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</p>
      * 
      * @param request SearchImageByFilterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1075,7 +1066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</p>
+     * <p>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</p>
      * 
      * @param request SearchImageByFilterRequest
      * @return SearchImageByFilterResponse
@@ -1087,16 +1078,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Operation description</h3>
+     * <h3>Usage notes</h3>
      * <p>This operation queries image information in an Image Search instance by name (ProductId and PicName).</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h3>QPS limit</h3>
-     * <p>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
+     * <h3>QPS limits</h3>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</p>
+     * <p>Queries image information in an Image Search instance by name.</p>
      * 
      * @param request SearchImageByNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1162,16 +1153,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Operation description</h3>
+     * <h3>Usage notes</h3>
      * <p>This operation queries image information in an Image Search instance by name (ProductId and PicName).</p>
      * <blockquote>
-     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h3>QPS limit</h3>
-     * <p>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
+     * <h3>QPS limits</h3>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</p>
+     * <p>Queries image information in an Image Search instance by name.</p>
      * 
      * @param request SearchImageByNameRequest
      * @return SearchImageByNameResponse
@@ -1183,18 +1174,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to search for image information in an Image Search instance by image.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about images in an Image Search instance based on a specified image.</p>
      * <blockquote>
-     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
-     * <h3>SDK version description</h3>
-     * <p>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</p>
+     * <h3>SDK version notes</h3>
+     * <p>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</p>
+     * <p>Queries the information about images in an Image Search instance based on a specified image.</p>
      * 
      * @param request SearchImageByPicRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1264,18 +1255,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to search for image information in an Image Search instance by image.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about images in an Image Search instance based on a specified image.</p>
      * <blockquote>
-     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</p>
+     * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
-     * <h3>SDK version description</h3>
-     * <p>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</p>
+     * <h3>SDK version notes</h3>
+     * <p>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</p>
+     * <p>Queries the information about images in an Image Search instance based on a specified image.</p>
      * 
      * @param request SearchImageByPicRequest
      * @return SearchImageByPicResponse
@@ -1357,7 +1348,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -1365,7 +1356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             searchImageByPicReq.picContent = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -1375,18 +1366,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</p>
      * <blockquote>
      * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
-     * <h3>SDK version description</h3>
-     * <p>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</p>
+     * <h3>SDK version notes</h3>
+     * <p>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</p>
+     * <p>Queries the image information in an Image Search instance based on text.</p>
      * 
      * @param request SearchImageByTextRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1444,18 +1435,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</p>
      * <blockquote>
      * <p>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</p>
      * </blockquote>
-     * <h2>QPS limit</h2>
-     * <p>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</p>
-     * <h3>SDK version description</h3>
-     * <p>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
+     * <h2>QPS limits</h2>
+     * <p>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</p>
+     * <h3>SDK version notes</h3>
+     * <p>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</p>
+     * <p>Queries the image information in an Image Search instance based on text.</p>
      * 
      * @param request SearchImageByTextRequest
      * @return SearchImageByTextResponse
@@ -1468,24 +1459,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Usage notes</h2>
-     * <p>This operation updates the image information in an Image Search instance based on the product ID and image name.</p>
+     * <p>This operation modifies image information in an Image Search instance based on the product ID and image name.</p>
      * <blockquote>
      * <ul>
-     * <li>The instance must meet the creation date requirements.
+     * <li>The instance must meet specific creation time requirements.
      * &lt;props=&quot;china&quot;&gt;</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+     * <li>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</li>
-     * <li>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</li>
+     * <li>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</li>
+     * <li>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</li>
      * </ul>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</p>
+     * <p>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the image information in an Image Search instance.</p>
+     * <p>Modifies the image information in an Image Search instance.</p>
      * 
      * @param request UpdateImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1564,24 +1555,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Usage notes</h2>
-     * <p>This operation updates the image information in an Image Search instance based on the product ID and image name.</p>
+     * <p>This operation modifies image information in an Image Search instance based on the product ID and image name.</p>
      * <blockquote>
      * <ul>
-     * <li>The instance must meet the creation date requirements.
+     * <li>The instance must meet specific creation time requirements.
      * &lt;props=&quot;china&quot;&gt;</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+     * <li>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</li>
-     * <li>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</li>
+     * <li>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</li>
+     * <li>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</li>
      * </ul>
      * <h2>QPS limit</h2>
-     * <p>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</p>
+     * <p>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the image information in an Image Search instance.</p>
+     * <p>Modifies the image information in an Image Search instance.</p>
      * 
      * @param request UpdateImageRequest
      * @return UpdateImageResponse
@@ -1589,5 +1580,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateImageResponse updateImage(UpdateImageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateImageWithOptions(request, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

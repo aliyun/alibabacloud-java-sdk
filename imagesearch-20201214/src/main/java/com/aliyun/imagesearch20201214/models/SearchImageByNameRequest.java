@@ -9,11 +9,11 @@ public class SearchImageByNameRequest extends TeaModel {
      * <ul>
      * <li>For product image search, if you specify a category, the specified category is used. If you do not specify a category, the system predicts the category. You can obtain the predicted category from the response.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>For fabric, trademark, generic, home furnishing, and industrial hardware searches, the system sets the category to 88888888 regardless of whether you specify a category.</li>
+     * <li>For cloth, trademark, generic, furniture, and industrial hardware search, the system sets the category to 88888888 regardless of whether a category is specified.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li>For generic image search, the system sets the category to 88888888 regardless of whether you specify a category..</li>
+     * <li>For generic image search, the system sets the category to 88888888 regardless of whether a category is specified.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -23,9 +23,9 @@ public class SearchImageByNameRequest extends TeaModel {
     public Integer categoryId;
 
     /**
-     * <p>Specifies whether to deduplicate results based on ProductId.</p>
+     * <p>Specifies whether to deduplicate data based on the ProductId parameter.</p>
      * <blockquote>
-     * <p>Set this parameter to true to enable deduplication.</p>
+     * <p>This parameter takes effect only when it is set to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class SearchImageByNameRequest extends TeaModel {
     public Boolean distinctProductId;
 
     /**
-     * <p>The filter condition. The int_attr field supports the following operators: in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The str_attr field supports the following operators: in, not in, equal to (=), and not equal to (!=). Multiple conditions can be connected by using AND and OR.
+     * <p>The filter condition. The int_attr parameter supports the following operators: in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The str_attr parameter supports the following operators: in, not in, equal to (=), and not equal to (!=). You can use AND and OR to connect multiple conditions.
      * Examples:</p>
      * <ul>
      * <li>int_attr&gt;=100.</li>
@@ -43,7 +43,7 @@ public class SearchImageByNameRequest extends TeaModel {
      * <li>int_attr=1000 AND str_attr=&quot;value1&quot;.</li>
      * </ul>
      * <blockquote>
-     * <p>The maximum length is 4,096 characters.</p>
+     * <p>The filter condition can be up to 4,096 characters in length.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class SearchImageByNameRequest extends TeaModel {
      * If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
      * If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</p>
      * <blockquote>
-     * <p>The instance name is not the instance ID. Make sure you distinguish between them.</p>
+     * <p>The instance name is different from the instance ID. Make sure to distinguish between them.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -97,7 +97,7 @@ public class SearchImageByNameRequest extends TeaModel {
     public String productId;
 
     /**
-     * <p>The similarity score threshold. If you specify this parameter, only images with a similarity score greater than or equal to the threshold are returned. Valid values: 0.00 to 1.00. Up to two decimal places are supported. Default value: 0.00.</p>
+     * <p>The similarity score threshold. If you specify this parameter, only images with a similarity score greater than or equal to the threshold are returned. Valid values: 0.00 to 1.00. The value can be accurate to two decimal places. Default value: 0.00.</p>
      * 
      * <strong>example:</strong>
      * <p>0.50</p>
@@ -106,7 +106,7 @@ public class SearchImageByNameRequest extends TeaModel {
     public String scoreThreshold;
 
     /**
-     * <p>The start position of the results to return. Valid values: 0 to 499. Default value: 0.</p>
+     * <p>The starting position of the results to return. Valid values: 0 to 499. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

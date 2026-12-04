@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CompareSimilarByImageResponseBody extends TeaModel {
     /**
-     * <p>The authentication response details.</p>
+     * <p>The access denied details.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public CompareSimilarByImageResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -13,8 +13,8 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
     /**
      * <p>The error code. Valid values:</p>
      * <ul>
-     * <li>0: success.</li>
-     * <li>Non-zero: failure.</li>
+     * <li>0: The request is successful.</li>
+     * <li>Non-zero: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The image similarity score. Valid values: 0 to 1.</p>
+     * <p>The similarity score of the images. Valid values: 0 to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>0.85</p>
@@ -114,7 +114,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
 
     public static class CompareSimilarByImageResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The action for the authentication request.</p>
+         * <p>The action in the authorization request.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx</p>
@@ -123,7 +123,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The authentication principal information.</p>
+         * <p>The display name of the principal.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -132,7 +132,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The Alibaba Cloud account ID of the authentication principal.</p>
+         * <p>The ID of the Alibaba Cloud account that owns the principal.</p>
          * 
          * <strong>example:</strong>
          * <p>222</p>
@@ -141,7 +141,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The type of the authentication principal.</p>
+         * <p>The type of the principal.</p>
          * 
          * <strong>example:</strong>
          * <p>SubUser</p>
@@ -150,7 +150,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxxxx</p>
@@ -159,10 +159,10 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>Valid values:</p>
+         * <p>The type of the no-permission error. Valid values:</p>
          * <ul>
-         * <li>ImplicitDeny: no policy is matched.</li>
-         * <li>ExplicitDeny: an explicit Deny policy is matched.</li>
+         * <li>ImplicitDeny: No policy is matched.</li>
+         * <li>ExplicitDeny: A Deny policy is explicitly matched.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class CompareSimilarByImageResponseBody extends TeaModel {
         public String noPermissionType;
 
         /**
-         * <p>The type of the policy that caused the access denial.</p>
+         * <p>The type of the policy that causes the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>AccountLevelIdentityBasedPolicy</p>

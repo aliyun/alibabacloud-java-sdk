@@ -7,27 +7,39 @@ public class UpdateImageResponseBody extends TeaModel {
     /**
      * <p>The error code.</p>
      * <ul>
-     * <li>0: The request was successful.</li>
-     * <li>Non-zero: The request failed.</li>
+     * <li>0: Success.</li>
+     * <li>Non-zero: Failure.</li>
      * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("Code")
     public Integer code;
 
     /**
      * <p>The error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
      * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>E0845DE6-52AF-4B50-9F15-51ED4044E6AB</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("Success")
     public Boolean success;

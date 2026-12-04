@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class SearchImageByFilterResponseBody extends TeaModel {
     /**
-     * <p>The product description information returned.</p>
+     * <p>The description information of all returned products.</p>
      */
     @NameInMap("Auctions")
     public java.util.List<SearchImageByFilterResponseBodyAuctions> auctions;
 
     /**
-     * <p>The error code.</p>
+     * <p>The error code. Valid values:</p>
      * <ul>
-     * <li>0: success.</li>
-     * <li>Non-zero: failure.</li>
+     * <li>0: The request is successful.</li>
+     * <li>Non-zero: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
     public String msg;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
@@ -106,7 +106,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public Integer categoryId;
 
         /**
-         * <p>The user-defined content.</p>
+         * <p>The custom content.</p>
          * 
          * <strong>example:</strong>
          * <p>zidingyi</p>
@@ -115,7 +115,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public String customContent;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -124,7 +124,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public Integer intAttr;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -133,7 +133,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public Integer intAttr2;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -142,7 +142,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public Integer intAttr3;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -169,7 +169,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public String productId;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -178,7 +178,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public String strAttr;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -187,7 +187,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public String strAttr2;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -196,7 +196,7 @@ public class SearchImageByFilterResponseBody extends TeaModel {
         public String strAttr3;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

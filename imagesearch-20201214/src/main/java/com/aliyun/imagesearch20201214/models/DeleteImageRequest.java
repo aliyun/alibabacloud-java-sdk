@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteImageRequest extends TeaModel {
     /**
-     * <p>The filter condition. The operators supported for int_attr include greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The operators supported for str_attr include equal to (=) and not equal to (!=). Multiple conditions can be connected by using AND and OR.
+     * <p>The filter condition. The supported operators for int_attr are greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The supported operators for str_attr are equal to (=) and not equal to (!=). You can use AND and OR to connect multiple conditions.
      * Examples:</p>
      * <ul>
      * <li>int_attr &gt;= 100.</li>
      * <li>str_attr != &quot;value1&quot;.</li>
      * <li>int_attr = 1000 AND str_attr = &quot;value1&quot;.<blockquote>
-     * <p>A maximum of 4096 characters are supported.</p>
+     * <p>The filter condition can be up to 4,096 characters in length.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -24,10 +24,10 @@ public class DeleteImageRequest extends TeaModel {
 
     /**
      * <p>The name of the Image Search instance. The name can be up to 20 characters in length.
-     * If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+     * If you have already purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
      * If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</p>
      * <blockquote>
-     * <p>The instance name is not the instance ID. The instance name must be unique within the same region. Make sure that you use the correct value.</p>
+     * <p>The instance name is not the instance ID. The instance name must be unique within a region. Make sure to distinguish between them when you use them.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -38,11 +38,10 @@ public class DeleteImageRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>Specifies whether to delete images based on the Filter parameter.</p>
+     * <p>Specifies whether to delete images based on the Filter field.</p>
      * <blockquote>
      * <ol>
-     * <li>If this parameter is set to true, images are deleted based on the Filter parameter, and Filter is required.   </li>
-     * <li>If this parameter is set to false, images are deleted based on ProductId or the combination of ProductId and PicName. ProductId is required.</li>
+     * <li>If this parameter is set to true, images are deleted based on Filter or Filter and ProductId, and Filter is required. 2. If this parameter is set to false, images are deleted based on ProductId or ProductId and PicName, and ProductId is required.</li>
      * </ol>
      * </blockquote>
      * 
@@ -56,7 +55,7 @@ public class DeleteImageRequest extends TeaModel {
      * <p>The image name.</p>
      * <ul>
      * <li>If you do not specify this parameter, all images under the specified ProductId are deleted.</li>
-     * <li>If you specify this parameter, the image specified by the combination of ProductId and PicName is deleted.</li>
+     * <li>If you specify this parameter, the image specified by ProductId and PicName is deleted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +68,7 @@ public class DeleteImageRequest extends TeaModel {
      * <p>The product ID.</p>
      * <blockquote>
      * <ol>
-     * <li>A product can have multiple images. 2. If IsDeleteByFilter is set to false, this parameter is required.</li>
+     * <li>A product can have multiple images. 2. If the IsDeleteByFilter field is set to false, this field is required.</li>
      * </ol>
      * </blockquote>
      * 

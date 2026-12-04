@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class IncreaseListResponseBody extends TeaModel {
     /**
-     * <p>The batch task information.</p>
+     * <p>The returned batch task information.</p>
      */
     @NameInMap("Data")
     public IncreaseListResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
@@ -182,7 +182,7 @@ public class IncreaseListResponseBody extends TeaModel {
         public IncreaseListResponseBodyDataIncrements increments;
 
         /**
-         * <p>The current page number.</p>
+         * <p>The current page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -191,7 +191,7 @@ public class IncreaseListResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of entries returned.</p>
+         * <p>The number of returned entries.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

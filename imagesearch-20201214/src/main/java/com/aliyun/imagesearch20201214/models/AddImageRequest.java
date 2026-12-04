@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class AddImageRequest extends TeaModel {
     /**
-     * <p>The image category. For more information, refer to <a href="https://help.aliyun.com/document_detail/179184.html">Category reference</a>.</p>
+     * <p>The image category. For more information, see <a href="https://help.aliyun.com/document_detail/179184.html">Category reference</a>.</p>
      * <blockquote>
      * <ul>
-     * <li>For product image search, if you specify a category, the specified category is used. If you do not specify a category, the system predicts the category. The predicted category result can be obtained from the response.
+     * <li>For product image search, if you specify a category, the specified category is used. If you do not specify a category, the system predicts the category. You can obtain the predicted category from the response.
      * &lt;props=&quot;china&quot;&gt;</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>For fabric, trademark, generic, furniture, and industrial hardware image search, the system sets the category to 88888888 regardless of whether you specify a category.</p>
+     * <li><p>For fabric, trademark, generic, furniture and home decor, and industrial hardware image search, the system sets the category to 88888888 regardless of whether you specify a category.</p>
      * </li>
      * <li><p>For generic image search, the system sets the category to 88888888 regardless of whether you specify a category.</p>
      * </li>
@@ -28,10 +28,10 @@ public class AddImageRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform subject identification. Default value: true.</p>
      * <ul>
-     * <li>true: The system performs subject identification and searches based on the identified subject. The subject identification result can be obtained from the response.</li>
+     * <li>true: The system performs subject identification and searches based on the identified subject. You can obtain the subject identification result from the response.</li>
      * <li>false: The system does not perform subject identification and searches based on the entire image.</li>
      * </ul>
-     * <p>&lt;props=&quot;china&quot;&gt;For fabric image search, this parameter is ignored. The system searches based on the entire image..</p>
+     * <p>&lt;props=&quot;china&quot;&gt;For fabric image search, this parameter is ignored and the system searches based on the entire image.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -40,9 +40,9 @@ public class AddImageRequest extends TeaModel {
     public Boolean crop;
 
     /**
-     * <p>The custom content defined by the user. The content can be up to 4,096 characters in length.</p>
+     * <p>The custom content. The content can be up to 4,096 characters in length.</p>
      * <blockquote>
-     * <p>This field is returned in query results. For example, you can add a text description of the image.</p>
+     * <p>This parameter is returned in query results. For example, you can add text such as the image description.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,10 +53,10 @@ public class AddImageRequest extends TeaModel {
 
     /**
      * <p>The name of the Image Search instance. The name can be up to 20 characters in length.
-     * If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+     * If you have already purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
      * If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</p>
      * <blockquote>
-     * <p>The instance name is not the instance ID. Do not confuse the two.</p>
+     * <p>The instance name is different from the instance ID. Make sure to distinguish between them.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -67,7 +67,7 @@ public class AddImageRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The integer attribute. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The integer attribute. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * 
      * <strong>example:</strong>
      * <p>22</p>
@@ -76,7 +76,7 @@ public class AddImageRequest extends TeaModel {
     public Integer intAttr;
 
     /**
-     * <p>The integer attribute. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The integer attribute. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * 
      * <strong>example:</strong>
      * <p>22</p>
@@ -85,7 +85,7 @@ public class AddImageRequest extends TeaModel {
     public Integer intAttr2;
 
     /**
-     * <p>The integer attribute. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The integer attribute. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * 
      * <strong>example:</strong>
      * <p>33</p>
@@ -94,7 +94,7 @@ public class AddImageRequest extends TeaModel {
     public Integer intAttr3;
 
     /**
-     * <p>The integer attribute. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The integer attribute. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * 
      * <strong>example:</strong>
      * <p>44</p>
@@ -106,31 +106,31 @@ public class AddImageRequest extends TeaModel {
      * <p>The image content.</p>
      * <ul>
      * <li>The image size cannot exceed 4 MB.</li>
-     * <li>Image formats: PNG, JPG, JPEG, BMP, GIF, WEBP, TIFF, and PPM.</li>
-     * <li>The transmission wait time cannot exceed 5 seconds.
+     * <li>Supported image formats: PNG, JPG, JPEG, BMP, GIF, WEBP, TIFF, and PPM.</li>
+     * <li>The transmission timeout period cannot exceed 5 seconds.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>For product image search, generic image search, furniture image search, and industrial hardware image search, the image width and height must be at least 100 pixels and at most 4,096 pixels.
-     *   For trademark image search, the image width and height must be at least 200 pixels and less than 4,096 pixels.
-     *  For fabric image search, the image width and height must be at least 448 pixels and at most 4,096 pixels.</li>
+     * <li>If the service type is product image search, generic image search, furniture and home decor image search, or industrial hardware image search, the width and height of the image must be greater than or equal to 100 pixels and less than or equal to 4,096 pixels.
+     *   If the service type is trademark image search, the width and height of the image must be greater than or equal to 200 pixels and less than 4,096 pixels.
+     *  If the service type is fabric image search, the width and height of the image must be greater than or equal to 448 pixels and less than or equal to 4,096 pixels.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li><p>For product image search and generic image search, the image width and height must be at least 100 pixels and at most 4,096 pixels.</p>
+     * <li><p>If the service type is product image search or generic image search, the width and height of the image must be greater than or equal to 100 pixels and less than or equal to 4,096 pixels.</p>
      * </li>
-     * <li><p>The image must not contain rotation information.</p>
+     * <li><p>The image cannot contain rotation information.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li><strong>When calling by using an SDK:</strong></li>
+     * <li><strong>Call the operation by using an SDK:</strong></li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If you use a V3 SDK, you do not need to set the PicContent field. The SDK encapsulates this field as PicContentObject and automatically converts it to Base64 encoding. For specific examples, refer to <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</li>
-     * <li>The SDK does not support passing image URLs directly. The V3 SDK provides an alternative method to upload images by URL. For specific examples, refer to <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</li>
-     * <li><strong>When calling by using the Alibaba Cloud OpenAPI platform:</strong><ul>
-     * <li>If you use the <strong>2019-03-25</strong> version, set the <strong>PicContent</strong> field to the <strong>Base64</strong> encoding of the image.</li>
-     * <li>If you use the <strong>2020-12-14</strong> version, click to upload the image directly in the <strong>PicContent</strong> field.</li>
+     * <li>If you use SDK V3, you do not need to specify the PicContent parameter. The SDK encapsulates this parameter into the PicContentObject parameter and automatically converts it to Base64 encoding. For specific examples, refer to <a href="https://help.aliyun.com/document_detail/179188.html">SDK for Java</a>.</li>
+     * <li>The SDK does not support passing an image URL directly. SDK V3 provides an alternative method to upload an image by URL. For specific examples, refer to <a href="https://help.aliyun.com/document_detail/179188.html">SDK for Java</a>.</li>
+     * <li><strong>Call the operation by using the Alibaba Cloud OpenAPI portal:</strong><ul>
+     * <li>If you use the <strong>2019-03-25</strong> version, specify the <strong>Base64</strong> encoding of the image in the <strong>PicContent</strong> parameter.</li>
+     * <li>If you use the <strong>2020-12-14</strong> version, click Upload in the <strong>PicContent</strong> parameter to upload the image directly.</li>
      * </ul>
      * </li>
      * </ul>
@@ -146,11 +146,11 @@ public class AddImageRequest extends TeaModel {
      * <p>The image name. The name can be up to 256 characters in length.</p>
      * <blockquote>
      * <ul>
-     * <li>ProductId and PicName uniquely identify an image.</li>
+     * <li>The combination of ProductId and PicName uniquely identifies an image.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If you add multiple images with the same ProductId and PicName, only the last added image is retained. Previously added images are overwritten.</li>
+     * <li>If you add images with the same ProductId and PicName multiple times, the last added image overwrites the previously added images.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -174,17 +174,17 @@ public class AddImageRequest extends TeaModel {
     public String productId;
 
     /**
-     * <p>The subject region of the image, in the format of <code>x1,x2,y1,y2</code>, where <code>x1,y1</code> is the upper-left point and <code>x2,y2</code> is the lower-right point.</p>
+     * <p>The subject area of the image. The format is <code>x1,x2,y1,y2</code>, where <code>x1,y1</code> specifies the upper-left corner and <code>x2,y2</code> specifies the lower-right corner.</p>
      * <blockquote>
      * <ul>
-     * <li>If you specify Region, the system searches based on the specified Region regardless of the Crop parameter value.
+     * <li>If you specify the Region parameter, the system searches based on the specified region regardless of the value of the Crop parameter.
      * &lt;props=&quot;china&quot;&gt;</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>For fabric image search, this parameter is ignored. The system searches based on the entire image.</p>
+     * <li><p>For fabric image search, this parameter is ignored and the system searches based on the entire image.</p>
      * </li>
-     * <li><p>The Region parameter has no unit. The values are based on the pixel dimensions of the image. If the image is scaled, the Region parameter values must be scaled proportionally.</p>
+     * <li><p>The Region parameter is unitless and is marked based on the width and height of the image in pixels. If the image is scaled, the value of the Region parameter must be scaled proportionally.</p>
      * </li>
      * </ul>
      * 
@@ -195,7 +195,7 @@ public class AddImageRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The string attribute. The attribute can be up to 128 characters in length. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * <blockquote>
      * <p>Special characters such as \¥$&amp;% are not supported.</p>
      * </blockquote>
@@ -207,7 +207,7 @@ public class AddImageRequest extends TeaModel {
     public String strAttr;
 
     /**
-     * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The string attribute. The attribute can be up to 128 characters in length. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * <blockquote>
      * <p>Special characters such as \¥$&amp;% are not supported.</p>
      * </blockquote>
@@ -219,7 +219,7 @@ public class AddImageRequest extends TeaModel {
     public String strAttr2;
 
     /**
-     * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The string attribute. The attribute can be up to 128 characters in length. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * <blockquote>
      * <p>Special characters such as \¥$&amp;% are not supported.</p>
      * </blockquote>
@@ -231,7 +231,7 @@ public class AddImageRequest extends TeaModel {
     public String strAttr3;
 
     /**
-     * <p>The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in query results.</p>
+     * <p>The string attribute. The attribute can be up to 128 characters in length. You can use this parameter to filter query results. This parameter is returned in query results.</p>
      * <blockquote>
      * <p>Special characters such as \¥$&amp;% are not supported.</p>
      * </blockquote>

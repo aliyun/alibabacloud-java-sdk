@@ -20,7 +20,7 @@ public class DetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class DetailResponseBody extends TeaModel {
 
     public static class DetailResponseBodyInstance extends TeaModel {
         /**
-         * <p>The maximum image capacity of the plan. Unit: 10,000.</p>
+         * <p>The capacity of the service plan. Unit: 10,000.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -77,7 +77,7 @@ public class DetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The QPS of the plan.</p>
+         * <p>The QPS of the service plan.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -96,8 +96,19 @@ public class DetailResponseBody extends TeaModel {
 
         /**
          * <p>The Image Search model.</p>
-         * <p>&lt;props=&quot;intl&quot;&gt;Valid values: 0: product image search. 1: generic image search.
-         * &lt;props=&quot;china&quot;&gt;Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;Valid values:</p>
+         * <ul>
+         * <li>0: product image search.</li>
+         * <li>1: generic image search.
+         * &lt;props=&quot;china&quot;&gt;Valid values:</li>
+         * <li>0: product image search.</li>
+         * <li>1: generic image search.</li>
+         * <li>2: fabric search.</li>
+         * <li>3 and 7: trademark search.</li>
+         * <li>4: copyright search.</li>
+         * <li>5: furniture search.</li>
+         * <li>6: hardware search.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>0</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchImageByNameResponseBody extends TeaModel {
     /**
-     * <p>The descriptions of all returned products.</p>
+     * <p>The description information of all returned products.</p>
      */
     @NameInMap("Auctions")
     public java.util.List<SearchImageByNameResponseBodyAuctions> auctions;
@@ -13,8 +13,8 @@ public class SearchImageByNameResponseBody extends TeaModel {
     /**
      * <p>The error code. Valid values:</p>
      * <ul>
-     * <li>0: success.</li>
-     * <li>Non-zero: failure.</li>
+     * <li>0: Success.</li>
+     * <li>Non-zero: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The overview of the search results.</p>
+     * <p>The summary of the search results.</p>
      */
     @NameInMap("Head")
     public SearchImageByNameResponseBodyHead head;
@@ -39,7 +39,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
     public String msg;
 
     /**
-     * <p>The information such as category prediction and subject identification results.</p>
+     * <p>The information such as the category prediction and subject identification results.</p>
      */
     @NameInMap("PicInfo")
     public SearchImageByNameResponseBodyPicInfo picInfo;
@@ -54,7 +54,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -134,7 +134,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public Integer categoryId;
 
         /**
-         * <p>The custom content defined by the user.</p>
+         * <p>The custom content.</p>
          * 
          * <strong>example:</strong>
          * <p>zidingyi</p>
@@ -161,7 +161,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public Integer intAttr2;
 
         /**
-         * <p>The integer attribute. This field can be used for filtering during queries and is returned in query results.</p>
+         * <p>The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -170,7 +170,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public Integer intAttr3;
 
         /**
-         * <p>The integer attribute. This field can be used for filtering during queries and is returned in query results.</p>
+         * <p>The integer attribute. You can use this attribute to filter data during queries. This field is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -199,7 +199,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         /**
          * <p>The image similarity score. Valid values: 0 to 1.</p>
          * <blockquote>
-         * <p>You must upgrade to V3.1.1 or later to use this field.</p>
+         * <p>To use this parameter, upgrade the instance to V3.1.1 or later.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -212,13 +212,13 @@ public class SearchImageByNameResponseBody extends TeaModel {
          * <p>The system scoring information.</p>
          * <blockquote>
          * <ul>
-         * <li>This field is deprecated. Use Score instead.</li>
+         * <li><strong>[Deprecated]</strong> Use the Score parameter instead.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>SortExprValues is a semicolon-separated pair. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.</li>
+         * <li>SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.</li>
          * <li>When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.</li>
-         * <li>For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.</li>
+         * <li>When the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when two images are identical.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +246,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public String strAttr2;
 
         /**
-         * <p>The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.</p>
+         * <p>The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -255,7 +255,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public String strAttr3;
 
         /**
-         * <p>The string attribute. The maximum length is 128 characters. This field can be used for filtering during queries and is returned in query results.</p>
+         * <p>The string attribute, which can be up to 128 characters in length. You can use this attribute to filter data during queries. This field is returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -384,7 +384,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
 
     public static class SearchImageByNameResponseBodyHead extends TeaModel {
         /**
-         * <p>The number of results returned.</p>
+         * <p>The number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -394,6 +394,11 @@ public class SearchImageByNameResponseBody extends TeaModel {
 
         /**
          * <p>The number of matched results in the instance.</p>
+         * <blockquote>
+         * <ul>
+         * <li><strong>[Deprecated]</strong></li>
+         * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -486,7 +491,7 @@ public class SearchImageByNameResponseBody extends TeaModel {
     public static class SearchImageByNameResponseBodyPicInfoMultiRegion extends TeaModel {
         /**
          * <p>The subject identification result.
-         * The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</p>
+         * The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</p>
          * 
          * <strong>example:</strong>
          * <p>280,486,232,351</p>
@@ -511,14 +516,14 @@ public class SearchImageByNameResponseBody extends TeaModel {
 
     public static class SearchImageByNameResponseBodyPicInfo extends TeaModel {
         /**
-         * <p>The information about all categories supported by the system.</p>
+         * <p>All category information supported by the system.</p>
          */
         @NameInMap("AllCategories")
         public java.util.List<SearchImageByNameResponseBodyPicInfoAllCategories> allCategories;
 
         /**
          * <p>The category prediction result.
-         * If the user specifies a category in the request, the specified category is used.</p>
+         * If a category is specified in the request, the specified category is used.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -527,14 +532,14 @@ public class SearchImageByNameResponseBody extends TeaModel {
         public Integer categoryId;
 
         /**
-         * <p>The subject identification collection.</p>
+         * <p>The subject identification set.</p>
          */
         @NameInMap("MultiRegion")
         public java.util.List<SearchImageByNameResponseBodyPicInfoMultiRegion> multiRegion;
 
         /**
          * <p>The subject identification result.
-         * The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</p>
+         * The subject area of the image, in the format of x1,x2,y1,y2. x1,y1 represents the upper-left corner, and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</p>
          * 
          * <strong>example:</strong>
          * <p>280,486,232,351</p>

@@ -17,10 +17,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
     public java.util.List<SearchImageByTextResponseBodyAuctions> auctions;
 
     /**
-     * <p>The error code. Valid values:</p>
+     * <p>The error code.</p>
      * <ul>
-     * <li>0: successful.</li>
-     * <li>Non-zero value: failed.</li>
+     * <li>0: Success.</li>
+     * <li>Non-zero: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The overview of the search results.</p>
+     * <p>The summary of the search results.</p>
      */
     @NameInMap("Head")
     public SearchImageByTextResponseBodyHead head;
@@ -45,7 +45,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
     public String msg;
 
     /**
-     * <p>The category information.</p>
+     * <p>All category information.</p>
      */
     @NameInMap("PicInfo")
     public SearchImageByTextResponseBodyPicInfo picInfo;
@@ -60,7 +60,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -139,10 +139,10 @@ public class SearchImageByTextResponseBody extends TeaModel {
 
     public static class SearchImageByTextResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The action for the authentication request.</p>
+         * <p>The action of the authentication request.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>imagesearch:SearchImageByText</p>
          */
         @NameInMap("AuthAction")
         public String authAction;
@@ -175,19 +175,19 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded full diagnostic message.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxx</p>
+         * <p>Message</p>
          */
         @NameInMap("EncodedDiagnosticMessage")
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>Valid values:</p>
+         * <p>The type of the no-permission error. Valid values:</p>
          * <ul>
-         * <li>ImplicitDeny: no policy is matched.</li>
-         * <li>ExplicitDeny: an explicit Deny policy is matched.</li>
+         * <li>ImplicitDeny: No policy is matched.</li>
+         * <li>ExplicitDeny: A deny policy is explicitly matched.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public String noPermissionType;
 
         /**
-         * <p>The type of the policy that caused the access denial.</p>
+         * <p>The type of the policy that causes the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>PauseNotify</p>
@@ -279,7 +279,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Integer categoryId;
 
         /**
-         * <p>The custom content defined by the user.</p>
+         * <p>The custom content.</p>
          * 
          * <strong>example:</strong>
          * <p>zidingyi</p>
@@ -288,7 +288,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public String customContent;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -297,7 +297,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Integer intAttr;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -306,7 +306,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Integer intAttr2;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -315,7 +315,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Integer intAttr3;
 
         /**
-         * <p>The integer type attribute.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -344,7 +344,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         /**
          * <p>The image similarity score. Valid values: 0 to 1.</p>
          * <blockquote>
-         * <p>You must upgrade the SDK to V3.1.1 to use this feature.</p>
+         * <p>This field is available only after you upgrade the SDK to V3.1.1.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -354,37 +354,37 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Float score;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Sample attribute value</p>
          */
         @NameInMap("StrAttr")
         public String strAttr;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Sample attribute value</p>
          */
         @NameInMap("StrAttr2")
         public String strAttr2;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Sample attribute value</p>
          */
         @NameInMap("StrAttr3")
         public String strAttr3;
 
         /**
-         * <p>The string type attribute.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Sample attribute value</p>
          */
         @NameInMap("StrAttr4")
         public String strAttr4;
@@ -502,7 +502,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
 
     public static class SearchImageByTextResponseBodyHead extends TeaModel {
         /**
-         * <p>The number of results returned.</p>
+         * <p>The number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -512,6 +512,11 @@ public class SearchImageByTextResponseBody extends TeaModel {
 
         /**
          * <p>The number of matched results in the instance.</p>
+         * <blockquote>
+         * <ul>
+         * <li><strong>[Deprecated]</strong> This field is deprecated.</li>
+         * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -520,7 +525,7 @@ public class SearchImageByTextResponseBody extends TeaModel {
         public Integer docsReturn;
 
         /**
-         * <p>The time consumed by the search, in milliseconds.</p>
+         * <p>The time taken for the search, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>

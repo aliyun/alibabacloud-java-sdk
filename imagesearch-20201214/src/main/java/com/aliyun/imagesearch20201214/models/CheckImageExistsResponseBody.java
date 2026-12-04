@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CheckImageExistsResponseBody extends TeaModel {
     /**
-     * <p>Description information of all returned products.</p>
+     * <p>The description of all returned products.</p>
      */
     @NameInMap("Auctions")
     public CheckImageExistsResponseBodyAuctions auctions;
 
     /**
-     * <p>Error code.  </p>
+     * <p>The error code. Valid values:</p>
      * <ul>
-     * <li>0: Succeeded.  </li>
-     * <li>Non-zero: Failed.</li>
+     * <li>0: success.</li>
+     * <li>Non-0: failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
     public Boolean exists;
 
     /**
-     * <p>Error message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -42,7 +42,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
     public String msg;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B3137727-7D6E-488C-BA21-0E034C38A879</p>
@@ -51,7 +51,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -114,7 +114,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
 
     public static class CheckImageExistsResponseBodyAuctions extends TeaModel {
         /**
-         * <p>Image category.</p>
+         * <p>The image category.</p>
          * 
          * <strong>example:</strong>
          * <p>88888888</p>
@@ -123,7 +123,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public Integer categoryId;
 
         /**
-         * <p>User-defined content.</p>
+         * <p>The custom content.</p>
          * 
          * <strong>example:</strong>
          * <p>zidingyi</p>
@@ -132,7 +132,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String customContent;
 
         /**
-         * <p>Integer-type property.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -141,7 +141,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public Integer intAttr;
 
         /**
-         * <p>Integer-type property.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -150,7 +150,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public Integer intAttr2;
 
         /**
-         * <p>Integer-type property.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -159,7 +159,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public Integer intAttr3;
 
         /**
-         * <p>Integer-type property.</p>
+         * <p>The integer attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -168,7 +168,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public Integer intAttr4;
 
         /**
-         * <p>Image name.</p>
+         * <p>The image name.</p>
          * 
          * <strong>example:</strong>
          * <p>2092061_1.jpg</p>
@@ -177,7 +177,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String picName;
 
         /**
-         * <p>Product ID.</p>
+         * <p>The product ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2092061_1</p>
@@ -186,7 +186,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String productId;
 
         /**
-         * <p>String-type property.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -195,7 +195,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String strAttr;
 
         /**
-         * <p>String-type property.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -204,7 +204,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String strAttr2;
 
         /**
-         * <p>String-type property.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -213,7 +213,7 @@ public class CheckImageExistsResponseBody extends TeaModel {
         public String strAttr3;
 
         /**
-         * <p>String-type property.</p>
+         * <p>The string attribute.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

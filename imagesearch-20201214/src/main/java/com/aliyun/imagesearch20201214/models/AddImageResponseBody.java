@@ -7,8 +7,8 @@ public class AddImageResponseBody extends TeaModel {
     /**
      * <p>The error code.</p>
      * <ul>
-     * <li>0: success.</li>
-     * <li>Non-zero: failure.</li>
+     * <li>0: The request is successful.</li>
+     * <li>Non-zero: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class AddImageResponseBody extends TeaModel {
     /**
      * <p>The error message.</p>
      * <blockquote>
-     * <p>No data is returned for successful requests. Error messages are returned for failed requests.</p>
+     * <p>No data is returned for a successful request. An error message is returned for a failed request.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class AddImageResponseBody extends TeaModel {
 
     public static class AddImageResponseBodyPicInfoMultiRegion extends TeaModel {
         /**
-         * <p>The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</p>
+         * <p>The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 specifies the upper-left corner and x2,y2 specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</p>
          * 
          * <strong>example:</strong>
          * <p>94,691,206,650</p>
@@ -167,13 +167,13 @@ public class AddImageResponseBody extends TeaModel {
 
     public static class AddImageResponseBodyPicInfo extends TeaModel {
         /**
-         * <p>The information about all categories supported by the system.</p>
+         * <p>All categories supported by the system.</p>
          */
         @NameInMap("AllCategories")
         public java.util.List<AddImageResponseBodyPicInfoAllCategories> allCategories;
 
         /**
-         * <p>The category prediction result. If the user specifies a category in the request, the specified category is used.</p>
+         * <p>The category prediction result. If a category is specified in the request, the specified category is used.</p>
          * 
          * <strong>example:</strong>
          * <p>88888888</p>
@@ -184,14 +184,14 @@ public class AddImageResponseBody extends TeaModel {
         /**
          * <p>The collection of subject identification results.</p>
          * <blockquote>
-         * <p>Upgrade to V3.1.1 or later to use this feature.</p>
+         * <p>You must upgrade the SDK to V3.1.1 or later to use this parameter.</p>
          * </blockquote>
          */
         @NameInMap("MultiRegion")
         public java.util.List<AddImageResponseBodyPicInfoMultiRegion> multiRegion;
 
         /**
-         * <p>The subject identification result. The subject region of the image, in the format of <code>x1,x2,y1,y2</code>, where <code>x1,y1</code> is the upper-left point and <code>x2,y2</code> is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</p>
+         * <p>The subject identification result. The subject area of the image. The format is <code>x1,x2,y1,y2</code>, where <code>x1,y1</code> specifies the upper-left corner and <code>x2,y2</code> specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</p>
          * 
          * <strong>example:</strong>
          * <p>94,691,206,650</p>

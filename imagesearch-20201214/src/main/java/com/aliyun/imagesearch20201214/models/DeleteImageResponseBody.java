@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteImageResponseBody extends TeaModel {
     /**
-     * <p>The error code. Valid values:</p>
+     * <p>The error code.</p>
      * <ul>
-     * <li>0: success.</li>
-     * <li>Non-zero value: failure.</li>
+     * <li>0: Success.</li>
+     * <li>Non-zero: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class DeleteImageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -97,7 +97,7 @@ public class DeleteImageResponseBody extends TeaModel {
 
     public static class DeleteImageResponseBodyData extends TeaModel {
         /**
-         * <p>The deleted PicName.</p>
+         * <p>The names of the deleted images.</p>
          * 
          * <strong>example:</strong>
          * <p>5555.jpg</p>
