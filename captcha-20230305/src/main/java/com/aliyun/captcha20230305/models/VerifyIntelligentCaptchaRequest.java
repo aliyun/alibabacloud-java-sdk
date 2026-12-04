@@ -5,12 +5,20 @@ import com.aliyun.tea.*;
 
 public class VerifyIntelligentCaptchaRequest extends TeaModel {
     /**
+     * <p>The verification parameter passed from the client.</p>
+     * 
      * <strong>example:</strong>
      * <p>dsjidsjidsjkds*djsjdiskds</p>
      */
     @NameInMap("CaptchaVerifyParam")
     public String captchaVerifyParam;
 
+    /**
+     * <p>The scene ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>abcdefgh</p>
+     */
     @NameInMap("SceneId")
     public String sceneId;
 

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class VerifyCaptchaRequest extends TeaModel {
     /**
+     * <p>The verification parameter passed from the client.</p>
+     * 
      * <strong>example:</strong>
      * <p>dsjidsjidsjkds*djsjdiskds</p>
      */

@@ -8,7 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "";
+        this._productId = "captcha";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("captcha", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证码验证</p>
+     * <p>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</p>
      * 
      * @param request VerifyCaptchaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -60,7 +63,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证码验证</p>
+     * <p>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</p>
      * 
      * @param request VerifyCaptchaRequest
      * @return VerifyCaptchaResponse
@@ -72,7 +75,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证码验证</p>
+     * <p>Intelligently verifies a CAPTCHA.</p>
      * 
      * @param request VerifyIntelligentCaptchaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -108,7 +111,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验证码验证</p>
+     * <p>Intelligently verifies a CAPTCHA.</p>
      * 
      * @param request VerifyIntelligentCaptchaRequest
      * @return VerifyIntelligentCaptchaResponse

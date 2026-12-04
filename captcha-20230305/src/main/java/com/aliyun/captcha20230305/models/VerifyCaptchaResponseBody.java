@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class VerifyCaptchaResponseBody extends TeaModel {
     /**
+     * <p>The response code.</p>
+     * 
      * <strong>example:</strong>
      * <p>Success</p>
      */
@@ -12,6 +14,8 @@ public class VerifyCaptchaResponseBody extends TeaModel {
     public String code;
 
     /**
+     * <p>The response message. The value is success for a successful request.</p>
+     * 
      * <strong>example:</strong>
      * <p>success</p>
      */
@@ -27,10 +31,15 @@ public class VerifyCaptchaResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The returned result.</p>
+     */
     @NameInMap("Result")
     public VerifyCaptchaResponseBodyResult result;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -84,6 +93,14 @@ public class VerifyCaptchaResponseBody extends TeaModel {
 
     public static class VerifyCaptchaResponseBodyResult extends TeaModel {
         /**
+         * <p>The verification result. Valid values:</p>
+         * <ul>
+         * <li><p>true: The verification is successful.</p>
+         * </li>
+         * <li><p>false: The verification failed.</p>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
