@@ -81,7 +81,7 @@ public class SetPasswordComplexityConfigurationRequest extends TeaModel {
          * </li>
          * <li><p>inclusion_lower_case: The password must contain lowercase letters.</p>
          * </li>
-         * <li><p>inclusion_special_case: The password must contain special characters. The special characters are \<code>( @ % + \\ / \\&quot; ! # $ ^ ? : , ( ) { } [ ] \\~ - _ . )\\</code>.</p>
+         * <li><p>inclusion_special_case: The password must contain special characters. The special characters are `( @ % + \ / &quot; ! # $ ^ ? : , ( ) { } [ ] ~ - _ . )`.</p>
          * </li>
          * <li><p>inclusion_number: The password must contain digits.</p>
          * </li>

@@ -48,7 +48,7 @@ public class GetPasswordComplexityConfigurationResponseBody extends TeaModel {
          * </li>
          * <li><p>inclusion_lower_case: The password must contain lowercase letters.</p>
          * </li>
-         * <li><p>inclusion_special_case: The password must contain at least one of the following special characters: \<code> @ % + \\ / \\&quot; ! # $ ^ ? : , ( ) { } [ ] \\~ - _ . \\</code>.</p>
+         * <li><p>inclusion_special_case: The password must contain at least one of the following special characters: ` @ % + \ / &quot; ! # $ ^ ? : , ( ) { } [ ] ~ - _ . `.</p>
          * </li>
          * <li><p>inclusion_number: The password must contain digits.</p>
          * </li>

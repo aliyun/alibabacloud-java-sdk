@@ -1165,10 +1165,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</p>
+     * <p>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</p>
+     * <p>Creates an application resource in a specified EIAM instance.</p>
      * 
      * @param request CreateApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1187,6 +1187,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.applicationOwner)) {
             query.put("ApplicationOwner", request.applicationOwner);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.applicationSceneType)) {
+            query.put("ApplicationSceneType", request.applicationSceneType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.applicationSourceType)) {
@@ -1236,10 +1240,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.</p>
+     * <p>EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.</p>
+     * <p>Creates an application resource in a specified EIAM instance.</p>
      * 
      * @param request CreateApplicationRequest
      * @return CreateApplicationResponse
@@ -8363,7 +8367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</p>
+     * <p>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a specified EIAM application.</p>
@@ -8402,7 +8406,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.</p>
+     * <p>Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a specified EIAM application.</p>
@@ -9972,7 +9976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</p>
+     * <p>Retrieves the IdP inbound synchronization configuration.</p>
      * 
      * @param request GetIdentityProviderUdPullConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10008,7 +10012,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the inbound synchronization configuration of an Identity Provider (IdP).</p>
+     * <p>Retrieves the IdP inbound synchronization configuration.</p>
      * 
      * @param request GetIdentityProviderUdPullConfigurationRequest
      * @return GetIdentityProviderUdPullConfigurationResponse
@@ -10204,10 +10208,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
+     * <p>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the active license information of an instance.</p>
+     * <p>Queries the active license information for an instance.</p>
      * 
      * @param request GetInstanceLicenseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10239,10 +10243,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
+     * <p>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the active license information of an instance.</p>
+     * <p>Queries the active license information for an instance.</p>
      * 
      * @param request GetInstanceLicenseRequest
      * @return GetInstanceLicenseResponse
@@ -11602,7 +11606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more EIAM applications by using paging.</p>
+     * <p>Queries the details of one or more EIAM applications by using paging.</p>
      * 
      * @param request ListApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11694,7 +11698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more EIAM applications by using paging.</p>
+     * <p>Queries the details of one or more EIAM applications by using paging.</p>
      * 
      * @param request ListApplicationsRequest
      * @return ListApplicationsResponse

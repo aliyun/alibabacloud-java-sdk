@@ -7,8 +7,8 @@ public class CreateApplicationRequest extends TeaModel {
     /**
      * <p>The application identity type. Default value: application. Valid values:</p>
      * <ul>
-     * <li>application: application.</li>
-     * <li>agent: agent.</li>
+     * <li>application: application</li>
+     * <li>agent: agent</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,16 +28,25 @@ public class CreateApplicationRequest extends TeaModel {
     public String applicationName;
 
     /**
-     * <p>The application owner.</p>
+     * <p>The owner of the application.</p>
      */
     @NameInMap("ApplicationOwner")
     public CreateApplicationRequestApplicationOwner applicationOwner;
 
     /**
+     * <p>Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>standard</p>
+     */
+    @NameInMap("ApplicationSceneType")
+    public String applicationSceneType;
+
+    /**
      * <p>The source from which the application is created. Valid values:</p>
      * <ul>
-     * <li>urn:alibaba:idaas:app:source:template: application template.</li>
-     * <li>urn:alibaba:idaas:app:source:standard: standard protocol.</li>
+     * <li>urn:alibaba:idaas:app:source:template: application template</li>
+     * <li>urn:alibaba:idaas:app:source:standard: standard protocol</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +57,7 @@ public class CreateApplicationRequest extends TeaModel {
     public String applicationSourceType;
 
     /**
-     * <p>The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</p>
+     * <p>The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.</p>
      * 
      * <strong>example:</strong>
      * <p>apt_ramuser_mjqrsi</p>
@@ -57,7 +66,7 @@ public class CreateApplicationRequest extends TeaModel {
     public String applicationTemplateId;
 
     /**
-     * <p>The list of application extension fields.</p>
+     * <p>The list of extended fields for the application.</p>
      */
     @NameInMap("CustomFields")
     public java.util.List<CreateApplicationRequestCustomFields> customFields;
@@ -91,10 +100,10 @@ public class CreateApplicationRequest extends TeaModel {
     public String logoUrl;
 
     /**
-     * <p>The single sign-on (SSO) protocol. Valid values:</p>
+     * <p>The single sign-on protocol. Valid values:</p>
      * <ul>
-     * <li>saml2: SAML 2.0 protocol.</li>
-     * <li>oidc: OpenID Connect protocol.</li>
+     * <li>saml2: SAML 2.0 protocol</li>
+     * <li>oidc: OpenID Connect protocol</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -131,6 +140,14 @@ public class CreateApplicationRequest extends TeaModel {
     }
     public CreateApplicationRequestApplicationOwner getApplicationOwner() {
         return this.applicationOwner;
+    }
+
+    public CreateApplicationRequest setApplicationSceneType(String applicationSceneType) {
+        this.applicationSceneType = applicationSceneType;
+        return this;
+    }
+    public String getApplicationSceneType() {
+        return this.applicationSceneType;
     }
 
     public CreateApplicationRequest setApplicationSourceType(String applicationSourceType) {
@@ -191,7 +208,7 @@ public class CreateApplicationRequest extends TeaModel {
 
     public static class CreateApplicationRequestApplicationOwner extends TeaModel {
         /**
-         * <p>The list of group IDs.</p>
+         * <p>The list of user group IDs.</p>
          */
         @NameInMap("GroupIds")
         public java.util.List<String> groupIds;
@@ -227,7 +244,7 @@ public class CreateApplicationRequest extends TeaModel {
 
     public static class CreateApplicationRequestCustomFields extends TeaModel {
         /**
-         * <p>The identifier of the application extension field.</p>
+         * <p>The identifier of the extended field.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_type</p>
@@ -236,7 +253,7 @@ public class CreateApplicationRequest extends TeaModel {
         public String fieldName;
 
         /**
-         * <p>The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.</p>
+         * <p>The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.</p>
          * 
          * <strong>example:</strong>
          * <p>bailian</p>

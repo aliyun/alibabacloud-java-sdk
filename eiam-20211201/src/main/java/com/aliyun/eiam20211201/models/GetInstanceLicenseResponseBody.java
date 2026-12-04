@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceLicenseResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>The license information.</p>
      */
     @NameInMap("License")
     public GetInstanceLicenseResponseBodyLicense license;
@@ -51,6 +51,15 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String conditionalAccessPolicyLicenseStatus;
 
         /**
+         * <p>一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
+         */
+        @NameInMap("IdentityGatewayLicenseStatus")
+        public String identityGatewayLicenseStatus;
+
+        /**
          * <p>The M2M license status.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +96,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public Long networkAccessEndpointQuota;
 
         /**
-         * <p>The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.</p>
+         * <p>The base quota of monthly active users for PAM.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -96,7 +105,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public Long pamActiveUserBaseQuota;
 
         /**
-         * <p>The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.</p>
+         * <p>The additional quota of monthly active users purchased for PAM.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -105,7 +114,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public Long pamActiveUserPurchasedQuota;
 
         /**
-         * <p>Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.</p>
+         * <p>Specifies whether elastic billing for PAM is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -123,7 +132,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String pamLicenseStatus;
 
         /**
-         * <p>The number of active subscription users.</p>
+         * <p>The number of active users in the subscription plan.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -151,6 +160,14 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         }
         public String getConditionalAccessPolicyLicenseStatus() {
             return this.conditionalAccessPolicyLicenseStatus;
+        }
+
+        public GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail setIdentityGatewayLicenseStatus(String identityGatewayLicenseStatus) {
+            this.identityGatewayLicenseStatus = identityGatewayLicenseStatus;
+            return this;
+        }
+        public String getIdentityGatewayLicenseStatus() {
+            return this.identityGatewayLicenseStatus;
         }
 
         public GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail setM2mApplicationLicenseStatus(String m2mApplicationLicenseStatus) {
@@ -297,7 +314,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String licenseId;
 
         /**
-         * <p>The license status.</p>
+         * <p>The status of the license.</p>
          * 
          * <strong>example:</strong>
          * <p>valid</p>
@@ -315,7 +332,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String purchaseChannel;
 
         /**
-         * <p>The unique identifier of the external product corresponding to the license.</p>
+         * <p>The unique identifier of the external commodity corresponding to the license.</p>
          * 
          * <strong>example:</strong>
          * <p>eiam-cn-xxxxx</p>

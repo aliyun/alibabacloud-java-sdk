@@ -548,7 +548,7 @@ public class SetApplicationSsoConfigRequest extends TeaModel {
         public java.util.List<SetApplicationSsoConfigRequestSamlSsoConfigAttributeStatements> attributeStatements;
 
         /**
-         * <p>The default RelayState value. When a user\&quot;s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.</p>
+         * <p>The default RelayState value. When a user&quot;s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://home.console.aliyun.com">https://home.console.aliyun.com</a></p>

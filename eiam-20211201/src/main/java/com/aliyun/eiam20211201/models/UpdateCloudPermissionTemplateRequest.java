@@ -179,7 +179,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
         public java.util.List<String> organizationalUnitIds;
 
         /**
-         * <p>The type of the application scope. Valid values: global and custom.</p>
+         * <p>The application scope type. Valid values: global and custom.</p>
          * 
          * <strong>example:</strong>
          * <p>global</p>

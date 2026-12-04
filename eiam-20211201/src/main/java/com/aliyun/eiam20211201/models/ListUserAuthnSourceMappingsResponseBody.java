@@ -131,7 +131,7 @@ public class ListUserAuthnSourceMappingsResponseBody extends TeaModel {
          * <p>The third-party account association information.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;userId\&quot;:\&quot;xxxx\&quot;,\&quot;name\&quot;:\&quot;xxx\&quot;,\&quot;bindTime\&quot;:\&quot;1766050298872\&quot;,\&quot;description\&quot;:\&quot;bind request id: reqpre_xxx\&quot;}</p>
+         * <p>{&quot;userId&quot;:&quot;xxxx&quot;,&quot;name&quot;:&quot;xxx&quot;,&quot;bindTime&quot;:&quot;1766050298872&quot;,&quot;description&quot;:&quot;bind request id: reqpre_xxx&quot;}</p>
          */
         @NameInMap("ExternalData")
         public String externalData;
