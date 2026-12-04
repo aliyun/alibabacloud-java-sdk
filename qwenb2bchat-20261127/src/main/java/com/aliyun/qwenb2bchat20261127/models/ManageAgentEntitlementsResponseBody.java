@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ManageAgentEntitlementsResponseBody extends TeaModel {
     /**
-     * <p>The current entitlement edition. A value of <code>NONE</code> indicates that no edition is currently assigned.</p>
+     * <p>The current entitlement edition. A value of <code>NONE</code> indicates that there is no current edition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
     public Boolean effective;
 
     /**
-     * <p>The error details returned upon failure, including the error code, error message, and request correlation ID.</p>
+     * <p>The error details returned when the request fails, including the error code, message, and request correlation ID.</p>
      */
     @NameInMap("error")
     public ManageAgentEntitlementsResponseBodyError error;
@@ -79,7 +79,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
 
     public static class ManageAgentEntitlementsResponseBodyError extends TeaModel {
         /**
-         * <p>The machine-readable error code.</p>
+         * <p>The error code that can be identified by programs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
