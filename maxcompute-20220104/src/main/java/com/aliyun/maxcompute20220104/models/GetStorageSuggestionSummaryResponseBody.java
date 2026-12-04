@@ -1,0 +1,311 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.maxcompute20220104.models;
+
+import com.aliyun.tea.*;
+
+public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
+    /**
+     * <p>The tiered storage summary for the tenant in the requested region.</p>
+     */
+    @NameInMap("data")
+    public GetStorageSuggestionSummaryResponseBodyData data;
+
+    /**
+     * <p>The error code returned when the request fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>InvalidArgument</p>
+     */
+    @NameInMap("errorCode")
+    public String errorCode;
+
+    /**
+     * <p>The error message returned when the request fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>The specified parameter is invalid.</p>
+     */
+    @NameInMap("errorMsg")
+    public String errorMsg;
+
+    /**
+     * <p>The HTTP status code of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("httpCode")
+    public Integer httpCode;
+
+    /**
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0be3e0aa16667684362147582e038f</p>
+     */
+    @NameInMap("requestId")
+    public String requestId;
+
+    public static GetStorageSuggestionSummaryResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        GetStorageSuggestionSummaryResponseBody self = new GetStorageSuggestionSummaryResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public GetStorageSuggestionSummaryResponseBody setData(GetStorageSuggestionSummaryResponseBodyData data) {
+        this.data = data;
+        return this;
+    }
+    public GetStorageSuggestionSummaryResponseBodyData getData() {
+        return this.data;
+    }
+
+    public GetStorageSuggestionSummaryResponseBody setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+        return this;
+    }
+    public String getErrorCode() {
+        return this.errorCode;
+    }
+
+    public GetStorageSuggestionSummaryResponseBody setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
+        return this;
+    }
+    public String getErrorMsg() {
+        return this.errorMsg;
+    }
+
+    public GetStorageSuggestionSummaryResponseBody setHttpCode(Integer httpCode) {
+        this.httpCode = httpCode;
+        return this;
+    }
+    public Integer getHttpCode() {
+        return this.httpCode;
+    }
+
+    public GetStorageSuggestionSummaryResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public static class GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList extends TeaModel {
+        /**
+         * <p>The current storage cost. The currency is specified by priceUnit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
+        @NameInMap("price")
+        public Double price;
+
+        /**
+         * <p>The currency of the cost. RMB indicates Chinese yuan, and DOLLAR indicates US dollars.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RMB</p>
+         */
+        @NameInMap("priceUnit")
+        public String priceUnit;
+
+        /**
+         * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>null</p>
+         */
+        @NameInMap("project")
+        public String project;
+
+        /**
+         * <p>The estimated storage cost saved after the recommendation is applied. The currency is specified by priceUnit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>35</p>
+         */
+        @NameInMap("savedPrice")
+        public Double savedPrice;
+
+        /**
+         * <p>The current storage volume. The unit is specified by unit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>120</p>
+         */
+        @NameInMap("size")
+        public Double size;
+
+        /**
+         * <p>The estimated storage cost after the recommended plan is applied. The currency is specified by priceUnit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>65</p>
+         */
+        @NameInMap("suggestedPrice")
+        public Double suggestedPrice;
+
+        /**
+         * <p>The estimated storage volume of this storage type after the recommendation is implemented. The unit is specified by suggestedUnit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>75</p>
+         */
+        @NameInMap("suggestedSize")
+        public Double suggestedSize;
+
+        /**
+         * <p>The unit of the estimated storage volume after the plan is implemented.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GB</p>
+         */
+        @NameInMap("suggestedUnit")
+        public String suggestedUnit;
+
+        /**
+         * <p>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>standardStorage</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        /**
+         * <p>The unit of the current storage volume.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>GB</p>
+         */
+        @NameInMap("unit")
+        public String unit;
+
+        public static GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList build(java.util.Map<String, ?> map) throws Exception {
+            GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList self = new GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList();
+            return TeaModel.build(map, self);
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setPrice(Double price) {
+            this.price = price;
+            return this;
+        }
+        public Double getPrice() {
+            return this.price;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setPriceUnit(String priceUnit) {
+            this.priceUnit = priceUnit;
+            return this;
+        }
+        public String getPriceUnit() {
+            return this.priceUnit;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setProject(String project) {
+            this.project = project;
+            return this;
+        }
+        public String getProject() {
+            return this.project;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setSavedPrice(Double savedPrice) {
+            this.savedPrice = savedPrice;
+            return this;
+        }
+        public Double getSavedPrice() {
+            return this.savedPrice;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setSize(Double size) {
+            this.size = size;
+            return this;
+        }
+        public Double getSize() {
+            return this.size;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setSuggestedPrice(Double suggestedPrice) {
+            this.suggestedPrice = suggestedPrice;
+            return this;
+        }
+        public Double getSuggestedPrice() {
+            return this.suggestedPrice;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setSuggestedSize(Double suggestedSize) {
+            this.suggestedSize = suggestedSize;
+            return this;
+        }
+        public Double getSuggestedSize() {
+            return this.suggestedSize;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setSuggestedUnit(String suggestedUnit) {
+            this.suggestedUnit = suggestedUnit;
+            return this;
+        }
+        public String getSuggestedUnit() {
+            return this.suggestedUnit;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setUnit(String unit) {
+            this.unit = unit;
+            return this;
+        }
+        public String getUnit() {
+            return this.unit;
+        }
+
+    }
+
+    public static class GetStorageSuggestionSummaryResponseBodyData extends TeaModel {
+        /**
+         * <p>The date of the statistics, in the yyyyMMdd format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20260101</p>
+         */
+        @NameInMap("date")
+        public String date;
+
+        /**
+         * <p>The storage volume and costs summarized by storage type and overall total.</p>
+         */
+        @NameInMap("storageCostInfoList")
+        public java.util.List<GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList> storageCostInfoList;
+
+        public static GetStorageSuggestionSummaryResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
+            GetStorageSuggestionSummaryResponseBodyData self = new GetStorageSuggestionSummaryResponseBodyData();
+            return TeaModel.build(map, self);
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyData setDate(String date) {
+            this.date = date;
+            return this;
+        }
+        public String getDate() {
+            return this.date;
+        }
+
+        public GetStorageSuggestionSummaryResponseBodyData setStorageCostInfoList(java.util.List<GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList> storageCostInfoList) {
+            this.storageCostInfoList = storageCostInfoList;
+            return this;
+        }
+        public java.util.List<GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList> getStorageCostInfoList() {
+            return this.storageCostInfoList;
+        }
+
+    }
+
+}

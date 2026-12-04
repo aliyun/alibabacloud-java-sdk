@@ -327,6 +327,24 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String turnId;
 
         /**
+         * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</p>
+         */
+        @NameInMap("workflowDraft")
+        public java.util.Map<String, ?> workflowDraft;
+
+        /**
+         * <p>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</p>
+         */
+        @NameInMap("workflowExecution")
+        public java.util.Map<String, ?> workflowExecution;
+
+        /**
          * <p>The ID of the Solutions workflow associated with the command.</p>
          * 
          * <strong>example:</strong>
@@ -386,6 +404,22 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         }
         public String getTurnId() {
             return this.turnId;
+        }
+
+        public GetConversationMessagesResponseBodyDataMessagesCommandSelection setWorkflowDraft(java.util.Map<String, ?> workflowDraft) {
+            this.workflowDraft = workflowDraft;
+            return this;
+        }
+        public java.util.Map<String, ?> getWorkflowDraft() {
+            return this.workflowDraft;
+        }
+
+        public GetConversationMessagesResponseBodyDataMessagesCommandSelection setWorkflowExecution(java.util.Map<String, ?> workflowExecution) {
+            this.workflowExecution = workflowExecution;
+            return this;
+        }
+        public java.util.Map<String, ?> getWorkflowExecution() {
+            return this.workflowExecution;
         }
 
         public GetConversationMessagesResponseBodyDataMessagesCommandSelection setWorkflowId(String workflowId) {
@@ -500,6 +534,24 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         @NameInMap("turnId")
         public String turnId;
 
+        /**
+         * <p>The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</p>
+         */
+        @NameInMap("workflowResult")
+        public java.util.Map<String, ?> workflowResult;
+
+        /**
+         * <p>The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("workflowResultVersion")
+        public Integer workflowResultVersion;
+
         public static GetConversationMessagesResponseBodyDataMessages build(java.util.Map<String, ?> map) throws Exception {
             GetConversationMessagesResponseBodyDataMessages self = new GetConversationMessagesResponseBodyDataMessages();
             return TeaModel.build(map, self);
@@ -591,6 +643,22 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         }
         public String getTurnId() {
             return this.turnId;
+        }
+
+        public GetConversationMessagesResponseBodyDataMessages setWorkflowResult(java.util.Map<String, ?> workflowResult) {
+            this.workflowResult = workflowResult;
+            return this;
+        }
+        public java.util.Map<String, ?> getWorkflowResult() {
+            return this.workflowResult;
+        }
+
+        public GetConversationMessagesResponseBodyDataMessages setWorkflowResultVersion(Integer workflowResultVersion) {
+            this.workflowResultVersion = workflowResultVersion;
+            return this;
+        }
+        public Integer getWorkflowResultVersion() {
+            return this.workflowResultVersion;
         }
 
     }

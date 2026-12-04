@@ -119,6 +119,15 @@ public class ChatSseRequest extends TeaModel {
     @NameInMap("source")
     public String source;
 
+    /**
+     * <p>The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;action&quot;:&quot;sample&quot;,&quot;confirmation&quot;:{&quot;id&quot;:&quot;550e8400-e29b-41d4-a716-446655440000&quot;,&quot;planVersion&quot;:&quot;<saved plan version>&quot;}}</p>
+     */
+    @NameInMap("workflowRequest")
+    public String workflowRequest;
+
     public static ChatSseRequest build(java.util.Map<String, ?> map) throws Exception {
         ChatSseRequest self = new ChatSseRequest();
         return TeaModel.build(map, self);
@@ -226,6 +235,14 @@ public class ChatSseRequest extends TeaModel {
     }
     public String getSource() {
         return this.source;
+    }
+
+    public ChatSseRequest setWorkflowRequest(String workflowRequest) {
+        this.workflowRequest = workflowRequest;
+        return this;
+    }
+    public String getWorkflowRequest() {
+        return this.workflowRequest;
     }
 
 }

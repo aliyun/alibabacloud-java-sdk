@@ -50,6 +50,7 @@ public class UpdateMmsTablesRequest extends TeaModel {
      * <p>Deprecated</p>
      */
     @NameInMap("tables")
+    @Deprecated
     public java.util.List<Long> tables;
 
     public static UpdateMmsTablesRequest build(java.util.Map<String, ?> map) throws Exception {
@@ -97,6 +98,7 @@ public class UpdateMmsTablesRequest extends TeaModel {
         return this.tableNames;
     }
 
+    @Deprecated
     public UpdateMmsTablesRequest setTables(java.util.List<Long> tables) {
         this.tables = tables;
         return this;
