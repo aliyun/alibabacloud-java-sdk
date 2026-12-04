@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ConfigSetDetailRequest extends TeaModel {
     /**
-     * <p>The configuration set ID. This parameter is required.</p>
+     * <p>The ID of the configuration set. This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
      */
     @NameInMap("Id")
     public String id;

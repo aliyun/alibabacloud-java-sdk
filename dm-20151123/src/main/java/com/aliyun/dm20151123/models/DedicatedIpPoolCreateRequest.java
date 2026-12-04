@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpPoolCreateRequest extends TeaModel {
     /**
-     * <p>The IDs of the purchased IP instances. Separate multiple IDs with commas (,). You can obtain the instance IDs from the response of the DedicatedIpNonePoolList operation.</p>
+     * <p>Instance IDs of the purchased IP instances. Separate multiple IDs with commas (,). You can obtain instance IDs from the response of the DedicatedIpNonePoolList operation.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx,xxx</p>
+     * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
      */
     @NameInMap("BuyResourceIds")
     public String buyResourceIds;
 
     /**
-     * <p>The name of the IP pool. The name must be 1 to 50 characters in length. It can contain letters, digits, underscores (_), and hyphens (-). The name cannot be changed after the IP pool is created.</p>
+     * <p>The name of the IP address pool. The name must be 1 to 50 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name cannot be modified after the IP address pool is created.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demo-ip-pool</p>
      */
     @NameInMap("Name")
     public String name;

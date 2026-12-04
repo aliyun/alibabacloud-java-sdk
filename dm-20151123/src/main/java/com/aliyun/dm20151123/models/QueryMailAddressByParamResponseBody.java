@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryMailAddressByParamResponseBody extends TeaModel {
     /**
-     * <p>The current page number.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

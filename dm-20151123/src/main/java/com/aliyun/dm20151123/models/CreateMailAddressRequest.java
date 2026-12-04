@@ -9,15 +9,18 @@ public class CreateMailAddressRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Account+@+domain</p>
+     * <p>account@domain</p>
      */
     @NameInMap("AccountName")
     public String accountName;
 
     /**
      * <p>The type of the address to create. Valid values:
-     * EXTERNAL: The domain name of the address to create has not been created in this system.
-     * INTERNAL: The domain name of the address to create has already been created in this system.</p>
+     * EXTERNAL: The domain name to which the address belongs is not created in the system.
+     * INTERNAL: The domain name to which the address belongs is already created in the system.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EXTERNAL</p>
      */
     @NameInMap("AddressType")
     public String addressType;
@@ -26,7 +29,7 @@ public class CreateMailAddressRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The reply-to address.</p>
+     * <p>The reply address.</p>
      * 
      * <strong>example:</strong>
      * <p>test1***@example.net</p>
@@ -41,11 +44,11 @@ public class CreateMailAddressRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The type of email. Valid values:</p>
+     * <p>The sending type. Valid values:</p>
      * <ul>
-     * <li><p>batch: batch email</p>
+     * <li><p>batch: Batch emails.</p>
      * </li>
-     * <li><p>trigger: triggered email</p>
+     * <li><p>trigger: Triggered emails.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

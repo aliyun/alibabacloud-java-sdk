@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ConfigSetDeleteResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>01A012AB-BDE6-57FD-AE7D-74E8599D0DB0</p>
      */
     @NameInMap("RequestId")
     public String requestId;

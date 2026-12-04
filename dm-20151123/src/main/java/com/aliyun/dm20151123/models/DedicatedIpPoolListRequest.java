@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpPoolListRequest extends TeaModel {
     /**
-     * <p>Specifies whether to return all entries.</p>
+     * <p>Specifies whether to query all data.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,16 +14,16 @@ public class DedicatedIpPoolListRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The keyword to search for IP pools by name.</p>
+     * <p>The keyword used to search by name.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demo</p>
      */
     @NameInMap("Keyword")
     public String keyword;
 
     /**
-     * <p>The page number to return, starting from 1.</p>
+     * <p>The page number, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,6 +41,8 @@ public class DedicatedIpPoolListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the IP pool.</p>
+     * 
      * <strong>example:</strong>
      * <p>44fb3ec8-1f87-42e4-866d-e23dad9e7c9a</p>
      */

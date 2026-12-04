@@ -41,7 +41,7 @@ public class ListValidateFileResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -127,7 +127,7 @@ public class ListValidateFileResponseBody extends TeaModel {
 
     public static class ListValidateFileResponseBodyFiles extends TeaModel {
         /**
-         * <p>The number of addresses with the validation result \&quot;CatchAll\&quot;.</p>
+         * <p>The number of addresses with the validation result &quot;CatchAll&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -145,7 +145,7 @@ public class ListValidateFileResponseBody extends TeaModel {
         public String completeTime;
 
         /**
-         * <p>The number of addresses with the validation result \&quot;DoNotMail\&quot;.</p>
+         * <p>The number of addresses with the validation result &quot;DoNotMail&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -157,7 +157,7 @@ public class ListValidateFileResponseBody extends TeaModel {
          * <p>The file ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>29c8d740-6a15-4e93-b057-f1025a7c9d36</p>
          */
         @NameInMap("FileId")
         public String fileId;
@@ -172,7 +172,7 @@ public class ListValidateFileResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The number of addresses with the validation result \&quot;Invalid\&quot;.</p>
+         * <p>The number of addresses with the validation result &quot;Invalid&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -226,7 +226,7 @@ public class ListValidateFileResponseBody extends TeaModel {
         public String totalNum;
 
         /**
-         * <p>The number of addresses with the validation result \&quot;Unknown\&quot;.</p>
+         * <p>The number of addresses with the validation result &quot;Unknown&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -244,7 +244,7 @@ public class ListValidateFileResponseBody extends TeaModel {
         public String uploadTime;
 
         /**
-         * <p>The number of addresses with the validation result \&quot;Valid\&quot;.</p>
+         * <p>The number of addresses with the validation result &quot;Valid&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

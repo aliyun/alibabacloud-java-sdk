@@ -8,13 +8,13 @@ public class ConfigSetRelationFromAddressResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>136A0B50-E202-5C4F-8761-5E174C98F3B9</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>The result of the operation.</p>
+     * <p>The operation result.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

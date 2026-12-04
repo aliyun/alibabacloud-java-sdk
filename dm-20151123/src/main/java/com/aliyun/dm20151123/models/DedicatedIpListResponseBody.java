@@ -14,7 +14,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Indicates whether another page of results is available.</p>
+     * <p>Indicates whether more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,13 +23,13 @@ public class DedicatedIpListResponseBody extends TeaModel {
     public Boolean hasMore;
 
     /**
-     * <p>The list of IPs.</p>
+     * <p>The list of IP addresses.</p>
      */
     @NameInMap("Ips")
     public java.util.List<DedicatedIpListResponseBodyIps> ips;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,13 +41,13 @@ public class DedicatedIpListResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>3F6950C8-BF20-5E72-9D01-3DF908520C01</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>The total number of purchased IPs.</p>
+     * <p>The total number of purchased IP addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -119,7 +119,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         public Boolean autoRenewal;
 
         /**
-         * <p>Indicates whether an email has been sent.</p>
+         * <p>Indicates whether emails have been sent.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -128,7 +128,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         public Boolean hasSendMail;
 
         /**
-         * <p>The last time the warm-up status changed.</p>
+         * <p>The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-07T07:23:49.329Z</p>
@@ -169,7 +169,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
 
     public static class DedicatedIpListResponseBodyIps extends TeaModel {
         /**
-         * <p>The expiration time.</p>
+         * <p>The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-12T09:19:20Z</p>
@@ -178,49 +178,49 @@ public class DedicatedIpListResponseBody extends TeaModel {
         public String expiredTime;
 
         /**
-         * <p>The ID of the IP address, which is the same as the ID of the purchased instance.</p>
+         * <p>The IP address ID, which is the same as the purchased instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
          */
         @NameInMap("Id")
         public String id;
 
         /**
-         * <p>The ID of the purchased instance.</p>
+         * <p>The purchased instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
          */
         @NameInMap("InstanceId")
         public String instanceId;
 
         /**
-         * <p>The IP address.</p>
+         * <p>IP</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>121.77.140.211</p>
          */
         @NameInMap("Ip")
         public String ip;
 
         /**
-         * <p>Extended properties.</p>
+         * <p>The extended information.</p>
          */
         @NameInMap("IpExt")
         public DedicatedIpListResponseBodyIpsIpExt ipExt;
 
         /**
-         * <p>The name of the IP pool to which the IP belongs.</p>
+         * <p>The name of the IP pool to which the IP address belongs.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-ip-pool</p>
          */
         @NameInMap("IpPoolName")
         public String ipPoolName;
 
         /**
-         * <p>The time when the IP was purchased.</p>
+         * <p>The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-12T09:19:20Z</p>
@@ -229,7 +229,7 @@ public class DedicatedIpListResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The status of the IP.</p>
+         * <p>The status of the IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>sold</p>
@@ -256,24 +256,16 @@ public class DedicatedIpListResponseBody extends TeaModel {
         public String warmupType;
 
         /**
-         * <p>The ID of the zone where the IP address is located.</p>
+         * <p>The zone ID of the IP address.</p>
          * <ul>
-         * <li><p>ap-southeast-1a</p>
-         * </li>
-         * <li><p>ap-southeast-1b</p>
-         * </li>
-         * <li><p>cn-hangzhou-k</p>
-         * </li>
-         * <li><p>cn-shanghai-l</p>
-         * </li>
-         * <li><p>eu-central-1a</p>
-         * </li>
-         * <li><p>eu-central-1b</p>
-         * </li>
-         * <li><p>us-east-1a</p>
-         * </li>
-         * <li><p>us-east-1b</p>
-         * </li>
+         * <li>ap-southeast-1a</li>
+         * <li>ap-southeast-1b</li>
+         * <li>cn-hangzhou-k</li>
+         * <li>cn-shanghai-l</li>
+         * <li>eu-central-1a</li>
+         * <li>eu-central-1b</li>
+         * <li>us-east-1a</li>
+         * <li>us-east-1b</li>
          * </ul>
          * 
          * <strong>example:</strong>

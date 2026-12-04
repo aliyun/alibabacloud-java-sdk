@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTemplateByParamRequest extends TeaModel {
     /**
-     * <p>Deprecated. Retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained only for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>
@@ -14,7 +14,7 @@ public class QueryTemplateByParamRequest extends TeaModel {
     public Integer fromType;
 
     /**
-     * <p>The keyword of the template name. By default, a paging query is performed on all templates.</p>
+     * <p>Specifies the keyword for the template name. By default, a paging query is performed for all templates.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -50,7 +50,7 @@ public class QueryTemplateByParamRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Deprecated. Retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained only for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>

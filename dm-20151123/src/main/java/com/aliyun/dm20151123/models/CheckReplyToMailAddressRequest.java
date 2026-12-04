@@ -5,17 +5,21 @@ import com.aliyun.tea.*;
 
 public class CheckReplyToMailAddressRequest extends TeaModel {
     /**
-     * <p>Language.</p>
-     * <p>en is English, and any other value or an empty value defaults to Chinese.</p>
+     * <p>The language.</p>
+     * <p>Valid values:</p>
+     * <ul>
+     * <li>en: English.</li>
+     * <li>Empty or other values: Chinese.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>en</p>
      */
     @NameInMap("Lang")
     public String lang;
 
     /**
-     * <p>Sender Address ID</p>
+     * <p>The ID of the sender address.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +32,8 @@ public class CheckReplyToMailAddressRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Region</p>
+     * <p>The region ID.</p>
+     * <p>For more information about other regions, see <a href="https://help.aliyun.com/document_detail/2862356.html">service registration endpoints</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

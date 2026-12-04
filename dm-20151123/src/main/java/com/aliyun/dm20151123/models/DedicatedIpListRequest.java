@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpListRequest extends TeaModel {
     /**
-     * <p>The search keyword for IP addresses.</p>
+     * <p>The keyword used to search for IP addresses.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>192.0.2</p>
      */
     @NameInMap("Keyword")
     public String keyword;
 
     /**
-     * <p>The page index, starting from 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DedicatedIpListRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

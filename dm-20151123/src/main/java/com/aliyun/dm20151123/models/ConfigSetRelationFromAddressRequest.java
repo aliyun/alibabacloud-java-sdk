@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ConfigSetRelationFromAddressRequest extends TeaModel {
     /**
-     * <p>The sender address. This parameter is required.</p>
+     * <p>The sender address. Required.</p>
      * 
      * <strong>example:</strong>
-     * <p><a href="mailto:xxx@xxx.com">xxx@xxx.com</a></p>
+     * <p><a href="mailto:test@example.com">test@example.com</a></p>
      */
     @NameInMap("FromAddress")
     public String fromAddress;
 
     /**
-     * <p>The ID of the configuration set. This parameter is required.</p>
+     * <p>The ID of the sender configuration. Required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
      */
     @NameInMap("Id")
     public String id;

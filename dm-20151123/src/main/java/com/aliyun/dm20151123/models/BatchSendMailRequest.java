@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchSendMailRequest extends TeaModel {
     /**
-     * <p>The sender address configured in the management console.</p>
+     * <p>The sender address configured in the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,8 +17,8 @@ public class BatchSendMailRequest extends TeaModel {
     /**
      * <p>Valid values:</p>
      * <ul>
-     * <li>0: random account</li>
-     * <li>1: sender address.</li>
+     * <li>0: Random account.</li>
+     * <li>1: Sender address.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -29,10 +29,10 @@ public class BatchSendMailRequest extends TeaModel {
     public Integer addressType;
 
     /**
-     * <p>Valid values:</p>
+     * <p>Specifies whether to enable data tracking. Valid values:</p>
      * <ul>
-     * <li>1: Enables data tracking.</li>
-     * <li>0 (default): Disables data tracking.</li>
+     * <li>1: Enabled.</li>
+     * <li>0: Disabled. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,23 +42,25 @@ public class BatchSendMailRequest extends TeaModel {
     public String clickTrace;
 
     /**
-     * <p>Specifies whether to enable domain-level authentication.</p>
-     * <p>Valid values:</p>
+     * <p>Specifies whether to enable domain-level authentication. Valid values:</p>
      * <ul>
-     * <li>true</li>
-     * <li>false</li>
+     * <li><p>true: Enables domain-level authentication.</p>
+     * </li>
+     * <li><p>false: Disables domain-level authentication.</p>
+     * </li>
      * </ul>
-     * <p>Use this parameter only for domain-level authentication. Ignore it for sender address-level authentication.</p>
+     * <p>This parameter is used only for domain-level authentication. Ignore this parameter for sender address-level authentication.</p>
      * <ol>
-     * <li><p>Create the address <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> in the console. Keep the prefix before @ unchanged and replace the suffix with your own domain name.</p>
+     * <li><p>Create the address <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> in the console. Keep the prefix before @ fixed and use your own domain name as the suffix.</p>
      * </li>
      * <li></li>
      * </ol>
      * <p><strong>API scenario</strong></p>
-     * <p>Set AccountName to the domain name. The recipient sees <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> as the sender.</p>
+     * <p>If AccountName is set to the domain name, the recipient sees <a href="mailto:domain-auth-created-by-system@example.com">domain-auth-created-by-system@example.com</a> as the sender.</p>
+     * <p>If AccountName is set to a custom sender address of the domain name, the recipient sees the custom sender address as the sender.</p>
      * <p><strong>SMTP scenario</strong></p>
-     * <p>a. Call the ModifyPWByDomain operation to set the domain password.</p>
-     * <p>b. Authenticate with the domain name and the configured password. Pass a custom address such as <a href="mailto:user@example.com">user@example.com</a> as the actual sender (mailfrom). The recipient sees <a href="mailto:user@example.com">user@example.com</a> as the sender.</p>
+     * <p>a. Call the ModifyPWByDomain operation to set the domain name password.</p>
+     * <p>b. Use the domain name and the set password for authentication. Pass a custom address, such as <a href="mailto:user@example.com">user@example.com</a>, as the actual sender in the mailfrom parameter. The recipient sees <a href="mailto:user@example.com">user@example.com</a> as the sender.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -68,19 +70,19 @@ public class BatchSendMailRequest extends TeaModel {
 
     /**
      * <p>The email header settings.</p>
-     * <p>Both standard and non-standard fields must comply with the syntax requirements for headers defined in the standard. A maximum of 10 headers can be passed through the headers field when sending emails via API. Headers that exceed this limit are ignored. SMTP has no such limit.</p>
+     * <p>Both standard and non-standard fields must comply with the syntax requirements for headers in the standard. For API email sending, you can pass up to 10 headers through the headers field. Headers that exceed the limit are ignored. SMTP has no limit.</p>
      * <ol>
      * <li>Standard fields</li>
      * </ol>
-     * <p>Message-ID, List-Unsubscribe, List-Unsubscribe-Post</p>
+     * <p>Message-ID, List-Unsubscribe, and List-Unsubscribe-Post.</p>
      * <p>Standard fields overwrite the original values in the email header.</p>
      * <ol start="2">
      * <li>Non-standard fields</li>
      * </ol>
      * <p>Case-insensitive.</p>
-     * <p>a. Fields prefixed with X-User- (not pushed to EventBridge or Message Service (MNS). This restriction applies only to API. SMTP allows any custom fields.)</p>
-     * <p>b. Fields prefixed with X-User-Notify- (pushed to EventBridge and Message Service (MNS). Both API and SMTP are supported.)</p>
-     * <p>When pushed to EventBridge or MNS, these fields are included under the header field.</p>
+     * <p>a. Starts with X-User-: Not pushed to EventBridge (EB) or Message Service (MNS). This is required only for the API. SMTP allows any custom prefix.</p>
+     * <p>b. Starts with X-User-Notify-: Pushed to EB and MNS. Supported by both the API and SMTP.</p>
+     * <p>When pushed to EB or MNS, the header field includes these fields.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -95,7 +97,7 @@ public class BatchSendMailRequest extends TeaModel {
     public String headers;
 
     /**
-     * <p>The ID of the dedicated IP address pool. Users who have purchased dedicated IP addresses can use this parameter to specify the outbound IP address for this email sending task.</p>
+     * <p>The ID of the independent IP address pool. Users who have purchased independent IP addresses can use this parameter to specify the outbound IP address for this email sending.</p>
      * 
      * <strong>example:</strong>
      * <p>e4xxxxxe-4xx0-4xx3-8xxa-74cxxxxx1cef</p>
@@ -107,17 +109,16 @@ public class BatchSendMailRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The recipient list. The number of recipients cannot exceed 100. Specify this parameter or ReceiversName. If both Receivers and ReceiversName are specified, ReceiversName takes precedence.</p>
-     * <p>Example: [{&quot;To&quot;:[&quot;<a href="mailto:Jackie@example.com">Jackie@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Jackie&quot;}},{&quot;To&quot;:[&quot;<a href="mailto:Tom@example.com">Tom@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Tom&quot;}}].</p>
+     * <p>The recipient list. The number of recipients cannot exceed 100. This parameter and ReceiversName are mutually exclusive. If both Receivers and ReceiversName are specified, ReceiversName takes precedence. Example: [{&quot;To&quot;:[&quot;<a href="mailto:Jackie@example.com">Jackie@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Jackie&quot;}},{&quot;To&quot;:[&quot;<a href="mailto:Tom@example.com">Tom@example.com</a>&quot;],&quot;TemplateData&quot;:{&quot;UserName&quot;:&quot;Tom&quot;}}]</p>
      */
     @NameInMap("Receivers")
     public java.util.List<BatchSendMailRequestReceivers> receivers;
 
     /**
-     * <p>The name of a pre-created recipient list that has recipients uploaded.</p>
+     * <p>The name of the pre-created recipient list to which recipients have been uploaded.</p>
      * <p>Note:</p>
      * <p>The number of recipients in the list must not exceed the remaining daily quota. Otherwise, the email sending fails.</p>
-     * <p>Do not delete the recipient list until at least 10 minutes after the task is triggered. Otherwise, the email sending may fail.</p>
+     * <p>The recipient list must not be deleted for at least 10 minutes after the task is triggered. Otherwise, the email sending may fail.</p>
      * 
      * <strong>example:</strong>
      * <p>test2</p>
@@ -138,7 +139,7 @@ public class BatchSendMailRequest extends TeaModel {
      * <p>The alias of the reply-to address.</p>
      * 
      * <strong>example:</strong>
-     * <p>小红</p>
+     * <p>Xiaohong</p>
      */
     @NameInMap("ReplyAddressAlias")
     public String replyAddressAlias;
@@ -150,7 +151,7 @@ public class BatchSendMailRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tag name of the email.</p>
+     * <p>The name of the email tag.</p>
      * 
      * <strong>example:</strong>
      * <p>test3</p>
@@ -159,13 +160,13 @@ public class BatchSendMailRequest extends TeaModel {
     public String tagName;
 
     /**
-     * <p>The custom email content. You can directly specify the content without creating a template in advance. Specify this parameter or TemplateName. If both TemplateContent and TemplateName are specified, TemplateName takes precedence.</p>
+     * <p>The custom email content. You can directly specify the content to send without creating a template in advance. This parameter and TemplateName are mutually exclusive. If both TemplateContent and TemplateName are specified, TemplateName takes precedence.</p>
      */
     @NameInMap("TemplateContent")
     public BatchSendMailRequestTemplateContent templateContent;
 
     /**
-     * <p>The name of a pre-created and approved template.</p>
+     * <p>The name of the pre-created and approved template.</p>
      * 
      * <strong>example:</strong>
      * <p>test1</p>
@@ -174,14 +175,13 @@ public class BatchSendMailRequest extends TeaModel {
     public String templateName;
 
     /**
-     * <p>The filtering level. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>.
-     * Valid values:</p>
+     * <p>The filtering level. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>. Valid values:</p>
      * <ul>
-     * <li>disabled: No filtering is applied.</li>
-     * <li>default: The default policy is used. Batch addresses are filtered at the sender address level.</li>
-     * <li>mailfrom: Filtering at the sender address level.</li>
-     * <li>mailfrom_domain: Filtering at the sender domain level.</li>
-     * <li>edm_id: Filtering at the account level.</li>
+     * <li>disabled: Does not filter.</li>
+     * <li>default: Uses the default policy. Bulk addresses are filtered at the sender address level.</li>
+     * <li>mailfrom: Filtered at the sender address level.</li>
+     * <li>mailfrom_domain: Filtered at the sender domain name level.</li>
+     * <li>edm_id: Filtered at the account level.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -191,13 +191,11 @@ public class BatchSendMailRequest extends TeaModel {
     public String unSubscribeFilterLevel;
 
     /**
-     * <p>The type of the generated unsubscribe link. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>.
-     * Valid values:</p>
+     * <p>The type of the generated unsubscribe link. For more information, see <a href="https://help.aliyun.com/document_detail/2689048.html">Unsubscribe link generation and filtering mechanism</a>. Valid values:</p>
      * <ul>
-     * <li>disabled: No unsubscribe link is generated.</li>
-     * <li>default: The default policy is used. An unsubscribe link is generated when emails are sent from a batch-type sender address to specific domains that contain keywords such as &quot;gmail&quot;, &quot;yahoo&quot;, &quot;google&quot;, &quot;aol.com&quot;, &quot;hotmail&quot;, &quot;outlook&quot;, or &quot;ymail.com&quot;.</li>
+     * <li>disabled: Does not generate an unsubscribe link.</li>
+     * <li>default: Uses the default policy. An unsubscribe link is generated when a bulk sender address sends emails to specific domain names, such as those containing the keywords &quot;gmail&quot;, &quot;yahoo&quot;, &quot;google&quot;, &quot;aol.com&quot;, &quot;hotmail&quot;, &quot;outlook&quot;, and &quot;ymail.com&quot;. The display language is automatically identified based on the recipient&quot;s browser settings.</li>
      * </ul>
-     * <p>The display language is automatically determined based on the recipient\&quot;s browser settings.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -356,13 +354,13 @@ public class BatchSendMailRequest extends TeaModel {
 
     public static class BatchSendMailRequestReceivers extends TeaModel {
         /**
-         * <p>The email template parameters. This parameter is of the JSON map type.</p>
+         * <p>The email template parameters, which are of the JSON map data type.</p>
          */
         @NameInMap("TemplateData")
         public java.util.Map<String, String> templateData;
 
         /**
-         * <p>The recipient list. This parameter is of the array type.</p>
+         * <p>The recipient list, which is an array.</p>
          */
         @NameInMap("To")
         public java.util.List<String> to;
@@ -401,12 +399,10 @@ public class BatchSendMailRequest extends TeaModel {
         public String alias;
 
         /**
-         * <p>The HTML body of the email.</p>
-         * <p>Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.</p>
-         * <p>The new SDK uses Body for parameter passing with a size limit of approximately 8 MB (Java 1.4.0 and later, Python3 1.4.0 and later, PHP 1.4.0 and later).</p>
+         * <p>The HTML body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).</p>
          * 
          * <strong>example:</strong>
-         * <h1>全场九折，仅限今日</h1>
+         * <h1>10% off storewide, today only</h1>
          */
         @NameInMap("HtmlBody")
         public String htmlBody;
@@ -415,18 +411,16 @@ public class BatchSendMailRequest extends TeaModel {
          * <p>The subject of the email.</p>
          * 
          * <strong>example:</strong>
-         * <p>黑色星期五，专属折扣来袭</p>
+         * <p>Black Friday, exclusive discounts are here</p>
          */
         @NameInMap("Subject")
         public String subject;
 
         /**
-         * <p>The plain text body of the email.</p>
-         * <p>Note: HtmlBody and TextBody are used for different types of email content. You must specify one of them.</p>
-         * <p>The new SDK uses Body for parameter passing with a size limit of approximately 8 MB (Java 1.4.0 and later, Python3 1.4.0 and later, PHP 1.4.0 and later).</p>
+         * <p>The text body of the email. Note: HtmlBody and TextBody are for different types of email content. You must specify one of them. The new SDK limits the Body parameter to approximately 8 MB (Java 1.4.0 and later, Python 3 1.4.0 and later, PHP 1.4.0 and later).</p>
          * 
          * <strong>example:</strong>
-         * <p>全场九折，仅限今日</p>
+         * <p>10% off storewide, today only</p>
          */
         @NameInMap("TextBody")
         public String textBody;

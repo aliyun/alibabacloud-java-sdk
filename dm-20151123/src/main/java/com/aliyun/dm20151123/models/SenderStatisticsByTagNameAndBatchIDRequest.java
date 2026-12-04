@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     /**
-     * <p>The sender address. If this parameter is not specified, data for all addresses is returned.</p>
+     * <p>The sender address. If you do not specify this parameter, all addresses are included.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx</p>
@@ -14,8 +14,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>For dedicated IP users, specifies a dedicated IP address to query data for.</p>
-     * <p>If this parameter is not specified, data for all dedicated IP addresses is returned.</p>
+     * <p>For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx.xxx.xxx.xxx</p>
@@ -24,8 +23,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public String dedicatedIp;
 
     /**
-     * <p>For dedicated IP users, specifies the ID of a dedicated IP pool to query data for.</p>
-     * <p>If this parameter is not specified, data for all dedicated IP pools is returned.</p>
+     * <p>For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx</p>
@@ -43,7 +41,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>The end time. The time span between the start time and end time cannot exceed 31 days. Format: yyyy-MM-dd.</p>
+     * <p>The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,15 +51,15 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>For dedicated IP users, specifies a particular ESP to query data for. Valid values:</p>
+     * <p>For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:</p>
      * <ul>
      * <li>gmail.com</li>
      * <li>yahoo.com</li>
      * <li>outlook.com</li>
      * <li>icloud.com</li>
-     * <li>others: data for ESPs other than the ones listed above.</li>
+     * <li>others: data for ESPs other than the preceding ones.</li>
      * </ul>
-     * <p>If this parameter is not specified, data for all ESPs is returned.</p>
+     * <p>If you do not specify this parameter, data for all ESPs is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>gmail.com</p>
@@ -79,7 +77,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start time. The time cannot be earlier than 90 days ago. Format: yyyy-MM-dd.</p>
+     * <p>The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -89,7 +87,7 @@ public class SenderStatisticsByTagNameAndBatchIDRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The email tag. If this parameter is not specified, data for all tags is returned.</p>
+     * <p>The email tag. If you do not specify this parameter, all tags are included.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescDomainRequest extends TeaModel {
     /**
-     * <p>The domain ID. Call <code>QueryDomainByParam</code> to obtain it.</p>
+     * <p>The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescDomainRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Specifies whether to perform real-time DNS resolution.</p>
+     * <p>Specifies whether real-time DNS resolution is required.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

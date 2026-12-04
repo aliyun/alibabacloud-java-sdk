@@ -23,7 +23,7 @@ public class CreateTagRequest extends TeaModel {
     public String tagDescription;
 
     /**
-     * <p>The tag name. The name must be 1 to 128 characters long and can contain letters, digits, and underscores (_).</p>
+     * <p>The name of the tag. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

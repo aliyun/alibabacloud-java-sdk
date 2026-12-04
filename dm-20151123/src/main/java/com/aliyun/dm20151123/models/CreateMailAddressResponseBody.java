@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMailAddressResponseBody extends TeaModel {
     /**
-     * <p>The ID of the sender address.</p>
+     * <p>The sender address ID.</p>
      * 
      * <strong>example:</strong>
      * <p>15123</p>

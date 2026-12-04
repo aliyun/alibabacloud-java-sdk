@@ -8,7 +8,7 @@ public class BatchSendMailResponseBody extends TeaModel {
      * <p>The event ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>600000353132708528</p>
      */
     @NameInMap("EnvId")
     public String envId;

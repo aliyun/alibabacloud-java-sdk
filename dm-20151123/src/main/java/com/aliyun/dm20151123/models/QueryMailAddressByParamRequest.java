@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryMailAddressByParamRequest extends TeaModel {
     /**
-     * <p>The email address. The value is 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).</p>
+     * <p>The email address. The value must be 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).</p>
      * 
      * <strong>example:</strong>
-     * <p>account+@+domain</p>
+     * <p>account@domain</p>
      */
     @NameInMap("KeyWord")
     public String keyWord;
@@ -17,7 +17,7 @@ public class QueryMailAddressByParamRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The current page number. Default value: 1.</p>
+     * <p>The page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -43,8 +43,8 @@ public class QueryMailAddressByParamRequest extends TeaModel {
     /**
      * <p>The type of the sender address. Valid values:</p>
      * <ul>
-     * <li>batch: batch email</li>
-     * <li>trigger: triggered email</li>
+     * <li>batch: bulk email.</li>
+     * <li>trigger: triggered email.</li>
      * </ul>
      * 
      * <strong>example:</strong>

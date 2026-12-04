@@ -11,10 +11,10 @@ public class ConfigSetDetailResponseBody extends TeaModel {
     public ConfigSetDetailResponseBodyDetail detail;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>2EFAAA31-5CA9-5EC6-9319-637E06782EB5</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -42,19 +42,19 @@ public class ConfigSetDetailResponseBody extends TeaModel {
 
     public static class ConfigSetDetailResponseBodyDetailIpPool extends TeaModel {
         /**
-         * <p>The associated IP pool ID.</p>
+         * <p>The ID of the associated IP pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
          */
         @NameInMap("IpPoolId")
         public String ipPoolId;
 
         /**
-         * <p>The associated IP pool name.</p>
+         * <p>The name of the associated IP pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-ip-pool</p>
          */
         @NameInMap("IpPoolName")
         public String ipPoolName;
@@ -83,12 +83,28 @@ public class ConfigSetDetailResponseBody extends TeaModel {
     }
 
     public static class ConfigSetDetailResponseBodyDetailValidationOption extends TeaModel {
+        /**
+         * <p>Specifies whether the address validation feature is enabled.</p>
+         * <ul>
+         * <li>true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.</li>
+         * <li>false: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("Enabled")
         public Boolean enabled;
 
+        /**
+         * <p>The list of primary recipient address validation statuses to block. Before sending an email, the system pre-validates the recipient address. Emails whose primary validation status matches a status in this list are rejected.</p>
+         */
         @NameInMap("ForbiddenStatusList")
         public java.util.List<String> forbiddenStatusList;
 
+        /**
+         * <p>The list of secondary recipient address validation statuses to block. This list provides more fine-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any status in either list.</p>
+         */
         @NameInMap("ForbiddenSubStatusList")
         public java.util.List<String> forbiddenSubStatusList;
 
@@ -128,16 +144,16 @@ public class ConfigSetDetailResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>This is a sample configuration set</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The configuration set ID.</p>
+         * <p>The ID of the configuration set.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
          */
         @NameInMap("Id")
         public String id;
@@ -148,18 +164,31 @@ public class ConfigSetDetailResponseBody extends TeaModel {
         @NameInMap("IpPool")
         public ConfigSetDetailResponseBodyDetailIpPool ipPool;
 
+        /**
+         * <p>Specifies whether to fall back to the public channel for sending when an issue occurs with the associated dedicated IP pool.</p>
+         * <ul>
+         * <li>true (Fallback): During each delivery, the system excludes dedicated IPs that are throttled or blacklisted by the destination mailbox provider, and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blacklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blacklisting is lifted.</li>
+         * <li>false (No fallback): The system uses only the associated dedicated IP pool for sending. If IPs in the pool are throttled or blacklisted, the system continues to use them for delivery, which may cause delivery failures or delays, but ensures that the sending IP is always your dedicated IP.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("IsPublicChannelBackoff")
         public Boolean isPublicChannelBackoff;
 
         /**
-         * <p>The configuration set name.</p>
+         * <p>The name of the configuration set.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-config</p>
          */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The address validation feature options.</p>
+         */
         @NameInMap("ValidationOption")
         public ConfigSetDetailResponseBodyDetailValidationOption validationOption;
 

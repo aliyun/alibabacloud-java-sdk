@@ -8,7 +8,7 @@ public class DedicatedIpChangeWarmupTypeResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>265120FF-FA90-51D8-9C75-9F2498941A9E</p>
      */
     @NameInMap("RequestId")
     public String requestId;

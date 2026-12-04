@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTaskByParamRequest extends TeaModel {
     /**
-     * <p>The keyword for the query. If you leave this blank, all tasks are returned.</p>
+     * <p>The keyword. Default value: all.</p>
      * 
      * <strong>example:</strong>
      * <p>mesh-notification-788717</p>
@@ -41,7 +41,7 @@ public class QueryTaskByParamRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The task status. If you leave this blank, tasks in all states are returned.</p>
+     * <p>The status. Default value: all.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

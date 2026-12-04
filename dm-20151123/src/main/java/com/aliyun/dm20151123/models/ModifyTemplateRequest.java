@@ -82,7 +82,7 @@ public class ModifyTemplateRequest extends TeaModel {
      * <p>The subject of the email template. This parameter is required only when the templatetype is email. Maximum length: 256 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>REAL\&quot;EN OPEN TONNAGE</p>
+     * <p>REAL&quot;EN OPEN TONNAGE</p>
      */
     @NameInMap("TemplateSubject")
     public String templateSubject;

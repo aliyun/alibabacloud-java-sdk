@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpNonePoolListResponseBody extends TeaModel {
     /**
-     * <p>The IP addresses that are not added to an IP pool.</p>
+     * <p>The information about the IP addresses that are not added to the IP pool.</p>
      */
     @NameInMap("Ips")
     public java.util.List<DedicatedIpNonePoolListResponseBodyIps> ips;
@@ -14,7 +14,7 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>53A4BD94-03B9-5D53-B8D7-19F200908C81</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -42,10 +42,10 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
 
     public static class DedicatedIpNonePoolListResponseBodyIps extends TeaModel {
         /**
-         * <p>The ID of the purchased instance.</p>
+         * <p>The instance ID of the purchased instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
          */
         @NameInMap("Id")
         public String id;
@@ -54,7 +54,7 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
          * <p>The IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>172.20.2.246</p>
          */
         @NameInMap("Ip")
         public String ip;
@@ -63,7 +63,7 @@ public class DedicatedIpNonePoolListResponseBody extends TeaModel {
          * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>ap-southeast-1a</p>
          */
         @NameInMap("ZoneId")
         public String zoneId;

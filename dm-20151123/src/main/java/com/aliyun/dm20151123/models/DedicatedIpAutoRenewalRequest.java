@@ -15,11 +15,11 @@ public class DedicatedIpAutoRenewalRequest extends TeaModel {
     public String autoRenewal;
 
     /**
-     * <p>The IDs of the purchased instances. Separate multiple IDs with commas.</p>
+     * <p>The purchased instance IDs. Separate multiple instance IDs with commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx,xxx</p>
+     * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
      */
     @NameInMap("BuyResourceIds")
     public String buyResourceIds;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDomainRequest extends TeaModel {
     /**
-     * <p>Domain name, length 1-50, can include numbers, uppercase letters, lowercase letters, ., and -.</p>
+     * <p>The domain name. The value must be 1 to 50 characters in length and can contain digits, uppercase letters, lowercase letters, periods (.), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,19 +24,16 @@ public class CreateDomainRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The selector field in the DKIM protocol, used to identify a specific public key. It is recommended to leave it blank, as the system will automatically generate it based on cluster information. If the user specifies it manually, for example, if the sending domain is &quot;sub.example.com&quot; and dkimSelector is set to &quot;default&quot;, then the host record will be &quot;default._domainkey.sub&quot;
-     * Constraints:</p>
+     * <p>The selector field in the DomainKeys Identified Mail (DKIM) protocol, which is used to identify a specific public key.
+     * Leave this parameter empty. The system automatically generates a value based on the cluster information.
+     * If you manually specify a value, for example, if the sending domain name is sub.example.com and the dkimSelector is set to default, the host record is default._domainkey.sub.</p>
+     * <p>Constraints:</p>
      * <ol>
-     * <li><p>The length must not exceed 60 characters.</p>
-     * </li>
-     * <li><p>It must consist of visible characters only.</p>
-     * </li>
-     * <li><p>It cannot start with a hyphen (-).</p>
-     * </li>
-     * <li><p>It cannot end with a hyphen (-).</p>
-     * </li>
-     * <li><p>It cannot contain any of the following characters: _ :;/!\*\~.@#$%^&amp;()+=[{]}|?&lt;&gt;,\&quot;&quot;</p>
-     * </li>
+     * <li>The value can be up to 60 characters in length.</li>
+     * <li>The value must consist of visible characters.</li>
+     * <li>The value cannot start with a hyphen (-).</li>
+     * <li>The value cannot end with a hyphen (-).</li>
+     * <li>The value cannot contain the following characters: _ :;/!*~.@#$%^&amp;()+=[{]}|?&lt;&gt;,&quot;&quot;\</li>
      * </ol>
      * 
      * <strong>example:</strong>

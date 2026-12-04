@@ -8,7 +8,7 @@ public class DedicatedIpAutoRenewalResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>10A1AD70-E48E-476D-98D9-39BD92193837</p>
      */
     @NameInMap("RequestId")
     public String requestId;

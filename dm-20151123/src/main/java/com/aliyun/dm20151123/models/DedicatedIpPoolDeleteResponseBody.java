@@ -8,7 +8,7 @@ public class DedicatedIpPoolDeleteResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>01A17B26-BE4F-59BA-BBDC-55ED3C2D9612</p>
      */
     @NameInMap("RequestId")
     public String requestId;

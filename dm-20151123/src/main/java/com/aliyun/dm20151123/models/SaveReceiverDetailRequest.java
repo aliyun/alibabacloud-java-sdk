@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveReceiverDetailRequest extends TeaModel {
     /**
-     * <p>The recipient\&quot;s email address and template parameters, in an array format.</p>
+     * <p>The recipient email addresses and template parameters in array format.</p>
      * 
      * <strong>example:</strong>
      * <p>[{ &quot;Email&quot;: &quot;<a href="mailto:example@alimail.com">example@alimail.com</a>&quot;,&quot;CustomData&quot;: {&quot;name&quot;:&quot;Tom&quot;,&quot;age&quot;:&quot;30&quot;}}]</p>
@@ -14,10 +14,10 @@ public class SaveReceiverDetailRequest extends TeaModel {
     public String customDetail;
 
     /**
-     * <p>The recipient details. You can upload up to 500 recipients in a single request. The value is a string in a JSON array format. Each object in the array represents a recipient. For example: \<code>[{ },{ },{ }...]\\</code>. The format for each recipient object is \<code>[{&quot;b&quot;:&quot;birthday&quot;,&quot;e&quot;:&quot;xxx\\@example.net&quot;,&quot;g&quot;:&quot;gender&quot;,&quot;m&quot;:&quot;mobile&quot;,&quot;n&quot;:&quot;nickname&quot;,&quot;u&quot;:&quot;name&quot;}]\\</code>. If you add a duplicate recipient address, the system returns \<code>&quot;ErrorCount&quot;: 1\\</code>.</p>
-     * <p>The format is \<code>[{ },{ },{ }...]\\</code>. The format of the content within each \<code>{}\\</code> is as follows:</p>
-     * <p>[{&quot;b&quot;:&quot;birthday&quot;,&quot;e&quot;:&quot;xxx\@example.net&quot;,&quot;g&quot;:&quot;gender&quot;,&quot;m&quot;:&quot;mobile&quot;,&quot;n&quot;:&quot;nickname&quot;,&quot;u&quot;:&quot;name&quot;}]. Pass the value as a string, not a list.</p>
-     * <p>Inserting a duplicate recipient address returns &quot;ErrorCount&quot;: 1.</p>
+     * <p>The content. You can upload multiple recipients at a time. A maximum of 500 records can be uploaded each time. Each record is enclosed in braces {} and separated by commas. Example:</p>
+     * <p>[{ },{ },{ }...]. The format of the content in the braces is as follows:</p>
+     * <p>[{&quot;b&quot;:&quot;birthday&quot;,&quot;e&quot;:&quot;<a href="mailto:xxx@example.net">xxx@example.net</a>&quot;,&quot;g&quot;:&quot;gender&quot;,&quot;m&quot;:&quot;mobile&quot;,&quot;n&quot;:&quot;nickname&quot;,&quot;u&quot;:&quot;name&quot;}]. Pass the value as a string, not a list.</p>
+     * <p>If a duplicate recipient address is inserted, &quot;ErrorCount&quot;: 1 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;b&quot;:&quot;birthday&quot;,&quot;e&quot;:&quot;<a href="mailto:xxx@alibaba-inc.com">xxx@alibaba-inc.com</a>&quot;,&quot;g&quot;:&quot;gender&quot;,&quot;m&quot;:&quot;mobile&quot;,&quot;n&quot;:&quot;nickname&quot;,&quot;u&quot;:&quot;name&quot;}]</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpPoolDeleteRequest extends TeaModel {
     /**
-     * <p>The IP pool ID.</p>
+     * <p>The ID of the IP pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
      */
     @NameInMap("Id")
     public String id;

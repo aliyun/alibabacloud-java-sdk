@@ -14,16 +14,16 @@ public class ConfigSetListRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The keyword for searching by name.</p>
+     * <p>The keyword used to search by name.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demo</p>
      */
     @NameInMap("Keyword")
     public String keyword;
 
     /**
-     * <p>The page number, starting from 1. Required.</p>
+     * <p>The page number. Pages start from 1. Required.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

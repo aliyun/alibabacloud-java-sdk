@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ValidateEmailResponseBody extends TeaModel {
     /**
-     * <p>The domain part of the email address parsed from syntax validation (converted to lowercase).</p>
+     * <p>The domain part of the email address parsed through syntax validation. The value is converted to lowercase.</p>
      * 
      * <strong>example:</strong>
      * <p>yyy.com</p>
@@ -14,7 +14,7 @@ public class ValidateEmailResponseBody extends TeaModel {
     public String domainPart;
 
     /**
-     * <p>Indicates whether the address is a free mailbox.</p>
+     * <p>Indicates whether the address is a free email address.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class ValidateEmailResponseBody extends TeaModel {
     public Boolean isFreeMail;
 
     /**
-     * <p>The local part of the email address parsed from syntax validation (converted to lowercase with the plus-sign portion removed).</p>
+     * <p>The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx</p>
@@ -32,7 +32,7 @@ public class ValidateEmailResponseBody extends TeaModel {
     public String localPart;
 
     /**
-     * <p>The email provider classification of the address.</p>
+     * <p>The email provider category of the address.</p>
      * 
      * <strong>example:</strong>
      * <p>Gmail</p>
@@ -50,7 +50,7 @@ public class ValidateEmailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The email address status obtained from validation.</p>
+     * <p>The status of the validated email address.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ValidateEmailResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The email address sub-status obtained from validation, which provides a detailed description of the status.</p>
+     * <p>The substatus of the validated email address, which provides a detailed description of the status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

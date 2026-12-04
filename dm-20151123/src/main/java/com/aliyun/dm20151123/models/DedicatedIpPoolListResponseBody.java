@@ -14,7 +14,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
     public String currentPage;
 
     /**
-     * <p>Indicates whether more results are available.</p>
+     * <p>Indicates whether more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,13 +23,13 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
     public Boolean hasMore;
 
     /**
-     * <p>A list of IP pools.</p>
+     * <p>The list of IP pools.</p>
      */
     @NameInMap("IpPools")
     public java.util.List<DedicatedIpPoolListResponseBodyIpPools> ipPools;
 
     /**
-     * <p>The number of entries on the current page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -38,16 +38,16 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>01A0AD1B-88B4-5A4F-88CE-110A1220F303</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of entries that match the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -110,10 +110,10 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
 
     public static class DedicatedIpPoolListResponseBodyIpPoolsIps extends TeaModel {
         /**
-         * <p>The ID of the IP address instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>dmipsg15cdc5517xxxxxx696b25f47xxx8627f</p>
          */
         @NameInMap("Id")
         public String id;
@@ -122,16 +122,16 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
          * <p>The IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>172.20.2.246</p>
          */
         @NameInMap("Ip")
         public String ip;
 
         /**
-         * <p>The ID of the Availability Zone.</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>us-east-1b</p>
          */
         @NameInMap("ZoneId")
         public String zoneId;
@@ -169,7 +169,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
 
     public static class DedicatedIpPoolListResponseBodyIpPools extends TeaModel {
         /**
-         * <p>The time when the IP pool was created.</p>
+         * <p>The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-23T07:41:43Z</p>
@@ -181,13 +181,13 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
          * <p>The ID of the IP pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
          */
         @NameInMap("Id")
         public String id;
 
         /**
-         * <p>The number of source IP addresses in the IP pool.</p>
+         * <p>The number of source IP addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -196,7 +196,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
         public Integer ipCount;
 
         /**
-         * <p>A list of IP addresses.</p>
+         * <p>The list of IP addresses.</p>
          */
         @NameInMap("Ips")
         public java.util.List<DedicatedIpPoolListResponseBodyIpPoolsIps> ips;
@@ -205,7 +205,7 @@ public class DedicatedIpPoolListResponseBody extends TeaModel {
          * <p>The name of the IP pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-ip-pool</p>
          */
         @NameInMap("Name")
         public String name;

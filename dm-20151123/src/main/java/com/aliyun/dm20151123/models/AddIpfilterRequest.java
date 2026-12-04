@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddIpfilterRequest extends TeaModel {
     /**
-     * <p>IP Address/IP Range/IP Segment</p>
+     * <p>The IP address, IP address range, or CIDR block.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

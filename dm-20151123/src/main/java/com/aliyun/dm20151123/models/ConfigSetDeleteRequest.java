@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ConfigSetDeleteRequest extends TeaModel {
     /**
-     * <p>The IDs of the configuration sets. Separate multiple IDs with commas. This parameter is required.</p>
+     * <p>The IDs of the configuration sets. Separate multiple IDs with commas. Required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
      */
     @NameInMap("Ids")
     public String ids;
 
     /**
-     * <p>Specifies whether to force delete the associations with sender addresses.</p>
+     * <p>Specifies whether to force delete the sender address associate.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

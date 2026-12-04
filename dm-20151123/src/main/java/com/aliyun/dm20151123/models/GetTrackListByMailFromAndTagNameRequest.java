@@ -7,7 +7,7 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     /**
      * <p>The sender address.</p>
      * <blockquote>
-     * <p>If you leave this parameter empty, data for all addresses is returned. This parameter is required if you specify TagName.</p>
+     * <p>If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,36 +17,36 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The configuration set ID.</p>
+     * <p>The ID of the configuration set.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
      */
     @NameInMap("ConfigSetId")
     public String configSetId;
 
     /**
-     * <p>The dedicated IP address. This parameter is available only for users of dedicated IPs.</p>
-     * <p>If you do not specify this parameter, data for all IPs is returned.</p>
+     * <p>The dedicated IP address. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP address.</p>
+     * <p>If you do not specify this parameter, all data is queried by default.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx.xxx.xxx.xxx</p>
+     * <p>115.124.21.89</p>
      */
     @NameInMap("DedicatedIp")
     public String dedicatedIp;
 
     /**
-     * <p>The ID of the dedicated IP pool. This parameter is available only for users of dedicated IPs.</p>
-     * <p>If you do not specify this parameter, data for all IP pools is returned.</p>
+     * <p>The ID of the dedicated IP pool. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP pool.</p>
+     * <p>If you do not specify this parameter, all data is queried by default.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
      */
     @NameInMap("DedicatedIpPoolId")
     public String dedicatedIpPoolId;
 
     /**
-     * <p>The end time. The time span between the start time and end time cannot exceed 15 days. The format is yyyy-MM-dd.</p>
+     * <p>The end time. The time span between the start time and the end time cannot exceed 15 days. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,20 +56,15 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The Email Service Provider (ESP). This parameter is available only for users of dedicated IPs. Valid values:</p>
+     * <p>The Email Service Provider (ESP). For users with dedicated IP addresses, this parameter is used to query data for a specific ESP. Valid values:</p>
      * <ul>
-     * <li><p>gmail.com</p>
-     * </li>
-     * <li><p>yahoo.com</p>
-     * </li>
-     * <li><p>outlook.com</p>
-     * </li>
-     * <li><p>icloud.com</p>
-     * </li>
-     * <li><p>others (data for ESPs other than the ones listed above)</p>
-     * </li>
+     * <li>gmail.com</li>
+     * <li>yahoo.com</li>
+     * <li>outlook.com</li>
+     * <li>icloud.com</li>
+     * <li>others: Data of ESPs other than the preceding ones.</li>
      * </ul>
-     * <p>If you do not specify this parameter, data for all ESPs is returned.</p>
+     * <p>If you do not specify this parameter, all data is queried by default.</p>
      * 
      * <strong>example:</strong>
      * <p>gmail.com</p>
@@ -78,28 +73,28 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public String esp;
 
     /**
-     * <p>The value is 0 for the first query and 1 for subsequent queries. A value of 1 indicates a paged query in chronological order. (This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong> The value is 0 for the first query and fixed to 1 for subsequent queries. A value of 1 indicates a paging query in chronological order.</p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("Offset")
     public String offset;
 
     /**
-     * <p>Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("OffsetCreateTime")
     public String offsetCreateTime;
 
     /**
-     * <p>(This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("OffsetCreateTimeDesc")
     public String offsetCreateTimeDesc;
@@ -132,7 +127,7 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start time. The time cannot be earlier than 30 days ago. The format is yyyy-MM-dd.</p>
+     * <p>The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -142,7 +137,7 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The email tag. If you leave this parameter empty, data for all tags is returned.</p>
+     * <p>The email tag. If you do not specify this parameter, all tags are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Subscription</p>
@@ -151,10 +146,10 @@ public class GetTrackListByMailFromAndTagNameRequest extends TeaModel {
     public String tagName;
 
     /**
-     * <p>(This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("Total")
     public String total;

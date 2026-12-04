@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ConfigSetCreateResponseBody extends TeaModel {
     /**
-     * <p>The configuration set ID.</p>
+     * <p>The ID of the configuration set.</p>
      * 
      * <strong>example:</strong>
-     * <p>XXX</p>
+     * <p>a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba</p>
      */
     @NameInMap("Id")
     public String id;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>XXX</p>
+     * <p>019F5E66-965D-5803-A16D-286C254A4B6E</p>
      */
     @NameInMap("RequestId")
     public String requestId;

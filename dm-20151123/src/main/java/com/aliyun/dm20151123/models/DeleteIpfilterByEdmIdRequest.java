@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class DeleteIpfilterByEdmIdRequest extends TeaModel {
     /**
-     * <p>Deprecated, kept for historical compatibility.</p>
+     * <p><strong>[Deprecated]</strong> Retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
-     * <p>Deprecated. Kept for backward compatibility.</p>
+     * <p>0</p>
      */
     @NameInMap("FromType")
     public Integer fromType;
 
     /**
-     * <p>Record ID</p>
+     * <p>The record ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10120</p>

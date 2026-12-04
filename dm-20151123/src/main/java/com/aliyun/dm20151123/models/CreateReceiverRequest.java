@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateReceiverRequest extends TeaModel {
     /**
-     * <p>List description.</p>
+     * <p>The description of the list.</p>
      * 
      * <strong>example:</strong>
      * <p>Description</p>
@@ -17,7 +17,7 @@ public class CreateReceiverRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>List alias, an email address less than 30 characters long.</p>
+     * <p>The alias of the list. The alias must be an email address less than 30 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class CreateReceiverRequest extends TeaModel {
     public String receiversAlias;
 
     /**
-     * <p>List name, must be unique, with a length of 1-30 characters.</p>
+     * <p>The name of the list. The name must be unique and 1 to 30 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

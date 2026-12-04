@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateTemplateRequest extends TeaModel {
     /**
-     * <p>Deprecated. This parameter is retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
-     * <p>Abandoned, historical reasons for compatibility</p>
+     * <p>1</p>
      */
     @NameInMap("FromType")
     public Integer fromType;
@@ -17,7 +17,7 @@ public class CreateTemplateRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Deprecated. This parameter is retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>
@@ -32,7 +32,7 @@ public class CreateTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Deprecated. This parameter is retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>
@@ -41,10 +41,10 @@ public class CreateTemplateRequest extends TeaModel {
     public String smsContent;
 
     /**
-     * <p>Deprecated. This parameter is retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
-     * <p>Abandoned, historical reasons for compatibility</p>
+     * <p>0</p>
      */
     @NameInMap("SmsType")
     public Integer smsType;
@@ -60,7 +60,7 @@ public class CreateTemplateRequest extends TeaModel {
     public String templateName;
 
     /**
-     * <p>The sender name.</p>
+     * <p>The sender nickname.</p>
      * 
      * <strong>example:</strong>
      * <p>Tom</p>
@@ -78,7 +78,7 @@ public class CreateTemplateRequest extends TeaModel {
     public String templateSubject;
 
     /**
-     * <p>The email HTML body.</p>
+     * <p>The email body.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -87,7 +87,7 @@ public class CreateTemplateRequest extends TeaModel {
     public String templateText;
 
     /**
-     * <p>The template type.</p>
+     * <p>The templatetype.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

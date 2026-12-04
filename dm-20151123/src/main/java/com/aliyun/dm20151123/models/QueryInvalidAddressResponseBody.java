@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryInvalidAddressResponseBody extends TeaModel {
     /**
-     * <p>Next request starting position.</p>
+     * <p>The starting position for the next request.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,7 +14,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
     public String nextStart;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>95A7D497-F8DD-4834-B81E-C1783236E55F</p>
@@ -23,7 +23,7 @@ public class QueryInvalidAddressResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Total count.</p>
+     * <p>The total number of records.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

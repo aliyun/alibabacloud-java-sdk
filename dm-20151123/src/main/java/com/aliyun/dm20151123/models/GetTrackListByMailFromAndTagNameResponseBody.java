@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class GetTrackListByMailFromAndTagNameResponseBody extends TeaModel {
     /**
-     * <p>Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong> Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.</p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("OffsetCreateTime")
     public String offsetCreateTime;
 
     /**
-     * <p>(This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>(This field is deprecated.)</p>
+     * <p><strong>[Deprecated]</strong></p>
      */
     @NameInMap("OffsetCreateTimeDesc")
     public String offsetCreateTimeDesc;
@@ -50,7 +50,7 @@ public class GetTrackListByMailFromAndTagNameResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>(This field is deprecated)</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>4</p>

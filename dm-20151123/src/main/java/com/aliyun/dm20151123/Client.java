@@ -14,13 +14,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Dm";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("ap-southeast-1", "dm.ap-southeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-2", "dm.ap-southeast-2.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "dm.aliyuncs.com"),
-            new TeaPair("us-east-1", "dm.us-east-1.aliyuncs.com"),
-            new TeaPair("eu-central-1", "dm.eu-central-1.aliyuncs.com")
+            new TeaPair("cn-hangzhou", "dm.aliyuncs.com")
         );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dm", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -140,7 +139,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add IP Protection Information</p>
+     * <p>Adds an IP address whitelist.</p>
      * 
      * @param request AddIpfilterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -184,7 +183,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add IP Protection Information</p>
+     * <p>Adds an IP address whitelist.</p>
      * 
      * @param request AddIpfilterRequest
      * @return AddIpfilterResponse
@@ -196,7 +195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verify Reply Address</p>
+     * <p>Verifies a reply-to address.</p>
      * 
      * @param request ApproveReplyMailAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -240,7 +239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verify Reply Address</p>
+     * <p>Verifies a reply-to address.</p>
      * 
      * @param request ApproveReplyMailAddressRequest
      * @return ApproveReplyMailAddressResponse
@@ -252,7 +251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sends emails in batches.</p>
+     * <p>Sends bulk emails.</p>
      * 
      * @param tmpReq BatchSendMailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -364,7 +363,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sends emails in batches.</p>
+     * <p>Sends bulk emails.</p>
      * 
      * @param request BatchSendMailRequest
      * @return BatchSendMailResponse
@@ -449,6 +448,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Email", request.email);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.timeout)) {
+            query.put("Timeout", request.timeout);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -480,7 +483,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check Domain Status</p>
+     * <p>Verifies a domain name.</p>
      * 
      * @param request CheckDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -524,7 +527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check Domain Status</p>
+     * <p>Verifies a domain name.</p>
      * 
      * @param request CheckDomainRequest
      * @return CheckDomainResponse
@@ -536,12 +539,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validate Reply-To Address</p>
+     * <p>Verifies a reply-to address by sending an email.</p>
+     * 
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
      * 
      * @param request CheckReplyToMailAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CheckReplyToMailAddressResponse
      */
+    @Deprecated
+    // Deprecated
     public CheckReplyToMailAddressResponse checkReplyToMailAddressWithOptions(CheckReplyToMailAddressRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -588,11 +595,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validate Reply-To Address</p>
+     * <p>Verifies a reply-to address by sending an email.</p>
+     * 
+     * @deprecated OpenAPI CheckReplyToMailAddress is deprecated
      * 
      * @param request CheckReplyToMailAddressRequest
      * @return CheckReplyToMailAddressResponse
      */
+    @Deprecated
+    // Deprecated
     public CheckReplyToMailAddressResponse checkReplyToMailAddress(CheckReplyToMailAddressRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.checkReplyToMailAddressWithOptions(request, runtime);
@@ -600,7 +611,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates a sender address from a configuration set.</p>
+     * <p>Dissociates a sender address from a configuration set.</p>
      * 
      * @param request ConfigSetCancelRelationFromAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -636,7 +647,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates a sender address from a configuration set.</p>
+     * <p>Dissociates a sender address from a configuration set.</p>
      * 
      * @param request ConfigSetCancelRelationFromAddressRequest
      * @return ConfigSetCancelRelationFromAddressResponse
@@ -648,7 +659,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a configuration set. A maximum of 100 configuration sets can be created.</p>
+     * <p>Creates a configuration set. The maximum number of configuration sets is 100.</p>
      * 
      * @param tmpReq ConfigSetCreateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -702,7 +713,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a configuration set. A maximum of 100 configuration sets can be created.</p>
+     * <p>Creates a configuration set. The maximum number of configuration sets is 100.</p>
      * 
      * @param request ConfigSetCreateRequest
      * @return ConfigSetCreateResponse
@@ -714,7 +725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes configuration sets.</p>
+     * <p>Deletes one or more configuration sets.</p>
      * 
      * @param request ConfigSetDeleteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -750,7 +761,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes configuration sets.</p>
+     * <p>Deletes one or more configuration sets.</p>
      * 
      * @param request ConfigSetDeleteRequest
      * @return ConfigSetDeleteResponse
@@ -806,7 +817,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists configuration sets.</p>
+     * <p>Lists the configuration sets.</p>
      * 
      * @param request ConfigSetListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -850,7 +861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists configuration sets.</p>
+     * <p>Lists the configuration sets.</p>
      * 
      * @param request ConfigSetListRequest
      * @return ConfigSetListResponse
@@ -980,7 +991,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Domain</p>
+     * <p>Creates a domain name.</p>
      * 
      * @param request CreateDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1028,7 +1039,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Domain</p>
+     * <p>Creates a domain name.</p>
      * 
      * @param request CreateDomainRequest
      * @return CreateDomainResponse
@@ -1108,7 +1119,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Receiver List</p>
+     * <p>Creates a recipient list.</p>
      * 
      * @param request CreateReceiverRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1160,7 +1171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Receiver List</p>
+     * <p>Creates a recipient list.</p>
      * 
      * @param request CreateReceiverRequest
      * @return CreateReceiverResponse
@@ -1232,16 +1243,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Set the <strong>templateType</strong> parameter to <code>0</code> to create a mail template.</li>
-     * <li>For a mail template, specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender name), and <code>templateText</code> (email HTML body).</li>
-     * <li>The template name (<code>templateName</code>) must be unique within an account.</li>
-     * <li>Newly created templates have a default status of <code>pending approval</code>.</li>
+     * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
+     * <li>The default status of a newly created template is Pending Review.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a new mail template in DirectMail.</p>
+     * <p>Creates a new email template in DirectMail.</p>
      * 
      * @param request CreateTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1317,16 +1328,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Set the <strong>templateType</strong> parameter to <code>0</code> to create a mail template.</li>
-     * <li>For a mail template, specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender name), and <code>templateText</code> (email HTML body).</li>
-     * <li>The template name (<code>templateName</code>) must be unique within an account.</li>
-     * <li>Newly created templates have a default status of <code>pending approval</code>.</li>
+     * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
+     * <li>The default status of a newly created template is Pending Review.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a new mail template in DirectMail.</p>
+     * <p>Creates a new email template in DirectMail.</p>
      * 
      * @param request CreateTemplateRequest
      * @return CreateTemplateResponse
@@ -1394,7 +1405,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets auto-renewal for a dedicated IP address.</p>
+     * <p>Configures auto-renewal for an IP address.</p>
      * 
      * @param request DedicatedIpAutoRenewalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1430,7 +1441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets auto-renewal for a dedicated IP address.</p>
+     * <p>Configures auto-renewal for an IP address.</p>
      * 
      * @param request DedicatedIpAutoRenewalRequest
      * @return DedicatedIpAutoRenewalResponse
@@ -1442,7 +1453,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the prefetch method for a dedicated IP address.</p>
+     * <p>Updates the warm-up method for a purchased IP address.</p>
      * 
      * @param request DedicatedIpChangeWarmupTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1478,7 +1489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the prefetch method for a dedicated IP address.</p>
+     * <p>Updates the warm-up method for a purchased IP address.</p>
      * 
      * @param request DedicatedIpChangeWarmupTypeRequest
      * @return DedicatedIpChangeWarmupTypeResponse
@@ -1490,7 +1501,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists purchased IPs.</p>
+     * <p>Lists the purchased IP addresses.</p>
      * 
      * @param request DedicatedIpListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1530,7 +1541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists purchased IPs.</p>
+     * <p>Lists the purchased IP addresses.</p>
      * 
      * @param request DedicatedIpListRequest
      * @return DedicatedIpListResponse
@@ -1542,7 +1553,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</p>
+     * <p>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return DedicatedIpNonePoolListResponse
@@ -1565,7 +1576,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.</p>
+     * <p>Lists the IP addresses that are not added to the IP pool for IP pool configuration.</p>
      * @return DedicatedIpNonePoolListResponse
      */
     public DedicatedIpNonePoolListResponse dedicatedIpNonePoolList() throws Exception {
@@ -1575,7 +1586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a dedicated IP pool.</p>
+     * <p>Creates an IP address pool.</p>
      * 
      * @param request DedicatedIpPoolCreateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1611,7 +1622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a dedicated IP pool.</p>
+     * <p>Creates an IP address pool.</p>
      * 
      * @param request DedicatedIpPoolCreateRequest
      * @return DedicatedIpPoolCreateResponse
@@ -1623,7 +1634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a dedicated IP pool.</p>
+     * <p>Deletes an IP pool.</p>
      * 
      * @param request DedicatedIpPoolDeleteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1655,7 +1666,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a dedicated IP pool.</p>
+     * <p>Deletes an IP pool.</p>
      * 
      * @param request DedicatedIpPoolDeleteRequest
      * @return DedicatedIpPoolDeleteResponse
@@ -1727,7 +1738,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an IP pool.</p>
+     * <p>Updates an IP address pool.</p>
      * 
      * @param request DedicatedIpPoolUpdateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1767,7 +1778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an IP pool.</p>
+     * <p>Updates an IP address pool.</p>
      * 
      * @param request DedicatedIpPoolUpdateRequest
      * @return DedicatedIpPoolUpdateResponse
@@ -1891,7 +1902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete IP Protection Information</p>
+     * <p>Deletes IP protection information.</p>
      * 
      * @param request DeleteIpfilterByEdmIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1939,7 +1950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete IP Protection Information</p>
+     * <p>Deletes IP protection information.</p>
      * 
      * @param request DeleteIpfilterByEdmIdRequest
      * @return DeleteIpfilterByEdmIdResponse
@@ -2239,7 +2250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the verification file after the verification process is complete.</p>
+     * <p>Deletes the check file after the check is complete.</p>
      * 
      * @param request DeleteValidateFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2271,7 +2282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the verification file after the verification process is complete.</p>
+     * <p>Deletes the check file after the check is complete.</p>
      * 
      * @param request DeleteValidateFileRequest
      * @return DeleteValidateFileResponse
@@ -2335,7 +2346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configure the domain name.</p>
+     * <p>Configures a domain name.</p>
      * 
      * @param request DescDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2383,7 +2394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configure the domain name.</p>
+     * <p>Configures a domain name.</p>
      * 
      * @param request DescDomainRequest
      * @return DescDomainResponse
@@ -2783,7 +2794,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Email Tracking retrieves data on sent emails.</p>
+     * <p>Retrieves sending data for email tracking.</p>
      * 
      * @param request GetTrackListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2883,7 +2894,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Email Tracking retrieves data on sent emails.</p>
+     * <p>Retrieves sending data for email tracking.</p>
      * 
      * @param request GetTrackListRequest
      * @return GetTrackListResponse
@@ -2895,7 +2906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves email tracking data that meets specified conditions.</p>
+     * <p>Retrieves the sending data for email tracking under specified conditions.</p>
      * 
      * @param request GetTrackListByMailFromAndTagNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2991,7 +3002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves email tracking data that meets specified conditions.</p>
+     * <p>Retrieves the sending data for email tracking under specified conditions.</p>
      * 
      * @param request GetTrackListByMailFromAndTagNameRequest
      * @return GetTrackListByMailFromAndTagNameResponse
@@ -3748,10 +3759,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</p>
+     * <p>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</p>
      * 
      * <b>summary</b> : 
-     * <p>NextStart changed to string</p>
+     * <p>Retrieves invalid address information.</p>
      * 
      * @param request QueryInvalidAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3811,10 +3822,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.</p>
+     * <p>Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.</p>
      * 
      * <b>summary</b> : 
-     * <p>NextStart changed to string</p>
+     * <p>Retrieves invalid address information.</p>
      * 
      * @param request QueryInvalidAddressRequest
      * @return QueryInvalidAddressResponse
@@ -4030,7 +4041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call QueryTagByParam to retrieve tags.</p>
+     * <p>Retrieves tags.</p>
      * 
      * @param request QueryTagByParamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4082,7 +4093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call QueryTagByParam to retrieve tags.</p>
+     * <p>Retrieves tags.</p>
      * 
      * @param request QueryTagByParamRequest
      * @return QueryTagByParamResponse
@@ -4094,7 +4105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries tasks based on specified parameters.</p>
+     * <p>Queries tasks.</p>
      * 
      * @param request QueryTaskByParamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4150,7 +4161,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries tasks based on specified parameters.</p>
+     * <p>Queries tasks.</p>
      * 
      * @param request QueryTaskByParamRequest
      * @return QueryTaskByParamResponse
@@ -4162,10 +4173,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries template list information by paging.</p>
+     * <p>Queries the template list information by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries template list information by paging.</p>
+     * <p>Queries the template list information by using paging.</p>
      * 
      * @param request QueryTemplateByParamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4225,10 +4236,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries template list information by paging.</p>
+     * <p>Queries the template list information by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries template list information by paging.</p>
+     * <p>Queries the template list information by using paging.</p>
      * 
      * @param request QueryTemplateByParamRequest
      * @return QueryTemplateByParamResponse
@@ -4240,7 +4251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes system-identified and manually added addresses from the user-level suppression list.</p>
+     * <p>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</p>
      * 
      * @param request RemoveUserSuppressionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4284,7 +4295,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes system-identified and manually added addresses from the user-level suppression list.</p>
+     * <p>Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).</p>
      * 
      * @param request RemoveUserSuppressionRequest
      * @return RemoveUserSuppressionResponse
@@ -4296,7 +4307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a single recipient.</p>
+     * <p>Creates a single recipient.</p>
      * 
      * @param request SaveReceiverDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4348,7 +4359,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a single recipient.</p>
+     * <p>Creates a single recipient.</p>
      * 
      * @param request SaveReceiverDetailRequest
      * @return SaveReceiverDetailResponse
@@ -4578,7 +4589,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -4586,7 +4597,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             sendValidateFileReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -4680,7 +4691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries sending details.</p>
+     * <p>Retrieves email sending details.</p>
      * 
      * @param request SenderStatisticsDetailByParamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4760,7 +4771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries sending details.</p>
+     * <p>Retrieves email sending details.</p>
      * 
      * @param request SenderStatisticsDetailByParamRequest
      * @return SenderStatisticsDetailByParamResponse
@@ -5041,7 +5052,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                         new TeaPair("contentType", "")
                     ));
                     ossHeader = TeaConverter.buildMap(
-                        new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                        new TeaPair("host", authResponseBody.get("Endpoint")),
                         new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                         new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                         new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -5049,7 +5060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                         new TeaPair("file", fileObj),
                         new TeaPair("success_action_status", "201")
                     );
-                    this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+                    this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
                     SingleSendMailRequest.SingleSendMailRequestAttachments tmp = singleSendMailReq.attachments.get(i0);
                     tmp.attachmentUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
                     i0 = com.aliyun.darabonbanumber.Client.ltoi(com.aliyun.darabonbanumber.Client.add(com.aliyun.darabonbanumber.Client.itol(i0), com.aliyun.darabonbanumber.Client.itol(1)));
@@ -5274,5 +5285,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ValidateEmailResponse validateEmail(ValidateEmailRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.validateEmailWithOptions(request, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

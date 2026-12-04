@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ConfigSetCancelRelationFromAddressResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>01A1570A-760E-5A3A-9F97-89C2FCFCDC10</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>The result of the request.</p>
+     * <p>The request result.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

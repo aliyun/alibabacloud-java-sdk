@@ -5,25 +5,25 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpPoolUpdateRequest extends TeaModel {
     /**
-     * <p>The IDs of the purchased IP instances. Separate multiple IDs with commas. Obtain these IDs from the response of the DedicatedIpNonePoolList operation.</p>
+     * <p>Instance IDs of the purchased IP instances. Separate multiple IDs with commas. Instance IDs are returned by the DedicatedIpNonePoolList operation.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx,xxx</p>
+     * <p>dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272</p>
      */
     @NameInMap("BuyResourceIds")
     public String buyResourceIds;
 
     /**
-     * <p>The ID of the IP pool.</p>
+     * <p>The ID of the IP address pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
      */
     @NameInMap("Id")
     public String id;
 
     /**
-     * <p>Specifies whether to change the associated IP addresses. Set this parameter to true.</p>
+     * <p>Specifies whether to update the associated IP addresses. Set the value to true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DedicatedIpPoolUpdateResponseBody extends TeaModel {
     /**
-     * <p>The ID of the IP pool.</p>
+     * <p>The ID of the IP address pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>55xxxcff-ff22-4c00-854b-8997xxxxxx3a</p>
      */
     @NameInMap("Id")
     public String id;
@@ -17,7 +17,7 @@ public class DedicatedIpPoolUpdateResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>A9724682-1A02-5B00-9644-E13F5FE95556</p>
      */
     @NameInMap("RequestId")
     public String requestId;

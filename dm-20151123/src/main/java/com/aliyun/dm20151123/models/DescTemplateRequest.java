@@ -8,7 +8,7 @@ public class DescTemplateRequest extends TeaModel {
      * <p>Deprecated. Retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
-     * <p>Abandoned, historical reasons for compatibility</p>
+     * <p>1</p>
      */
     @NameInMap("FromType")
     public Integer fromType;
