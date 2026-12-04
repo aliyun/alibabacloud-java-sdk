@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class ModifyForwardEntryRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class ModifyForwardEntryRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run without modifying the DNAT entry. The system checks the required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and sends the request. After the check succeeds, an HTTP 2xx status code is returned and the DNAT entry is modified.</li>
+     * <li><strong>true</strong>: prechecks the request without modifying the DNAT entry. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</li>
+     * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the DNAT entry is modified.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,9 +32,9 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address used to provide public network access.</p>
+     * <li><p>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address that provides public network access.</p>
      * </li>
-     * <li><p>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address accessed by external networks.</p>
+     * <li><p>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address that is accessed from external networks.</p>
      * </li>
      * </ul>
      * 
@@ -46,14 +46,14 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.</p>
+     * <li><p>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.</p>
      * <ul>
-     * <li>The port range must be within <strong>1</strong> to <strong>65535</strong>.</li>
-     * <li>To specify a port range, separate the start and end ports with a forward slash (/), such as <code>10/20</code>.</li>
-     * <li>If you modify both <strong>ExternalPort</strong> and <strong>InternalPort</strong>, and <strong>ExternalPort</strong> is set to a port range, <strong>InternalPort</strong> must also be set to a port range with the same number of ports. For example, if <strong>ExternalPort</strong> is set to <code>10/20</code>, <strong>InternalPort</strong> must be set to <code>80/90</code>.</li>
+     * <li>The port range must be from <strong>1</strong> to <strong>65535</strong>.</li>
+     * <li>To specify a port range, separate the start port and the end port with a forward slash (/). Example: <code>10/20</code>.</li>
+     * <li>If you want to modify both <strong>ExternalPort</strong> and <strong>InternalPort</strong>, and <strong>ExternalPort</strong> is a port range, <strong>InternalPort</strong> must also be a port range with the same number of ports. For example, if <strong>ExternalPort</strong> is set to <code>10/20</code>, <strong>InternalPort</strong> must be set to <code>80/90</code>.</li>
      * </ul>
      * </li>
-     * <li><p>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port accessed by external networks. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port that is accessed from external networks. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -75,7 +75,7 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <p>The new name of the DNAT entry.</p>
-     * <p>The name must be 2 to 128 characters in length and must start with a letter or Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -95,9 +95,9 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the Internet through the DNAT entry.</p>
+     * <li><p>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the public network through the DNAT entry.</p>
      * </li>
-     * <li><p>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address that needs to communicate through the DNAT rule.</p>
+     * <li><p>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address in the private network that needs to communicate through the DNAT rule.</p>
      * </li>
      * </ul>
      * 
@@ -109,9 +109,9 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
-     * <li><p>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port of the destination ECS instance to be mapped. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the destination port of the ECS instance to be mapped. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -148,7 +148,7 @@ public class ModifyForwardEntryRequest extends TeaModel {
      * <p>Specifies whether to enable port breaking. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables port breaking.</li>
-     * <li><strong>false</strong>: does not enable port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than <code>1024</code>, set <code>PortBreak</code> to <code>true</code>.</li>
+     * <li><strong>false</strong>: disables port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than <code>1024</code>, you must set PortBreak to <strong>true</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ModifyForwardEntryRequest extends TeaModel {
 
     /**
      * <p>The region ID of the NAT gateway.</p>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

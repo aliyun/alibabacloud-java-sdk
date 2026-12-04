@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class DescribeVbrHaRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The ClientToken value can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,11 +18,11 @@ public class DescribeVbrHaRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run. The system checks the required parameters, request syntax, and instance status. If the check fails, the corresponding error is returned. If the check succeeds, <code>DRYRUN.SUCCESS</code> is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run and does not start the instance. The system checks whether all required parameters are specified, the request format, and the instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, <code>DRYRUN.SUCCESS</code> is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends the request. After the request passes the check, the instance is started.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request and directly starts the instance after the check passes.</p>
      * </li>
      * </ul>
      * 
@@ -55,7 +55,7 @@ public class DescribeVbrHaRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The VBR failover group instance ID. You must specify at least one of <strong>VbrHaId</strong> and <strong>VbrId</strong>. If both are omitted, the service returns MissingParam.VbrHaIdOrVbrId (400).</p>
+     * <p>The VBR failover group instance ID. You must specify at least one of <strong>VbrHaId</strong> and <strong>VbrId</strong>. If neither is specified, the service returns MissingParam.VbrHaIdOrVbrId (400).</p>
      * 
      * <strong>example:</strong>
      * <p>vbrha-sa1sxheuxtd98****</p>
@@ -64,7 +64,7 @@ public class DescribeVbrHaRequest extends TeaModel {
     public String vbrHaId;
 
     /**
-     * <p>The VBR instance ID. You must specify at least one of <strong>VbrId</strong> and <strong>VbrHaId</strong>. If both are omitted, the service returns MissingParam.VbrHaIdOrVbrId (400).</p>
+     * <p>The VBR instance ID. You must specify at least one of <strong>VbrId</strong> and <strong>VbrHaId</strong>. If neither is specified, the service returns MissingParam.VbrHaIdOrVbrId (400).</p>
      * 
      * <strong>example:</strong>
      * <p>vbr-bp1jcg5cmxjbl9xgc****</p>

@@ -7,7 +7,7 @@ public class DescribeVpnGatewaysRequest extends TeaModel {
     /**
      * <p>The billing status of the VPN gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>Normal</strong>: Normal.</p>
+     * <li><p><strong>Normal</strong>: normal.</p>
      * </li>
      * <li><p><strong>FinancialLocked</strong>: locked due to overdue payment.</p>
      * </li>

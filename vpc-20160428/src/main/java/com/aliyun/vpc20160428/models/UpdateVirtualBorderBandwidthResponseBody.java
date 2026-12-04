@@ -15,9 +15,12 @@ public class UpdateVirtualBorderBandwidthResponseBody extends TeaModel {
 
     /**
      * <p>The HTTP status code.</p>
+     * <blockquote>
+     * <p>This field returns 0 when the call is successful. To determine whether the modification is successful, check whether Success is true and Code is &quot;200&quot;. Do not use a value of 0 for this field to determine failure.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>200</p>
+     * <p>0</p>
      */
     @NameInMap("HttpStatusCode")
     public Integer httpStatusCode;

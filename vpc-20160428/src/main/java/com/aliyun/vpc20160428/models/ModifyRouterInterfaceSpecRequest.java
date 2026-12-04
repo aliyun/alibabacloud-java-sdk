@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class ModifyRouterInterfaceSpecRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may vary for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,8 +24,8 @@ public class ModifyRouterInterfaceSpecRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region where the router interface is located.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the router interface.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> API operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,35 +51,35 @@ public class ModifyRouterInterfaceSpecRequest extends TeaModel {
     public String routerInterfaceId;
 
     /**
-     * <p>The specification of the router interface. The following specifications and their corresponding bandwidths are available:</p>
+     * <p>The specification of the router interface. Valid specifications and their corresponding bandwidth values:</p>
      * <ul>
-     * <li><p><strong>Mini.2</strong>: 2 Mbps</p>
+     * <li><p><strong>Mini.2</strong>: 2 Mbit/s</p>
      * </li>
-     * <li><p><strong>Mini.5</strong>: 5 Mbps</p>
+     * <li><p><strong>Mini.5</strong>: 5 Mbit/s</p>
      * </li>
-     * <li><p><strong>Small.1</strong>: 10 Mbps</p>
+     * <li><p><strong>Small.1</strong>: 10 Mbit/s</p>
      * </li>
-     * <li><p><strong>Small.2</strong>: 20 Mbps</p>
+     * <li><p><strong>Small.2</strong>: 20 Mbit/s</p>
      * </li>
-     * <li><p><strong>Small.5</strong>: 50 Mbps</p>
+     * <li><p><strong>Small.5</strong>: 50 Mbit/s</p>
      * </li>
-     * <li><p><strong>Middle.1</strong>: 100 Mbps</p>
+     * <li><p><strong>Middle.1</strong>: 100 Mbit/s</p>
      * </li>
-     * <li><p><strong>Middle.2</strong>: 200 Mbps</p>
+     * <li><p><strong>Middle.2</strong>: 200 Mbit/s</p>
      * </li>
-     * <li><p><strong>Middle.5</strong>: 500 Mbps</p>
+     * <li><p><strong>Middle.5</strong>: 500 Mbit/s</p>
      * </li>
-     * <li><p><strong>Large.1</strong>: 1000 Mbps</p>
+     * <li><p><strong>Large.1</strong>: 1,000 Mbit/s</p>
      * </li>
-     * <li><p><strong>Large.2</strong>: 2000 Mbps</p>
+     * <li><p><strong>Large.2</strong>: 2,000 Mbit/s</p>
      * </li>
-     * <li><p><strong>Large.5</strong>: 5000 Mbps</p>
+     * <li><p><strong>Large.5</strong>: 5,000 Mbit/s</p>
      * </li>
-     * <li><p><strong>Xlarge.1</strong>: 10000 Mbps</p>
+     * <li><p><strong>Xlarge.1</strong>: 10,000 Mbit/s</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If <strong>Role</strong> is set to <strong>AcceptingSide</strong> (accepter VPC), set <strong>Spec</strong> to <strong>Negative</strong>.</p>
+     * <p>If <strong>Role</strong> is set to <strong>AcceptingSide</strong> (acceptor), set <strong>Spec</strong> to <strong>Negative</strong>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

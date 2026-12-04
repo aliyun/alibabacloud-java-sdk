@@ -7,8 +7,8 @@ public class DescribeTagKeysForExpressConnectResponseBody extends TeaModel {
     /**
      * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-     * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>

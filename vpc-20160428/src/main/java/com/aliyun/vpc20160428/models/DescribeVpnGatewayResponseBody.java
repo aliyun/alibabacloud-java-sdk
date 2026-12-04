@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeVpnGatewayResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether automatic propagation is enabled for the VPN gateway. Valid values:</p>
+     * <p>Indicates whether the automatic route propagation feature is enabled for the VPN gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enabled.</p>
+     * <li><p><strong>true</strong>: Enabled.</p>
      * </li>
-     * <li><p><strong>false</strong>: disabled.</p>
+     * <li><p><strong>false</strong>: Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -20,11 +20,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public Boolean autoPropagate;
 
     /**
-     * <p>The payment status of the VPN gateway. Valid values:</p>
+     * <p>The billing status of the VPN gateway. Valid values:</p>
      * <ul>
      * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: locked due to overdue payment.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
      * </li>
      * </ul>
      * 
@@ -35,20 +35,20 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String businessStatus;
 
     /**
-     * <p>The billing method. Value:</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;<strong>POSTPAY</strong>: pay-as-you-go billing method.</p>
-     * <p>&lt;props=&quot;partner&quot;&gt;<strong>POSTPAY</strong>: pay-as-you-go billing method.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;<strong>Prepay</strong>: subscription.</p>
+     * <p>The billing method. Valid values:</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;<strong>POSTPAY</strong>: Pay-as-you-go.</p>
+     * <p>&lt;props=&quot;partner&quot;&gt;<strong>POSTPAY</strong>: Pay-as-you-go.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<strong>Prepay</strong>: Subscription.</p>
      * 
      * <strong>example:</strong>
-     * <p>China site example: Prepay, International site example: POSTPAY</p>
+     * <p>China site example value: Prepay, International site example value: POSTPAY</p>
      */
     @NameInMap("ChargeType")
     public String chargeType;
 
     /**
      * <p>The timestamp when the VPN gateway was created. Unit: milliseconds.</p>
-     * <p>The timestamp follows the UNIX time format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the creation time of the VPN gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>1495382400000</p>
@@ -67,7 +67,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     /**
      * <p>The second IP address assigned by the system to the VPN gateway instance for creating IPsec-VPN connections.</p>
-     * <p>This parameter is returned only for VPN gateway instances that support creating dual-tunnel IPsec-VPN connections.</p>
+     * <p>This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.</p>
      * 
      * <strong>example:</strong>
      * <p>47.91.XX.XX</p>
@@ -77,7 +77,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     /**
      * <p>The ID of the second vSwitch associated with the VPN gateway instance.</p>
-     * <p>This parameter is returned only for VPN gateway instances that support creating dual-tunnel IPsec-VPN connections.</p>
+     * <p>This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-p0w95ql6tmr2ludkt****</p>
@@ -86,11 +86,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String disasterRecoveryVSwitchId;
 
     /**
-     * <p>The enabling status of the BGP feature for the VPN gateway. Valid values:</p>
+     * <p>The BGP feature status of the VPN gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enabled.</p>
+     * <li><p><strong>true</strong>: Enabled.</p>
      * </li>
-     * <li><p><strong>false</strong>: disabled.</p>
+     * <li><p><strong>false</strong>: Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -101,8 +101,8 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public Boolean enableBgp;
 
     /**
-     * <p>The timestamp when the VPN gateway expires. Unit: milliseconds.</p>
-     * <p>The timestamp follows the UNIX time format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The expiration timestamp of the VPN gateway. Unit: milliseconds.</p>
+     * <p>The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the expiration time of the VPN gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>1544666102000</p>
@@ -114,10 +114,10 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public DescribeVpnGatewayResponseBodyEniInstanceIds eniInstanceIds;
 
     /**
-     * <p>The type of the VPN gateway. Valid values:</p>
+     * <p>The VPN gateway type. Valid values:</p>
      * <ul>
-     * <li><strong>Traditional</strong>: traditional VPN gateway that supports both IPsec and SSL features.</li>
-     * <li><strong>Enhanced.SiteToSite</strong>: enhanced site-to-cloud VPN gateway that supports only the IPsec feature.</li>
+     * <li><strong>Traditional</strong>: Traditional VPN gateway, covering both IPsec and SSL features.</li>
+     * <li><strong>Enhanced.SiteToSite</strong>: Enhanced site-to-cloud VPN, covering only IPsec features.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -128,10 +128,10 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If the VPN gateway instance supports creating single-tunnel IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.</p>
+     * <li><p>In scenarios where the VPN gateway instance supports creating single-tunnel mode IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.</p>
      * </li>
-     * <li><p>If the VPN gateway instance supports creating dual-tunnel IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.</p>
-     * <p>  If the VPN gateway instance supports creating dual-tunnel IPsec-VPN connections, the system assigns two IPsec IP addresses to the VPN gateway instance for creating dual-tunnel IPsec-VPN connections.</p>
+     * <li><p>In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.</p>
+     * <p>  In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway instance for creating dual-tunnel mode IPsec-VPN connections.</p>
      * </li>
      * </ul>
      * 
@@ -144,9 +144,9 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the IPsec-VPN feature is enabled. Valid values:</p>
      * <ul>
-     * <li><p><strong>enable</strong>: enabled.</p>
+     * <li><p><strong>enable</strong>: Enabled.</p>
      * </li>
-     * <li><p><strong>disable</strong>: disabled.</p>
+     * <li><p><strong>disable</strong>: Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -168,8 +168,8 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     /**
      * <p>The network type of the VPN gateway.</p>
      * <ul>
-     * <li><strong>public</strong>: public VPN gateway.</li>
-     * <li><strong>private</strong>: private VPN gateway.</li>
+     * <li><strong>public</strong>: Public VPN gateway.</li>
+     * <li><strong>private</strong>: Private VPN gateway.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     /**
      * <p>The ID of the resource group to which the VPN gateway belongs.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> API to query resource group information.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzs372yg****</p>
@@ -207,7 +207,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The bandwidth specification of the VPN gateway. Unit: Mbit/s.</p>
+     * <p>The bandwidth specification of the VPN gateway. Unit: Mbps.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -225,11 +225,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public Long sslMaxConnections;
 
     /**
-     * <p>The enabling status of the SSL-VPN feature. Valid values:</p>
+     * <p>The status of the SSL-VPN feature. Valid values:</p>
      * <ul>
-     * <li><p><strong>enable</strong>: enabled.</p>
+     * <li><p><strong>enable</strong>: Enabled.</p>
      * </li>
-     * <li><p><strong>disable</strong>: disabled.</p>
+     * <li><p><strong>disable</strong>: Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -241,7 +241,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     /**
      * <p>The IP address for SSL-VPN connections.</p>
-     * <p>This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.</p>
+     * <p>This parameter is returned only when SSL-VPN is enabled on a public-network VPN gateway instance that supports creating dual-tunnel mode IPsec-VPN connections.</p>
      * 
      * <strong>example:</strong>
      * <p>47.74.XX.XX</p>
@@ -252,15 +252,15 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     /**
      * <p>The status of the VPN gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>init</strong>: initializing.</p>
+     * <li><p><strong>init</strong>: Initializing.</p>
      * </li>
-     * <li><p><strong>provisioning</strong>: preparing.</p>
+     * <li><p><strong>provisioning</strong>: Preparing.</p>
      * </li>
      * <li><p><strong>active</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>updating</strong>: updating.</p>
+     * <li><p><strong>updating</strong>: Updating.</p>
      * </li>
-     * <li><p><strong>deleting</strong>: deleting.</p>
+     * <li><p><strong>deleting</strong>: Deleting.</p>
      * </li>
      * </ul>
      * 
@@ -271,33 +271,33 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The system-generated labels of the VPN gateway.</p>
+     * <p>The system-generated tags of the VPN gateway.</p>
      * <ul>
-     * <li><strong>VpnEnableBgp</strong>: indicates whether the VPN gateway supports the BGP feature.<ul>
-     * <li><strong>true</strong>: supported.</li>
-     * <li><strong>false</strong>: not supported.</li>
+     * <li><strong>VpnEnableBgp</strong>: Indicates whether the VPN gateway supports the BGP feature.<ul>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * </li>
-     * <li><strong>VisuallySsl</strong>: indicates whether the VPN gateway supports viewing connection information of SSL clients.<ul>
-     * <li><strong>true</strong>: supported.</li>
-     * <li><strong>false</strong>: not supported.</li>
+     * <li><strong>VisuallySsl</strong>: Indicates whether the VPN gateway supports viewing SSL client connection information.<ul>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * </li>
-     * <li><strong>PbrPriority</strong>: indicates whether the VPN gateway supports configuring policy priority for policy-based routing.<ul>
-     * <li><strong>true</strong>: supported.</li>
-     * <li><strong>false</strong>: not supported.</li>
+     * <li><strong>PbrPriority</strong>: Indicates whether the VPN gateway supports configuring policy priorities for policy-based routes.<ul>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * </li>
-     * <li><strong>VpnNewImage</strong>: indicates whether the VPN gateway is a new-generation VPN gateway.<ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong>: no.</li>
+     * <li><strong>VpnNewImage</strong>: Indicates whether the VPN gateway is a new-generation VPN gateway.<ul>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * </li>
-     * <li><strong>description</strong>: the description of the VPN gateway, which is used only for internal system purposes.</li>
-     * <li><strong>VpnVersion</strong>: the version number of the VPN gateway.</li>
-     * <li><strong>IDaaSNewVersion</strong>: indicates whether the VPN gateway supports attaching to an EIAM 2.0 instance.<ul>
-     * <li><strong>true</strong>: supported.</li>
-     * <li><strong>false</strong>: not supported.</li>
+     * <li><strong>description</strong>: The description of the VPN gateway, used for internal system purposes only.</li>
+     * <li><strong>VpnVersion</strong>: The version number of the VPN gateway.</li>
+     * <li><strong>IDaaSNewVersion</strong>: Indicates whether the VPN gateway supports binding to EIAM 2.0 instances.<ul>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * </li>
      * </ul>
@@ -330,7 +330,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The instance ID of the VPN gateway.</p>
+     * <p>The ID of the VPN gateway instance.</p>
      * 
      * <strong>example:</strong>
      * <p>vpn-bp1r3v1xqkl0w519g****</p>
@@ -339,13 +339,13 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
     public String vpnGatewayId;
 
     /**
-     * <p>&lt;props=&quot;intl&quot;&gt;The type of the VPN gateway. Value: <strong>Normal</strong>, which indicates a standard VPN gateway.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;The type of the VPN gateway. Value: <strong>Normal</strong>, indicating a standard type.</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <p>The type of the VPN gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>Normal</strong>: standard.</p>
+     * <li><p><strong>Normal</strong>: Standard type.</p>
      * </li>
-     * <li><p><strong>NationalStandard</strong>: Chinese SM-based.</p>
+     * <li><p><strong>NationalStandard</strong>: Chinese national cryptographic algorithm type.</p>
      * </li>
      * </ul>
      * 
@@ -613,8 +613,8 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
 
     public static class DescribeVpnGatewayResponseBodyReservationData extends TeaModel {
         /**
-         * <p>If the pending order type is <strong>TEMP_UPGRADE</strong> (temporary upgrade), this parameter indicates the revert time for the temporary upgrade.</p>
-         * <p>If the pending order type is <strong>RENEWCHANGE</strong> (renewal with specification change) or <strong>RENEW</strong> (renewal), this parameter indicates the effective period when the renewal or renewal with specification change takes effect.</p>
+         * <p>If the pending order type is <strong>TEMP_UPGRADE</strong> (temporary upgrade), this parameter indicates the restoration time for the temporary upgrade.</p>
+         * <p>If the pending order type is <strong>RENEWCHANGE</strong> (renewal with specification change) or <strong>RENEW</strong> (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-20T16:00:00Z</p>
@@ -623,11 +623,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         public String reservationEndTime;
 
         /**
-         * <p>The enabling status of the IPsec-VPN feature for the pending order. Valid values:</p>
+         * <p>The IPsec-VPN feature status of the pending order. Valid values:</p>
          * <ul>
-         * <li><p><strong>enable</strong>: enabled.</p>
+         * <li><p><strong>enable</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>disable</strong>: disabled.</p>
+         * <li><p><strong>disable</strong>: Disabled.</p>
          * </li>
          * </ul>
          * 
@@ -638,7 +638,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         public String reservationIpsec;
 
         /**
-         * <p>The maximum number of concurrent SSL-VPN connections of the pending order.</p>
+         * <p>The maximum number of concurrent SSL-VPN connections for the pending order.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -649,11 +649,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         /**
          * <p>The type of the pending order. Valid values:</p>
          * <ul>
-         * <li><p><strong>RENEWCHANGE</strong>: renewal with specification change.</p>
+         * <li><p><strong>RENEWCHANGE</strong>: Renewal with specification change.</p>
          * </li>
-         * <li><p><strong>TEMP_UPGRADE</strong>: temporary upgrade.</p>
+         * <li><p><strong>TEMP_UPGRADE</strong>: Temporary upgrade.</p>
          * </li>
-         * <li><p><strong>RENEW</strong>: renewal.</p>
+         * <li><p><strong>RENEW</strong>: Renewal.</p>
          * </li>
          * </ul>
          * 
@@ -664,7 +664,7 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         public String reservationOrderType;
 
         /**
-         * <p>The bandwidth specification of the pending order. Unit: Mbit/s.</p>
+         * <p>The bandwidth specification of the pending order. Unit: Mbps.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -673,11 +673,11 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         public String reservationSpec;
 
         /**
-         * <p>The enabling status of the SSL-VPN feature for the pending order. Valid values:</p>
+         * <p>The SSL-VPN feature status of the pending order. Valid values:</p>
          * <ul>
-         * <li><p><strong>enable</strong>: enabled.</p>
+         * <li><p><strong>enable</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>disable</strong>: disabled.</p>
+         * <li><p><strong>disable</strong>: Disabled.</p>
          * </li>
          * </ul>
          * 
@@ -690,9 +690,9 @@ public class DescribeVpnGatewayResponseBody extends TeaModel {
         /**
          * <p>The status of the pending order. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: the renewal or renewal with specification change order has not taken effect.</p>
+         * <li><p><strong>1</strong>: Indicates that the renewal or renewal with specification change order has not taken effect.</p>
          * </li>
-         * <li><p><strong>2</strong>: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, <strong>ReservationIpsec</strong>, <strong>ReservationMaxConnections</strong>, <strong>ReservationSpec</strong>, and <strong>ReservationSsl</strong> indicate the specification before the temporary upgrade.</p>
+         * <li><p><strong>2</strong>: Indicates that the temporary upgrade order has taken effect. After the restoration time is reached, the system will restore the VPN gateway specification to the specification before the temporary upgrade. In this case, <strong>ReservationIpsec</strong>, <strong>ReservationMaxConnections</strong>, <strong>ReservationSpec</strong>, and <strong>ReservationSsl</strong> represent the specifications before the temporary upgrade of the VPN gateway.</p>
          * </li>
          * </ul>
          * 

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class RecoverPhysicalConnectionRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs only a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and restores the connection of the Express Connect circuit if the request passes the dry run.</li>
+     * <li><strong>true</strong>: performs a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.</li>
+     * <li><strong>false</strong> (default): sends a normal request and restores the connection of the Express Connect circuit after the request passes the check.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,9 +18,10 @@ public class RecoverPhysicalConnectionRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The instance ID of the Express Connect circuit to recover.</p>
+     * <p>The instance ID of the Express Connect circuit.</p>
      * <blockquote>
-     * <p>Currently, only the connection of shared Express Connect circuits can be recovered.</p>
+     * <p>Currently, only the connection of shared Express Connect circuits can be recovered.
+     * The shared Express Connect circuit instance must be in the Terminated (stopped) state to recover the connection. Otherwise, the IncorrectStatus.PhysicalConnection error is returned. You can call the DescribePhysicalConnections operation to query the current status.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -32,7 +33,7 @@ public class RecoverPhysicalConnectionRequest extends TeaModel {
 
     /**
      * <p>The region ID of the Express Connect circuit.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

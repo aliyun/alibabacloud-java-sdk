@@ -7,9 +7,9 @@ public class DescribeVpnGatewayRequest extends TeaModel {
     /**
      * <p>Specifies whether to include pending order data. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): does not include pending order data.</p>
+     * <li><p><strong>false</strong> (default): Does not include pending order data.</p>
      * </li>
-     * <li><p><strong>true</strong>: includes pending order data.</p>
+     * <li><p><strong>true</strong>: Includes pending order data.</p>
      * </li>
      * </ul>
      * 
@@ -26,8 +26,8 @@ public class DescribeVpnGatewayRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the VPN gateway. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>The region ID of the VPN gateway.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> API to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class DescribeVpnGatewayRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The instance ID of the VPN gateway.</p>
+     * <p>The ID of the VPN gateway instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

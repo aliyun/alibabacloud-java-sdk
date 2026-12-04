@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateVSwitchRequest extends TeaModel {
     /**
-     * <p>The CIDR block of the vSwitch. The vSwitch CIDR block must meet the following requirements: </p>
+     * <p>The CIDR block of the vSwitch. The CIDR block of the vSwitch must meet the following requirements: </p>
      * <ul>
-     * <li><p>The mask length of the vSwitch CIDR block ranges from 16 to 29 bits.  </p>
+     * <li><p>The mask length of the vSwitch CIDR block must be 16 to 29 bits.  </p>
      * </li>
      * <li><p>The vSwitch CIDR block must be a subset of the VPC CIDR block. </p>
      * </li>
@@ -29,7 +29,7 @@ public class CreateVSwitchRequest extends TeaModel {
     /**
      * <p>The subnet mask of the IPv4 CIDR block of the vSwitch.</p>
      * <blockquote>
-     * <p>The mask length of the IPv4 CIDR block of the vSwitch ranges from 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.</p>
+     * <p>The mask length of the IPv4 CIDR block of the vSwitch must be 16 to 29 bits. You must specify at least one of CidrBlock and CidrMask.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -86,7 +86,7 @@ public class CreateVSwitchRequest extends TeaModel {
     /**
      * <p>Specifies whether to create an IPv6-only vSwitch. Valid values:</p>
      * <ul>
-     * <li><p>false (default): creates a regular vSwitch (not IPv6-only).</p>
+     * <li><p>false: creates a standard vSwitch. This is the default value.</p>
      * </li>
      * <li><p>true: creates an IPv6-only vSwitch.</p>
      * </li>
@@ -309,7 +309,7 @@ public class CreateVSwitchRequest extends TeaModel {
 
     public static class CreateVSwitchRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>The tag key of the resource. You can specify a maximum of 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
          * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class CreateVSwitchRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>The tag value of the resource. You can specify a maximum of 20 tag values. If you specify this parameter, you can specify an empty string.</p>
          * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

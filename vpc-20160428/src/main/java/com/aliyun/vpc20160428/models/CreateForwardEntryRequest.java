@@ -18,9 +18,9 @@ public class CreateForwardEntryRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run for this request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run without creating the DNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run on the request without creating the DNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
      * <li><p><strong>false</strong> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the DNAT entry is created.</p>
      * </li>
@@ -34,8 +34,8 @@ public class CreateForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li>If you configure a DNAT entry for an Internet NAT gateway, specify an elastic IP address (EIP) for public network access.</li>
-     * <li>If you configure a DNAT entry for a VPC NAT gateway, specify a NAT IP address for external network access.</li>
+     * <li>When you configure a DNAT entry for an Internet NAT gateway, specify an elastic IP address (EIP) for public network access.</li>
+     * <li>When you configure a DNAT entry for a VPC NAT gateway, specify a NAT IP address for external network access.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,14 +47,14 @@ public class CreateForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you configure a DNAT entry for an Internet NAT gateway, specify the external port or port range for port forwarding.</p>
+     * <li><p>When you configure a DNAT entry for an Internet NAT gateway, specify the external port or port range for port forwarding.</p>
      * <ul>
-     * <li>The port range must be from <strong>1</strong> to <strong>65535</strong>.</li>
+     * <li>The port number must be in the range of <strong>1</strong> to <strong>65535</strong>.</li>
      * <li>To forward traffic within a port range, separate the start port and the end port with a forward slash (/). Example: <code>10/20</code>.</li>
      * <li>If <strong>ExternalPort</strong> is set to a port range, <strong>InternalPort</strong> must also be set to a port range with the same number of ports. For example, if <strong>ExternalPort</strong> is set to <code>10/20</code>, <strong>InternalPort</strong> must be set to <code>80/90</code>.</li>
      * </ul>
      * </li>
-     * <li><p>If you configure a DNAT entry for a VPC NAT gateway, specify the port on the NAT IP address that is accessed by the external network. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you configure a DNAT entry for a VPC NAT gateway, specify the port on which the NAT IP address is accessed by the external network. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -67,7 +67,7 @@ public class CreateForwardEntryRequest extends TeaModel {
 
     /**
      * <p>The name of the DNAT rule.</p>
-     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>ForwardEntry-1</p>
@@ -87,7 +87,7 @@ public class CreateForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you configure a DNAT entry for an Internet NAT gateway, specify the private IP address of the ECS instance that requires Internet communication. The private IP address must meet the following requirements: </p>
+     * <li><p>When you configure a DNAT entry for an Internet NAT gateway, specify the private IP address of the ECS instance that needs to communicate with the Internet. The private IP address must meet the following requirements: </p>
      * <ul>
      * <li><p>The private IP address must belong to the CIDR block of the VPC where the NAT gateway is deployed. </p>
      * </li>
@@ -95,7 +95,7 @@ public class CreateForwardEntryRequest extends TeaModel {
      * </li>
      * </ul>
      * </li>
-     * <li><p>If you configure a DNAT entry for a VPC NAT gateway, specify the private IP address that requires communication through the DNAT rule.</p>
+     * <li><p>When you configure a DNAT entry for a VPC NAT gateway, specify the private IP address that needs to communicate by using the DNAT rule.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -108,9 +108,9 @@ public class CreateForwardEntryRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>If you configure a DNAT entry for an Internet NAT gateway, specify the internal port or port range for port forwarding. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you configure a DNAT entry for an Internet NAT gateway, specify the internal port or port range for port forwarding. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
-     * <li><p>If you configure a DNAT entry for a VPC NAT gateway, specify the destination port of the ECS instance to be mapped. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <li><p>When you configure a DNAT entry for a VPC NAT gateway, specify the destination ECS instance port to be mapped. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

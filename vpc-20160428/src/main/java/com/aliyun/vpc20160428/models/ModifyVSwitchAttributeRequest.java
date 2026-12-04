@@ -31,7 +31,7 @@ public class ModifyVSwitchAttributeRequest extends TeaModel {
      * <p>Specifies whether to enable IPv6 for the vSwitch. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables IPv6. IPv6 must be enabled for the VPC to which the vSwitch belongs, and you must also specify Ipv6CidrBlock to assign an IPv6 CIDR block to the vSwitch.</li>
-     * <li><strong>false</strong> (default): disables IPv6. When you disable IPv6 for the vSwitch, make sure that no IPv6 addresses are in use, and do not specify Ipv6CidrBlock at the same time.</li>
+     * <li><strong>false</strong> (default): disables IPv6. Before you disable IPv6 for the vSwitch, make sure that no IPv6 addresses are in use. You cannot specify Ipv6CidrBlock at the same time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ModifyVSwitchAttributeRequest extends TeaModel {
 
     /**
      * <p>The last 8 bits of the IPv6 CIDR block of the vSwitch. Valid values: <strong>0</strong> to <strong>255</strong>.</p>
-     * <p>You can specify this parameter to assign an IPv6 CIDR block to the vSwitch only when IPv6 is enabled for the VPC to which the vSwitch belongs. After an IPv6 CIDR block is assigned, it cannot be changed to another CIDR block. Make sure that the IPv6 CIDR block does not overlap with the CIDR blocks of other vSwitches in the same VPC.</p>
+     * <p>You can specify this parameter to assign an IPv6 CIDR block to the vSwitch only when IPv6 is enabled for the VPC to which the vSwitch belongs. After an IPv6 CIDR block is assigned, it cannot be changed. Make sure that the IPv6 CIDR block does not overlap with the CIDR blocks of other vSwitches in the same VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -105,7 +105,7 @@ public class ModifyVSwitchAttributeRequest extends TeaModel {
 
     /**
      * <p>The IPv6 CIDR block of the VPC to which the vSwitch belongs.
-     * If the VPC has multiple IPv6 CIDR blocks, you can specify this parameter to specify the IPv6 CIDR block range to which the vSwitch belongs. If you do not specify this parameter, the IPv6 CIDR block assigned when IPv6 is enabled for the VPC is selected.</p>
+     * If the VPC has multiple IPv6 CIDR blocks, you can specify this parameter to specify the IPv6 CIDR block range to which the vSwitch belongs. If you do not specify this parameter, the IPv6 CIDR block assigned when IPv6 is enabled for the VPC is used.</p>
      * 
      * <strong>example:</strong>
      * <p>2408:XXXX:312:3e00::/56</p>

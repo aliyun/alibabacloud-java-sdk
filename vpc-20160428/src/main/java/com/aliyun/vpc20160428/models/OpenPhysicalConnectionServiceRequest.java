@@ -12,7 +12,10 @@ public class OpenPhysicalConnectionServiceRequest extends TeaModel {
 
     /**
      * <p>The region ID of the Express Connect circuit. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.  </p>
+     * <blockquote>
+     * <p>This operation enables the outbound traffic service at the account level. The service takes effect for the entire account after a single call, and you do not need to call it repeatedly for different regions. The RegionId parameter is used only to specify the region where the Express Connect circuit resides and does not affect the activation status of the service. If you call this operation for an account that has already enabled the service, the InvalidOperation.OrderOpened error is returned.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

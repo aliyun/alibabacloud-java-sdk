@@ -21,7 +21,7 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
 
     /**
      * <p>The description of the router interface. </p>
-     * <p>The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>Router interface</p>
@@ -30,8 +30,8 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The health check interval. Unit: milliseconds. The recommended value is <strong>2000</strong>. This value specifies the time interval at which consecutive probe packets are sent during a health check.</p>
-     * <p>In this example, <strong>HcThreshold</strong> is set to <strong>8</strong> and <strong>HcRate</strong> is set to <strong>2000</strong>. This means that a probe packet is sent from <strong>HealthCheckSourceIp</strong> (the source IP address for health checks) to <strong>HealthCheckTargetIp</strong> (the destination IP address for health checks) every 2,000 milliseconds during a health check. If no response is received for eight consecutive probe packets, the health check fails.</p>
+     * <p>The health check interval. Unit: milliseconds. The recommended value is <strong>2000</strong>. This parameter specifies the time interval at which consecutive probe packets are sent during a health check.</p>
+     * <p>In this example, <strong>HcThreshold</strong> is set to <strong>8</strong> and <strong>HcRate</strong> is set to <strong>2000</strong>. This means that a probe packet is sent from <strong>HealthCheckSourceIp</strong> (the source IP address for health checks) to <strong>HealthCheckTargetIp</strong> (the destination IP address for health checks) every 2,000 milliseconds. If no response is received for eight consecutive probe packets, the health check fails.</p>
      * 
      * <strong>example:</strong>
      * <p>2000</p>
@@ -40,7 +40,7 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
     public Integer hcRate;
 
     /**
-     * <p>The health check threshold. Unit: packets. The recommended value is <strong>8</strong>. This value specifies the number of probe packets sent during a health check.</p>
+     * <p>The health check threshold. Unit: count. The recommended value is <strong>8</strong>. This parameter specifies the number of probe packets sent during a health check.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -74,7 +74,7 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
 
     /**
      * <p>The name of the router interface.</p>
-     * <p>The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).</p>
+     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>TEST</p>
@@ -110,11 +110,11 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
     public String oppositeRouterId;
 
     /**
-     * <p>The type of the vRouter to which the peer router interface belongs. Valid values:</p>
+     * <p>The type of the router to which the peer router interface belongs. Valid values:</p>
      * <ul>
      * <li><p><strong>VRouter</strong>: vRouter.</p>
      * </li>
-     * <li><p><strong>VBR</strong> (default): Virtual Border Router (VBR).</p>
+     * <li><p><strong>VBR</strong> (default): Virtual Border Router.</p>
      * </li>
      * </ul>
      * 
@@ -129,7 +129,7 @@ public class ModifyRouterInterfaceAttributeRequest extends TeaModel {
 
     /**
      * <p>The region ID of the router interface.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
