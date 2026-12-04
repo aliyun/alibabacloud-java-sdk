@@ -15,6 +15,9 @@ public class AssumeUserInfo extends TeaModel {
 
     /**
      * <p>The ID of the assumed user.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456***</p>
      */
     @NameInMap("Id")
     public String id;
@@ -23,13 +26,16 @@ public class AssumeUserInfo extends TeaModel {
      * <p>The temporary security token.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>CAISggJ1q6Ft5B2yf***************aAaDf+bmceH2MNtNe9XtmTXJytadQ2T0RT8uOA+4kSypOPxSHjdjmnQjbdA/Q9MyNtTErQ/m45RNsg==</p>
      */
     @NameInMap("SecurityToken")
     public String securityToken;
 
     /**
      * <p>The identity type of the assumed user.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>C</p>
      */
     @NameInMap("Type")
     public String type;

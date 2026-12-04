@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class CredentialRole extends TeaModel {
     /**
      * <p>The entity that uses the role credentials.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456***</p>
      */
     @NameInMap("AssumeRoleFor")
     public String assumeRoleFor;
@@ -18,6 +21,9 @@ public class CredentialRole extends TeaModel {
 
     /**
      * <p>The access policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Action&quot;:&quot;oss:GetObject&quot;,&quot;Resource&quot;:&quot;*&quot;}]}</p>
      */
     @NameInMap("Policy")
     public String policy;
