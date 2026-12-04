@@ -27,7 +27,7 @@ public class DescribeVulDetailsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The RPM name. You can call the <a href="https://help.aliyun.com/document_detail/223907.html">DescribeVulList</a> operation to obtain the value.</p>
+     * <p>The RPM name. You can call <a href="https://help.aliyun.com/document_detail/223907.html">DescribeVulList</a> to obtain this value.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

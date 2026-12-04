@@ -7,9 +7,9 @@ public class DescribeDesktopIdsByVulNamesRequest extends TeaModel {
     /**
      * <p>The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:</p>
      * <ul>
-     * <li>asap: high</li>
-     * <li>later: medium</li>
-     * <li>nntf: low</li>
+     * <li>asap: High.</li>
+     * <li>later: Medium.</li>
+     * <li>nntf: Low.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,8 +41,8 @@ public class DescribeDesktopIdsByVulNamesRequest extends TeaModel {
     /**
      * <p>The vulnerability type. Valid values:</p>
      * <ul>
-     * <li>cve: Linux software vulnerability</li>
-     * <li>sys: Windows system vulnerability</li>
+     * <li>cve: Linux software vulnerability.</li>
+     * <li>sys: Windows system vulnerability.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

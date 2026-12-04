@@ -42,7 +42,7 @@ public class DescribeVulDetailsResponseBody extends TeaModel {
 
     public static class DescribeVulDetailsResponseBodyCves extends TeaModel {
         /**
-         * <p>The vulnerability ID.</p>
+         * <p>The CVE ID.</p>
          * 
          * <strong>example:</strong>
          * <p>CVE-2017-6***</p>
@@ -51,7 +51,7 @@ public class DescribeVulDetailsResponseBody extends TeaModel {
         public String cveId;
 
         /**
-         * <p>The CVSS score of the vulnerability, which is used to evaluate the severity of the vulnerability. A higher score indicates a higher severity. Valid values: 0 to 10.</p>
+         * <p>The Common Vulnerability Scoring System (CVSS) score of the vulnerability, which evaluates the severity of the vulnerability. A higher score indicates a more severe vulnerability. Valid values: 0 to 10.</p>
          * 
          * <strong>example:</strong>
          * <p>9.1</p>
@@ -60,16 +60,16 @@ public class DescribeVulDetailsResponseBody extends TeaModel {
         public String cvssScore;
 
         /**
-         * <p>The vulnerability description.</p>
+         * <p>The vulnerability summary.</p>
          * 
          * <strong>example:</strong>
-         * <p>This update includes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates</p>
+         * <p>This update makes quality improvements to the servicing stack, which is the component that installs Windows updates. Servicing stack updates (SSUs) ensure that you have a robust and reliable servicing stack so that your devices can receive and install Microsoft updates</p>
          */
         @NameInMap("Summary")
         public String summary;
 
         /**
-         * <p>The vulnerability name.</p>
+         * <p>The vulnerability title.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-05 Servicing Stack Update for Windows Server 2019 for x64-based Systems (KB5003243)</p>

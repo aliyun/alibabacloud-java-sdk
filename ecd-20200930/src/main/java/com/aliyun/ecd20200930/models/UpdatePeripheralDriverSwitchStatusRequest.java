@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePeripheralDriverSwitchStatusRequest extends TeaModel {
     /**
-     * <p>The driver ownership type for which to set the peripheral driver enabling status.</p>
+     * <p>The driver ownership type for which to set the peripheral driver switch status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdatePeripheralDriverSwitchStatusRequest extends TeaModel {
     public String driverOwnerType;
 
     /**
-     * <p>The enabling status of the peripheral driver. Valid values:</p>
+     * <p>The peripheral driver switch status to set. Valid values:</p>
      * <ul>
      * <li>ENABLED: Enabled.</li>
      * <li>DISABLED: Disabled.</li>

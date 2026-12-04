@@ -11,7 +11,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
     public java.util.List<DescribeCloudDriveUsersResponseBodyCloudDriveUsers> cloudDriveUsers;
 
     /**
-     * <p>The pagination token for the next query. If <code>NextToken</code> is empty, no more results are available.</p>
+     * <p>The pagination token for the next query. If NextToken is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****</p>
@@ -77,6 +77,15 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         public String endUserId;
 
         /**
+         * <p>The employee ID of the user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12345</p>
+         */
+        @NameInMap("JobNumber")
+        public String jobNumber;
+
+        /**
          * <p>The status of the user personal drive.</p>
          * 
          * <strong>example:</strong>
@@ -95,7 +104,7 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         public Long totalSize;
 
         /**
-         * <p>The size of the used storage space. Unit: bytes.</p>
+         * <p>The used storage space. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>10485760</p>
@@ -140,6 +149,14 @@ public class DescribeCloudDriveUsersResponseBody extends TeaModel {
         }
         public String getEndUserId() {
             return this.endUserId;
+        }
+
+        public DescribeCloudDriveUsersResponseBodyCloudDriveUsers setJobNumber(String jobNumber) {
+            this.jobNumber = jobNumber;
+            return this;
+        }
+        public String getJobNumber() {
+            return this.jobNumber;
         }
 
         public DescribeCloudDriveUsersResponseBodyCloudDriveUsers setStatus(String status) {

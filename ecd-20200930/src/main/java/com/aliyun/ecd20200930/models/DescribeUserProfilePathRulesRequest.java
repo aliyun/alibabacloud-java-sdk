@@ -24,7 +24,7 @@ public class DescribeUserProfilePathRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The rule type for directory settings.</p>
+     * <p>The rule type for the directory settings.</p>
      * 
      * <strong>example:</strong>
      * <p>DesktopGroup</p>

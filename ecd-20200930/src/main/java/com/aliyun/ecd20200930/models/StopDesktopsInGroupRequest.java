@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StopDesktopsInGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the cloud computer pool.</p>
+     * <p>The cloud computer pool ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>

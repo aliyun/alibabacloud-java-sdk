@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateSceneKeyResponseBody extends TeaModel {
     /**
-     * <p>The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.</p>
+     * <p>The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-agent-cn-hangzhou.wuyinggw.com:18008</p>

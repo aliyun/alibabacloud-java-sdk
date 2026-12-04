@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetUserProfilePathRulesShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the desktop group.</p>
+     * <p>The desktop group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dg-2i8qxpv6t1a03****</p>
@@ -24,13 +24,13 @@ public class SetUserProfilePathRulesShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of folder blacklists and whitelists settings.</p>
+     * <p>The folder blacklists and whitelists configuration list.</p>
      */
     @NameInMap("UserProfilePathRule")
     public String userProfilePathRuleShrink;
 
     /**
-     * <p>The directory type to configure.</p>
+     * <p>The type of directory to configure.</p>
      * 
      * <strong>example:</strong>
      * <p>DesktopGroup</p>

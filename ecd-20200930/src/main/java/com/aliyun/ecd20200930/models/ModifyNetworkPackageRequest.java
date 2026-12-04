@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class ModifyNetworkPackageRequest extends TeaModel {
     /**
-     * <p>The peak Internet bandwidth. Unit: Mbps. If the type is PayByTraffic, the valid values are 10 to 200. If the type is PayByBandwidth, the valid values are 10 to 1000.</p>
+     * <p>The peak public network bandwidth. Unit: Mbit/s.<br>If the type is PayByTraffic, Internet bandwidth range is 10 to 200.
+     * If the type is PayByBandwidth, Internet bandwidth range is 10 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

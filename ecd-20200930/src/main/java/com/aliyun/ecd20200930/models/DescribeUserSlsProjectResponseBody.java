@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUserSlsProjectResponseBody extends TeaModel {
     /**
-     * <p>The list of Simple Log Service project names that match the conditions.</p>
+     * <p>The list of Simple Log Service (SLS) project names that match the specified conditions.</p>
      */
     @NameInMap("ProjectName")
     public java.util.List<String> projectName;

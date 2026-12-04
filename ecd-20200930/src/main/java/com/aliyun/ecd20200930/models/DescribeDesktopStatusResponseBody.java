@@ -14,7 +14,7 @@ public class DescribeDesktopStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The desktop status.</p>
+     * <p>The cloud desktop status.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
