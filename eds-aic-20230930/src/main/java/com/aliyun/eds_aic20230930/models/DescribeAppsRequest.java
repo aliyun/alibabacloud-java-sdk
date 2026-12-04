@@ -25,9 +25,7 @@ public class DescribeAppsRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>my-test</p>
      */
     @NameInMap("AppType")
     public String appType;

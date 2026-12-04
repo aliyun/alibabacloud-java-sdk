@@ -475,7 +475,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         public String bandwidthPackageType;
 
         /**
-         * <p>The user to whom the instance is bound.</p>
+         * <p>The bound user.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -501,7 +501,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         /**
          * <p>The order source. Valid values:</p>
          * <ul>
-         * <li>CLOUDPHONE (AI cloud phone)</li>
+         * <li>CLOUDPHONE: AI cloud phone</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -529,6 +529,15 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         public String cpu;
 
         /**
+         * <p>The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ATTACHED</p>
+         */
+        @NameInMap("DiskStatus")
+        public String diskStatus;
+
+        /**
          * <p>The disk information.</p>
          */
         @NameInMap("Disks")
@@ -550,7 +559,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         public Integer downBandwidthLimit;
 
         /**
-         * <p>The error cause for data backup or restoration failures of the instance.</p>
+         * <p>The error cause for instance data backup and restoration failures.</p>
          * 
          * <strong>example:</strong>
          * <p>FilePathNotFound</p>
@@ -615,13 +624,13 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         /**
          * <p>The network status. Valid values:</p>
          * <ul>
-         * <li><p>INIT: Creating.</p>
+         * <li><p>INIT: The network is being created.</p>
          * </li>
-         * <li><p>UPDATING: Updating.</p>
+         * <li><p>UPDATING: The network is being updated.</p>
          * </li>
-         * <li><p>AVAILABLE: Available.</p>
+         * <li><p>AVAILABLE: The network is available.</p>
          * </li>
-         * <li><p>UNAVAILABLE: Unavailable.</p>
+         * <li><p>UNAVAILABLE: The network is unavailable.</p>
          * </li>
          * </ul>
          * 
@@ -751,7 +760,7 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         public String qosRuleId;
 
         /**
-         * <p>The progress of data backup and restoration for the instance.</p>
+         * <p>The progress of instance data backup and restoration.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -839,6 +848,15 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
          */
         @NameInMap("UpBandwidthLimit")
         public Integer upBandwidthLimit;
+
+        /**
+         * <p>The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cpd-xxxxxxxx</p>
+         */
+        @NameInMap("UserDiskId")
+        public String userDiskId;
 
         /**
          * <p>The vSwitch ID in the virtual private cloud (VPC).</p>
@@ -997,6 +1015,14 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         }
         public String getCpu() {
             return this.cpu;
+        }
+
+        public DescribeAndroidInstancesResponseBodyInstanceModel setDiskStatus(String diskStatus) {
+            this.diskStatus = diskStatus;
+            return this;
+        }
+        public String getDiskStatus() {
+            return this.diskStatus;
         }
 
         public DescribeAndroidInstancesResponseBodyInstanceModel setDisks(java.util.List<DescribeAndroidInstancesResponseBodyInstanceModelDisks> disks) {
@@ -1269,6 +1295,14 @@ public class DescribeAndroidInstancesResponseBody extends TeaModel {
         }
         public Integer getUpBandwidthLimit() {
             return this.upBandwidthLimit;
+        }
+
+        public DescribeAndroidInstancesResponseBodyInstanceModel setUserDiskId(String userDiskId) {
+            this.userDiskId = userDiskId;
+            return this;
+        }
+        public String getUserDiskId() {
+            return this.userDiskId;
         }
 
         public DescribeAndroidInstancesResponseBodyInstanceModel setVSwitchId(String vSwitchId) {

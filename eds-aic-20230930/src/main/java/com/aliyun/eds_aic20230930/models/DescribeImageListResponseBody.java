@@ -179,6 +179,9 @@ public class DescribeImageListResponseBody extends TeaModel {
 
         /**
          * <p>The image distribution information by region. The key is the region, and the value is the distribution information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;cn-hangzhou&quot;:{&quot;DistributeStatus&quot;:&quot;AVAILABLE&quot;,&quot;Progress&quot;:&quot;100%&quot;}}</p>
          */
         @NameInMap("ImageRegionDistributeMap")
         public java.util.Map<String, DataImageRegionDistributeMapValue> imageRegionDistributeMap;

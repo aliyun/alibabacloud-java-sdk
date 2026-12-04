@@ -14,10 +14,10 @@ public class DescribeInstanceGroupPriceRequest extends TeaModel {
     public Integer amount;
 
     /**
-     * <p>The ID of the bandwidth plan.</p>
+     * <p>The network bandwidth.</p>
      * 
      * <strong>example:</strong>
-     * <p>np-shdbbkdubb****</p>
+     * <p>5</p>
      */
     @NameInMap("Bandwidth")
     public Integer bandwidth;
@@ -42,7 +42,7 @@ public class DescribeInstanceGroupPriceRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The instance group specifications.</p>
+     * <p>The instance group specification.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class DescribeInstanceGroupPriceRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The ID of the promotion.</p>
+     * <p>The promotion ID.</p>
      * 
      * <strong>example:</strong>
      * <p>88436689****</p>

@@ -29,7 +29,7 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     public String appManagePolicyId;
 
     /**
-     * <p>The ID of the user assigned to the instance, which is the Wuying convenience user ID.</p>
+     * <p>The ID of the user assigned to the instance, which is the Wuying convenience account ID.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -38,7 +38,7 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     public String authorizedUserId;
 
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.</p>
      * <p>&lt;props=&quot;intl&quot;&gt;The region ID. You can call the <a href="https://help.aliyun.com/document_detail/2807298.html">DescribeRegions</a> operation to query the list of regions where cloud phones are available for purchase.</p>
      * 
      * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.</p>
+     * <p>The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kw9dGL5jves2FS9RLq****</p>
@@ -158,7 +158,7 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     public java.util.List<String> qosRuleIds;
 
     /**
-     * <p>The sale mode.</p>
+     * <p>The sales mode.</p>
      * 
      * <strong>example:</strong>
      * <p>Instance</p>
@@ -167,10 +167,7 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     public String saleMode;
 
     /**
-     * <p>The sort key used when querying resources.</p>
-     * <p>This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.</p>
-     * <p>If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.</p>
-     * <p>By default, resources are sorted in descending order of creation time.</p>
+     * <p>The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>CreationTime</p>
@@ -181,8 +178,8 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     /**
      * <p>The sort order. Default value: DESC. Valid values:</p>
      * <ul>
-     * <li>ASC: ascending order</li>
-     * <li>DESC: descending order</li>
+     * <li>ASC: Ascending order.</li>
+     * <li>DESC: Descending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -205,6 +202,15 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
      */
     @NameInMap("Tag")
     public java.util.List<DescribeAndroidInstancesRequestTag> tag;
+
+    /**
+     * <p>The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou-b</p>
+     */
+    @NameInMap("ZoneId")
+    public String zoneId;
 
     public static DescribeAndroidInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeAndroidInstancesRequest self = new DescribeAndroidInstancesRequest();
@@ -393,6 +399,14 @@ public class DescribeAndroidInstancesRequest extends TeaModel {
     }
     public java.util.List<DescribeAndroidInstancesRequestTag> getTag() {
         return this.tag;
+    }
+
+    public DescribeAndroidInstancesRequest setZoneId(String zoneId) {
+        this.zoneId = zoneId;
+        return this;
+    }
+    public String getZoneId() {
+        return this.zoneId;
     }
 
     public static class DescribeAndroidInstancesRequestTag extends TeaModel {

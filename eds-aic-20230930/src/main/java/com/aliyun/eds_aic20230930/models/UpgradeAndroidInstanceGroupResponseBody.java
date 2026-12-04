@@ -8,7 +8,7 @@ public class UpgradeAndroidInstanceGroupResponseBody extends TeaModel {
      * <p>The instance IDs created during the scale-out.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;acp-2iowaqjyw9nrd****\&quot;, \&quot;acp-2iowaqjyw9nrd****\&quot;]</p>
+     * <p>[&quot;acp-2iowaqjyw9nrd****&quot;, &quot;acp-2iowaqjyw9nrd****&quot;]</p>
      */
     @NameInMap("InstanceIds")
     public String instanceIds;

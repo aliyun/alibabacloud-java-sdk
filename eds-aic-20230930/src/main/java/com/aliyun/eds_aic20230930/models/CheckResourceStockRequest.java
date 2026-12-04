@@ -14,7 +14,7 @@ public class CheckResourceStockRequest extends TeaModel {
     public String acpSpecId;
 
     /**
-     * <p>The number of cloud phone instances.</p>
+     * <p>The number of Cloud Phone instances.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -42,7 +42,7 @@ public class CheckResourceStockRequest extends TeaModel {
     public Boolean gpuAcceleration;
 
     /**
-     * <p>The zone of the resource.</p>
+     * <p>The zone to which the resource belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i</p>

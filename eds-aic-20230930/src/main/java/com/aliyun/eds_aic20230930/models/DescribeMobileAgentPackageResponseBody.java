@@ -180,7 +180,7 @@ public class DescribeMobileAgentPackageResponseBody extends TeaModel {
          * <p>The name of the package specification.</p>
          * 
          * <strong>example:</strong>
-         * <p>Flagship Edition (Custom)</p>
+         * <p>Ultimate Edition (Custom)</p>
          */
         @NameInMap("PackageSpecName")
         public String packageSpecName;
@@ -219,7 +219,7 @@ public class DescribeMobileAgentPackageResponseBody extends TeaModel {
         public java.util.List<DescribeMobileAgentPackageResponseBodyPackageListTags> tags;
 
         /**
-         * <p>The number of credits used.</p>
+         * <p>The number of used credits.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>

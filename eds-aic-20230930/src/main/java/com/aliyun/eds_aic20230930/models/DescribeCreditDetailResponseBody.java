@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCreditDetailResponseBody extends TeaModel {
     /**
-     * <p>The response object.</p>
+     * <p>The result object.</p>
      */
     @NameInMap("Data")
     public DescribeCreditDetailResponseBodyData data;
@@ -42,7 +42,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
 
     public static class DescribeCreditDetailResponseBodyDataDetails extends TeaModel {
         /**
-         * <p>The agent type. This field is populated only when you query by a single agent type.</p>
+         * <p>The agent type. This field is populated only when querying by a single agent type.</p>
          * 
          * <strong>example:</strong>
          * <p>cloudphone_enterprise</p>
@@ -51,7 +51,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public String agentType;
 
         /**
-         * <p>The name of the API key.</p>
+         * <p>The API key name.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -78,7 +78,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public String changeTime;
 
         /**
-         * <p>The amount of credit change.</p>
+         * <p>The credit change.</p>
          * 
          * <strong>example:</strong>
          * <p>0.7637</p>
@@ -96,7 +96,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The model inference duration in milliseconds.</p>
+         * <p>The model inference duration, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -193,6 +193,15 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
          */
         @NameInMap("TtftMs")
         public Long ttftMs;
+
+        /**
+         * <p>The user data disk ID. This field is returned for dual-disk instances when details are aggregated by disk, and is empty for single-disk instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cpd-5hh4a31emkt6u****</p>
+         */
+        @NameInMap("UserDiskId")
+        public String userDiskId;
 
         public static DescribeCreditDetailResponseBodyDataDetails build(java.util.Map<String, ?> map) throws Exception {
             DescribeCreditDetailResponseBodyDataDetails self = new DescribeCreditDetailResponseBodyDataDetails();
@@ -335,6 +344,14 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
             return this.ttftMs;
         }
 
+        public DescribeCreditDetailResponseBodyDataDetails setUserDiskId(String userDiskId) {
+            this.userDiskId = userDiskId;
+            return this;
+        }
+        public String getUserDiskId() {
+            return this.userDiskId;
+        }
+
     }
 
     public static class DescribeCreditDetailResponseBodyData extends TeaModel {
@@ -363,7 +380,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>The number of entries per page. Default value: 10. Maximum value: 100.</p>
+         * <p>The number of entries to return per page. Default value: 10. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -372,7 +389,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of detail records.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -381,7 +398,7 @@ public class DescribeCreditDetailResponseBody extends TeaModel {
         public Integer totalCount;
 
         /**
-         * <p>The total amount of credit change.</p>
+         * <p>The total credit change.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

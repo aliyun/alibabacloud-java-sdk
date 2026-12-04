@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCreditDetailRequest extends TeaModel {
     /**
-     * <p>The list of agent types. This parameter is used to filter credit change details by agent type.</p>
+     * <p>The list of agent types used to filter credit change records by agent type.</p>
      */
     @NameInMap("AgentTypes")
     public java.util.List<String> agentTypes;
@@ -26,7 +26,7 @@ public class DescribeCreditDetailRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The maximum number of entries to return for this request.</p>
+     * <p>The maximum number of entries to return in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -35,7 +35,7 @@ public class DescribeCreditDetailRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.</p>
+     * <p>The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -77,10 +77,16 @@ public class DescribeCreditDetailRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The list of task IDs. This parameter is used to filter credit details by task.</p>
+     * <p>The list of task IDs used to filter credit details by task.</p>
      */
     @NameInMap("TaskIds")
     public java.util.List<String> taskIds;
+
+    /**
+     * <p>The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.</p>
+     */
+    @NameInMap("UserDiskIds")
+    public java.util.List<String> userDiskIds;
 
     public static DescribeCreditDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeCreditDetailRequest self = new DescribeCreditDetailRequest();
@@ -165,6 +171,14 @@ public class DescribeCreditDetailRequest extends TeaModel {
     }
     public java.util.List<String> getTaskIds() {
         return this.taskIds;
+    }
+
+    public DescribeCreditDetailRequest setUserDiskIds(java.util.List<String> userDiskIds) {
+        this.userDiskIds = userDiskIds;
+        return this;
+    }
+    public java.util.List<String> getUserDiskIds() {
+        return this.userDiskIds;
     }
 
 }

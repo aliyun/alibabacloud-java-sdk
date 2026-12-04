@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeJVSInstanceResponseBody extends TeaModel {
     /**
-     * <p>The response object.</p>
+     * <p>The response data object.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[]</p>
      */
     @NameInMap("Data")
     public java.util.List<DescribeJVSInstanceResponseBodyData> data;
 
     /**
-     * <p>The maximum number of data entries returned in the current request.</p>
+     * <p>The maximum number of results returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,7 +23,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.</p>
+     * <p>The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -192,6 +195,65 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeJVSInstanceResponseBodyDataDisplayConfig extends TeaModel {
+        /**
+         * <p>The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>480</p>
+         */
+        @NameInMap("Dpi")
+        public Integer dpi;
+
+        /**
+         * <p>The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1280</p>
+         */
+        @NameInMap("ResolutionHeight")
+        public Integer resolutionHeight;
+
+        /**
+         * <p>The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>720</p>
+         */
+        @NameInMap("ResolutionWidth")
+        public Integer resolutionWidth;
+
+        public static DescribeJVSInstanceResponseBodyDataDisplayConfig build(java.util.Map<String, ?> map) throws Exception {
+            DescribeJVSInstanceResponseBodyDataDisplayConfig self = new DescribeJVSInstanceResponseBodyDataDisplayConfig();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeJVSInstanceResponseBodyDataDisplayConfig setDpi(Integer dpi) {
+            this.dpi = dpi;
+            return this;
+        }
+        public Integer getDpi() {
+            return this.dpi;
+        }
+
+        public DescribeJVSInstanceResponseBodyDataDisplayConfig setResolutionHeight(Integer resolutionHeight) {
+            this.resolutionHeight = resolutionHeight;
+            return this;
+        }
+        public Integer getResolutionHeight() {
+            return this.resolutionHeight;
+        }
+
+        public DescribeJVSInstanceResponseBodyDataDisplayConfig setResolutionWidth(Integer resolutionWidth) {
+            this.resolutionWidth = resolutionWidth;
+            return this;
+        }
+        public Integer getResolutionWidth() {
+            return this.resolutionWidth;
+        }
+
+    }
+
     public static class DescribeJVSInstanceResponseBodyDataInstalledSkills extends TeaModel {
         /**
          * <p>The skill description.</p>
@@ -313,7 +375,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         public Long credit;
 
         /**
-         * <p>The period of the current credit.</p>
+         * <p>The period to which the current credit belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -352,7 +414,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         public DescribeJVSInstanceResponseBodyDataAgentVersion agentVersion;
 
         /**
-         * <p>The creation time. The time is in UTC and follows the ISO 8601 standard.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-10T01:31:32Z</p>
@@ -361,13 +423,22 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The credit limit configuration. Subsequent quota configurations overwrite previous ones.</p>
+         * <p>The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.</p>
          */
         @NameInMap("CreditConfig")
         public java.util.List<DescribeJVSInstanceResponseBodyDataCreditConfig> creditConfig;
 
         /**
-         * <p>The expiration time. The time is in UTC and follows the ISO 8601 standard.</p>
+         * <p>The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Dpi&quot;:480,&quot;ResolutionHeight&quot;:1280,&quot;ResolutionWidth&quot;:720}</p>
+         */
+        @NameInMap("DisplayConfig")
+        public DescribeJVSInstanceResponseBodyDataDisplayConfig displayConfig;
+
+        /**
+         * <p>The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-10T01:31:32Z</p>
@@ -409,7 +480,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         public String jvsPackageId;
 
         /**
-         * <p>The modification time. The time is in UTC and follows the ISO 8601 standard.</p>
+         * <p>The modification time. The time is displayed in UTC and follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-10T01:31:32Z</p>
@@ -427,7 +498,7 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The used credit.</p>
+         * <p>The used credits.</p>
          */
         @NameInMap("UsedCredit")
         public java.util.List<DescribeJVSInstanceResponseBodyDataUsedCredit> usedCredit;
@@ -459,6 +530,14 @@ public class DescribeJVSInstanceResponseBody extends TeaModel {
         }
         public java.util.List<DescribeJVSInstanceResponseBodyDataCreditConfig> getCreditConfig() {
             return this.creditConfig;
+        }
+
+        public DescribeJVSInstanceResponseBodyData setDisplayConfig(DescribeJVSInstanceResponseBodyDataDisplayConfig displayConfig) {
+            this.displayConfig = displayConfig;
+            return this;
+        }
+        public DescribeJVSInstanceResponseBodyDataDisplayConfig getDisplayConfig() {
+            return this.displayConfig;
         }
 
         public DescribeJVSInstanceResponseBodyData setExpireTime(String expireTime) {

@@ -38,7 +38,7 @@ public class RunAgentTaskRequest extends TeaModel {
     public RunAgentTaskRequestRunConfig runConfig;
 
     /**
-     * <p>Specifies whether to write the task artifacts to the user\&quot;s OSS.</p>
+     * <p>Specifies whether to write the task artifacts to the user&quot;s OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

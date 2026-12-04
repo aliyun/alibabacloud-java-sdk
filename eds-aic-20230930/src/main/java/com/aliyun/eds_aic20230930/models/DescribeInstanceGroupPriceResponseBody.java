@@ -56,7 +56,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
 
     public static class DescribeInstanceGroupPriceResponseBodyPricePromotions extends TeaModel {
         /**
-         * <p>The coupon code.</p>
+         * <p>The option code.</p>
          * 
          * <strong>example:</strong>
          * <p>code</p>
@@ -65,10 +65,10 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
         public String optionCode;
 
         /**
-         * <p>The coupon description.</p>
+         * <p>The promotion description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Regular promotion</p>
+         * <p>Daily promotion</p>
          */
         @NameInMap("PromotionDesc")
         public String promotionDesc;
@@ -83,16 +83,16 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
         public String promotionId;
 
         /**
-         * <p>The coupon name.</p>
+         * <p>The promotion name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Regular promotion</p>
+         * <p>Daily promotion</p>
          */
         @NameInMap("PromotionName")
         public String promotionName;
 
         /**
-         * <p>Indicates whether the promotion is selected.</p>
+         * <p>Specifies whether the promotion is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -149,7 +149,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
 
     public static class DescribeInstanceGroupPriceResponseBodyPrice extends TeaModel {
         /**
-         * <p>The currency unit.</p>
+         * <p>The currency.</p>
          * 
          * <strong>example:</strong>
          * <p>CNY</p>
@@ -158,7 +158,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The discounted price.</p>
+         * <p>The discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>12618.0</p>
@@ -242,7 +242,7 @@ public class DescribeInstanceGroupPriceResponseBody extends TeaModel {
          * <p>The rule description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Regular promotion</p>
+         * <p>Daily promotion</p>
          */
         @NameInMap("Description")
         public String description;

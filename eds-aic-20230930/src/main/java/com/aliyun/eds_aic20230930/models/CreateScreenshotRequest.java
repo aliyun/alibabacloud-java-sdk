@@ -25,7 +25,7 @@ public class CreateScreenshotRequest extends TeaModel {
      * <blockquote>
      * <p>Notice: </p>
      * </blockquote>
-     * <p>The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\:// or https\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).</p>
+     * <p>The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http:// or https://. Allowed characters include letters, digits, underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>image</p>

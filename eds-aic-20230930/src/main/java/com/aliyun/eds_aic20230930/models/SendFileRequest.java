@@ -31,6 +31,9 @@ public class SendFileRequest extends TeaModel {
 
     /**
      * <p>The MD5 value of the input file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cf0bee3e4dcbc0250d9df62c1492****</p>
      */
     @NameInMap("FileMd5")
     public String fileMd5;
