@@ -41,7 +41,7 @@ public class DescribeDefenseResourcesRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;product\&quot;:\&quot;waf\&quot;}</p>
+     * <p>{&quot;product&quot;:&quot;waf&quot;}</p>
      */
     @NameInMap("Query")
     public String query;

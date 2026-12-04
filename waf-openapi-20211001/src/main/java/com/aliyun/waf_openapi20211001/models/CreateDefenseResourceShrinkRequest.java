@@ -33,7 +33,7 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;domain\&quot;: \&quot;zhhclb4test096-05111.test.com\&quot;}</p>
+     * <p>{&quot;domain&quot;: &quot;zhhclb4test096-05111.test.com&quot;}</p>
      */
     @NameInMap("Detail")
     public String detail;

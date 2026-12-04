@@ -23,7 +23,7 @@ public class ModifyUserLogFieldConfigRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;request_header\&quot;:\&quot;App-Id,channelCode\&quot;}</p>
+     * <p>{&quot;request_header&quot;:&quot;App-Id,channelCode&quot;}</p>
      */
     @NameInMap("ExtendConfig")
     public String extendConfig;
@@ -64,7 +64,7 @@ public class ModifyUserLogFieldConfigRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;logType\&quot;:\&quot;blockLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;normalRequestLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;checkLog\&quot;,\&quot;rate\&quot;:100}]</p>
+     * <p>[{&quot;logType&quot;:&quot;blockLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;normalRequestLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;checkLog&quot;,&quot;rate&quot;:100}]</p>
      */
     @NameInMap("LogDeliveryStrategy")
     public String logDeliveryStrategy;

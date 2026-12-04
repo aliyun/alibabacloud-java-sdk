@@ -7,7 +7,7 @@ public class DescribeCommonLogFieldsShrinkRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,12 +18,10 @@ public class DescribeCommonLogFieldsShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to query for default log fields.</p>
+     * <p>Specifies whether the log field is a default field.</p>
      * <ul>
-     * <li><p><strong>true</strong>: Queries for default log fields.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Queries for non-default log fields.</p>
-     * </li>
+     * <li><strong>true</strong>: The log field is a default field.</li>
+     * <li><strong>false</strong>: The log field is not a default field.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,12 +31,10 @@ public class DescribeCommonLogFieldsShrinkRequest extends TeaModel {
     public Boolean isDefault;
 
     /**
-     * <p>Specifies whether to query for required log fields.</p>
+     * <p>Specifies whether the log field is required.</p>
      * <ul>
-     * <li><p><strong>true</strong>: Queries for required log fields.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Queries for non-required log fields.</p>
-     * </li>
+     * <li><strong>true</strong>: The log field is required.</li>
+     * <li><strong>false</strong>: The log field is not required.</li>
      * </ul>
      * 
      * <strong>example:</strong>

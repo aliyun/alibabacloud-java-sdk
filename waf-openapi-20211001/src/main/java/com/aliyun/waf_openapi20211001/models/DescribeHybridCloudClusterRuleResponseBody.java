@@ -67,7 +67,7 @@ public class DescribeHybridCloudClusterRuleResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;check_mode\&quot;:\&quot;all\&quot;,\&quot;exclude\&quot;:{\&quot;exact\&quot;:[],\&quot;regex\&quot;:[]}}</p>
+         * <p>{&quot;check_mode&quot;:&quot;all&quot;,&quot;exclude&quot;:{&quot;exact&quot;:[],&quot;regex&quot;:[]}}</p>
          */
         @NameInMap("RuleConfig")
         public String ruleConfig;

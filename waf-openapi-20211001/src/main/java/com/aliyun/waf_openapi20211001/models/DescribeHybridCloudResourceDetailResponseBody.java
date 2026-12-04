@@ -599,7 +599,7 @@ public class DescribeHybridCloudResourceDetailResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;backupRs\&quot;:[],\&quot;location\&quot;:\&quot;v3-test\&quot;,\&quot;locationId\&quot;:1148,\&quot;rs\&quot;:[\&quot;39.98.217.197\&quot;,\&quot;2.2.2.2\&quot;]}]</p>
+         * <p>[{&quot;backupRs&quot;:[],&quot;location&quot;:&quot;v3-test&quot;,&quot;locationId&quot;:1148,&quot;rs&quot;:[&quot;39.98.217.197&quot;,&quot;2.2.2.2&quot;]}]</p>
          */
         @NameInMap("RoutingRules")
         public String routingRules;

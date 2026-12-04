@@ -45,7 +45,7 @@ public class DescribeDefenseRuleResponseBody extends TeaModel {
          * <p>The details of the protection rule, which is a string converted from a JSON object constructed with a series of parameters. For more information, refer to the <strong>protection rule parameter description</strong> in <a href="https://help.aliyun.com/document_detail/461421.html">CreateDefenseRule</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;status\&quot;:1,\&quot;policyId\&quot;:1012,\&quot;action\&quot;:\&quot;block\&quot;}</p>
+         * <p>{&quot;status&quot;:1,&quot;policyId&quot;:1012,&quot;action&quot;:&quot;block&quot;}</p>
          */
         @NameInMap("Config")
         public String config;

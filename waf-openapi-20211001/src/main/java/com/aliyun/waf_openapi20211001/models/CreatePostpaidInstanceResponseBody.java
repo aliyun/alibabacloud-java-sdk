@@ -14,7 +14,7 @@ public class CreatePostpaidInstanceResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>73A4E786-8235-50C0-9631-87C8****4A36</p>

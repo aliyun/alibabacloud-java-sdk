@@ -59,7 +59,7 @@ public class DescribeDefenseRulesRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;name\&quot;:\&quot;IPblock_20220822_10\&quot;,\&quot;scene\&quot;:\&quot;custom_acl\&quot;,\&quot;templateId\&quot;:5327}</p>
+     * <p>{&quot;name&quot;:&quot;IPblock_20220822_10&quot;,&quot;scene&quot;:&quot;custom_acl&quot;,&quot;templateId&quot;:5327}</p>
      */
     @NameInMap("Query")
     public String query;

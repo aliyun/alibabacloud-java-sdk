@@ -1558,8 +1558,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<code>default_version</code>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <code>Edition</code> response parameter to determine whether the current instance meets the requirements.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Enables the POC feature trial.</p>
+     * <p>Enables the trial of the POC feature.</p>
      * 
      * @param request CreatePocFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1602,8 +1605,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<code>default_version</code>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <code>Edition</code> response parameter to determine whether the current instance meets the requirements.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Enables the POC feature trial.</p>
+     * <p>Enables the trial of the POC feature.</p>
      * 
      * @param request CreatePocFunctionRequest
      * @return CreatePocFunctionResponse
@@ -1615,17 +1621,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</p>
+     * <p>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</p>
+     * <p>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</p>
      * 
-     * @param request CreatePostpaidInstanceRequest
+     * @param tmpReq CreatePostpaidInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreatePostpaidInstanceResponse
      */
-    public CreatePostpaidInstanceResponse createPostpaidInstanceWithOptions(CreatePostpaidInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreatePostpaidInstanceResponse createPostpaidInstanceWithOptions(CreatePostpaidInstanceRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreatePostpaidInstanceShrinkRequest request = new CreatePostpaidInstanceShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.saleSpec)) {
+            request.saleSpecShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.saleSpec, "SaleSpec", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
@@ -1633,6 +1645,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceManagerResourceGroupId)) {
             query.put("ResourceManagerResourceGroupId", request.resourceManagerResourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.saleSpecShrink)) {
+            query.put("SaleSpec", request.saleSpecShrink);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1654,10 +1670,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</p>
+     * <p>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <strong>RegionId</strong>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</p>
+     * <p>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</p>
      * 
      * @param request CreatePostpaidInstanceRequest
      * @return CreatePostpaidInstanceResponse
@@ -1921,7 +1937,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</p>
+     * <p>Cancels cloud native mode. Only ECS and CLB are supported.</p>
      * 
      * @param request DeleteCloudResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1977,7 +1993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</p>
+     * <p>Cancels cloud native mode. Only ECS and CLB are supported.</p>
      * 
      * @param request DeleteCloudResourceRequest
      * @return DeleteCloudResourceResponse
@@ -6133,7 +6149,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</p>
+     * <p>Queries all log fields supported by Simple Log Service for WAF.</p>
      * 
      * @param tmpReq DescribeCommonLogFieldsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6191,7 +6207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</p>
+     * <p>Queries all log fields supported by Simple Log Service for WAF.</p>
      * 
      * @param request DescribeCommonLogFieldsRequest
      * @return DescribeCommonLogFieldsResponse
@@ -14421,7 +14437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a cloud service that is connected to WAF.</p>
+     * <p>Modifies the configuration of a cloud service that is added to WAF.</p>
      * 
      * @param tmpReq ModifyCloudResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14483,7 +14499,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a cloud service that is connected to WAF.</p>
+     * <p>Modifies the configuration of a cloud service that is added to WAF.</p>
      * 
      * @param request ModifyCloudResourceRequest
      * @return ModifyCloudResourceResponse

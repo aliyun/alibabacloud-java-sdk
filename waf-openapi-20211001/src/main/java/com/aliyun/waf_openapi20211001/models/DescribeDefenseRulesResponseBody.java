@@ -72,7 +72,7 @@ public class DescribeDefenseRulesResponseBody extends TeaModel {
          * <p>The details of the protection rule. The value is a JSON string. For more information, see the <strong>description of the Rule parameter</strong> in <a href="https://help.aliyun.com/document_detail/461421.html">CreateDefenseRule</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;policyId\&quot;:1012,\&quot;action\&quot;:\&quot;block\&quot;}</p>
+         * <p>{&quot;policyId&quot;:1012,&quot;action&quot;:&quot;block&quot;}</p>
          */
         @NameInMap("Config")
         public String config;
@@ -193,7 +193,7 @@ public class DescribeDefenseRulesResponseBody extends TeaModel {
          * <p>This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;DetectType\&quot;:\&quot;sqli\&quot;}</p>
+         * <p>{&quot;DetectType&quot;:&quot;sqli&quot;}</p>
          */
         @NameInMap("ExternalInfo")
         @Deprecated

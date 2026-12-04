@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeCommonLogFieldsResponseBody extends TeaModel {
     /**
-     * <p>The list of log fields returned.</p>
+     * <p>The list of log fields.</p>
      */
     @NameInMap("LogFieldList")
     public java.util.List<DescribeCommonLogFieldsResponseBodyLogFieldList> logFieldList;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AB0775EB-2594-598A-97E1-51B1*******</p>
@@ -20,7 +20,7 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of log fields returned.</p>
+     * <p>The total number of log fields.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -61,10 +61,8 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the log field is a default field.</p>
          * <ul>
-         * <li><p><strong>true</strong>: The log field is a default field.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The log field is not a default field.</p>
-         * </li>
+         * <li><strong>true</strong>: The log field is a default field.</li>
+         * <li><strong>false</strong>: The log field is not a default field.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -74,12 +72,10 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         public Boolean isDefault;
 
         /**
-         * <p>Indicates whether the log field is required.</p>
+         * <p>Specifies whether the log field is required.</p>
          * <ul>
-         * <li><p><strong>true</strong>: The log field is required.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The log field is not required.</p>
-         * </li>
+         * <li><strong>true</strong>: The log field is required.</li>
+         * <li><strong>false</strong>: The log field is not required.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,9 +85,9 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         public Boolean isRequired;
 
         /**
-         * <p>The name of the log field.</p>
+         * <p>The log field.</p>
          * <blockquote>
-         * <p>For more information about the log fields, see <a href="https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR"><strong>Log field descriptions</strong></a>.</p>
+         * <p>For more information about the meanings of specific log fields, see the <strong>WAF official documentation</strong> (<a href="https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs"><strong>Log field descriptions</strong></a>).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -103,20 +99,32 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
         /**
          * <p>The status of the log field. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: offline.</p>
-         * </li>
-         * <li><p><strong>1</strong>: online or in use.</p>
-         * </li>
-         * <li><p><strong>2</strong>: about to be unpublished.</p>
-         * </li>
-         * <li><p><strong>3</strong>: about to be published.</p>
-         * </li>
+         * <li><strong>0</strong>: offline.</li>
+         * <li><strong>1</strong>: online or in use.</li>
+         * <li><strong>2</strong>: pending offline.</li>
+         * <li><strong>3</strong>: pending online.</li>
          * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
          */
+        @NameInMap("LogKeyStatus")
+        public Integer logKeyStatus;
+
+        /**
+         * <p>The status of the log field. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: offline.</li>
+         * <li><strong>1</strong>: online or in use.</li>
+         * <li><strong>2</strong>: pending offline.</li>
+         * <li><strong>3</strong>: pending online.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("Status")
+        @Deprecated
         public Boolean status;
 
         public static DescribeCommonLogFieldsResponseBodyLogFieldList build(java.util.Map<String, ?> map) throws Exception {
@@ -148,6 +156,15 @@ public class DescribeCommonLogFieldsResponseBody extends TeaModel {
             return this.logKey;
         }
 
+        public DescribeCommonLogFieldsResponseBodyLogFieldList setLogKeyStatus(Integer logKeyStatus) {
+            this.logKeyStatus = logKeyStatus;
+            return this;
+        }
+        public Integer getLogKeyStatus() {
+            return this.logKeyStatus;
+        }
+
+        @Deprecated
         public DescribeCommonLogFieldsResponseBodyLogFieldList setStatus(Boolean status) {
             this.status = status;
             return this;

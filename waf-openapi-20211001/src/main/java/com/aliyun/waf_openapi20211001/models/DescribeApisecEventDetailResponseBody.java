@@ -23,7 +23,7 @@ public class DescribeApisecEventDetailResponseBody extends TeaModel {
      * <p>The details of the security event, which are converted into a string in JSON format constructed from a series of parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;location\&quot;:[\&quot;FR\&quot;,\&quot;CN\&quot;],\&quot;location_type\&quot;:\&quot;country\&quot;}</p>
+     * <p>{&quot;location&quot;:[&quot;FR&quot;,&quot;CN&quot;],&quot;location_type&quot;:&quot;country&quot;}</p>
      */
     @NameInMap("DetailValue")
     public String detailValue;

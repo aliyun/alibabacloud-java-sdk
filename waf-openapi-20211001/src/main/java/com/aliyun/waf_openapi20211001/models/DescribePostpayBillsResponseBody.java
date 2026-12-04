@@ -79,7 +79,7 @@ public class DescribePostpayBillsResponseBody extends TeaModel {
          * <p>The bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to <strong>Supplementary description of response parameters</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;aiWhiteListTemplateCount\&quot;:4,\&quot;apisecResourceCount\&quot;:2,\&quot;botAppTemplateCount\&quot;:1,\&quot;botWebTemplateCount\&quot;:4,\&quot;ccRuleCount\&quot;:1,\&quot;customAclAdvanceRuleCount\&quot;:4,\&quot;customResponseRuleCount\&quot;:5,\&quot;dlpRuleCount\&quot;:1,\&quot;gslb\&quot;:1,\&quot;instanceFee\&quot;:1,\&quot;ipv6\&quot;:1,\&quot;nonPort\&quot;:1,\&quot;qps\&quot;:0,\&quot;regionBlockRuleCount\&quot;:1,\&quot;threatIntelligenceTemplateCount\&quot;:1,\&quot;wafBaseTemplateCount\&quot;:4}</p>
+         * <p>{&quot;aiWhiteListTemplateCount&quot;:4,&quot;apisecResourceCount&quot;:2,&quot;botAppTemplateCount&quot;:1,&quot;botWebTemplateCount&quot;:4,&quot;ccRuleCount&quot;:1,&quot;customAclAdvanceRuleCount&quot;:4,&quot;customResponseRuleCount&quot;:5,&quot;dlpRuleCount&quot;:1,&quot;gslb&quot;:1,&quot;instanceFee&quot;:1,&quot;ipv6&quot;:1,&quot;nonPort&quot;:1,&quot;qps&quot;:0,&quot;regionBlockRuleCount&quot;:1,&quot;threatIntelligenceTemplateCount&quot;:1,&quot;wafBaseTemplateCount&quot;:4}</p>
          */
         @NameInMap("ChargeData")
         public String chargeData;
@@ -97,7 +97,7 @@ public class DescribePostpayBillsResponseBody extends TeaModel {
          * <p>The Credit bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to <strong>Supplementary description of response parameters</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;apisecTraffic\&quot;:\&quot;8000\&quot;,\&quot;apisecResourceCount\&quot;:\&quot;3\&quot;}</p>
+         * <p>{&quot;apisecTraffic&quot;:&quot;8000&quot;,&quot;apisecResourceCount&quot;:&quot;3&quot;}</p>
          */
         @NameInMap("CreditChargeData")
         public String creditChargeData;
