@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     /**
-     * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -18,11 +18,12 @@ public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The source of the sensitive file check item. Valid values:</p>
+     * <p>The source of the sensitive file check items. Valid values:</p>
      * <ul>
-     * <li><strong>image</strong>: image</li>
-     * <li><strong>agentless</strong>: agentless.</li>
+     * <li><strong>image</strong>: Image.</li>
+     * <li><strong>agentless</strong>: Agentless.</li>
      * </ul>
+     * <p>This parameter is optional. If this parameter is omitted or set to a value other than <strong>agentless</strong>, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.</p>
      * 
      * <strong>example:</strong>
      * <p>image</p>

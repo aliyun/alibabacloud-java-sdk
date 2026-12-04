@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OperateAgentClientInstallResponseBody extends TeaModel {
     /**
-     * <p>An array that consists of the returned results.</p>
+     * <p>The installation results of the agent.</p>
      */
     @NameInMap("AegisCelintInstallResposeList")
     public java.util.List<OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList> aegisCelintInstallResposeList;
 
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AE79B457-877C-51C6-AD72-0D34A025D***</p>
@@ -42,7 +42,7 @@ public class OperateAgentClientInstallResponseBody extends TeaModel {
 
     public static class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList extends TeaModel {
         /**
-         * <p>The ID of the server.</p>
+         * <p>The instance ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>i-uf6j8vq9l4r5ntht****</p>
@@ -51,7 +51,7 @@ public class OperateAgentClientInstallResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The ID of the installation task.</p>
+         * <p>The ID of the agent installation task.</p>
          * 
          * <strong>example:</strong>
          * <p>2856</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeReportExportRequest extends TeaModel {
     /**
-     * <p>The ID of the export task. Obtain this ID by following these steps:</p>
+     * <p>The ID of the export task. Obtain the ID in the following order:</p>
      * <ol>
      * <li>Call <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> to obtain the ReportId.</li>
-     * <li>Pass the ReportId to <a href="~~ExportCustomizeReport~~">ExportCustomizeReport</a> to obtain the ExportId from the response.</li>
+     * <li>Pass the ReportId to <a href="~~ExportCustomizeReport~~">ExportCustomizeReport</a> to obtain the ExportId in the response.</li>
      * <li>Pass the ExportId to this operation to query the export status.</li>
      * </ol>
      * <p>This parameter is required.</p>
@@ -20,10 +20,10 @@ public class DescribeReportExportRequest extends TeaModel {
     public Long exportId;
 
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,9 +33,9 @@ public class DescribeReportExportRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The Alibaba Cloud account ID of the member accounts in the resource folder.</p>
+     * <p>The ID of the Alibaba Cloud account for member accounts in the resource folder.</p>
      * <blockquote>
-     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

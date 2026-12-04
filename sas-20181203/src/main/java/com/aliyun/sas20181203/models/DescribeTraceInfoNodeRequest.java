@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTraceInfoNodeRequest extends TeaModel {
     /**
-     * <p>The name of the event.</p>
+     * <p>The event name.</p>
      * <blockquote>
      * <p>For more information about how to obtain this parameter, see <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a>.</p>
      * </blockquote>
@@ -17,7 +17,7 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>The identifier of the request source. Set the value to sas.</p>
+     * <p>The source identifier of the request. The value is fixed as sas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The time when the event was first detected. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The time when the event was first detected. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1635978934000</p>
@@ -36,7 +36,7 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
     public Long incidentTime;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -58,9 +58,9 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The vertex type. You can call the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation to obtain the value. Valid values:</p>
+     * <p>The vertex type. You can obtain the value by calling the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation. Valid values:</p>
      * <ul>
-     * <li><strong>SAS_ASSET</strong>: server asset. In this case, VertexId is the UUID of the server, which can be obtained by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can call the DescribeCloudCenterInstances operation to obtain the value of VertexId.</li>
+     * <li><strong>SAS_ASSET</strong>: server asset. In this case, VertexId is the server UUID, which you can obtain by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can also use this operation to obtain the VertexId.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -71,7 +71,7 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The UUID of the server to query. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to obtain the value.</p>
+     * <p>The UUID of the server to query. You can obtain the value by calling the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class DescribeTraceInfoNodeRequest extends TeaModel {
 
     /**
      * <p>The vertex ID.</p>
-     * <p>If Type is set to SAS_ASSET, specify the UUID of the server. The value must be the same as the value of the Uuid parameter.</p>
+     * <p>If Type is set to SAS_ASSET, specify the server UUID and ensure that it is consistent with the Uuid parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

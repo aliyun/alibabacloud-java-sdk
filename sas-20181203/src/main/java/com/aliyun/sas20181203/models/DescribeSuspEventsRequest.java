@@ -17,7 +17,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String alarmUniqueInfo;
 
     /**
-     * <p>The list of asset types.</p>
+     * <p>The collection of asset types.</p>
      */
     @NameInMap("AssetsTypeList")
     public java.util.List<String> assetsTypeList;
@@ -64,7 +64,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String containerFieldValue;
 
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -104,7 +104,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String eventNames;
 
     /**
-     * <p>The identifier of the data source to which the alert event belongs. Set the value to sas.</p>
+     * <p>The data source identifier of the alert event. Set the value to sas.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -180,7 +180,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The list of alert event handling result codes.</p>
+     * <p>The collection of alert event handling result codes.</p>
      */
     @NameInMap("OperateErrorCodeList")
     public java.util.List<String> operateErrorCodeList;
@@ -204,7 +204,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String operateTimeStart;
 
     /**
-     * <p>The settings for the paged query, specifying the number of alert events to return on each page. Default value: <strong>20</strong>, which indicates that 20 alert events are returned on each page. Maximum value: 100.</p>
+     * <p>The number of alert events to return on each page. Default value: <strong>20</strong>, which indicates that 20 alert events are returned per page. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -213,7 +213,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The Alarm Metric of the alert events to query. Valid values:</p>
+     * <p>The alert types of the alert events to query. Valid values:</p>
      * <ul>
      * <li><strong>Abnormal process behavior</strong></li>
      * <li><strong>Web shell</strong></li>
@@ -221,7 +221,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
      * <li><strong>Abnormal events</strong></li>
      * <li><strong>Sensitive file tampering</strong></li>
      * <li><strong>Malicious process (cloud scan)</strong></li>
-     * <li><strong>Suspicious network connection</strong></li>
+     * <li><strong>Suspicious network connectivity</strong></li>
      * <li><strong>Abnormal accounts</strong></li>
      * <li><strong>Application intrusion events</strong></li>
      * <li><strong>Cloud service threat detection</strong></li>
@@ -236,7 +236,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
      * <li><strong>Web shell (local scan)</strong></li>
      * <li><strong>Vulnerability exploits</strong></li>
      * <li><strong>Malicious process (local scan)</strong></li>
-     * <li><strong>Trusted exceptions</strong></li>
+     * <li><strong>Trusted anomalies</strong></li>
      * <li><strong>Others</strong></li>
      * </ul>
      * 
@@ -259,9 +259,9 @@ public class DescribeSuspEventsRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The ID of the Alibaba Cloud account to which the resource folder member accounts belong.</p>
+     * <p>The ID of the primary Alibaba Cloud account of the member account in the resource directory.</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -334,7 +334,7 @@ public class DescribeSuspEventsRequest extends TeaModel {
      * <li><strong>2</strong>: Ignored.</li>
      * <li><strong>4</strong>: Confirmed.</li>
      * <li><strong>8</strong>: Marked as false positive.</li>
-     * <li><strong>16</strong>: Processing.</li>
+     * <li><strong>16</strong>: Handling.</li>
      * <li><strong>32</strong>: Handled.</li>
      * <li><strong>64</strong>: Expired.</li>
      * <li><strong>128</strong>: Deleted.</li>
@@ -351,8 +351,8 @@ public class DescribeSuspEventsRequest extends TeaModel {
     /**
      * <p>Specifies whether the alert is in strict mode. Valid values:</p>
      * <ul>
-     * <li>N: No.</li>
-     * <li>Y: Yes.</li>
+     * <li><strong>N</strong>: No.</li>
+     * <li><strong>Y</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>

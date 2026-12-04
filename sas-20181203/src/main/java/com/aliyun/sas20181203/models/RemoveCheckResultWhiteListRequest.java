@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveCheckResultWhiteListRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong>.</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>Deprecated</p>
@@ -20,11 +20,20 @@ public class RemoveCheckResultWhiteListRequest extends TeaModel {
     public java.util.List<Long> checkIds;
 
     /**
-     * <p>The set of cloud service instance IDs to be verified.</p>
+     * <p>The instance ID set of the cloud service instances to be authenticated.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
@@ -41,7 +50,7 @@ public class RemoveCheckResultWhiteListRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p><strong>[Deprecated]</strong>.</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>Deprecated</p>

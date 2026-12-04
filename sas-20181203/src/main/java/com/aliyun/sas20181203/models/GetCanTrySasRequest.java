@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCanTrySasRequest extends TeaModel {
     /**
-     * <p>Specifies whether the request is from the ECS console. Valid values:</p>
+     * <p>Specifies whether the request is initiated from the ECS console. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>

@@ -26,7 +26,13 @@ public class ListCheckResultRequest extends TeaModel {
     public java.util.List<String> checkTypes;
 
     /**
-     * <p>The page number of the current page returned during paging for a paged query.</p>
+     * <p>The list of policy IDs.</p>
+     */
+    @NameInMap("ConfigIds")
+    public java.util.List<String> configIds;
+
+    /**
+     * <p>The page number of the current page for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -48,7 +54,7 @@ public class ListCheckResultRequest extends TeaModel {
     public Boolean customParam;
 
     /**
-     * <p>The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).</p>
+     * <p>The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
@@ -56,28 +62,28 @@ public class ListCheckResultRequest extends TeaModel {
     /**
      * <p>The asset types of the cloud services. Valid values:</p>
      * <ul>
-     * <li><strong>ECS</strong>: cloud server.</li>
+     * <li><strong>ECS</strong>: Elastic Compute Service (ECS) server.</li>
      * <li><strong>SLB</strong>: load balancing.</li>
      * <li><strong>RDS</strong>: RDS database.</li>
      * <li><strong>MONGODB</strong>: MongoDB database.</li>
      * <li><strong>KVSTORE</strong>: Redis database.</li>
-     * <li><strong>ACR</strong>: ACR.</li>
-     * <li><strong>CSK</strong>: CSK.</li>
-     * <li><strong>VPC</strong>: VPC.</li>
+     * <li><strong>ACR</strong>: Container Registry.</li>
+     * <li><strong>CSK</strong>: Container Service for Kubernetes.</li>
+     * <li><strong>VPC</strong>: Virtual Private Cloud (VPC).</li>
      * <li><strong>ACTIONTRAIL</strong>: ActionTrail.</li>
-     * <li><strong>CDN</strong>: CDN.</li>
-     * <li><strong>CAS</strong>: Certificate Management Service [formerly SSL Certificates Service].</li>
+     * <li><strong>CDN</strong>: Content Delivery Network (CDN).</li>
+     * <li><strong>CAS</strong>: Certificate Management Service.</li>
      * <li><strong>RDC</strong>: Apsara Devops.</li>
-     * <li><strong>RAM</strong>: RAM.</li>
-     * <li><strong>DDOS</strong>: distributed deny service.</li>
-     * <li><strong>WAF</strong>: WAF.</li>
-     * <li><strong>OSS</strong>: access control.</li>
+     * <li><strong>RAM</strong>: Resource Access Management (RAM).</li>
+     * <li><strong>DDOS</strong>: distributed deny of service.</li>
+     * <li><strong>WAF</strong>: Web Application Firewall (WAF).</li>
+     * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
      * <li><strong>POLARDB</strong>: PolarDB.</li>
      * <li><strong>POSTGRESQL</strong>: PostgreSQL.</li>
-     * <li><strong>MSE</strong>: MSE.</li>
-     * <li><strong>NAS</strong>: NAS.</li>
-     * <li><strong>SDDP</strong>: SDDP.</li>
-     * <li><strong>EIP</strong>: EIP.</li>
+     * <li><strong>MSE</strong>: Microservices Engine (MSE).</li>
+     * <li><strong>NAS</strong>: File Storage NAS.</li>
+     * <li><strong>SDDP</strong>: Data Security Center.</li>
+     * <li><strong>EIP</strong>: Elastic IP Address (EIP).</li>
      * </ul>
      */
     @NameInMap("InstanceTypes")
@@ -115,7 +121,7 @@ public class ListCheckResultRequest extends TeaModel {
     public Long lastCheckTimeStart;
 
     /**
-     * <p>Specifies whether remediation is supported. Valid values:</p>
+     * <p>Specifies whether repair is supported. Valid values:</p>
      * <ul>
      * <li><strong>SUPPORT_REPAIR</strong>: Supported.</li>
      * <li><strong>NOT_SUPPORT_REPAIR</strong>: Not supported.</li>
@@ -125,7 +131,7 @@ public class ListCheckResultRequest extends TeaModel {
     public java.util.List<String> operationTypes;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</p>
+     * <p>The maximum number of entries per page for a paging query. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -153,7 +159,7 @@ public class ListCheckResultRequest extends TeaModel {
     public java.util.List<Long> requirementIds;
 
     /**
-     * <p>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
      * <blockquote>
      * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -176,7 +182,7 @@ public class ListCheckResultRequest extends TeaModel {
     public java.util.List<String> riskLevels;
 
     /**
-     * <p>The sorting type for check items. Valid values:</p>
+     * <p>The sort type for check items. Valid values:</p>
      * <ul>
      * <li><strong>RISK_LEVEL</strong>: Risk level.</li>
      * <li><strong>STATUS</strong>: Check item status.</li>
@@ -206,7 +212,7 @@ public class ListCheckResultRequest extends TeaModel {
     public java.util.List<String> statuses;
 
     /**
-     * <p>The custom category of the custom check items to delete.</p>
+     * <p>Deletes the custom category in custom check items.</p>
      */
     @NameInMap("TaskSources")
     public java.util.List<String> taskSources;
@@ -256,6 +262,14 @@ public class ListCheckResultRequest extends TeaModel {
     }
     public java.util.List<String> getCheckTypes() {
         return this.checkTypes;
+    }
+
+    public ListCheckResultRequest setConfigIds(java.util.List<String> configIds) {
+        this.configIds = configIds;
+        return this;
+    }
+    public java.util.List<String> getConfigIds() {
+        return this.configIds;
     }
 
     public ListCheckResultRequest setCurrentPage(Integer currentPage) {

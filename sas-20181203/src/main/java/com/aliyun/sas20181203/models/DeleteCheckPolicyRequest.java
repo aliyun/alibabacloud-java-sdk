@@ -14,9 +14,9 @@ public class DeleteCheckPolicyRequest extends TeaModel {
     /**
      * <p>The policy type of the custom check item rule. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: standard</li>
-     * <li><strong>REQUIREMENT</strong>: requirement</li>
-     * <li><strong>SECTION</strong>: section</li>
+     * <li><strong>STANDARD</strong>: standard policy</li>
+     * <li><strong>REQUIREMENT</strong>: requirement policy</li>
+     * <li><strong>SECTION</strong>: section policy</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -26,6 +26,15 @@ public class DeleteCheckPolicyRequest extends TeaModel {
     @NameInMap("PolicyType")
     public String policyType;
 
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -11,7 +11,7 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
     public java.util.List<ListCloudAssetSchemasResponseBodyCloudAssetSchemas> cloudAssetSchemas;
 
     /**
-     * <p>The pagination information.</p>
+     * <p>The page information.</p>
      */
     @NameInMap("PageInfo")
     public ListCloudAssetSchemasResponseBodyPageInfo pageInfo;
@@ -79,7 +79,7 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
         /**
          * <p>The subtype of the cloud service asset.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtypes of cloud service assets.</p>
+         * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud service asset.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -89,13 +89,13 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
         public Integer assetSubType;
 
         /**
-         * <p>The cloud asset type. Valid values:</p>
+         * <p>The type of the cloud asset. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: ECS server</li>
+         * <li><strong>0</strong>: Elastic Compute Service (ECS) server</li>
          * <li><strong>1</strong>: load balancing</li>
-         * <li><strong>3</strong>: ApsaraDB RDS</li>
-         * <li><strong>4</strong>: ApsaraDB for MongoDB</li>
-         * <li><strong>5</strong>: ApsaraDB for Redis</li>
+         * <li><strong>3</strong>: ApsaraDB RDS database</li>
+         * <li><strong>4</strong>: ApsaraDB for MongoDB database</li>
+         * <li><strong>5</strong>: ApsaraDB for Redis database</li>
          * <li><strong>6</strong>: Container Registry</li>
          * <li><strong>8</strong>: Container Service for Kubernetes</li>
          * <li><strong>9</strong>: Virtual Private Cloud (VPC)</li>
@@ -107,12 +107,12 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
          * <li><strong>16</strong>: Anti-DDoS</li>
          * <li><strong>17</strong>: Web Application Firewall (WAF)</li>
          * <li><strong>18</strong>: Object Storage Service (OSS)</li>
-         * <li><strong>19</strong>: PolarDB</li>
-         * <li><strong>20</strong>: ApsaraDB for PostgreSQL</li>
-         * <li><strong>21</strong>: Microservices Engine</li>
+         * <li><strong>19</strong>: PolarDB cloud-native relational database</li>
+         * <li><strong>20</strong>: ApsaraDB RDS for PostgreSQL database</li>
+         * <li><strong>21</strong>: Microservices DPI engine</li>
          * <li><strong>22</strong>: File Storage NAS</li>
          * <li><strong>23</strong>: Data Security Center</li>
-         * <li><strong>24</strong>: Elastic IP Address (EIP)</li>
+         * <li><strong>24</strong>: Elastic IP Address</li>
          * <li><strong>25</strong>: EIAM</li>
          * <li><strong>26</strong>: PolarDB-X</li>
          * <li><strong>27</strong>: Elasticsearch</li>
@@ -145,8 +145,8 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
         /**
          * <p>The server vendor. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Alibaba Cloud</li>
-         * <li><strong>1</strong>: Off-cloud asset</li>
+         * <li><strong>0</strong>: Alibaba Cloud asset</li>
+         * <li><strong>1</strong>: Non-cloud asset</li>
          * <li><strong>2</strong>: IDC asset</li>
          * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: Other cloud assets</li>
          * <li><strong>8</strong>: Lightweight asset</li>
@@ -207,7 +207,7 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
 
     public static class ListCloudAssetSchemasResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of check items returned on the current page.</p>
+         * <p>The number of entries returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -225,7 +225,7 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of account asset fingerprint entries to display on each page in paging queries. Default value: <strong>10</strong>, which indicates that 10 account asset fingerprint entries are displayed on each page.</p>
+         * <p>The number of fingerprint entries of account assets to return on each page in a paging query. Default value: <strong>10</strong>, which indicates that 10 fingerprint entries of account assets are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -234,7 +234,7 @@ public class ListCloudAssetSchemasResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of returned entries.</p>
          * 
          * <strong>example:</strong>
          * <p>54</p>

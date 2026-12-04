@@ -18,7 +18,7 @@ public class DeleteContainerPluginRuleRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the rule. You can call the addContainerWebDefenseRule operation to obtain the rule ID.</p>
+     * <p>The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

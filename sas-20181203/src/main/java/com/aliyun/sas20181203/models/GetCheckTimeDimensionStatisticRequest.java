@@ -14,9 +14,9 @@ public class GetCheckTimeDimensionStatisticRequest extends TeaModel {
     public Long endTimeStamp;
 
     /**
-     * <p>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</p>
+     * <p>The ID of the Alibaba Cloud account of the member accounts in the resource folder.</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -37,8 +37,8 @@ public class GetCheckTimeDimensionStatisticRequest extends TeaModel {
     /**
      * <p>The data statistics type. Valid values:</p>
      * <ul>
-     * <li><strong>CheckPassRate</strong>: The pass rate of check items.</li>
-     * <li><strong>AssetPassRate</strong>: The pass rate of assets.</li>
+     * <li><strong>CheckPassRate</strong>: the pass rate of check items</li>
+     * <li><strong>AssetPassRate</strong>: the pass rate of assets</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class GetCheckTimeDimensionStatisticRequest extends TeaModel {
     public String statisticType;
 
     /**
-     * <p>The list of cloud providers.</p>
+     * <p>The list of cloud service providers.</p>
      */
     @NameInMap("Vendors")
     public java.util.List<String> vendors;

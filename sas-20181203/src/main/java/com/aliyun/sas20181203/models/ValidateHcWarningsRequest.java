@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ValidateHcWarningsRequest extends TeaModel {
     /**
-     * <p>The IDs of the check items. Separate multiple check item IDs with commas (,).</p>
+     * <p>The IDs of the check items. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain check item IDs.
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the IDs of the check items.
      * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
      * </blockquote>
      * 
@@ -18,9 +18,9 @@ public class ValidateHcWarningsRequest extends TeaModel {
     public String checkIds;
 
     /**
-     * <p>The IDs of the risk items to verify. Separate multiple IDs with commas (,).</p>
+     * <p>The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain this parameter.
+     * <p>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the parameter value.
      * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
      * </blockquote>
      * 
@@ -31,13 +31,13 @@ public class ValidateHcWarningsRequest extends TeaModel {
     public String riskIds;
 
     /**
-     * <p>The status of the check items to verify.</p>
+     * <p>The status of the check items. Valid values:</p>
      * <ul>
-     * <li><p>1: Not passed</p>
+     * <li><p>1: Failed.</p>
      * </li>
-     * <li><p>3: Passed</p>
+     * <li><p>3: Passed.</p>
      * </li>
-     * <li><p>5: Expired</p>
+     * <li><p>5: Invalid.</p>
      * </li>
      * </ul>
      * 
@@ -48,9 +48,9 @@ public class ValidateHcWarningsRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The UUIDs of the servers to verify. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers to be verified. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain server UUIDs.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

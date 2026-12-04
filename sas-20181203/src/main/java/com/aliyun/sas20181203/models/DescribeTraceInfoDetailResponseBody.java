@@ -14,10 +14,10 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the API call. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call succeeded.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public String startId;
 
         /**
-         * <p>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-21 10:24:42</p>
@@ -195,7 +195,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
          * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-10-09T11:47Z</p>
+         * <p>Deprecated</p>
          */
         @NameInMap("GmtCreate")
         public Long gmtCreate;
@@ -204,7 +204,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
          * <p>The last modification time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2022-10-09T11:47Z</p>
+         * <p>Deprecated</p>
          */
         @NameInMap("GmtModified")
         public Long gmtModified;
@@ -240,9 +240,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
          * <p>The namespace.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>testNamespace</p>
          */
         @NameInMap("Namespace")
         public String namespace;
@@ -459,7 +457,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>Indicates whether more pages are available.</p>
+         * <p>Indicates whether a next page exists.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -468,7 +466,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Boolean hasMore;
 
         /**
-         * <p>The type of the neighbor node. The value is fixed to <strong>alert</strong>.</p>
+         * <p>The type of the neighbor node. The value is fixed as <strong>alert</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>alert</p>
@@ -518,7 +516,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The ID of the vertex.</p>
+         * <p>The vertex ID.</p>
          * 
          * <strong>example:</strong>
          * <p>a1d1fa39e5345dcef3f9712172xxxxxx</p>
@@ -542,7 +540,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public java.util.List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList> neighborList;
 
         /**
-         * <p>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-21 10:24:42</p>

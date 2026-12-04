@@ -14,9 +14,9 @@ public class GetCheckConfigRequest extends TeaModel {
     public String configId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account for the member account in the resource directory.</p>
+     * <p>The ID of the Alibaba Cloud account to which the resource directory member account belongs.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

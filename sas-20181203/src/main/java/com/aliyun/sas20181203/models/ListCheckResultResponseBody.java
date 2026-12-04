@@ -11,7 +11,7 @@ public class ListCheckResultResponseBody extends TeaModel {
     public java.util.List<ListCheckResultResponseBodyChecks> checks;
 
     /**
-     * <p>The paging information for a paged query.</p>
+     * <p>The page information for a paging query.</p>
      */
     @NameInMap("PageInfo")
     public ListCheckResultResponseBodyPageInfo pageInfo;
@@ -260,7 +260,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public String checkType;
 
         /**
-         * <p>The time of the first check.</p>
+         * <p>The timestamp of the first check, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1794153600000</p>
@@ -271,29 +271,29 @@ public class ListCheckResultResponseBody extends TeaModel {
         /**
          * <p>The asset subtype of the cloud service. Valid values:</p>
          * <ul>
-         * <li>When <strong>InstanceType</strong> is set to <strong>ECS</strong>, valid values are:<ul>
+         * <li>If <strong>InstanceType</strong> is set to <strong>ECS</strong>, valid values are:<ul>
          * <li><strong>INSTANCE</strong></li>
          * <li><strong>DISK</strong></li>
          * <li><strong>SECURITY_GROUP</strong></li>
          * </ul>
          * </li>
-         * <li>When <strong>InstanceType</strong> is set to <strong>ACR</strong>, valid values are:<ul>
+         * <li>If <strong>InstanceType</strong> is set to <strong>ACR</strong>, valid values are:<ul>
          * <li><strong>REPOSITORY_ENTERPRISE</strong></li>
          * <li><strong>REPOSITORY_PERSON</strong></li>
          * </ul>
          * </li>
-         * <li>When <strong>InstanceType</strong> is set to <strong>RAM</strong>, valid values are:<ul>
+         * <li>If <strong>InstanceType</strong> is set to <strong>RAM</strong>, valid values are:<ul>
          * <li><strong>ALIAS</strong></li>
          * <li><strong>USER</strong></li>
          * <li><strong>POLICY</strong></li>
          * <li><strong>GROUP</strong></li>
          * </ul>
          * </li>
-         * <li>When <strong>InstanceType</strong> is set to <strong>WAF</strong>, valid values are:<ul>
+         * <li>If <strong>InstanceType</strong> is set to <strong>WAF</strong>, valid values are:<ul>
          * <li><strong>DOMAIN</strong></li>
          * </ul>
          * </li>
-         * <li>When <strong>InstanceType</strong> is set to other values, valid values are:<ul>
+         * <li>If <strong>InstanceType</strong> is set to other values, valid values are:<ul>
          * <li><strong>INSTANCE</strong></li>
          * </ul>
          * </li>
@@ -308,28 +308,28 @@ public class ListCheckResultResponseBody extends TeaModel {
         /**
          * <p>The asset types of the cloud services. Valid values:</p>
          * <ul>
-         * <li><strong>ECS</strong>: cloud server.</li>
+         * <li><strong>ECS</strong>: Elastic Compute Service (ECS) server.</li>
          * <li><strong>SLB</strong>: load balancing.</li>
          * <li><strong>RDS</strong>: RDS database.</li>
          * <li><strong>MONGODB</strong>: MongoDB database.</li>
          * <li><strong>KVSTORE</strong>: Redis database.</li>
-         * <li><strong>ACR</strong>: ACR.</li>
-         * <li><strong>CSK</strong>: CSK.</li>
-         * <li><strong>VPC</strong>: VPC.</li>
+         * <li><strong>ACR</strong>: Container Registry.</li>
+         * <li><strong>CSK</strong>: Container Service for Kubernetes.</li>
+         * <li><strong>VPC</strong>: Virtual Private Cloud (VPC).</li>
          * <li><strong>ACTIONTRAIL</strong>: ActionTrail.</li>
-         * <li><strong>CDN</strong>: CDN.</li>
-         * <li><strong>CAS</strong>: Certificate Management Service [formerly SSL Certificates Service].</li>
+         * <li><strong>CDN</strong>: Content Delivery Network (CDN).</li>
+         * <li><strong>CAS</strong>: Certificate Management Service.</li>
          * <li><strong>RDC</strong>: Apsara Devops.</li>
-         * <li><strong>RAM</strong>: RAM.</li>
-         * <li><strong>DDOS</strong>: distributed deny service.</li>
-         * <li><strong>WAF</strong>: WAF.</li>
-         * <li><strong>OSS</strong>: access control.</li>
+         * <li><strong>RAM</strong>: Resource Access Management (RAM).</li>
+         * <li><strong>DDOS</strong>: distributed deny of service.</li>
+         * <li><strong>WAF</strong>: Web Application Firewall (WAF).</li>
+         * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
          * <li><strong>POLARDB</strong>: PolarDB.</li>
          * <li><strong>POSTGRESQL</strong>: PostgreSQL.</li>
-         * <li><strong>MSE</strong>: MSE.</li>
-         * <li><strong>NAS</strong>: NAS.</li>
-         * <li><strong>SDDP</strong>: SDDP.</li>
-         * <li><strong>EIP</strong>: EIP.</li>
+         * <li><strong>MSE</strong>: Microservices Engine (MSE).</li>
+         * <li><strong>NAS</strong>: File Storage NAS.</li>
+         * <li><strong>SDDP</strong>: Data Security Center.</li>
+         * <li><strong>EIP</strong>: Elastic IP Address (EIP).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -339,7 +339,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The timestamp of the last check. Unit: milliseconds.</p>
+         * <p>The timestamp of the latest check, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1657793398000</p>
@@ -348,7 +348,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public Long lastCheckTime;
 
         /**
-         * <p>Specifies whether remediation is supported. Valid values:</p>
+         * <p>Specifies whether repair is supported. Valid values:</p>
          * <ul>
          * <li><strong>SUPPORT_REPAIR</strong>: Supported.</li>
          * <li><strong>NOT_SUPPORT_REPAIR</strong>: Not supported.</li>
@@ -419,7 +419,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public Boolean trialPermission;
 
         /**
-         * <p>Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:</p>
+         * <p>Specifies whether the check item requires enabling ActionTrail data delivery for more than 30 days to build a behavior baseline. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Required.</li>
          * <li><strong>0</strong>: Not required.</li>
@@ -626,7 +626,7 @@ public class ListCheckResultResponseBody extends TeaModel {
 
     public static class ListCheckResultResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page during paging for a paged query.</p>
+         * <p>The number of entries returned on the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -635,7 +635,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page returned during paging for a paged query.</p>
+         * <p>The page number of the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -644,7 +644,7 @@ public class ListCheckResultResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned per page during paging for a paged query.</p>
+         * <p>The maximum number of entries per page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

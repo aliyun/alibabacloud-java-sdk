@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class OperateBucketScanTaskRequest extends TeaModel {
     /**
-     * <p>The bucket name.</p>
-     * <blockquote>
-     * <p>Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.</p>
-     * </blockquote>
+     * <p>The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).</p>
      * 
      * <strong>example:</strong>
      * <p>iboxpublic****</p>
@@ -19,7 +16,7 @@ public class OperateBucketScanTaskRequest extends TeaModel {
     /**
      * <p>The operation to perform on the bucket. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Cancel the scan task.</li>
+     * <li><strong>1</strong>: Cancel the scan.</li>
      * </ul>
      * 
      * <strong>example:</strong>

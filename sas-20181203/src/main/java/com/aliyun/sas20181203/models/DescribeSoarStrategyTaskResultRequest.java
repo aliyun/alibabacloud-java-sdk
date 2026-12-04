@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSoarStrategyTaskResultRequest extends TeaModel {
     /**
-     * <p>The condition parameter for task scheduling.</p>
+     * <p>The condition parameters for task scheduling.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;status&quot;:1}</p>
@@ -14,7 +14,7 @@ public class DescribeSoarStrategyTaskResultRequest extends TeaModel {
     public String condition;
 
     /**
-     * <p>The page number of the current page for a paged query.</p>
+     * <p>The current page number in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeSoarStrategyTaskResultRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries per page for a paged query.</p>
+     * <p>The maximum number of entries to return per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,9 +32,9 @@ public class DescribeSoarStrategyTaskResultRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the policy task.</p>
+     * <p>The ID of the strategy task.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeSoarStrategyTasks~~">DescribeSoarStrategyTasks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSoarStrategyTasks~~">DescribeSoarStrategyTasks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

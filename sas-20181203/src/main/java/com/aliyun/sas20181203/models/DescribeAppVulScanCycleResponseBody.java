@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAppVulScanCycleResponseBody extends TeaModel {
     /**
-     * <p>The application vulnerability scanning epoch.</p>
+     * <p>The application vulnerability scanning epoch. Valid values:</p>
      * <ul>
      * <li>1week</li>
      * <li>2weeks</li>

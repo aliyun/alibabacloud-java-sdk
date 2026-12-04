@@ -5,23 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateBatchUploadUrlRequest extends TeaModel {
     /**
-     * <p>The identifiers of files. Only MD5 hash values are supported.</p>
+     * <p>The list of file MD5 hashes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Md5List")
     public java.util.List<String> md5List;
 
     /**
-     * <p>The type of the file. Valid values:</p>
+     * <p>The file type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: unknown file</li>
-     * <li><strong>1</strong>: binary file</li>
-     * <li><strong>2</strong>: webshell file</li>
-     * <li><strong>4</strong>: script file</li>
+     * <li><strong>0</strong>: Unknown file type.</li>
      * </ul>
-     * <blockquote>
-     * <p>If you do not know the type of the file, set this parameter to <strong>0</strong>.</p>
-     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

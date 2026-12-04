@@ -39,9 +39,9 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     /**
      * <p>The policy classification type of the custom check item rule. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: Adds an associated standard.</li>
-     * <li><strong>REQUIREMENT</strong>: Adds an associated requirement.</li>
-     * <li><strong>SECTION</strong>: Adds an associated section.</li>
+     * <li><strong>STANDARD</strong>: Standard.</li>
+     * <li><strong>REQUIREMENT</strong>: Requirement.</li>
+     * <li><strong>SECTION</strong>: Section.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -52,6 +52,11 @@ public class UpdateCheckPolicyRequest extends TeaModel {
     public String policyType;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

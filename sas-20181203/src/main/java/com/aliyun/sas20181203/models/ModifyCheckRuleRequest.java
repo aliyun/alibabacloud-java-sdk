@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ModifyCheckRuleRequest extends TeaModel {
     /**
-     * <p>The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
+     * <p>The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.</p>
      */
     @NameInMap("AddInstanceList")
     public java.util.List<ModifyCheckRuleRequestAddInstanceList> addInstanceList;
 
     /**
-     * <p>The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
+     * <p>The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.</p>
      */
     @NameInMap("DeleteInstanceList")
     public java.util.List<ModifyCheckRuleRequestDeleteInstanceList> deleteInstanceList;
 
     /**
-     * <p>The whitelist effective end time.</p>
+     * <p>The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</p>
      * 
      * <strong>example:</strong>
      * <p>1774915200000</p>
@@ -26,7 +26,7 @@ public class ModifyCheckRuleRequest extends TeaModel {
     public Long effectEndTime;
 
     /**
-     * <p>The whitelist effective start time.</p>
+     * <p>The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</p>
      * 
      * <strong>example:</strong>
      * <p>1767225600000</p>
@@ -52,13 +52,22 @@ public class ModifyCheckRuleRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The rule ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to retrieve this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -71,7 +80,7 @@ public class ModifyCheckRuleRequest extends TeaModel {
     /**
      * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>WHITE</strong>: Whitelist.</li>
+     * <li><strong>WHITE</strong>: Adds to the whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -81,10 +90,10 @@ public class ModifyCheckRuleRequest extends TeaModel {
     public String ruleType;
 
     /**
-     * <p>The effective scope of the rule. Valid values:</p>
+     * <p>The effective scope of the modified rule:</p>
      * <ul>
-     * <li><strong>INSTNACE</strong>: Instance.</li>
-     * <li><strong>ITEM</strong>: Check item.</li>
+     * <li><strong>INSTNACE</strong>: instance.</li>
+     * <li><strong>ITEM</strong>: check item.</li>
      * </ul>
      * 
      * <strong>example:</strong>

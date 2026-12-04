@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainSecureSuggestsRequest extends TeaModel {
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>

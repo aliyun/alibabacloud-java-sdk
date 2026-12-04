@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class ListClusterPluginInfoRequest extends TeaModel {
     /**
-     * <p>The IDs of the clusters.</p>
+     * <p>The cluster IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListClusterPluginInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the plug-in.</p>
+     * <p>The name of the plugin.</p>
      * 
      * <strong>example:</strong>
      * <p>alihips</p>

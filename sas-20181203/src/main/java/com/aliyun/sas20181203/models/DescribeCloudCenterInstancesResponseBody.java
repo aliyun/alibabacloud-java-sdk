@@ -28,7 +28,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
     /**
      * <p>The result status of the API call. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call succeeded.</li>
+     * <li><strong>true</strong>: The API call is successful.</li>
      * <li><strong>false</strong>: The API call failed.</li>
      * </ul>
      * 
@@ -77,7 +77,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
 
     public static class DescribeCloudCenterInstancesResponseBodyInstances extends TeaModel {
         /**
-         * <p>Indicates whether security alerts exist on the asset. Valid values:</p>
+         * <p>Indicates whether the asset has security alerts. Valid values:</p>
          * <ul>
          * <li><strong>YES</strong>: Security alerts exist.</li>
          * <li><strong>NO</strong>: No security alerts exist.</li>
@@ -92,11 +92,11 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The application ID.</p>
          * <blockquote>
-         * <p>This field is returned only when <strong>Vendor</strong> is set to 9.</p>
+         * <p>This data is available only when <strong>Vendor</strong> is set to 9.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>123456</p>
          */
         @NameInMap("AppId")
         public String appId;
@@ -104,7 +104,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The application name.</p>
          * <blockquote>
-         * <p>This field is returned only when <strong>Vendor</strong> is set to 9.</p>
+         * <p>This data is available only when <strong>Vendor</strong> is set to 9.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -116,14 +116,14 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The type of the asset. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Cloud server.</li>
-         * <li><strong>1</strong>: Load balancing.</li>
-         * <li><strong>2</strong>: NAT gateway.</li>
-         * <li><strong>3</strong>: RDS database.</li>
-         * <li><strong>4</strong>: MongoDB database.</li>
-         * <li><strong>5</strong>: Redis database.</li>
-         * <li><strong>6</strong>: Container image.</li>
-         * <li><strong>7</strong>: Container.</li>
+         * <li><strong>0</strong>: Cloud server</li>
+         * <li><strong>1</strong>: Load balancing</li>
+         * <li><strong>2</strong>: NAT gateway</li>
+         * <li><strong>3</strong>: RDS database</li>
+         * <li><strong>4</strong>: MongoDB database</li>
+         * <li><strong>5</strong>: Redis database</li>
+         * <li><strong>6</strong>: Container image</li>
+         * <li><strong>7</strong>: Container</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -151,12 +151,12 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Long authModifyTime;
 
         /**
-         * <p>The authorization version of the asset. Valid values:
+         * <p>The authorization edition of the asset. Valid values:
          * &lt;props=&quot;china&quot;&gt;</p>
          * <ul>
          * <li><strong>1</strong>: Free Edition</li>
          * <li><strong>6</strong>: Anti-virus Edition</li>
-         * <li><strong>5</strong>: Advanced</li>
+         * <li><strong>5</strong>: Advanced Edition</li>
          * <li><strong>3</strong>: Enterprise Edition</li>
          * <li><strong>7</strong>: Ultimate Edition</li>
          * </ul>
@@ -176,11 +176,11 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer authVersion;
 
         /**
-         * <p>The specific name of the authorization version of the asset. Valid values:</p>
+         * <p>The specific name of the authorization edition of the asset. Valid values:</p>
          * <ul>
          * <li>Free Edition</li>
          * <li>Anti-virus Edition</li>
-         * <li>Advanced</li>
+         * <li>Advanced Edition</li>
          * <li>Enterprise Edition</li>
          * <li>Ultimate Edition</li>
          * </ul>
@@ -194,8 +194,8 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the asset is bound to an authorization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Bound.</li>
-         * <li><strong>false</strong>: Unbound.</li>
+         * <li><strong>true</strong>: The asset is bound to an authorization.</li>
+         * <li><strong>false</strong>: The asset is not bound to an authorization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Boolean bind;
 
         /**
-         * <p>Indicates whether the tamper-proofing authorization is bound. Valid values:</p>
+         * <p>Indicates whether the asset is bound to a web tamper-proofing authorization. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Yes.</li>
          * <li><strong>none</strong>: No.</li>
@@ -220,9 +220,9 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The online status of the client on the instance. Valid values:</p>
          * <ul>
-         * <li><strong>online</strong>: Online, which indicates that the Security Center agent on the asset is enabled.</li>
-         * <li><strong>offline</strong>: Offline, which indicates that the Security Center agent on the asset is disabled.</li>
-         * <li><strong>pause</strong>: Paused, which indicates that the Security Center agent on the asset is paused.</li>
+         * <li><strong>online</strong>: Online, which indicates that the agent on the asset is enabled.</li>
+         * <li><strong>offline</strong>: Offline, which indicates that the agent on the asset is disabled.</li>
+         * <li><strong>pause</strong>: Paused, which indicates that the agent on the asset is paused.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,11 +234,11 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The sub-status of the client on the instance. Valid values:</p>
          * <ul>
-         * <li><strong>online</strong>: Online, which indicates that the Security Center agent on the asset is enabled.</li>
-         * <li><strong>offline</strong>: Offline, which indicates that the Security Center agent on the asset is disabled.</li>
-         * <li><strong>pause</strong>: Paused, which indicates that the Security Center agent on the asset is paused.</li>
-         * <li><strong>uninstalled</strong>: Uninstalled, which indicates that the Security Center agent on the asset is not installed.</li>
-         * <li><strong>stopped</strong>: Stopped, which indicates that the server is shut down and the Security Center agent is stopped.</li>
+         * <li><strong>online</strong>: Online, which indicates that the agent on the asset is enabled.</li>
+         * <li><strong>offline</strong>: Offline, which indicates that the agent on the asset is disabled.</li>
+         * <li><strong>pause</strong>: Paused, which indicates that the agent on the asset is paused.</li>
+         * <li><strong>uninstalled</strong>: Uninstalled, which indicates that the agent on the asset is not installed.</li>
+         * <li><strong>stopped</strong>: Stopped, which indicates that the server where the asset resides is shut down.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -293,7 +293,10 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Long createdTime;
 
         /**
-         * <p>The identifier of the EDR authorization version currently used by the asset.</p>
+         * <p>The identifier of the EDR authorization edition currently used by the asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         @NameInMap("EdrAuthVersion")
         public String edrAuthVersion;
@@ -301,7 +304,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The exposure status of the asset. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Unexposed.</li>
+         * <li><strong>0</strong>: Not exposed.</li>
          * <li><strong>1</strong>: Exposed.</li>
          * </ul>
          * 
@@ -350,6 +353,9 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
 
         /**
          * <p>The type of free quota used by the asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>freeEnterprise</p>
          */
         @NameInMap("FreeType")
         public String freeType;
@@ -530,12 +536,10 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public String os;
 
         /**
-         * <p>The kernel version of the instance.</p>
+         * <p>The operating system name of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>CentOS 7.2 64-bit</p>
          */
         @NameInMap("OsName")
         public String osName;
@@ -550,7 +554,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer podCount;
 
         /**
-         * <p>The billing method of the protection version attached to the asset. Valid values:</p>
+         * <p>The billing method of the protection edition bound to the current asset. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Subscription.</li>
          * <li><strong>1</strong>: Pay-as-you-go.</li>
@@ -594,21 +598,21 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
          * <ul>
          * <li><strong>account</strong>: The number of accounts with unusual logons and successful brute-force attacks.</li>
          * <li><strong>appNum</strong>: The number of scanner vulnerabilities.</li>
-         * <li><strong>asapVulCount</strong>: The total number of high-severity vulnerabilities.</li>
+         * <li><strong>asapVulCount</strong>: The total number of high-priority vulnerabilities.</li>
          * <li><strong>baselineHigh</strong>: The number of high-risk baseline risks.</li>
          * <li><strong>baselineLow</strong>: The number of low-risk baseline risks.</li>
          * <li><strong>baselineMedium</strong>: The number of medium-risk baseline risks.</li>
          * <li><strong>baselineNum</strong>: The total number of cloud service configuration risks.</li>
          * <li><strong>cmsNum</strong>: The number of Web-CMS vulnerabilities.</li>
-         * <li><strong>containerAsap</strong>: The number of high-severity container vulnerabilities.</li>
-         * <li><strong>containerLater</strong>: The number of medium-severity container vulnerabilities.</li>
-         * <li><strong>containerNntf</strong>: The number of low-severity container vulnerabilities.</li>
-         * <li><strong>containerRemind</strong>: The number of reminder alerting for containers.</li>
-         * <li><strong>containerSerious</strong>: The number of urgent alerting for containers.</li>
-         * <li><strong>containerSuspicious</strong>: The number of suspicious alerting for containers.</li>
+         * <li><strong>containerAsap</strong>: The number of high-priority container vulnerabilities.</li>
+         * <li><strong>containerLater</strong>: The number of medium-priority container vulnerabilities.</li>
+         * <li><strong>containerNntf</strong>: The number of low-priority container vulnerabilities.</li>
+         * <li><strong>containerRemind</strong>: The number of reminder alertings for containers.</li>
+         * <li><strong>containerSerious</strong>: The number of urgent alertings for containers.</li>
+         * <li><strong>containerSuspicious</strong>: The number of suspicious alertings for containers.</li>
          * <li><strong>cveNum</strong>: The number of Linux software vulnerabilities.</li>
          * <li><strong>emgNum</strong>: The number of emergency vulnerabilities.</li>
-         * <li><strong>health</strong>: The number of unhandled baseline alerting.</li>
+         * <li><strong>health</strong>: The number of unhandled baseline alertings.</li>
          * <li><strong>imageBaselineHigh</strong>: The number of high-risk image baseline risks.</li>
          * <li><strong>imageBaselineLow</strong>: The number of low-risk image baseline risks.</li>
          * <li><strong>imageBaselineMedium</strong>: The number of medium-risk image baseline risks.</li>
@@ -616,17 +620,17 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
          * <li><strong>imageMaliciousFileRemind</strong>: The number of reminder malicious files in images.</li>
          * <li><strong>imageMaliciousFileSerious</strong>: The number of urgent malicious files in images.</li>
          * <li><strong>imageMaliciousFileSuspicious</strong>: The number of suspicious malicious files in images.</li>
-         * <li><strong>imageVulAsap</strong>: The number of high-severity image vulnerabilities.</li>
-         * <li><strong>imageVulLater</strong>: The number of medium-severity image vulnerabilities.</li>
-         * <li><strong>imageVulNntf</strong>: The number of low-severity image vulnerabilities.</li>
-         * <li><strong>laterVulCount</strong>: The number of medium-severity vulnerabilities.</li>
-         * <li><strong>newSuspicious</strong>: The number of alerting.</li>
-         * <li><strong>nntfVulCount</strong>: The number of low-severity vulnerabilities.</li>
-         * <li><strong>remindNum</strong>: The number of reminder alerting.</li>
+         * <li><strong>imageVulAsap</strong>: The number of high-priority image vulnerabilities.</li>
+         * <li><strong>imageVulLater</strong>: The number of medium-priority image vulnerabilities.</li>
+         * <li><strong>imageVulNntf</strong>: The number of low-priority image vulnerabilities.</li>
+         * <li><strong>laterVulCount</strong>: The number of medium-priority vulnerabilities.</li>
+         * <li><strong>newSuspicious</strong>: The number of alertings.</li>
+         * <li><strong>nntfVulCount</strong>: The number of low-priority vulnerabilities.</li>
+         * <li><strong>remindNum</strong>: The number of reminder alertings.</li>
          * <li><strong>scaNum</strong>: The number of software constituency parsing vulnerabilities.</li>
-         * <li><strong>seriousNum</strong>: The number of urgent alerting.</li>
-         * <li><strong>suspNum</strong>: The number of suspicious alerting.</li>
-         * <li><strong>suspicious</strong>: The total number of alerting.</li>
+         * <li><strong>seriousNum</strong>: The number of urgent alertings.</li>
+         * <li><strong>suspNum</strong>: The number of suspicious alertings.</li>
+         * <li><strong>suspicious</strong>: The total number of alertings.</li>
          * <li><strong>sysNum</strong>: The number of Windows system vulnerabilities.</li>
          * <li><strong>trojan</strong>: The number of trojans.</li>
          * <li><strong>uuid</strong>: The UUID of the asset.</li>
@@ -682,7 +686,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public String riskCount;
 
         /**
-         * <p>Indicates whether security risks exist on the asset. Valid values:</p>
+         * <p>Indicates whether the asset has security risks. Valid values:</p>
          * <ul>
          * <li><strong>YES</strong>: Yes.</li>
          * <li><strong>NO</strong>: No.</li>
@@ -704,7 +708,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer safeEventCount;
 
         /**
-         * <p>The service ID. This field has a value only when the instance is a serverless instance and belongs to the Machine Learning Platform for AI (PAI).</p>
+         * <p>The service ID. This parameter has a value only when the instance is a serverless instance and belongs to the PAI platform.</p>
          * 
          * <strong>example:</strong>
          * <p>dsw-76jlywunsif09bp15p</p>
@@ -715,8 +719,8 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The running status of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>Running</strong>: Running.</li>
-         * <li><strong>notRunning</strong>: Stopped.</li>
+         * <li><strong>Running</strong>: The instance is running.</li>
+         * <li><strong>notRunning</strong>: The instance is stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -744,7 +748,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public String tagId;
 
         /**
-         * <p>The custom tags of the Lingjun node. This field is returned only when the instance is a Lingjun instance.</p>
+         * <p>The custom tags of the Lingjun node. This value is returned only when the instance is a Lingjun instance.</p>
          * 
          * <strong>example:</strong>
          * <p>app:test,type:lingjun</p>
@@ -764,13 +768,13 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         /**
          * <p>The vendor of the asset. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Alibaba Cloud.</li>
-         * <li><strong>1</strong>: Non-Alibaba Cloud.</li>
-         * <li><strong>2</strong>: IDC.</li>
-         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>, <strong>14</strong>, <strong>16</strong>: Other cloud providers.</li>
-         * <li><strong>8</strong>: Simple Application Server.</li>
-         * <li><strong>9</strong>: Serverless App Engine (SAE).</li>
-         * <li><strong>10</strong>: Machine Learning Platform for AI (PAI).</li>
+         * <li><strong>0</strong>: Alibaba Cloud asset</li>
+         * <li><strong>1</strong>: Non-Alibaba Cloud asset</li>
+         * <li><strong>2</strong>: IDC asset</li>
+         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>, <strong>14</strong>, <strong>16</strong>: Other cloud assets</li>
+         * <li><strong>8</strong>: Lightweight asset</li>
+         * <li><strong>9</strong>: SAE</li>
+         * <li><strong>10</strong>: PAI</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -783,18 +787,18 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
          * <p>The name of the service provider for the asset.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li><strong>ALIYUN</strong>: Alibaba Cloud.</li>
-         * <li><strong>OUT</strong>: Third-party.</li>
-         * <li><strong>IDC</strong>: IDC.</li>
-         * <li><strong>TENCENT</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-         * <li><strong>Microsoft</strong>: Microsoft Azure.</li>
-         * <li><strong>AWS</strong>: AWS.</li>
-         * <li><strong>TRIPARTITE</strong>: Simple Application Server.</li>
-         * <li><strong>SAE</strong>: SAE.</li>
-         * <li><strong>PAI</strong>: PAI.</li>
-         * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
-         * <li><strong>google</strong>: Google Cloud.</li>
+         * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
+         * <li><strong>OUT</strong>: Non-Alibaba Cloud</li>
+         * <li><strong>IDC</strong>: IDC</li>
+         * <li><strong>TENCENT</strong>: Other cloud providers</li>
+         * <li><strong>HUAWEICLOUD</strong>: Other cloud providers</li>
+         * <li><strong>Microsoft</strong>: Other cloud providers</li>
+         * <li><strong>AWS</strong>: Other cloud providers</li>
+         * <li><strong>TRIPARTITE</strong>: Simple Application Server</li>
+         * <li><strong>SAE</strong>: SAE</li>
+         * <li><strong>PAI</strong>: PAI</li>
+         * <li><strong>VOLCENGINE</strong>: Other cloud providers</li>
+         * <li><strong>google</strong>: Other cloud providers</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -840,7 +844,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer vulCount;
 
         /**
-         * <p>Indicates whether vulnerabilities exist on the instance. Valid values:</p>
+         * <p>Indicates whether the instance has vulnerabilities. Valid values:</p>
          * <ul>
          * <li><strong>YES</strong>: Vulnerabilities exist.</li>
          * <li><strong>NO</strong>: No vulnerabilities exist.</li>
@@ -1357,7 +1361,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
 
     public static class DescribeCloudCenterInstancesResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of assets returned on the current page.</p>
+         * <p>The number of assets displayed on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1366,7 +1370,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The current page number for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1375,7 +1379,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The NextToken value returned when the NextToken pagination method is used.</p>
+         * <p>The NextToken value returned for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>B604532DEF982B875E8360A6EFA3B***</p>
@@ -1384,7 +1388,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The number of assets returned per page in a paging query. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
+         * <p>The number of assets displayed on each page for a paging query. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -1393,7 +1397,7 @@ public class DescribeCloudCenterInstancesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of queried assets.</p>
+         * <p>The total number of assets returned.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class OperateAgentClientInstallRequest extends TeaModel {
     /**
-     * <p>The IDs of the servers on which you want to install the Security Center agent. Separate multiple IDs with commas (,).</p>
+     * <p>The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</p>
      * <blockquote>
-     * <p>: You must specify at least one of <strong>InstanceIds</strong> and <strong>Uuids</strong>. If you specify <strong>InstanceIds</strong>, you must also specify <strong>Region</strong> and <strong>Os</strong>.</p>
+     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to successfully call this operation. If you specify <strong>InstanceIds</strong>, you must also specify <strong>Region</strong> and <strong>Os</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -30,10 +30,12 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The operating system of the servers. Valid values:</p>
+     * <p>The operating system of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>linux</strong></li>
-     * <li><strong>windows</strong></li>
+     * <li><p><strong>linux</strong>: Linux</p>
+     * </li>
+     * <li><p><strong>windows</strong>: Windows</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,13 +45,18 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String os;
 
     /**
-     * <p>The region where the servers reside. Valid values include the following regions:</p>
+     * <p>The region where the server resides. This includes but is not limited to the following regions:</p>
      * <ul>
-     * <li>cn-hangzhou: China (Hangzhou)</li>
-     * <li>cn-beijing: China (Beijing)</li>
-     * <li>cn-shanghai: China (Shanghai)</li>
-     * <li>cn-zhangjiakou: China (Zhangjiakou)</li>
-     * <li>cn-shenzhen: China (Shenzhen)</li>
+     * <li><p>cn-hangzhou: Hangzhou</p>
+     * </li>
+     * <li><p>cn-beijing: Beijing</p>
+     * </li>
+     * <li><p>cn-shanghai: Shanghai</p>
+     * </li>
+     * <li><p>cn-zhangjiakou: Zhangjiakou</p>
+     * </li>
+     * <li><p>cn-shenzhen: Shenzhen</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,9 +66,9 @@ public class OperateAgentClientInstallRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The UUIDs of the servers on which you want to install the Security Center agent. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You must specify at least one of the <strong>InstanceIds</strong> and <strong>Uuids</strong> parameters before you can call this operation.</p>
+     * <p>You must specify either <strong>InstanceIds</strong> or <strong>Uuids</strong> to successfully call this operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

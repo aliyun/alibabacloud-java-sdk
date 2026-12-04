@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudCenterInstancesRequest extends TeaModel {
     /**
-     * <p>The search conditions for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.</p>
+     * <p>The search conditions for assets. This parameter is in JSON format. Note that the parameter is case-sensitive.</p>
      * <blockquote>
-     * <p>You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
+     * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
      * <li><strong>0</strong>: Alibaba Cloud asset</li>
      * <li><strong>1</strong>: non-Alibaba Cloud asset</li>
      * <li><strong>2</strong>: IDC asset</li>
-     * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>, <strong>14</strong>, and <strong>16</strong>: asset on other cloud platforms</li>
+     * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>, <strong>14</strong>, and <strong>16</strong>: other cloud assets</li>
      * <li><strong>8</strong>: lightweight asset</li>
      * <li><strong>9</strong>: SAE</li>
      * <li><strong>10</strong>: PAI</li>
@@ -44,7 +44,7 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     public String flags;
 
     /**
-     * <p>The importance of the asset. Valid values:</p>
+     * <p>The importance level of the asset. Valid values:</p>
      * <ul>
      * <li><strong>2</strong>: important asset</li>
      * <li><strong>1</strong>: general asset</li>
@@ -73,8 +73,8 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     /**
      * <p>The logical relationship between multiple search conditions. Default value: <strong>OR</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The logical relationship between multiple search conditions is <strong>OR</strong>.</li>
-     * <li><strong>AND</strong>: The logical relationship between multiple search conditions is <strong>AND</strong>.</li>
+     * <li><strong>OR</strong>: The logical relationship between multiple search conditions is OR.</li>
+     * <li><strong>AND</strong>: The logical relationship between multiple search conditions is AND.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,7 +100,7 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     public String machineTypes;
 
     /**
-     * <p>The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first query.</p>
+     * <p>The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first retrieval.</p>
      * 
      * <strong>example:</strong>
      * <p>E17B501887A2D3AA5E8360A6EFA3B***</p>
@@ -111,8 +111,8 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     /**
      * <p>Specifies whether to internationalize the default group <strong>Ungrouped</strong>. Default value: <strong>false</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: does not internationalize the default group. If the value of the GroupTrace response parameter is the default group <strong>Ungrouped</strong> in Security Center, <strong>Ungrouped</strong> is still displayed as <strong>Ungrouped</strong>.</li>
-     * <li><strong>false</strong>: internationalizes the default group. If the value of the GroupTrace response parameter is the default group <strong>Ungrouped</strong> in Security Center, <strong>Ungrouped</strong> is displayed as <strong>default</strong>.</li>
+     * <li><strong>true</strong>: Does not internationalize the default group. If the value of the GroupTrace response parameter is the default group <strong>Ungrouped</strong> in Security Center, <strong>Ungrouped</strong> is displayed.</li>
+     * <li><strong>false</strong>: Internationalizes the default group. If the value of the GroupTrace response parameter is the default group <strong>Ungrouped</strong> in Security Center, <strong>default</strong> is displayed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     public Boolean noGroupTrace;
 
     /**
-     * <p>The number of Asset entries to display on each page when you configure paging for a paged query through Settings. Default value: <strong>20</strong>, which indicates that 20 pieces of Asset information are displayed on each page.</p>
+     * <p>The Settings for the number of assets to return on each page during a paged query. Default value: <strong>20</strong>, which indicates that 20 entries of asset information are displayed during paging.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -141,7 +141,7 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</p>
+     * <p>The ID of the Alibaba Cloud account that is one of the member accounts in the resource folder.</p>
      * <blockquote>
      * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -153,10 +153,10 @@ public class DescribeCloudCenterInstancesRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:</p>
+     * <p>Specifies whether to use the NextToken method to retrieve the asset list. If you use this parameter, the TotalCount parameter is not returned. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: uses the NextToken method.</li>
-     * <li><strong>false</strong>: does not use the NextToken method.</li>
+     * <li><strong>true</strong>: Uses the NextToken method.</li>
+     * <li><strong>false</strong>: Does not use the NextToken method.</li>
      * </ul>
      * 
      * <strong>example:</strong>

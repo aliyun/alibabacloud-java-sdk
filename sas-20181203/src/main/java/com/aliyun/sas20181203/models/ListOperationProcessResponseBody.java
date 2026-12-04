@@ -56,7 +56,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
 
     public static class ListOperationProcessResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of entries displayed on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -65,7 +65,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page returned for a paged query during paging.</p>
+         * <p>The page number of the current page displayed during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -150,7 +150,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String checkName;
 
         /**
-         * <p>The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.</p>
+         * <p>The final check result of the current check: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. If the desired state is not reached, this parameter is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -204,7 +204,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Integer finishCount;
 
         /**
-         * <p>Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.</p>
+         * <p>Specifies whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -213,7 +213,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Boolean hasRisk;
 
         /**
-         * <p>The Asset instance ID for the current real-time check.</p>
+         * <p>The instance ID of the asset for the current real-time check.</p>
          * 
          * <strong>example:</strong>
          * <p>i-example001</p>
@@ -222,7 +222,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.</p>
+         * <p>The previous desired state of the same asset and the same check item: 3 indicates passed, 5 indicates failed, 6 indicates execution timed out, and 7 indicates detection failed. A value of 0 indicates no history, and an empty value indicates unknown. Intermediate states are not overwritten.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -231,7 +231,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Integer previousStatus;
 
         /**
-         * <p>The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.</p>
+         * <p>The reason code for the end of the real-time task. For specific values and meanings, refer to the detailed description.</p>
          * 
          * <strong>example:</strong>
          * <p>asset-not-found</p>
@@ -240,7 +240,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String reasonCode;
 
         /**
-         * <p>The reason message for the termination of the real-time task, which corresponds to ReasonCode.</p>
+         * <p>The reason description for the end of the real-time task, which corresponds to ReasonCode.</p>
          * 
          * <strong>example:</strong>
          * <p>The asset does not exist or is no longer visible</p>
@@ -249,7 +249,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String reasonMessage;
 
         /**
-         * <p>The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.</p>
+         * <p>The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only desired states are compared.</p>
          * 
          * <strong>example:</strong>
          * <p>CHANGED</p>
@@ -258,7 +258,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String resultChange;
 
         /**
-         * <p>Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.</p>
+         * <p>Specifies whether the final result of the current check is different from that of the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -276,7 +276,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String riskChange;
 
         /**
-         * <p>Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.</p>
+         * <p>Specifies whether the risk conclusion of the current check is different from that of the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -285,7 +285,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Boolean riskChanged;
 
         /**
-         * <p>The identifier of the cloud service that triggered the current real-time check.</p>
+         * <p>The identifier of the cloud service that triggers the current real-time check.</p>
          * 
          * <strong>example:</strong>
          * <p>Ecs</p>
@@ -303,7 +303,7 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The check task status codes. Valid values:</p>
+         * <p>The check task status code. Valid values:</p>
          * <ul>
          * <li>0: Not started.</li>
          * <li>1: Checking.</li>
@@ -339,13 +339,13 @@ public class ListOperationProcessResponseBody extends TeaModel {
         public String taskSource;
 
         /**
-         * <p>The task types. Valid values:</p>
+         * <p>The task type. Valid values:</p>
          * <ul>
          * <li>CHECK_ALL: Full check.</li>
-         * <li>CHECK_POLICY: Checks executed based on the check items in the configured policy.</li>
-         * <li>CHECK_SCHEDULE: Scheduled checks.</li>
-         * <li>CHECK_ITEM: Checks based on specified check items.</li>
-         * <li>CHECK_INSTANCE: Checks based on specified check items and instances.</li>
+         * <li>CHECK_POLICY: Check executed based on the check items of the configured policy.</li>
+         * <li>CHECK_SCHEDULE: Scheduled check.</li>
+         * <li>CHECK_ITEM: Check executed based on specified check items.</li>
+         * <li>CHECK_INSTANCE: Check executed based on specified check items and instances.</li>
          * </ul>
          * 
          * <strong>example:</strong>

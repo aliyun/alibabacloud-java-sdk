@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCheckItemRequest extends TeaModel {
     /**
-     * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -16,8 +16,8 @@ public class ListCheckItemRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListCheckItemRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to display per page during paging in a paged query. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return per page in a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -36,6 +36,11 @@ public class ListCheckItemRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

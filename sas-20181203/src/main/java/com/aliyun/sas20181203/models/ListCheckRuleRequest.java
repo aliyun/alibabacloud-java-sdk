@@ -46,8 +46,8 @@ public class ListCheckRuleRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese</li>
-     * <li>en: English</li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,13 +65,22 @@ public class ListCheckRuleRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The rule type. Default value: <strong>WHITE</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>WHITE</strong>: whitelist</li>
+     * <li><strong>WHITE</strong>: Whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,8 +92,8 @@ public class ListCheckRuleRequest extends TeaModel {
     /**
      * <p>The effective scope of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>INSTNACE</strong>: instance</li>
-     * <li><strong>ITEM</strong>: check item</li>
+     * <li><strong>INSTNACE</strong>: Instance.</li>
+     * <li><strong>ITEM</strong>: Check item.</li>
      * </ul>
      * 
      * <strong>example:</strong>

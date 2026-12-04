@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWhiteListRequest extends TeaModel {
     /**
-     * <p>The image repository ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the image registry. You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to retrieve the value of this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,11 +15,11 @@ public class UpdateWhiteListRequest extends TeaModel {
     public Long registryId;
 
     /**
-     * <p>The whitelist. Separate multiple whitelisted addresses with commas (,).</p>
+     * <p>The whitelist. If you specify multiple IP addresses to be added to the whitelist, separate them with semicolons (;). You can specify up to 20 IP addresses. Each entry supports a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the validation fails and an IllegalParameter error (HTTP 400, error code -101) is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>192.168.XXX.XXX,192.180.XXX.XXX</p>
+     * <p>192.168.XXX.XXX;192.180.XXX.XXX</p>
      */
     @NameInMap("WhiteList")
     public String whiteList;

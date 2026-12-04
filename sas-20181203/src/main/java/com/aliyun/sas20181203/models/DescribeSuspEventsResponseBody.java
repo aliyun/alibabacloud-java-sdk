@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSuspEventsResponseBody extends TeaModel {
     /**
-     * <p>The number of entries displayed on the current page in a paging query.</p>
+     * <p>The number of entries displayed on the current page during a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page during a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries that can be displayed on each page in a paging query.</p>
+     * <p>The maximum number of entries displayed per page during a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -186,10 +186,10 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
 
     public static class DescribeSuspEventsResponseBodySuspEventsEventNotes extends TeaModel {
         /**
-         * <p>The note content.</p>
+         * <p>The note.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test</p>
+         * <p>The alert is confirmed as a false positive and added to the whitelist</p>
          */
         @NameInMap("Note")
         public String note;
@@ -204,7 +204,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Long noteId;
 
         /**
-         * <p>The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-09-26 01:51:01</p>
@@ -332,7 +332,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String alarmEventTypeDisplay;
 
         /**
-         * <p>The unique ID of the alert event.</p>
+         * <p>The unique identifier of the alert event.</p>
          * 
          * <strong>example:</strong>
          * <p>8df914418f****</p>
@@ -359,7 +359,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Boolean autoBreaking;
 
         /**
-         * <p>Indicates whether the alert event can be handled online, such as isolation. Valid values:</p>
+         * <p>Indicates whether the alert event can be handled online, such as by isolation. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Supported.</li>
          * <li><strong>false</strong>: Not supported.</li>
@@ -372,10 +372,10 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Boolean canBeDealOnLine;
 
         /**
-         * <p>Indicates whether the false positive mark can be unmarked. Valid values:</p>
+         * <p>Indicates whether you can unmark the alerting event as a false positive. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The mark can be unmarked.</li>
-         * <li><strong>false</strong>: The mark cannot be unmarked.</li>
+         * <li><strong>true</strong>: You can unmark the event.</li>
+         * <li><strong>false</strong>: You cannot unmark the event.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -398,7 +398,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Boolean containHwMode;
 
         /**
-         * <p>The ID of the container.</p>
+         * <p>The container ID.</p>
          * 
          * <strong>example:</strong>
          * <p>container_1648601865161_14925_02_000****</p>
@@ -407,7 +407,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String containerId;
 
         /**
-         * <p>The ID of the container image.</p>
+         * <p>The container image ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sha256:2e5a3b0ae5f452b3cb458789a9a7542ef40035a84318469a8528c5e444db1****</p>
@@ -416,7 +416,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String containerImageId;
 
         /**
-         * <p>The name of the container image.</p>
+         * <p>The container image name.</p>
          * 
          * <strong>example:</strong>
          * <p>centos7_apache:v1.0.1</p>
@@ -491,14 +491,14 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         /**
          * <p>The status of the alert event. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Pending.</li>
-         * <li><strong>2</strong>: Ignored.</li>
-         * <li><strong>4</strong>: Handled.</li>
-         * <li><strong>8</strong>: Marked as false positive.</li>
-         * <li><strong>16</strong>: Processing.</li>
-         * <li><strong>32</strong>: Processed.</li>
-         * <li><strong>64</strong>: Expired.</li>
-         * <li><strong>604</strong>: Marked as false positive by the system.</li>
+         * <li><strong>1</strong>: PENDING (Pending)</li>
+         * <li><strong>2</strong>: IGNORE (Ignored)</li>
+         * <li><strong>4</strong>: HANDLED (Confirmed)</li>
+         * <li><strong>8</strong>: FAULT (Marked as false positive)</li>
+         * <li><strong>16</strong>: DEALING (Processing)</li>
+         * <li><strong>32</strong>: DONE (Handled)</li>
+         * <li><strong>64</strong>: EXPIRE (Expired)</li>
+         * <li><strong>604</strong>: SYSTEM_FAULT (Marked as false positive by the system)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -530,7 +530,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Boolean hasTraceInfo;
 
         /**
-         * <p>The unique ID of the alert event.</p>
+         * <p>The unique identifier of the alert event.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -623,7 +623,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
          * <p>The name of the Kubernetes node.</p>
          * 
          * <strong>example:</strong>
-         * <p>N/A</p>
+         * <p>cn-hangzhou.10.188.139.**</p>
          */
         @NameInMap("K8sNodeName")
         public String k8sNodeName;
@@ -651,7 +651,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public Boolean largeModel;
 
         /**
-         * <p>The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-09-26 01:51:01</p>
@@ -671,9 +671,9 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         /**
          * <p>The severity level of the alert event. Valid values:</p>
          * <ul>
-         * <li><strong>serious</strong>: Critical.</li>
-         * <li><strong>suspicious</strong>: Suspicious.</li>
-         * <li><strong>remind</strong>: Reminder.</li>
+         * <li><strong>serious</strong>: Urgent</li>
+         * <li><strong>suspicious</strong>: Suspicious</li>
+         * <li><strong>remind</strong>: Reminder</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -685,8 +685,8 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         /**
          * <p>The status of the malicious behavior defense rule. Valid values:</p>
          * <ul>
-         * <li><strong>open</strong>: Enabled.</li>
-         * <li><strong>close</strong>: Disabled.</li>
+         * <li><strong>open</strong>: Enabled</li>
+         * <li><strong>close</strong>: Disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -720,7 +720,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-09-26 01:51:01</p>
@@ -767,8 +767,8 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         /**
          * <p>The product edition that supports the detection of the alert event. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Basic edition.</li>
-         * <li><strong>1</strong>: Enterprise edition.</li>
+         * <li><strong>0</strong>: Basic edition</li>
+         * <li><strong>1</strong>: Enterprise edition</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -787,7 +787,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String securityEventIds;
 
         /**
-         * <p>The Alibaba Cloud account ID that generated the alerting.</p>
+         * <p>The Alibaba Cloud account ID that generated the alerting event.</p>
          * 
          * <strong>example:</strong>
          * <p>196072141348****</p>
@@ -843,7 +843,7 @@ public class DescribeSuspEventsResponseBody extends TeaModel {
         public String uuid;
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c2051775877374cccbf68af596e6****</p>

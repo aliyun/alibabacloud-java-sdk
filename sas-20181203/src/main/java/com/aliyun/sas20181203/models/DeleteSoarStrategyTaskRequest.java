@@ -7,7 +7,7 @@ public class DeleteSoarStrategyTaskRequest extends TeaModel {
     /**
      * <p>The ID of the policy task that is in the waiting state.</p>
      * <blockquote>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2837958.html">DescribeSoarStrategyTasks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2837958.html">DescribeSoarStrategyTasks</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

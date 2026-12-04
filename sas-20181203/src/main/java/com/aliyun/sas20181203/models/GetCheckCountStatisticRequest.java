@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCheckCountStatisticRequest extends TeaModel {
     /**
-     * <p>The language parameter.</p>
+     * <p>The language.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -14,9 +14,9 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
      * <blockquote>
-     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,16 +41,16 @@ public class GetCheckCountStatisticRequest extends TeaModel {
     public String statisticType;
 
     /**
-     * <p>The task sources.</p>
+     * <p>The task source.</p>
      * 
      * <strong>example:</strong>
-     * <p>zh</p>
+     * <p>[&quot;YAO_CHI&quot;]</p>
      */
     @NameInMap("TaskSources")
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The list of cloud providers.</p>
+     * <p>The list of cloud service providers.</p>
      */
     @NameInMap("Vendors")
     public java.util.List<String> vendors;

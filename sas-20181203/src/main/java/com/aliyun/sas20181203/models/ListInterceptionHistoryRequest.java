@@ -35,13 +35,13 @@ public class ListInterceptionHistoryRequest extends TeaModel {
      * <p>The alert name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Unusual access</p>
+     * <p>Abnormal access</p>
      */
     @NameInMap("HistoryName")
     public String historyName;
 
     /**
-     * <p>The type of the unusual event.</p>
+     * <p>The type of the abnormal event.</p>
      */
     @NameInMap("InterceptionTypes")
     public java.util.List<Integer> interceptionTypes;

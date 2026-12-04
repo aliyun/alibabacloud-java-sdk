@@ -14,19 +14,19 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public String configId;
 
     /**
-     * <p>The periodic check time.</p>
+     * <p>The days of the week for periodic checks.</p>
      */
     @NameInMap("CycleDays")
     public java.util.List<Integer> cycleDays;
 
     /**
-     * <p>The list of days when the policy cycle is monthly.</p>
+     * <p>The list of days of the month when the policy cycle is monthly.</p>
      */
     @NameInMap("DaysOfMonth")
     public java.util.List<Integer> daysOfMonth;
 
     /**
-     * <p>Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:</p>
+     * <p>Specifies whether to enable checks by default when new check items are added to the selected regulations. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled.</li>
      * <li><strong>false</strong>: Disabled.</li>
@@ -52,12 +52,12 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Boolean enableAutoCheck;
 
     /**
-     * <p>The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.</p>
+     * <p>The end time of the check period, indicating the hour of the day. The start time and end time of the query can only be selected from the following time intervals:</p>
      * <ul>
      * <li><strong>0 to 6</strong>: When the start time is 0, the end time must be set to 6 on the same day.</li>
      * <li><strong>6 to 12</strong>: When the start time is 6, the end time must be set to 12 on the same day.</li>
      * <li><strong>12 to 18</strong>: When the start time is 12, the end time must be set to 18 on the same day.</li>
-     * <li><strong>18 to 24</strong>: When the start time is 18, the end time must be set to 24 on the same day. The unit is hours (h).</li>
+     * <li><strong>18 to 24</strong>: When the start time is 18, the end time must be set to 24 on the same day. Unit: hours.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public Integer endTimeSeconds;
 
     /**
-     * <p>Indicates whether the requested ConfigId has a corresponding policy.</p>
+     * <p>Indicates whether a policy corresponding to the requested ConfigId exists.</p>
      */
     @NameInMap("Exists")
     public Boolean exists;
@@ -84,10 +84,10 @@ public class GetCheckConfigResponseBody extends TeaModel {
     /**
      * <p>The frequency type. Valid values:</p>
      * <ul>
-     * <li>DAILY: Daily.</li>
-     * <li>WEEKLY: Weekly.</li>
-     * <li>MONTHLY: Monthly.</li>
-     * <li>6HOURLY: Every 6 hours.</li>
+     * <li>DAILY: daily</li>
+     * <li>WEEKLY: weekly</li>
+     * <li>MONTHLY: monthly</li>
+     * <li>6HOURLY: every 6 hours</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
     public java.util.List<GetCheckConfigResponseBodyStandards> standards;
 
     /**
-     * <p>The start time of the check time period, which indicates the hour of the day. The unit is hours (h).</p>
+     * <p>The start time of the check period, indicating the hour of the day. Unit: hours.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -145,7 +145,7 @@ public class GetCheckConfigResponseBody extends TeaModel {
      * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>Default policy</p>
      */
     @NameInMap("StrategyName")
     public String strategyName;
@@ -360,9 +360,9 @@ public class GetCheckConfigResponseBody extends TeaModel {
         /**
          * <p>The type of the check item. Valid values:</p>
          * <ul>
-         * <li><strong>RISK</strong>: Cloud service configuration management.</li>
-         * <li><strong>IDENTITY_PERMISSION</strong>: Identity and permission management.</li>
-         * <li><strong>COMPLIANCE</strong>: Compliance.</li>
+         * <li><strong>RISK</strong>: cloud service configuration management</li>
+         * <li><strong>IDENTITY_PERMISSION</strong>: identity and permission management</li>
+         * <li><strong>COMPLIANCE</strong>: compliance</li>
          * </ul>
          * 
          * <strong>example:</strong>

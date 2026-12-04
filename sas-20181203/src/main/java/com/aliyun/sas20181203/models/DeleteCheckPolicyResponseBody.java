@@ -62,9 +62,9 @@ public class DeleteCheckPolicyResponseBody extends TeaModel {
         /**
          * <p>The policy type of the custom check item rule. Valid values:</p>
          * <ul>
-         * <li><strong>STANDARD</strong>: standard</li>
-         * <li><strong>REQUIREMENT</strong>: requirement</li>
-         * <li><strong>SECTION</strong>: section</li>
+         * <li><strong>STANDARD</strong>: standard policy</li>
+         * <li><strong>REQUIREMENT</strong>: requirement policy</li>
+         * <li><strong>SECTION</strong>: section policy</li>
          * </ul>
          * 
          * <strong>example:</strong>

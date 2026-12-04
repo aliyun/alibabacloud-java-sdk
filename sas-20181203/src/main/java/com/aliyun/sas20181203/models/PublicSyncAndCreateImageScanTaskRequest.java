@@ -5,23 +5,27 @@ import com.aliyun.tea.*;
 
 public class PublicSyncAndCreateImageScanTaskRequest extends TeaModel {
     /**
-     * <p>The information about the images to be imported to the asset center. This parameter is in JSON format and contains the following fields:</p>
+     * <p>The information about the image to be imported to the asset center. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
      * <li><strong>RegistryType</strong>: The type of the image repository. Valid values:<ul>
-     * <li>acr</li>
-     * <li>harbor</li>
-     * <li>quay</li>
+     * <li>acr: ACR Enterprise Edition</li>
+     * <li>defaultAcr: default ACR</li>
+     * <li>acrInner: internal ACR</li>
+     * <li>harbor: Harbor</li>
+     * <li>quay: Quay</li>
+     * <li>gitlab: GitLab</li>
+     * <li>dockerhub: Docker Hub</li>
      * </ul>
      * </li>
      * <li><strong>RepoId</strong>: The ID of the image repository.</li>
-     * <li><strong>InstanceId</strong>: The ID of the ACR instance.</li>
+     * <li><strong>InstanceId</strong>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.</li>
      * <li><strong>RepoNamespace</strong>: The namespace of the image repository.</li>
      * <li><strong>RegionId</strong>: The region ID of the image.</li>
      * <li><strong>RepoName</strong>: The name of the image repository.</li>
-     * <li><strong>Digest</strong>: The digest of the image.</li>
-     * <li><strong>Tag</strong>: The tag of the image.</li>
-     * <li><strong>CreateTime</strong>: The timestamp when the image was created. Unit: milliseconds.</li>
-     * <li><strong>UpdateTime</strong>: The timestamp when the image was updated. Unit: milliseconds.</li>
+     * <li><strong>Digest</strong>: The summary of the image.</li>
+     * <li><strong>Tag</strong>: The label of the image.</li>
+     * <li><strong>CreateTime</strong>: The UNIX timestamp when the image was created. Unit: milliseconds.</li>
+     * <li><strong>UpdateTime</strong>: The UNIX timestamp when the image was updated. Unit: milliseconds.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

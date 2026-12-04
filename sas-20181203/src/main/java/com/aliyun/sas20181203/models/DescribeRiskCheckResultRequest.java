@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRiskCheckResultRequest extends TeaModel {
     /**
-     * <p>The cloud service whose configuration check results you want to query. For more information about the check items for the cloud service, see the check item table in the &quot;Response parameters&quot; section of this topic.</p>
+     * <p>Specifies the type of the Alibaba Cloud service to query. For more information about the risk check items corresponding to each service type, see the risk check item table after the response parameters in this topic.</p>
      * 
      * <strong>example:</strong>
      * <p>RDS</p>
@@ -14,7 +14,7 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public String assetType;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the page number of the returned page. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,23 +23,17 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The type of the check item that you want to query. Valid values:</p>
+     * <p>Specifies the type of the check item to query. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: identity authentication and permissions</p>
-     * </li>
-     * <li><p><strong>2</strong>: network access control</p>
-     * </li>
-     * <li><p><strong>3</strong>: log audit</p>
-     * </li>
-     * <li><p><strong>4</strong>: data security</p>
-     * </li>
-     * <li><p><strong>5</strong>: monitoring and alerting</p>
-     * </li>
-     * <li><p><strong>6</strong>: basic security protection</p>
-     * </li>
+     * <li><strong>1</strong>: Identity authentication and permissions</li>
+     * <li><strong>2</strong>: Network access control</li>
+     * <li><strong>3</strong>: Log audit</li>
+     * <li><strong>4</strong>: Data security</li>
+     * <li><strong>5</strong>: Monitoring and alerting</li>
+     * <li><strong>6</strong>: Basic security protection</li>
      * </ul>
      * <blockquote>
-     * <p>If you do not specify this parameter, all types of check items are queried.</p>
+     * <p>If you do not specify the check item type, all check item types are queried by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -49,7 +43,7 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>An array that consists of the IDs of check items. For more information about the check item, see the check item table in the &quot;Response parameters&quot; section of this topic.</p>
+     * <p>The IDs of the check items. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -58,12 +52,10 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public java.util.List<String> itemIds;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +65,7 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the check item. For more information about the check item, see the check item table in the &quot;Response parameters&quot; section of this topic.</p>
+     * <p>The name of the check item. For more information about the check item names and the corresponding risk check items, see the risk check item table after the response parameters in this topic.</p>
      * 
      * <strong>example:</strong>
      * <p>ALB_NetWorkAccessControl</p>
@@ -82,7 +74,7 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries to return on each page. Default value: <strong>20</strong>.</p>
+     * <p>The number of check results to display on each page during a paged query. Default value: <strong>20</strong>, which indicates that 20 check results are displayed on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -91,12 +83,10 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Specifies whether the check item is supported by the edition of Security Center that you purchase. Valid values:</p>
+     * <p>Specifies the enabling status of the check item. Valid values:</p>
      * <ul>
-     * <li><p><strong>enabled</strong>: yes</p>
-     * </li>
-     * <li><p><strong>disabled</strong>: no</p>
-     * </li>
+     * <li><strong>enabled</strong>: Enabled</li>
+     * <li><strong>disabled</strong>: Disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,14 +99,11 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The risk level of the check item that you want to query. Valid values:</p>
+     * <p>Specifies the risk level of the check item to query. Valid values:</p>
      * <ul>
-     * <li><p><strong>high</strong></p>
-     * </li>
-     * <li><p><strong>medium</strong></p>
-     * </li>
-     * <li><p><strong>low</strong></p>
-     * </li>
+     * <li><strong>high</strong>: High</li>
+     * <li><strong>medium</strong>: Medium</li>
+     * <li><strong>low</strong>: Low</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,7 +113,7 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public String riskLevel;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -135,20 +122,14 @@ public class DescribeRiskCheckResultRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The status of the check results. Valid values:</p>
+     * <p>Specifies the status of the check result. Valid values:</p>
      * <ul>
-     * <li><p><strong>pass</strong></p>
-     * </li>
-     * <li><p><strong>failed</strong></p>
-     * </li>
-     * <li><p><strong>running</strong></p>
-     * </li>
-     * <li><p><strong>waiting</strong></p>
-     * </li>
-     * <li><p><strong>ignored</strong></p>
-     * </li>
-     * <li><p><strong>falsePositive</strong></p>
-     * </li>
+     * <li><strong>pass</strong>: Passed  </li>
+     * <li><strong>failed</strong>: Failed </li>
+     * <li><strong>running</strong>: Running  </li>
+     * <li><strong>waiting</strong>: Waiting </li>
+     * <li><strong>ignored</strong>: Ignored  </li>
+     * <li><strong>falsePositive</strong>: Marked as false positive</li>
      * </ul>
      * 
      * <strong>example:</strong>

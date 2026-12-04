@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UnMarkMonitorAccountsRequest extends TeaModel {
     /**
-     * <p>The IDs of the members.</p>
+     * <p>The IDs of the member accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the IDs of the member accounts.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

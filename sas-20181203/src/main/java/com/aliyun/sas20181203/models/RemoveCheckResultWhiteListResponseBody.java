@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveCheckResultWhiteListResponseBody extends TeaModel {
     /**
-     * <p>The result code of the request. A value of 200 indicates success.</p>
+     * <p>The status code of the request. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

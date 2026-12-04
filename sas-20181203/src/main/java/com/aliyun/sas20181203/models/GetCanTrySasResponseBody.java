@@ -44,12 +44,12 @@ public class GetCanTrySasResponseBody extends TeaModel {
         /**
          * <p>Indicates whether you are eligible for a trial. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Eligible.</li>
-         * <li><strong>false</strong>: Not eligible.</li>
+         * <li><strong>1</strong>: Eligible.</li>
+         * <li><strong>0</strong>: Not eligible.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>0</p>
          */
         @NameInMap("CanTry")
         public Integer canTry;
@@ -69,7 +69,7 @@ public class GetCanTrySasResponseBody extends TeaModel {
         /**
          * <p>The trial type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Not allowed.</li>
+         * <li><strong>0</strong>: Trial not allowed.</li>
          * <li><strong>1</strong>: First trial.</li>
          * <li><strong>2</strong>: Second trial.</li>
          * </ul>

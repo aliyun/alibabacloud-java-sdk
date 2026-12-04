@@ -25,7 +25,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
 
     public static class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extends TeaModel {
         /**
-         * <p>The number of core authorizations allocated to the member.</p>
+         * <p>The number of authorized cores allocated to the member.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -34,7 +34,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long coreCount;
 
         /**
-         * <p>The number of instance authorizations allocated to the member.</p>
+         * <p>The number of authorized instances allocated to the member.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -50,8 +50,8 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
          * <li><strong>5</strong>: Premium Edition.</li>
          * <li><strong>6</strong>: Anti-virus Edition.    </li>
          * <li><strong>7</strong>: Ultimate Edition.   </li>
-         * <li><strong>8</strong>: multi-edition.   </li>
-         * <li><strong>10</strong>: value-added services only.</li>
+         * <li><strong>8</strong>: Multiple editions.   </li>
+         * <li><strong>10</strong>: Value-added services only.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The anti-ransomware capacity allocated to the member, in GB.</p>
+         * <p>The anti-ransomware capacity allocated to the member. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -113,8 +113,8 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>PREPAID</strong>: subscription.</li>
-         * <li><strong>POSTPAID</strong> (default): pay-as-you-go.</li>
+         * <li><strong>PREPAID</strong>: subscription</li>
+         * <li><strong>POSTPAID</strong> (default): pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public String chargeType;
 
         /**
-         * <p>The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans per month.</p>
+         * <p>The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -133,7 +133,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long cspmCapacity;
 
         /**
-         * <p>The number of platform configuration check instance authorizations allocated to the member accounts.</p>
+         * <p>The number of cloud platform configuration check instance authorizations allocated to the member accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -171,9 +171,9 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         /**
          * <p>The operation type. Valid values:  </p>
          * <ul>
-         * <li><strong>ADD</strong>: adds an authorization. </li>
-         * <li><strong>CHANGE</strong>: modifies an authorization.</li>
-         * <li><strong>DEL</strong>: deletes an authorization.</li>
+         * <li><strong>ADD</strong>: add </li>
+         * <li><strong>CHANGE</strong>: change</li>
+         * <li><strong>DEL</strong>: delete</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,7 +183,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public String optType;
 
         /**
-         * <p>The number of application protection authorizations allocated to the member. Unit: instances per month.</p>
+         * <p>The number of application protection quotas allocated to the member. Unit: quotas/month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -201,7 +201,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long sdkCapacity;
 
         /**
-         * <p>The log storage capacity allocated to the member, in GB.</p>
+         * <p>The log storage capacity allocated to the member. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -212,8 +212,8 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         /**
          * <p>The instance status of the member accounts. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: active.</li>
-         * <li><strong>2</strong>: expired.</li>
+         * <li><strong>1</strong>: valid.</li>
+         * <li><strong>2</strong>: invalid.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long threatAnalysisCapacity;
 
         /**
-         * <p>The log ingestion traffic for threat detection and response allocated to the member. Unit: GB/day.</p>
+         * <p>The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -241,11 +241,11 @@ public class UpdateMultiUserInstancesRequest extends TeaModel {
         public Long threatAnalysisFlow;
 
         /**
-         * <p>The Security Center edition to bind. Valid values:  </p>
+         * <p>The Security Center edition to be bound. Valid values:  </p>
          * <ul>
          * <li><strong>1</strong>: Free Edition. </li>
          * <li><strong>3</strong>: Enterprise Edition.</li>
-         * <li><strong>5</strong>: Advanced Edition.</li>
+         * <li><strong>5</strong>: Premium Edition.</li>
          * <li><strong>6</strong>: Anti-virus Edition.    </li>
          * <li><strong>7</strong>: Ultimate Edition.</li>
          * </ul>

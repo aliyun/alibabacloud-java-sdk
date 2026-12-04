@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUniRecoverableListRequest extends TeaModel {
     /**
-     * <p>The number of the page from which query results start to be displayed. Default value: <strong>1</strong>. This value indicates that the results start from page 1.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>msdb</p>
@@ -23,9 +23,9 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     public String database;
 
     /**
-     * <p>The maximum number of entries to display per page in a paged query. The default number of entries per page is 20. If PageSize is left empty, 20 entries are returned by default.</p>
+     * <p>The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.</p>
      * <blockquote>
-     * <p>Set PageSize to a non-empty value.</p>
+     * <p>Specify a value for PageSize.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     /**
      * <p>The ID of the anti-ransomware backup policy for the database.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

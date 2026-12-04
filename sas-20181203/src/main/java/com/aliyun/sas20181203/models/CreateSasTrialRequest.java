@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSasTrialRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -14,7 +14,7 @@ public class CreateSasTrialRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false. When DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, -501 may still be returned.</p>
+     * <p>Specifies whether to perform a dry run on the request. A value of true indicates that a dry run is performed and the request is not executed. A value of false indicates that a normal request is executed. Default value: false. If DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, the error code -501 may still be returned.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -35,8 +35,8 @@ public class CreateSasTrialRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class CreateSasTrialRequest extends TeaModel {
      * <p>The trial type. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Trial not allowed.</li>
-     * <li><strong>1</strong>: First-time trial.</li>
+     * <li><strong>1</strong>: First trial.</li>
      * <li><strong>2</strong>: Second trial.</li>
      * </ul>
      * <blockquote>
@@ -71,11 +71,11 @@ public class CreateSasTrialRequest extends TeaModel {
     /**
      * <p>The trial edition. Valid values:</p>
      * <ul>
-     * <li><strong>3</strong>: Enterprise Edition</li>
-     * <li><strong>7</strong>: Ultimate Edition</li>
+     * <li><strong>3</strong>: Business Edition.</li>
+     * <li><strong>7</strong>: Ultimate Edition.</li>
      * </ul>
      * <blockquote>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain this parameter.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

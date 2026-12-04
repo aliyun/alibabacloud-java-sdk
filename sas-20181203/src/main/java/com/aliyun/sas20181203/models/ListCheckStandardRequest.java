@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListCheckStandardRequest extends TeaModel {
     /**
-     * <p>The target cloud service instance ID for the check item.</p>
+     * <p>The instance ID of the target cloud service for the check items.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The subtype of the cloud service.</p>
+     * <p>The subtypes of cloud services.</p>
      */
     @NameInMap("InstanceSubTypes")
     public java.util.List<String> instanceSubTypes;
 
     /**
-     * <p>The asset type of the cloud service.</p>
+     * <p>The asset types of cloud services.</p>
      */
     @NameInMap("InstanceTypes")
     public java.util.List<String> instanceTypes;
@@ -36,6 +36,8 @@ public class ListCheckStandardRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -49,7 +51,7 @@ public class ListCheckStandardRequest extends TeaModel {
     public java.util.List<String> taskSources;
 
     /**
-     * <p>The list of cloud vendors. Valid values:</p>
+     * <p>The list of cloud providers. Valid values:</p>
      * <ul>
      * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
      * <li><strong>TENCENT</strong>: Tencent Cloud</li>
