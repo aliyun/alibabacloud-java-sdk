@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBenchmarkTaskReportResponseBody extends TeaModel {
     /**
-     * <p>If the value of ReportType is set to RAW, the details about the stress testing report are returned.</p>
+     * <p>The detailed data of the stress testing report. This parameter is returned when ReportType is set to RAW.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -59,7 +59,7 @@ public class DescribeBenchmarkTaskReportResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>If the value of ReportType is set to Report, the URL of the stress testing report is returned.</p>
+     * <p>The download URL of the stress testing report. This parameter is returned when ReportType is set to Report.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://eas-benchmark.oss-cn-chengdu.aliyuncs.com/summary/benchmark-larec-test-015d-10007.html">http://eas-benchmark.oss-cn-chengdu.aliyuncs.com/summary/benchmark-larec-test-015d-10007.html</a></p>

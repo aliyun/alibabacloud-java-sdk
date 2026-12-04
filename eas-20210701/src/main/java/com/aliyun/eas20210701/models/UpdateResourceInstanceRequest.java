@@ -5,11 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateResourceInstanceRequest extends TeaModel {
     /**
-     * <p>Updates the schedulable behavior of the machine instance in the dedicated resource group. Valid values:</p>
+     * <p>Updates the scheduling behavior of machine instances in a dedicated resource group. Valid values:</p>
      * <ul>
      * <li>Uncordon: Allows services to be scheduled to this instance.</li>
      * <li>Cordon: Prevents services from being scheduled to this instance.</li>
      * <li>Drain: Evicts service instances that are already scheduled to this instance.</li>
+     * <li>ResizeDisk: Expands the system cloud disk.</li>
+     * <li>UpgradeDiskPerformanceLevel: Upgrades the performance level (PL) of the system cloud disk.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +22,16 @@ public class UpdateResourceInstanceRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>The size of the system cloud disk after scaling, in GiB.</p>
+     * <p>The performance level (PL) of the system cloud disk after the upgrade. This parameter takes effect only when Action is set to UpgradeDiskPerformanceLevel.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL2</p>
+     */
+    @NameInMap("NewDiskPerformanceLevel")
+    public String newDiskPerformanceLevel;
+
+    /**
+     * <p>The size of the system cloud disk after expansion. Unit: GiB. This parameter takes effect only when Action is set to ResizeDisk.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -29,7 +40,7 @@ public class UpdateResourceInstanceRequest extends TeaModel {
     public String newDiskSize;
 
     /**
-     * <p>Takes effect when Action is set to Cordon or Drain. Records the reason for the operation.</p>
+     * <p>The reason for the operation. This parameter takes effect only when Action is set to Cordon or Drain.</p>
      * 
      * <strong>example:</strong>
      * <p>Node maintenance</p>
@@ -48,6 +59,14 @@ public class UpdateResourceInstanceRequest extends TeaModel {
     }
     public String getAction() {
         return this.action;
+    }
+
+    public UpdateResourceInstanceRequest setNewDiskPerformanceLevel(String newDiskPerformanceLevel) {
+        this.newDiskPerformanceLevel = newDiskPerformanceLevel;
+        return this;
+    }
+    public String getNewDiskPerformanceLevel() {
+        return this.newDiskPerformanceLevel;
     }
 
     public UpdateResourceInstanceRequest setNewDiskSize(String newDiskSize) {

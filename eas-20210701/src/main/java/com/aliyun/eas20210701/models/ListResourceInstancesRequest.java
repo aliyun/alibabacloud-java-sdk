@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListResourceInstancesRequest extends TeaModel {
     /**
-     * <p>The billing method of the machines to filter. Valid values:</p>
+     * <p>Filters machines by billing method. Valid values:</p>
      * <ul>
      * <li>PrePaid: Subscription.</li>
      * <li>PostPaid: Pay-as-you-go.</li>
@@ -18,7 +18,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The search keyword. You can search by machine ID or IP address.</p>
+     * <p>The keyword used for search. You can search by machine ID or IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>10.224.xx.xx</p>
@@ -36,7 +36,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public String instanceIP;
 
     /**
-     * <p>Filters the results by instance ID. For information about how to obtain the instance ID, see <a href="https://help.aliyun.com/document_detail/412129.html">ListResourceInstances</a>.</p>
+     * <p>Filters instances by ID. For more information about how to obtain the instance ID, see <a href="https://help.aliyun.com/document_detail/412129.html">ListResourceInstances</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1jd6x3uots****a</p>
@@ -45,7 +45,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Filters the results by instance name.</p>
+     * <p>Filters instances by name.</p>
      * 
      * <strong>example:</strong>
      * <p>e-xxxx***</p>
@@ -63,7 +63,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public String instanceStatus;
 
     /**
-     * <p>Filters the results by label.</p>
+     * <p>Filters by label.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:null}</p>
@@ -81,7 +81,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.</p>
+     * <p>The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -90,7 +90,7 @@ public class ListResourceInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.</p>
+     * <p>The paging settings for the number of machines to display on each page during a paged query. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -106,6 +106,15 @@ public class ListResourceInstancesRequest extends TeaModel {
      */
     @NameInMap("Sort")
     public String sort;
+
+    /**
+     * <p>The performance level (PL) of the system cloud disk.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL1</p>
+     */
+    @NameInMap("SystemDiskPerformanceLevel")
+    public String systemDiskPerformanceLevel;
 
     /**
      * <p>The zone of the machine.</p>
@@ -207,6 +216,14 @@ public class ListResourceInstancesRequest extends TeaModel {
     }
     public String getSort() {
         return this.sort;
+    }
+
+    public ListResourceInstancesRequest setSystemDiskPerformanceLevel(String systemDiskPerformanceLevel) {
+        this.systemDiskPerformanceLevel = systemDiskPerformanceLevel;
+        return this;
+    }
+    public String getSystemDiskPerformanceLevel() {
+        return this.systemDiskPerformanceLevel;
     }
 
     public ListResourceInstancesRequest setZone(String zone) {

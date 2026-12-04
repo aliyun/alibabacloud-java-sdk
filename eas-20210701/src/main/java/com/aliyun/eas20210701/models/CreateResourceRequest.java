@@ -21,10 +21,8 @@ public class CreateResourceRequest extends TeaModel {
      * <p>The billing method. Valid values:</p>
      * <ul>
      * <li>PrePaid: subscription.</li>
-     * <li>PostPaid: pay-as-you-go.<blockquote>
-     * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-     * </blockquote>
-     * </li>
+     * <li>PostPaid: pay-as-you-go.
+     * This parameter is required when ResourceType is set to Dedicated.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,10 +32,7 @@ public class CreateResourceRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The number of instances.</p>
-     * <blockquote>
-     * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-     * </blockquote>
+     * <p>The number of instances. This parameter is required when ResourceType is set to Dedicated.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -46,10 +41,7 @@ public class CreateResourceRequest extends TeaModel {
     public Integer ecsInstanceCount;
 
     /**
-     * <p>The ECS instance type.</p>
-     * <blockquote>
-     * <p>This parameter is required when ResourceType is set to Dedicated.</p>
-     * </blockquote>
+     * <p>The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.8xlarge</p>
@@ -58,7 +50,7 @@ public class CreateResourceRequest extends TeaModel {
     public String ecsInstanceType;
 
     /**
-     * <p>The user-defined labels.</p>
+     * <p>The custom labels.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -79,10 +71,8 @@ public class CreateResourceRequest extends TeaModel {
      * <p>The type of the resource group. Valid values:</p>
      * <ul>
      * <li>Dedicated: dedicated resource group.</li>
-     * <li>SelfManaged: self-managed resource group.<blockquote>
-     * <p>To use a self-managed resource group, you must apply to be added to the whitelist.</p>
-     * </blockquote>
-     * </li>
+     * <li>SelfManaged: self-managed resource group.
+     * To use a self-managed resource group, you must apply to be added to the whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -96,6 +86,15 @@ public class CreateResourceRequest extends TeaModel {
      */
     @NameInMap("SelfManagedResourceOptions")
     public CreateResourceRequestSelfManagedResourceOptions selfManagedResourceOptions;
+
+    /**
+     * <p>The performance level (PL) of the system cloud disk for the instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL1</p>
+     */
+    @NameInMap("SystemDiskPerformanceLevel")
+    public String systemDiskPerformanceLevel;
 
     /**
      * <p>The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</p>
@@ -116,7 +115,7 @@ public class CreateResourceRequest extends TeaModel {
     public String usageMode;
 
     /**
-     * <p>The zone to which the instance belongs.</p>
+     * <p>The zone where the instance resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai-f</p>
@@ -193,6 +192,14 @@ public class CreateResourceRequest extends TeaModel {
         return this.selfManagedResourceOptions;
     }
 
+    public CreateResourceRequest setSystemDiskPerformanceLevel(String systemDiskPerformanceLevel) {
+        this.systemDiskPerformanceLevel = systemDiskPerformanceLevel;
+        return this;
+    }
+    public String getSystemDiskPerformanceLevel() {
+        return this.systemDiskPerformanceLevel;
+    }
+
     public CreateResourceRequest setSystemDiskSize(Integer systemDiskSize) {
         this.systemDiskSize = systemDiskSize;
         return this;
@@ -237,7 +244,7 @@ public class CreateResourceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The operator that defines the relationship between the key and the value.</p>
+         * <p>The operator that specifies the relationship between the key and the value.</p>
          * 
          * <strong>example:</strong>
          * <p>Equal</p>
@@ -304,10 +311,7 @@ public class CreateResourceRequest extends TeaModel {
         public String externalClusterId;
 
         /**
-         * <p>The label key-value pairs for nodes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;key1&quot;: &quot;value1&quot;</p>
+         * <p>The collection of label key-value pairs for nodes.</p>
          */
         @NameInMap("NodeMatchLabels")
         public java.util.Map<String, String> nodeMatchLabels;
@@ -319,7 +323,7 @@ public class CreateResourceRequest extends TeaModel {
         public java.util.List<CreateResourceRequestSelfManagedResourceOptionsNodeTolerations> nodeTolerations;
 
         /**
-         * <p>The name of the RAM role to which PAI-EAS-related permissions are granted.</p>
+         * <p>The name of the RAM role that is granted permissions related to PAI-EAS.</p>
          * 
          * <strong>example:</strong>
          * <p>clusterrole</p>

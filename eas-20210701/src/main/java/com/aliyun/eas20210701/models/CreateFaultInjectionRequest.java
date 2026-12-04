@@ -7,9 +7,9 @@ public class CreateFaultInjectionRequest extends TeaModel {
     /**
      * <p>Detailed parameters for each fault type:</p>
      * <ol>
-     * <li>CpuFullloadTask (CPU full-load fault)
+     * <li>CpuFullloadTask (CPU full load)
      * <code>{   &quot;FaultType&quot;: &quot;CpuFullloadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;fullload&quot;,  &quot;CpuPercent&quot;: 50   } }</code></li>
-     * <li>MemLoadTask (Memory load fault)
+     * <li>MemLoadTask (Memory load)
      * <code>{   &quot;FaultType&quot;: &quot;MemLoadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;load&quot;,  &quot;MemPercent&quot;: 80   } }</code></li>
      * <li>NetworkTask (Network fault)
      * 3.a. NetworkDelayAction (Network delay)
@@ -37,7 +37,8 @@ public class CreateFaultInjectionRequest extends TeaModel {
     public Object faultArgs;
 
     /**
-     * <p>The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.</p>
+     * <p>The fault type.
+     * Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.</p>
      * 
      * <strong>example:</strong>
      * <p>CpuFullloadTask</p>

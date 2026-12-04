@@ -464,7 +464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</p>
+     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a fault injection task.</p>
@@ -505,7 +505,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</p>
+     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a fault injection task.</p>
@@ -793,7 +793,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a resource group.</p>
@@ -838,6 +838,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("SelfManagedResourceOptions", request.selfManagedResourceOptions);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.systemDiskPerformanceLevel)) {
+            body.put("SystemDiskPerformanceLevel", request.systemDiskPerformanceLevel);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.systemDiskSize)) {
             body.put("SystemDiskSize", request.systemDiskSize);
         }
@@ -870,7 +874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a resource group.</p>
@@ -886,7 +890,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a new machine instance in a dedicated resource group.</p>
@@ -917,6 +921,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.labels)) {
             body.put("Labels", request.labels);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.systemDiskPerformanceLevel)) {
+            body.put("SystemDiskPerformanceLevel", request.systemDiskPerformanceLevel);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.systemDiskSize)) {
@@ -951,7 +959,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a new machine instance in a dedicated resource group.</p>
@@ -1308,11 +1316,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Mutually exclusive policies</strong>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</li>
-     * <li><strong>Request rate limit</strong>: A maximum of 100 requests per second.</li>
-     * <li><strong>Authorization information</strong>: You must have the eas:CreateServiceRollout permission to call this operation.</li>
+     * <li><strong>Mutually exclusive policies</strong>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</li>
+     * <li><strong>Rate limit</strong>: Up to 100 requests per second.</li>
+     * <li><strong>Authorization</strong>: You must have the eas:CreateServiceRollout permission to call this operation.</li>
      * <li><strong>Resource ARN</strong>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</li>
-     * <li><strong>Pause a rollout</strong>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</li>
+     * <li><strong>Pause rollout</strong>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</li>
      * <li><strong>Monitoring and rollback</strong>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</li>
      * </ul>
      * 
@@ -1361,11 +1369,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Mutually exclusive policies</strong>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</li>
-     * <li><strong>Request rate limit</strong>: A maximum of 100 requests per second.</li>
-     * <li><strong>Authorization information</strong>: You must have the eas:CreateServiceRollout permission to call this operation.</li>
+     * <li><strong>Mutually exclusive policies</strong>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</li>
+     * <li><strong>Rate limit</strong>: Up to 100 requests per second.</li>
+     * <li><strong>Authorization</strong>: You must have the eas:CreateServiceRollout permission to call this operation.</li>
      * <li><strong>Resource ARN</strong>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</li>
-     * <li><strong>Pause a rollout</strong>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</li>
+     * <li><strong>Pause rollout</strong>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</li>
      * <li><strong>Monitoring and rollback</strong>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</li>
      * </ul>
      * 
@@ -1537,7 +1545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</p>
+     * <p>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a single dynamic parameter for a specified service.</p>
@@ -1569,7 +1577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</p>
+     * <p>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a single dynamic parameter for a specified service.</p>
@@ -1585,7 +1593,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a fault injection task.</p>
@@ -1616,7 +1624,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a fault injection task.</p>
@@ -1781,7 +1789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes gateway labels.</p>
@@ -1824,7 +1832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes gateway labels.</p>
@@ -2481,7 +2489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a virtual resource group that contains no resources or instances.</p>
+     * <p>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</p>
      * 
      * @param request DeleteVirtualResourceRequest
      * @param headers map
@@ -2509,7 +2517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a virtual resource group that contains no resources or instances.</p>
+     * <p>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</p>
      * 
      * @param request DeleteVirtualResourceRequest
      * @return DeleteVirtualResourceResponse
@@ -2563,7 +2571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details about the configurations of a stress testing task.</p>
+     * <p>Retrieves the detailed configuration of a specified stress testing task.</p>
      * 
      * @param request DescribeBenchmarkTaskRequest
      * @param headers map
@@ -2591,7 +2599,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details about the configurations of a stress testing task.</p>
+     * <p>Retrieves the detailed configuration of a specified stress testing task.</p>
      * 
      * @param request DescribeBenchmarkTaskRequest
      * @return DescribeBenchmarkTaskResponse
@@ -2604,7 +2612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the report of a stress testing task.</p>
+     * <p>Retrieves the report of a specified stress testing task.</p>
      * 
      * @param request DescribeBenchmarkTaskReportRequest
      * @param headers map
@@ -2638,7 +2646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the report of a stress testing task.</p>
+     * <p>Retrieves the report of a specified stress testing task.</p>
      * 
      * @param request DescribeBenchmarkTaskReportRequest
      * @return DescribeBenchmarkTaskReportResponse
@@ -2733,7 +2741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a list of endpoints of service groups.</p>
+     * <p>Retrieves a list of group endpoints.</p>
      * 
      * @param request DescribeGroupEndpointsRequest
      * @param headers map
@@ -2761,7 +2769,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a list of endpoints of service groups.</p>
+     * <p>Retrieves a list of group endpoints.</p>
      * 
      * @param request DescribeGroupEndpointsRequest
      * @return DescribeGroupEndpointsResponse
@@ -3691,7 +3699,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Switches a container service to development mode or exits development mode.</p>
+     * <p>Enables or disables development mode for a container service.</p>
      * 
      * @param request DevelopServiceRequest
      * @param headers map
@@ -3725,7 +3733,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Switches a container service to development mode or exits development mode.</p>
+     * <p>Enables or disables development mode for a container service.</p>
      * 
      * @param request DevelopServiceRequest
      * @return DevelopServiceResponse
@@ -4376,7 +4384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the machine instances in a specified dedicated resource group.</p>
+     * <p>Retrieves a list of machine instances in a specified dedicated resource group.</p>
      * 
      * @param tmpReq ListResourceInstancesRequest
      * @param headers map
@@ -4436,6 +4444,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Sort", request.sort);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.systemDiskPerformanceLevel)) {
+            query.put("SystemDiskPerformanceLevel", request.systemDiskPerformanceLevel);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.zone)) {
             query.put("Zone", request.zone);
         }
@@ -4460,7 +4472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the machine instances in a specified dedicated resource group.</p>
+     * <p>Retrieves a list of machine instances in a specified dedicated resource group.</p>
      * 
      * @param request ListResourceInstancesRequest
      * @return ListResourceInstancesResponse
@@ -4652,7 +4664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves fault injection information.</p>
@@ -4683,7 +4695,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves fault injection information.</p>
@@ -5473,7 +5485,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified stress testing task.</p>
+     * <p>Stops the specified stress testing task.</p>
      * 
      * @param request StopBenchmarkTaskRequest
      * @param headers map
@@ -5501,7 +5513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified stress testing task.</p>
+     * <p>Stops the specified stress testing task.</p>
      * 
      * @param request StopBenchmarkTaskRequest
      * @return StopBenchmarkTaskResponse
@@ -6050,7 +6062,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scheduling status of a machine instance in a dedicated resource group.</p>
+     * <p>Updates the scheduling status of machine instances in a dedicated resource group.</p>
      * 
      * @param request UpdateResourceInstanceRequest
      * @param headers map
@@ -6062,6 +6074,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.action)) {
             body.put("Action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.newDiskPerformanceLevel)) {
+            body.put("NewDiskPerformanceLevel", request.newDiskPerformanceLevel);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.newDiskSize)) {
@@ -6092,7 +6108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scheduling status of a machine instance in a dedicated resource group.</p>
+     * <p>Updates the scheduling status of machine instances in a dedicated resource group.</p>
      * 
      * @param request UpdateResourceInstanceRequest
      * @return UpdateResourceInstanceResponse
@@ -6338,10 +6354,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</p>
+     * <p>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</p>
      * 
      * @param request UpdateServiceInstanceRequest
      * @param headers map
@@ -6389,10 +6405,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</p>
+     * <p>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</p>
      * 
      * @param request UpdateServiceInstanceRequest
      * @return UpdateServiceInstanceResponse
@@ -6514,12 +6530,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><strong>Provide at least one parameter</strong>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</li>
      * <li><strong>Mutually exclusive policies</strong>: You cannot provide both Partition and Batch configurations at the same time.</li>
      * <li><strong>Immediate effect</strong>: Updates take effect immediately and affect the ongoing service rollout process.</li>
-     * <li><strong>Rollback operation</strong>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</li>
-     * <li><strong>Pause does not affect parameters</strong>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</li>
+     * <li><strong>Rollback operations</strong>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</li>
+     * <li><strong>Pausing does not affect parameters</strong>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates a service rollout plan.</p>
+     * <p>Updates the service rollout plan.</p>
      * 
      * @param request UpdateServiceRolloutRequest
      * @param headers map
@@ -6566,12 +6582,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><strong>Provide at least one parameter</strong>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</li>
      * <li><strong>Mutually exclusive policies</strong>: You cannot provide both Partition and Batch configurations at the same time.</li>
      * <li><strong>Immediate effect</strong>: Updates take effect immediately and affect the ongoing service rollout process.</li>
-     * <li><strong>Rollback operation</strong>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</li>
-     * <li><strong>Pause does not affect parameters</strong>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</li>
+     * <li><strong>Rollback operations</strong>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</li>
+     * <li><strong>Pausing does not affect parameters</strong>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates a service rollout plan.</p>
+     * <p>Updates the service rollout plan.</p>
      * 
      * @param request UpdateServiceRolloutRequest
      * @return UpdateServiceRolloutResponse
@@ -6678,7 +6694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</p>
+     * <p>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the remarks for a service version.</p>
@@ -6715,7 +6731,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</p>
+     * <p>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the remarks for a service version.</p>

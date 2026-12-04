@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateServiceRolloutResponseBody extends TeaModel {
     /**
-     * <p>The response message. Describes the request processing result. Valid values:</p>
+     * <p>The returned message. Describes the request processing result. Valid values:</p>
      * <ul>
-     * <li>&quot;Rollout updated successfully&quot;: The policy is updated successfully.</li>
-     * <li>&quot;Rollout paused successfully&quot;: The rollout is paused successfully.</li>
-     * <li>&quot;Rollout resumed successfully&quot;: The rollout is resumed successfully.</li>
+     * <li>&quot;Rollout updated successfully&quot;: The policy is updated.</li>
+     * <li>&quot;Rollout paused successfully&quot;: The rollout is paused.</li>
+     * <li>&quot;Rollout resumed successfully&quot;: The rollout is resumed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

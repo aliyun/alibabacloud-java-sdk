@@ -8,7 +8,7 @@ public class DeleteServiceRolloutResponseBody extends TeaModel {
      * <p><strong>Message</strong>  </p>
      * <ul>
      * <li>Type: <code>string</code>  </li>
-     * <li>Description: The returned message. Describes the request processing result.  </li>
+     * <li>Description: The response message. Describes the result of the request.  </li>
      * <li>Example: <code>Rollout deleted successfully</code></li>
      * </ul>
      * 
@@ -22,7 +22,7 @@ public class DeleteServiceRolloutResponseBody extends TeaModel {
      * <p><strong>RequestId</strong>  </p>
      * <ul>
      * <li>Type: <code>string</code>  </li>
-     * <li>Description: The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.  </li>
+     * <li>Description: The request ID. A unique identifier returned for each request, used for troubleshooting and tracking.  </li>
      * <li>Example: <code>40325405-579C-4D82-9B4F-8A7C6D5E4F3A</code></li>
      * </ul>
      * 

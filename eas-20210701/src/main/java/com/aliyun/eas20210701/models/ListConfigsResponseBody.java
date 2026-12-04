@@ -8,7 +8,7 @@ public class ListConfigsResponseBody extends TeaModel {
      * <p>The list of dynamic parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;Key&quot;: &quot;rate_limit&quot;, &quot;Value&quot;: &quot;{\&quot;limit\&quot;: 100}&quot;, &quot;CreatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;, &quot;UpdatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;}]</p>
+     * <p>[{&quot;Key&quot;: &quot;rate_limit&quot;, &quot;Value&quot;: &quot;{&quot;limit&quot;: 100}&quot;, &quot;CreatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;, &quot;UpdatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;}]</p>
      */
     @NameInMap("Configs")
     public java.util.List<ListConfigsResponseBodyConfigs> configs;

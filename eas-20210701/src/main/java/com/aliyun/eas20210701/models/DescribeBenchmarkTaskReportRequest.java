@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBenchmarkTaskReportRequest extends TeaModel {
     /**
-     * <p>The report type of the stress testing task. Valid values: RAW and Report.</p>
+     * <p>The type of the report. Valid values: RAW and Report.</p>
      * 
      * <strong>example:</strong>
      * <p>report</p>

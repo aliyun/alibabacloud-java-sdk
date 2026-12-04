@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateResourceResponseBody extends TeaModel {
     /**
-     * <p>The ID of the cluster to which the resource group belongs.</p>
+     * <p>The ID of the cluster where the resource group resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>

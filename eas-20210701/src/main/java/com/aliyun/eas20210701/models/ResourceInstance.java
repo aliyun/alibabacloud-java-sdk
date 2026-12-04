@@ -23,7 +23,7 @@ public class ResourceInstance extends TeaModel {
     public Boolean autoRenewal;
 
     /**
-     * <p>The billing method for the instance.</p>
+     * <p>The billing method of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>PrePaid</p>
@@ -32,7 +32,7 @@ public class ResourceInstance extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The time when the instance was created.</p>
+     * <p>The creation time of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-07-05T22:51:32Z</p>
@@ -41,7 +41,7 @@ public class ResourceInstance extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the instance expires.</p>
+     * <p>The expiration time of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-08-05T22:51:32Z</p>
@@ -68,7 +68,7 @@ public class ResourceInstance extends TeaModel {
     public Integer instanceGpuCount;
 
     /**
-     * <p>The VRAM size of the instance.</p>
+     * <p>The GPU memory size of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>0G</p>
@@ -86,7 +86,7 @@ public class ResourceInstance extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The IP address of the instance.</p>
+     * <p>The instance IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>11.227.XX.XX</p>
@@ -113,7 +113,7 @@ public class ResourceInstance extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The lifecycle phase of the instance.</p>
+     * <p>The instance phase status.</p>
      * 
      * <strong>example:</strong>
      * <p>succeeded</p>
@@ -122,7 +122,7 @@ public class ResourceInstance extends TeaModel {
     public String instancePhase;
 
     /**
-     * <p>The status of the instance.</p>
+     * <p>The instance status.</p>
      * 
      * <strong>example:</strong>
      * <p>Ready</p>
@@ -131,7 +131,16 @@ public class ResourceInstance extends TeaModel {
     public String instanceStatus;
 
     /**
-     * <p>The system disk size of the instance.</p>
+     * <p>The performance level (PL) of the system cloud disk for the instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL1</p>
+     */
+    @NameInMap("InstanceSystemDiskPerformanceLevel")
+    public String instanceSystemDiskPerformanceLevel;
+
+    /**
+     * <p>The system cloud disk size of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -140,10 +149,10 @@ public class ResourceInstance extends TeaModel {
     public Integer instanceSystemDiskSize;
 
     /**
-     * <p>The IP address of the instance in a dedicated network.</p>
+     * <p>The tenant network IP address of the instance.</p>
      * 
      * <strong>example:</strong>
-     * <p>192.168.xx.xx</p>
+     * <p>192.168.XX.XX</p>
      */
     @NameInMap("InstanceTenantIp")
     public String instanceTenantIp;
@@ -158,7 +167,7 @@ public class ResourceInstance extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The number of CPUs in use.</p>
+     * <p>The number of CPUs used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>2.4</p>
@@ -167,7 +176,7 @@ public class ResourceInstance extends TeaModel {
     public Float instanceUsedCpu;
 
     /**
-     * <p>The number of GPUs in use.</p>
+     * <p>The number of GPUs used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -176,7 +185,7 @@ public class ResourceInstance extends TeaModel {
     public Float instanceUsedGpu;
 
     /**
-     * <p>The amount of VRAM in use.</p>
+     * <p>The size of GPU memory used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>470M</p>
@@ -185,7 +194,7 @@ public class ResourceInstance extends TeaModel {
     public String instanceUsedGpuMemory;
 
     /**
-     * <p>The amount of memory in use.</p>
+     * <p>The size of memory used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1000M</p>
@@ -194,13 +203,13 @@ public class ResourceInstance extends TeaModel {
     public String instanceUsedMemory;
 
     /**
-     * <p>The labels of the instance.</p>
+     * <p>The instance labels.</p>
      */
     @NameInMap("Labels")
     public java.util.List<ResourceInstanceLabels> labels;
 
     /**
-     * <p>The operator who performed the last cordon.</p>
+     * <p>The operator who last cordoned the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>24340xxxxxxxx</p>
@@ -209,7 +218,7 @@ public class ResourceInstance extends TeaModel {
     public String lastCordonOperator;
 
     /**
-     * <p>The reason for the last cordon.</p>
+     * <p>The reason why the instance was last cordoned.</p>
      * 
      * <strong>example:</strong>
      * <p>operating</p>
@@ -218,7 +227,7 @@ public class ResourceInstance extends TeaModel {
     public String lastCordonReason;
 
     /**
-     * <p>The region of the instance.</p>
+     * <p>The region to which the instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -236,7 +245,7 @@ public class ResourceInstance extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The zone of the instance.</p>
+     * <p>The zone to which the instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-b</p>
@@ -361,6 +370,14 @@ public class ResourceInstance extends TeaModel {
         return this.instanceStatus;
     }
 
+    public ResourceInstance setInstanceSystemDiskPerformanceLevel(String instanceSystemDiskPerformanceLevel) {
+        this.instanceSystemDiskPerformanceLevel = instanceSystemDiskPerformanceLevel;
+        return this;
+    }
+    public String getInstanceSystemDiskPerformanceLevel() {
+        return this.instanceSystemDiskPerformanceLevel;
+    }
+
     public ResourceInstance setInstanceSystemDiskSize(Integer instanceSystemDiskSize) {
         this.instanceSystemDiskSize = instanceSystemDiskSize;
         return this;
@@ -467,7 +484,7 @@ public class ResourceInstance extends TeaModel {
 
     public static class ResourceInstanceLabels extends TeaModel {
         /**
-         * <p>The label key.</p>
+         * <p>The key of the instance label.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>
@@ -476,7 +493,7 @@ public class ResourceInstance extends TeaModel {
         public String labelKey;
 
         /**
-         * <p>The label value.</p>
+         * <p>The value of the instance label.</p>
          * 
          * <strong>example:</strong>
          * <p>value</p>

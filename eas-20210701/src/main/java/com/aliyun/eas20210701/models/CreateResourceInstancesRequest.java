@@ -32,7 +32,7 @@ public class CreateResourceInstancesRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The number of instances to create. Valid values: 1 to 100.</p>
+     * <p>The number of new instances to create. Valid values: 1 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,16 @@ public class CreateResourceInstancesRequest extends TeaModel {
     public java.util.Map<String, String> labels;
 
     /**
-     * <p>The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</p>
+     * <p>The performance level (PL) of the system disk.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PL1</p>
+     */
+    @NameInMap("SystemDiskPerformanceLevel")
+    public String systemDiskPerformanceLevel;
+
+    /**
+     * <p>The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -131,6 +140,14 @@ public class CreateResourceInstancesRequest extends TeaModel {
     }
     public java.util.Map<String, String> getLabels() {
         return this.labels;
+    }
+
+    public CreateResourceInstancesRequest setSystemDiskPerformanceLevel(String systemDiskPerformanceLevel) {
+        this.systemDiskPerformanceLevel = systemDiskPerformanceLevel;
+        return this;
+    }
+    public String getSystemDiskPerformanceLevel() {
+        return this.systemDiskPerformanceLevel;
     }
 
     public CreateResourceInstancesRequest setSystemDiskSize(Integer systemDiskSize) {

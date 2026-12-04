@@ -96,7 +96,7 @@ public class DescribeServiceEventResponseBody extends TeaModel {
          * <p>The event information (a formatted JSON string).</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;versionId\&quot;:1,\&quot;message\&quot;:\&quot;Stage scale complete\&quot;,\&quot;availableInstance\&quot;:1,\&quot;unavailableInstance\&quot;:0}</p>
+         * <p>{&quot;versionId&quot;:1,&quot;message&quot;:&quot;Stage scale complete&quot;,&quot;availableInstance&quot;:1,&quot;unavailableInstance&quot;:0}</p>
          */
         @NameInMap("Message")
         public String message;

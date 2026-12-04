@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CloneServiceRequest extends TeaModel {
     /**
-     * <p>The labels for the copied service.</p>
+     * <p>The labels of the copied service.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;value&quot;}</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateVirtualResourceResponseBody extends TeaModel {
     /**
-     * <p>The returned message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>Successfully created virtual resource eas-vr-npovr28onap1xxxxxx</p>
@@ -14,7 +14,7 @@ public class CreateVirtualResourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>40325405-579C-4D82***</p>

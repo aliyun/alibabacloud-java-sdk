@@ -42,7 +42,7 @@ public class ListTenantAddonsResponseBody extends TeaModel {
 
     public static class ListTenantAddonsResponseBodyAddons extends TeaModel {
         /**
-         * <p>The plugin attributes.</p>
+         * <p>The plugin properties.</p>
          * 
          * <strong>example:</strong>
          * <p>{

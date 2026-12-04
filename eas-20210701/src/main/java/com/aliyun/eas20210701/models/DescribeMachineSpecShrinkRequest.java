@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeMachineSpecShrinkRequest extends TeaModel {
     /**
-     * <p>The billing method. The default value is \<code>PostPaid\\</code>.</p>
+     * <p>The billing method. The default value is `PostPaid`.</p>
      * 
      * <strong>example:</strong>
      * <p>PostPaid</p>
@@ -24,7 +24,7 @@ public class DescribeMachineSpecShrinkRequest extends TeaModel {
     public String instanceTypesShrink;
 
     /**
-     * <p>The resource type. The default value is \<code>Public\\</code>.</p>
+     * <p>The resource type. The default value is `Public`.</p>
      * 
      * <strong>example:</strong>
      * <p>Public</p>
