@@ -168,7 +168,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The built-in sensitive data type.</p>
+         * <p>The built-in sensitive types.</p>
          */
         @NameInMap("types")
         public java.util.List<String> types;
@@ -512,6 +512,33 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -523,6 +550,30 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public static GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget self = new GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget setWorkspace(String workspace) {
@@ -931,7 +982,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The built-in sensitive data type.</p>
+         * <p>The built-in sensitive types.</p>
          */
         @NameInMap("types")
         public java.util.List<String> types;
@@ -1275,6 +1326,33 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -1286,6 +1364,30 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public static GetDataPipelineResponseBodyPipelineProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             GetDataPipelineResponseBodyPipelineProcessorsConfigTarget self = new GetDataPipelineResponseBodyPipelineProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public GetDataPipelineResponseBodyPipelineProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public GetDataPipelineResponseBodyPipelineProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public GetDataPipelineResponseBodyPipelineProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public GetDataPipelineResponseBodyPipelineProcessorsConfigTarget setWorkspace(String workspace) {
@@ -1348,7 +1450,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public java.util.List<GetDataPipelineResponseBodyPipelineProcessorsConfigRules> rules;
 
         /**
-         * <p>The effective scope of pipeline processing.</p>
+         * <p>The effective scope of the pipeline processing.</p>
          */
         @NameInMap("scope")
         public GetDataPipelineResponseBodyPipelineProcessorsConfigScope scope;
@@ -1756,7 +1858,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipeline extends TeaModel {
         /**
-         * <p>The creation time in UTC, following the ISO 8601 format, such as 2026-08-10T05:00:00Z.</p>
+         * <p>The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
@@ -1786,7 +1888,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String kind;
 
         /**
-         * <p>The named outputs.</p>
+         * <p>The named output.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("outputs")
@@ -1853,7 +1955,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String statusMessage;
 
         /**
-         * <p>The update time in UTC, following the ISO 8601 format, such as 2026-08-10T05:10:00Z.</p>
+         * <p>The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 

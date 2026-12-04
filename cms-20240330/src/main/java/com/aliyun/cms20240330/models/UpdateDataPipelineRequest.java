@@ -202,7 +202,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
 
     public static class UpdateDataPipelineRequestOutputsProcessorsConfigRules extends TeaModel {
         /**
-         * <p>The length of the prefix to retain.</p>
+         * <p>The length of the retained prefix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -211,7 +211,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public Integer keepPrefix;
 
         /**
-         * <p>The length of the suffix to retain.</p>
+         * <p>The length of the retained suffix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -441,7 +441,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public String matchType;
 
         /**
-         * <p>The metric names.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;http_requests_total&quot;]</p>
@@ -519,13 +519,13 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public java.util.List<UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The scope of metric names.</p>
+         * <p>The scope of the metric name.</p>
          */
         @NameInMap("metricName")
         public UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName metricName;
 
         /**
-         * <p>The scope of service names.</p>
+         * <p>The service name scope.</p>
          */
         @NameInMap("serviceName")
         public UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName serviceName;
@@ -588,6 +588,33 @@ public class UpdateDataPipelineRequest extends TeaModel {
 
     public static class UpdateDataPipelineRequestOutputsProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -599,6 +626,30 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public static UpdateDataPipelineRequestOutputsProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             UpdateDataPipelineRequestOutputsProcessorsConfigTarget self = new UpdateDataPipelineRequestOutputsProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateDataPipelineRequestOutputsProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public UpdateDataPipelineRequestOutputsProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public UpdateDataPipelineRequestOutputsProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public UpdateDataPipelineRequestOutputsProcessorsConfigTarget setWorkspace(String workspace) {
@@ -661,7 +712,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public java.util.List<UpdateDataPipelineRequestOutputsProcessorsConfigRules> rules;
 
         /**
-         * <p>The effective scope of pipeline processing.</p>
+         * <p>The scope of pipeline processing.</p>
          */
         @NameInMap("scope")
         public UpdateDataPipelineRequestOutputsProcessorsConfigScope scope;
@@ -965,7 +1016,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
 
     public static class UpdateDataPipelineRequestProcessorsConfigRules extends TeaModel {
         /**
-         * <p>The length of the prefix to retain.</p>
+         * <p>The length of the retained prefix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -974,7 +1025,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public Integer keepPrefix;
 
         /**
-         * <p>The length of the suffix to retain.</p>
+         * <p>The length of the retained suffix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1204,7 +1255,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public String matchType;
 
         /**
-         * <p>The metric names.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;http_requests_total&quot;]</p>
@@ -1282,13 +1333,13 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public java.util.List<UpdateDataPipelineRequestProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The scope of metric names.</p>
+         * <p>The scope of the metric name.</p>
          */
         @NameInMap("metricName")
         public UpdateDataPipelineRequestProcessorsConfigScopeMetricName metricName;
 
         /**
-         * <p>The scope of service names.</p>
+         * <p>The service name scope.</p>
          */
         @NameInMap("serviceName")
         public UpdateDataPipelineRequestProcessorsConfigScopeServiceName serviceName;
@@ -1351,6 +1402,33 @@ public class UpdateDataPipelineRequest extends TeaModel {
 
     public static class UpdateDataPipelineRequestProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -1362,6 +1440,30 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public static UpdateDataPipelineRequestProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             UpdateDataPipelineRequestProcessorsConfigTarget self = new UpdateDataPipelineRequestProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateDataPipelineRequestProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public UpdateDataPipelineRequestProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public UpdateDataPipelineRequestProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public UpdateDataPipelineRequestProcessorsConfigTarget setWorkspace(String workspace) {
@@ -1746,7 +1848,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public String runMode;
 
         /**
-         * <p>The start point for reading.</p>
+         * <p>The read start point.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1755,7 +1857,7 @@ public class UpdateDataPipelineRequest extends TeaModel {
         public String startFrom;
 
         /**
-         * <p>The time range for backfilling.</p>
+         * <p>The backfill time range.</p>
          */
         @NameInMap("timeRange")
         public UpdateDataPipelineRequestSourceConfigTimeRange timeRange;

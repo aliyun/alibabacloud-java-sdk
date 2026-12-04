@@ -38,7 +38,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
     public java.util.List<PreviewDataPipelineRequestOutputs> outputs;
 
     /**
-     * <p>The pipeline name.</p>
+     * <p>The name of the pipeline.</p>
      * 
      * <strong>example:</strong>
      * <p>trace-archive-routing</p>
@@ -65,7 +65,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
     public PreviewDataPipelineRequestSource source;
 
     /**
-     * <p>The end time for the preview, specified as a UNIX timestamp in seconds.</p>
+     * <p>The end time of the preview. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1784566800</p>
@@ -358,7 +358,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String kind;
 
         /**
-         * <p>The name of the field or dimension.</p>
+         * <p>The field or dimension name.</p>
          * 
          * <strong>example:</strong>
          * <p>service.name</p>
@@ -475,7 +475,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String matchType;
 
         /**
-         * <p>The metric names.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;http_requests_total&quot;]</p>
@@ -553,7 +553,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public java.util.List<PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The metric name scope.</p>
+         * <p>The scope of the metric name.</p>
          */
         @NameInMap("metricName")
         public PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName metricName;
@@ -597,7 +597,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestOutputsProcessorsConfigSelector extends TeaModel {
         /**
-         * <p>The service name list.</p>
+         * <p>The list of service names.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;checkout-*&quot;,&quot;order-service&quot;]</p>
@@ -622,6 +622,33 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestOutputsProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -633,6 +660,30 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public static PreviewDataPipelineRequestOutputsProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             PreviewDataPipelineRequestOutputsProcessorsConfigTarget self = new PreviewDataPipelineRequestOutputsProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public PreviewDataPipelineRequestOutputsProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public PreviewDataPipelineRequestOutputsProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public PreviewDataPipelineRequestOutputsProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public PreviewDataPipelineRequestOutputsProcessorsConfigTarget setWorkspace(String workspace) {
@@ -820,13 +871,13 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestOutputsProcessors extends TeaModel {
         /**
-         * <p>The processor configuration.</p>
+         * <p>The configuration of the processor.</p>
          */
         @NameInMap("config")
         public PreviewDataPipelineRequestOutputsProcessorsConfig config;
 
         /**
-         * <p>The processor name.</p>
+         * <p>The name of the processor.</p>
          * 
          * <strong>example:</strong>
          * <p>drop-health-check</p>
@@ -835,7 +886,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The processor type.</p>
+         * <p>The type of the processor.</p>
          * 
          * <strong>example:</strong>
          * <p>filter</p>
@@ -1121,7 +1172,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String kind;
 
         /**
-         * <p>The name of the field or dimension.</p>
+         * <p>The field or dimension name.</p>
          * 
          * <strong>example:</strong>
          * <p>service.name</p>
@@ -1238,7 +1289,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String matchType;
 
         /**
-         * <p>The metric names.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;http_requests_total&quot;]</p>
@@ -1316,7 +1367,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public java.util.List<PreviewDataPipelineRequestProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The metric name scope.</p>
+         * <p>The scope of the metric name.</p>
          */
         @NameInMap("metricName")
         public PreviewDataPipelineRequestProcessorsConfigScopeMetricName metricName;
@@ -1360,7 +1411,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestProcessorsConfigSelector extends TeaModel {
         /**
-         * <p>The service name list.</p>
+         * <p>The list of service names.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;checkout-*&quot;,&quot;order-service&quot;]</p>
@@ -1385,6 +1436,33 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -1396,6 +1474,30 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public static PreviewDataPipelineRequestProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             PreviewDataPipelineRequestProcessorsConfigTarget self = new PreviewDataPipelineRequestProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public PreviewDataPipelineRequestProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public PreviewDataPipelineRequestProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public PreviewDataPipelineRequestProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public PreviewDataPipelineRequestProcessorsConfigTarget setWorkspace(String workspace) {
@@ -1583,13 +1685,13 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestProcessors extends TeaModel {
         /**
-         * <p>The processor configuration.</p>
+         * <p>The configuration of the processor.</p>
          */
         @NameInMap("config")
         public PreviewDataPipelineRequestProcessorsConfig config;
 
         /**
-         * <p>The processor name.</p>
+         * <p>The name of the processor.</p>
          * 
          * <strong>example:</strong>
          * <p>drop-health-check</p>
@@ -1598,7 +1700,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The processor type.</p>
+         * <p>The type of the processor.</p>
          * 
          * <strong>example:</strong>
          * <p>filter</p>
@@ -1639,7 +1741,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
 
     public static class PreviewDataPipelineRequestSinks extends TeaModel {
         /**
-         * <p>The dataset list.</p>
+         * <p>The list of datasets.</p>
          */
         @NameInMap("datasets")
         public java.util.List<String> datasets;
@@ -1654,7 +1756,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The output destination name.</p>
+         * <p>The name of the output destination.</p>
          * 
          * <strong>example:</strong>
          * <p>error-archive</p>
@@ -1672,7 +1774,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>The output destination type.</p>
+         * <p>The type of the output destination.</p>
          * 
          * <strong>example:</strong>
          * <p>logstore</p>
@@ -1780,7 +1882,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public String runMode;
 
         /**
-         * <p>The read start position.</p>
+         * <p>The read start point.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1833,7 +1935,7 @@ public class PreviewDataPipelineRequest extends TeaModel {
         public PreviewDataPipelineRequestSourceConfig config;
 
         /**
-         * <p>The data source type.</p>
+         * <p>The type of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>traces-default</p>

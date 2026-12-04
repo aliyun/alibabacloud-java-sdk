@@ -78,7 +78,7 @@ public class PreviewDataPipelineResponseBody extends TeaModel {
 
     public static class PreviewDataPipelineResponseBodyDatasetsMeta extends TeaModel {
         /**
-         * <p>The field name.</p>
+         * <p>The name of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>trace_id</p>
@@ -87,7 +87,7 @@ public class PreviewDataPipelineResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The field type.</p>
+         * <p>The type of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -132,7 +132,7 @@ public class PreviewDataPipelineResponseBody extends TeaModel {
         public java.util.List<PreviewDataPipelineResponseBodyDatasetsMeta> meta;
 
         /**
-         * <p>The dataset name.</p>
+         * <p>The name of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>error_spans</p>
@@ -141,7 +141,7 @@ public class PreviewDataPipelineResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The sample count.</p>
+         * <p>The number of samples.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

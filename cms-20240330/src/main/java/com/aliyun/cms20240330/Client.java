@@ -8276,10 +8276,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of data streams in a specified workspace. Supports paging.</p>
+     * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of data pipelines.</p>
+     * <p>Queries the list of DataPipelines.</p>
      * 
      * @param request ListDataPipelinesRequest
      * @param headers map
@@ -8317,10 +8317,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of data streams in a specified workspace. Supports paging.</p>
+     * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of data pipelines.</p>
+     * <p>Queries the list of DataPipelines.</p>
      * 
      * @param request ListDataPipelinesRequest
      * @return ListDataPipelinesResponse
@@ -11923,7 +11923,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the specified data pipeline by using a complete candidate configuration.</p>
+     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a data pipeline.</p>
@@ -11984,7 +11984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the specified data pipeline by using a complete candidate configuration.</p>
+     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a data pipeline.</p>

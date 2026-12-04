@@ -14,7 +14,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next token.</p>
+     * <p>The next page token.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -204,9 +204,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
          * <p>The mask character.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <h1></h1>
          */
         @NameInMap("maskChar")
         public String maskChar;
@@ -221,7 +219,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The built-in sensitive types.</p>
+         * <p>The built-in sensitive data types.</p>
          */
         @NameInMap("types")
         public java.util.List<String> types;
@@ -295,7 +293,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
          * <p>The reference data type.</p>
          * 
          * <strong>example:</strong>
-         * <p>ifconfig</p>
+         * <p>field</p>
          */
         @NameInMap("kind")
         public String kind;
@@ -565,6 +563,33 @@ public class ListDataPipelinesResponseBody extends TeaModel {
 
     public static class ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -576,6 +601,30 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public static ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget self = new ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget setWorkspace(String workspace) {
@@ -617,7 +666,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public java.util.List<String> fields;
 
         /**
-         * <p>The extended parameters.</p>
+         * <p>The extension parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -763,7 +812,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
 
     public static class ListDataPipelinesResponseBodyPipelinesOutputsProcessors extends TeaModel {
         /**
-         * <p>The processor configuration.</p>
+         * <p>The configuration of the processor.</p>
          */
         @NameInMap("config")
         public ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig config;
@@ -969,9 +1018,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
          * <p>The mask character.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <h1></h1>
          */
         @NameInMap("maskChar")
         public String maskChar;
@@ -986,7 +1033,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The built-in sensitive types.</p>
+         * <p>The built-in sensitive data types.</p>
          */
         @NameInMap("types")
         public java.util.List<String> types;
@@ -1060,7 +1107,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
          * <p>The reference data type.</p>
          * 
          * <strong>example:</strong>
-         * <p>Namespace</p>
+         * <p>field</p>
          */
         @NameInMap("kind")
         public String kind;
@@ -1330,6 +1377,33 @@ public class ListDataPipelinesResponseBody extends TeaModel {
 
     public static class ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget extends TeaModel {
         /**
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>target-license-key</p>
+         */
+        @NameInMap("licenseKey")
+        public String licenseKey;
+
+        /**
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        /**
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        /**
          * <p>The target workspace.</p>
          * 
          * <strong>example:</strong>
@@ -1341,6 +1415,30 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public static ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget build(java.util.Map<String, ?> map) throws Exception {
             ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget self = new ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget();
             return TeaModel.build(map, self);
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget setLicenseKey(String licenseKey) {
+            this.licenseKey = licenseKey;
+            return this;
+        }
+        public String getLicenseKey() {
+            return this.licenseKey;
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+        public ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
         }
 
         public ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget setWorkspace(String workspace) {
@@ -1382,7 +1480,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public java.util.List<String> fields;
 
         /**
-         * <p>The extended parameters.</p>
+         * <p>The extension parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;vendor&quot;:&quot;example&quot;}</p>
@@ -1528,7 +1626,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
 
     public static class ListDataPipelinesResponseBodyPipelinesProcessors extends TeaModel {
         /**
-         * <p>The processor configuration.</p>
+         * <p>The configuration of the processor.</p>
          */
         @NameInMap("config")
         public ListDataPipelinesResponseBodyPipelinesProcessorsConfig config;
@@ -1599,7 +1697,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The name of the sink.</p>
+         * <p>The name of the output destination.</p>
          * 
          * <strong>example:</strong>
          * <p>error-archive</p>
@@ -1617,7 +1715,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The type of the sink.</p>
+         * <p>The type of the output destination.</p>
          * 
          * <strong>example:</strong>
          * <p>logstore</p>
@@ -1725,7 +1823,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String runMode;
 
         /**
-         * <p>The read start point.</p>
+         * <p>The start point for reading.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1734,7 +1832,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String startFrom;
 
         /**
-         * <p>The backfill time range.</p>
+         * <p>The time range for backfilling.</p>
          */
         @NameInMap("timeRange")
         public ListDataPipelinesResponseBodyPipelinesSourceConfigTimeRange timeRange;
@@ -1811,7 +1909,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
 
     public static class ListDataPipelinesResponseBodyPipelines extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.</p>
+         * <p>The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
@@ -1875,7 +1973,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String signalType;
 
         /**
-         * <p>The sinks.</p>
+         * <p>The output destinations.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("sinks")
@@ -1908,7 +2006,7 @@ public class ListDataPipelinesResponseBody extends TeaModel {
         public String statusMessage;
 
         /**
-         * <p>The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.</p>
+         * <p>The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
