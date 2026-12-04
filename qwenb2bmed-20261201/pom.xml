@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>qwenb2bmed20261201</artifactId>
-  <version>1.0.2</version>
+  <version>1.0.3</version>
   <packaging>jar</packaging>
   <name>qwenb2bmed20261201</name>
   <description>Alibaba Cloud QwenB2BMed (20261201) SDK for Java
