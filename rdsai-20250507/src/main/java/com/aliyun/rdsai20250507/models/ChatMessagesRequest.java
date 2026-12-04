@@ -14,7 +14,7 @@ public class ChatMessagesRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.</p>
+     * <p>The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.</p>
      * 
      * <strong>example:</strong>
      * <p>inline</p>
@@ -23,7 +23,7 @@ public class ChatMessagesRequest extends TeaModel {
     public String eventMode;
 
     /**
-     * <p>The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.</p>
+     * <p>The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.</p>
      */
     @NameInMap("Files")
     public java.util.List<ChatMessagesRequestFiles> files;
@@ -47,7 +47,7 @@ public class ChatMessagesRequest extends TeaModel {
      * <p>The query content.</p>
      * 
      * <strong>example:</strong>
-     * <p>Disk usage of instance rm-bp14as9914vd3****, and whether it needs to be scaled up</p>
+     * <p>Disk usage of instance rm-bp14as9914vd3**** and whether capacity expansion is required</p>
      */
     @NameInMap("Query")
     public String query;
@@ -107,7 +107,7 @@ public class ChatMessagesRequest extends TeaModel {
 
     public static class ChatMessagesRequestFiles extends TeaModel {
         /**
-         * <p>The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.</p>
+         * <p>The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.</p>
          * 
          * <strong>example:</strong>
          * <p>local_file</p>
@@ -116,7 +116,7 @@ public class ChatMessagesRequest extends TeaModel {
         public String transferMethod;
 
         /**
-         * <p>The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.</p>
+         * <p>The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.</p>
          * 
          * <strong>example:</strong>
          * <p>image</p>
@@ -125,7 +125,7 @@ public class ChatMessagesRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.</p>
+         * <p>The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000001</p>
@@ -183,6 +183,15 @@ public class ChatMessagesRequest extends TeaModel {
 
     public static class ChatMessagesRequestInputs extends TeaModel {
         /**
+         * <p>The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>exec-20261202-081542-001</p>
+         */
+        @NameInMap("AppFlowExecutionId")
+        public String appFlowExecutionId;
+
+        /**
          * <p>The custom agent ID.</p>
          * 
          * <strong>example:</strong>
@@ -201,7 +210,7 @@ public class ChatMessagesRequest extends TeaModel {
         public String enableThinking;
 
         /**
-         * <p>The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.</p>
+         * <p>The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.</p>
          * 
          * <strong>example:</strong>
          * <p>flow-xxxxxxxxxx</p>
@@ -246,6 +255,15 @@ public class ChatMessagesRequest extends TeaModel {
         public String resumeCallId;
 
         /**
+         * <p>The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+         */
+        @NameInMap("ScheduledTaskId")
+        public String scheduledTaskId;
+
+        /**
          * <p>The thinking depth.</p>
          * 
          * <strong>example:</strong>
@@ -264,7 +282,7 @@ public class ChatMessagesRequest extends TeaModel {
         public String timezone;
 
         /**
-         * <p>Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.</p>
+         * <p>The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.</p>
          * 
          * <strong>example:</strong>
          * <p>manual</p>
@@ -284,6 +302,14 @@ public class ChatMessagesRequest extends TeaModel {
         public static ChatMessagesRequestInputs build(java.util.Map<String, ?> map) throws Exception {
             ChatMessagesRequestInputs self = new ChatMessagesRequestInputs();
             return TeaModel.build(map, self);
+        }
+
+        public ChatMessagesRequestInputs setAppFlowExecutionId(String appFlowExecutionId) {
+            this.appFlowExecutionId = appFlowExecutionId;
+            return this;
+        }
+        public String getAppFlowExecutionId() {
+            return this.appFlowExecutionId;
         }
 
         public ChatMessagesRequestInputs setCustomAgentId(String customAgentId) {
@@ -340,6 +366,14 @@ public class ChatMessagesRequest extends TeaModel {
         }
         public String getResumeCallId() {
             return this.resumeCallId;
+        }
+
+        public ChatMessagesRequestInputs setScheduledTaskId(String scheduledTaskId) {
+            this.scheduledTaskId = scheduledTaskId;
+            return this;
+        }
+        public String getScheduledTaskId() {
+            return this.scheduledTaskId;
         }
 
         public ChatMessagesRequestInputs setThinkEffort(String thinkEffort) {

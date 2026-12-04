@@ -145,14 +145,18 @@ public class GetMessagesResponseBody extends TeaModel {
         public String toolName;
 
         /**
+         * <p>The content carried by the event. The content varies based on the event type.</p>
+         * 
          * <strong>example:</strong>
-         * <p>用户询问实例 pgm-example12345678（PostgreSQL，cn-hangzhou）的存储扩容方法。先检索相关文档，再查询实例配置。</p>
-         * <p>当前会话处于只读模式，仅提供操作说明，不执行变更。</p>
+         * <p>The user asks about the storage expansion method for instance pgm-example12345678 (PostgreSQL, cn-hangzhou). First retrieve relevant documents, then query the instance configuration.</p>
+         * <p>The current session is in read-only mode, providing only operation instructions without executing changes</p>
          */
         @NameInMap("answer")
         public String answer;
 
         /**
+         * <p>The event type. For example, thinking indicates a thinking event.</p>
+         * 
          * <strong>example:</strong>
          * <p>thinking</p>
          */
@@ -248,6 +252,8 @@ public class GetMessagesResponseBody extends TeaModel {
 
     public static class GetMessagesResponseBodyDataMessageFiles extends TeaModel {
         /**
+         * <p>The ID of the message attachment record.</p>
+         * 
          * <strong>example:</strong>
          * <p>ac6bff58-75b7-43b2-8149-7dcc1c57cf11</p>
          */
@@ -255,6 +261,8 @@ public class GetMessagesResponseBody extends TeaModel {
         public String id;
 
         /**
+         * <p>The link used to preview the attachment.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/3493759g.png?x-oss-date=20260102T030405Z&x-oss-expires=723&x-oss-signature-version=OSS4********A256&x-oss-credential=PC******zb&x-oss-signature=">https://example.com/3493759g.png?x-oss-date=20260102T030405Z&amp;x-oss-expires=723&amp;x-oss-signature-version=OSS4********A256&amp;x-oss-credential=PC******zb&amp;x-oss-signature=</a></p>
          */
@@ -262,6 +270,8 @@ public class GetMessagesResponseBody extends TeaModel {
         public String previewUrl;
 
         /**
+         * <p>The attachment type. For example, image indicates an image.</p>
+         * 
          * <strong>example:</strong>
          * <p>image</p>
          */
@@ -321,7 +331,7 @@ public class GetMessagesResponseBody extends TeaModel {
          * <p>The reply.</p>
          * 
          * <strong>example:</strong>
-         * <p>The instance rm-bp14as9914vd3**** you inquired about has a disk usage of 23%, so no storage expansion is needed at the moment. If you need to view detailed configurations, check performance monitoring, or perform other operations on a specific instance, please let me know your specific requirements.</p>
+         * <p>The disk usage of instance rm-bp14as9914vd3**** is 23%, so no expansion is required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know</p>
          */
         @NameInMap("Answer")
         public String answer;
@@ -360,6 +370,8 @@ public class GetMessagesResponseBody extends TeaModel {
         public String feedback;
 
         /**
+         * <p>The time when the message generation was completed. The value is a UNIX timestamp in seconds. This field is empty if the generation is not complete.</p>
+         * 
          * <strong>example:</strong>
          * <p>1767323076</p>
          */
@@ -367,6 +379,8 @@ public class GetMessagesResponseBody extends TeaModel {
         public String generationFinishedAt;
 
         /**
+         * <p>The time when the message started to be generated. The value is a UNIX timestamp in seconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1767323045</p>
          */
@@ -374,6 +388,8 @@ public class GetMessagesResponseBody extends TeaModel {
         public String generationStartedAt;
 
         /**
+         * <p>The message generation status. For example, completed indicates that the generation is complete.</p>
+         * 
          * <strong>example:</strong>
          * <p>completed</p>
          */
@@ -390,12 +406,17 @@ public class GetMessagesResponseBody extends TeaModel {
         public String id;
 
         /**
+         * <p>The ID of the last sent streaming event. You can use this ID to identify the output progress.</p>
+         * 
          * <strong>example:</strong>
          * <p>5561345587003-4</p>
          */
         @NameInMap("LastSentEntryId")
         public String lastSentEntryId;
 
+        /**
+         * <p>The list of attachments associated with this message.</p>
+         */
         @NameInMap("MessageFiles")
         public java.util.List<GetMessagesResponseBodyDataMessageFiles> messageFiles;
 
@@ -403,7 +424,7 @@ public class GetMessagesResponseBody extends TeaModel {
          * <p>The query statement.</p>
          * 
          * <strong>example:</strong>
-         * <p>Disk usage of instance rm-bp14as9914vd3**** and whether capacity expansion is required</p>
+         * <p>What is the disk usage of instance rm-bp14as9914vd3****, and does it need to be expanded?</p>
          */
         @NameInMap("Query")
         public String query;
@@ -414,6 +435,12 @@ public class GetMessagesResponseBody extends TeaModel {
         @NameInMap("RetrieverResources")
         public java.util.List<?> retrieverResources;
 
+        /**
+         * <p>The streaming output ID used during message generation. This field can be empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xa:stream:msg:7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</p>
+         */
         @NameInMap("StreamKey")
         public String streamKey;
 

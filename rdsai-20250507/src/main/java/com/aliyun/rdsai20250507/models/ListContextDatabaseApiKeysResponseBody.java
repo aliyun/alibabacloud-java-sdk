@@ -14,7 +14,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
      * <p>This field is empty.</p>
      * 
      * <strong>example:</strong>
-     * <p>(null)</p>
+     * <p>10</p>
      */
     @NameInMap("MaxResults")
     public Integer maxResults;
@@ -76,7 +76,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
 
     public static class ListContextDatabaseApiKeysResponseBodyKeys extends TeaModel {
         /**
-         * <p>The time when the API key was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-28T17:59:55Z</p>
@@ -85,7 +85,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The API key description.</p>
+         * <p>The description of the API key.</p>
          * 
          * <strong>example:</strong>
          * <p>for nightly cron</p>
@@ -103,7 +103,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The suffix of the API key.</p>
+         * <p>The display suffix of the API key.</p>
          * 
          * <strong>example:</strong>
          * <p>33631c</p>
@@ -130,7 +130,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
         public String keyPrefix;
 
         /**
-         * <p>The time when the API key was last used.</p>
+         * <p>The last used time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-01T08:30:12Z</p>
@@ -139,7 +139,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
         public String lastUsedAt;
 
         /**
-         * <p>The API key name.</p>
+         * <p>The name of the API key.</p>
          * 
          * <strong>example:</strong>
          * <p>my-key</p>
@@ -157,7 +157,7 @@ public class ListContextDatabaseApiKeysResponseBody extends TeaModel {
         public String revokedAt;
 
         /**
-         * <p>The API key status.</p>
+         * <p>The status of the API key.</p>
          * 
          * <strong>example:</strong>
          * <p>active</p>

@@ -298,6 +298,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ChatMessagesTaskStopResponse chatMessagesTaskStopWithOptions(ChatMessagesTaskStopRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.flowId)) {
+            query.put("FlowId", request.flowId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scheduleId)) {
+            query.put("ScheduleId", request.scheduleId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
             query.put("TaskId", request.taskId);
         }
@@ -1563,17 +1571,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable DPI engine</h3>
-     * <p>RDS PostgreSQL</p>
+     * <h3>Supported DPI engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
+     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an RDS AI application instance.</p>
+     * <p>Deletes an ApsaraDB RDS AI application instance.</p>
      * 
      * @param request DeleteAppInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1582,6 +1590,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteAppInstanceResponse deleteAppInstanceWithOptions(DeleteAppInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.archiveToOss)) {
+            query.put("ArchiveToOss", request.archiveToOss);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
         }
@@ -1617,17 +1629,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable DPI engine</h3>
-     * <p>RDS PostgreSQL</p>
+     * <h3>Supported DPI engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
      * <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
+     * Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an RDS AI application instance.</p>
+     * <p>Deletes an ApsaraDB RDS AI application instance.</p>
      * 
      * @param request DeleteAppInstanceRequest
      * @return DeleteAppInstanceResponse
@@ -3390,6 +3402,91 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</p>
+     * 
+     * @param request GetAgentUsageEntitlementRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentUsageEntitlementResponse
+     */
+    public GetAgentUsageEntitlementResponse getAgentUsageEntitlementWithOptions(GetAgentUsageEntitlementRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentUsageEntitlement"),
+            new TeaPair("version", "2025-05-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentUsageEntitlementResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</p>
+     * 
+     * @param request GetAgentUsageEntitlementRequest
+     * @return GetAgentUsageEntitlementResponse
+     */
+    public GetAgentUsageEntitlementResponse getAgentUsageEntitlement(GetAgentUsageEntitlementRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAgentUsageEntitlementWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</p>
+     * 
+     * @param request GetAgentUsageOverviewRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentUsageOverviewResponse
+     */
+    public GetAgentUsageOverviewResponse getAgentUsageOverviewWithOptions(GetAgentUsageOverviewRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.groupBy)) {
+            query.put("GroupBy", request.groupBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.month)) {
+            query.put("Month", request.month);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentUsageOverview"),
+            new TeaPair("version", "2025-05-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentUsageOverviewResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</p>
+     * 
+     * @param request GetAgentUsageOverviewRequest
+     * @return GetAgentUsageOverviewResponse
+     */
+    public GetAgentUsageOverviewResponse getAgentUsageOverview(GetAgentUsageOverviewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAgentUsageOverviewWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
      * <p>RDS Supabase.</p>
@@ -4205,6 +4302,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Pinned", request.pinned);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.scheduleId)) {
+            query.put("ScheduleId", request.scheduleId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
             query.put("SortBy", request.sortBy);
         }
@@ -4367,6 +4468,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
             query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scheduleId)) {
+            query.put("ScheduleId", request.scheduleId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
@@ -4691,6 +4796,130 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</p>
+     * 
+     * @param request ListAgentUsageConversationsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentUsageConversationsResponse
+     */
+    public ListAgentUsageConversationsResponse listAgentUsageConversationsWithOptions(ListAgentUsageConversationsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.channelIds)) {
+            query.put("ChannelIds", request.channelIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("Cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelIds)) {
+            query.put("ModelIds", request.modelIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.month)) {
+            query.put("Month", request.month);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sources)) {
+            query.put("Sources", request.sources);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentUsageConversations"),
+            new TeaPair("version", "2025-05-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentUsageConversationsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</p>
+     * 
+     * @param request ListAgentUsageConversationsRequest
+     * @return ListAgentUsageConversationsResponse
+     */
+    public ListAgentUsageConversationsResponse listAgentUsageConversations(ListAgentUsageConversationsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listAgentUsageConversationsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the settled credit usage aggregated by message for a specified session by using paging.</p>
+     * 
+     * @param request ListAgentUsageMessagesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentUsageMessagesResponse
+     */
+    public ListAgentUsageMessagesResponse listAgentUsageMessagesWithOptions(ListAgentUsageMessagesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
+            query.put("ConversationId", request.conversationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cursor)) {
+            query.put("Cursor", request.cursor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelIds)) {
+            query.put("ModelIds", request.modelIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.month)) {
+            query.put("Month", request.month);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentUsageMessages"),
+            new TeaPair("version", "2025-05-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentUsageMessagesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the settled credit usage aggregated by message for a specified session by using paging.</p>
+     * 
+     * @param request ListAgentUsageMessagesRequest
+     * @return ListAgentUsageMessagesResponse
+     */
+    public ListAgentUsageMessagesResponse listAgentUsageMessages(ListAgentUsageMessagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listAgentUsageMessagesWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <p><a href="https://www.alibabacloud.com/help/en/rds/apsaradb-rds-for-mysql/rds-copilot-ultra">RDS AI Assistant Ultimate Edition</a></p>
@@ -4752,10 +4981,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists the API keys under a specified member. The plaintext key values are not returned.</p>
+     * <p>Lists the API keys under a specified member without returning the plaintext.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the API keys for a context database.</p>
+     * <p>Lists ContextDB API keys.</p>
      * 
      * @param request ListContextDatabaseApiKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4799,10 +5028,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists the API keys under a specified member. The plaintext key values are not returned.</p>
+     * <p>Lists the API keys under a specified member without returning the plaintext.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the API keys for a context database.</p>
+     * <p>Lists ContextDB API keys.</p>
      * 
      * @param request ListContextDatabaseApiKeysRequest
      * @return ListContextDatabaseApiKeysResponse
@@ -4900,10 +5129,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</p>
+     * <p>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists ContextDB members.</p>
+     * <p>Lists the members of a ContextDB.</p>
      * 
      * @param request ListContextDatabaseMembersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4943,10 +5172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</p>
+     * <p>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists ContextDB members.</p>
+     * <p>Lists the members of a ContextDB.</p>
      * 
      * @param request ListContextDatabaseMembersRequest
      * @return ListContextDatabaseMembersResponse

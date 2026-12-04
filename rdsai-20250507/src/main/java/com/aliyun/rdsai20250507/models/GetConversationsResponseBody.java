@@ -11,7 +11,7 @@ public class GetConversationsResponseBody extends TeaModel {
     public java.util.List<GetConversationsResponseBodyData> data;
 
     /**
-     * <p>Indicates whether more pages are available.</p>
+     * <p>Indicates whether more pages exist.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -20,7 +20,7 @@ public class GetConversationsResponseBody extends TeaModel {
     public String hasMore;
 
     /**
-     * <p>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.</p>
+     * <p>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -103,7 +103,7 @@ public class GetConversationsResponseBody extends TeaModel {
         public String introduction;
 
         /**
-         * <p>Indicates whether the session is running.</p>
+         * <p>The running status of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -119,6 +119,24 @@ public class GetConversationsResponseBody extends TeaModel {
          */
         @NameInMap("Name")
         public String name;
+
+        /**
+         * <p>The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</p>
+         */
+        @NameInMap("ScheduledMessageId")
+        public String scheduledMessageId;
+
+        /**
+         * <p>The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>scheduled</p>
+         */
+        @NameInMap("ScheduledTriggerType")
+        public String scheduledTriggerType;
 
         /**
          * <p>The session status.</p>
@@ -181,6 +199,22 @@ public class GetConversationsResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetConversationsResponseBodyData setScheduledMessageId(String scheduledMessageId) {
+            this.scheduledMessageId = scheduledMessageId;
+            return this;
+        }
+        public String getScheduledMessageId() {
+            return this.scheduledMessageId;
+        }
+
+        public GetConversationsResponseBodyData setScheduledTriggerType(String scheduledTriggerType) {
+            this.scheduledTriggerType = scheduledTriggerType;
+            return this;
+        }
+        public String getScheduledTriggerType() {
+            return this.scheduledTriggerType;
         }
 
         public GetConversationsResponseBodyData setStatus(String status) {

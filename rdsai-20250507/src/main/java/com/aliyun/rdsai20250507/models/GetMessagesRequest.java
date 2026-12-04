@@ -14,7 +14,7 @@ public class GetMessagesRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The event output type. Valid values: inline and separate. Default value: inline. In inline mode, tool invocation events, child node events, and document events are unified into the answer field of the event where event = message. In separate mode, tool invocation events, child node events, and document events have their own respective events.</p>
+     * <p>The event output type. Valid values: inline and separate. Default value: inline. When this parameter is set to inline, tool invocation events, subtask events, and document events are unified into the answer field of the message event. When this parameter is set to separate, tool invocation events, subtask events, and document events have their own event fields.</p>
      * 
      * <strong>example:</strong>
      * <p>inline</p>
@@ -41,13 +41,22 @@ public class GetMessagesRequest extends TeaModel {
     public String flowId;
 
     /**
-     * <p>The number of rows per page for paging. Valid values: 1 to 100. Default value: 100.</p>
+     * <p>The number of rows per page in a paged query. Valid values: 1 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("Limit")
     public Long limit;
+
+    /**
+     * <p>The scheduled task UUID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+     */
+    @NameInMap("ScheduleId")
+    public String scheduleId;
 
     /**
      * <p>The ContextDB workspace ID.</p>
@@ -101,6 +110,14 @@ public class GetMessagesRequest extends TeaModel {
     }
     public Long getLimit() {
         return this.limit;
+    }
+
+    public GetMessagesRequest setScheduleId(String scheduleId) {
+        this.scheduleId = scheduleId;
+        return this;
+    }
+    public String getScheduleId() {
+        return this.scheduleId;
     }
 
     public GetMessagesRequest setWorkspaceId(String workspaceId) {

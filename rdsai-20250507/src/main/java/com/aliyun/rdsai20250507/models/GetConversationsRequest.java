@@ -23,7 +23,7 @@ public class GetConversationsRequest extends TeaModel {
     public String lastId;
 
     /**
-     * <p>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.</p>
+     * <p>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,13 +32,22 @@ public class GetConversationsRequest extends TeaModel {
     public String limit;
 
     /**
-     * <p>The pin mark for application favorites.</p>
+     * <p>The pinning mark for favorite applications.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
      */
     @NameInMap("Pinned")
     public String pinned;
+
+    /**
+     * <p>The UUID of the scheduled task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>68c91a09-59e0-4050-b477-5188653c82d4</p>
+     */
+    @NameInMap("ScheduleId")
+    public String scheduleId;
 
     /**
      * <p>The sorting criterion.</p>
@@ -93,6 +102,14 @@ public class GetConversationsRequest extends TeaModel {
     }
     public String getPinned() {
         return this.pinned;
+    }
+
+    public GetConversationsRequest setScheduleId(String scheduleId) {
+        this.scheduleId = scheduleId;
+        return this;
+    }
+    public String getScheduleId() {
+        return this.scheduleId;
     }
 
     public GetConversationsRequest setSortBy(String sortBy) {
