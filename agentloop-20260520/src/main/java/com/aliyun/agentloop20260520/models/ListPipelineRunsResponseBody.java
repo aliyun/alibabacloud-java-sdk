@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPipelineRunsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries per page specified in the request. This is an echoed value.</p>
+     * <p>The maximum number of entries per page specified in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -23,7 +23,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID, which is used to locate the request during troubleshooting.</p>
+     * <p>The request ID, which can be used to locate the request when you troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -93,7 +93,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
 
     public static class ListPipelineRunsResponseBodyRuns extends TeaModel {
         /**
-         * <p>The name of the AgentSpace where the run is located.</p>
+         * <p>The name of the AgentSpace to which the run belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -120,7 +120,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed to evaluate filter expression in node &quot;node-1&quot;: column &quot;score&quot; does not exist.</p>
@@ -139,7 +139,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The start time of the data window in UNIX seconds.</p>
+         * <p>The start time of the data window. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800</p>
@@ -195,8 +195,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).</p>
-         * <p>For OSS import row-level billing, <code>work_total</code> (billed), <code>work_success</code> (successful), <code>work_failed</code> (failed), and <code>work_skipped</code> (skipped) are used. Package-level failures are billed separately. <code>work_failed</code> can be <code>0</code> only when there are package-level failures.</p>
+         * <p>The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens). For OSS import, row-level billing uses <code>work_total</code> (billed), <code>work_success</code> (successful), <code>work_failed</code> (failed), and <code>work_skipped</code> (skipped). Package-level failures are billed separately. The value of <code>work_failed</code> can be <code>0</code> only when package-level failures occur.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;processedRows&quot;:1000,&quot;elapsedMs&quot;:2500}</p>
@@ -223,7 +222,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public Integer taskVersion;
 
         /**
-         * <p>The end time of the data window in UNIX seconds.</p>
+         * <p>The end time of the data window. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735747200</p>

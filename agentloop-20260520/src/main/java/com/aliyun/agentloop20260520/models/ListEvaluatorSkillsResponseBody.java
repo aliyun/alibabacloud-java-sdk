@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEvaluatorSkillsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results per page used in this request.</p>
+     * <p>The maximum number of items per page used in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,7 +35,7 @@ public class ListEvaluatorSkillsResponseBody extends TeaModel {
      * <p>The list of skill summaries.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;skillName&quot;:&quot;trace_context_loader&quot;,&quot;displayName&quot;:&quot;Read trace context&quot;,&quot;enable&quot;:true}]</p>
+     * <p>[{&quot;skillName&quot;:&quot;trace_context_loader&quot;,&quot;displayName&quot;:&quot;Trace context reader&quot;,&quot;enable&quot;:true}]</p>
      */
     @NameInMap("skills")
     public java.util.List<ListEvaluatorSkillsResponseBodySkills> skills;
@@ -105,10 +105,10 @@ public class ListEvaluatorSkillsResponseBody extends TeaModel {
         public Long createdAt;
 
         /**
-         * <p>The skill description.</p>
+         * <p>The description of the skill.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read trace context to assist evaluation</p>
+         * <p>Reads the trace context to assist in evaluation</p>
          */
         @NameInMap("description")
         public String description;
@@ -117,13 +117,13 @@ public class ListEvaluatorSkillsResponseBody extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read trace context</p>
+         * <p>Trace context reader</p>
          */
         @NameInMap("displayName")
         public String displayName;
 
         /**
-         * <p>Specifies whether the skill is enabled.</p>
+         * <p>Indicates whether the skill is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -141,7 +141,7 @@ public class ListEvaluatorSkillsResponseBody extends TeaModel {
         public String latestVersion;
 
         /**
-         * <p>The skill name.</p>
+         * <p>The name of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>trace_context_loader</p>

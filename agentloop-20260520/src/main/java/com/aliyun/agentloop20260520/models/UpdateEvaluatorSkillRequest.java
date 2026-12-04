@@ -18,7 +18,7 @@ public class UpdateEvaluatorSkillRequest extends TeaModel {
      * <p>The description of the skill.</p>
      * 
      * <strong>example:</strong>
-     * <p>Read trace context to assist evaluation</p>
+     * <p>Reads trace context to assist evaluation</p>
      */
     @NameInMap("description")
     public String description;
@@ -27,7 +27,7 @@ public class UpdateEvaluatorSkillRequest extends TeaModel {
      * <p>The display name of the skill.</p>
      * 
      * <strong>example:</strong>
-     * <p>Read trace context</p>
+     * <p>Trace Context Reader</p>
      */
     @NameInMap("displayName")
     public String displayName;
@@ -51,16 +51,16 @@ public class UpdateEvaluatorSkillRequest extends TeaModel {
     public String evaluatorVersion;
 
     /**
-     * <p>The list of skill files. If specified, the content of the skill files is updated.</p>
+     * <p>The list of skill files. The content of the skill files is updated when this parameter is specified.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;# Trace Context Loader&quot;,&quot;remark&quot;:&quot;Main skill description&quot;}]</p>
+     * <p>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;# Trace Context Loader&quot;,&quot;remark&quot;:&quot;Primary skill description&quot;}]</p>
      */
     @NameInMap("files")
     public java.util.List<UpdateEvaluatorSkillRequestFiles> files;
 
     /**
-     * <p>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.</p>
+     * <p>The idempotency token. This query parameter is declared in CloudSpec, but the backend does not currently perform idempotency checks.</p>
      * 
      * <strong>example:</strong>
      * <p>a1b2c3d4-1234-5678-90ab-cdef12345678</p>
@@ -151,10 +151,10 @@ public class UpdateEvaluatorSkillRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The remark for the file.</p>
+         * <p>The remark of the file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Main skill description</p>
+         * <p>Primary skill description</p>
          */
         @NameInMap("remark")
         public String remark;

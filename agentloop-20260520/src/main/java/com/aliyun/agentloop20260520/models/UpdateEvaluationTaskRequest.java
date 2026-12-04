@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateEvaluationTaskRequest extends TeaModel {
     /**
-     * <p>The new task configuration. Some fields that are set during creation cannot be modified.</p>
+     * <p>The new task configuration. Some fields specified during creation cannot be modified.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;dataScope&quot;:&quot;trace&quot;}</p>
@@ -14,7 +14,7 @@ public class UpdateEvaluationTaskRequest extends TeaModel {
     public java.util.Map<String, String> config;
 
     /**
-     * <p>The filter conditions for evaluation data. JSON objects and JSON strings are supported.</p>
+     * <p>The filter conditions for evaluation data. Supports JSON objects or JSON strings.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;query&quot;:&quot;serviceName=&quot;checkout-service&quot; AND status=&quot;OK&quot;&quot;,&quot;maxRecords&quot;:10,&quot;samplingRate&quot;:50}</p>
@@ -26,13 +26,13 @@ public class UpdateEvaluationTaskRequest extends TeaModel {
      * <p>The description of the evaluation task.</p>
      * 
      * <strong>example:</strong>
-     * <p>Updated trace link task completion evaluation</p>
+     * <p>Updated completion evaluation for the trace task</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The new list of evaluator configurations. When specified, this list entirely replaces the existing evaluator list of the task, and the system re-validates evaluator uniqueness and variable mappings.</p>
+     * <p>The new list of evaluator configurations. When specified, this list completely replaces the existing evaluator list for the task and revalidates evaluator uniqueness and variable mappings.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;evaluatorRef&quot;:&quot;Builtin.agent_task_completion&quot;,&quot;resultName&quot;:&quot;agent_task_completion&quot;,&quot;resultType&quot;:&quot;score&quot;,&quot;variableMapping&quot;:{&quot;input&quot;:&quot;trace.input&quot;,&quot;output&quot;:&quot;trace.output&quot;,&quot;agent_trajectory&quot;:&quot;trace.agent_trajectory&quot;}}]</p>
@@ -41,13 +41,13 @@ public class UpdateEvaluationTaskRequest extends TeaModel {
     public java.util.List<Evaluator> evaluators;
 
     /**
-     * <p>The new task execution strategies. JSON objects and JSON strings are supported. If the task is in the <code>Completed</code>, <code>Terminated</code>, or <code>Failed</code> state and the new strategy enables backfill or continuous mode, the backend restores the task to the <code>Pending</code> state and triggers orchestration.</p>
+     * <p>The new task execution strategies. Supports JSON objects or JSON strings. If the task is in the <code>Completed</code>, <code>Terminated</code>, or <code>Failed</code> state and the new strategy enables backfill or continuous execution, the backend restores the task to the <code>Pending</code> state and triggers orchestration.</p>
      */
     @NameInMap("runStrategies")
     public RunStrategies runStrategies;
 
     /**
-     * <p>The task status. Currently, the backend only allows users to manually set this to <code>Terminated</code>. Other statuses are managed by the system.</p>
+     * <p>The task status. Currently, the backend only allows users to manually set the status to <code>Terminated</code>. Other statuses are advanced by the system.</p>
      * 
      * <strong>example:</strong>
      * <p>Terminated</p>
@@ -56,7 +56,7 @@ public class UpdateEvaluationTaskRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The key-value pairs of task tags. You do not need to specify this parameter by default. Specify this parameter only when you want to associate or filter tasks by business tags.</p>
+     * <p>The key-value pairs of task tags. This parameter is not required by default. Specify it only when you need to associate or filter tasks by business tags.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;env&quot;:&quot;prod&quot;,&quot;serviceId&quot;:&quot;checkout-service&quot;,&quot;planId&quot;:&quot;plan-20260703&quot;}</p>

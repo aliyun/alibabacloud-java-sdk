@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEvaluatorSkillRequest extends TeaModel {
     /**
-     * <p>The name of the AgentSpace.</p>
+     * <p>The AgentSpace name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
     public String agentSpace;
 
     /**
-     * <p>The description of the skill.</p>
+     * <p>The skill description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Read trace context to assist evaluation</p>
+     * <p>Reads trace context to assist evaluation</p>
      */
     @NameInMap("description")
     public String description;
@@ -27,7 +27,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
      * <p>The display name of the skill.</p>
      * 
      * <strong>example:</strong>
-     * <p>Read Trace Context</p>
+     * <p>Trace Context Loader</p>
      */
     @NameInMap("displayName")
     public String displayName;
@@ -42,7 +42,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.</p>
+     * <p>The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
@@ -61,7 +61,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
     public java.util.List<CreateEvaluatorSkillRequestFiles> files;
 
     /**
-     * <p>The name of the skill.</p>
+     * <p>The skill name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
 
     public static class CreateEvaluatorSkillRequestFiles extends TeaModel {
         /**
-         * <p>The content of the skill file.</p>
+         * <p>The skill file content.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
         public String content;
 
         /**
-         * <p>The name of the skill file.</p>
+         * <p>The skill file name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class CreateEvaluatorSkillRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The remark of the file.</p>
+         * <p>The file remark.</p>
          * 
          * <strong>example:</strong>
          * <p>Main skill description</p>

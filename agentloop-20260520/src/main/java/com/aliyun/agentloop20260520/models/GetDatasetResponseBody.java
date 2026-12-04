@@ -14,7 +14,7 @@ public class GetDatasetResponseBody extends TeaModel {
     public String agentSpace;
 
     /**
-     * <p>The time when the resource was created, in RFC 3339 format.</p>
+     * <p>The time when the resource was created in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class GetDatasetResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</p>
@@ -101,7 +101,16 @@ public class GetDatasetResponseBody extends TeaModel {
     public java.util.Map<String, IndexKey> schema;
 
     /**
-     * <p>The time when the resource was last updated, in RFC 3339 format.</p>
+     * <p>The data retention period in days.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7</p>
+     */
+    @NameInMap("ttlDays")
+    public Integer ttlDays;
+
+    /**
+     * <p>The time when the resource was last updated in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -185,6 +194,14 @@ public class GetDatasetResponseBody extends TeaModel {
     }
     public java.util.Map<String, IndexKey> getSchema() {
         return this.schema;
+    }
+
+    public GetDatasetResponseBody setTtlDays(Integer ttlDays) {
+        this.ttlDays = ttlDays;
+        return this;
+    }
+    public Integer getTtlDays() {
+        return this.ttlDays;
     }
 
     public GetDatasetResponseBody setUpdateTime(String updateTime) {

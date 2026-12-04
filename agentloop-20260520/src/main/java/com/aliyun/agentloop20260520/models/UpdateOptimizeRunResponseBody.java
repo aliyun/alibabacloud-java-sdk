@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOptimizeRunResponseBody extends TeaModel {
     /**
-     * <p>The ID of the execution instance.</p>
+     * <p>The ID of the run instance.</p>
      * 
      * <strong>example:</strong>
      * <p>or-20260812-0001</p>
@@ -14,7 +14,7 @@ public class UpdateOptimizeRunResponseBody extends TeaModel {
     public String optimizeRunId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>

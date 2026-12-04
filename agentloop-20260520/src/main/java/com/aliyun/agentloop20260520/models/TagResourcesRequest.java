@@ -25,7 +25,7 @@ public class TagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The list of tags. You can specify up to 20 tag key-value pairs at a time.</p>
+     * <p>The list of tags. Up to 20 tag key-value pairs are supported at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>[{
@@ -67,7 +67,7 @@ public class TagResourcesRequest extends TeaModel {
 
     public static class TagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The tag key. Format requirements are as follows:</p>
+         * <p>The tag key. The format requirements are as follows:</p>
          * <ul>
          * <li>The length must be 1 to 128 characters.</li>
          * <li>It cannot contain &quot;http://&quot; or &quot;https://&quot;.</li>
@@ -81,7 +81,7 @@ public class TagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. Format requirements are as follows:</p>
+         * <p>The tag value. The format requirements are as follows:</p>
          * <ul>
          * <li>The length must be 1 to 128 characters.</li>
          * <li>It cannot contain &quot;http://&quot; or &quot;https://&quot;.</li>

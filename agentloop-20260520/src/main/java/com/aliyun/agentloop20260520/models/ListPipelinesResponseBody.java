@@ -32,7 +32,7 @@ public class ListPipelinesResponseBody extends TeaModel {
     public java.util.List<ListPipelinesResponseBodyPipelines> pipelines;
 
     /**
-     * <p>The request ID, which is used to locate the request during troubleshooting.</p>
+     * <p>The request ID, which is used to locate the request when troubleshooting issues.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -96,7 +96,7 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyPipelinesExecutePolicyContinuous extends TeaModel {
         /**
-         * <p>The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
+         * <p>The start time of the bootstrap history. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.</p>
          * 
          * <strong>example:</strong>
          * <p>1735660800</p>
@@ -281,7 +281,7 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyPipelinesPipelineNodes extends TeaModel {
         /**
-         * <p>The node ID.</p>
+         * <p>The ID of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>stage_1</p>
@@ -290,7 +290,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The node parameters. The parameters use a key-value structure and vary based on the node type.</p>
+         * <p>The parameters of the node. The parameters use a key-value structure and vary based on the node type.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;stageId&quot;:&quot;stage_1&quot;}</p>
@@ -299,7 +299,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public java.util.Map<String, ?> parameters;
 
         /**
-         * <p>The node type.</p>
+         * <p>The type of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>annotation-stage</p>
@@ -410,7 +410,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public ListPipelinesResponseBodyPipelinesSinkConditionDefaultSinkDataset dataset;
 
         /**
-         * <p>The default sink type. Currently, only dataset is supported.</p>
+         * <p>The type of the default sink. Currently, only dataset is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset</p>
@@ -491,7 +491,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public ListPipelinesResponseBodyPipelinesSinkConditionRoutesSinkDataset dataset;
 
         /**
-         * <p>The sink type for the route. Currently, only dataset is supported.</p>
+         * <p>The type of the route sink. Currently, only dataset is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset</p>
@@ -535,7 +535,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String expression;
 
         /**
-         * <p>The route ID.</p>
+         * <p>The ID of the route.</p>
          * 
          * <strong>example:</strong>
          * <p>refund</p>
@@ -677,19 +677,19 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyPipelinesSink extends TeaModel {
         /**
-         * <p>The conditional routing configuration. This parameter is used only when the sink type is condition.</p>
+         * <p>The conditional routing configuration. This parameter is used only when the sink type is set to condition.</p>
          */
         @NameInMap("condition")
         public ListPipelinesResponseBodyPipelinesSinkCondition condition;
 
         /**
-         * <p>The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is dataset.</p>
+         * <p>The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is set to dataset.</p>
          */
         @NameInMap("dataset")
         public ListPipelinesResponseBodyPipelinesSinkDataset dataset;
 
         /**
-         * <p>The sink type. Valid values: dataset and condition.</p>
+         * <p>The type of the sink. Valid values: dataset and condition.</p>
          * 
          * <strong>example:</strong>
          * <p>condition</p>
@@ -739,7 +739,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String dataset;
 
         /**
-         * <p>The filter conditions for the dataset.</p>
+         * <p>The filter conditions for the dataset data.</p>
          * 
          * <strong>example:</strong>
          * <p>status = &quot;pending&quot;</p>
@@ -748,6 +748,8 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String filter;
 
         /**
+         * <p>The version of the source dataset.</p>
+         * 
          * <strong>example:</strong>
          * <p>v1</p>
          */
@@ -847,7 +849,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The filtered query statement (SLS query and analysis syntax).</p>
+         * <p>The filtered query statement (SLS query/analysis syntax).</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -932,7 +934,7 @@ public class ListPipelinesResponseBody extends TeaModel {
 
     public static class ListPipelinesResponseBodyPipelinesSourceTrajectory extends TeaModel {
         /**
-         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.</p>
+         * <p>The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on the trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:true,&quot;columns&quot;:[&quot;input&quot;,&quot;output&quot;]}</p>
@@ -1002,7 +1004,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public ListPipelinesResponseBodyPipelinesSourceTrajectory trajectory;
 
         /**
-         * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace type indicates a trajectory signal-driven processing mode. The validity of the enum values is verified by the server.</p>
+         * <p>The data source type. Valid values: logstore, dataset, trace, and oss. The trace type indicates a trace signal-driven processing mode. The validity of the enumerated values is verified by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset</p>
@@ -1131,7 +1133,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public Long nextTriggerTime;
 
         /**
-         * <p>The reason why the scheduling is paused.</p>
+         * <p>The reason for the scheduling pause.</p>
          * 
          * <strong>example:</strong>
          * <p>manual</p>
@@ -1140,13 +1142,13 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String pausedReason;
 
         /**
-         * <p>The pipeline orchestration configuration.</p>
+         * <p>The orchestration configuration of the pipeline.</p>
          */
         @NameInMap("pipeline")
         public ListPipelinesResponseBodyPipelinesPipeline pipeline;
 
         /**
-         * <p>The pipeline type.</p>
+         * <p>The type of the pipeline.</p>
          * 
          * <strong>example:</strong>
          * <p>ORCHESTRATION</p>
@@ -1173,7 +1175,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The schedule status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.</p>
+         * <p>The schedule status. Valid values: None, Active, Paused, and Terminated. None indicates no scheduling for RunOnce pipelines.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -1191,7 +1193,7 @@ public class ListPipelinesResponseBody extends TeaModel {
         public String scheduleType;
 
         /**
-         * <p>The pipeline sink, which is the destination for data writing.</p>
+         * <p>The pipeline sink, which specifies the destination where data is written.</p>
          */
         @NameInMap("sink")
         public ListPipelinesResponseBodyPipelinesSink sink;

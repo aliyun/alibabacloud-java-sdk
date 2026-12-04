@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEvaluationRunsRequest extends TeaModel {
     /**
-     * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
+     * <p>The maximum number of results to return per page. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListEvaluationRunsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The run type filter condition.</p>
+     * <p>The run type filter.</p>
      * 
      * <strong>example:</strong>
      * <p>backfill</p>
@@ -32,7 +32,7 @@ public class ListEvaluationRunsRequest extends TeaModel {
     public String runType;
 
     /**
-     * <p>The run status filter condition.</p>
+     * <p>The run status filter.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>

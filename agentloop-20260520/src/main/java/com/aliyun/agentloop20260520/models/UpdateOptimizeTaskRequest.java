@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOptimizeTaskRequest extends TeaModel {
     /**
-     * <p>The type-related configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</p>
+     * <p>The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</p>
@@ -14,7 +14,7 @@ public class UpdateOptimizeTaskRequest extends TeaModel {
     public java.util.Map<String, ?> config;
 
     /**
-     * <p>The status of the task. Valid values: Enabled and Disabled.</p>
+     * <p>The task status. Valid values: Enabled, Disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>Disabled</p>

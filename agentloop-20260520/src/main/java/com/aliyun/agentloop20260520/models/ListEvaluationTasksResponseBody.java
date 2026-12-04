@@ -23,7 +23,7 @@ public class ListEvaluationTasksResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page. An empty value indicates that there is no next page.</p>
+     * <p>The pagination token for the next page. An empty value indicates that there are no more pages.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJsYXN0SWQiOjEwMSwib2Zmc2V0IjoyMH0=</p>
@@ -41,7 +41,7 @@ public class ListEvaluationTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.</p>
+     * <p>The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.</p>
      * 
      * <strong>example:</strong>
      * <p>126</p>
@@ -105,7 +105,7 @@ public class ListEvaluationTasksResponseBody extends TeaModel {
         public java.util.Map<String, String> config;
 
         /**
-         * <p>The creation time, represented as a UNIX timestamp in seconds.</p>
+         * <p>The creation time, in seconds as a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816000</p>
@@ -195,7 +195,7 @@ public class ListEvaluationTasksResponseBody extends TeaModel {
         public String taskName;
 
         /**
-         * <p>The last update time, represented as a UNIX timestamp in seconds.</p>
+         * <p>The last update time, in seconds as a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816600</p>

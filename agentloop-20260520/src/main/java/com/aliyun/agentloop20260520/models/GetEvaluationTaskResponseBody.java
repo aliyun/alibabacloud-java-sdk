@@ -23,7 +23,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public String channel;
 
     /**
-     * <p>The data source and execution configurations. Tasks with <code>dataType=trace</code> typically include the <code>project</code>, <code>storeName</code>, and <code>dataScope</code> fields populated by the backend.</p>
+     * <p>The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;project&quot;:&quot;agentspace-project&quot;,&quot;storeName&quot;:&quot;logstore-tracing&quot;,&quot;dataScope&quot;:&quot;trace&quot;}</p>
@@ -32,7 +32,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public java.util.Map<String, String> config;
 
     /**
-     * <p>The creation time, represented as a UNIX timestamp in seconds.</p>
+     * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1782816000</p>
@@ -41,7 +41,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The filter conditions for evaluation data. The backend returns this value as a JSON string.</p>
+     * <p>The filter conditions for the evaluation data. The backend returns this value as a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;query&quot;:&quot;serviceName=&quot;checkout-service&quot;&quot;,&quot;maxRecords&quot;:10,&quot;samplingRate&quot;:100}</p>
@@ -77,7 +77,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public java.util.List<Evaluator> evaluators;
 
     /**
-     * <p>The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.</p>
+     * <p>The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -122,7 +122,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The key-value pairs of task tags. This field is empty when no tags are set.</p>
+     * <p>The key-value pairs of the task tags. This field is empty if no tags are set.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;serviceId&quot;:&quot;checkout-service&quot;,&quot;env&quot;:&quot;prod&quot;}</p>
@@ -158,7 +158,7 @@ public class GetEvaluationTaskResponseBody extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The last update time, represented as a UNIX timestamp in seconds.</p>
+     * <p>The last update time. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1782816600</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateOptimizeTaskRequest extends TeaModel {
     /**
-     * <p>The type-specific configurations. Optional prompts for ExperienceMining and SkillOptimize only support inline Markdown. The main text is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</p>
+     * <p>The type-specific configurations. For ExperienceMining and SkillOptimize, optional prompts only support inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</p>
@@ -23,7 +23,7 @@ public class CreateOptimizeTaskRequest extends TeaModel {
     public String optimizeTaskName;
 
     /**
-     * <p>The status of the task. Valid values: Enabled, Disabled.</p>
+     * <p>The status of the task. Valid values: Enabled and Disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>Enabled</p>
@@ -32,7 +32,7 @@ public class CreateOptimizeTaskRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory base uses the current ContextStore and the original Worker, and is not integrated with Mining.</p>
+     * <p>The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory store uses the current ContextStore and original Worker, and is not integrated with Mining.</p>
      * 
      * <strong>example:</strong>
      * <p>EfficiencyAnalysis</p>

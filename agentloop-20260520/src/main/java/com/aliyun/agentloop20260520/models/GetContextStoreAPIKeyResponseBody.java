@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetContextStoreAPIKeyResponseBody extends TeaModel {
     /**
-     * <p>The name of the associated AgentSpace.</p>
+     * <p>The name of the AgentSpace to which the API key belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>my-agent-space</p>
@@ -23,7 +23,7 @@ public class GetContextStoreAPIKeyResponseBody extends TeaModel {
     public String apiKey;
 
     /**
-     * <p>The name of the associated context store.</p>
+     * <p>The name of the context store to which the API key belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>my-context-store</p>
@@ -51,7 +51,7 @@ public class GetContextStoreAPIKeyResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The region ID of the API key.</p>
+     * <p>The ID of the region where the API key resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -60,7 +60,7 @@ public class GetContextStoreAPIKeyResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The request ID, which is used to locate the request during troubleshooting.</p>
+     * <p>The request ID used to locate the request during troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>

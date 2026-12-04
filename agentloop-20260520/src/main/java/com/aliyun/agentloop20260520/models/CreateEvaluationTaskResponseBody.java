@@ -14,7 +14,7 @@ public class CreateEvaluationTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The evaluation task status. After creation, the status is typically <code>Pending</code>. After asynchronous orchestration, the status may change to <code>Running</code> or <code>Scheduling</code>.</p>
+     * <p>The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.</p>
      * 
      * <strong>example:</strong>
      * <p>Pending</p>
@@ -23,7 +23,7 @@ public class CreateEvaluationTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The evaluation task ID.</p>
+     * <p>The ID of the evaluation task.</p>
      * 
      * <strong>example:</strong>
      * <p>eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</p>

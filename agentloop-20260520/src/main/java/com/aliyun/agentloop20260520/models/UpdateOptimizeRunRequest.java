@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOptimizeRunRequest extends TeaModel {
     /**
-     * <p>The extra parameters. To retry a failed artifact application, set application.action to retry and do not specify status. Do not specify this field when canceling a run.</p>
+     * <p>The extra parameters. To retry a failed artifact application, set application.action to retry and do not specify the status field. Do not specify this field when canceling a run.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;application&quot;:{&quot;action&quot;:&quot;retry&quot;}}</p>
@@ -14,7 +14,7 @@ public class UpdateOptimizeRunRequest extends TeaModel {
     public java.util.Map<String, ?> extra;
 
     /**
-     * <p>The status. Only Cancelled is supported when canceling a run. The execution status is maintained by the server. Do not specify this field when retrying an artifact application.</p>
+     * <p>The run status. Only Cancelled is supported when canceling a run. The execution status is maintained by the server. Do not specify this field when retrying an artifact application.</p>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>

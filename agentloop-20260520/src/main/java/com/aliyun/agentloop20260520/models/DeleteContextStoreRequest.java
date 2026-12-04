@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteContextStoreRequest extends TeaModel {
     /**
-     * <p>Specifies whether to simultaneously delete the memory output dataset (memory type). Default value: false.</p>
+     * <p>Specifies whether to simultaneously delete the memory output dataset of the memory type. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

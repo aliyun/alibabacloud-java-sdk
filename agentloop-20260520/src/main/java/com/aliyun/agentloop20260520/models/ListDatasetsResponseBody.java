@@ -20,8 +20,7 @@ public class ListDatasetsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page of query results.</p>
-     * <p>If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
+     * <p>The token for the next page of query results. If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</p>
      * 
      * <strong>example:</strong>
      * <p>umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=</p>
@@ -103,7 +102,7 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String agentSpace;
 
         /**
-         * <p>The time when the resource was created. The time follows the RFC 3339 format.</p>
+         * <p>The time when the resource was created, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +156,16 @@ public class ListDatasetsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The time when the resource was last updated. The time follows the RFC 3339 format.</p>
+         * <p>The data retention period in days.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7</p>
+         */
+        @NameInMap("ttlDays")
+        public Integer ttlDays;
+
+        /**
+         * <p>The time when the resource was last updated, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -225,6 +233,14 @@ public class ListDatasetsResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public ListDatasetsResponseBodyDatasets setTtlDays(Integer ttlDays) {
+            this.ttlDays = ttlDays;
+            return this;
+        }
+        public Integer getTtlDays() {
+            return this.ttlDays;
         }
 
         public ListDatasetsResponseBodyDatasets setUpdateTime(String updateTime) {

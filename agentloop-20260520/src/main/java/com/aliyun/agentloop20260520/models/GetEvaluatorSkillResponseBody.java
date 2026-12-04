@@ -104,7 +104,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
 
     public static class GetEvaluatorSkillResponseBodySkillVersions extends TeaModel {
         /**
-         * <p>The creation time of the version. UNIX timestamp in seconds.</p>
+         * <p>The creation time of the version, as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816000</p>
@@ -125,7 +125,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
          * <p>The version description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Initial release</p>
+         * <p>Initial release version</p>
          */
         @NameInMap("versionDescription")
         public String versionDescription;
@@ -163,7 +163,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
 
     public static class GetEvaluatorSkillResponseBodySkill extends TeaModel {
         /**
-         * <p>The creation time. UNIX timestamp in seconds.</p>
+         * <p>The creation time, as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816000</p>
@@ -184,7 +184,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
          * <p>The skill description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read trace context to assist evaluation</p>
+         * <p>Reads trace context to assist evaluation</p>
          */
         @NameInMap("description")
         public String description;
@@ -193,7 +193,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Read trace context</p>
+         * <p>Trace context reading</p>
          */
         @NameInMap("displayName")
         public String displayName;
@@ -235,7 +235,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
         public String skillName;
 
         /**
-         * <p>The update time. UNIX timestamp in seconds.</p>
+         * <p>The update time, as a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782816600</p>
@@ -247,7 +247,7 @@ public class GetEvaluatorSkillResponseBody extends TeaModel {
          * <p>The list of skill versions.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;version&quot;:&quot;1782816000000&quot;,&quot;versionDescription&quot;:&quot;Initial release&quot;}]</p>
+         * <p>[{&quot;version&quot;:&quot;1782816000000&quot;,&quot;versionDescription&quot;:&quot;Initial release version&quot;}]</p>
          */
         @NameInMap("versions")
         public java.util.List<GetEvaluatorSkillResponseBodySkillVersions> versions;

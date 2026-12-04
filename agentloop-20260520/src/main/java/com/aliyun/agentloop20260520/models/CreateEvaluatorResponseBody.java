@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEvaluatorResponseBody extends TeaModel {
     /**
-     * <p>The name of the evaluator.</p>
+     * <p>The evaluator name.</p>
      * 
      * <strong>example:</strong>
      * <p>trace_task_completion</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOptimizeTaskResponseBody extends TeaModel {
     /**
-     * <p>The scheduling checkpoint that stores states such as the general scheduling watermark.</p>
+     * <p>The scheduling checkpoint, which stores states such as the general scheduling watermark.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -20,7 +20,7 @@ public class GetOptimizeTaskResponseBody extends TeaModel {
     public java.util.Map<String, ?> checkpoint;
 
     /**
-     * <p>The type-specific configuration. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The main text is stored in inputs.prompt.content, which must be non-empty UTF-8 and up to 16 KiB in size.</p>
+     * <p>The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</p>
@@ -74,7 +74,7 @@ public class GetOptimizeTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task status. Valid values: Enabled and Disabled.</p>
+     * <p>The status of the task. Valid values: Enabled and Disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>Enabled</p>

@@ -14,7 +14,7 @@ public class ListContextStoreAPIKeysResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page. An empty string indicates that the current page is the last page.</p>
+     * <p>The token for the next page. An empty string indicates that the last page is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg5MA==</p>

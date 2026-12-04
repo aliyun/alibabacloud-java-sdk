@@ -23,7 +23,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
     public String granularity;
 
     /**
-     * <p>The name of the pipeline.</p>
+     * <p>The pipeline name.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>
@@ -32,7 +32,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
     public String pipelineName;
 
     /**
-     * <p>The request ID used to locate the request during troubleshooting.</p>
+     * <p>The request ID, which is used to locate the request during troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -133,7 +133,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
         public Long avgElapsedMs;
 
         /**
-         * <p>The number of cancelled runs.</p>
+         * <p>The number of canceled runs.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -160,7 +160,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
         public Long failedRuns;
 
         /**
-         * <p>The schedule lag in seconds, calculated as the current time minus the watermark.</p>
+         * <p>The scheduling lag in seconds, calculated as now minus the watermark.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -169,7 +169,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
         public Long scheduleLagSeconds;
 
         /**
-         * <p>The number of succeeded runs.</p>
+         * <p>The number of successful runs.</p>
          * 
          * <strong>example:</strong>
          * <p>44</p>
@@ -223,7 +223,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
         public Long totalProcessedRows;
 
         /**
-         * <p>The total number of runs in the window.</p>
+         * <p>The total number of runs within the window.</p>
          * 
          * <strong>example:</strong>
          * <p>44</p>
@@ -390,7 +390,7 @@ public class GetPipelineStatsResponseBody extends TeaModel {
         public Long runs;
 
         /**
-         * <p>The number of succeeded runs.</p>
+         * <p>The number of successful runs.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

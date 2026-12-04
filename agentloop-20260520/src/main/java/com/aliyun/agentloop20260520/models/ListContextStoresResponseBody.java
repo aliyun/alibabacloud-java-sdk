@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListContextStoresResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries per page specified in the request. This value is echoed in the response.</p>
+     * <p>The maximum number of results per page specified in the request. This value is echoed in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListContextStoresResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page. An empty string indicates that the current page is the last page.</p>
+     * <p>The token for the next page. An empty string indicates that the last page is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg5MA==</p>
@@ -120,7 +120,7 @@ public class ListContextStoresResponseBody extends TeaModel {
         public String contextType;
 
         /**
-         * <p>The time when the context store was created. The time is displayed in ISO 8601 UTC format.</p>
+         * <p>The time when the context store was created. The time is in ISO 8601 UTC format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class ListContextStoresResponseBody extends TeaModel {
         public java.util.List<String> serviceNames;
 
         /**
-         * <p>The memory data source type. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.</p>
+         * <p>The memory data source type, such as manual, trajectory, or dataset. This parameter has a value only for the memory type.</p>
          * 
          * <strong>example:</strong>
          * <p>trajectory</p>
@@ -175,7 +175,7 @@ public class ListContextStoresResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The memory storage mode. Valid values: event and upsert. This parameter has a value only for the memory type.</p>
+         * <p>The memory storage mode, such as event or upsert. This parameter has a value only for the memory type.</p>
          * 
          * <strong>example:</strong>
          * <p>upsert</p>
@@ -190,7 +190,7 @@ public class ListContextStoresResponseBody extends TeaModel {
         public java.util.List<String> storageModes;
 
         /**
-         * <p>The time when the context store was last updated. The time is displayed in ISO 8601 UTC format.</p>
+         * <p>The time when the context store was last updated. The time is in ISO 8601 UTC format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>

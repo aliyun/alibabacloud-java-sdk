@@ -14,7 +14,7 @@ public class SearchContextResponseBody extends TeaModel {
     public String auditStatus;
 
     /**
-     * <p>The call ID for multi-strategy recall in the experience store.</p>
+     * <p>The call ID for the multi-strategy recall of the experience store.</p>
      * 
      * <strong>example:</strong>
      * <p>550e8400-e29b-41d4-a716-446655440000</p>
@@ -23,7 +23,7 @@ public class SearchContextResponseBody extends TeaModel {
     public String callId;
 
     /**
-     * <p>The diagnostics information for the current experience recall, including duration, model call volume, and filtering. The actual diagnostics items are determined by the running mode.</p>
+     * <p>The diagnostics information for the current experience recall, including execution duration, model call volume, and filtering. The actual diagnostic items are determined by the running mode.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -40,7 +40,7 @@ public class SearchContextResponseBody extends TeaModel {
     public java.util.Map<String, ?> diagnostics;
 
     /**
-     * <p>The experience recall mode actually used for the current request. Valid values: direct, agentic, and hybrid.</p>
+     * <p>The actual experience recall mode used for the current call. Valid values: direct, agentic, or hybrid.</p>
      * 
      * <strong>example:</strong>
      * <p>agentic</p>
@@ -49,7 +49,7 @@ public class SearchContextResponseBody extends TeaModel {
     public String mode;
 
     /**
-     * <p>The ID of the recall event. You can use this ID to call GetContextStoreRecall to view audit details.</p>
+     * <p>The recall event ID. You can use this ID to call GetContextStoreRecall to view audit details.</p>
      * 
      * <strong>example:</strong>
      * <p>0190f1c2-7d3e-7a1b-9c4d-2e5f6a7b8c9d</p>
@@ -65,7 +65,7 @@ public class SearchContextResponseBody extends TeaModel {
      *   {
      *     &quot;contextId&quot;: &quot;a:1&quot;,
      *     &quot;judgment&quot;: &quot;relevant&quot;,
-     *     &quot;reason&quot;: &quot;This experience explains how to skip tasks with unchanged inputs, which is relevant to the search query.&quot;
+     *     &quot;reason&quot;: &quot;This experience explains how to skip tasks with unchanged inputs, which is relevant to the retrieval question.&quot;
      *   }
      * ]</p>
      */
@@ -73,7 +73,7 @@ public class SearchContextResponseBody extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> relevance;
 
     /**
-     * <p>The ID of the request. You can use this ID to locate the request when troubleshooting issues.</p>
+     * <p>The request ID. This is used to locate the current request during troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</p>
@@ -82,7 +82,7 @@ public class SearchContextResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of retrieval results, sorted by similarity in descending order. Each item contains contextId, context, metadata, score, rank, revision, strategyVersion, and strategyId.</p>
+     * <p>The list of retrieval results, sorted by similarity in descending order. Each item includes contextId, context, metadata, score, rank, revision, strategyVersion, and strategyId.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;contextId&quot;:&quot;01a1cf08-c368-7c83******&quot;,&quot;strategyId&quot;:&quot;default&quot;,&quot;context&quot;:&quot;The assistant recommends steamed seafood because it is fresh and not spicy, which aligns with the user&quot;s preference for seafood and constraint against spicy food.&quot;,&quot;metadata&quot;:{&quot;contextType&quot;:&quot;memory&quot;,&quot;memoryType&quot;:&quot;long&quot;,&quot;userId&quot;:&quot;test_user_002&quot;,&quot;agentId&quot;:&quot;95273000000000&quot;,&quot;appId&quot;:&quot;mm_480d961******&quot;,&quot;runId&quot;:&quot;jr-80ded1d6******&quot;,&quot;strategyId&quot;:&quot;default&quot;,&quot;category&quot;:&quot;recommendation&quot;,&quot;kind&quot;:&quot;state&quot;,&quot;sourceKind&quot;:&quot;api&quot;,&quot;sourceId&quot;:&quot;addctx:75395808-cb81-54cd******&quot;,&quot;revision&quot;:1,&quot;reviewStatus&quot;:&quot;unreviewed&quot;,&quot;sourceState&quot;:&quot;active&quot;,&quot;factKey&quot;:&quot;assistant:recommendation:dish******&quot;,&quot;sessionId&quot;:&quot;test_session_001&quot;},&quot;score&quot;:0.6617179,&quot;rank&quot;:1,&quot;revision&quot;:1,&quot;strategyVersion&quot;:1}]</p>
@@ -91,7 +91,7 @@ public class SearchContextResponseBody extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> results;
 
     /**
-     * <p>The list of rewritten queries generated based on the original retrieval query. The original query is not included.</p>
+     * <p>The list of rewritten queries generated based on the original retrieval question. The original query is not included.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;How to avoid repeatedly executing unchanged inputs&quot;]</p>
@@ -100,7 +100,7 @@ public class SearchContextResponseBody extends TeaModel {
     public java.util.List<String> rewrittenQueries;
 
     /**
-     * <p>The processing status of the current experience recall call. Valid values: success, degraded, failed, and error.</p>
+     * <p>The processing status of the current experience recall call. Examples include success, degraded, failed, or error.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

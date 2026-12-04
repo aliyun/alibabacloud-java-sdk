@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateEvaluationRunResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>3FE4CD1E-FF41-56BE-B590-7A021D9C1524</p>

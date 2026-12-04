@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PausePipelineResponseBody extends TeaModel {
     /**
-     * <p>The name of the AgentSpace where the pipeline is located.</p>
+     * <p>The name of the AgentSpace.</p>
      * 
      * <strong>example:</strong>
      * <p>my-agent-space</p>
@@ -51,7 +51,7 @@ public class PausePipelineResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The scheduling status, which is fixed to Paused.</p>
+     * <p>The scheduling status. The value is fixed to Paused.</p>
      * 
      * <strong>example:</strong>
      * <p>Paused</p>

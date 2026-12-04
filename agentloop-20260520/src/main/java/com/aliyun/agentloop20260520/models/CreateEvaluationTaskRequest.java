@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEvaluationTaskRequest extends TeaModel {
     /**
-     * <p>The task source. If not specified, the backend defaults to <code>default</code>.</p>
+     * <p>The source of the task. If this parameter is not specified, the backend defaults to default.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -14,7 +14,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public String channel;
 
     /**
-     * <p>The data source and execution configuration. When <code>dataType=trace</code>, the backend automatically populates the SLS Project and <code>storeName=logstore-tracing</code>. For trace-level Trace evaluation, set <code>dataScope=trace</code>.</p>
+     * <p>The data source and execution configuration. When dataType is set to trace, the backend automatically populates the SLS Project and sets storeName to logstore-tracing. For trace-level evaluation, set dataScope to trace.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;dataScope&quot;:&quot;trace&quot;}</p>
@@ -23,7 +23,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public java.util.Map<String, String> config;
 
     /**
-     * <p>The evaluation data filter conditions. Supports a JSON object or JSON string. Common fields include <code>query</code>, <code>provided</code>, <code>maxRecords</code>, and <code>samplingRate</code>.</p>
+     * <p>The filter conditions for evaluation data. JSON objects or JSON strings are supported. Common fields include query, provided, maxRecords, and samplingRate.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;query&quot;:&quot;serviceName=&quot;checkout-service&quot;&quot;,&quot;maxRecords&quot;:10,&quot;samplingRate&quot;:100}</p>
@@ -32,7 +32,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public String dataFilter;
 
     /**
-     * <p>The data source type of the evaluation object. Use <code>trace</code> for trace-based evaluation.</p>
+     * <p>The data source type of the evaluation object. Set the value to trace for trace evaluation.</p>
      * 
      * <strong>example:</strong>
      * <p>trace</p>
@@ -44,13 +44,13 @@ public class CreateEvaluationTaskRequest extends TeaModel {
      * <p>The description of the evaluation task.</p>
      * 
      * <strong>example:</strong>
-     * <p>Evaluate the task completion of online Agent traces</p>
+     * <p>Evaluate the task completion rate of the online agent trace</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The list of evaluator configurations. This parameter cannot be empty. Within the same task, <code>evaluatorRef</code> takes precedence. Otherwise, <code>name</code> is used as the unique identifier.</p>
+     * <p>The list of evaluator configurations. This parameter cannot be empty. Within the same task, evaluatorRef takes precedence. Otherwise, name is used as the unique identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;evaluatorRef&quot;:&quot;Builtin.agent_task_completion&quot;,&quot;resultName&quot;:&quot;agent_task_completion&quot;,&quot;resultType&quot;:&quot;score&quot;,&quot;variableMapping&quot;:{&quot;input&quot;:&quot;trace.input&quot;,&quot;output&quot;:&quot;trace.output&quot;,&quot;agent_trajectory&quot;:&quot;trace.agent_trajectory&quot;}}]</p>
@@ -59,13 +59,13 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public java.util.List<Evaluator> evaluators;
 
     /**
-     * <p>The task execution strategies. Supports a JSON object or JSON string. <code>backfill</code> is used for historical data backfill. <code>continuous</code> is used for continuous evaluation of new data.</p>
+     * <p>The execution strategies for the task. JSON objects or JSON strings are supported. Set the value to backfill for historical data backfill, or continuous for continuous evaluation of new data.</p>
      */
     @NameInMap("runStrategies")
     public RunStrategies runStrategies;
 
     /**
-     * <p>The task tag key-value pairs. No tags need to be specified by default. Specify tags only when you need to associate or filter tasks by business tags.</p>
+     * <p>The key-value pairs of task tags. This parameter is not required by default. Specify this parameter only when you need to associate or filter tasks by business tags.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;env&quot;:&quot;prod&quot;,&quot;serviceId&quot;:&quot;checkout-service&quot;,&quot;planId&quot;:&quot;plan-20260703&quot;}</p>
@@ -74,7 +74,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public java.util.Map<String, String> tags;
 
     /**
-     * <p>The evaluation task mode. <code>batch</code> creates a persistent evaluation task.</p>
+     * <p>The mode of the evaluation task. A value of batch creates a persistent evaluation task.</p>
      * 
      * <strong>example:</strong>
      * <p>batch</p>
@@ -83,7 +83,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public String taskMode;
 
     /**
-     * <p>The task name. The name must be unique among non-deleted tasks under the same user and AgentSpace. The name can be up to 256 characters in length.</p>
+     * <p>The name of the task. The name must be unique among all undeleted tasks within the same AgentSpace for the same user. The name can be up to 256 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>trace_task_completion_eval</p>
@@ -92,7 +92,7 @@ public class CreateEvaluationTaskRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.</p>
+     * <p>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.</p>
      * 
      * <strong>example:</strong>
      * <p>a1b2c3d4-1234-5678-90ab-cdef12345678</p>

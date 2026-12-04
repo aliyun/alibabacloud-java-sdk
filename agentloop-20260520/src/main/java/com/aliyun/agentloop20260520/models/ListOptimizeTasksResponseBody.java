@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOptimizeTasksResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results returned per page.</p>
+     * <p>The maximum number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of tasks.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
 
     public static class ListOptimizeTasksResponseBodyOptimizeTasks extends TeaModel {
         /**
-         * <p>The scheduling checkpoint, which stores states such as the general scheduling watermark.</p>
+         * <p>The scheduling checkpoint, which stores states such as the general scheduling progress.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -108,7 +108,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
         public java.util.Map<String, ?> checkpoint;
 
         /**
-         * <p>The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</p>
+         * <p>The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</p>
@@ -117,7 +117,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
         public java.util.Map<String, ?> config;
 
         /**
-         * <p>The time when the task was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T10:00:00Z</p>
@@ -126,7 +126,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The next scheduled trigger time.</p>
+         * <p>The next scheduling trigger time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-13T16:00:00Z</p>
@@ -171,7 +171,7 @@ public class ListOptimizeTasksResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The time when the task was updated.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T10:00:00Z</p>
