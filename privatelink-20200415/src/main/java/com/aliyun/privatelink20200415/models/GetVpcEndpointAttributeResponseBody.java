@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
-     * <p>The protocol version. Valid values:</p>
+     * <p>The IP version. Valid values:</p>
      * <ul>
-     * <li><strong>IPv4</strong>: IPv4.</li>
-     * <li><strong>DualStack</strong>: dual-stack.</li>
+     * <li><p><strong>IPv4</strong>: IPv4.</p>
+     * </li>
+     * <li><p><strong>DualStack</strong>: Dual-stack.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String addressIpVersion;
 
     /**
-     * <p>The bandwidth of the endpoint connection. Unit: Mbps.</p>
+     * <p>The connection bandwidth of the endpoint. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>1024</p>
@@ -29,19 +31,19 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The endpoint connection status. Valid values:</p>
      * <ul>
-     * <li><p><strong>Pending</strong>: being modified.</p>
+     * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
      * </li>
-     * <li><p><strong>Connecting</strong>: connecting.</p>
+     * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
      * </li>
-     * <li><p><strong>Connected</strong>: connected.</p>
+     * <li><p><strong>Connected</strong>: The endpoint is connected.</p>
      * </li>
-     * <li><p><strong>Disconnecting</strong>: disconnecting.</p>
+     * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected.</p>
      * </li>
-     * <li><p><strong>Disconnected</strong>: disconnected.</p>
+     * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: being deleted.</p>
+     * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
      * </li>
-     * <li><p><strong>ServiceDeleted</strong>: the corresponding endpoint service has been deleted.</p>
+     * <li><p><strong>ServiceDeleted</strong>: The associated endpoint service is deleted.</p>
      * </li>
      * </ul>
      * 
@@ -52,7 +54,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String connectionStatus;
 
     /**
-     * <p>The time when the endpoint was created.</p>
+     * <p>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-09-24T18:00:07Z</p>
@@ -61,7 +63,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The cross-region bandwidth of the endpoint. Unit: Mbps.</p>
+     * <p>The cross-region bandwidth of the endpoint. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -74,7 +76,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
      * <ul>
      * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: Financial lock.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payments.</p>
      * </li>
      * </ul>
      * 
@@ -94,7 +96,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String endpointDescription;
 
     /**
-     * <p>The endpoint domain name.</p>
+     * <p>The domain name of the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -103,7 +105,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String endpointDomain;
 
     /**
-     * <p>The endpoint ID.</p>
+     * <p>The ID of the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>ep-hp33b2e43fays7s8****</p>
@@ -123,13 +125,13 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p><strong>Creating</strong>: being created.</p>
+     * <li><p><strong>Creating</strong>: The endpoint is being created.</p>
      * </li>
-     * <li><p><strong>Active</strong>: available.</p>
+     * <li><p><strong>Active</strong>: The endpoint is active.</p>
      * </li>
-     * <li><p><strong>Pending</strong>: being modified.</p>
+     * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: being deleted.</p>
+     * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
      * </li>
      * </ul>
      * 
@@ -142,11 +144,11 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The endpoint type. Valid values:</p>
      * <ul>
-     * <li><p><strong>Interface</strong>: interface endpoint.</p>
+     * <li><p><strong>Interface</strong>: Interface endpoint.</p>
      * </li>
-     * <li><p><strong>Reverse</strong>: reverse endpoint.</p>
+     * <li><p><strong>Reverse</strong>: Reverse endpoint.</p>
      * </li>
-     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe).</p>
+     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer (GWLB) endpoint.</p>
      * </li>
      * </ul>
      * 
@@ -159,9 +161,9 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The payer. Valid values:</p>
      * <ul>
-     * <li><p><strong>Endpoint</strong>: the service consumer.</p>
+     * <li><p><strong>Endpoint</strong>: The service consumer.</p>
      * </li>
-     * <li><p><strong>EndpointService</strong>: the service provider.</p>
+     * <li><p><strong>EndpointService</strong>: The service provider.</p>
      * </li>
      * </ul>
      * 
@@ -172,7 +174,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String payer;
 
     /**
-     * <p>The RAM access policy. For more information about the policy definition, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</p>
+     * <p>The RAM access policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -201,9 +203,13 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String policyDocument;
 
     /**
-     * <p>Indicates whether managed protection is enabled. This parameter takes effect only when the STS calling method is used. Valid values:</p>
-     * <p><strong>true</strong>: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete the endpoint by using STS.</p>
-     * <p><strong>false</strong>: disabled.</p>
+     * <p>Indicates whether managed protection is enabled for STS calls. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</p>
+     * </li>
+     * <li><p><strong>false</strong>: Disabled.</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ProtectedEnabled")
@@ -228,7 +234,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmz7nocpei***</p>
@@ -237,11 +243,11 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:</p>
+     * <p>Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The endpoint and the endpoint service belong to the same account.</p>
+     * <li><p><strong>true</strong>: Yes.</p>
      * </li>
-     * <li><p><strong>false</strong>: The endpoint and the endpoint service belong to different accounts.</p>
+     * <li><p><strong>false</strong>: No.</p>
      * </li>
      * </ul>
      * 
@@ -252,7 +258,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public Boolean resourceOwner;
 
     /**
-     * <p>The ID of the endpoint service with which the endpoint is associated.</p>
+     * <p>The ID of the endpoint service associated with the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -261,7 +267,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String serviceId;
 
     /**
-     * <p>The name of the endpoint service with which the endpoint is associated.</p>
+     * <p>The name of the endpoint service associated with the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****</p>
@@ -270,7 +276,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The region ID of the endpoint service with which the endpoint is associated.</p>
+     * <p>The region ID of the endpoint service associated with the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -288,11 +294,11 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:</p>
+     * <p>Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enabled.</p>
+     * <li><p><strong>true</strong>: Yes.</p>
      * </li>
-     * <li><p><strong>false</strong>: disabled.</p>
+     * <li><p><strong>false</strong>: No.</p>
      * </li>
      * </ul>
      * 
@@ -303,7 +309,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public Boolean zoneAffinityEnabled;
 
     /**
-     * <p>The number of private IP addresses assigned to the endpoint elastic network interface (ENI) in each zone. The value is fixed to <strong>1</strong>.</p>
+     * <p>The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

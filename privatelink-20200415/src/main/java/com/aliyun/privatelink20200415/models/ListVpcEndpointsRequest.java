@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVpcEndpointsRequest extends TeaModel {
     /**
-     * <p>The protocol version. Valid values:</p>
+     * <p>The IP version. Valid values:</p>
      * <ul>
      * <li><strong>IPv4</strong>: IPv4.</li>
      * <li><strong>DualStack</strong>: dual-stack.</li>
@@ -18,21 +18,21 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String addressIpVersion;
 
     /**
-     * <p>The endpoint connection status. Valid values:</p>
+     * <p>Endpoint connection status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p><strong>Pending</strong>: being modified.</p>
+     * <li><p><strong>Pending</strong>: Endpoint connection is being modified.</p>
      * </li>
-     * <li><p><strong>Connecting</strong>: connecting.</p>
+     * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
      * </li>
-     * <li><p><strong>Connected</strong>: connected.</p>
+     * <li><p><strong>Connected</strong>: The endpoint is connected.</p>
      * </li>
-     * <li><p><strong>Disconnecting</strong>: disconnecting.</p>
+     * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected.</p>
      * </li>
-     * <li><p><strong>Disconnected</strong>: disconnected.</p>
+     * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: being deleted.</p>
+     * <li><p><strong>Deleting</strong>: Endpoint connection is being deleted.</p>
      * </li>
-     * <li><p><strong>ServiceDeleted</strong>: the corresponding endpoint service has been deleted.</p>
+     * <li><p><strong>ServiceDeleted</strong>: The endpoint service corresponding to the endpoint is deleted.</p>
      * </li>
      * </ul>
      * 
@@ -43,7 +43,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String connectionStatus;
 
     /**
-     * <p>The ID of the endpoint that you want to query.</p>
+     * <p>The ID of the endpoint to query.</p>
      * 
      * <strong>example:</strong>
      * <p>ep-hp33b2e43fays7s8****</p>
@@ -61,15 +61,15 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String endpointName;
 
     /**
-     * <p>The status of the endpoint. Valid values:</p>
+     * <p>The endpoint status. Valid values:</p>
      * <ul>
-     * <li><p><strong>Creating</strong>: being created.</p>
+     * <li><p><strong>Creating</strong>: The endpoint is being created.</p>
      * </li>
-     * <li><p><strong>Active</strong>: available.</p>
+     * <li><p><strong>Active</strong>: The endpoint is available.</p>
      * </li>
-     * <li><p><strong>Pending</strong>: being modified.</p>
+     * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: being deleted.</p>
+     * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
      * </li>
      * </ul>
      * 
@@ -86,7 +86,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
      * </li>
      * <li><p><strong>Reverse</strong>: reverse endpoint.</p>
      * </li>
-     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.</p>
+     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer (GWLB) endpoint.</p>
      * </li>
      * </ul>
      * 
@@ -106,10 +106,10 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Specifies whether to have a token for the next query. Valid values:</p>
+     * <p>The pagination token for the next query. Valid values:</p>
      * <ul>
-     * <li>If this is the first query or there is no next query, you do not need to specify this parameter.</li>
-     * <li>If a next query exists, set the value to the <strong>NextToken</strong> value returned by the previous API call.</li>
+     * <li>For the first query or when no subsequent query is required, leave this parameter empty.</li>
+     * <li>For a subsequent query, set the value to the <strong>NextToken</strong> value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region ID of the endpoints that you want to query.</p>
+     * <p>The region ID of the endpoints to query.</p>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
@@ -130,7 +130,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -139,7 +139,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The service name of the endpoint service associated with the endpoint that you want to query.</p>
+     * <p>The service name of the endpoint service associated with the endpoint to query.</p>
      * 
      * <strong>example:</strong>
      * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</p>
@@ -163,7 +163,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public java.util.List<ListVpcEndpointsRequestTag> tag;
 
     /**
-     * <p>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</p>
+     * <p>The VPC to which the endpoint belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-fdjkf789dfdfdfde****</p>
@@ -291,7 +291,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
     public static class ListVpcEndpointsRequestTag extends TeaModel {
         /**
          * <p>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-         * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -301,7 +301,7 @@ public class ListVpcEndpointsRequest extends TeaModel {
 
         /**
          * <p>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

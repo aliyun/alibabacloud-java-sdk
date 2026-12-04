@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
     /**
-     * <p>The information about the endpoint connections.</p>
+     * <p>The endpoint connection information.</p>
      */
     @NameInMap("Connections")
     public java.util.List<ListVpcEndpointConnectionsResponseBodyConnections> connections;
@@ -20,10 +20,10 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used for the next query. Valid values:</p>
+     * <p>Indicates whether a token exists for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
-     * <li>If a value of <strong>NextToken</strong> is returned, the value is the token that is used for the next query.</li>
+     * <li>If NextToken is empty, no next query exists.</li>
+     * <li>If NextToken is returned, the value indicates the token for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of entries returned in the endpoint connection list.</p>
+     * <p>The total number of entries in the endpoint connection list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -97,7 +97,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
 
     public static class ListVpcEndpointConnectionsResponseBodyConnectionsZones extends TeaModel {
         /**
-         * <p>The endpoint ENI ID.</p>
+         * <p>The endpoint elastic network interface (ENI) ID.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-hp32lk0pyv6o94hs****</p>
@@ -106,7 +106,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String eniId;
 
         /**
-         * <p>The ID of the endpoint ENI that is replaced in the smooth migration scenario.</p>
+         * <p>The ID of the endpoint network interface controller (NIC) that is replaced in a smooth migration of EPS resource scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-hp32lk0pyv6o94hs****</p>
@@ -115,7 +115,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String replacedEniId;
 
         /**
-         * <p>The ID of the service resource that is replaced in the smooth migration scenario.</p>
+         * <p>The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>lb-hp32z1wp5peaoox2q****</p>
@@ -142,7 +142,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The domain name of the zone.</p>
+         * <p>The zone domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>ep-hp34jaz8ykl0exwt****-cn-huhehaote.epsrv-hp3vpx8yqxblby3i****.cn-huhehaote-b.privatelink.aliyuncs.com</p>
@@ -160,17 +160,17 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String zoneId;
 
         /**
-         * <p>The state of the zone. Valid values:</p>
+         * <p>The status of the zone. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The zone is being created.</li>
-         * <li><strong>Wait</strong>: The zone is waiting to be connected.</li>
-         * <li><strong>Connected</strong>: The zone is connected.</li>
-         * <li><strong>Deleting</strong>: The zone is being deleted.</li>
-         * <li><strong>Disconnecting</strong>: The zone is being disconnected.</li>
-         * <li><strong>Disconnected</strong>: The zone is disconnected.</li>
-         * <li><strong>Connecting</strong>: The zone is being connected.</li>
-         * <li><strong>Migrating</strong>: The zone is being migrated.</li>
-         * <li><strong>Migrated</strong>: The zone is migrated.</li>
+         * <li><strong>Creating</strong>: Being created.</li>
+         * <li><strong>Wait</strong>: Waiting for connection.</li>
+         * <li><strong>Connected</strong>: Connected.</li>
+         * <li><strong>Deleting</strong>: Being deleted.</li>
+         * <li><strong>Disconnecting</strong>: Disconnecting.</li>
+         * <li><strong>Disconnected</strong>: Disconnected.</li>
+         * <li><strong>Connecting</strong>: Connecting.</li>
+         * <li><strong>Migrating</strong>: Being migrated.</li>
+         * <li><strong>Migrated</strong>: Migrated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,21 +261,21 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public Integer bandwidth;
 
         /**
-         * <p>The state of the endpoint connection. Valid values:</p>
+         * <p>The endpoint connection status. Valid values:</p>
          * <ul>
-         * <li><p><strong>Pending</strong>: The endpoint connection is being modified.</p>
+         * <li><p><strong>Pending</strong>: Being modified.</p>
          * </li>
-         * <li><p><strong>Connecting</strong>: The endpoint connection is being established.</p>
+         * <li><p><strong>Connecting</strong>: Connecting.</p>
          * </li>
-         * <li><p><strong>Connected</strong>: The endpoint is connected to the endpoint service.</p>
+         * <li><p><strong>Connected</strong>: Connected.</p>
          * </li>
-         * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected from the endpoint service.</p>
+         * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
          * </li>
-         * <li><p><strong>Disconnected</strong>: The endpoint is disconnected from the endpoint service.</p>
+         * <li><p><strong>Disconnected</strong>: Disconnected.</p>
          * </li>
-         * <li><p><strong>Deleting</strong>: The endpoint connection is being deleted.</p>
+         * <li><p><strong>Deleting</strong>: Being deleted.</p>
          * </li>
-         * <li><p><strong>ServiceDeleted</strong>: The corresponding endpoint service is deleted.</p>
+         * <li><p><strong>ServiceDeleted</strong>: The corresponding endpoint service has been deleted.</p>
          * </li>
          * </ul>
          * 
@@ -295,7 +295,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String endpointId;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the endpoint belongs.</p>
+         * <p>The ID of the account to which the endpoint belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>25346073170691****</p>
@@ -313,7 +313,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String endpointRegionId;
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</p>
+         * <p>The VPC to which the endpoint belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-hp356stwkxg3fn2xe****</p>
@@ -322,7 +322,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String endpointVpcId;
 
         /**
-         * <p>The time when the connection was modified.</p>
+         * <p>The time when the connection was modified. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-09-28T10:34:46Z</p>
@@ -331,7 +331,7 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String modifiedTime;
 
         /**
-         * <p>The ID of the resource group to which the endpoint belongs.</p>
+         * <p>The resource group ID of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmw353z35v***</p>
@@ -340,11 +340,11 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:</p>
+         * <p>Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong></p>
+         * <li><p><strong>true</strong>: Yes.</p>
          * </li>
-         * <li><p><strong>false</strong></p>
+         * <li><p><strong>false</strong>: No.</p>
          * </li>
          * </ul>
          * 
@@ -374,9 +374,9 @@ public class ListVpcEndpointConnectionsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li><p>Scalability: automatic scaling. In this mode, the bandwidth configured for the endpoint connection does not take effect.</p>
+         * <li><p>Scalability: automatic elastic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.</p>
          * </li>
-         * <li><p>BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the value of Bandwidth.</p>
+         * <li><p>BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the Bandwidth value.</p>
          * </li>
          * </ul>
          * 

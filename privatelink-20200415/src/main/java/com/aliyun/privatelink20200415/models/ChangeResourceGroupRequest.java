@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeResourceGroupRequest extends TeaModel {
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the target resource group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
+     * <p>The ID of the PrivateLink resource for which you want to change the resource group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,11 +25,11 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The type of resource. Valid values:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><p><strong>VpcEndpoint</strong>: endpoint</p>
+     * <li><p><strong>VpcEndpoint</strong> (default): endpoint.</p>
      * </li>
-     * <li><p><strong>VpcEndpointService</strong>: endpoint service</p>
+     * <li><p><strong>VpcEndpointService</strong>: endpoint service.</p>
      * </li>
      * </ul>
      * 

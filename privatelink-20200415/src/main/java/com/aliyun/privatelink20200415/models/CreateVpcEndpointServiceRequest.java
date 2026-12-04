@@ -9,7 +9,7 @@ public class CreateVpcEndpointServiceRequest extends TeaModel {
      * <ul>
      * <li><strong>IPv4</strong>: IPv4 (default).</li>
      * <li><strong>DualStack</strong>: dual-stack.<blockquote>
-     * <p>Only endpoint services whose backend resource type is nlb or gwlb support the DualStack IP address protocol. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.</p>
+     * <p>Only endpoint services whose backend resource type is nlb or gwlb support DualStack. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -77,7 +77,7 @@ public class CreateVpcEndpointServiceRequest extends TeaModel {
 
     /**
      * <p>The region ID of the endpoint service.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/469325.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/469325.html">DescribeRegions</a> to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class CreateVpcEndpointServiceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources by adding service resources to the endpoint.</p>
+     * <p>The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources to the endpoint service.</p>
      */
     @NameInMap("Resource")
     public java.util.List<CreateVpcEndpointServiceRequestResource> resource;
@@ -123,7 +123,7 @@ public class CreateVpcEndpointServiceRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Access to TCPSSL listeners of NLB is not supported.</p>
+     * <p>TCPSSL listeners of NLB are not supported for access.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class CreateVpcEndpointServiceRequest extends TeaModel {
     public Boolean serviceSupportIPv6;
 
     /**
-     * <p>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</p>
+     * <p>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</p>
      */
     @NameInMap("SupportedRegionList")
     public java.util.List<String> supportedRegionList;

@@ -14,17 +14,17 @@ public class DescribeRegionsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The EPS resource type supported by PrivateLink. The available regions vary based on the service resource type. You can specify a service resource type when querying the regions where PrivateLink is available. Valid values:</p>
+     * <p>The EPS resource type. The regions supported by PrivateLink vary based on the EPS resource type. You can specify an EPS resource type when you query the regions supported by PrivateLink. Valid values:</p>
      * <ul>
-     * <li><p><strong>slb</strong> (default): the service resource type is Classic Load Balancer (CLB).</p>
+     * <li><p><strong>slb</strong> (default): Classic Load Balancer (CLB) for load balancing.</p>
      * </li>
-     * <li><p><strong>alb</strong>: the service resource type is Application Load Balancer (ALB).</p>
+     * <li><p><strong>alb</strong>: Application Load Balancer (ALB) for load balancing.</p>
      * </li>
-     * <li><p><strong>nlb</strong>: the service resource type is Network Load Balancer (NLB).</p>
+     * <li><p><strong>nlb</strong>: Network Load Balancer (NLB) for load balancing.</p>
      * </li>
-     * <li><p><strong>gwlb</strong>: the service resource type is Gateway Load Balancer (GWLB).</p>
+     * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB) for load balancing.</p>
      * </li>
-     * <li><p><strong>ALL</strong>: all of the preceding types.</p>
+     * <li><p><strong>ALL</strong>: All the preceding EPS resource types.</p>
      * </li>
      * </ul>
      * 

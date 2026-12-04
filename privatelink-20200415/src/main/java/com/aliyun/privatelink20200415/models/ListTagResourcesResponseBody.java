@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesResponseBody extends TeaModel {
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+     * <p>Specifies whether a next query token is available. Valid values:</p>
      * <ul>
-     * <li><p>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</p>
+     * <li><p>If this is the first query or no next query is available, you do not need to specify this parameter.</p>
      * </li>
-     * <li><p>If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.</p>
+     * <li><p>If a next query is available, set the value to the <strong>NextToken</strong> value returned in the previous API call.</p>
      * </li>
      * </ul>
      * 
@@ -29,7 +29,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resources to which the tags are added.</p>
+     * <p>The information about the resources to which tags are bound.</p>
      */
     @NameInMap("TagResources")
     public java.util.List<ListTagResourcesResponseBodyTagResources> tagResources;
@@ -74,11 +74,11 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The type of the resource. Valid values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><p><strong>vpcendpoint</strong>: endpoint</p>
+         * <li><p><strong>vpcendpoint</strong>: endpoint.                                </p>
          * </li>
-         * <li><p><strong>vpcendpointservice</strong>: endpoint service</p>
+         * <li><p><strong>vpcendpointservice</strong>: endpoint service.</p>
          * </li>
          * </ul>
          * 
@@ -89,7 +89,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The key of tag N added to the resource.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>endpoint</p>
@@ -98,7 +98,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The value of tag N added to the resource.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

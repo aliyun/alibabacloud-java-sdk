@@ -5,7 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateVpcEndpointRequest extends TeaModel {
     /**
-     * <p>The protocol version. Valid values:</p>
+     * <p>The IP version. Valid values:</p>
+     * <ul>
+     * <li><strong>IPv4</strong>: IPv4 (default).</li>
+     * <li><strong>DualStack</strong>: dual-stack.<blockquote>
+     * <p>For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>IPv4</p>
@@ -15,6 +22,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can generate the parameter value from your client to ensure that the value is unique across different requests. The <strong>ClientToken</strong> parameter supports only ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -23,7 +31,15 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The cross-region bandwidth value. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbps. Valid values:</p>
+     * <p>The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:</p>
+     * <ul>
+     * <li><strong>Default value</strong>: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.</li>
+     * <li><strong>Minimum value</strong>: 100.</li>
+     * <li><strong>Maximum value</strong>: Subject to the quota of the current account. For more information, see the <a href="https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits">Quotas and limits</a> section.<blockquote>
+     * <p>To specify this parameter, make sure that you are creating a cross-region endpoint.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -32,7 +48,11 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public Integer crossRegionBandwidth;
 
     /**
-     * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -42,6 +62,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
     /**
      * <p>The description of the endpoint.</p>
+     * <p>The description must be 2 to 256 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>This is my Endpoint.</p>
@@ -51,6 +72,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
     /**
      * <p>The name of the endpoint.</p>
+     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -60,6 +82,17 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
     /**
      * <p>The endpoint type. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Interface</strong>: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.</p>
+     * </li>
+     * <li><p><strong>Reverse</strong>: reverse endpoint. You can add a VPC NAT gateway as a service resource.</p>
+     * </li>
+     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.</p>
+     * </li>
+     * </ul>
+     * <blockquote>
+     * <p>Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>Interface</p>
@@ -68,7 +101,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String endpointType;
 
     /**
-     * <p>The RAM access policy. For more information about the policy definition, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</p>
+     * <p>The Resource Access Management (RAM) access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Basic elements of an access policy</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -97,7 +130,11 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String policyDocument;
 
     /**
-     * <p>Specifies whether to enable managed protection. This parameter takes effect only when the request is made by using Security Token Service (STS). Valid values:</p>
+     * <p>Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</li>
+     * <li><strong>false</strong> (default): Disabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -107,6 +144,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
     /**
      * <p>The region ID of the endpoint.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -125,10 +163,10 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The security groups that are associated with the endpoint elastic network interface (ENI).</p>
+     * <p>The list of security groups associated with the endpoint elastic network interface (ENI).</p>
      * 
      * <strong>example:</strong>
-     * <p>sg-hp33bw6ynvm2yb0e****</p>
+     * <p>[&quot;sg-bp1****o5nq&quot;]</p>
      */
     @NameInMap("SecurityGroupId")
     public java.util.List<String> securityGroupId;
@@ -161,7 +199,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String serviceRegionId;
 
     /**
-     * <p>The tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateVpcEndpointRequestTag> tag;
@@ -177,13 +215,17 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The endpoint zones.</p>
+     * <p>The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.</p>
      */
     @NameInMap("Zone")
     public java.util.List<CreateVpcEndpointRequestZone> zone;
 
     /**
-     * <p>Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:</p>
+     * <p>Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong> (default): No.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -192,7 +234,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public Boolean zoneAffinityEnabled;
 
     /**
-     * <p>The number of private IP addresses for the ENI in each zone. Set the value to <strong>1</strong>.</p>
+     * <p>The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -410,6 +452,9 @@ public class CreateVpcEndpointRequest extends TeaModel {
     public static class CreateVpcEndpointRequestZone extends TeaModel {
         /**
          * <p>The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.</p>
+         * <blockquote>
+         * <p>You can specify this parameter only when the AddressIpVersion property is set to DualStack.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>2408:4005:34d:<strong><strong>:a58b:62a3:6b55:</strong></strong></p>
@@ -418,7 +463,8 @@ public class CreateVpcEndpointRequest extends TeaModel {
         public String ipv6Address;
 
         /**
-         * <p>The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI).</p>
+         * <p>The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
+         * You can configure settings for up to 10 vSwitches.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-hp3uf6045ljdhd5zr****</p>
@@ -428,6 +474,7 @@ public class CreateVpcEndpointRequest extends TeaModel {
 
         /**
          * <p>The zone of the endpoint.</p>
+         * <p>You can specify up to 10 zones.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-huhehaote-b</p>

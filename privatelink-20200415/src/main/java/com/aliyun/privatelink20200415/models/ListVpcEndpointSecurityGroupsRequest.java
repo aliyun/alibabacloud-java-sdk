@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVpcEndpointSecurityGroupsRequest extends TeaModel {
     /**
-     * <p>The ID of the endpoint that you want to query.</p>
+     * <p>The ID of the endpoint to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListVpcEndpointSecurityGroupsRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The number of entries to return on each page. Valid values:<strong>1</strong> to <strong>50</strong>. Default value: <strong>50</strong>.</p>
+     * <p>The number of entries per page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>50</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -24,12 +24,10 @@ public class ListVpcEndpointSecurityGroupsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+     * <p>Specifies whether there is a next query token. Valid values:</p>
      * <ul>
-     * <li><p>If this is your first request and no next requests are to be performed, you do not need to specify this parameter.</p>
-     * </li>
-     * <li><p>If a next request is to be performed, set the parameter to the value of <strong>NextToken</strong> that is returned from the last call.</p>
-     * </li>
+     * <li>Leave this parameter empty for the first query or when no next query exists.</li>
+     * <li>If a next query exists, set this parameter to the <strong>NextToken</strong> value returned by the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,8 +37,8 @@ public class ListVpcEndpointSecurityGroupsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region ID of the endpoint that you want to query.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the endpoint to query.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

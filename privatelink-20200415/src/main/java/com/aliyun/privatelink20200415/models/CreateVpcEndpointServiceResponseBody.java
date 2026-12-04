@@ -31,7 +31,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
     public Boolean autoAcceptEnabled;
 
     /**
-     * <p>The time when the endpoint service was created.</p>
+     * <p>The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-02T19:11:12Z</p>
@@ -60,7 +60,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
     /**
      * <p>The business status of the endpoint service. Valid values:</p>
      * <ul>
-     * <li><p><strong>Normal</strong>: normal.</p>
+     * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
      * <li><p><strong>FinancialLocked</strong>: financial lock.</p>
      * </li>
@@ -144,7 +144,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
     public Boolean serviceSupportIPv6;
 
     /**
-     * <p>The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.</p>
+     * <p>The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.</p>
      */
     @NameInMap("SupportedRegionSet")
     public java.util.List<CreateVpcEndpointServiceResponseBodySupportedRegionSet> supportedRegionSet;
@@ -284,7 +284,7 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         /**
          * <p>The business status of the region supported by the endpoint service. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: normal.</li>
+         * <li><strong>Normal</strong>: Normal.</li>
          * <li><strong>FinancialLocked</strong>: financial lock.</li>
          * </ul>
          * 
@@ -310,12 +310,15 @@ public class CreateVpcEndpointServiceResponseBody extends TeaModel {
         @NameInMap("RegionServiceStatus")
         public String regionServiceStatus;
 
+        /**
+         * <p><strong>[Deprecated]</strong> The region ID supported by the endpoint service. Use SupportedRegionId instead.</p>
+         */
         @NameInMap("ServiceRegionId")
         @Deprecated
         public String serviceRegionId;
 
         /**
-         * <p>The ID of the region supported by the endpoint service.</p>
+         * <p>The ID of a region supported by the endpoint service.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

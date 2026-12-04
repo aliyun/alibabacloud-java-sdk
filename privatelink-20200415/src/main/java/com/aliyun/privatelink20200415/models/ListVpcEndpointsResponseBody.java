@@ -20,9 +20,9 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Indicates whether a next query exists. Valid values:</p>
+     * <p>The pagination token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
      * <li>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</li>
      * </ul>
      * 
@@ -33,7 +33,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0ED8D006-F706-4D23-88ED-E11ED28DCAC0</p>
@@ -42,7 +42,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -139,7 +139,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
 
     public static class ListVpcEndpointsResponseBodyEndpoints extends TeaModel {
         /**
-         * <p>The protocol version. Valid values:</p>
+         * <p>The IP version. Valid values:</p>
          * <ul>
          * <li><strong>IPv4</strong>: IPv4.</li>
          * <li><strong>DualStack</strong>: dual-stack.</li>
@@ -161,21 +161,21 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public Long bandwidth;
 
         /**
-         * <p>The endpoint connection status. Valid values:</p>
+         * <p>Endpoint connection status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><p><strong>Pending</strong>: being modified.</p>
+         * <li><p><strong>Pending</strong>: Endpoint connection is being modified.</p>
          * </li>
-         * <li><p><strong>Connecting</strong>: connecting.</p>
+         * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
          * </li>
-         * <li><p><strong>Connected</strong>: connected.</p>
+         * <li><p><strong>Connected</strong>: The endpoint is connected.</p>
          * </li>
-         * <li><p><strong>Disconnecting</strong>: disconnecting.</p>
+         * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected.</p>
          * </li>
-         * <li><p><strong>Disconnected</strong>: disconnected.</p>
+         * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
          * </li>
-         * <li><p><strong>Deleting</strong>: being deleted.</p>
+         * <li><p><strong>Deleting</strong>: Endpoint connection is being deleted.</p>
          * </li>
-         * <li><p><strong>ServiceDeleted</strong>: the corresponding endpoint service has been deleted.</p>
+         * <li><p><strong>ServiceDeleted</strong>: The endpoint service corresponding to the endpoint is deleted.</p>
          * </li>
          * </ul>
          * 
@@ -186,7 +186,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String connectionStatus;
 
         /**
-         * <p>The time when the endpoint was created.</p>
+         * <p>The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-09-24T18:00:07Z</p>
@@ -206,9 +206,9 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         /**
          * <p>The business status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: Normal.</p>
+         * <li><p><strong>Normal</strong>: normal.</p>
          * </li>
-         * <li><p><strong>FinancialLocked</strong>: locked due to overdue payment.</p>
+         * <li><p><strong>FinancialLocked</strong>: financial lock due to overdue payment.</p>
          * </li>
          * </ul>
          * 
@@ -228,7 +228,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String endpointDescription;
 
         /**
-         * <p>The endpoint domain name.</p>
+         * <p>The domain name of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -237,7 +237,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String endpointDomain;
 
         /**
-         * <p>The endpoint ID.</p>
+         * <p>The ID of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>ep-hp33b2e43fays7s8****</p>
@@ -255,15 +255,15 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String endpointName;
 
         /**
-         * <p>The status of the endpoint. Valid values:</p>
+         * <p>The endpoint status. Valid values:</p>
          * <ul>
-         * <li><p><strong>Creating</strong>: being created.</p>
+         * <li><p><strong>Creating</strong>: The endpoint is being created.</p>
          * </li>
-         * <li><p><strong>Active</strong>: available.</p>
+         * <li><p><strong>Active</strong>: The endpoint is available.</p>
          * </li>
-         * <li><p><strong>Pending</strong>: being modified.</p>
+         * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
          * </li>
-         * <li><p><strong>Deleting</strong>: being deleted.</p>
+         * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
          * </li>
          * </ul>
          * 
@@ -280,7 +280,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>Reverse</strong>: reverse endpoint.</p>
          * </li>
-         * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.</p>
+         * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer (GWLB) endpoint.</p>
          * </li>
          * </ul>
          * 
@@ -291,18 +291,18 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String endpointType;
 
         /**
-         * <p>The RAM access policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Basic elements of a permission policy</a>.</p>
+         * <p>The RAM access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\n  \&quot;Version\&quot;: \&quot;1\&quot;,\n  \&quot;Statement\&quot;: [\n    {\n      \&quot;Effect\&quot;: \&quot;Allow\&quot;,\n      \&quot;Action\&quot;: \&quot;<em>\&quot;,\n      \&quot;Principal\&quot;: \&quot;</em>\&quot;,\n      \&quot;Resource\&quot;: \&quot;*\&quot;\n    }\n  ]\n}</p>
+         * <p>{\n  &quot;Version&quot;: &quot;1&quot;,\n  &quot;Statement&quot;: [\n    {\n      &quot;Effect&quot;: &quot;Allow&quot;,\n      &quot;Action&quot;: &quot;<em>&quot;,\n      &quot;Principal&quot;: &quot;</em>&quot;,\n      &quot;Resource&quot;: &quot;*&quot;\n    }\n  ]\n}</p>
          */
         @NameInMap("PolicyDocument")
         public String policyDocument;
 
         /**
-         * <p>Specifies whether managed protection is enabled. This parameter takes effect only for STS-based calls. Valid values:</p>
+         * <p>Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete it through STS.</p>
+         * <li><p><strong>true</strong>: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</p>
          * </li>
          * <li><p><strong>false</strong>: disabled.</p>
          * </li>
@@ -321,7 +321,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The instance ID of the resource group.</p>
+         * <p>The resource instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -330,11 +330,11 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:</p>
+         * <p>Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: same account.</p>
+         * <li><p><strong>true</strong>: yes.</p>
          * </li>
-         * <li><p><strong>false</strong>: different accounts.</p>
+         * <li><p><strong>false</strong>: no.</p>
          * </li>
          * </ul>
          * 
@@ -378,7 +378,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public java.util.List<ListVpcEndpointsResponseBodyEndpointsTags> tags;
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) to which the endpoint belongs.</p>
+         * <p>The VPC to which the endpoint belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-hp356stwkxg3fn2xe****</p>
@@ -387,11 +387,11 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:</p>
+         * <p>Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enabled.</p>
+         * <li><p><strong>true</strong>: yes.</p>
          * </li>
-         * <li><p><strong>false</strong>: disabled.</p>
+         * <li><p><strong>false</strong>: no.</p>
          * </li>
          * </ul>
          * 

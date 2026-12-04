@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListVpcEndpointServicesRequest extends TeaModel {
     /**
-     * <p>The IP address version. Valid values:</p>
+     * <p>The IP version. Valid values:</p>
      * <ul>
-     * <li><p><strong>IPv4</strong>: IPv4 type.</p>
-     * </li>
-     * <li><p><strong>DualStack</strong>: Dual-stack type.</p>
-     * </li>
+     * <li><strong>IPv4</strong>: IPv4.</li>
+     * <li><strong>DualStack</strong>: Dual-stack.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,9 +20,9 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Automatically accept endpoint connections.</p>
+     * <li><p><strong>true</strong>: Automatically accepts endpoint connections.</p>
      * </li>
-     * <li><p><strong>false</strong>: Do not automatically accept endpoint connections.</p>
+     * <li><p><strong>false</strong>: Does not automatically accept endpoint connections.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +33,7 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     public Boolean autoAcceptEnabled;
 
     /**
-     * <p>The number of entries to return per page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
+     * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>1000</strong>. Default value: <strong>50</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -44,12 +42,10 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token for the next query. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>Leave this parameter empty for the first query or when no further results exist.</p>
-     * </li>
-     * <li><p>If another query is needed, set this parameter to the NextToken value returned in the previous API call.</p>
-     * </li>
+     * <li>If this is the first query or no next query is to be sent, you do not need to specify this parameter.</li>
+     * <li>If a next query is to be sent, set the value to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,8 +55,8 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the region where the endpoint service is deployed.</p>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>The region ID of the endpoint service.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,9 +86,9 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     /**
      * <p>The business status of the endpoint service. Valid values:</p>
      * <ul>
-     * <li><p><strong>Normal</strong>: The endpoint service is running as expected.</p>
+     * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: The endpoint service is locked due to an overdue payment.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
      * </li>
      * </ul>
      * 
@@ -121,15 +117,15 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The type of the service resource. Valid values:</p>
+     * <p>The service resource type. Valid values:</p>
      * <ul>
-     * <li><p><strong>slb</strong>: The service resource is a Classic Load Balancer (CLB) instance.</p>
+     * <li><p><strong>slb</strong>: Classic Load Balancer (CLB) for traditional load balancing.</p>
      * </li>
-     * <li><p><strong>alb</strong>: The service resource is an Application Load Balancer (ALB) instance.</p>
+     * <li><p><strong>alb</strong>: Application Load Balancer (ALB) for application load balancing.</p>
      * </li>
-     * <li><p><strong>nlb</strong>: The service resource is a Network Load Balancer (NLB) instance.</p>
+     * <li><p><strong>nlb</strong>: Network Load Balancer (NLB) for network load balancing.</p>
      * </li>
-     * <li><p><strong>gwlb</strong>: The service resource is a Gateway Load Balancer (GWLB) instance.</p>
+     * <li><p><strong>gwlb</strong>: Gateway Load Balancer (GWLB) for gateway load balancing.</p>
      * </li>
      * </ul>
      * 
@@ -165,12 +161,10 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
     public java.util.List<ListVpcEndpointServicesRequestTag> tag;
 
     /**
-     * <p>Specifies whether zonal affinity is enabled for domain name resolution. Valid values:</p>
+     * <p>Specifies whether to support zone affinity for the endpoint domain name of the connected service. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Yes.</p>
-     * </li>
-     * <li><p><strong>false</strong>: No.</p>
-     * </li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -298,8 +292,8 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
 
     public static class ListVpcEndpointServicesRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the instance. You can specify up to 20 tag keys. The key cannot be an empty string.</p>
-         * <p>The key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -308,8 +302,8 @@ public class ListVpcEndpointServicesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the instance. You can specify up to 20 tag values. The value can be an empty string.</p>
-         * <p>The value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

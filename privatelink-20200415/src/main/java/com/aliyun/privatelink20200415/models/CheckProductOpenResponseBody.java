@@ -14,8 +14,8 @@ public class CheckProductOpenResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether PrivateLink is activated.</p>
-     * <p>Only <strong>true</strong> is returned. The value indicates that PrivateLink is activated.</p>
+     * <p>The activation status of PrivateLink.</p>
+     * <p>The value can only be <strong>true</strong>, which indicates that PrivateLink is activated.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

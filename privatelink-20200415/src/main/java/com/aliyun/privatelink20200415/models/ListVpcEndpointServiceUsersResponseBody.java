@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     /**
-     * <p>The number of entries returned on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -14,12 +14,10 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>If no value is returned for <strong>NextToken</strong>, no next requests are performed.</p>
-     * </li>
-     * <li><p>If a value is returned for <strong>NextToken</strong>, the value can be used in the next request to retrieve a new page of results.</p>
-     * </li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+     * <li>If <strong>NextToken</strong> has a return value, the value indicates the token for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +36,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -47,13 +45,26 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
     public String totalCount;
 
     /**
-     * <p>The whitelists in the format of Aliyun Resource Name (ARN).</p>
+     * <p>The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.</p>
      */
     @NameInMap("UserARNs")
     public java.util.List<ListVpcEndpointServiceUsersResponseBodyUserARNs> userARNs;
 
     /**
-     * <p>The Alibaba Cloud accounts in the whitelist of the endpoint service.</p>
+     * <p>The type of the service whitelist. Valid values:</p>
+     * <ul>
+     * <li>Users: Returns only the Users list.</li>
+     * <li>UserARNs: Returns only the UserARNs list.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Users</p>
+     */
+    @NameInMap("UserListType")
+    public String userListType;
+
+    /**
+     * <p>The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.</p>
      */
     @NameInMap("Users")
     public java.util.List<ListVpcEndpointServiceUsersResponseBodyUsers> users;
@@ -103,6 +114,14 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
         return this.userARNs;
     }
 
+    public ListVpcEndpointServiceUsersResponseBody setUserListType(String userListType) {
+        this.userListType = userListType;
+        return this;
+    }
+    public String getUserListType() {
+        return this.userListType;
+    }
+
     public ListVpcEndpointServiceUsersResponseBody setUsers(java.util.List<ListVpcEndpointServiceUsersResponseBodyUsers> users) {
         this.users = users;
         return this;
@@ -113,7 +132,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
 
     public static class ListVpcEndpointServiceUsersResponseBodyUserARNs extends TeaModel {
         /**
-         * <p>The whitelist in the format of ARN.</p>
+         * <p>The user whitelist entry in the ARN format.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram:<em>::</em></p>
@@ -138,7 +157,7 @@ public class ListVpcEndpointServiceUsersResponseBody extends TeaModel {
 
     public static class ListVpcEndpointServiceUsersResponseBodyUsers extends TeaModel {
         /**
-         * <p>The ID of the Alibaba Cloud account in the whitelist of the endpoint service.</p>
+         * <p>The Alibaba Cloud account ID in the service whitelist.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>

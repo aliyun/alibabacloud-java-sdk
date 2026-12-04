@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DetachSecurityGroupFromVpcEndpointRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -15,12 +15,10 @@ public class DetachSecurityGroupFromVpcEndpointRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
-     * </li>
-     * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</p>
-     * </li>
+     * <li><strong>true</strong>: performs a dry run without actually removing the endpoint from the security group. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code <code>DryRunOperation</code> is returned.</li>
+     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the check passes, an HTTP 2xx status code is returned and the operation is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class DetachSecurityGroupFromVpcEndpointRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the endpoint that you want to disassociate from the security group.</p>
+     * <p>The ID of the endpoint that you want to remove from the security group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +38,7 @@ public class DetachSecurityGroupFromVpcEndpointRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The region ID of the endpoint that you want to disassociate from the security group. You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the endpoint that you want to remove from the security group. You can call <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +48,7 @@ public class DetachSecurityGroupFromVpcEndpointRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the security group from which you want to disassociate the endpoint.</p>
+     * <p>The ID of the security group from which you want to remove the endpoint.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

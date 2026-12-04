@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateVpcEndpointResponseBody extends TeaModel {
     /**
-     * <p>The protocol version. Valid values:</p>
+     * <p>The IP version. Valid values:</p>
+     * <ul>
+     * <li><strong>IPv4</strong>: IPv4 (default).</li>
+     * <li><strong>DualStack</strong>: dual-stack.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>IPv4</p>
@@ -14,7 +18,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String addressIpVersion;
 
     /**
-     * <p>The connection bandwidth of the endpoint. Unit: Mbps.</p>
+     * <p>The connection bandwidth of the endpoint. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -24,6 +28,20 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
 
     /**
      * <p>The endpoint connection status. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Pending</strong>: Updating.</p>
+     * </li>
+     * <li><p><strong>Connecting</strong>: Connecting.</p>
+     * </li>
+     * <li><p><strong>Connected</strong>: Connected.</p>
+     * </li>
+     * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
+     * </li>
+     * <li><p><strong>Disconnected</strong>: Disconnected.</p>
+     * </li>
+     * <li><p><strong>Deleting</strong>: Deleting.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Disconnected</p>
@@ -32,7 +50,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String connectionStatus;
 
     /**
-     * <p>The time when the endpoint was created.</p>
+     * <p>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-02T19:11:12Z</p>
@@ -41,7 +59,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The cross-region bandwidth value of the endpoint. This parameter is applicable only when the endpoint and the endpoint service are in different regions. Unit: Mbps.</p>
+     * <p>The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -51,6 +69,12 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
 
     /**
      * <p>The business status of the endpoint. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Normal</strong>: Normal.</p>
+     * </li>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Normal</p>
@@ -95,7 +119,17 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String endpointName;
 
     /**
-     * <p>The endpoint status. Valid values:</p>
+     * <p>The status of the endpoint. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Creating</strong>: Creating.</p>
+     * </li>
+     * <li><p><strong>Active</strong>: Active.</p>
+     * </li>
+     * <li><p><strong>Pending</strong>: Updating.</p>
+     * </li>
+     * <li><p><strong>Deleting</strong>: Deleting.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -149,7 +183,13 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:</p>
+     * <p>Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: Yes.</p>
+     * </li>
+     * <li><p><strong>false</strong>: No.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>

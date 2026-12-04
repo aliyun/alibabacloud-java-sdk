@@ -7,7 +7,7 @@ public class EnableVpcEndpointConnectionRequest extends TeaModel {
     /**
      * <p>The bandwidth of the endpoint connection. Unit: Mbit/s.</p>
      * <blockquote>
-     * <p>The valid values vary depending on the service resource type:</p>
+     * <p>The valid values vary based on the service resource type:</p>
      * <ul>
      * <li>NLB: 100 to 50000.</li>
      * <li>ALB: 100 to 25000.</li>
@@ -24,7 +24,7 @@ public class EnableVpcEndpointConnectionRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. <strong>ClientToken</strong> can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -35,9 +35,9 @@ public class EnableVpcEndpointConnectionRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing required parameters, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
+     * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the connection request is accepted.</p>
+     * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the endpoint connection request is accepted.</p>
      * </li>
      * </ul>
      * 
@@ -58,8 +58,8 @@ public class EnableVpcEndpointConnectionRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The region ID of the endpoint connection to be accepted.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the region IDs.</p>
+     * <p>The region ID of the endpoint connection to accept.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,16 +80,16 @@ public class EnableVpcEndpointConnectionRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>Scalability: automatic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.</p>
+     * <li><p>Scalability: automatic scaling. In this pattern, the bandwidth settings for the endpoint connection do not take effect.</p>
      * </li>
-     * <li><p>BandwidthLimit: supports setting a bandwidth upper limit for the endpoint connection. The bandwidth upper limit is the value of Bandwidth.</p>
+     * <li><p>BandwidthLimit: supports settings a bandwidth limit for the endpoint connection. The bandwidth limit is the Bandwidth value.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>When the service resource is NLB, TrafficControlMode is set to Scalability by default. You can set it to BandwidthLimit and modify the value of Bandwidth to provide a bandwidth upper limit.</li>
-     * <li>When the service resource is CLB, TrafficControlMode can only be set to BandwidthLimit, which indicates that the service provider provides default bandwidth throttling for each endpoint.</li>
-     * <li>When the service resource is GWLB, TrafficControlMode can only be set to Scalability.</li>
+     * <li>When the service resource is NLB, TrafficControlMode is set to Scalability by default. You can set it to BandwidthLimit and modify the Bandwidth value to set a bandwidth limit.</li>
+     * <li>When the service resource is CLB, TrafficControlMode supports only BandwidthLimit, which indicates that the service consumer provides a default bandwidth limit for each endpoint.</li>
+     * <li>When the service resource is GWLB, TrafficControlMode supports only Scalability.</li>
      * </ul>
      * </blockquote>
      * 

@@ -14,12 +14,10 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to retrieve the next page of results. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>If this parameter is empty, all results have been returned.</p>
-     * </li>
-     * <li><p>If a value is returned, use it in a subsequent request to retrieve the next page of results.</p>
-     * </li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +97,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
 
     public static class ListVpcEndpointServicesByEndUserResponseBodyServicesTags extends TeaModel {
         /**
-         * <p>The tag key.</p>
+         * <p>The tag key of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -108,7 +106,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value.</p>
+         * <p>The tag value of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>
@@ -143,10 +141,8 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         /**
          * <p>The IP version. Valid values:</p>
          * <ul>
-         * <li><p><strong>IPv4</strong>: The service supports IPv4.</p>
-         * </li>
-         * <li><p><strong>DualStack</strong>: The service supports both IPv4 and IPv6 (dual stack).</p>
-         * </li>
+         * <li><strong>IPv4</strong>: IPv4.</li>
+         * <li><strong>DualStack</strong>: dual-stack.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,12 +152,10 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String addressIpVersion;
 
         /**
-         * <p>Specifies whether connection requests are automatically accepted. Valid values:</p>
+         * <p>Specifies whether to automatically accept endpoint connections. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Connection requests are automatically accepted.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Connection requests must be manually accepted.</p>
-         * </li>
+         * <li><strong>true</strong>: automatically accepts endpoint connections.</li>
+         * <li><strong>false</strong>: does not automatically accept endpoint connections.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,7 +189,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The domain name of the endpoint service.</p>
+         * <p>The domain name of the endpoint service that can be associated when you create an endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -204,7 +198,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String serviceDomain;
 
         /**
-         * <p>The ID of the endpoint service.</p>
+         * <p>The ID of the endpoint service that can be associated when you create an endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>epsrv-hp3vpx8yqxblby3i****</p>
@@ -213,7 +207,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String serviceId;
 
         /**
-         * <p>The name of the endpoint service.</p>
+         * <p>The name of the endpoint service that can be associated when you create an endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****</p>
@@ -222,14 +216,12 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String serviceName;
 
         /**
-         * <p>The service resource type.</p>
+         * <p>The service resource type. Valid values:</p>
          * <ul>
-         * <li><p><strong>slb</strong>: A Classic Load Balancer (CLB) instance.</p>
-         * </li>
-         * <li><p><strong>alb</strong>: An Application Load Balancer (ALB) instance.</p>
-         * </li>
-         * <li><p><strong>nlb</strong>: A Network Load Balancer (NLB) instance.</p>
-         * </li>
+         * <li><strong>slb</strong>: Classic Load Balancer (CLB).</li>
+         * <li><strong>alb</strong>: Application Load Balancer (ALB).</li>
+         * <li><strong>nlb</strong>: Network Load Balancer (NLB).</li>
+         * <li><strong>gwlb</strong>: Gateway Load Balancer (GWLB).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -241,9 +233,9 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the endpoint service supports IPv6. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: The endpoint service supports IPv6.</p>
+         * <li><p><strong>true</strong>: yes.</p>
          * </li>
-         * <li><p><strong>false</strong>: The endpoint service does not support IPv6.</p>
+         * <li><p><strong>false</strong>: no.</p>
          * </li>
          * </ul>
          * 
@@ -254,8 +246,11 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public Boolean serviceSupportIPv6;
 
         /**
-         * <p>The type of the endpoint service.</p>
-         * <p>The value is always <strong>Interface</strong>. This indicates an interface endpoint where you can add service resources such as Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB).</p>
+         * <p>The endpoint type. Valid values:</p>
+         * <ul>
+         * <li><strong>Interface</strong>: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.</li>
+         * <li><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Interface</p>
@@ -264,21 +259,22 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public String serviceType;
 
         /**
-         * <p>A list of tags.</p>
+         * <p>The list of tags.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListVpcEndpointServicesByEndUserResponseBodyServicesTags> tags;
 
+        /**
+         * <p>Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.</p>
+         */
         @NameInMap("VpcEndpointPolicySupported")
         public Boolean vpcEndpointPolicySupported;
 
         /**
-         * <p>Specifies whether zone affinity is enabled. Valid values:</p>
+         * <p>Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Zone affinity is enabled.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Zone affinity is disabled.</p>
-         * </li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,7 +284,7 @@ public class ListVpcEndpointServicesByEndUserResponseBody extends TeaModel {
         public Boolean zoneAffinityEnabled;
 
         /**
-         * <p>The zones where the endpoint service is available.</p>
+         * <p>The zones of the endpoint service that can be associated when you create an endpoint.</p>
          */
         @NameInMap("Zones")
         public java.util.List<String> zones;

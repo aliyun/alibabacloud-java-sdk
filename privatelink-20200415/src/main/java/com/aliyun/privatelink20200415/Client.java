@@ -8,52 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Privatelink";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("cn-beijing", "privatelink.cn-beijing.aliyuncs.com"),
-            new TeaPair("cn-zhengzhou-jva", "privatelink.cn-zhengzhou-jva.aliyuncs.com"),
-            new TeaPair("cn-heyuan", "privatelink.cn-heyuan.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "privatelink.cn-zhangjiakou.aliyuncs.com"),
-            new TeaPair("ap-northeast-2", "privatelink.ap-northeast-2.aliyuncs.com"),
-            new TeaPair("ap-northeast-1", "privatelink.ap-northeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-1", "privatelink.ap-southeast-1.aliyuncs.com"),
-            new TeaPair("ap-southeast-2", "privatelink.ap-southeast-2.aliyuncs.com"),
-            new TeaPair("ap-southeast-3", "privatelink.ap-southeast-3.aliyuncs.com"),
-            new TeaPair("ap-southeast-5", "privatelink.ap-southeast-5.aliyuncs.com"),
-            new TeaPair("ap-southeast-6", "privatelink.ap-southeast-6.aliyuncs.com"),
-            new TeaPair("ap-southeast-7", "privatelink.ap-southeast-7.aliyuncs.com"),
-            new TeaPair("ap-southeast-8", "privatelink.ap-southeast-8.aliyuncs.com"),
-            new TeaPair("cn-zhongwei", "privatelink.cn-zhongwei.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu", "privatelink.cn-wulanchabu.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "privatelink.cn-qingdao.aliyuncs.com"),
-            new TeaPair("cn-wuhan-lr", "privatelink.cn-wuhan-lr.aliyuncs.com"),
-            new TeaPair("cn-shanghai", "privatelink.cn-shanghai.aliyuncs.com"),
-            new TeaPair("cn-hongkong", "privatelink.cn-hongkong.aliyuncs.com"),
-            new TeaPair("cn-shenzhen", "privatelink.cn-shenzhen.aliyuncs.com"),
-            new TeaPair("cn-nanjing", "privatelink.cn-nanjing.aliyuncs.com"),
-            new TeaPair("cn-fuzhou", "privatelink.cn-fuzhou.aliyuncs.com"),
-            new TeaPair("cn-chengdu", "privatelink.cn-chengdu.aliyuncs.com"),
-            new TeaPair("cn-guangzhou", "privatelink.cn-guangzhou.aliyuncs.com"),
-            new TeaPair("cn-huhehaote", "privatelink.cn-huhehaote.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "privatelink.cn-hangzhou.aliyuncs.com"),
-            new TeaPair("us-southeast-1", "privatelink.us-southeast-1.aliyuncs.com"),
-            new TeaPair("eu-west-1", "privatelink.eu-west-1.aliyuncs.com"),
-            new TeaPair("eu-west-2", "privatelink.eu-west-2.aliyuncs.com"),
-            new TeaPair("eu-central-1", "privatelink.eu-central-1.aliyuncs.com"),
-            new TeaPair("us-east-1", "privatelink.us-east-1.aliyuncs.com"),
-            new TeaPair("sa-east-1", "privatelink.sa-east-1.aliyuncs.com"),
-            new TeaPair("us-west-1", "privatelink.us-west-1.aliyuncs.com"),
-            new TeaPair("na-south-1", "privatelink.na-south-1.aliyuncs.com"),
-            new TeaPair("me-east-1", "privatelink.me-east-1.aliyuncs.com"),
-            new TeaPair("ap-south-1", "privatelink.ap-south-1.aliyuncs.com"),
-            new TeaPair("me-central-1", "privatelink.me-central-1.aliyuncs.com"),
-            new TeaPair("cn-shenzhen-finance-1", "privatelink.cn-shenzhen-finance-1.aliyuncs.com"),
-            new TeaPair("cn-beijing-finance-1", "privatelink.cn-beijing-finance-1.aliyuncs.com"),
-            new TeaPair("cn-shanghai-finance-1", "privatelink.cn-shanghai-finance-1.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu-gic-1", "privatelink.cn-wulanchabu-gic-1.aliyuncs.com"),
-            new TeaPair("cn-heyuan-acdr-1", "privatelink.cn-heyuan-acdr-1.aliyuncs.com"),
-            new TeaPair("cn-north-2-gov-1", "privatelink.cn-north-2-gov-1.aliyuncs.com")
-        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("privatelink", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -74,12 +32,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
-     * <li>You cannot repeatedly call the <strong>AddUserToVpcEndpointService</strong> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</li>
+     * <li>Before adding an account to the service whitelist, ensure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>AddUserToVpcEndpointService</strong> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds an account ID to the whitelist of an endpoint service.</p>
+     * <p>Adds an account to the service whitelist of an endpoint service.</p>
      * 
      * @param request AddUserToVpcEndpointServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -136,12 +94,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
-     * <li>You cannot repeatedly call the <strong>AddUserToVpcEndpointService</strong> operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.</li>
+     * <li>Before adding an account to the service whitelist, ensure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>AddUserToVpcEndpointService</strong> operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds an account ID to the whitelist of an endpoint service.</p>
+     * <p>Adds an account to the service whitelist of an endpoint service.</p>
      * 
      * @param request AddUserToVpcEndpointServiceRequest
      * @return AddUserToVpcEndpointServiceResponse
@@ -154,12 +112,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<ul>
-     * <li>If the zone is in the <strong>Creating</strong> state, the zone is being added.</li>
-     * <li>If the zone is in the Wait state, the zone is added.</li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Creating</strong> state, the endpoint zone is being added.</li>
+     * <li>If you can find the zone in the endpoint, the endpoint zone has been added.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>AddZoneToVpcEndpoint</strong> operation to add a zone to an endpoint within a specified period of time.</li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> does not support concurrently adding zones to the same endpoint instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -228,12 +186,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the state of the zone.<ul>
-     * <li>If the zone is in the <strong>Creating</strong> state, the zone is being added.</li>
-     * <li>If the zone is in the Wait state, the zone is added.</li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Creating</strong> state, the endpoint zone is being added.</li>
+     * <li>If you can find the zone in the endpoint, the endpoint zone has been added.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>AddZoneToVpcEndpoint</strong> operation to add a zone to an endpoint within a specified period of time.</li>
+     * <li><strong>AddZoneToVpcEndpoint</strong> does not support concurrently adding zones to the same endpoint instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -250,12 +208,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <strong>Active</strong> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
+     * <li>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
      * <li>The <strong>AttachResourceToVpcEndpointService</strong> operation does not support concurrently adding service resources to the same endpoint service instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a service resource to an endpoint service.</p>
+     * <p>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</p>
      * 
      * @param request AttachResourceToVpcEndpointServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -316,12 +274,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you add a service resource to an endpoint service, ensure that the endpoint service is in the <strong>Active</strong> state. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
+     * <li>Before you add a service resource to an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
      * <li>The <strong>AttachResourceToVpcEndpointService</strong> operation does not support concurrently adding service resources to the same endpoint service instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a service resource to an endpoint service.</p>
+     * <p>Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.</p>
      * 
      * @param request AttachResourceToVpcEndpointServiceRequest
      * @return AttachResourceToVpcEndpointServiceResponse
@@ -334,16 +292,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<ul>
-     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being associated with the security group.</li>
-     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is associated with the security group.</li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being added.</li>
+     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is added.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>AttachSecurityGroupToVpcEndpoint</strong> operation to associate an endpoint with a security group within a specified period of time.</li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> does not support concurrently adding the same endpoint instance to a security group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates an endpoint with a security group.</p>
+     * <p>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</p>
      * 
      * @param request AttachSecurityGroupToVpcEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -396,16 +354,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> operation to query the state of the endpoint.<ul>
-     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being associated with the security group.</li>
-     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is associated with the security group.</li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the status of the endpoint:<ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being added.</li>
+     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is added.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>AttachSecurityGroupToVpcEndpoint</strong> operation to associate an endpoint with a security group within a specified period of time.</li>
+     * <li><strong>AttachSecurityGroupToVpcEndpoint</strong> does not support concurrently adding the same endpoint instance to a security group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates an endpoint with a security group.</p>
+     * <p>Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.</p>
      * 
      * @param request AttachSecurityGroupToVpcEndpointRequest
      * @return AttachSecurityGroupToVpcEndpointResponse
@@ -417,7 +375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a resource group.</p>
+     * <p>Changes the resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -457,7 +415,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a resource group.</p>
+     * <p>Changes the resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -469,7 +427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries whether PrivateLink is activated.</p>
+     * <p>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return CheckProductOpenResponse
@@ -492,7 +450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries whether PrivateLink is activated.</p>
+     * <p>Calls the CheckProductOpen operation to query whether PrivateLink is activated.</p>
      * @return CheckProductOpenResponse
      */
     public CheckProductOpenResponse checkProductOpen() throws Exception {
@@ -502,7 +460,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</p>
+     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
+     * <ul>
+     * <li>If the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
+     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Creates an endpoint.</p>
@@ -617,7 +579,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>CreateVpcEndpoint</em>* is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the creation status of the endpoint:</p>
+     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
+     * <ul>
+     * <li>If the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
+     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Creates an endpoint.</p>
@@ -634,7 +600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</li>
-     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<ul>
+     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Creating</strong> state, the endpoint service is being created.</li>
      * <li>If the endpoint service is in the <strong>Active</strong> state, the endpoint service is created.</li>
      * </ul>
@@ -732,7 +698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see <a href="https://help.aliyun.com/document_detail/174064.html">Create a load balancer instance</a>.</li>
-     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<ul>
+     * <li><strong>CreateVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the creation status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Creating</strong> state, the endpoint service is being created.</li>
      * <li>If the endpoint service is in the <strong>Active</strong> state, the endpoint service is created.</li>
      * </ul>
@@ -753,10 +719,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</li>
-     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<ul>
-     * <li>If the endpoint status is <strong>Deleting</strong>, the endpoint is being deleted.</li>
-     * <li>If the endpoint cannot be queried, the endpoint has been deleted.</li>
+     * <li>Before deleting an endpoint, delete the zones that have been added to the endpoint.</li>
+     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<ul>
+     * <li>If the endpoint is in the <strong>Deleting</strong> state, the endpoint is being deleted.</li>
+     * <li>If the specified endpoint cannot be found, the endpoint is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -811,10 +777,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.</li>
-     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint.<ul>
-     * <li>If the endpoint status is <strong>Deleting</strong>, the endpoint is being deleted.</li>
-     * <li>If the endpoint cannot be queried, the endpoint has been deleted.</li>
+     * <li>Before deleting an endpoint, delete the zones that have been added to the endpoint.</li>
+     * <li><strong>DeleteVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> to query the deletion status of the endpoint:<ul>
+     * <li>If the endpoint is in the <strong>Deleting</strong> state, the endpoint is being deleted.</li>
+     * <li>If the specified endpoint cannot be found, the endpoint is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -833,13 +799,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</li>
-     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<ul>
+     * <li>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Deleting</strong> state, the endpoint service is being deleted.</li>
-     * <li>If the endpoint service cannot be queried, the endpoint service is deleted.</li>
+     * <li>If the endpoint service cannot be found, the endpoint service is deleted.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DeleteVpcEndpointService</strong> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -892,13 +858,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.</li>
-     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> operation to check whether the endpoint service is deleted.<ul>
+     * <li>Before you delete an endpoint service, disconnect endpoint connections and remove service resources.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call <a href="https://help.aliyun.com/document_detail/183542.html">GetVpcEndpointServiceAttribute</a> to query the deletion status of the endpoint service:<ul>
      * <li>If the endpoint service is in the <strong>Deleting</strong> state, the endpoint service is being deleted.</li>
-     * <li>If the endpoint service cannot be queried, the endpoint service is deleted.</li>
+     * <li>If the endpoint service cannot be found, the endpoint service is deleted.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DeleteVpcEndpointService</strong> operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.</li>
+     * <li><strong>DeleteVpcEndpointService</strong> does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -914,7 +880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the regions that support PrivateLink.</p>
+     * <p>Queries the regions supported by PrivateLink.</p>
      * 
      * @param request DescribeRegionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -954,7 +920,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the regions that support PrivateLink.</p>
+     * <p>Queries the regions supported by PrivateLink.</p>
      * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
@@ -1027,12 +993,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
-     * <li>The <strong>DetachResourceFromVpcEndpointService</strong> operation does not support the concurrent removal of service resources from the same endpoint service instance.</li>
+     * <li>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>DetachResourceFromVpcEndpointService</strong> operation does not support concurrent removal of service resources from the same endpoint service instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes a service resource from an endpoint service.</p>
+     * <p>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</p>
      * 
      * @param request DetachResourceFromVpcEndpointServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1093,12 +1059,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> status. Call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the status of the endpoint service.</li>
-     * <li>The <strong>DetachResourceFromVpcEndpointService</strong> operation does not support the concurrent removal of service resources from the same endpoint service instance.</li>
+     * <li>Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the <strong>Active</strong> state. You can call the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>DetachResourceFromVpcEndpointService</strong> operation does not support concurrent removal of service resources from the same endpoint service instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes a service resource from an endpoint service.</p>
+     * <p>Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.</p>
      * 
      * @param request DetachResourceFromVpcEndpointServiceRequest
      * @return DetachResourceFromVpcEndpointServiceResponse
@@ -1111,16 +1077,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<ul>
-     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being disassociated from the security group.</li>
-     * <li>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</p>
+     * <ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being removed.</li>
+     * <li>If the endpoint cannot be found in the security group, the endpoint has been removed.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DetachSecurityGroupFromVpcEndpoint</strong> operation to disassociate an endpoint from a security group within a specified period of time.</li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> does not support concurrently removing the same endpoint instance from a security group.</p>
+     * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disassociates an endpoint from a security group.</p>
+     * <p>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</p>
      * 
      * @param request DetachSecurityGroupFromVpcEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1173,16 +1141,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to check whether the endpoint is disassociated from the security group.<ul>
-     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being disassociated from the security group.</li>
-     * <li>If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.</li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call <a href="https://help.aliyun.com/document_detail/183558.html">ListVpcEndpoints</a> to query the removal status of the endpoint:</p>
+     * <ul>
+     * <li>If the endpoint is in the <strong>Pending</strong> state, the endpoint is being removed.</li>
+     * <li>If the endpoint cannot be found in the security group, the endpoint has been removed.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DetachSecurityGroupFromVpcEndpoint</strong> operation to disassociate an endpoint from a security group within a specified period of time.</li>
+     * <li><p><strong>DetachSecurityGroupFromVpcEndpoint</strong> does not support concurrently removing the same endpoint instance from a security group.</p>
+     * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Disassociates an endpoint from a security group.</p>
+     * <p>Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.</p>
      * 
      * @param request DetachSecurityGroupFromVpcEndpointRequest
      * @return DetachSecurityGroupFromVpcEndpointResponse
@@ -1279,17 +1249,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation only when the state of the endpoint is <strong>Connected</strong> and the state of the zone associated with the endpoint is <strong>Connected</strong> or <strong>Migrated</strong>.</li>
-     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<ul>
-     * <li>If the zone is in the <strong>Disconnecting</strong> state, the task is running.</li>
-     * <li>If the zone is in the <strong>Disconnected</strong> state, the task is successful.</li>
+     * <li>You can call this operation only when the endpoint connection is in the <strong>Connected</strong> state and the endpoint zone is in the <strong>Connected</strong> or <strong>Migrated</strong> state.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Disconnecting</strong> state, the connection is being disconnected.</li>
+     * <li>If the endpoint zone is in the <strong>Disconnected</strong> state, the connection is disconnected.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DisableVpcEndpointZoneConnection</strong> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Closes connections in an endpoint zone.</p>
+     * <p>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</p>
      * 
      * @param request DisableVpcEndpointZoneConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1350,17 +1320,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation only when the state of the endpoint is <strong>Connected</strong> and the state of the zone associated with the endpoint is <strong>Connected</strong> or <strong>Migrated</strong>.</li>
-     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> operation to query the status of the task.<ul>
-     * <li>If the zone is in the <strong>Disconnecting</strong> state, the task is running.</li>
-     * <li>If the zone is in the <strong>Disconnected</strong> state, the task is successful.</li>
+     * <li>You can call this operation only when the endpoint connection is in the <strong>Connected</strong> state and the endpoint zone is in the <strong>Connected</strong> or <strong>Migrated</strong> state.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/183560.html">ListVpcEndpointZones</a> to query the connection status of the endpoint zone:<ul>
+     * <li>If the endpoint zone is in the <strong>Disconnecting</strong> state, the connection is being disconnected.</li>
+     * <li>If the endpoint zone is in the <strong>Disconnected</strong> state, the connection is disconnected.</li>
      * </ul>
      * </li>
-     * <li>You cannot repeatedly call the <strong>DisableVpcEndpointZoneConnection</strong> operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.</li>
+     * <li><strong>DisableVpcEndpointZoneConnection</strong> does not support concurrent disconnection requests for the same endpoint instance in the same zone.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Closes connections in an endpoint zone.</p>
+     * <p>Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.</p>
      * 
      * @param request DisableVpcEndpointZoneConnectionRequest
      * @return DisableVpcEndpointZoneConnectionResponse
@@ -1373,16 +1343,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<ul>
+     * <li><strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<ul>
      * <li>If the connection is in the <strong>Connecting</strong> state, the endpoint service connection is being established.</li>
      * <li>If the connection is in the <strong>Connected</strong> state, the endpoint service connection is established.</li>
      * </ul>
      * </li>
-     * <li>The <strong>EnableVpcEndpointConnection</strong> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</li>
+     * <li><strong>EnableVpcEndpointConnection</strong> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</p>
+     * <p>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</p>
      * 
      * @param request EnableVpcEndpointConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1443,16 +1413,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the status of the endpoint service connection:<ul>
+     * <li><strong>EnableVpcEndpointConnection</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/183568.html">GetVpcEndpointAttribute</a> operation to query the endpoint service connection status:<ul>
      * <li>If the connection is in the <strong>Connecting</strong> state, the endpoint service connection is being established.</li>
      * <li>If the connection is in the <strong>Connected</strong> state, the endpoint service connection is established.</li>
      * </ul>
      * </li>
-     * <li>The <strong>EnableVpcEndpointConnection</strong> operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).</li>
+     * <li><strong>EnableVpcEndpointConnection</strong> does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.</p>
+     * <p>Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.</p>
      * 
      * @param request EnableVpcEndpointConnectionRequest
      * @return EnableVpcEndpointConnectionResponse
@@ -1554,7 +1524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attributes of an endpoint.</p>
+     * <p>Retrieves the attributes of an endpoint.</p>
      * 
      * @param request GetVpcEndpointAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1594,7 +1564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attributes of an endpoint.</p>
+     * <p>Retrieves the attributes of an endpoint.</p>
      * 
      * @param request GetVpcEndpointAttributeRequest
      * @return GetVpcEndpointAttributeResponse
@@ -1606,7 +1576,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>GetVpcEndpointServiceAttribute</code> to retrieve the properties of an endpoint service in your account.</p>
+     * <p>Queries the attributes of an endpoint service that belongs to the current account.</p>
      * 
      * @param request GetVpcEndpointServiceAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1646,7 +1616,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>GetVpcEndpointServiceAttribute</code> to retrieve the properties of an endpoint service in your account.</p>
+     * <p>Queries the attributes of an endpoint service that belongs to the current account.</p>
      * 
      * @param request GetVpcEndpointServiceAttributeRequest
      * @return GetVpcEndpointServiceAttributeResponse
@@ -1659,14 +1629,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> in the request to specify the object that you want to query.</li>
-     * <li><strong>Tag.N</strong> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <strong>Tag.N.Key</strong>, all tag values that are associated with the specified key are returned. If you specify only <strong>Tag.N.Value</strong>, an error message is returned.</li>
-     * <li>If you specify <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified key-value pairs.</li>
-     * <li>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</li>
+     * <li>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in the request to determine the objects to query.</li>
+     * <li><strong>Tag.N</strong> is a tag of a resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is returned.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are added to resources.</p>
+     * <p>Queries the tags that are bound to resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1719,14 +1689,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You must specify <strong>ResourceId.N</strong> or <strong>Tag.N</strong> in the request to specify the object that you want to query.</li>
-     * <li><strong>Tag.N</strong> is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only <strong>Tag.N.Key</strong>, all tag values that are associated with the specified key are returned. If you specify only <strong>Tag.N.Value</strong>, an error message is returned.</li>
-     * <li>If you specify <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified key-value pairs.</li>
-     * <li>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</li>
+     * <li>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in the request to determine the objects to query.</li>
+     * <li><strong>Tag.N</strong> is a tag of a resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is returned.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are added to resources.</p>
+     * <p>Queries the tags that are bound to resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -1826,7 +1796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the security group that is associated with an endpoint.</p>
+     * <p>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</p>
      * 
      * @param request ListVpcEndpointSecurityGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1874,7 +1844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the security group that is associated with an endpoint.</p>
+     * <p>Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.</p>
      * 
      * @param request ListVpcEndpointSecurityGroupsRequest
      * @return ListVpcEndpointSecurityGroupsResponse
@@ -1946,7 +1916,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the whitelist of an endpoint service.</p>
+     * <p>Queries the service whitelist of an endpoint service.</p>
      * 
      * @param request ListVpcEndpointServiceUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1973,6 +1943,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.serviceId)) {
             query.put("ServiceId", request.serviceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userARN)) {
+            query.put("UserARN", request.userARN);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
@@ -2002,7 +1976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the whitelist of an endpoint service.</p>
+     * <p>Queries the service whitelist of an endpoint service.</p>
      * 
      * @param request ListVpcEndpointServiceUsersRequest
      * @return ListVpcEndpointServiceUsersResponse
@@ -2014,7 +1988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</p>
+     * <p>Queries the endpoint services that belong to the current account.</p>
      * 
      * @param request ListVpcEndpointServicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2102,7 +2076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.</p>
+     * <p>Queries the endpoint services that belong to the current account.</p>
      * 
      * @param request ListVpcEndpointServicesRequest
      * @return ListVpcEndpointServicesResponse
@@ -2114,7 +2088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</p>
+     * <p>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</p>
      * 
      * @param request ListVpcEndpointServicesByEndUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2182,7 +2156,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.</p>
+     * <p>Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.</p>
      * 
      * @param request ListVpcEndpointServicesByEndUserRequest
      * @return ListVpcEndpointServicesByEndUserResponse
@@ -2254,7 +2228,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of endpoints.</p>
+     * <p>Queries endpoints.</p>
      * 
      * @param request ListVpcEndpointsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2342,7 +2316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of endpoints.</p>
+     * <p>Queries endpoints.</p>
      * 
      * @param request ListVpcEndpointsRequest
      * @return ListVpcEndpointsResponse
@@ -2353,8 +2327,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Activates PrivateLink.</p>
+     * <p>Enables the PrivateLink service.</p>
      * 
      * @param request OpenPrivateLinkServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2385,8 +2362,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Activates PrivateLink.</p>
+     * <p>Enables the PrivateLink service.</p>
      * 
      * @param request OpenPrivateLinkServiceRequest
      * @return OpenPrivateLinkServiceResponse
@@ -2399,12 +2379,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before removing a user account from the service whitelist, make sure the endpoint service is in the <strong>Active</strong> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
-     * <li>The <strong>RemoveUserFromVpcEndpointService</strong> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</li>
+     * <li>Before removing a user from the service whitelist, make sure that the endpoint service is in the <strong>Active</strong> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>RemoveUserFromVpcEndpointService</strong> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</p>
+     * <p>Removes a user account from the service whitelist of an endpoint service.</p>
      * 
      * @param request RemoveUserFromVpcEndpointServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2461,12 +2441,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before removing a user account from the service whitelist, make sure the endpoint service is in the <strong>Active</strong> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
-     * <li>The <strong>RemoveUserFromVpcEndpointService</strong> operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.</li>
+     * <li>Before removing a user from the service whitelist, make sure that the endpoint service is in the <strong>Active</strong> state. You can invoke the <a href="https://help.aliyun.com/document_detail/469330.html">GetVpcEndpointServiceAttribute</a> operation to query the endpoint service status.</li>
+     * <li>The <strong>RemoveUserFromVpcEndpointService</strong> operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.</p>
+     * <p>Removes a user account from the service whitelist of an endpoint service.</p>
      * 
      * @param request RemoveUserFromVpcEndpointServiceRequest
      * @return RemoveUserFromVpcEndpointServiceResponse
@@ -2718,7 +2698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</p>
+     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the attributes of an endpoint.</p>
@@ -2797,7 +2777,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.</p>
+     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the attributes of an endpoint.</p>

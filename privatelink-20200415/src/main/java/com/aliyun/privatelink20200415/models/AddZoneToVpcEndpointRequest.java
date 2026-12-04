@@ -15,12 +15,10 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
-     * </li>
-     * <li><p><strong>false</strong> (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</p>
-     * </li>
+     * <li><strong>true</strong>: performs a dry run without adding the zone. The system checks required parameters, request syntax, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the error code <code>DryRunOperation</code> is returned.</li>
+     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the endpoint to which you want to add the zone.</p>
+     * <p>The ID of the endpoint to which you want to add a zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +38,7 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The IPv6 address of the endpoint ENI in the zone that you want to add.</p>
+     * <p>The IPv6 address of the endpoint elastic network interface (ENI) in the zone to add. You can specify an active IPv6 address in the vSwitch of the zone. The system automatically assigns an IPv6 address to the endpoint elastic network interface (ENI) from the network interface controller (NIC) if you do not specify one.</p>
      * 
      * <strong>example:</strong>
      * <p>2408:4005:3b6:<strong><strong>:6955:c3cb:34c:</strong></strong></p>
@@ -49,8 +47,8 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String ipv6Address;
 
     /**
-     * <p>The region ID of the endpoint.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the endpoint to which you want to add a zone.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/120468.html">DescribeRegions</a> to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +58,7 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the vSwitch in the zone that you want to add. The system automatically creates an endpoint ENI in the vSwitch.</p>
+     * <p>The vSwitch in the zone to add. The system automatically creates an endpoint elastic network interface (ENI) in this vSwitch.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,7 +68,7 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The ID of the zone that you want to add.</p>
+     * <p>The ID of the zone to add.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,7 +78,7 @@ public class AddZoneToVpcEndpointRequest extends TeaModel {
     public String zoneId;
 
     /**
-     * <p>The IP address of the endpoint elastic network interface (ENI) in the zone that you want to add.</p>
+     * <p>The IP address of the endpoint elastic network interface (ENI) in the zone to add. You can specify an active IP address in the vSwitch of the zone. The system automatically assigns an IP address to the endpoint elastic network interface (ENI) from the network interface controller (NIC) if you do not specify one.</p>
      * 
      * <strong>example:</strong>
      * <p>192.XX.XX.32</p>
