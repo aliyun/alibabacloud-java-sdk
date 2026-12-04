@@ -875,19 +875,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
      * Take note of the following items when you call this operation:</p>
      * <ul>
      * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support adding disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an elastic scaling rule.</p>
+     * <p>Deletes a scaling rule.</p>
      * 
      * @param request DeleteScalingRuleRequest
      * @param headers map
@@ -913,6 +913,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("TriggerType", request.triggerType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaVersion)) {
+            query.put("schemaVersion", request.schemaVersion);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers),
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
@@ -933,19 +937,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks before you call this operation.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items">billable items</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P">billable items</a> of EMR Serverless StarRocks.
      * Take note of the following items when you call this operation:</p>
      * <ul>
      * <li>Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.</li>
-     * <li>Only instances with a Standard (standard) compute group specification type support increasing the number of disks.</li>
+     * <li>Only instances whose compute group specification type is Standard (standard) support adding disks.</li>
      * <li>The instance must be in the Running state.
      * After you modify the number of CUs, the billing changes are as follows:</li>
      * <li>Pay-as-you-go: You are billed based on the new number of CUs.</li>
-     * <li>Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
+     * <li>Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an elastic scaling rule.</p>
+     * <p>Deletes a scaling rule.</p>
      * 
      * @param request DeleteScalingRuleRequest
      * @return DeleteScalingRuleResponse
@@ -1832,7 +1836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of time-triggered scaling rules.</p>
+     * <p>Retrieves the information about time-triggered scaling rules.</p>
      * 
      * @param request DescribeTimeTriggerScalingRulesRequest
      * @param headers map
@@ -1844,6 +1848,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.nodeGroupId)) {
             query.put("NodeGroupId", request.nodeGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.previewRule)) {
+            query.put("previewRule", request.previewRule);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaVersion)) {
+            query.put("schemaVersion", request.schemaVersion);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1866,7 +1882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of time-triggered scaling rules.</p>
+     * <p>Retrieves the information about time-triggered scaling rules.</p>
      * 
      * @param request DescribeTimeTriggerScalingRulesRequest
      * @return DescribeTimeTriggerScalingRulesResponse

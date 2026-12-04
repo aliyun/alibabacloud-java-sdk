@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteScalingRuleRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>c-b25e21e24388****</p>
@@ -24,7 +24,7 @@ public class DeleteScalingRuleRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The ID of the scaling rule that you want to delete.</p>
+     * <p>The ID of the scaling rule to be deleted.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,6 +42,15 @@ public class DeleteScalingRuleRequest extends TeaModel {
      */
     @NameInMap("TriggerType")
     public String triggerType;
+
+    /**
+     * <p>The protocol version of the scheduled scaling rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
+     */
+    @NameInMap("schemaVersion")
+    public Integer schemaVersion;
 
     public static DeleteScalingRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteScalingRuleRequest self = new DeleteScalingRuleRequest();
@@ -78,6 +87,14 @@ public class DeleteScalingRuleRequest extends TeaModel {
     }
     public String getTriggerType() {
         return this.triggerType;
+    }
+
+    public DeleteScalingRuleRequest setSchemaVersion(Integer schemaVersion) {
+        this.schemaVersion = schemaVersion;
+        return this;
+    }
+    public Integer getSchemaVersion() {
+        return this.schemaVersion;
     }
 
 }
