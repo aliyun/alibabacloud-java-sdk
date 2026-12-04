@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DebugBeginDialogueResponseBody extends TeaModel {
     /**
-     * <p>The action to perform.</p>
+     * <p>The action instruction.</p>
      * 
      * <strong>example:</strong>
      * <p>Broadcast</p>
@@ -14,16 +14,16 @@ public class DebugBeginDialogueResponseBody extends TeaModel {
     public String action;
 
     /**
-     * <p>The action parameters.</p>
+     * <p>The parameters of the action instruction.</p>
      * 
      * <strong>example:</strong>
-     * <p>{}</p>
+     * <p>{&quot;predictStopLongPauseConfig&quot;:&quot;{&quot;NoSemantics&quot;:1800, &quot;PauseIntent&quot;:2500, &quot;IncompleteSemantics&quot;:2000}&quot;,&quot;predictStopNluResponseMinTime&quot;:400,&quot;streamEnd&quot;:true,&quot;predictStopNluResponseMiddleWaitTime&quot;:5000,&quot;asrMaxEndSilence&quot;:600,&quot;predictStopAsrDelay&quot;:250,&quot;asrMaxBeginSilence&quot;:5000,&quot;predictStopVad&quot;:300,&quot;predictStopLongPause&quot;:1400,&quot;enableStreamChat&quot;:true}</p>
      */
     @NameInMap("ActionParams")
     public String actionParams;
 
     /**
-     * <p>Specifies whether the Interactive Voice Response (IVR) broadcast can be interrupted.</p>
+     * <p>Indicates whether the IVR announcement can be interrupted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class DebugBeginDialogueResponseBody extends TeaModel {
     public Boolean interruptible;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>14C39896-AE6D-4643-9C9A-E0566B2C2DDD</p>
@@ -41,10 +41,10 @@ public class DebugBeginDialogueResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The broadcast content.</p>
+     * <p>The announcement content.</p>
      * 
      * <strong>example:</strong>
-     * <p>您好，欢迎致电智能助手</p>
+     * <p>Hello, welcome to the intelligent assistant</p>
      */
     @NameInMap("TextResponse")
     public String textResponse;

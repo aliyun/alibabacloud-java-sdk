@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AssociateChatbotInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the Chatbot instance.</p>
+     * <p>The ID of the chatbot.</p>
      * 
      * <strong>example:</strong>
      * <p>chatbot-720edd02b66a</p>
@@ -14,16 +14,16 @@ public class AssociateChatbotInstanceRequest extends TeaModel {
     public String chatbotInstanceId;
 
     /**
-     * <p>The name of the Chatbot instance.</p>
+     * <p>The name of the chatbot.</p>
      * 
      * <strong>example:</strong>
-     * <p>客服机器人</p>
+     * <p>Customer service chatbot</p>
      */
     @NameInMap("ChatbotName")
     public String chatbotName;
 
     /**
-     * <p>The instance ID of the navigation instance.</p>
+     * <p>The navigation instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,12 +32,30 @@ public class AssociateChatbotInstanceRequest extends TeaModel {
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content varies based on the service type used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;isCCCAgent&quot;:false,&quot;agentId&quot;:&quot;2983269&quot;,&quot;agentKey&quot;:&quot;02c067813310259ba3e143c5c41a3d58&quot;,&quot;agentLlm&quot;:&quot;true&quot;}</p>
+     */
     @NameInMap("NluServiceParamsJson")
     public String nluServiceParamsJson;
 
+    /**
+     * <p>The natural language understanding (NLU) service type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CCC_AUTHORIZED</p>
+     */
     @NameInMap("NluServiceType")
     public String nluServiceType;
 
+    /**
+     * <p>The integration source of the associated instance. Set the value to CCC when integrating with Cloud Call Center.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CCC</p>
+     */
     @NameInMap("UnionSource")
     public String unionSource;
 

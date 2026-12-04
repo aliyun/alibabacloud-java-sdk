@@ -47,7 +47,7 @@ public class ModifyAsrConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -110,7 +110,7 @@ public class ModifyAsrConfigResponseBody extends TeaModel {
 
     public static class ModifyAsrConfigResponseBodyData extends TeaModel {
         /**
-         * <p>The number of affected rows.</p>
+         * <p>Indicates whether rows are affected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

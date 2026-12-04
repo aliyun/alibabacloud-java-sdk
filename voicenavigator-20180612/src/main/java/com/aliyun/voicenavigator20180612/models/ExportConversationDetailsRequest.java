@@ -4,11 +4,14 @@ package com.aliyun.voicenavigator20180612.models;
 import com.aliyun.tea.*;
 
 public class ExportConversationDetailsRequest extends TeaModel {
+    /**
+     * <p>The ABTest ID.</p>
+     */
     @NameInMap("AbTestId")
     public String abTestId;
 
     /**
-     * <p>The left boundary of the start date range.</p>
+     * <p>The lower bound of the start date range.</p>
      * 
      * <strong>example:</strong>
      * <p>1582266750353</p>
@@ -17,7 +20,7 @@ public class ExportConversationDetailsRequest extends TeaModel {
     public Long beginTimeLeftRange;
 
     /**
-     * <p>The right boundary of the start date range.</p>
+     * <p>The upper bound of the start date range.</p>
      * 
      * <strong>example:</strong>
      * <p>1640793599000</p>
@@ -53,12 +56,24 @@ public class ExportConversationDetailsRequest extends TeaModel {
     @NameInMap("Options")
     public java.util.List<String> options;
 
+    /**
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("Result")
     public Integer result;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("RoundsLeftRange")
     public Integer roundsLeftRange;
 
+    /**
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("RoundsRightRange")
     public Integer roundsRightRange;
 

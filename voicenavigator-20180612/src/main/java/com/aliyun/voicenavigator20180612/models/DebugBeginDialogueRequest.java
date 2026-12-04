@@ -24,7 +24,7 @@ public class DebugBeginDialogueRequest extends TeaModel {
     public String callingNumber;
 
     /**
-     * <p>The unique ID of the conversation.</p>
+     * <p>The session ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class DebugBeginDialogueRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The initial context of the conversation.</p>
+     * <p>The session information.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -43,15 +43,21 @@ public class DebugBeginDialogueRequest extends TeaModel {
     public String initialContext;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The scenario ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>8a503680-815d-473e-a9b0-e010f47a64d2</p>
+     * <p>8a9bdaa895a748528a15b50c281e6474</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>Specifies whether to use sandbox mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("ShouldUseSandBox")
     public Boolean shouldUseSandBox;
 

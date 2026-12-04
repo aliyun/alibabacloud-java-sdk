@@ -47,7 +47,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -119,7 +119,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
         public String appKey;
 
         /**
-         * <p>The ASR acoustic model ID.</p>
+         * <p>The ID of the ASR acoustic model.</p>
          * 
          * <strong>example:</strong>
          * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -128,7 +128,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
         public String asrAcousticModelId;
 
         /**
-         * <p>The ASR hotword ID.</p>
+         * <p>The ID of the ASR class hotword.</p>
          * 
          * <strong>example:</strong>
          * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -137,7 +137,16 @@ public class GetAsrConfigResponseBody extends TeaModel {
         public String asrClassVocabularyId;
 
         /**
-         * <p>The ASR dataset ID.</p>
+         * <p>Indicates whether the ASR context is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("AsrContextEnabled")
+        public String asrContextEnabled;
+
+        /**
+         * <p>The ID of the ASR dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>3b1d3031-8b6e-460a-8640-d330f2ca50b8</p>
@@ -145,11 +154,17 @@ public class GetAsrConfigResponseBody extends TeaModel {
         @NameInMap("AsrCustomizationId")
         public String asrCustomizationId;
 
+        /**
+         * <p>The ASR error correction dictionary.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;correctedText&quot;:&quot;Hello&quot;,&quot;misrecognizedText&quot;:&quot;Hi&quot;}]</p>
+         */
         @NameInMap("AsrOverrides")
         public String asrOverrides;
 
         /**
-         * <p>The ASR correction dictionary ID.</p>
+         * <p>The ID of the ASR error correction dictionary.</p>
          * 
          * <strong>example:</strong>
          * <p>94001ae8-72fd-4f93-84dc-e58e2b20363b</p>
@@ -176,7 +191,7 @@ public class GetAsrConfigResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The iFLYTEK engine parameters.</p>
+         * <p>The parameters of the iFLYTEK engine.</p>
          * 
          * <strong>example:</strong>
          * <p>EngineXufei</p>
@@ -220,6 +235,14 @@ public class GetAsrConfigResponseBody extends TeaModel {
         }
         public String getAsrClassVocabularyId() {
             return this.asrClassVocabularyId;
+        }
+
+        public GetAsrConfigResponseBodyData setAsrContextEnabled(String asrContextEnabled) {
+            this.asrContextEnabled = asrContextEnabled;
+            return this;
+        }
+        public String getAsrContextEnabled() {
+            return this.asrContextEnabled;
         }
 
         public GetAsrConfigResponseBodyData setAsrCustomizationId(String asrCustomizationId) {

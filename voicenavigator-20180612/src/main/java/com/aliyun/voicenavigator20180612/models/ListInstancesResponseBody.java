@@ -93,7 +93,7 @@ public class ListInstancesResponseBody extends TeaModel {
 
     public static class ListInstancesResponseBodyInstances extends TeaModel {
         /**
-         * <p>The list of applicable operations for the instance.</p>
+         * <p>The list of available operations for the instance.</p>
          */
         @NameInMap("ApplicableOperations")
         public java.util.List<String> applicableOperations;
@@ -120,7 +120,7 @@ public class ListInstancesResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试的实例</p>
+         * <p>Test instance</p>
          */
         @NameInMap("Description")
         public String description;
@@ -135,7 +135,16 @@ public class ListInstancesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The modification time.</p>
+         * <p>The configured concurrency upper limit for the navigation instance. The value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency. This value does not represent the real-time remaining concurrency. If the upper-level concurrency configuration is insufficient to cover the configured guaranteed concurrency, this parameter returns -1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        @NameInMap("MaxAvailableConcurrency")
+        public Long maxAvailableConcurrency;
+
+        /**
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>1582266750353</p>
@@ -144,10 +153,10 @@ public class ListInstancesResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The operator who performed the operation.</p>
+         * <p>The operator.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("ModifyUserName")
         public String modifyUserName;
@@ -156,13 +165,13 @@ public class ListInstancesResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试实例</p>
+         * <p>Test instance</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
-         * <p>The large language model service parameters in JSON format.</p>
+         * <p>The JSON string of large language model service parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;agentId&quot;:&quot;1213503&quot;,&quot;isCCCAgent&quot;:&quot;true&quot;,&quot;agentKey&quot;:&quot;107e04a7519243eb83c9b549ea3b6829_p_ccc_public&quot;}</p>
@@ -177,6 +186,24 @@ public class ListInstancesResponseBody extends TeaModel {
         public java.util.List<String> numbers;
 
         /**
+         * <p>Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. A value of true indicates that the navigation instance is allowed to use the shared concurrency. A value of false indicates that the navigation instance does not use the shared concurrency.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("SharedConcurrencyEnabled")
+        public Boolean sharedConcurrencyEnabled;
+
+        /**
+         * <p>Specifies whether the navigation instance is allowed to use the hybrid billing shared concurrency. This parameter returns true only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, this parameter returns false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("SharedHybridConcurrencyEnabled")
+        public Boolean sharedHybridConcurrencyEnabled;
+
+        /**
          * <p>The instance status.</p>
          * 
          * <strong>example:</strong>
@@ -186,10 +213,7 @@ public class ListInstancesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The instance ID.</p>
-         * <blockquote>
-         * <p>When UnionSource is set to CCC, UnionInstanceId is set to the instance ID of Cloud Call Center.</p>
-         * </blockquote>
+         * <p>The instance ID. If UnionSource is set to CCC, this parameter indicates the ID of the Cloud Call Center instance.</p>
          * 
          * <strong>example:</strong>
          * <p>zhyl</p>
@@ -198,7 +222,7 @@ public class ListInstancesResponseBody extends TeaModel {
         public String unionInstanceId;
 
         /**
-         * <p>The source.</p>
+         * <p>The source. Valid values:</p>
          * <ul>
          * <li>CCC: Cloud Call Center.</li>
          * </ul>
@@ -254,6 +278,14 @@ public class ListInstancesResponseBody extends TeaModel {
             return this.instanceId;
         }
 
+        public ListInstancesResponseBodyInstances setMaxAvailableConcurrency(Long maxAvailableConcurrency) {
+            this.maxAvailableConcurrency = maxAvailableConcurrency;
+            return this;
+        }
+        public Long getMaxAvailableConcurrency() {
+            return this.maxAvailableConcurrency;
+        }
+
         public ListInstancesResponseBodyInstances setModifyTime(Long modifyTime) {
             this.modifyTime = modifyTime;
             return this;
@@ -292,6 +324,22 @@ public class ListInstancesResponseBody extends TeaModel {
         }
         public java.util.List<String> getNumbers() {
             return this.numbers;
+        }
+
+        public ListInstancesResponseBodyInstances setSharedConcurrencyEnabled(Boolean sharedConcurrencyEnabled) {
+            this.sharedConcurrencyEnabled = sharedConcurrencyEnabled;
+            return this;
+        }
+        public Boolean getSharedConcurrencyEnabled() {
+            return this.sharedConcurrencyEnabled;
+        }
+
+        public ListInstancesResponseBodyInstances setSharedHybridConcurrencyEnabled(Boolean sharedHybridConcurrencyEnabled) {
+            this.sharedHybridConcurrencyEnabled = sharedHybridConcurrencyEnabled;
+            return this;
+        }
+        public Boolean getSharedHybridConcurrencyEnabled() {
+            return this.sharedHybridConcurrencyEnabled;
         }
 
         public ListInstancesResponseBodyInstances setStatus(String status) {

@@ -17,7 +17,7 @@ public class DialogueResponseBody extends TeaModel {
      * <p>The action parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;duration\&quot;:2420,\&quot;endTime\&quot;:1651717326805,\&quot;hangUpDirection\&quot;:\&quot;client\&quot;,\&quot;hasLastPlaybackCompleted\&quot;:true,\&quot;startTime\&quot;:1651717324385}</p>
+     * <p>{&quot;duration&quot;:2420,&quot;endTime&quot;:1651717326805,&quot;hangUpDirection&quot;:&quot;client&quot;,&quot;hasLastPlaybackCompleted&quot;:true,&quot;startTime&quot;:1651717324385}</p>
      */
     @NameInMap("ActionParams")
     public String actionParams;

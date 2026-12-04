@@ -5,9 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceResponseBody extends TeaModel {
     /**
-     * <p>The instance ability type.<br>
-     * DEFAULT: full abilities.<br>
-     * VOICE_ONLY: only voice abilities, without dialog intervention.</p>
+     * <p>The capability type of the instance.<br>Valid values:<br>- DEFAULT: All capabilities.<br>- VOICE_ONLY: Voice capabilities only, excluding dialog intervention.</p>
      * 
      * <strong>example:</strong>
      * <p>VOICE_ONLY</p>
@@ -34,7 +32,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>导航测试实例描述信息</p>
+     * <p>Description of the navigation test instance</p>
      */
     @NameInMap("Description")
     public String description;
@@ -49,6 +47,15 @@ public class DescribeInstanceResponseBody extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The configured concurrency upper limit of the navigation instance. This value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency, and does not represent the real-time remaining concurrency. A value of -1 is returned when the parent concurrency configuration is insufficient to cover the configured guaranteed concurrency.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
+    @NameInMap("MaxAvailableConcurrency")
+    public Long maxAvailableConcurrency;
+
+    /**
      * <p>The update time.</p>
      * 
      * <strong>example:</strong>
@@ -58,7 +65,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
     public Long modifyTime;
 
     /**
-     * <p>The user who last updated the instance.</p>
+     * <p>The updater.</p>
      * 
      * <strong>example:</strong>
      * <p>2508711*******</p>
@@ -70,11 +77,17 @@ public class DescribeInstanceResponseBody extends TeaModel {
      * <p>The instance name.</p>
      * 
      * <strong>example:</strong>
-     * <p>导航测试实例</p>
+     * <p>Navigation test instance</p>
      */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content corresponds to the service type used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;agentId&quot;:&quot;3041140&quot;,&quot;agentLlm&quot;:&quot;true&quot;,&quot;isCCCAgent&quot;:&quot;false&quot;,&quot;agentKey&quot;:&quot;cc57558e0186d57c3911fd9c6d67effd&quot;}</p>
+     */
     @NameInMap("NluServiceParamsJson")
     public String nluServiceParamsJson;
 
@@ -88,6 +101,24 @@ public class DescribeInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. Valid values: true: Allowed. false: Not allowed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("SharedConcurrencyEnabled")
+    public Boolean sharedConcurrencyEnabled;
+
+    /**
+     * <p>Specifies whether the navigation instance is allowed to use hybrid billing shared concurrency. A value of true is returned only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, false is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("SharedHybridConcurrencyEnabled")
+    public Boolean sharedHybridConcurrencyEnabled;
+
+    /**
      * <p>The status.</p>
      * 
      * <strong>example:</strong>
@@ -96,9 +127,21 @@ public class DescribeInstanceResponseBody extends TeaModel {
     @NameInMap("Status")
     public String status;
 
+    /**
+     * <p>The ID of the associated source instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>demo-llm-test</p>
+     */
     @NameInMap("UnionInstanceId")
     public String unionInstanceId;
 
+    /**
+     * <p>The source of the associated instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CCC</p>
+     */
     @NameInMap("UnionSource")
     public String unionSource;
 
@@ -147,6 +190,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         return this.instanceId;
     }
 
+    public DescribeInstanceResponseBody setMaxAvailableConcurrency(Long maxAvailableConcurrency) {
+        this.maxAvailableConcurrency = maxAvailableConcurrency;
+        return this;
+    }
+    public Long getMaxAvailableConcurrency() {
+        return this.maxAvailableConcurrency;
+    }
+
     public DescribeInstanceResponseBody setModifyTime(Long modifyTime) {
         this.modifyTime = modifyTime;
         return this;
@@ -185,6 +236,22 @@ public class DescribeInstanceResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public DescribeInstanceResponseBody setSharedConcurrencyEnabled(Boolean sharedConcurrencyEnabled) {
+        this.sharedConcurrencyEnabled = sharedConcurrencyEnabled;
+        return this;
+    }
+    public Boolean getSharedConcurrencyEnabled() {
+        return this.sharedConcurrencyEnabled;
+    }
+
+    public DescribeInstanceResponseBody setSharedHybridConcurrencyEnabled(Boolean sharedHybridConcurrencyEnabled) {
+        this.sharedHybridConcurrencyEnabled = sharedHybridConcurrencyEnabled;
+        return this;
+    }
+    public Boolean getSharedHybridConcurrencyEnabled() {
+        return this.sharedHybridConcurrencyEnabled;
     }
 
     public DescribeInstanceResponseBody setStatus(String status) {

@@ -26,7 +26,7 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
     public DescribeNavigationConfigResponseBodySilenceTimeoutConfig silenceTimeoutConfig;
 
     /**
-     * <p>The configuration for handling unrecognized input.</p>
+     * <p>The unrecognizing configuration.</p>
      */
     @NameInMap("UnrecognizingConfig")
     public DescribeNavigationConfigResponseBodyUnrecognizingConfig unrecognizingConfig;
@@ -70,25 +70,25 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
 
     public static class DescribeNavigationConfigResponseBodyGreetingConfig extends TeaModel {
         /**
-         * <p>The greeting message.</p>
+         * <p>The greeting words.</p>
          * 
          * <strong>example:</strong>
-         * <p>您好，欢迎致电智能导航</p>
+         * <p>Hello, welcome to the intelligent navigation service</p>
          */
         @NameInMap("GreetingWords")
         public String greetingWords;
 
         /**
-         * <p>The intent trigger.</p>
+         * <p>The trigger intent.</p>
          * 
          * <strong>example:</strong>
-         * <p>你好</p>
+         * <p>Hello</p>
          */
         @NameInMap("IntentTrigger")
         public String intentTrigger;
 
         /**
-         * <p>The source of the configuration.</p>
+         * <p>The configuration type.</p>
          * 
          * <strong>example:</strong>
          * <p>chatbotIntent</p>
@@ -129,7 +129,7 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
 
     public static class DescribeNavigationConfigResponseBodySilenceTimeoutConfig extends TeaModel {
         /**
-         * <p>The action to perform after the final silence prompt is played. Valid values: <code>TransferToAgent</code>, <code>TransferToIVR</code>, <code>RedirectToPage</code>, or <code>HangUp</code>.</p>
+         * <p>The action to perform after the prompt. Valid values: TransferToAgent, TransferToIVR, RedirectToPage, and HangUp.</p>
          * 
          * <strong>example:</strong>
          * <p>HangUp</p>
@@ -138,7 +138,7 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
         public String finalAction;
 
         /**
-         * <p>Parameters for the final action, such as a redirection target.</p>
+         * <p>The action parameters, such as the redirect target.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -147,10 +147,10 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
         public String finalActionParams;
 
         /**
-         * <p>The prompt that is played when the silence timeout threshold is reached.</p>
+         * <p>The final silence prompt.</p>
          * 
          * <strong>example:</strong>
-         * <p>抱歉，听不到您说话，请您稍后致电</p>
+         * <p>Sorry, I cannot hear you. Please call back later</p>
          */
         @NameInMap("FinalPrompt")
         public String finalPrompt;
@@ -165,16 +165,16 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
         public String intentTrigger;
 
         /**
-         * <p>The prompt that is played when a silence timeout occurs.</p>
+         * <p>The silence timeout prompt.</p>
          * 
          * <strong>example:</strong>
-         * <p>抱歉，我没听到您说话</p>
+         * <p>Sorry, I did not hear you</p>
          */
         @NameInMap("Prompt")
         public String prompt;
 
         /**
-         * <p>The source of the configuration.</p>
+         * <p>The source type of the configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>chatbotIntent</p>
@@ -192,7 +192,7 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
         public Integer threshold;
 
         /**
-         * <p>The duration of the silence timeout.</p>
+         * <p>The silence timeout period.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -273,7 +273,7 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
 
     public static class DescribeNavigationConfigResponseBodyUnrecognizingConfig extends TeaModel {
         /**
-         * <p>The action to take when the number of unrecognized inputs reaches the threshold. Valid values: <code>TransferToAgent</code>, <code>TransferToIVR</code>, <code>RedirectToPage</code>, or <code>HangUp</code>.</p>
+         * <p>The action to perform for unrecognized input. Valid values: TransferToAgent, TransferToIVR, RedirectToPage, and HangUp.</p>
          * 
          * <strong>example:</strong>
          * <p>TransferToAgent</p>
@@ -282,34 +282,34 @@ public class DescribeNavigationConfigResponseBody extends TeaModel {
         public String finalAction;
 
         /**
-         * <p>Parameters for the final action, such as a redirection target.</p>
+         * <p>The action parameters, such as the redirect target.</p>
          * 
          * <strong>example:</strong>
-         * <p>{ \&quot;skillGroupId\&quot;: \&quot;fallbackSkillGroup\&quot; }</p>
+         * <p>{ &quot;skillGroupId&quot;: &quot;fallbackSkillGroup&quot; }</p>
          */
         @NameInMap("FinalActionParams")
         public String finalActionParams;
 
         /**
-         * <p>The prompt that is played when the unrecognized input threshold is reached.</p>
+         * <p>The final prompt for unrecognized input.</p>
          * 
          * <strong>example:</strong>
-         * <p>抱歉，我暂时无法处理您的问题，即将为您转接人工</p>
+         * <p>Sorry, I cannot process your request at the moment. I am transferring you to a human agent</p>
          */
         @NameInMap("FinalPrompt")
         public String finalPrompt;
 
         /**
-         * <p>The prompt that is played when user input is not recognized.</p>
+         * <p>The prompt for unrecognized input.</p>
          * 
          * <strong>example:</strong>
-         * <p>抱歉，我无法理解您的意思</p>
+         * <p>Sorry, I do not understand what you mean</p>
          */
         @NameInMap("Prompt")
         public String prompt;
 
         /**
-         * <p>The maximum number of times the user\&quot;s input is not recognized.</p>
+         * <p>The maximum number of unrecognized inputs.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

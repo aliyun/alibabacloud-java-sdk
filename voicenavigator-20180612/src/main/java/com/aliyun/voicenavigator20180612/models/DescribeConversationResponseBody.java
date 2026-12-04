@@ -32,7 +32,7 @@ public class DescribeConversationResponseBody extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The number of effective Q&amp;A pairs.</p>
+     * <p>The number of valid Q&amp;A pairs.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -77,7 +77,7 @@ public class DescribeConversationResponseBody extends TeaModel {
     public Boolean transferredToAgent;
 
     /**
-     * <p>The number of user utterances.</p>
+     * <p>The number of customer questions.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

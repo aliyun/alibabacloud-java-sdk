@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateInstanceResponseBody extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the newly created intelligent navigation scenario.</p>
      * 
      * <strong>example:</strong>
      * <p>c28fc549-d88f-4f6e-85ad-a0806e5e39c0</p>
@@ -14,10 +14,10 @@ public class CreateInstanceResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request. You can use the ID to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
-     * <p>9ab43460-c0b9-40e2-8447-48d82c97fc67</p>
+     * <p>01A1C878-63EC-50EF-B7A0-024F98B09129</p>
      */
     @NameInMap("RequestId")
     public String requestId;

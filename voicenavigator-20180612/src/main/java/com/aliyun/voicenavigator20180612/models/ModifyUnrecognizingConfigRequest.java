@@ -48,7 +48,7 @@ public class ModifyUnrecognizingConfigRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>I don\&quot;t understand what you mean, please say it again</p>
+     * <p>I don&quot;t understand what you mean, please say it again</p>
      */
     @NameInMap("Prompt")
     public String prompt;

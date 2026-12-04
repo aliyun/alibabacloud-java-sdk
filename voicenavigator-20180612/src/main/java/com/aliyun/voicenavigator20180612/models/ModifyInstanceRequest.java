@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceRequest extends TeaModel {
     /**
-     * <p>The maximum number of concurrent conversations for the instance.</p>
-     * <p>This parameter is required.</p>
+     * <p>The maximum concurrency of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -15,16 +14,16 @@ public class ModifyInstanceRequest extends TeaModel {
     public Long concurrency;
 
     /**
-     * <p>The description of the instance.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>描述</p>
+     * <p>Description</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,8 +32,26 @@ public class ModifyInstanceRequest extends TeaModel {
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>The instance name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Sample resource</p>
+     */
     @NameInMap("Name")
     public String name;
+
+    /**
+     * <p>Specifies whether to enable subscription sharing at the current level. This setting is independent of the hybrid sharing setting, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.</p>
+     */
+    @NameInMap("SharedConcurrencyEnabled")
+    public Boolean sharedConcurrencyEnabled;
+
+    /**
+     * <p>Specifies whether to enable hybrid sharing at the current level. This setting takes effect only for HYBRID, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.</p>
+     */
+    @NameInMap("SharedHybridConcurrencyEnabled")
+    public Boolean sharedHybridConcurrencyEnabled;
 
     public static ModifyInstanceRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyInstanceRequest self = new ModifyInstanceRequest();
@@ -71,6 +88,22 @@ public class ModifyInstanceRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public ModifyInstanceRequest setSharedConcurrencyEnabled(Boolean sharedConcurrencyEnabled) {
+        this.sharedConcurrencyEnabled = sharedConcurrencyEnabled;
+        return this;
+    }
+    public Boolean getSharedConcurrencyEnabled() {
+        return this.sharedConcurrencyEnabled;
+    }
+
+    public ModifyInstanceRequest setSharedHybridConcurrencyEnabled(Boolean sharedHybridConcurrencyEnabled) {
+        this.sharedHybridConcurrencyEnabled = sharedHybridConcurrencyEnabled;
+        return this;
+    }
+    public Boolean getSharedHybridConcurrencyEnabled() {
+        return this.sharedHybridConcurrencyEnabled;
     }
 
 }

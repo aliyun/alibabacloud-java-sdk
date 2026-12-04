@@ -23,13 +23,22 @@ public class ModifyAsrConfigRequest extends TeaModel {
     public String asrAcousticModelId;
 
     /**
-     * <p>The ASR hotword ID.</p>
+     * <p>The ASR class vocabulary ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
      */
     @NameInMap("AsrClassVocabularyId")
     public String asrClassVocabularyId;
+
+    /**
+     * <p>Specifies whether to enable the ASR context.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("AsrContextEnabled")
+    public Boolean asrContextEnabled;
 
     /**
      * <p>The dataset ID.</p>
@@ -40,11 +49,17 @@ public class ModifyAsrConfigRequest extends TeaModel {
     @NameInMap("AsrCustomizationId")
     public String asrCustomizationId;
 
+    /**
+     * <p>The ASR error correction dictionary.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;misrecognizedText&quot;:&quot;Hello&quot;,&quot;correctedText&quot;:&quot;Hi&quot;}]</p>
+     */
     @NameInMap("AsrOverrides")
     public String asrOverrides;
 
     /**
-     * <p>The ASR error correction dictionary ID.</p>
+     * <p>The ID of the ASR error correction dictionary.</p>
      * 
      * <strong>example:</strong>
      * <p>94001ae8-72fd-4f93-84dc-e58e2b20363b</p>
@@ -53,7 +68,7 @@ public class ModifyAsrConfigRequest extends TeaModel {
     public String asrOverridesUuid;
 
     /**
-     * <p>The hotword ID. You can view the ASR hotword ID on the <a href="https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi">ASR Hotword Management page</a>.</p>
+     * <p>The hot word ID. You can view the ASR hot word ID on the <a href="https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi">ASR Hot Word Management page</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
@@ -62,12 +77,7 @@ public class ModifyAsrConfigRequest extends TeaModel {
     public String asrVocabularyId;
 
     /**
-     * <p>The policy level. Valid values:</p>
-     * <ul>
-     * <li>0: system.</li>
-     * <li>1: tenant.</li>
-     * <li>2: instance.</li>
-     * </ul>
+     * <p>The policy level. Valid values: 0: system, 1: tenant, 2: instance.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -94,7 +104,7 @@ public class ModifyAsrConfigRequest extends TeaModel {
     public String engineXunfei;
 
     /**
-     * <p>The entity ID corresponding to config_level.</p>
+     * <p>The entity ID corresponding to the config level.</p>
      * 
      * <strong>example:</strong>
      * <p>6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22</p>
@@ -106,7 +116,7 @@ public class ModifyAsrConfigRequest extends TeaModel {
      * <p>NluServiceType</p>
      * 
      * <strong>example:</strong>
-     * <p>Speech Recognition</p>
+     * <p>Speech recognition</p>
      */
     @NameInMap("NlsServiceType")
     public String nlsServiceType;
@@ -138,6 +148,14 @@ public class ModifyAsrConfigRequest extends TeaModel {
     }
     public String getAsrClassVocabularyId() {
         return this.asrClassVocabularyId;
+    }
+
+    public ModifyAsrConfigRequest setAsrContextEnabled(Boolean asrContextEnabled) {
+        this.asrContextEnabled = asrContextEnabled;
+        return this;
+    }
+    public Boolean getAsrContextEnabled() {
+        return this.asrContextEnabled;
     }
 
     public ModifyAsrConfigRequest setAsrCustomizationId(String asrCustomizationId) {

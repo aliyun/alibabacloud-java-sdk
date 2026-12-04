@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DebugDialogueRequest extends TeaModel {
     /**
-     * <p>The conversation context.</p>
+     * <p>The session context.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -38,7 +38,7 @@ public class DebugDialogueRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>是的</p>
+     * <p>Yes</p>
      */
     @NameInMap("Utterance")
     public String utterance;

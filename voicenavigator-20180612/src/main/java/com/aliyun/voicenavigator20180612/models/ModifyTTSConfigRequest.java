@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyTTSConfigRequest extends TeaModel {
     /**
-     * <p>The personalized custom voice ID.</p>
+     * <p>The custom voice ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dc458bba-5a25-4cbc-b5c2</p>
@@ -14,7 +14,7 @@ public class ModifyTTSConfigRequest extends TeaModel {
     public String aliCustomizedVoice;
 
     /**
-     * <p>The AppKey of the third-party voice configuration.</p>
+     * <p>The AppKey for the third-party voice configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>5b358afc</p>
@@ -22,6 +22,12 @@ public class ModifyTTSConfigRequest extends TeaModel {
     @NameInMap("AppKey")
     public String appKey;
 
+    /**
+     * <p>The background music name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>llgisdrn.wav</p>
+     */
     @NameInMap("BackgroundMusicName")
     public String backgroundMusicName;
 
@@ -38,11 +44,17 @@ public class ModifyTTSConfigRequest extends TeaModel {
      * <p>The iFLYTEK engine parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Voice\&quot;:\&quot;aisjinger\&quot;}</p>
+     * <p>{&quot;Voice&quot;:&quot;aisjinger&quot;}</p>
      */
     @NameInMap("EngineXunfei")
     public String engineXunfei;
 
+    /**
+     * <p>The TTS extended parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;thirdVoiceConfigUuid&quot;:&quot;4805535c5dda69d482a6134a831dbc38&quot;}</p>
+     */
     @NameInMap("ExtParams")
     public String extParams;
 
@@ -57,7 +69,7 @@ public class ModifyTTSConfigRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The TTS service invoke type.</p>
+     * <p>The type used to invoke the TTS service.</p>
      * 
      * <strong>example:</strong>
      * <p>Managed</p>
@@ -84,16 +96,16 @@ public class ModifyTTSConfigRequest extends TeaModel {
     public String speechRate;
 
     /**
-     * <p>The TTS error correction dictionary.</p>
+     * <p>The TTS correction dictionary.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;pronunciation\&quot;:\&quot;huanqian\&quot;,\&quot;word\&quot;:\&quot;huaiqian\&quot;}]</p>
+     * <p>[{&quot;pronunciation&quot;:&quot;Huanqian&quot;,&quot;word&quot;:&quot;repay money&quot;}]</p>
      */
     @NameInMap("TtsOverrides")
     public String ttsOverrides;
 
     /**
-     * <p>The TTS error correction dictionary ID.</p>
+     * <p>The TTS correction dictionary ID.</p>
      * 
      * <strong>example:</strong>
      * <p>94001ae8-72fd-4f93-84dc-e58e2b20363b</p>

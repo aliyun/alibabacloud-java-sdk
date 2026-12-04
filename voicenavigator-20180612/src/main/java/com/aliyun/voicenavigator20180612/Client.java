@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "VoiceNavigator";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("voicenavigator", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Associates a Chatbot instance.</p>
+     * <p>Associates a chatbot.</p>
      * 
      * @param request AssociateChatbotInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -80,7 +83,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Associates a Chatbot instance.</p>
+     * <p>Associates a chatbot.</p>
      * 
      * @param request AssociateChatbotInstanceRequest
      * @return AssociateChatbotInstanceResponse
@@ -92,7 +95,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Auditions a TTS voice.</p>
+     * <p>Previews the text-to-speech (TTS) voice.</p>
      * 
      * @param request AuditTTSVoiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -168,7 +171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Auditions a TTS voice.</p>
+     * <p>Previews the text-to-speech (TTS) voice.</p>
      * 
      * @param request AuditTTSVoiceRequest
      * @return AuditTTSVoiceResponse
@@ -343,8 +346,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+     * When you integrate with Cloud Call Center, specify the integration source and associated instance by using <code>UnionSource</code> and <code>UnionInstanceId</code>. After a successful call, <code>InstanceId</code> is returned for subsequent API calls.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a Voice Navigator instance.</p>
+     * <p>Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.</p>
      * 
      * @param request CreateInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -395,8 +402,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+     * When you integrate with Cloud Call Center, specify the integration source and associated instance by using <code>UnionSource</code> and <code>UnionInstanceId</code>. After a successful call, <code>InstanceId</code> is returned for subsequent API calls.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a Voice Navigator instance.</p>
+     * <p>Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.</p>
      * 
      * @param request CreateInstanceRequest
      * @return CreateInstanceResponse
@@ -408,7 +419,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a conversation in a debugging environment.</p>
+     * <p>Starts a session in the debug environment.</p>
      * 
      * @param request DebugBeginDialogueRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -460,7 +471,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a conversation in a debugging environment.</p>
+     * <p>Starts a session in the debug environment.</p>
      * 
      * @param request DebugBeginDialogueRequest
      * @return DebugBeginDialogueResponse
@@ -524,7 +535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Debugs a conversation in the debug environment.</p>
+     * <p>Tests a conversation in the debug environment.</p>
      * 
      * @param request DebugDialogueRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -568,7 +579,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Debugs a conversation in the debug environment.</p>
+     * <p>Tests a conversation in the debug environment.</p>
      * 
      * @param request DebugDialogueRequest
      * @return DebugDialogueResponse
@@ -624,7 +635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries conversation information.</p>
+     * <p>Queries the conversation information.</p>
      * 
      * @param request DescribeConversationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -652,7 +663,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries conversation information.</p>
+     * <p>Queries the conversation information.</p>
      * 
      * @param request DescribeConversationRequest
      * @return DescribeConversationResponse
@@ -744,7 +755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries instance information.</p>
+     * <p>Retrieves the details of a navigation instance.</p>
      * 
      * @param request DescribeInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -772,7 +783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries instance information.</p>
+     * <p>Retrieves the details of a navigation instance.</p>
      * 
      * @param request DescribeInstanceRequest
      * @return DescribeInstanceResponse
@@ -784,7 +795,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View the instance IVR configuration.</p>
+     * <p>Queries the IVR configuration of an instance.</p>
      * 
      * @param request DescribeNavigationConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -812,7 +823,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View the instance IVR configuration.</p>
+     * <p>Queries the IVR configuration of an instance.</p>
      * 
      * @param request DescribeNavigationConfigRequest
      * @return DescribeNavigationConfigResponse
@@ -824,7 +835,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the recording of a conversation.</p>
+     * <p>Retrieves the conversation recording.</p>
      * 
      * @param request DescribeRecordingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -852,7 +863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the recording of a conversation.</p>
+     * <p>Retrieves the conversation recording.</p>
      * 
      * @param request DescribeRecordingRequest
      * @return DescribeRecordingResponse
@@ -1625,6 +1636,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AsrClassVocabularyId", request.asrClassVocabularyId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.asrContextEnabled)) {
+            query.put("AsrContextEnabled", request.asrContextEnabled);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.asrCustomizationId)) {
             query.put("AsrCustomizationId", request.asrCustomizationId);
         }
@@ -1748,7 +1763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify an instance.</p>
+     * <p>Modifies an instance.</p>
      * 
      * @param request ModifyInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1773,6 +1788,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Name", request.name);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sharedConcurrencyEnabled)) {
+            query.put("SharedConcurrencyEnabled", request.sharedConcurrencyEnabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sharedHybridConcurrencyEnabled)) {
+            query.put("SharedHybridConcurrencyEnabled", request.sharedHybridConcurrencyEnabled);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -1792,7 +1815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify an instance.</p>
+     * <p>Modifies an instance.</p>
      * 
      * @param request ModifyInstanceRequest
      * @return ModifyInstanceResponse

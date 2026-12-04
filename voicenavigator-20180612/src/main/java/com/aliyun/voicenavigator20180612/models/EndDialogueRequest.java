@@ -18,7 +18,7 @@ public class EndDialogueRequest extends TeaModel {
      * <p>The hang-up parameters, in a JSON string.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;duration\&quot;:40,\&quot;endTime\&quot;:1645082505345,\&quot;hangUpDirection\&quot;:\&quot;ivr\&quot;,\&quot;hasLastPlaybackCompleted\&quot;:true,\&quot;startTime\&quot;:1645082505305}</p>
+     * <p>{&quot;duration&quot;:40,&quot;endTime&quot;:1645082505345,&quot;hangUpDirection&quot;:&quot;ivr&quot;,&quot;hasLastPlaybackCompleted&quot;:true,&quot;startTime&quot;:1645082505305}</p>
      */
     @NameInMap("HangUpParams")
     public String hangUpParams;

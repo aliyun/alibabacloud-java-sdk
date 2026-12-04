@@ -17,7 +17,7 @@ public class CollectedNumberResponseBody extends TeaModel {
      * <p>The action parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;duration\&quot;:31340,\&quot;endTime\&quot;:1638243934786,\&quot;hangUpDirection\&quot;:\&quot;ivr\&quot;,\&quot;startTime\&quot;:1638243903446}</p>
+     * <p>{&quot;duration&quot;:31340,&quot;endTime&quot;:1638243934786,&quot;hangUpDirection&quot;:&quot;ivr&quot;,&quot;startTime&quot;:1638243903446}</p>
      */
     @NameInMap("ActionParams")
     public String actionParams;

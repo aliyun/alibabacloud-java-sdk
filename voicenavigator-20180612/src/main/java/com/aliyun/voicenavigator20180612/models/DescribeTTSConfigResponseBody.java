@@ -38,11 +38,15 @@ public class DescribeTTSConfigResponseBody extends TeaModel {
      * <p>The iFLYTEK engine parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Voice\&quot;:\&quot;aisjinger\&quot;}</p>
+     * <p>{&quot;Voice&quot;:&quot;aisjinger&quot;}</p>
      */
     @NameInMap("EngineXunfei")
     public String engineXunfei;
 
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;isVoiceStudio&quot;:&quot;true&quot;,&quot;thirdVoiceConfigUuid&quot;:&quot;6c876a0569c59fcbb08978c95cd895a9&quot;}</p>
+     */
     @NameInMap("ExtParams")
     public String extParams;
 
@@ -86,7 +90,7 @@ public class DescribeTTSConfigResponseBody extends TeaModel {
      * <p>The TTS correction dictionary.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;pronunciation\&quot;:\&quot;huanqian\&quot;,\&quot;word\&quot;:\&quot;huaiqian\&quot;}]</p>
+     * <p>[{&quot;pronunciation&quot;:&quot;huanqian&quot;,&quot;word&quot;:&quot;huaiqian&quot;}]</p>
      */
     @NameInMap("TtsOverrides")
     public String ttsOverrides;

@@ -14,32 +14,32 @@ public class ListInstancesRequest extends TeaModel {
     public String instanceIdListJsonString;
 
     /**
-     * <p>The scenario name used as a filter condition.</p>
+     * <p>The filter condition for the scenario name.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试</p>
+     * <p>Test</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The NLU type used to filter by dialog capability source. If this parameter is not specified, all types are selected.</p>
+     * <p>The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:</p>
      * <ul>
-     * <li><p>MANAGED: managed (deprecated).</p>
+     * <li><p>MANAGED: Managed. <strong>[Deprecated]</strong></p>
      * </li>
-     * <li><p>AUTHORIZED: authorized. In the public cloud, this refers to Chatbot service.</p>
+     * <li><p>AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.</p>
      * </li>
-     * <li><p>PROVIDED: private. Configured by specifying the AccessKey ID, AccessKey Secret, and chatEndpoint in the O&amp;M console.</p>
+     * <li><p>PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&amp;M console.</p>
      * </li>
-     * <li><p>CCC_AUTHORIZED: uses a Chatbot authorized by Cloud Call Center.</p>
+     * <li><p>CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.</p>
      * </li>
-     * <li><p>CCC_FUNCTION: uses Alibaba Cloud Function Compute.</p>
+     * <li><p>CCC_FUNCTION: Alibaba Cloud Function Compute.</p>
      * </li>
-     * <li><p>SSE_FUNCTION: uses a streaming function service. Function Compute that supports SSE, used to connect to third-party large language model chatbots.</p>
+     * <li><p>SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.</p>
      * </li>
-     * <li><p>PROMPTS: connects to Qwen foundation models.</p>
+     * <li><p>PROMPTS: Integrated with foundation models such as Qwen.</p>
      * </li>
-     * <li><p>LOCAL: private cloud, local Chatbot.</p>
+     * <li><p>LOCAL: Apsara Stack. Local Chatbot.</p>
      * </li>
      * </ul>
      * 
@@ -50,7 +50,7 @@ public class ListInstancesRequest extends TeaModel {
     public String nluServiceTypeListJsonString;
 
     /**
-     * <p>The inbound number used as a filter condition.</p>
+     * <p>The filter condition for the inbound number.</p>
      * 
      * <strong>example:</strong>
      * <p>021xxxxxxx</p>
@@ -79,10 +79,10 @@ public class ListInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The scenario status used as a filter condition. If this parameter is not specified, all statuses are selected.</p>
+     * <p>The filter condition for the current scenario status. If you do not specify this parameter, all statuses are selected by default. Valid values:</p>
      * <ul>
-     * <li>DISABLED: offline.</li>
-     * <li>PUBLISHED: published.</li>
+     * <li>DISABLED: Offline.</li>
+     * <li>PUBLISHED: Published.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,10 +92,7 @@ public class ListInstancesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The instance ID.</p>
-     * <blockquote>
-     * <p>When UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.</p>
-     * </blockquote>
+     * <p>The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.</p>
      * 
      * <strong>example:</strong>
      * <p>zhyl</p>
@@ -104,7 +101,7 @@ public class ListInstancesRequest extends TeaModel {
     public String unionInstanceId;
 
     /**
-     * <p>The source.</p>
+     * <p>The source. Valid values:</p>
      * <ul>
      * <li>CCC: Cloud Call Center.</li>
      * </ul>
