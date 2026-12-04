@@ -1586,7 +1586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes health check templates.</p>
+     * <p>Deletes the specified health check templates in batches.</p>
      * 
      * @param request DeleteHealthCheckTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1626,7 +1626,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes health check templates.</p>
+     * <p>Deletes the specified health check templates in batches.</p>
      * 
      * @param request DeleteHealthCheckTemplatesRequest
      * @return DeleteHealthCheckTemplatesResponse
@@ -3939,7 +3939,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tags of resources.</p>
+     * <p>Queries the tags of specified resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3987,7 +3987,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tags of resources.</p>
+     * <p>Queries the tags of specified resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -4792,7 +4792,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Adds tags to a specified resource.</p>
      * 
      * @param request TagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4832,7 +4832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Adds tags to a specified resource.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -4844,7 +4844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from resources.</p>
+     * <p>Deletes the tags configured on a resource.</p>
      * 
      * @param request UnTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4892,7 +4892,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from resources.</p>
+     * <p>Deletes the tags configured on a resource.</p>
      * 
      * @param request UnTagResourcesRequest
      * @return UnTagResourcesResponse
@@ -5022,6 +5022,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateAclAttributeResponse updateAclAttribute(UpdateAclAttributeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateAclAttributeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <code>Active</code> state and have a normal business status (<code>Normal</code>).</li>
+     * <li>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</li>
+     * <li>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</li>
+     * <li>When the IP address version is actually changed, the system executes the change asynchronously and returns a <code>JobId</code>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</p>
+     * 
+     * @param request UpdateAddressIpVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAddressIpVersionResponse
+     */
+    public UpdateAddressIpVersionResponse updateAddressIpVersionWithOptions(UpdateAddressIpVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.addressIpVersion)) {
+            query.put("AddressIpVersion", request.addressIpVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loadBalancerId)) {
+            query.put("LoadBalancerId", request.loadBalancerId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAddressIpVersion"),
+            new TeaPair("version", "2020-06-16"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAddressIpVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <code>Active</code> state and have a normal business status (<code>Normal</code>).</li>
+     * <li>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</li>
+     * <li>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</li>
+     * <li>When the IP address version is actually changed, the system executes the change asynchronously and returns a <code>JobId</code>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</p>
+     * 
+     * @param request UpdateAddressIpVersionRequest
+     * @return UpdateAddressIpVersionResponse
+     */
+    public UpdateAddressIpVersionResponse updateAddressIpVersion(UpdateAddressIpVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateAddressIpVersionWithOptions(request, runtime);
     }
 
     /**
@@ -5895,7 +5967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
+     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
      * <ul>
      * <li>If the server group configurations are in the <strong>Configuring</strong> state, the configurations are being updated.</li>
      * <li>If the server group configurations are in the <strong>Available</strong> state, the configurations are updated.</li>
@@ -5933,6 +6005,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.ipVersionAffinityMode)) {
             query.put("IpVersionAffinityMode", request.ipVersionAffinityMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ipv6Enabled)) {
+            query.put("Ipv6Enabled", request.ipv6Enabled);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.scheduler)) {
@@ -5986,7 +6062,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
+     * <p>The <strong>UpdateServerGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</p>
      * <ul>
      * <li>If the server group configurations are in the <strong>Configuring</strong> state, the configurations are being updated.</li>
      * <li>If the server group configurations are in the <strong>Available</strong> state, the configurations are updated.</li>

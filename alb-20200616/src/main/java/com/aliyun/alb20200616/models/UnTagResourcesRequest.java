@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UnTagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the specified resource. Valid values:</p>
+     * <p>Specifies whether to unbind all tags from the resource. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Unbinds all tags from the resource.</li>
+     * <li><strong>false</strong> (default): Does not unbind all tags from the resource.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,22 +18,26 @@ public class UnTagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The IDs of the resources from which you want to remove tags.</p>
+     * <p>The IDs of the resources from which to delete tags.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>acl-123</p>
+     * <p>[&quot;acl-eo60p****7qf4a79nn&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The type of the resource. Valid values:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>acl</strong>: an access control list (ACL)</li>
-     * <li><strong>loadbalancer</strong>: an Application Load Balancer (ALB) instance</li>
-     * <li><strong>securitypolicy</strong>: a security policy</li>
-     * <li><strong>servergroup</strong>: a server group</li>
+     * <li><p><strong>acl</strong>: access control</p>
+     * </li>
+     * <li><p><strong>loadbalancer</strong>: application load balancing instance</p>
+     * </li>
+     * <li><p><strong>securitypolicy</strong>: security policy</p>
+     * </li>
+     * <li><p><strong>servergroup</strong>: server group</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -44,16 +48,16 @@ public class UnTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tags that you want to remove.</p>
+     * <p>The list of tags to delete.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>[{&quot;Key&quot;:&quot;purpose&quot;,&quot;Value&quot;:&quot;codexcheck&quot;}]</p>
      */
     @NameInMap("Tag")
     public java.util.List<UnTagResourcesRequestTag> tag;
 
     /**
-     * <p>The keys of the tags that you want to remove.</p>
+     * <p>The list of tag keys to delete.</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;
@@ -105,7 +109,7 @@ public class UnTagResourcesRequest extends TeaModel {
 
     public static class UnTagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag that you want to remove. The tag key can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>acs:</code> or <code>aliyun</code>.</p>
+         * <p>The key of the tag to delete. The key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>env</p>
@@ -114,7 +118,7 @@ public class UnTagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the tag that you want to remove. The tag value can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>. The tag value cannot start with <code>acs:</code> or <code>aliyun</code>.</p>
+         * <p>The value of the tag to delete. The value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>product</p>
