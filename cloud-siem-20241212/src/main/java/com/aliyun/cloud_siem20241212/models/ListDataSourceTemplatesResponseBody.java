@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDataSourceTemplatesResponseBody extends TeaModel {
     /**
-     * <p>The list of data source templates.</p>
+     * <p>The list of datasource templates.</p>
      */
     @NameInMap("DataSourceTemplates")
     public java.util.List<ListDataSourceTemplatesResponseBodyDataSourceTemplates> dataSourceTemplates;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -76,7 +76,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
 
     public static class ListDataSourceTemplatesResponseBodyDataSourceTemplates extends TeaModel {
         /**
-         * <p>Indicates whether automatic discovery of new users is enabled. Valid values:</p>
+         * <p>Specifies whether to automatically discover new users. Valid values:</p>
          * <ul>
          * <li>enabled: Enabled.</li>
          * <li>disabled: Disabled.</li>
@@ -89,7 +89,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public String autoScanNew;
 
         /**
-         * <p>The creation time. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>
@@ -98,7 +98,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The data source origin. Valid values:</p>
+         * <p>The data source. Valid values:</p>
          * <ul>
          * <li>center</li>
          * <li>custom</li>
@@ -111,7 +111,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public String dataSourceFrom;
 
         /**
-         * <p>Indicates whether automatic discovery of new data sources is enabled.</p>
+         * <p>Specifies whether to automatically discover new datasources.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -120,7 +120,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public Boolean dataSourceRecognizeEnabled;
 
         /**
-         * <p>The data source recognizer.</p>
+         * <p>The datasource recognizer.</p>
          * 
          * <strong>example:</strong>
          * <p>alibaba_cloud_actiontrail_event_ingestion</p>
@@ -129,7 +129,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public String dataSourceRecognizer;
 
         /**
-         * <p>The data source template ID.</p>
+         * <p>The datasource template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>alibaba_cloud_actiontrail_event_ingestion</p>
@@ -138,7 +138,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public String dataSourceTemplateId;
 
         /**
-         * <p>The data source template name.</p>
+         * <p>The datasource template name.</p>
          * 
          * <strong>example:</strong>
          * <p>alibaba_cloud_actiontrail_event_ingestion</p>
@@ -177,7 +177,7 @@ public class ListDataSourceTemplatesResponseBody extends TeaModel {
         public java.util.List<String> logUserIds;
 
         /**
-         * <p>The update time. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>

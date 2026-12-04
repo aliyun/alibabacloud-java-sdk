@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDataSetsResponseBody extends TeaModel {
     /**
-     * <p>The list of datasets.</p>
+     * <p>The list of data sets.</p>
      */
     @NameInMap("DataSets")
     public java.util.List<ListDataSetsResponseBodyDataSets> dataSets;
 
     /**
-     * <p>The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.</p>
+     * <p>The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -20,7 +20,7 @@ public class ListDataSetsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query.</p>
+     * <p>The token to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -56,7 +56,7 @@ public class ListDataSetsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>57</p>
@@ -127,7 +127,7 @@ public class ListDataSetsResponseBody extends TeaModel {
 
     public static class ListDataSetsResponseBodyDataSetsDataSetReferences extends TeaModel {
         /**
-         * <p>The dataset ID.</p>
+         * <p>The data set ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset-nhcrmjpx1zsorlaq****</p>
@@ -136,7 +136,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetId;
 
         /**
-         * <p>The ID of the rule or playbook associated with the dataset.</p>
+         * <p>The ID of the rule or playbook associated with the data set.</p>
          * 
          * <strong>example:</strong>
          * <p>456232</p>
@@ -145,7 +145,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetReferenceId;
 
         /**
-         * <p>The name of the rule or playbook associated with the dataset.</p>
+         * <p>The name of the rule or playbook associated with the data set.</p>
          * 
          * <strong>example:</strong>
          * <p>playbook_name</p>
@@ -154,10 +154,10 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetReferenceName;
 
         /**
-         * <p>The type of service associated with the dataset. Valid values:</p>
+         * <p>The type of the service associated with the data set. Valid values:</p>
          * <ul>
-         * <li>custom_rule: custom rule.</li>
-         * <li>playbook: playbook.</li>
+         * <li>custom_rule: Custom rule.</li>
+         * <li>playbook: Playbook.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -209,8 +209,8 @@ public class ListDataSetsResponseBody extends TeaModel {
         /**
          * <p>The automatic recognition status. Valid values:</p>
          * <ul>
-         * <li>enabled: enabled.</li>
-         * <li>disabled: disabled.</li>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,17 +220,17 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String autoRecognizeStatus;
 
         /**
-         * <p>The IP type identified by the recognizer. Valid values:</p>
+         * <p>The type of IP address recognized by the recognizer. Valid values:</p>
          * <ul>
-         * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</li>
-         * <li>waf_back_source_ip: back-to-origin IP addresses of Web Application Firewall (WAF).</li>
-         * <li>ddos_back_source_ip: back-to-origin IP addresses of Anti-DDoS.</li>
-         * <li>esa_back_source_ip: back-to-origin node IP addresses of Edge Security Acceleration (ESA).</li>
-         * <li>ecs_public_ip: public IP addresses of Elastic Compute Service (ECS) instances.</li>
-         * <li>slb_public_ip: public IP addresses of Server Load Balancer (SLB) instances.</li>
-         * <li>vpc_eip: elastic IP addresses (EIPs).</li>
-         * <li>cdn_back_source_ip: back-to-origin IP addresses of Content Delivery Network (CDN).</li>
-         * <li>ga_back_source_ip: back-to-origin IP addresses of Global Accelerator (GA).</li>
+         * <li>sas_vulnerability_scanner_ip: The IP addresses of the web vulnerability scanner in Security Center.</li>
+         * <li>waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).</li>
+         * <li>ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.</li>
+         * <li>esa_back_source_ip: The back-to-origin node IP addresses of Edge secure acceleration (ESA).</li>
+         * <li>ecs_public_ip: The public IP addresses of Elastic Computing Service (ECS) servers.</li>
+         * <li>slb_public_ip: The public IP addresses of load balancing SLB instances.</li>
+         * <li>vpc_eip: The elastic IP addresses (EIPs).</li>
+         * <li>cdn_back_source_ip: The back-to-origin IP addresses of Content Delivery Network (CDN).</li>
+         * <li>ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -242,8 +242,8 @@ public class ListDataSetsResponseBody extends TeaModel {
         /**
          * <p>The recognition scope. Valid values:</p>
          * <ul>
-         * <li>current_account: current account only.</li>
-         * <li>rd_accounts: multi-account enabled.</li>
+         * <li>current_account: Current account only.</li>
+         * <li>rd_accounts: Multi-account enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -253,7 +253,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String recognizeScope;
 
         /**
-         * <p>The update time. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1713787368000</p>
@@ -302,7 +302,7 @@ public class ListDataSetsResponseBody extends TeaModel {
 
     public static class ListDataSetsResponseBodyDataSets extends TeaModel {
         /**
-         * <p>The creation time. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the data set was created. The value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1713787368000</p>
@@ -311,7 +311,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The dataset description.</p>
+         * <p>The description of the data set.</p>
          * 
          * <strong>example:</strong>
          * <p>lmftest desc</p>
@@ -320,7 +320,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetDescription;
 
         /**
-         * <p>The unique key name of the dataset.</p>
+         * <p>The unique key name of the data set.</p>
          * 
          * <strong>example:</strong>
          * <p>ip</p>
@@ -329,7 +329,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetFieldKeyName;
 
         /**
-         * <p>The field names of the dataset.</p>
+         * <p>The field names of the data set.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ip&quot;,&quot;region&quot;]</p>
@@ -338,7 +338,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetFieldNames;
 
         /**
-         * <p>The name of the uploaded dataset file.</p>
+         * <p>The name of the uploaded data set file.</p>
          * 
          * <strong>example:</strong>
          * <p>cloudsiem-dataset/1358117679873357_174338773****.csv</p>
@@ -347,7 +347,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetFileName;
 
         /**
-         * <p>The dataset ID.</p>
+         * <p>The data set ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset-t8ha6p7k61rmniqw****</p>
@@ -356,7 +356,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetId;
 
         /**
-         * <p>The dataset name.</p>
+         * <p>The data set name.</p>
          * 
          * <strong>example:</strong>
          * <p>lmftest</p>
@@ -365,16 +365,16 @@ public class ListDataSetsResponseBody extends TeaModel {
         public String dataSetName;
 
         /**
-         * <p>The dataset reference data.</p>
+         * <p>The references of the data set.</p>
          */
         @NameInMap("DataSetReferences")
         public java.util.List<ListDataSetsResponseBodyDataSetsDataSetReferences> dataSetReferences;
 
         /**
-         * <p>The dataset status. Valid values:</p>
+         * <p>The status of the data set. Valid values:</p>
          * <ul>
-         * <li>0: deleted.</li>
-         * <li>1: enabled.</li>
+         * <li>0: Deleted.</li>
+         * <li>1: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -384,10 +384,10 @@ public class ListDataSetsResponseBody extends TeaModel {
         public Integer dataSetStatus;
 
         /**
-         * <p>The dataset type. Valid values:</p>
+         * <p>The type of the data set. Valid values:</p>
          * <ul>
-         * <li>custom: custom dataset.</li>
-         * <li>preset: predefined dataset.</li>
+         * <li>custom: Custom.</li>
+         * <li>preset: Preset.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class ListDataSetsResponseBody extends TeaModel {
         public java.util.List<ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers> ipWhitelistRecognizers;
 
         /**
-         * <p>The update time. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1713787368000</p>

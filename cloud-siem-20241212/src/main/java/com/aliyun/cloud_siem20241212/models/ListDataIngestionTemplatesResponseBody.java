@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDataIngestionTemplatesResponseBody extends TeaModel {
     /**
-     * <p>The list of data ingestion templates.</p>
+     * <p>The data ingestion templates.</p>
      */
     @NameInMap("DataIngestionTemplates")
     public java.util.List<ListDataIngestionTemplatesResponseBodyDataIngestionTemplates> dataIngestionTemplates;
 
     /**
-     * <p>The current page number.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -107,7 +107,7 @@ public class ListDataIngestionTemplatesResponseBody extends TeaModel {
         public String dataIngestionMode;
 
         /**
-         * <p>The data accessed state. Valid values:</p>
+         * <p>The accessed state of data ingestion. Valid values:</p>
          * <ul>
          * <li>enabled: Enabled.</li>
          * <li>disabled: Disabled.</li>

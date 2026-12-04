@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateDataSourceTemplateRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically discover new users.</p>
+     * <p>Specifies whether to automatically discover new users. Valid values:</p>
      * <ul>
-     * <li><p>enabled: Enabled.</p>
-     * </li>
-     * <li><p>disabled: Disabled.</p>
-     * </li>
+     * <li>enabled: Enabled.</li>
+     * <li>disabled: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,10 +47,8 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     /**
      * <p>The language of the response message. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,7 +58,7 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The matching rule for the names of Simple Log Service projects.</p>
+     * <p>The matching rule for Simple Log Service project names.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun-cloudsiem-data-173326*******</p>
@@ -71,7 +67,7 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     public String logProjectPattern;
 
     /**
-     * <p>The list of IDs of log storage regions.</p>
+     * <p>The list of log storage region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -80,7 +76,7 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     public String logRegionIds;
 
     /**
-     * <p>The matching rule for the names of Simple Log Service Logstores.</p>
+     * <p>The matching rule for Simple Log Service Logstore names.</p>
      * 
      * <strong>example:</strong>
      * <p>audit-activity</p>
@@ -89,18 +85,16 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     public String logStorePattern;
 
     /**
-     * <p>The list of user IDs for batch data access.</p>
+     * <p>The list of user IDs for batch data ingestion.</p>
      */
     @NameInMap("LogUserIds")
     public java.util.List<String> logUserIds;
 
     /**
-     * <p>The region where the Management Hub of threat analysis is located. Select a region based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Assets are in the Chinese mainland.</p>
-     * </li>
-     * <li><p>ap-southeast-1: Assets are outside the Chinese mainland.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located in regions outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,7 +104,7 @@ public class UpdateDataSourceTemplateRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member. This parameter lets an administrator switch to the perspective of the member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>

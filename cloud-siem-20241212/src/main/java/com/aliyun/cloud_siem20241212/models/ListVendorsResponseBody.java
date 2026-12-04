@@ -17,7 +17,7 @@ public class ListVendorsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.</p>
+     * <p>The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is available. If a subsequent query is available, set this parameter to the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -26,7 +26,7 @@ public class ListVendorsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -96,7 +96,7 @@ public class ListVendorsResponseBody extends TeaModel {
 
     public static class ListVendorsResponseBodyVendors extends TeaModel {
         /**
-         * <p>The creation time. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>
@@ -105,7 +105,7 @@ public class ListVendorsResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The update time. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>

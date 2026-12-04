@@ -16,10 +16,8 @@ public class UpdateDataIngestionRequest extends TeaModel {
     /**
      * <p>The data ingestion mode. Valid values:</p>
      * <ul>
-     * <li><p>realtime</p>
-     * </li>
-     * <li><p>scan</p>
-     * </li>
+     * <li>realtime</li>
+     * <li>scan</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,12 +36,10 @@ public class UpdateDataIngestionRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The language of the response messages. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,12 +58,10 @@ public class UpdateDataIngestionRequest extends TeaModel {
     public String normalizationRuleId;
 
     /**
-     * <p>The region of the Data Management center for threat analysis. Select the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: The assets are in the Chinese mainland.</p>
-     * </li>
-     * <li><p>ap-southeast-1: The assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -77,7 +71,7 @@ public class UpdateDataIngestionRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of a member. An administrator can perform operations on behalf of this member.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>

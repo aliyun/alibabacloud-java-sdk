@@ -15,11 +15,11 @@ public class DeleteDataSourceRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The language of the response message. Valid values:</p>
+     * <p>The language of the returned message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.
-     * Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: &quot;The specified Lang can not be empty.&quot;.</li>
+     * Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: &quot;The specified Lang can not be empty.&quot;</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,10 +29,10 @@ public class DeleteDataSourceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * <li>cn-shanghai: The actual data storage region.</li>
      * </ul>
      * 

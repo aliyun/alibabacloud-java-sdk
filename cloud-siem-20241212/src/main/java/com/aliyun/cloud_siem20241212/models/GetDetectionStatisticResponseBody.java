@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDetectionStatisticResponseBody extends TeaModel {
     /**
-     * <p>The detection rule counts.</p>
+     * <p>The counts of detection rules.</p>
      */
     @NameInMap("DetectionStatistic")
     public GetDetectionStatisticResponseBodyDetectionStatistic detectionStatistic;
@@ -78,6 +78,15 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         public Integer detectionRuleTestCount;
 
         /**
+         * <p>The number of entity aggregation rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("EntityAggregationRuleCount")
+        public Integer entityAggregationRuleCount;
+
+        /**
          * <p>The number of graph computing rules.</p>
          * 
          * <strong>example:</strong>
@@ -94,6 +103,15 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
          */
         @NameInMap("PassthroughRuleCount")
         public Integer passthroughRuleCount;
+
+        /**
+         * <p>The number of scheduled aggregation rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("ScheduleRuleCount")
+        public Integer scheduleRuleCount;
 
         /**
          * <p>The number of same-type aggregation rules.</p>
@@ -141,6 +159,14 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
             return this.detectionRuleTestCount;
         }
 
+        public GetDetectionStatisticResponseBodyDetectionStatistic setEntityAggregationRuleCount(Integer entityAggregationRuleCount) {
+            this.entityAggregationRuleCount = entityAggregationRuleCount;
+            return this;
+        }
+        public Integer getEntityAggregationRuleCount() {
+            return this.entityAggregationRuleCount;
+        }
+
         public GetDetectionStatisticResponseBodyDetectionStatistic setGraphComputeRuleCount(Integer graphComputeRuleCount) {
             this.graphComputeRuleCount = graphComputeRuleCount;
             return this;
@@ -155,6 +181,14 @@ public class GetDetectionStatisticResponseBody extends TeaModel {
         }
         public Integer getPassthroughRuleCount() {
             return this.passthroughRuleCount;
+        }
+
+        public GetDetectionStatisticResponseBodyDetectionStatistic setScheduleRuleCount(Integer scheduleRuleCount) {
+            this.scheduleRuleCount = scheduleRuleCount;
+            return this;
+        }
+        public Integer getScheduleRuleCount() {
+            return this.scheduleRuleCount;
         }
 
         public GetDetectionStatisticResponseBodyDetectionStatistic setWindowRuleCount(Integer windowRuleCount) {

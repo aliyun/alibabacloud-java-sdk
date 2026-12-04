@@ -9,7 +9,7 @@ public class CreateVendorRequest extends TeaModel {
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.
-     * Note: This parameter is actually required. If it is omitted, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</li>
+     * Note: This parameter is required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,10 +19,10 @@ public class CreateVendorRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

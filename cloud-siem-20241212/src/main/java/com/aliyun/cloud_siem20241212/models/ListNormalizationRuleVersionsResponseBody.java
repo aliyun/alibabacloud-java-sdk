@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries to return.</p>
+     * <p>The maximum number of entries returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -14,7 +14,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.</p>
+     * <p>The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -29,7 +29,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
     public java.util.List<ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions> normalizationRuleVersions;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -38,7 +38,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of records. The current operation response does not return this field.</p>
      * 
      * <strong>example:</strong>
      * <p>57</p>
@@ -93,7 +93,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
 
     public static class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions extends TeaModel {
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>
@@ -102,7 +102,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The normalization rule expression.</p>
+         * <p>The expression of the normalization rule.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -113,7 +113,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         public String normalizationRuleExpression;
 
         /**
-         * <p>The normalization rule ID.</p>
+         * <p>The ID of the normalization rule.</p>
          * 
          * <strong>example:</strong>
          * <p>nr-z0b2ssjteut85uoh9nzp</p>
@@ -131,7 +131,7 @@ public class ListNormalizationRuleVersionsResponseBody extends TeaModel {
         public Integer normalizationRuleVersion;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>

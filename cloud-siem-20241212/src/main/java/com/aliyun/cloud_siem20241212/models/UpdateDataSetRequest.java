@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDataSetRequest extends TeaModel {
     /**
-     * <p>The description of the dataset.</p>
+     * <p>The dataset description.</p>
      * 
      * <strong>example:</strong>
      * <p>lmftest desc</p>
@@ -23,7 +23,7 @@ public class UpdateDataSetRequest extends TeaModel {
     public String dataSetFileName;
 
     /**
-     * <p>The ID of the dataset.</p>
+     * <p>The dataset ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class UpdateDataSetRequest extends TeaModel {
     public String dataSetId;
 
     /**
-     * <p>The name of the dataset.</p>
+     * <p>The dataset name.</p>
      * 
      * <strong>example:</strong>
      * <p>lmftest</p>
@@ -42,12 +42,10 @@ public class UpdateDataSetRequest extends TeaModel {
     public String dataSetName;
 
     /**
-     * <p>The status of the dataset. Valid values:</p>
+     * <p>The dataset status. Valid values:</p>
      * <ul>
-     * <li><p>0: Delete.</p>
-     * </li>
-     * <li><p>1: Enable.</p>
-     * </li>
+     * <li>0: deleted</li>
+     * <li>1: enabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +55,7 @@ public class UpdateDataSetRequest extends TeaModel {
     public Integer dataSetStatus;
 
     /**
-     * <p>The IP address types that the recognizer can detect.</p>
+     * <p>The types of IP addresses recognized by the recognizer.</p>
      */
     @NameInMap("IpWhitelistRecognizers")
     public java.util.List<UpdateDataSetRequestIpWhitelistRecognizers> ipWhitelistRecognizers;
@@ -65,10 +63,8 @@ public class UpdateDataSetRequest extends TeaModel {
     /**
      * <p>The language of the response message. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,12 +74,10 @@ public class UpdateDataSetRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the Data Management center for threat analysis is located. Select a region based on the location of your assets. Valid values:</p>
+     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li><p>cn-hangzhou: Assets are in the Chinese mainland.</p>
-     * </li>
-     * <li><p>ap-southeast-1: Assets are in a region outside China.</p>
-     * </li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,7 +87,7 @@ public class UpdateDataSetRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of a member. An administrator can use this parameter to switch to the member&quot;s view.</p>
+     * <p>The ID of the member whose perspective the administrator assumes.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -180,12 +174,10 @@ public class UpdateDataSetRequest extends TeaModel {
 
     public static class UpdateDataSetRequestIpWhitelistRecognizers extends TeaModel {
         /**
-         * <p>The automatic detection status. Valid values:</p>
+         * <p>The automatic recognition status. Valid values:</p>
          * <ul>
-         * <li><p>enabled: Enabled.</p>
-         * </li>
-         * <li><p>disabled: Disabled.</p>
-         * </li>
+         * <li>enabled: enabled</li>
+         * <li>disabled: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,26 +187,17 @@ public class UpdateDataSetRequest extends TeaModel {
         public String autoRecognizeStatus;
 
         /**
-         * <p>The IP address type that the recognizer can detect. Valid values:</p>
+         * <p>The type of IP address recognized by the recognizer. Valid values:</p>
          * <ul>
-         * <li><p>sas_vulnerability_scanner_ip: The IP addresses of the Security Center web vulnerability scanner.</p>
-         * </li>
-         * <li><p>waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).</p>
-         * </li>
-         * <li><p>ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.</p>
-         * </li>
-         * <li><p>esa_back_source_ip: The back-to-origin IP addresses of Edge Security Acceleration (ESA) nodes.</p>
-         * </li>
-         * <li><p>ecs_public_ip: The public IP addresses of Elastic Compute Service (ECS) instances.</p>
-         * </li>
-         * <li><p>slb_public_ip: The public IP addresses of Server Load Balancer (SLB).</p>
-         * </li>
-         * <li><p>vpc_eip: The elastic IP addresses (EIPs).</p>
-         * </li>
-         * <li><p>cdn_back_source_ip: The back-to-origin IP addresses of Alibaba Cloud CDN.</p>
-         * </li>
-         * <li><p>ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).</p>
-         * </li>
+         * <li>sas_vulnerability_scanner_ip: the IP address of the Security Center web vulnerability scanner</li>
+         * <li>waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF)</li>
+         * <li>ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS</li>
+         * <li>esa_back_source_ip: the back-to-origin node IP addresses of Edge Security Acceleration (ESA)</li>
+         * <li>ecs_public_ip: the public IP addresses of Elastic Computing Service (ECS) servers</li>
+         * <li>slb_public_ip: the public IP addresses of load balancing SLB instances</li>
+         * <li>vpc_eip: the elastic IP address (EIP)</li>
+         * <li>cdn_back_source_ip: the back-to-origin IP addresses of Content Delivery Network (CDN)</li>
+         * <li>ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -224,12 +207,10 @@ public class UpdateDataSetRequest extends TeaModel {
         public String ipWhitelistRecognizerType;
 
         /**
-         * <p>The detection scope. Valid values:</p>
+         * <p>The recognition scope. Valid values:</p>
          * <ul>
-         * <li><p>current_account: The current account only.</p>
-         * </li>
-         * <li><p>rd_accounts: Multiple accounts are enabled.</p>
-         * </li>
+         * <li>current_account: the current account only</li>
+         * <li>rd_accounts: accounts in the resource directory</li>
          * </ul>
          * 
          * <strong>example:</strong>

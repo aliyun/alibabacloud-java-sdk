@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDataSourceRequest extends TeaModel {
     /**
-     * <p>The data source. Valid values:</p>
+     * <p>The source of the data. Valid values:</p>
      * <ul>
      * <li>center</li>
      * <li>custom</li>
@@ -18,7 +18,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String dataSourceFrom;
 
     /**
-     * <p>The data source ID. This parameter is required and specifies the ID of the data source to update. If it is not provided, the API returns a 400 error.</p>
+     * <p>The ID of the data source. Note: This parameter is actually required and is used to specify the ID of the data source to be updated. If you do not specify this parameter, the API returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>ds-014frtpy28m5ct2eoyo1</p>
@@ -27,7 +27,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The data source name.</p>
+     * <p>The name of the data source.</p>
      * 
      * <strong>example:</strong>
      * <p>ActiontrailLog</p>
@@ -51,10 +51,10 @@ public class UpdateDataSourceRequest extends TeaModel {
     public java.util.List<UpdateDataSourceRequestDataSourceStores> dataSourceStores;
 
     /**
-     * <p>The language of the response messages. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
-     * <li><strong>en</strong>: English. This parameter is required. If it is not provided, the service returns a 400 error.</li>
+     * <li><strong>en</strong>: English. This parameter is actually required. If you do not specify this parameter, the service returns a 400 error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The Simple Log Service project name.</p>
+     * <p>The name of the Simple Log Service project.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun-cloudsiem-data-173326*******-cn-hangzhou</p>
@@ -73,7 +73,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String logProjectName;
 
     /**
-     * <p>The ID of the log storage region.</p>
+     * <p>The log storage region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -82,7 +82,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String logRegionId;
 
     /**
-     * <p>The Simple Log Service Logstore name.</p>
+     * <p>The name of the Simple Log Service Logstore.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-rds-sqlaudit</p>
@@ -91,7 +91,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String logStoreName;
 
     /**
-     * <p>The user ID for data ingestion.</p>
+     * <p>The ID of the user for data ingestion.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>
@@ -102,8 +102,8 @@ public class UpdateDataSourceRequest extends TeaModel {
     /**
      * <p>The field used to sort the rule list. Valid values:</p>
      * <ul>
-     * <li>GmtModified: Sort by modification time.</li>
-     * <li>Id: Sort by rule ID (default).</li>
+     * <li>GmtModified: Sorts by modification time.</li>
+     * <li>Id: Sorts by rule ID (default).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -113,10 +113,10 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String orderField;
 
     /**
-     * <p>The region where the data management center of the threat analysis service is located. Select the management center region based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member account that the administrator switches to.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>173326*******</p>
@@ -245,7 +245,7 @@ public class UpdateDataSourceRequest extends TeaModel {
 
     public static class UpdateDataSourceRequestDataSourceStores extends TeaModel {
         /**
-         * <p>The data source. Valid values:</p>
+         * <p>The source of the data. Valid values:</p>
          * <ul>
          * <li>center</li>
          * <li>custom</li>
@@ -258,7 +258,7 @@ public class UpdateDataSourceRequest extends TeaModel {
         public String dataSourceStoreFrom;
 
         /**
-         * <p>The log storage ID.</p>
+         * <p>The ID of the log storage.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -267,7 +267,7 @@ public class UpdateDataSourceRequest extends TeaModel {
         public String dataSourceStoreId;
 
         /**
-         * <p>The Simple Log Service project name.</p>
+         * <p>The name of the Simple Log Service project.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun-cloudsiem-data-173326*******-cn-hangzhou</p>
@@ -276,7 +276,7 @@ public class UpdateDataSourceRequest extends TeaModel {
         public String logProjectName;
 
         /**
-         * <p>The ID of the log storage region.</p>
+         * <p>The log storage region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -285,7 +285,7 @@ public class UpdateDataSourceRequest extends TeaModel {
         public String logRegionId;
 
         /**
-         * <p>The Simple Log Service Logstore name.</p>
+         * <p>The name of the Simple Log Service Logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-rds-sqlaudit</p>

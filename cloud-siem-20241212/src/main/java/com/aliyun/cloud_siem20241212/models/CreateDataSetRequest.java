@@ -103,7 +103,7 @@ public class CreateDataSetRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator assumes.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -198,7 +198,7 @@ public class CreateDataSetRequest extends TeaModel {
 
     public static class CreateDataSetRequestIpWhitelistRecognizers extends TeaModel {
         /**
-         * <p>The status of automatic recognition. Valid values:</p>
+         * <p>The automatic recognition status. Valid values:</p>
          * <ul>
          * <li>enabled: Enabled.</li>
          * <li>disabled: Disabled.</li>
@@ -213,14 +213,14 @@ public class CreateDataSetRequest extends TeaModel {
         /**
          * <p>The type of IP address recognized by the recognizer. Valid values:</p>
          * <ul>
-         * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.</li>
+         * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</li>
          * <li>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</li>
          * <li>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</li>
          * <li>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</li>
-         * <li>ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).</li>
-         * <li>slb_public_ip: Public IP addresses of load balancing SLB instances.</li>
+         * <li>ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.</li>
+         * <li>slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.</li>
          * <li>vpc_eip: Elastic IP addresses (EIPs).</li>
-         * <li>cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</li>
+         * <li>cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).</li>
          * <li>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</li>
          * </ul>
          * 
@@ -231,9 +231,9 @@ public class CreateDataSetRequest extends TeaModel {
         public String ipWhitelistRecognizerType;
 
         /**
-         * <p>The scope of recognition. Valid values:</p>
+         * <p>The recognition scope. Valid values:</p>
          * <ul>
-         * <li>current_account: Only the current account.</li>
+         * <li>current_account: Current account only.</li>
          * <li>rd_accounts: Multiple accounts.</li>
          * </ul>
          * 
