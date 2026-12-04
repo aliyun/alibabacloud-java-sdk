@@ -17,13 +17,13 @@ public class ListThreadsResponseBody extends TeaModel {
      * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxxxxxx</p>
+     * <p>OPqV5N0bjgAuAaDs5yTUQ9XcQ0YC8o1Nj6An4XifSiTaGL2vv-GzKgQ74QQilG_q</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CD8BA7D6-995D-578D-9941-xxxx</p>
@@ -32,7 +32,7 @@ public class ListThreadsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The session ID.</p>
+     * <p>The thread ID.</p>
      * 
      * <strong>example:</strong>
      * <p>thread-123123</p>
@@ -47,7 +47,7 @@ public class ListThreadsResponseBody extends TeaModel {
     public java.util.List<ListThreadsResponseBodyThreads> threads;
 
     /**
-     * <p>The total number of sessions.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -110,7 +110,7 @@ public class ListThreadsResponseBody extends TeaModel {
 
     public static class ListThreadsResponseBodyThreadsVariables extends TeaModel {
         /**
-         * <p>SLS project。</p>
+         * <p>The SLS project.</p>
          * 
          * <strong>example:</strong>
          * <p>project</p>
@@ -158,7 +158,7 @@ public class ListThreadsResponseBody extends TeaModel {
         public java.util.Map<String, String> attributes;
 
         /**
-         * <p>The creation time in RFC 3339 format, including the time zone offset.</p>
+         * <p>The creation time. The time follows the RFC 3339 standard and includes the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-19T15:19:55.040403272+08:00</p>
@@ -185,7 +185,7 @@ public class ListThreadsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The session ID.</p>
+         * <p>The thread ID.</p>
          * 
          * <strong>example:</strong>
          * <p>thread-123123</p>
@@ -203,7 +203,7 @@ public class ListThreadsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The update time in RFC 3339 format, including the time zone offset.</p>
+         * <p>The update time. The time follows the RFC 3339 standard and includes the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-19T15:19:55.040403272+08:00</p>
@@ -212,7 +212,7 @@ public class ListThreadsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The session properties.</p>
+         * <p>The session variables.</p>
          */
         @NameInMap("variables")
         public ListThreadsResponseBodyThreadsVariables variables;

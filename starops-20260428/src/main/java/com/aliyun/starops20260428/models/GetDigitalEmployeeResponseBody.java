@@ -20,7 +20,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
     public String channel;
 
     /**
-     * <p>The creation time in RFC 3339 format. The time zone is UTC.</p>
+     * <p>The creation time in RFC 3339 format and the UTC time zone.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The default rules of the digital employee.</p>
+     * <p>The default rule of the digital employee.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -81,7 +81,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The region ID of the resource.</p>
+     * <p>The resource property field that represents the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -126,7 +126,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
     public GetDigitalEmployeeResponseBodySandboxNetworkPolicy sandboxNetworkPolicy;
 
     /**
-     * <p>The status of the digital employee. Valid values: 0 (normal) and 1 (disabled).</p>
+     * <p>The status of the digital employee. Valid values: 0: Normal. 1: Disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -150,7 +150,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
     public GetDigitalEmployeeResponseBodyToolPolicy toolPolicy;
 
     /**
-     * <p>The update time in RFC 3339 format. The time zone is UTC.</p>
+     * <p>The update time in RFC 3339 format and the UTC time zone.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
      * <strong>example:</strong>
@@ -562,7 +562,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
         public java.util.List<String> autoPassPolicy;
 
         /**
-         * <p>The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback.</p>
+         * <p>The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;]</p>
@@ -580,7 +580,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The list of policy statements for Alibaba Cloud CLI tools.</p>
+         * <p>The list of Aliyun CLI tool policy statements.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]</p>
@@ -656,7 +656,7 @@ public class GetDigitalEmployeeResponseBody extends TeaModel {
 
     public static class GetDigitalEmployeeResponseBodyToolPolicy extends TeaModel {
         /**
-         * <p>The security policy configuration for Alibaba Cloud CLI tool invocation.</p>
+         * <p>The security policy configuration for Aliyun CLI tool invocation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enable&quot;:true,&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}</p>

@@ -400,6 +400,144 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an environment agent.</p>
+     * 
+     * @param request CreateSatelliteRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSatelliteResponse
+     */
+    public CreateSatelliteResponse createSatelliteWithOptions(String name, CreateSatelliteRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.satelliteName)) {
+            body.put("satelliteName", request.satelliteName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSatellite"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSatelliteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an environment agent.</p>
+     * 
+     * @param request CreateSatelliteRequest
+     * @return CreateSatelliteResponse
+     */
+    public CreateSatelliteResponse createSatellite(String name, CreateSatelliteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSatelliteWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an environment agent extension.</p>
+     * 
+     * @param request CreateSatelliteExtensionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSatelliteExtensionResponse
+     */
+    public CreateSatelliteExtensionResponse createSatelliteExtensionWithOptions(String name, String satelliteId, CreateSatelliteExtensionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.defaultToolMode)) {
+            body.put("defaultToolMode", request.defaultToolMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            body.put("enabled", request.enabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extensionName)) {
+            body.put("extensionName", request.extensionName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mcp)) {
+            body.put("mcp", request.mcp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.toolPolicies)) {
+            body.put("toolPolicies", request.toolPolicies);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            body.put("type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSatelliteExtension"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extensions"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSatelliteExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an environment agent extension.</p>
+     * 
+     * @param request CreateSatelliteExtensionRequest
+     * @return CreateSatelliteExtensionResponse
+     */
+    public CreateSatelliteExtensionResponse createSatelliteExtension(String name, String satelliteId, CreateSatelliteExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSatelliteExtensionWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a thread for a specified digital employee.</p>
      * 
      * <b>summary</b> : 
@@ -688,6 +826,100 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an environment agent.</p>
+     * 
+     * @param request DeleteSatelliteRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSatelliteResponse
+     */
+    public DeleteSatelliteResponse deleteSatelliteWithOptions(String name, String satelliteId, DeleteSatelliteRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSatellite"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSatelliteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an environment agent.</p>
+     * 
+     * @param request DeleteSatelliteRequest
+     * @return DeleteSatelliteResponse
+     */
+    public DeleteSatelliteResponse deleteSatellite(String name, String satelliteId, DeleteSatelliteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the extension configuration and tool policies under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an environment agent extension.</p>
+     * 
+     * @param request DeleteSatelliteExtensionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSatelliteExtensionResponse
+     */
+    public DeleteSatelliteExtensionResponse deleteSatelliteExtensionWithOptions(String name, String satelliteId, String extensionName, DeleteSatelliteExtensionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSatelliteExtension"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extension/" + com.aliyun.openapiutil.Client.getEncodeParam(extensionName) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSatelliteExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the extension configuration and tool policies under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an environment agent extension.</p>
+     * 
+     * @param request DeleteSatelliteExtensionRequest
+     * @return DeleteSatelliteExtensionResponse
+     */
+    public DeleteSatelliteExtensionResponse deleteSatelliteExtension(String name, String satelliteId, String extensionName, DeleteSatelliteExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This operation deletes a specified thread.</p>
      * 
      * <b>summary</b> : 
@@ -788,6 +1020,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.fetchRemoteMcpToolsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</p>
+     * 
+     * @param request FetchSatelliteExtensionToolsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    public FetchSatelliteExtensionToolsResponse fetchSatelliteExtensionToolsWithOptions(String name, String satelliteId, FetchSatelliteExtensionToolsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.mcp)) {
+            body.put("mcp", request.mcp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            body.put("type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "FetchSatelliteExtensionTools"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extensionTools"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new FetchSatelliteExtensionToolsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</p>
+     * 
+     * @param request FetchSatelliteExtensionToolsRequest
+     * @return FetchSatelliteExtensionToolsResponse
+     */
+    public FetchSatelliteExtensionToolsResponse fetchSatelliteExtensionTools(String name, String satelliteId, FetchSatelliteExtensionToolsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.fetchSatelliteExtensionToolsWithOptions(name, satelliteId, request, headers, runtime);
     }
 
     /**
@@ -1164,6 +1453,100 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified environment agent.</p>
+     * 
+     * @param request GetSatelliteRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSatelliteResponse
+     */
+    public GetSatelliteResponse getSatelliteWithOptions(String name, String satelliteId, GetSatelliteRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSatellite"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSatelliteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified environment agent.</p>
+     * 
+     * @param request GetSatelliteRequest
+     * @return GetSatelliteResponse
+     */
+    public GetSatelliteResponse getSatellite(String name, String satelliteId, GetSatelliteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a Satellite extension.</p>
+     * 
+     * @param request GetSatelliteExtensionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSatelliteExtensionResponse
+     */
+    public GetSatelliteExtensionResponse getSatelliteExtensionWithOptions(String name, String satelliteId, String extensionName, GetSatelliteExtensionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSatelliteExtension"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extension/" + com.aliyun.openapiutil.Client.getEncodeParam(extensionName) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSatelliteExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a Satellite extension.</p>
+     * 
+     * @param request GetSatelliteExtensionRequest
+     * @return GetSatelliteExtensionResponse
+     */
+    public GetSatelliteExtensionResponse getSatelliteExtension(String name, String satelliteId, String extensionName, GetSatelliteExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a session.</p>
      * 
      * <b>summary</b> : 
@@ -1268,10 +1651,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists the artifacts for a specified digital employee.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists artifacts.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * @param request ListArtifactsRequest
      * @param headers map
@@ -1313,10 +1696,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Lists the artifacts for a specified digital employee.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists artifacts.</p>
+     * <p>Lists the artifacts.</p>
      * 
      * @param request ListArtifactsRequest
      * @return ListArtifactsResponse
@@ -1581,6 +1964,167 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists all extensions under the environment agent.</p>
+     * 
+     * @param request ListSatelliteExtensionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSatelliteExtensionsResponse
+     */
+    public ListSatelliteExtensionsResponse listSatelliteExtensionsWithOptions(String name, String satelliteId, ListSatelliteExtensionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSatelliteExtensions"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extensions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSatelliteExtensionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists all extensions under the environment agent.</p>
+     * 
+     * @param request ListSatelliteExtensionsRequest
+     * @return ListSatelliteExtensionsResponse
+     */
+    public ListSatelliteExtensionsResponse listSatelliteExtensions(String name, String satelliteId, ListSatelliteExtensionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSatelliteExtensionsWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the machines bound to an environment agent.</p>
+     * 
+     * @param request ListSatelliteMachinesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSatelliteMachinesResponse
+     */
+    public ListSatelliteMachinesResponse listSatelliteMachinesWithOptions(String name, String satelliteId, ListSatelliteMachinesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSatelliteMachines"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/machines"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSatelliteMachinesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the machines bound to an environment agent.</p>
+     * 
+     * @param request ListSatelliteMachinesRequest
+     * @return ListSatelliteMachinesResponse
+     */
+    public ListSatelliteMachinesResponse listSatelliteMachines(String name, String satelliteId, ListSatelliteMachinesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSatelliteMachinesWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the environment agents of a digital worker.</p>
+     * 
+     * @param request ListSatellitesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSatellitesResponse
+     */
+    public ListSatellitesResponse listSatellitesWithOptions(String name, ListSatellitesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSatellites"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSatellitesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the environment agents of a digital worker.</p>
+     * 
+     * @param request ListSatellitesRequest
+     * @return ListSatellitesResponse
+     */
+    public ListSatellitesResponse listSatellites(String name, ListSatellitesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSatellitesWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Lists sessions.</p>
      * 
      * <b>summary</b> : 
@@ -1656,6 +2200,100 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listThreadsWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Triggers a recheck of the environment agent extension.</p>
+     * 
+     * @param request RecheckSatelliteExtensionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RecheckSatelliteExtensionResponse
+     */
+    public RecheckSatelliteExtensionResponse recheckSatelliteExtensionWithOptions(String name, String satelliteId, String extensionName, RecheckSatelliteExtensionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RecheckSatelliteExtension"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extension/" + com.aliyun.openapiutil.Client.getEncodeParam(extensionName) + "/recheck"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RecheckSatelliteExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Triggers a recheck of the environment agent extension.</p>
+     * 
+     * @param request RecheckSatelliteExtensionRequest
+     * @return RecheckSatelliteExtensionResponse
+     */
+    public RecheckSatelliteExtensionResponse recheckSatelliteExtension(String name, String satelliteId, String extensionName, RecheckSatelliteExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.recheckSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Dissociates a machine from an environment proxy.</p>
+     * 
+     * @param request UnbindSatelliteMachineRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UnbindSatelliteMachineResponse
+     */
+    public UnbindSatelliteMachineResponse unbindSatelliteMachineWithOptions(String name, String satelliteId, String machineId, UnbindSatelliteMachineRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UnbindSatelliteMachine"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/machine/" + com.aliyun.openapiutil.Client.getEncodeParam(machineId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UnbindSatelliteMachineResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Dissociates a machine from an environment proxy.</p>
+     * 
+     * @param request UnbindSatelliteMachineRequest
+     * @return UnbindSatelliteMachineResponse
+     */
+    public UnbindSatelliteMachineResponse unbindSatelliteMachine(String name, String satelliteId, String machineId, UnbindSatelliteMachineRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.unbindSatelliteMachineWithOptions(name, satelliteId, machineId, request, headers, runtime);
     }
 
     /**
@@ -1926,6 +2564,144 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateMcpServiceWithOptions(name, mcpServiceName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the name and description of an environment agent.</p>
+     * 
+     * @param request UpdateSatelliteRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSatelliteResponse
+     */
+    public UpdateSatelliteResponse updateSatelliteWithOptions(String name, String satelliteId, UpdateSatelliteRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.satelliteName)) {
+            body.put("satelliteName", request.satelliteName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSatellite"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSatelliteResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the name and description of an environment agent.</p>
+     * 
+     * @param request UpdateSatelliteRequest
+     * @return UpdateSatelliteResponse
+     */
+    public UpdateSatelliteResponse updateSatellite(String name, String satelliteId, UpdateSatelliteRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateSatelliteWithOptions(name, satelliteId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Fully updates the configuration of an environment agent extension.</p>
+     * 
+     * @param request UpdateSatelliteExtensionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSatelliteExtensionResponse
+     */
+    public UpdateSatelliteExtensionResponse updateSatelliteExtensionWithOptions(String name, String satelliteId, String extensionName, UpdateSatelliteExtensionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.defaultToolMode)) {
+            body.put("defaultToolMode", request.defaultToolMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            body.put("enabled", request.enabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extensionName)) {
+            body.put("extensionName", request.extensionName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mcp)) {
+            body.put("mcp", request.mcp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.toolPolicies)) {
+            body.put("toolPolicies", request.toolPolicies);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            body.put("type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSatelliteExtension"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/satellites/" + com.aliyun.openapiutil.Client.getEncodeParam(satelliteId) + "/extension/" + com.aliyun.openapiutil.Client.getEncodeParam(extensionName) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSatelliteExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Fully updates the configuration of an environment agent extension.</p>
+     * 
+     * @param request UpdateSatelliteExtensionRequest
+     * @return UpdateSatelliteExtensionResponse
+     */
+    public UpdateSatelliteExtensionResponse updateSatelliteExtension(String name, String satelliteId, String extensionName, UpdateSatelliteExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateSatelliteExtensionWithOptions(name, satelliteId, extensionName, request, headers, runtime);
     }
 
     /**

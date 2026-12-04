@@ -19,7 +19,7 @@ public class GetDigitalEmployeeEntityDataRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>.entity with(type=\&quot;deployment\&quot;, domain=\&quot;k8s\&quot;) | limit 100</p>
+     * <p>.entity with(type=&quot;deployment&quot;, domain=&quot;k8s&quot;) | limit 100</p>
      */
     @NameInMap("query")
     public String query;
