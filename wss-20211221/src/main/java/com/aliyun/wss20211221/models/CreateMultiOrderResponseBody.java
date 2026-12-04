@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMultiOrderResponseBody extends TeaModel {
     /**
-     * <p>The list of order IDs.</p>
+     * <p>The order IDs.</p>
      */
     @NameInMap("OrderIds")
     public java.util.List<Long> orderIds;

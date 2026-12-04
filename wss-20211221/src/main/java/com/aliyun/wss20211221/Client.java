@@ -31,12 +31,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-     * &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-     * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+     * &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+     * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</p>
+     * <p>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</p>
      * 
      * @param tmpReq CreateMultiOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -90,12 +90,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-     * &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-     * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+     * &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+     * If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</p>
+     * <p>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</p>
      * 
      * @param request CreateMultiOrderRequest
      * @return CreateMultiOrderResponse
@@ -107,20 +107,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>该接口用于分页查询当前阿里云账号下指定业务版本、地域和时间范围内的AI模型调用明细。</li>
-     * <li>支持按模型调用请求ID、请求模型和用户ID进行筛选。</li>
-     * <li>查询结果按调用时间倒序返回。</li>
-     * <li>默认查询北京时间当日零点至当前时间的数据，查询区间不超过30天且不得早于当前时间向前推算3个自然月。</li>
-     * <li>调用方仅能查询当前调用身份所属主账号的数据，不能指定其他账号。</li>
-     * <li><code>PageNumber</code>与<code>PageSize</code>的乘积不得超过1000000。</li>
-     * <li><code>BizType</code>不传时默认为企业版。</li>
-     * <li><code>GatewayRegion</code>不传时国内站默认上海，国际站默认新加坡。</li>
+     * <li>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</li>
+     * <li>You can filter the results by model invocation request ID, requested model, and user ID.</li>
+     * <li>Paging query results are returned in descending order of invocation time.</li>
+     * <li>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</li>
+     * <li>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</li>
+     * <li>The product of <code>PageNumber</code> and <code>PageSize</code> cannot exceed 1,000,000.</li>
+     * <li>If <code>BizType</code> is not specified, the default value is Enterprise Edition.</li>
+     * <li>If <code>GatewayRegion</code> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>查询 AI 调用明细</p>
+     * <p>Performs a paging query for AI model invocation records that meet specified conditions.</p>
      * 
      * @param request DescribeAICallDetailsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -184,20 +184,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>该接口用于分页查询当前阿里云账号下指定业务版本、地域和时间范围内的AI模型调用明细。</li>
-     * <li>支持按模型调用请求ID、请求模型和用户ID进行筛选。</li>
-     * <li>查询结果按调用时间倒序返回。</li>
-     * <li>默认查询北京时间当日零点至当前时间的数据，查询区间不超过30天且不得早于当前时间向前推算3个自然月。</li>
-     * <li>调用方仅能查询当前调用身份所属主账号的数据，不能指定其他账号。</li>
-     * <li><code>PageNumber</code>与<code>PageSize</code>的乘积不得超过1000000。</li>
-     * <li><code>BizType</code>不传时默认为企业版。</li>
-     * <li><code>GatewayRegion</code>不传时国内站默认上海，国际站默认新加坡。</li>
+     * <li>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</li>
+     * <li>You can filter the results by model invocation request ID, requested model, and user ID.</li>
+     * <li>Paging query results are returned in descending order of invocation time.</li>
+     * <li>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</li>
+     * <li>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</li>
+     * <li>The product of <code>PageNumber</code> and <code>PageSize</code> cannot exceed 1,000,000.</li>
+     * <li>If <code>BizType</code> is not specified, the default value is Enterprise Edition.</li>
+     * <li>If <code>GatewayRegion</code> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>查询 AI 调用明细</p>
+     * <p>Performs a paging query for AI model invocation records that meet specified conditions.</p>
      * 
      * @param request DescribeAICallDetailsRequest
      * @return DescribeAICallDetailsResponse
@@ -209,17 +209,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Paging</strong>: Use the <code>NextToken</code> and <code>MaxResults</code> parameters for paging. Set <code>NextToken</code> to an empty character string for the first request.</li>
-     * <li><strong>Filtering</strong>: Use the <code>AgentType</code> and <code>AgentIds</code> parameters to filter the returned agent list.</li>
-     * <li><strong>Status filtering</strong>: Use the <code>Status</code> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</li>
-     * <li><strong>Sorting</strong>: Results are sorted by <code>id</code> in ascending order by default.</li>
-     * <li><strong>Additional parameter for anonymous edition</strong>: The <code>FillInstance</code> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</li>
+     * <li><strong>Paging support</strong>: Paging is implemented by using the <code>NextToken</code> and <code>MaxResults</code> parameters. For the first request, set <code>NextToken</code> to an empty string.</li>
+     * <li><strong>Filter conditions</strong>: You can use the <code>AgentType</code> and <code>AgentIds</code> parameters to filter the returned list of agents.</li>
+     * <li><strong>Status filtering</strong>: You can use the <code>Status</code> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</li>
+     * <li><strong>Sorting</strong>: By default, the results are sorted in ascending order by <code>id</code>.</li>
+     * <li><strong>Additional parameters for the anonymous version</strong>: The <code>FillInstance</code> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of agents and usage summary information under the current username.</p>
+     * <p>Queries the list of agents and usage summary information for the current user.</p>
      * 
      * @param request DescribeCreditPackageAgentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -267,17 +267,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Paging</strong>: Use the <code>NextToken</code> and <code>MaxResults</code> parameters for paging. Set <code>NextToken</code> to an empty character string for the first request.</li>
-     * <li><strong>Filtering</strong>: Use the <code>AgentType</code> and <code>AgentIds</code> parameters to filter the returned agent list.</li>
-     * <li><strong>Status filtering</strong>: Use the <code>Status</code> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</li>
-     * <li><strong>Sorting</strong>: Results are sorted by <code>id</code> in ascending order by default.</li>
-     * <li><strong>Additional parameter for anonymous edition</strong>: The <code>FillInstance</code> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</li>
+     * <li><strong>Paging support</strong>: Paging is implemented by using the <code>NextToken</code> and <code>MaxResults</code> parameters. For the first request, set <code>NextToken</code> to an empty string.</li>
+     * <li><strong>Filter conditions</strong>: You can use the <code>AgentType</code> and <code>AgentIds</code> parameters to filter the returned list of agents.</li>
+     * <li><strong>Status filtering</strong>: You can use the <code>Status</code> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</li>
+     * <li><strong>Sorting</strong>: By default, the results are sorted in ascending order by <code>id</code>.</li>
+     * <li><strong>Additional parameters for the anonymous version</strong>: The <code>FillInstance</code> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of agents and usage summary information under the current username.</p>
+     * <p>Queries the list of agents and usage summary information for the current user.</p>
      * 
      * @param request DescribeCreditPackageAgentsRequest
      * @return DescribeCreditPackageAgentsResponse
@@ -293,18 +293,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This API queries credit usage details based on the dimension specified by <code>UsageType</code> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</p>
      * <ul>
      * <li><strong>User</strong>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</li>
-     * <li><strong>CreditPackage</strong>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</li>
-     * <li><strong>Agent</strong>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</li>
-     * <li><strong>EndUser</strong>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+     * <li><strong>CreditPackage</strong>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</li>
+     * <li><strong>Agent</strong>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</li>
+     * <li><strong>EndUser</strong>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
      * <strong>Note</strong>:</li>
-     * <li>The <code>InstanceIds</code> parameter can be omitted when <code>UsageType</code> is set to <code>User</code>. Set it to the credit package instance ID when <code>UsageType</code> is <code>CreditPackage</code>, the agent ID when <code>UsageType</code> is <code>Agent</code>, and the Wuying ID when <code>UsageType</code> is <code>EndUser</code>.</li>
-     * <li>Anonymous requests support the <code>FillInstance</code> parameter. If <code>InstanceIds</code> is not explicitly provided and <code>FillInstance</code> is set to <code>true</code>, the server automatically populates the bound <code>JVS_COPILOT</code> agent ID based on the currently logged-in <code>wyId</code>.</li>
+     * <li>The <code>InstanceIds</code> parameter can be omitted when <code>UsageType=User</code>. Pass the credit package instance ID when <code>UsageType=CreditPackage</code>, the <code>AgentId</code> when <code>UsageType=Agent</code>, and the <code>WyId</code> when <code>UsageType=EndUser</code>.</li>
+     * <li>Anonymous requests support the <code>FillInstance</code> parameter. If <code>InstanceIds</code> is not explicitly passed and <code>FillInstance=true</code>, the server automatically fills in the bound <code>JVS_COPILOT</code> AgentId based on the currently logged-in <code>wyId</code>.</li>
      * <li>Time window constants: The statistical window for <code>dayUsedCredit</code> is <code>now - ONE_DAY_MILLIS</code>, and the statistical window for <code>weekUsedCredit</code> is <code>now - ONE_WEEK_MILLIS</code>.</li>
      * <li>The consumption samples in <code>currentCreditConsumeList</code> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</p>
+     * <p>Queries the credit usage of users, credit packages, or agents by specified dimension.</p>
      * 
      * @param request DescribeCreditUsageInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -352,18 +352,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This API queries credit usage details based on the dimension specified by <code>UsageType</code> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</p>
      * <ul>
      * <li><strong>User</strong>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</li>
-     * <li><strong>CreditPackage</strong>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</li>
-     * <li><strong>Agent</strong>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</li>
-     * <li><strong>EndUser</strong>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+     * <li><strong>CreditPackage</strong>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</li>
+     * <li><strong>Agent</strong>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</li>
+     * <li><strong>EndUser</strong>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
      * <strong>Note</strong>:</li>
-     * <li>The <code>InstanceIds</code> parameter can be omitted when <code>UsageType</code> is set to <code>User</code>. Set it to the credit package instance ID when <code>UsageType</code> is <code>CreditPackage</code>, the agent ID when <code>UsageType</code> is <code>Agent</code>, and the Wuying ID when <code>UsageType</code> is <code>EndUser</code>.</li>
-     * <li>Anonymous requests support the <code>FillInstance</code> parameter. If <code>InstanceIds</code> is not explicitly provided and <code>FillInstance</code> is set to <code>true</code>, the server automatically populates the bound <code>JVS_COPILOT</code> agent ID based on the currently logged-in <code>wyId</code>.</li>
+     * <li>The <code>InstanceIds</code> parameter can be omitted when <code>UsageType=User</code>. Pass the credit package instance ID when <code>UsageType=CreditPackage</code>, the <code>AgentId</code> when <code>UsageType=Agent</code>, and the <code>WyId</code> when <code>UsageType=EndUser</code>.</li>
+     * <li>Anonymous requests support the <code>FillInstance</code> parameter. If <code>InstanceIds</code> is not explicitly passed and <code>FillInstance=true</code>, the server automatically fills in the bound <code>JVS_COPILOT</code> AgentId based on the currently logged-in <code>wyId</code>.</li>
      * <li>Time window constants: The statistical window for <code>dayUsedCredit</code> is <code>now - ONE_DAY_MILLIS</code>, and the statistical window for <code>weekUsedCredit</code> is <code>now - ONE_WEEK_MILLIS</code>.</li>
      * <li>The consumption samples in <code>currentCreditConsumeList</code> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</p>
+     * <p>Queries the credit usage of users, credit packages, or agents by specified dimension.</p>
      * 
      * @param request DescribeCreditUsageInfoRequest
      * @return DescribeCreditUsageInfoResponse
@@ -377,16 +377,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports GET and POST methods.</li>
-     * <li>The <code>periods</code> parameter is in JSON array format. Each element is a <code>PeriodParam</code> object that contains the <code>periodUnit</code> and <code>baseTime</code> fields.</li>
-     * <li>The <code>resourceTypes</code> parameter is in JSON array format and contains multiple resource type strings.</li>
-     * <li>The <code>startTime</code> and <code>endTime</code> parameters are in timestamp format and specify the time range for the query.</li>
-     * <li>Pagination parameters include <code>nextToken</code>, <code>maxResults</code>, <code>pageNo</code>, and <code>pageSize</code>, which control the number and pagination of returned results.</li>
-     * <li>If the <code>resourceTypes</code> parameter contains invalid values or the <code>periods</code> parameter fails JSON parsing, a <code>SalesClientException</code> exception is thrown.</li>
+     * <li>This operation supports the GET and POST methods.</li>
+     * <li>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</li>
+     * <li>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</li>
+     * <li>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</li>
+     * <li>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</li>
+     * <li>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves resource deduction and usage statistics based on specified conditions.</p>
+     * <p>Retrieves statistics on resource deductions and usage under specified conditions.</p>
      * 
      * @param request DescribeDeductionStatisticRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -436,16 +436,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports GET and POST methods.</li>
-     * <li>The <code>periods</code> parameter is in JSON array format. Each element is a <code>PeriodParam</code> object that contains the <code>periodUnit</code> and <code>baseTime</code> fields.</li>
-     * <li>The <code>resourceTypes</code> parameter is in JSON array format and contains multiple resource type strings.</li>
-     * <li>The <code>startTime</code> and <code>endTime</code> parameters are in timestamp format and specify the time range for the query.</li>
-     * <li>Pagination parameters include <code>nextToken</code>, <code>maxResults</code>, <code>pageNo</code>, and <code>pageSize</code>, which control the number and pagination of returned results.</li>
-     * <li>If the <code>resourceTypes</code> parameter contains invalid values or the <code>periods</code> parameter fails JSON parsing, a <code>SalesClientException</code> exception is thrown.</li>
+     * <li>This operation supports the GET and POST methods.</li>
+     * <li>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</li>
+     * <li>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</li>
+     * <li>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</li>
+     * <li>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</li>
+     * <li>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves resource deduction and usage statistics based on specified conditions.</p>
+     * <p>Retrieves statistics on resource deductions and usage under specified conditions.</p>
      * 
      * @param request DescribeDeductionStatisticRequest
      * @return DescribeDeductionStatisticResponse
@@ -490,10 +490,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries deduction group information.</p>
+     * <p>Queries the information about deduction groups.</p>
      * 
      * @param request DescribeGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -561,10 +561,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries deduction group information.</p>
+     * <p>Queries the information about deduction groups.</p>
      * 
      * @param request DescribeGroupsRequest
      * @return DescribeGroupsResponse
@@ -576,7 +576,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</p>
+     * <p>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the renewal methods.</p>
@@ -643,7 +643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</p>
+     * <p>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the renewal methods.</p>
@@ -658,10 +658,88 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</p>
+     * <p>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</p>
+     * <p>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</p>
+     * 
+     * @param request DescribeInstancesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeInstancesResponse
+     */
+    public DescribeInstancesResponse describeInstancesWithOptions(DescribeInstancesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceIds)) {
+            query.put("InstanceIds", request.instanceIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.noResourceId)) {
+            query.put("NoResourceId", request.noResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.propertyKeyList)) {
+            query.put("PropertyKeyList", request.propertyKeyList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceIds)) {
+            query.put("ResourceIds", request.resourceIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
+            query.put("ResourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stateList)) {
+            query.put("StateList", request.stateList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeInstances"),
+            new TeaPair("version", "2021-12-21"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeInstancesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</p>
+     * 
+     * @param request DescribeInstancesRequest
+     * @return DescribeInstancesResponse
+     */
+    public DescribeInstancesResponse describeInstances(DescribeInstancesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeInstancesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</p>
      * 
      * @param request DescribeMultiPriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -705,10 +783,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</p>
+     * <p>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</p>
      * 
      * @param request DescribeMultiPriceRequest
      * @return DescribeMultiPriceResponse
@@ -851,11 +929,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This operation supports the GET and POST methods.</li>
-     * <li>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</li>
-     * <li>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</li>
-     * <li>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</li>
-     * <li>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</li>
-     * <li>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</li>
+     * <li>The <code>periods</code> parameter is in JSON array format. Each element is a <code>PeriodParam</code> object that contains the <code>periodUnit</code> and <code>baseTime</code> fields.</li>
+     * <li>The <code>resourceTypes</code> parameter is in JSON array format and contains multiple resource type strings.</li>
+     * <li>The <code>startTime</code> and <code>endTime</code> parameters are in timestamp format and specify the time range for the query.</li>
+     * <li>The pagination parameters include <code>nextToken</code>, <code>maxResults</code>, <code>pageNo</code>, and <code>pageSize</code>, which are used to control the number of returned results and pagination.</li>
+     * <li>If the <code>resourceTypes</code> parameter contains invalid values or the JSON parsing of the <code>periods</code> parameter fails, a <code>SalesClientException</code> is thrown.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -998,11 +1076,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This operation supports the GET and POST methods.</li>
-     * <li>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</li>
-     * <li>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</li>
-     * <li>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</li>
-     * <li>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</li>
-     * <li>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</li>
+     * <li>The <code>periods</code> parameter is in JSON array format. Each element is a <code>PeriodParam</code> object that contains the <code>periodUnit</code> and <code>baseTime</code> fields.</li>
+     * <li>The <code>resourceTypes</code> parameter is in JSON array format and contains multiple resource type strings.</li>
+     * <li>The <code>startTime</code> and <code>endTime</code> parameters are in timestamp format and specify the time range for the query.</li>
+     * <li>The pagination parameters include <code>nextToken</code>, <code>maxResults</code>, <code>pageNo</code>, and <code>pageSize</code>, which are used to control the number of returned results and pagination.</li>
+     * <li>If the <code>resourceTypes</code> parameter contains invalid values or the JSON parsing of the <code>periods</code> parameter fails, a <code>SalesClientException</code> is thrown.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1082,18 +1160,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</p>
-     * <h3>Before you begin</h3>
+     * <h2>Request description</h2>
+     * <p>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</p>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>The <code>AgentType</code> parameter specifies the type of Agent for which you want to set the quota, such as <code>JVSClaw</code> or <code>OpenClaw</code>.</li>
-     * <li>The <code>AgentIds</code> parameter is an array that can contain up to 100 Agent IDs.</li>
-     * <li>The <code>CreditQuota</code> parameter specifies the credit usage quota for each Agent.</li>
+     * <li>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</li>
+     * <li>The AgentIds parameter is an array that can contain up to 100 agent IDs.</li>
+     * <li>The CreditQuota parameter specifies the credit quota for each agent.</li>
      * </ul>
      * <h3>Examples</h3>
      * 
      * <b>summary</b> : 
-     * <p>Sets the credit usage quota for a specified Agent.</p>
+     * <p>Sets the credit quota for specified agents.</p>
      * 
      * @param request SetAgentCreditQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1141,18 +1219,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</p>
-     * <h3>Before you begin</h3>
+     * <h2>Request description</h2>
+     * <p>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</p>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>The <code>AgentType</code> parameter specifies the type of Agent for which you want to set the quota, such as <code>JVSClaw</code> or <code>OpenClaw</code>.</li>
-     * <li>The <code>AgentIds</code> parameter is an array that can contain up to 100 Agent IDs.</li>
-     * <li>The <code>CreditQuota</code> parameter specifies the credit usage quota for each Agent.</li>
+     * <li>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</li>
+     * <li>The AgentIds parameter is an array that can contain up to 100 agent IDs.</li>
+     * <li>The CreditQuota parameter specifies the credit quota for each agent.</li>
      * </ul>
      * <h3>Examples</h3>
      * 
      * <b>summary</b> : 
-     * <p>Sets the credit usage quota for a specified Agent.</p>
+     * <p>Sets the credit quota for specified agents.</p>
      * 
      * @param request SetAgentCreditQuotaRequest
      * @return SetAgentCreditQuotaResponse

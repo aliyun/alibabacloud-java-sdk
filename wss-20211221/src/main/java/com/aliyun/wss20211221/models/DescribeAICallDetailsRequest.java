@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class DescribeAICallDetailsRequest extends TeaModel {
     /**
-     * <p>业务版本，沿用售卖 BizType：ENTERPRISE 或 1 为企业版；BUSINESS 或 20 为商业版。未传默认企业版。</p>
+     * <p>The business edition. Valid values:</p>
+     * <ul>
+     * <li>ENTERPRISE or 1: Enterprise Edition.</li>
+     * <li>BUSINESS or 20: Business Edition.
+     * If this parameter is not specified, the default value is Enterprise Edition.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ENTERPRISE</p>
@@ -14,7 +19,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>带时区的 ISO 8601 结束时间，整秒精度，默认当前时间；应大于开始时间且不晚于当前时间，区间左闭右开。</p>
+     * <p>The end time of the query, exclusive. Specify the time in the ISO 8601 standard with a time zone, accurate to seconds. The default value is the current time. The time must be later than StartTime and cannot be later than the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-06T00:00:00+08:00</p>
@@ -23,7 +28,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>网关日志地域：cn-shanghai（国内）、cn-hongkong（香港）、ap-southeast-1（新加坡）、us-east-1（美国）；兼容 cn-hangzhou，仅查询路由等同 cn-shanghai；杭州预发实际数据地域为 cn-hangzhou。不传时使用当前站点默认地域；预发只查询预发日志，国内映射杭州预发，美国预发未配置时返回 ServiceUnavailable。</p>
+     * <p>The region for AI gateway logs. Supported regions include cn-shanghai (Shanghai), cn-hongkong (Hong Kong), ap-southeast-1 (Singapore), and us-east-1 (US East). The cn-hangzhou region is supported for compatibility, and queries are routed in the same way as cn-shanghai. If this parameter is not specified, the default value is cn-shanghai for the China site and ap-southeast-1 for the international site.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -32,7 +37,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String gatewayRegion;
 
     /**
-     * <p>可选请求模型 ID；不传或空白时不筛选，非空时精确匹配 custom_log.requestedModel 或 ai_log.request_model 任一字段，与 SearchRequestId、WyIds 等条件取交集。不按 ai_log.model 筛选，不支持模糊匹配。</p>
+     * <p>The ID of the requested model during the invocation for exact match. Fuzzy match is not supported. This ID may be different from the actual executed model Model returned in the response. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars.</p>
      * 
      * <strong>example:</strong>
      * <p>example-model</p>
@@ -41,7 +46,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String modelId;
 
     /**
-     * <p>页码，从 1 开始；分页偏移超过查询上限时返回 InvalidParameter。</p>
+     * <p>The page number. Pages start from 1. Default value: 1. The product of PageNumber and PageSize cannot exceed 1,000,000.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +55,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>每页返回数量，最大 50。</p>
+     * <p>The number of entries per page. Valid values: 1 to 50. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +64,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>可选请求 ID；不传或空白时不筛选，非空时精确匹配 SLS request_id，与 ModelId、WyIds 等条件取交集。不得包含控制字符或管道符。</p>
+     * <p>The model invocation request ID for exact match. This ID is different from the RequestId of the current API operation. If this parameter is not specified or is left empty, no filtering is performed. The value can be up to 128 characters in length and cannot contain control characters or vertical bars. This filter condition is combined with other filter conditions by using the AND operator.</p>
      * 
      * <strong>example:</strong>
      * <p>model-call-example-001</p>
@@ -68,7 +73,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String searchRequestId;
 
     /**
-     * <p>带时区的 ISO 8601 开始时间，整秒精度，默认 UTC+8 今日零点；不得早于当前时间按 UTC+8 回退 3 个自然月，区间不超过 30 天。</p>
+     * <p>The start time of the query, inclusive. Specify the time in the ISO 8601 format with a time zone, accurate to seconds. The default value is 00:00:00 of the current day in UTC+8. The time cannot be earlier than three calendar months before the current time, and the query time range cannot exceed 30 days.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-05T00:00:00+08:00</p>
@@ -77,7 +82,7 @@ public class DescribeAICallDetailsRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>可选用户 ID 列表，最多 50 项；不传或空数组时不筛选。非空时精确匹配 custom_log.wyId，列表内取 OR，与租户、BizType、SearchRequestId 和 ModelId 条件取 AND。每项去除首尾空白后为 1 至 128 个字符，不允许控制字符或管道符。</p>
+     * <p>The list of user IDs. You can specify up to 50 user IDs. If this parameter is not specified or an empty array is passed, no filtering is performed. The user IDs in the list are combined by using the OR operator, and this condition is combined with other filter conditions by using the AND operator.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;wy-example-001&quot;]</p>

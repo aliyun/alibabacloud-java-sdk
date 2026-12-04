@@ -20,7 +20,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The number of entries per page in the Settings for paging during a paged query.</p>
+     * <p>The number of entries per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -38,7 +38,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of core-hour package deduction details queried.</p>
+     * <p>The total number of deduction details of the core-hour package.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -47,7 +47,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
     public Long totalCount;
 
     /**
-     * <p>The total deducted core-hours.</p>
+     * <p>The total number of deducted core-hours.</p>
      * 
      * <strong>example:</strong>
      * <p>10.1</p>
@@ -65,7 +65,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
     public Long totalUsedTime;
 
     /**
-     * <p>The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.</p>
+     * <p>The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.</p>
      * 
      * <strong>example:</strong>
      * <p>10.0000</p>
@@ -180,7 +180,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public String deductionType;
 
         /**
-         * <p>The Cloud Desktop ID.</p>
+         * <p>The cloud desktop ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-6wye9optu0kag****</p>
@@ -228,7 +228,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
          * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>A specific instance ID</p>
+         * <p>Specific instance ID</p>
          */
         @NameInMap("InstanceId")
         public String instanceId;
@@ -243,7 +243,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public String instanceState;
 
         /**
-         * <p>The instance specifications for the deduction.</p>
+         * <p>The instance specifications of the deduction.</p>
          * 
          * <strong>example:</strong>
          * <p>ec.agentbay-pc</p>
@@ -252,7 +252,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The memory. Unit: MB.</p>
+         * <p>The memory size. Unit: MB.</p>
          * 
          * <strong>example:</strong>
          * <p>8192</p>
@@ -279,7 +279,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public String osType;
 
         /**
-         * <p>The ID of the credit package.</p>
+         * <p>The credit package ID.</p>
          * 
          * <strong>example:</strong>
          * <p>crp-xxx</p>
@@ -360,7 +360,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public Long usedTime;
 
         /**
-         * <p>The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.</p>
+         * <p>The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0000</p>
@@ -369,7 +369,7 @@ public class DescribePackageDeductionsResponseBody extends TeaModel {
         public String usedTimeDecimal;
 
         /**
-         * <p>The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.</p>
+         * <p>The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>

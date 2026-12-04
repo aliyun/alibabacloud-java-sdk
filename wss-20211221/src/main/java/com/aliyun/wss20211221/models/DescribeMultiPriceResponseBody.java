@@ -51,7 +51,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public Float discountPrice;
 
         /**
-         * <p>The module code.</p>
+         * <p>The code of the module.</p>
          * 
          * <strong>example:</strong>
          * <p>DesktopType</p>
@@ -60,16 +60,16 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String moduleCode;
 
         /**
-         * <p>The module name.</p>
+         * <p>The name of the module.</p>
          * 
          * <strong>example:</strong>
-         * <p>Enterprise Office - 8C32G</p>
+         * <p>Enterprise Office-8C32G</p>
          */
         @NameInMap("ModuleName")
         public String moduleName;
 
         /**
-         * <p>The module value.</p>
+         * <p>The value of the module.</p>
          * 
          * <strong>example:</strong>
          * <p>eds.enterprise_office.8c32g</p>
@@ -87,7 +87,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public Float originalPrice;
 
         /**
-         * <p>The savings plan discount price.</p>
+         * <p>The discount price of the savings plan.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -196,7 +196,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The savings plan recommended price.</p>
+         * <p>The recommended price of the savings plan.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -315,7 +315,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
 
     public static class DescribeMultiPriceResponseBodyPriceInfoPricePromotions extends TeaModel {
         /**
-         * <p>The promotion activity ID.</p>
+         * <p>The ID of the promotion activity.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -348,7 +348,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String optionCode;
 
         /**
-         * <p>The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.</p>
+         * <p>The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.</p>
          * 
          * <strong>example:</strong>
          * <p>10.00</p>
@@ -357,7 +357,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String priceBreakReduceValue;
 
         /**
-         * <p>The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.</p>
+         * <p>The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.</p>
          * 
          * <strong>example:</strong>
          * <p>100.00</p>
@@ -366,7 +366,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String priceBreakThreshold;
 
         /**
-         * <p>The description of the promotion.</p>
+         * <p>The description of the promotion information.</p>
          * 
          * <strong>example:</strong>
          * <p>Promotion</p>
@@ -375,7 +375,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String promotionDesc;
 
         /**
-         * <p>The promotion ID.</p>
+         * <p>The ID of the promotion activity.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -384,16 +384,16 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String promotionId;
 
         /**
-         * <p>The promotion name.</p>
+         * <p>The name of the promotion activity.</p>
          * 
          * <strong>example:</strong>
-         * <p>Promotion name</p>
+         * <p>Promotion activity name</p>
          */
         @NameInMap("PromotionName")
         public String promotionName;
 
         /**
-         * <p>Indicates whether the promotion is selected.</p>
+         * <p>Indicates whether the promotion activity is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -507,7 +507,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
 
     public static class DescribeMultiPriceResponseBodyPriceInfoPrice extends TeaModel {
         /**
-         * <p>The currency unit. CNY for the China site. USD for the international site.</p>
+         * <p>The currency unit. CNY for the Chinese site and USD for the international site.</p>
          * 
          * <strong>example:</strong>
          * <p>CNY</p>
@@ -547,6 +547,9 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
 
         /**
          * <p>The unsubscribed instances and pricing details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;ecd-1234567890abcdefg&quot;:100}</p>
          */
         @NameInMap("RefundInstanceIdPriceMap")
         public java.util.Map<String, Float> refundInstanceIdPriceMap;
@@ -651,7 +654,7 @@ public class DescribeMultiPriceResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The pricing rule ID. The value is an integer.</p>
+         * <p>The ID of the pricing rule. The value is an integer.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>

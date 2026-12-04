@@ -14,15 +14,15 @@ public class DescribeCreditUsageInfoRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The JSON string of the instance ID list. This parameter can be omitted when <code>UsageType</code> is set to <code>User</code>. Set it to the credit package instance ID when <code>UsageType</code> is <code>CreditPackage</code>, and the agent ID when <code>UsageType</code> is <code>Agent</code>.</p>
+     * <p>The JSON string of the instance ID list. This parameter can be omitted when <code>UsageType=User</code>. Pass the credit package instance ID when <code>UsageType=CreditPackage</code>, and pass the <code>AgentId</code> when <code>UsageType=Agent</code>.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The operator Scenarios type. Valid values:</p>
+     * <p>The scenarios for operator usage. Valid values:</p>
      * <ul>
-     * <li>Not specified or NaturalMonthlyOwn: Natural monthly exclusive.</li>
+     * <li>NaturalMonthlyOwn or not specified: Natural monthly exclusive.</li>
      * <li>JzYearlyShare: Jz annual shared.</li>
      * <li>JzYearlyOwn: Jz annual exclusive.</li>
      * </ul>
@@ -36,10 +36,10 @@ public class DescribeCreditUsageInfoRequest extends TeaModel {
     /**
      * <p>The usage type. Valid values:</p>
      * <ul>
-     * <li>User: Returns the used amount, remaining amount, and consumption trend of the currently active credit packages for the user.</li>
-     * <li>CreditPackage: Requires a credit package ID. Returns the total amount and remaining amount of the specified credit package.</li>
-     * <li>Agent: Requires an agent ID. Returns the cumulative credit usage, cumulative allocated quota, and the percentage between the two.</li>
-     * <li>EndUser: Requires a Wuying ID. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.</li>
+     * <li>User: Returns the used amount, remaining amount, and consumption trend of the user&quot;s currently active credit packages.</li>
+     * <li>CreditPackage: Requires CreditPackageId. Returns the total amount and remaining amount of the specified credit package.</li>
+     * <li>Agent: Requires AgentId. Returns the cumulative credit usage, cumulative allocated quota, and the percentage of both.</li>
+     * <li>EndUser: Requires the Wuying ID. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.</li>
      * </ul>
      * 
      * <strong>example:</strong>

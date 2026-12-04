@@ -5,23 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceAutoRenewalAttributeRequest extends TeaModel {
     /**
-     * <p>The auto-renewal status. Valid values:</p>
-     * <ul>
-     * <li>true: Auto-renewal is enabled.</li>
-     * <li>false: Auto-renewal is disabled.</li>
-     * </ul>
+     * <p>The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.</p>
      */
     @NameInMap("AutoRenewal")
     public Boolean autoRenewal;
 
     /**
-     * <p>The list of instance IDs for which to query the auto-renewal status.</p>
+     * <p>The list of instance IDs for which you want to query the auto-renewal status.</p>
      */
     @NameInMap("InstanceIdList")
     public java.util.List<String> instanceIdList;
 
     /**
-     * <p>The maximum number of entries to return per query.</p>
+     * <p>The maximum number of records to return for a single query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -30,7 +26,7 @@ public class DescribeInstanceAutoRenewalAttributeRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</p>
+     * <p>The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6k=</p>
@@ -57,7 +53,7 @@ public class DescribeInstanceAutoRenewalAttributeRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The resource type. Example: CorePackage indicates a core-hour package.</p>
+     * <p>The resource type. Valid value: CorePackage for core-hour packages.</p>
      * 
      * <strong>example:</strong>
      * <p>CorePackage</p>

@@ -51,7 +51,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The creation time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-01 00:00:00</p>
@@ -60,7 +60,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The end time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The end time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-31 23:59:59</p>
@@ -69,7 +69,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The expiration time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The expiration time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-31 23:59:59</p>
@@ -96,16 +96,16 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public String groupResourceType;
 
         /**
-         * <p>Indicates whether LingXiao is excluded.</p>
+         * <p>Specifies whether Lingxiao is not used.</p>
          */
         @NameInMap("NoLx")
         public Boolean noLx;
 
         /**
-         * <p>The source when LingXiao is excluded.</p>
+         * <p>The source when Lingxiao is not used.</p>
          * 
          * <strong>example:</strong>
-         * <p>无凌霄来源示例值</p>
+         * <p>Sample value for the source when Lingxiao is not used</p>
          */
         @NameInMap("NoLxSource")
         public String noLxSource;
@@ -129,7 +129,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The start time in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The start time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-01 00:00:00</p>
@@ -285,7 +285,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
 
     public static class DescribeDeductionStatisticResponseBodyDataDeductions extends TeaModel {
         /**
-         * <p>The consumption duration, in seconds.</p>
+         * <p>The consumption duration in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>7000</p>
@@ -294,7 +294,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
         public Long consumeSecond;
 
         /**
-         * <p>The deduction date in the YYYY-MM-DD format.</p>
+         * <p>The deduction date. The format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-01</p>
@@ -344,7 +344,7 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
 
     public static class DescribeDeductionStatisticResponseBodyDataUsages extends TeaModel {
         /**
-         * <p><strong>The consumption duration, in seconds.</strong></p>
+         * <p><strong>The consumption duration in seconds.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>6000</p>
@@ -403,19 +403,19 @@ public class DescribeDeductionStatisticResponseBody extends TeaModel {
 
     public static class DescribeDeductionStatisticResponseBodyData extends TeaModel {
         /**
-         * <p><strong>The list of available core-hour package resources.</strong></p>
+         * <p><strong>The active core-hour package resources.</strong></p>
          */
         @NameInMap("AvailableCorePackages")
         public java.util.List<DescribeDeductionStatisticResponseBodyDataAvailableCorePackages> availableCorePackages;
 
         /**
-         * <p>The deduction details.</p>
+         * <p>The details of the deduction data.</p>
          */
         @NameInMap("Deductions")
         public java.util.List<DescribeDeductionStatisticResponseBodyDataDeductions> deductions;
 
         /**
-         * <p><strong>The list of usage records.</strong></p>
+         * <p><strong>The usage list.</strong></p>
          */
         @NameInMap("Usages")
         public java.util.List<DescribeDeductionStatisticResponseBodyDataUsages> usages;

@@ -29,7 +29,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</p>
+     * <p>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</p>
      * 
      * <strong>example:</strong>
      * <p>fb4dc579c48ffbea</p>
@@ -38,7 +38,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public String consumeWyId;
 
     /**
-     * <p>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</p>
+     * <p>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</p>
      */
     @NameInMap("ConsumeWyIds")
     public java.util.List<String> consumeWyIds;
@@ -68,7 +68,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The list of resource group types.</p>
+     * <p>The list of group resource types.</p>
      */
     @NameInMap("GroupResourceTypes")
     public java.util.List<String> groupResourceTypes;
@@ -92,7 +92,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public String instanceIdType;
 
     /**
-     * <p>The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.</p>
+     * <p>The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
@@ -122,7 +122,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.</p>
+     * <p>The number of entries per page in the paging settings for a paged query. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -170,7 +170,7 @@ public class DescribePackageDeductionsRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</p>
+     * <p>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</p>
      * 
      * <strong>example:</strong>
      * <p>fb4dc579c48ffbea</p>

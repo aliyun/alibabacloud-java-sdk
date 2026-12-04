@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCreditPackageAgentsRequest extends TeaModel {
     /**
-     * <p>A JSON string of the AgentId list. Example: <code>[&quot;agent-1&quot;,&quot;agent-2&quot;]</code>.</p>
+     * <p>The JSON string of the agent ID list. Example: <code>[&quot;agent-1&quot;,&quot;agent-2&quot;]</code>.</p>
      */
     @NameInMap("AgentIds")
     public java.util.List<String> agentIds;
@@ -29,7 +29,7 @@ public class DescribeCreditPackageAgentsRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -38,7 +38,7 @@ public class DescribeCreditPackageAgentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the <code>nextToken</code> value from the previous response.</p>
+     * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <code>nextToken</code> value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>

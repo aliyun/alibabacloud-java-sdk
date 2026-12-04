@@ -20,7 +20,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.</p>
+     * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <code>nextToken</code> value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -38,7 +38,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The Settings for the number of entries per page during paging in a paged query.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -65,7 +65,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
     public Long totalCount;
 
     /**
-     * <p>The total usage duration. Unit: seconds. Do not use this field in AI scenarios.</p>
+     * <p>The total usage duration. Unit: seconds. Do not use this field for AI scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>100000</p>
@@ -74,7 +74,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
     public Long totalUsedTime;
 
     /**
-     * <p>The total used credits that meet the conditions.</p>
+     * <p>The total credits used that meet the specified conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1.23</p>
@@ -161,7 +161,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
 
     public static class DescribeRunIdDeductionsResponseBodyDeductions extends TeaModel {
         /**
-         * <p>The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.</p>
+         * <p>The agent type. Valid values: <code>CREDIT_PACKAGE</code>, <code>JVS_CLAW</code>, <code>OPEN_CLAW</code>, and <code>JVS_COPILOT</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenClaw</p>
@@ -170,7 +170,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
         public String agentType;
 
         /**
-         * <p>The end time of the period. The time is in ISO 8601 format and displayed in UTC.</p>
+         * <p>The end time of the period. The time is in ISO 8601 format and UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-07-31T03:00Z</p>
@@ -206,7 +206,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
         public String model;
 
         /**
-         * <p>The ID of the credit or package.</p>
+         * <p>The credit or package ID.</p>
          * 
          * <strong>example:</strong>
          * <p>crp-xxx</p>
@@ -242,7 +242,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
         public String runId;
 
         /**
-         * <p>The start time. The time is in ISO 8601 format and displayed in UTC.</p>
+         * <p>The start time. The time is in ISO 8601 format and UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-16T02:10:00Z</p>
@@ -260,7 +260,7 @@ public class DescribeRunIdDeductionsResponseBody extends TeaModel {
         public String summary;
 
         /**
-         * <p>The usage duration. Unit: seconds. Do not use this field in AI scenarios.</p>
+         * <p>The usage duration. Unit: seconds. Do not use this field for AI scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>360000000</p>

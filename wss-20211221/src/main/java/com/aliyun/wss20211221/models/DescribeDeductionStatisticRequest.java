@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDeductionStatisticRequest extends TeaModel {
     /**
-     * <p>The end time of the query. UNIX timestamp, in milliseconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1749176040000</p>
@@ -14,13 +14,13 @@ public class DescribeDeductionStatisticRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The list of instance IDs in JSON array format.</p>
+     * <p>The list of instance IDs. The value is a JSON array.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The list of time periods in JSON array format. Each element is a <code>PeriodParam</code> object.</p>
+     * <p>The list of time periods. The value is a JSON array, and each element is a PeriodParam object.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -29,13 +29,13 @@ public class DescribeDeductionStatisticRequest extends TeaModel {
     public java.util.List<DescribeDeductionStatisticRequestPeriods> periods;
 
     /**
-     * <p>The list of resource types in JSON array format.</p>
+     * <p>The list of resource types. The value is a JSON array.</p>
      */
     @NameInMap("ResourceTypes")
     public java.util.List<String> resourceTypes;
 
     /**
-     * <p>The start time of the query. UNIX timestamp, in milliseconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1774022400000</p>
@@ -90,7 +90,7 @@ public class DescribeDeductionStatisticRequest extends TeaModel {
 
     public static class DescribeDeductionStatisticRequestPeriods extends TeaModel {
         /**
-         * <p>The base time in the YYYY-MM-DD format.</p>
+         * <p>The base time. The format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-01-01</p>
@@ -99,7 +99,7 @@ public class DescribeDeductionStatisticRequest extends TeaModel {
         public String baseTime;
 
         /**
-         * <p>The time period unit. For more information, see the <code>PeriodUnit</code> enumeration.</p>
+         * <p>The unit of the time period. For more information, see the PeriodUnit enum.</p>
          * 
          * <strong>example:</strong>
          * <p>Year</p>

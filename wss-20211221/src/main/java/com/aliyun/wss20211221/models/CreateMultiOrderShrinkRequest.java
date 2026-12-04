@@ -30,6 +30,9 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
 
     /**
      * <p>The extended properties.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;PackageUsedUpStrategyKey&quot;:&quot;Postpaid&quot;}</p>
      */
     @NameInMap("Properties")
     public String propertiesShrink;
@@ -116,9 +119,9 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
          * </li>
          * <li>RootDiskSize (GiB): 80</li>
          * <li>RootDiskCategory: [Enum] <ul>
-         * <li>cloud_efficiency (ultra cloud disk)</li>
-         * <li>cloud_auto (ESSD AutoPL cloud disk)</li>
-         * <li>cloud_essd (enhanced standard SSD, supported only by specific instance types)</li>
+         * <li>cloud_efficiency (Ultra cloud disk)</li>
+         * <li>cloud_auto (Auto cloud disk)</li>
+         * <li>cloud_essd (Enhanced standard SSD, supported only by specific instance types)</li>
          * </ul>
          * </li>
          * <li>RootPerformanceLevel: [Enum] <ul>
@@ -206,7 +209,7 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
         public java.util.List<CreateMultiOrderShrinkRequestOrderItemsComponents> components;
 
         /**
-         * <p>The list of instance IDs.</p>
+         * <p>The instance IDs.</p>
          */
         @NameInMap("InstanceIds")
         public java.util.List<String> instanceIds;
@@ -223,9 +226,9 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
         /**
          * <p>The subscription period. Valid values:</p>
          * <ul>
-         * <li><p>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values are 1, 2, 3, and 5.</p>
+         * <li><p>When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.</p>
          * </li>
-         * <li><p>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values are 1, 2, 3, and 6.</p>
+         * <li><p>When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.</p>
          * </li>
          * </ul>
          * 
@@ -236,7 +239,7 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
         public Integer period;
 
         /**
-         * <p>The unit of the subscription period for the subscription instance.</p>
+         * <p>The unit of the subscription period for subscription instances.</p>
          * <blockquote>
          * <p>This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.</p>
          * </blockquote>
@@ -248,7 +251,7 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
         public String periodUnit;
 
         /**
-         * <p>The ID of the promotion.</p>
+         * <p>The promotion ID.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -257,9 +260,9 @@ public class CreateMultiOrderShrinkRequest extends TeaModel {
         public String promotionId;
 
         /**
-         * <p>The list of resource IDs.</p>
+         * <p>The resource IDs.</p>
          * <blockquote>
-         * <p>For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to <code>create</code>.</p>
+         * <p>For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.</p>
          * </blockquote>
          */
         @NameInMap("ResourceIds")

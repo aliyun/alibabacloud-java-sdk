@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
     /**
-     * <p>The agent list.</p>
+     * <p>The list of agents.</p>
      */
     @NameInMap("Agents")
     public java.util.List<DescribeCreditPackageAgentsResponseBodyAgents> agents;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the <code>nextToken</code> value from the previous response.</p>
+     * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <code>nextToken</code> value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -29,7 +29,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request trace ID, which is used for troubleshooting.</p>
+     * <p>The request tracking ID for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxx-xxxx-xxxx</p>
@@ -85,7 +85,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The time when the instance was created, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The instance creation time in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-01 10:00:00</p>
@@ -94,7 +94,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
         public String createdTime;
 
         /**
-         * <p><strong>The ID of the currently active credit package instance.</strong></p>
+         * <p><strong>ID of the currently active credit package instance</strong></p>
          * 
          * <strong>example:</strong>
          * <p>cp-inst-001</p>
@@ -121,7 +121,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p><strong>The total number of credits.</strong></p>
+         * <p><strong>Total credits</strong></p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -130,7 +130,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
         public Long totalCredit;
 
         /**
-         * <p><strong>The number of credits used.</strong></p>
+         * <p><strong>Used credits</strong></p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -139,7 +139,7 @@ public class DescribeCreditPackageAgentsResponseBody extends TeaModel {
         public Long usedCredit;
 
         /**
-         * <p><strong>The alert threshold percentage (0–100).</strong></p>
+         * <p><strong>Alert threshold percentage (0-100)</strong></p>
          * 
          * <strong>example:</strong>
          * <p>80</p>

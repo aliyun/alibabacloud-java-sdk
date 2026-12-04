@@ -20,7 +20,7 @@ public class DescribeMultiPriceRequest extends TeaModel {
     public String orderType;
 
     /**
-     * <p>The package code. You do not need to specify this parameter for non-package types.</p>
+     * <p>The package code. This parameter is not required for non-package types.</p>
      * 
      * <strong>example:</strong>
      * <p>pacakge</p>
@@ -29,7 +29,7 @@ public class DescribeMultiPriceRequest extends TeaModel {
     public String packageCode;
 
     /**
-     * <p>The user ID for resource ownership in the reseller pattern. You do not need to specify this parameter for non-reseller patterns.</p>
+     * <p>The user ID for resource ownership in the reseller pattern. This parameter is not required for non-reseller patterns.</p>
      * 
      * <strong>example:</strong>
      * <p>182864463481****</p>
@@ -86,37 +86,37 @@ public class DescribeMultiPriceRequest extends TeaModel {
 
         /**
          * <p>The value of the module.</p>
-         * <p>The following section describes the sample values and valid values of each key for the Enterprise Edition monthly package:</p>
+         * <p>The following list provides the sample values and valid values for each key of the Enterprise Edition monthly package:</p>
          * <ul>
          * <li>RegionId: cn-shanghai</li>
          * <li>InstanceType: eds.enterprise_office.4c8g</li>
-         * <li>DurationType (hours): Valid values: <ul>
+         * <li>DurationType (hours): [Enum] <ul>
          * <li>120</li>
          * <li>250</li>
          * </ul>
          * </li>
-         * <li>OsType: Valid values: <ul>
+         * <li>OsType: [Enum] <ul>
          * <li>Windows</li>
          * <li>Linux</li>
          * </ul>
          * </li>
          * <li>RootDiskSize (GiB): 80</li>
-         * <li>RootDiskCategory: Valid values: <ul>
+         * <li>RootDiskCategory: [Enum] <ul>
          * <li>cloud_efficiency (ultra cloud disk)</li>
-         * <li>cloud_auto (ESSD AutoPL cloud disk)</li>
+         * <li>cloud_auto (extreme cloud disk)</li>
          * <li>cloud_essd (enhanced standard SSD, supported only by specific instance types)</li>
          * </ul>
          * </li>
-         * <li>RootPerformanceLevel: Valid values: <ul>
+         * <li>RootPerformanceLevel: [Enum] <ul>
          * <li>PL0</li>
          * <li>PL1</li>
          * <li>PL2</li>
          * <li>PL3</li>
          * </ul>
          * </li>
-         * <li>DataDiskSize (GiB): Same as RootDiskSize.</li>
-         * <li>DataDiskCategory: Same as RootDiskCategory.</li>
-         * <li>DataPerformanceLevel: Same as RootPerformanceLevel.</li>
+         * <li>DataDiskSize (GiB): Same as RootDiskSize</li>
+         * <li>DataDiskCategory: Same as RootDiskCategory</li>
+         * <li>DataPerformanceLevel: Same as RootPerformanceLevel</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -165,7 +165,7 @@ public class DescribeMultiPriceRequest extends TeaModel {
         public java.util.List<DescribeMultiPriceRequestOrderItemsComponents> components;
 
         /**
-         * <p>The extended data of the order item, which is passed as a JSON string. The structure varies based on the order scenario. For the billing method change scenario, you can pass the instance and the list of target billing methods. If no extended data is required, you can leave this parameter empty.</p>
+         * <p>The extended data of the order entry, passed as a JSON string. The structure varies depending on the order scenario. For the billing method conversion scenario, you can pass the instance and the list of target billing methods. If there is no extended data, you can leave this parameter empty.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;resourceType&quot;:&quot;Desktop&quot;,&quot;chargeType&quot;:&quot;POSTPAY&quot;,&quot;instanceId&quot;:&quot;ecd-6wye9optu0kag****&quot;}]</p>
@@ -182,9 +182,9 @@ public class DescribeMultiPriceRequest extends TeaModel {
         /**
          * <p>The subscription period. Valid values:</p>
          * <ul>
-         * <li><p>When <code>PeriodUnit</code> is set to <code>Year</code>: 1, 2, and 3.</p>
+         * <li><p>If <code>PeriodUnit</code> is set to <code>Year</code>, valid values are 1, 2, and 3.</p>
          * </li>
-         * <li><p>When <code>PeriodUnit</code> is set to <code>Month</code>: 1, 2, 3, and 6.</p>
+         * <li><p>If <code>PeriodUnit</code> is set to <code>Month</code>, valid values are 1, 2, 3, and 6.</p>
          * </li>
          * </ul>
          * 
@@ -240,7 +240,7 @@ public class DescribeMultiPriceRequest extends TeaModel {
         public String savingPlanPeriod;
 
         /**
-         * <p>The unified expiration date, which can be a day from the 1st to the 28th of a month. If you do not specify this parameter, the instance is renewed in the standard way.</p>
+         * <p>The unified expiration date, which can be a day from the 1st to the 28th of each month. If this parameter is not specified, the renewal is processed as a regular renewal.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>

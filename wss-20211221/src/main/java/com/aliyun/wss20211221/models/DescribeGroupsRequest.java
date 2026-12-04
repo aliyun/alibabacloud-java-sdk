@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeGroupsRequest extends TeaModel {
     /**
-     * <p>The end time of the period.</p>
+     * <p>The end time of the cycle. Use a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
-     * <p>2026-03-28T02:06:00Z</p>
+     * <p>1785205179000</p>
      */
     @NameInMap("EndTime")
     public Long endTime;
@@ -60,10 +60,10 @@ public class DescribeGroupsRequest extends TeaModel {
     public java.util.List<String> resourceIds;
 
     /**
-     * <p>The start time of the period.</p>
+     * <p>The start time of the cycle. Use a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
-     * <p>2026-03-25 10:26:44</p>
+     * <p>1785205179000</p>
      */
     @NameInMap("StartTime")
     public Long startTime;
@@ -75,10 +75,14 @@ public class DescribeGroupsRequest extends TeaModel {
     public java.util.List<String> states;
 
     /**
-     * <p>The effective period used for the query.</p>
+     * <p>Specifies whether to query by the effective cycle of the resource. Valid values:</p>
+     * <ul>
+     * <li>true: Uses StartTime and EndTime to filter the start time of the cycle.</li>
+     * <li>false: Filters the creation time.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
-     * <p>true/false</p>
+     * <p>true</p>
      */
     @NameInMap("TimeUsingPeriod")
     public Boolean timeUsingPeriod;
