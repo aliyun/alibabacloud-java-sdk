@@ -147,7 +147,7 @@ public class ListCasCertificatesResponseBody extends TeaModel {
         public String notAfter;
 
         /**
-         * <p>The region where the certificate is located. Valid values: <strong>cn-hangzhou</strong> and <strong>ap-southeast-1</strong>.</p>
+         * <p>The region where the certificate resides. Valid values: <strong>cn-hangzhou</strong> and <strong>ap-southeast-1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-southeast-1</p>

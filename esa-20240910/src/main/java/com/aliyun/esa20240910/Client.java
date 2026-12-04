@@ -16251,7 +16251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of SSL certificates.</p>
+     * <p>Queries the list of certificates in SSL Certificates Service.</p>
      * 
      * @param request ListCasCertificatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16260,6 +16260,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListCasCertificatesResponse listCasCertificatesWithOptions(ListCasCertificatesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.domainName)) {
+            query.put("DomainName", request.domainName);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
             query.put("PageNumber", request.pageNumber);
         }
@@ -16295,7 +16299,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of SSL certificates.</p>
+     * <p>Queries the list of certificates in SSL Certificates Service.</p>
      * 
      * @param request ListCasCertificatesRequest
      * @return ListCasCertificatesResponse

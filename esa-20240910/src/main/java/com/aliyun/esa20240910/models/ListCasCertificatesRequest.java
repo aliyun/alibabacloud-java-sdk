@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListCasCertificatesRequest extends TeaModel {
     /**
-     * <p>The current page number. Default value: <strong>1</strong>.</p>
+     * <p>The domain name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="http://www.example.com">www.example.com</a></p>
+     */
+    @NameInMap("DomainName")
+    public String domainName;
+
+    /**
+     * <p>The page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +23,7 @@ public class ListCasCertificatesRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: an integer from 1 to 1000.</p>
+     * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +32,7 @@ public class ListCasCertificatesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The keyword used to perform a fuzzy match on certificate names.</p>
+     * <p>The keyword used for a fuzzy match on certificate names.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun</p>
@@ -37,6 +46,14 @@ public class ListCasCertificatesRequest extends TeaModel {
     public static ListCasCertificatesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListCasCertificatesRequest self = new ListCasCertificatesRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListCasCertificatesRequest setDomainName(String domainName) {
+        this.domainName = domainName;
+        return this;
+    }
+    public String getDomainName() {
+        return this.domainName;
     }
 
     public ListCasCertificatesRequest setPageNumber(Long pageNumber) {
