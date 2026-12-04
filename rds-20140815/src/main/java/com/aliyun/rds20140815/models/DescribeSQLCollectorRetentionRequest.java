@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSQLCollectorRetentionRequest extends TeaModel {
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class DescribeSQLCollectorRetentionRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.</p>
+     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to obtain the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

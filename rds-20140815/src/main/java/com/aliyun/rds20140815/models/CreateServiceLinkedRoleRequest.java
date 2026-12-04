@@ -8,7 +8,7 @@ public class CreateServiceLinkedRoleRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call DescribeRegions to query the available regions.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query available regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,9 +26,9 @@ public class CreateServiceLinkedRoleRequest extends TeaModel {
     /**
      * <p>The service-linked role. Valid values:</p>
      * <ul>
-     * <li><strong>AliyunServiceRoleForRds</strong>: the service-linked role associate with ApsaraDB RDS for MySQL.</li>
-     * <li><strong>AliyunServiceRoleForRdsPgsqlOnEcs</strong>: the service-linked role associate with ApsaraDB RDS for PostgreSQL.</li>
-     * <li><strong>AliyunServiceRoleForRDSProxyOnEcs</strong>: the service-linked role associate with the database proxy of ApsaraDB RDS for PostgreSQL.</li>
+     * <li><strong>AliyunServiceRoleForRds</strong>: the service-linked role for ApsaraDB RDS for MySQL.</li>
+     * <li><strong>AliyunServiceRoleForRdsPgsqlOnEcs</strong>: the service-linked role for ApsaraDB RDS for PostgreSQL.</li>
+     * <li><strong>AliyunServiceRoleForRDSProxyOnEcs</strong>: the service-linked role for the ApsaraDB RDS for PostgreSQL database proxy.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

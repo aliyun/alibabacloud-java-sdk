@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAvailableClassesResponseBody extends TeaModel {
     /**
-     * <p>The list of available instance specifications.</p>
+     * <p>The available instance types for the instance.</p>
      */
     @NameInMap("DBInstanceClasses")
     public java.util.List<DescribeAvailableClassesResponseBodyDBInstanceClasses> DBInstanceClasses;
@@ -60,7 +60,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
         public Integer minValue;
 
         /**
-         * <p>The minimum step size for adjusting the storage space. The storage space increases in fixed increments of 5 GB.</p>
+         * <p>The minimum step size for adjusting the storage space. The storage space increases in increments of 5 GB.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -101,7 +101,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
 
     public static class DescribeAvailableClassesResponseBodyDBInstanceClasses extends TeaModel {
         /**
-         * <p>The instance specification.</p>
+         * <p>The instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>rds.mysql.c1.large</p>
@@ -110,7 +110,7 @@ public class DescribeAvailableClassesResponseBody extends TeaModel {
         public String DBInstanceClass;
 
         /**
-         * <p>The instance storage range.</p>
+         * <p>The instance storage space range.</p>
          */
         @NameInMap("DBInstanceStorageRange")
         public DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange DBInstanceStorageRange;

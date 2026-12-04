@@ -124,10 +124,10 @@ public class DescribeCloudMigrationResultResponseBody extends TeaModel {
          * <ul>
          * <li><strong>precheck</strong>: precheck</li>
          * <li><strong>basebackup</strong>: full backup</li>
-         * <li><strong>startup</strong>: link setup</li>
+         * <li><strong>startup</strong>: link building</li>
          * <li><strong>increment</strong>: incremental synchronization</li>
-         * <li><strong>switch</strong>: cloud cutover</li>
-         * <li><strong>success</strong>: cloud migration completed</li>
+         * <li><strong>switch</strong>: switchover</li>
+         * <li><strong>success</strong>: migration completed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -140,7 +140,7 @@ public class DescribeCloudMigrationResultResponseBody extends TeaModel {
          * <p>The replication task information.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Status\&quot;:\&quot;streaming\&quot;,\&quot;ReceiveStartLsn\&quot;:\&quot;0/3000000\&quot;,\&quot;ReceivedTli\&quot;:\&quot;1\&quot;,\&quot;LatestEndTime\&quot;:\&quot;2022-02-25 17:03:59.3344+08\&quot;,\&quot;Synced\&quot;:\&quot;true\&quot;,\&quot;IsSlave\&quot;:\&quot;true\&quot;,\&quot;ReplayTimestamp\&quot;:\&quot;null\&quot;,\&quot;LastMsgSendTime\&quot;:\&quot;2022-03-01 14:42:57.967537+08\&quot;,\&quot;Conninfo\&quot;:\&quot;user=migratetest password=******** channel_binding=prefer dbname=replication host=172.16.254.203 port=5432 application_name=rds_db_instance fallback_application_name=walreceiver sslmode=prefer sslcompression=1 sslsni=1 ssl_min_protocol_version=TLSv1.2 gssencmode=prefer krbsrvname=postgres target_session_attrs=any\&quot;,\&quot;LastMsgReceiptTime\&quot;:\&quot;2022-03-01 14:42:57.96727+08\&quot;,\&quot;LatestEndLsn\&quot;:\&quot;0/3000148\&quot;,\&quot;ReceivedLsn\&quot;:\&quot;0/3000148\&quot;,\&quot;ReplayLsn\&quot;:\&quot;0/3000148\&quot;,\&quot;ReceiveStartTli\&quot;:\&quot;1\&quot;,\&quot;ReplayLag\&quot;:\&quot;0\&quot;}</p>
+         * <p>{&quot;Status&quot;:&quot;streaming&quot;,&quot;ReceiveStartLsn&quot;:&quot;0/3000000&quot;,&quot;ReceivedTli&quot;:&quot;1&quot;,&quot;LatestEndTime&quot;:&quot;2022-02-25 17:03:59.3344+08&quot;,&quot;Synced&quot;:&quot;true&quot;,&quot;IsSlave&quot;:&quot;true&quot;,&quot;ReplayTimestamp&quot;:&quot;null&quot;,&quot;LastMsgSendTime&quot;:&quot;2022-03-01 14:42:57.967537+08&quot;,&quot;Conninfo&quot;:&quot;user=migratetest password=******** channel_binding=prefer dbname=replication host=172.16.254.203 port=5432 application_name=rds_db_instance fallback_application_name=walreceiver sslmode=prefer sslcompression=1 sslsni=1 ssl_min_protocol_version=TLSv1.2 gssencmode=prefer krbsrvname=postgres target_session_attrs=any&quot;,&quot;LastMsgReceiptTime&quot;:&quot;2022-03-01 14:42:57.96727+08&quot;,&quot;LatestEndLsn&quot;:&quot;0/3000148&quot;,&quot;ReceivedLsn&quot;:&quot;0/3000148&quot;,&quot;ReplayLsn&quot;:&quot;0/3000148&quot;,&quot;ReceiveStartTli&quot;:&quot;1&quot;,&quot;ReplayLag&quot;:&quot;0&quot;}</p>
          */
         @NameInMap("ReplicationInfo")
         public String replicationInfo;
@@ -152,7 +152,7 @@ public class DescribeCloudMigrationResultResponseBody extends TeaModel {
          * <li><strong>catchup</strong>: catching up</li>
          * <li><strong>streaming</strong>: streaming</li>
          * <li><strong>disconnect</strong>: disconnected</li>
-         * <li><strong>finish</strong>: completed</li>
+         * <li><strong>finish</strong>: finished</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,7 +211,7 @@ public class DescribeCloudMigrationResultResponseBody extends TeaModel {
         public Long sourcePort;
 
         /**
-         * <p>The cutover time.</p>
+         * <p>The switchover time.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-01T06:40:51Z</p>
@@ -220,7 +220,7 @@ public class DescribeCloudMigrationResultResponseBody extends TeaModel {
         public String switchTime;
 
         /**
-         * <p>A reserved parameter. The value is empty.</p>
+         * <p>A reserved parameter. The query result is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>

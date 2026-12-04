@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AllocateInstancePublicConnectionRequest extends TeaModel {
     /**
-     * <p>The TDS port number of Babelfish for RDS PostgreSQL.</p>
+     * <p>The TDS port number for Babelfish for ApsaraDB RDS for PostgreSQL.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for RDS PostgreSQL, see <a href="https://help.aliyun.com/document_detail/428613.html">Introduction to Babelfish</a>.</p>
+     * <p>This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see <a href="https://help.aliyun.com/document_detail/428613.html">Babelfish overview</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class AllocateInstancePublicConnectionRequest extends TeaModel {
     public String babelfishPort;
 
     /**
-     * <p>The prefix of the public endpoint. The complete public endpoint is in the format of <code>Prefix.DPI engine.rds.aliyuncs.com</code>. Example: <code>test1234.mysql.rds.aliyuncs.com</code>.</p>
+     * <p>The prefix of the public endpoint. A complete public endpoint is in the following format: <code>Prefix.Engine name.rds.aliyuncs.com</code>. Example: <code>test1234.mysql.rds.aliyuncs.com</code>.</p>
      * <blockquote>
-     * <p>The prefix must be 5 to 40 characters in length and cannot contain Chinese characters or invalid characters (\~!#%^&amp;*=+|{}\&quot;:&quot;,&lt;&gt;/?). The prefix can contain letters, digits, and hyphens (-).</p>
+     * <p>The prefix must be 5 to 40 characters in length and cannot contain Chinese characters or invalid characters (~!#%^&amp;*=+|{};:&quot;&quot;,&lt;&gt;/?). Use letters, digits, and hyphens (-).</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +30,7 @@ public class AllocateInstancePublicConnectionRequest extends TeaModel {
     public String connectionStringPrefix;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class AllocateInstancePublicConnectionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in a dedicated cluster belongs.</p>
+     * <p>The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in the dedicated cluster belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rgc-bp1tkv8****</p>
@@ -57,7 +57,7 @@ public class AllocateInstancePublicConnectionRequest extends TeaModel {
     /**
      * <p>The PgBouncer port.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances.</p>
+     * <p>This parameter applies only to ApsaraDB RDS for PostgreSQL instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

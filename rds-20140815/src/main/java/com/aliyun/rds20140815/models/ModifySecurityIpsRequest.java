@@ -6,8 +6,8 @@ import com.aliyun.tea.*;
 public class ModifySecurityIpsRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the batch modification mode. Valid values:</p>
-     * <p>true: batch mode. Modifies multiple whitelist groups at a time based on the GroupItems parameter. In this case, the single-group parameters such as SecurityIps, DBInstanceIPArrayName, and DBInstanceIPArrayAttribute do not take effect.</p>
-     * <p>false: single-group mode. Modifies a single whitelist group based on parameters such as SecurityIps. This is the default value.</p>
+     * <p>true: enables the batch modification mode. You can modify multiple IP whitelist groups at a time based on the GroupItems parameter. In this case, the SecurityIps, DBInstanceIPArrayName, and DBInstanceIPArrayAttribute parameters for a single group do not take effect.</p>
+     * <p>false: disables the batch modification mode. You can modify a single IP whitelist group based on parameters such as SecurityIps. This is the default value.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -19,7 +19,7 @@ public class ModifySecurityIpsRequest extends TeaModel {
      * <p>The attribute of the IP whitelist group.</p>
      * <ul>
      * <li>If you do not specify this parameter, the group is a regular group. This is the default value.</li>
-     * <li>If you set this parameter to <code>hidden</code>, the group is a system-generated group used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Deleting or modifying these groups causes services such as DMS, DTS, and DAS to fail to access the ApsaraDB RDS instance. Proceed with caution.</li>
+     * <li>If you set this parameter to <code>hidden</code>, the group is a system-generated group that is used by services such as Data Management (DMS), Data Transmission Service (DTS), and Database Autonomy Service (DAS). These groups are not displayed in the console. If you delete or modify these groups, services such as DMS, DTS, and DAS cannot access the ApsaraDB RDS instance. Proceed with caution.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,9 +51,9 @@ public class ModifySecurityIpsRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of read-only instances to which the whitelist is synchronized.</p>
+     * <p>The list of read-only instances to which the IP whitelist is synchronized.</p>
      * <ul>
-     * <li>This parameter applies only to ApsaraDB RDS for PostgreSQL instances for which read-only instances are created.</li>
+     * <li>This parameter applies only to ApsaraDB RDS for PostgreSQL instances that have read-only instances.</li>
      * <li>If multiple read-only instances exist, separate their IDs with commas (,).</li>
      * </ul>
      * 
@@ -64,7 +64,7 @@ public class ModifySecurityIpsRequest extends TeaModel {
     public String freshWhiteListReadins;
 
     /**
-     * <p>The details of the whitelist groups. This parameter is required when BatchMode is set to true. In each group, GroupName is required and must be unique. You must specify at least one of SecurityIPList and GroupTag.</p>
+     * <p>The details of the IP whitelist groups. This parameter is required when BatchMode is set to true. The GroupName parameter is required and must be unique for each group. You must specify at least one of the SecurityIPList and GroupTag parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;GroupName&quot;:&quot;default&quot;,&quot;SecurityIPList&quot;:&quot;127.0.0.1&quot;},{&quot;GroupName&quot;:&quot;test&quot;,&quot;SecurityIPList&quot;:&quot;10.23.XX.XX,10.24.XX.XX&quot;}]</p>
@@ -75,9 +75,9 @@ public class ModifySecurityIpsRequest extends TeaModel {
     /**
      * <p>The modification mode. Valid values:</p>
      * <ul>
-     * <li><strong>Cover</strong>: overwrites the original IP whitelist with the value of the <strong>SecurityIps</strong> parameter. This is the default value.</li>
-     * <li><strong>Append</strong>: appends the IP addresses specified in the <strong>SecurityIps</strong> parameter to the original IP whitelist.</li>
-     * <li><strong>Delete</strong>: deletes the IP addresses specified in the <strong>SecurityIps</strong> parameter from the original IP whitelist. You must retain at least one IP address.</li>
+     * <li><strong>Cover</strong>: overwrites the existing IP whitelist with the IP addresses specified by the <strong>SecurityIps</strong> parameter. This is the default value.</li>
+     * <li><strong>Append</strong>: appends the IP addresses specified by the <strong>SecurityIps</strong> parameter to the existing IP whitelist.</li>
+     * <li><strong>Delete</strong>: deletes the IP addresses specified by the <strong>SecurityIps</strong> parameter from the existing IP whitelist. You must retain at least one IP address in the whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -104,11 +104,11 @@ public class ModifySecurityIpsRequest extends TeaModel {
      * <summary>Configuration rules</summary>
      * 
      * <ul>
-     * <li><p>IP addresses (such as 10.23.XX.XX) and CIDR blocks (such as 10.23.XX.XX/24) are supported.</p>
+     * <li><p>You can enter IP addresses such as 10.23.XX.XX or CIDR blocks such as 10.23.XX.XX/24.</p>
      * </li>
      * <li><p>Separate multiple IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas.</p>
      * </li>
-     * <li><p>You can add up to 1,000 IP addresses or CIDR blocks to a single instance. If you have a large number of IP addresses, we recommend that you merge scattered IP addresses into CIDR blocks, such as 10.23.XX.XX/24.</p>
+     * <li><p>You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of a single instance. If you have a large number of IP addresses, we recommend that you merge them into CIDR blocks, such as 10.23.XX.XX/24.</p>
      * </details></li>
      * </ul>
      * 
@@ -119,16 +119,16 @@ public class ModifySecurityIpsRequest extends TeaModel {
     public String securityIps;
 
     /**
-     * <p>The network type of the whitelist. Valid values:</p>
+     * <p>The network type of the IP whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>MIX</strong>: general mode. This is the default value.</li>
-     * <li><strong>Classic</strong>: classic network in enhanced whitelist mode.</li>
-     * <li><strong>VPC</strong>: VPC in enhanced whitelist mode.</li>
+     * <li><strong>MIX</strong>: the standard whitelist mode. This is the default value.</li>
+     * <li><strong>Classic</strong>: the classic network in the enhanced whitelist mode.</li>
+     * <li><strong>VPC</strong>: the VPC in the enhanced whitelist mode.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>For ApsaraDB RDS for PostgreSQL instances with cloud disks, the network type is fixed to MIX. If you configure another mode, the system automatically converts it to MIX.</li>
-     * <li>The enhanced whitelist mode is supported only by ApsaraDB RDS for MySQL 5.1, 5.5, 5.6, and 5.7 instances with premium local SSDs, and ApsaraDB RDS for PostgreSQL 9.4 and 10 instances with premium local SSDs.</li>
+     * <li>For ApsaraDB RDS for PostgreSQL instances with cloud disks, the network type is fixed to MIX. If you configure another mode, the system automatically changes it to MIX.</li>
+     * <li>The enhanced whitelist mode is supported only by ApsaraDB RDS for MySQL 5.1, 5.5, 5.6, and 5.7 instances with Premium Local SSDs, and ApsaraDB RDS for PostgreSQL 9.4 and 10 instances with Premium Local SSDs.</li>
      * </ul>
      * </blockquote>
      * 
@@ -233,7 +233,7 @@ public class ModifySecurityIpsRequest extends TeaModel {
 
     public static class ModifySecurityIpsRequestGroupItems extends TeaModel {
         /**
-         * <p>The name of the whitelist group. This parameter is required in batch mode and must be unique within the same GroupItems list.</p>
+         * <p>The name of the IP whitelist group. This parameter is required in batch mode and must be unique within the same GroupItems list.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -242,7 +242,7 @@ public class ModifySecurityIpsRequest extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The attribute of the whitelist group. If you set this parameter to hidden, the group is a system-generated group used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Proceed with caution. Generally, you do not need to specify this parameter. You must specify at least one of this parameter and SecurityIPList.</p>
+         * <p>The attribute of the IP whitelist group. If you set this parameter to hidden, the group is a system-generated group that is used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Proceed with caution. Generally, you do not need to specify this parameter. You must specify at least one of this parameter and SecurityIPList.</p>
          * 
          * <strong>example:</strong>
          * <p>hidden</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBNodeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically pay for the order.
+     * <p>Specifies whether to enable automatic payment.
      * Valid values:</p>
      * <ol>
      * <li><p><strong>true</strong>: Automatic payment is enabled. Make sure that your account balance is sufficient.</p>
@@ -43,7 +43,7 @@ public class ModifyDBNodeRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The new instance storage capacity. Unit: GB. For details, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
+     * <p>The new instance storage capacity. Unit: GB. For details, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance specifications</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -54,9 +54,9 @@ public class ModifyDBNodeRequest extends TeaModel {
     /**
      * <p>The storage type of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>cloud_essd</strong>: PL1 ESSD.</li>
-     * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
-     * <li><strong>cloud_essd3</strong>: PL3 ESSD.</li>
+     * <li><strong>cloud_essd</strong>: PL1 ESSD</li>
+     * <li><strong>cloud_essd2</strong>: PL2 ESSD</li>
+     * <li><strong>cloud_essd3</strong>: PL3 ESSD</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,10 +75,10 @@ public class ModifyDBNodeRequest extends TeaModel {
     public java.util.List<ModifyDBNodeRequestDBNode> DBNode;
 
     /**
-     * <p>Specifies whether to perform a precheck before the node modifications. Valid values:</p>
+     * <p>Specifies whether to perform a precheck before the node modification. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: A precheck is performed, but the modifications are not applied. The precheck includes checks on request parameters, request format, service limits, and inventory.</li>
-     * <li><strong>false</strong>: A normal request is sent, and the modifications are directly applied after the precheck is passed (default).</li>
+     * <li><strong>true</strong>: A precheck is performed, but the modification is not executed. The check items include request parameters, request format, business limits, and inventory.</li>
+     * <li><strong>false</strong>: A normal request is sent, and the modification is executed immediately after the request passes the precheck. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class ModifyDBNodeRequest extends TeaModel {
     /**
      * <p>The effective period. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong> (default): The modifications immediately take effect.</li>
+     * <li><strong>Immediate</strong> (default): The modifications take effect immediately.</li>
      * <li><strong>MaintainTime</strong>: The modifications take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
      * </ul>
      * 
@@ -107,13 +107,13 @@ public class ModifyDBNodeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Specifies whether to asynchronously apply the modifications. Valid values:</p>
+     * <p>Specifies whether to asynchronously execute the modification. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Only an order is generated, and the modifications are asynchronously applied (default).</li>
-     * <li><strong>false</strong>: The modifications are synchronously applied after the precheck is passed.</li>
+     * <li><strong>true</strong>: Only an order is generated, and the modification is executed asynchronously. This is the default value.</li>
+     * <li><strong>false</strong>: The modification is executed synchronously after the request passes the check.</li>
      * </ul>
      * <blockquote>
-     * <p>Default value: true. The modifications are asynchronously applied. If you set this parameter to false, the modifications are synchronously applied, and the API response time is relatively long.</p>
+     * <p>Default value: true. The modification is executed asynchronously. If you set this parameter to false, the modification is executed synchronously, and the API response time is relatively long.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

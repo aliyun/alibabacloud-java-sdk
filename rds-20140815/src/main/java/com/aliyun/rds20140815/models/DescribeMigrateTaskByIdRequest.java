@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeMigrateTaskByIdRequest extends TeaModel {
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeMigrateTaskByIdRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The ID of the OSS backup migration task. You can call the DescribeMigrateTasks operation to query the ID.</p>
+     * <p>The ID of the backup-to-cloud task. You can call the DescribeMigrateTasks operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

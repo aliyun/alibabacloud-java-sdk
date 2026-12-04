@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWhitelistTemplateLinkedInstanceRequest extends TeaModel {
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

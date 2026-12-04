@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteBackupRequest extends TeaModel {
     /**
-     * <p>The backup set ID. You can call DescribeBackups to query the backup set ID. Separate multiple values with commas (,). You can specify up to 100 values at a time.</p>
+     * <p>The ID of the backup set. You can call the DescribeBackups operation to query the ID. Separate multiple IDs with commas (,). You can specify up to 100 IDs in a single request.</p>
      * <blockquote>
      * <p>Only backup sets whose <strong>StoreStatus</strong> is <strong>Enabled</strong> in the DescribeBackups response can be deleted.</p>
      * </blockquote>
@@ -18,7 +18,7 @@ public class DeleteBackupRequest extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

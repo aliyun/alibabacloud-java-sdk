@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSQLLogReportListRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+     * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeSQLLogReportListRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+     * <p>The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
      * <p>The end time must be later than the start time.</p>
      * </blockquote>
@@ -34,8 +34,8 @@ public class DescribeSQLLogReportListRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. The value must be greater than <strong>0</strong> and cannot exceed the maximum value of the Integer data type.</p>
-     * <p>Default value: <strong>1</strong></p>
+     * <p>The page number. The value must be greater than <strong>0</strong> and cannot exceed the maximum value of the Integer type.</p>
+     * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DescribeSQLLogReportListRequest extends TeaModel {
      * <li><strong>50</strong></li>
      * <li><strong>100</strong></li>
      * </ul>
-     * <p>Default value: <strong>30</strong></p>
+     * <p>Default value: <strong>30</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -65,7 +65,7 @@ public class DescribeSQLLogReportListRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+     * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

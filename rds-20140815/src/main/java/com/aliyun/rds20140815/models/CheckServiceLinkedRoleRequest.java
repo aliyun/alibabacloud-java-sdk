@@ -10,7 +10,7 @@ public class CheckServiceLinkedRoleRequest extends TeaModel {
     /**
      * <p>The region ID.</p>
      * <blockquote>
-     * <p>This parameter does not affect the query result. You can specify any region ID. You can call the DescribeRegions operation to query available region IDs.</p>
+     * <p>This parameter does not affect the query result. You can specify any region. You can call the DescribeRegions operation to query available region IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class RestoreTableRequest extends TeaModel {
     /**
-     * <p>The backup set ID. You can call the DescribeBackups operation to query the backup set list.</p>
+     * <p>The ID of the backup set. You can call the DescribeBackups operation to query backup sets.</p>
      * <blockquote>
-     * <p>You must specify at least one of <strong>BackupId</strong> and <strong>RestoreTime</strong>.</p>
+     * <p>You must specify at least one of the <strong>BackupId</strong> and <strong>RestoreTime</strong> parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class RestoreTableRequest extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -38,11 +38,11 @@ public class RestoreTableRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable fast restoration for individual databases and tables. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enabled.</li>
-     * <li><strong>false</strong>: Disabled.</li>
+     * <li><strong>true</strong>: enables fast restoration.</li>
+     * <li><strong>false</strong>: disables fast restoration.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about fast restoration for individual databases and tables, see <a href="https://help.aliyun.com/document_detail/103175.html">Restore individual databases and tables</a>.</p>
+     * <p>For more information about fast restoration for individual databases and tables, see <a href="https://help.aliyun.com/document_detail/103175.html">Restore databases and tables</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -64,10 +64,10 @@ public class RestoreTableRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Any point in time within the backup retention period. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The point in time to which you want to restore data. The point in time must be within the backup retention period. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
      * <ul>
-     * <li>You must specify at least one of <strong>BackupId</strong> and <strong>RestoreTime</strong>.</li>
+     * <li>You must specify at least one of the <strong>BackupId</strong> and <strong>RestoreTime</strong> parameters.</li>
      * <li><a href="https://help.aliyun.com/document_detail/98818.html">Log backup</a> must be enabled for the instance.</li>
      * </ul>
      * </blockquote>
@@ -79,14 +79,14 @@ public class RestoreTableRequest extends TeaModel {
     public String restoreTime;
 
     /**
-     * <p>The databases and tables to restore.</p>
+     * <p>The databases and tables to be restored.</p>
      * <blockquote>
-     * <p>ApsaraDB RDS for PostgreSQL supports only the restoration of specific databases, not specific tables.</p>
+     * <p>ApsaraDB RDS for PostgreSQL supports restoring only specific databases and does not support restoring specific tables.</p>
      * </blockquote>
      * <ul>
-     * <li><p>ApsaraDB RDS for MySQL format: <code>[{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Database 1 name&gt;&quot;,&quot;newname&quot;:&quot;&lt;New database 1 name&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Table 1 name in database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New table 1 name&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Table 2 name in database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New table 2 name&gt;&quot;}]},{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Database 2 name&gt;&quot;,&quot;newname&quot;:&quot;&lt;New database 2 name&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Table 3 name in database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New table 3 name&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Table 4 name in database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New table 4 name&gt;&quot;}]}]</code></p>
+     * <li><p>Format for ApsaraDB RDS for MySQL: <code>[{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Name of Database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Database 1&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of Table 1 in Database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Table 1&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of Table 2 in Database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Table 2&gt;&quot;}]},{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Name of Database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Database 2&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of Table 3 in Database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Table 3&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of Table 4 in Database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Table 4&gt;&quot;}]}]</code></p>
      * </li>
-     * <li><p>ApsaraDB RDS for PostgreSQL format: <code>[{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Database 1 name&gt;&quot;,&quot;newname&quot;:&quot;&lt;New database 1 name&gt;&quot;}]</code></p>
+     * <li><p>Format for ApsaraDB RDS for PostgreSQL: <code>[{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Name of Database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of Database 1&gt;&quot;}]</code></p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

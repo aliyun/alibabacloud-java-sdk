@@ -60,7 +60,7 @@ public class DescribeAccountMaskingPrivilegeResponseBody extends TeaModel {
         public String privilege;
 
         /**
-         * <p>The account name.</p>
+         * <p>The name of the account.</p>
          * 
          * <strong>example:</strong>
          * <p>rds</p>
@@ -101,7 +101,7 @@ public class DescribeAccountMaskingPrivilegeResponseBody extends TeaModel {
 
     public static class DescribeAccountMaskingPrivilegeResponseBodyData extends TeaModel {
         /**
-         * <p>The list of user encryption or masking permissions.</p>
+         * <p>The list of encryption or data masking permissions for the user.</p>
          */
         @NameInMap("UserPrivilege")
         public java.util.List<DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege> userPrivilege;

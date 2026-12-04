@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteRCInstancesShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform a precheck before releasing the instances. Valid values:</p>
+     * <p>Specifies whether to perform a dry run on the instance release operation. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Performs a precheck and does not release the instances.</li>
-     * <li><strong>false</strong> (default): Sends a normal request and directly releases the instances after the check passes.</li>
+     * <li><strong>true</strong>: Performs a dry run and does not release the instances.</li>
+     * <li><strong>false</strong> (default): Sends a normal request and releases the instances after the check passes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,12 +20,12 @@ public class DeleteRCInstancesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to forcibly release running instances. Valid values:</p>
      * <ul>
-     * <li><strong>Yes</strong>: Forcibly releases the instances.</li>
-     * <li><strong>No</strong> (default): Does not forcibly release the instances.</li>
+     * <li><strong>true</strong>: Forcibly releases the instances.</li>
+     * <li><strong>false</strong> (default): Does not forcibly release the instances.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Yes</p>
+     * <p>true</p>
      */
     @NameInMap("Force")
     public Boolean force;

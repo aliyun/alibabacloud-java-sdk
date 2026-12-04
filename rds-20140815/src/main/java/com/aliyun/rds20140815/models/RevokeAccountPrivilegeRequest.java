@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAccountPrivilegeRequest extends TeaModel {
     /**
-     * <p>The account name.</p>
+     * <p>The name of the account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RevokeAccountPrivilegeRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class RevokeAccountPrivilegeRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database name. All permissions of the account on this database are revoked. Separate multiple database names with commas (,).</p>
+     * <p>The name of the database from which you want to revoke all permissions of the account. Separate multiple database names with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

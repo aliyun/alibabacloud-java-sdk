@@ -14,7 +14,7 @@ public class DescribeDBProxyPerformanceResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>An internal parameter. You can ignore this parameter.</p>
+     * <p>The internal parameter. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>

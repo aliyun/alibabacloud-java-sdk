@@ -76,7 +76,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The list of available storage types.</p>
+         * <p>The list of supported storage types.</p>
          */
         @NameInMap("SupportedStorageTypes")
         public java.util.List<DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorysSupportedStorageTypes> supportedStorageTypes;
@@ -106,7 +106,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
 
     public static class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions extends TeaModel {
         /**
-         * <p>The list of available instance editions.</p>
+         * <p>The list of supported instance editions.</p>
          */
         @NameInMap("SupportedCategorys")
         public java.util.List<DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorys> supportedCategorys;
@@ -145,7 +145,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
 
     public static class DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines extends TeaModel {
         /**
-         * <p>The database engine.</p>
+         * <p>The database engine type.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -154,7 +154,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The list of available database engine versions.</p>
+         * <p>The list of supported database engine versions.</p>
          */
         @NameInMap("SupportedEngineVersions")
         public java.util.List<DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions> supportedEngineVersions;
@@ -193,7 +193,7 @@ public class DescribeAvailableZonesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The list of available database engines.</p>
+         * <p>The list of supported database engine types.</p>
          */
         @NameInMap("SupportedEngines")
         public java.util.List<DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines> supportedEngines;

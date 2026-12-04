@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class ModifyAccountMaskingPrivilegeResponseBody extends TeaModel {
     /**
      * <p>The returned data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;DBInstanceId&quot;:&quot;rm-t4n8t18o*****6d5&quot;}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, String> data;

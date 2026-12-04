@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCustinsResourceInfoRequest extends TeaModel {
     /**
-     * <p>The instance IDs. You can call the <a href="https://help.aliyun.com/document_detail/26232.html">DescribeDBInstances</a> operation to query the instance IDs.</p>
+     * <p>The IDs of the instances. You can call the <a href="https://help.aliyun.com/document_detail/26232.html">DescribeDBInstances</a> operation to query the instance IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

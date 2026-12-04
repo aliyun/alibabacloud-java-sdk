@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateAccountRequest extends TeaModel {
     /**
-     * <p>The description of the account. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).</p>
+     * <p>The description of the account. It must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).</p>
      * <blockquote>
-     * <p>The description cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateAccountRequest extends TeaModel {
     /**
      * <p>The name of the database account.</p>
      * <blockquote>
-     * <p>The name must be unique and can contain uppercase letters (supported only by MySQL), lowercase letters, digits, or underscores. For specific naming conventions, refer to the tutorials for each engine: <a href="https://help.aliyun.com/document_detail/96089.html">Create a MySQL account</a>, <a href="https://help.aliyun.com/document_detail/96753.html">Create a PostgreSQL account</a>, <a href="https://help.aliyun.com/document_detail/95810.html">Create a SQL Server account</a>, <a href="https://help.aliyun.com/document_detail/97132.html">Create a MariaDB account</a>.</p>
+     * <p>The name must be unique and can contain uppercase letters (supported only by MySQL), lowercase letters, digits, and underscores (_). For specific naming rules, see the tutorials for each engine: <a href="https://help.aliyun.com/document_detail/96089.html">Create an ApsaraDB RDS for MySQL account</a>, <a href="https://help.aliyun.com/document_detail/96753.html">Create an ApsaraDB RDS for PostgreSQL account</a>, <a href="https://help.aliyun.com/document_detail/95810.html">Create an ApsaraDB RDS for SQL Server account</a>, and <a href="https://help.aliyun.com/document_detail/97132.html">Create an ApsaraDB RDS for MariaDB account</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -48,10 +48,10 @@ public class CreateAccountRequest extends TeaModel {
     /**
      * <p>The type of the account. Valid values:</p>
      * <ul>
-     * <li><strong>Normal</strong> (default): standard account.</li>
-     * <li><strong>Super</strong>: privileged account. You can create at most one privileged account per instance.</li>
-     * <li><strong>Sysadmin</strong> (SQL Server instances only): database account with SA permissions. Before you create this account, check whether the instance meets the <a href="https://help.aliyun.com/document_detail/170736.html">prerequisites</a>.</li>
-     * <li><strong>GlobalRO</strong> (SQL Server instances only): global read-only account. You can create at most two global read-only accounts per instance. The database engine version of the instance must be SQL Server 2016 or later, and the instance type must be dedicated or general-purpose.</li>
+     * <li><strong>Normal</strong> (default): Standard account.</li>
+     * <li><strong>Super</strong>: Privileged account. You can create only one privileged account for each instance.</li>
+     * <li><strong>Sysadmin</strong> (ApsaraDB RDS for SQL Server only): Database account with SA permissions. Before you create an account of this type, check whether the instance meets the <a href="https://help.aliyun.com/document_detail/170736.html">prerequisites</a>.</li>
+     * <li><strong>GlobalRO</strong> (ApsaraDB RDS for SQL Server only): Global read-only account. You can create up to two global read-only accounts for each instance. The database engine version of the instance must be SQL Server 2016 or later, and the instance family must be dedicated or general-purpose.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,13 +61,13 @@ public class CreateAccountRequest extends TeaModel {
     public String accountType;
 
     /**
-     * <p>The <a href="https://help.aliyun.com/document_detail/2845728.html">account password policy</a> for the SQL Server instance. Valid values:</p>
+     * <p>Specifies whether to apply the <a href="https://help.aliyun.com/document_detail/2845728.html">account password policy</a> to the ApsaraDB RDS for SQL Server instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The policy is applied.</li>
-     * <li><strong>false</strong>: The policy is not applied.<blockquote>
+     * <li><strong>true</strong>: Applies the policy.</li>
+     * <li><strong>false</strong>: Does not apply the policy.<blockquote>
      * <ul>
-     * <li>If you set this parameter to true, you must first <a href="https://help.aliyun.com/document_detail/2848317.html">configure the SQL Server account password policy</a>.</li>
-     * <li>This parameter does not support SQL Server instances of the <a href="https://help.aliyun.com/document_detail/57184.html">shared instance type</a>, <a href="https://help.aliyun.com/document_detail/145468.html">2008 R2 edition</a>, or <a href="https://help.aliyun.com/document_detail/603466.html">serverless type</a>.</li>
+     * <li>If you set this parameter to true, you must <a href="https://help.aliyun.com/document_detail/2848317.html">configure the account password policy for ApsaraDB RDS for SQL Server</a> in advance.</li>
+     * <li>This parameter is not supported for ApsaraDB RDS for SQL Server instances of the <a href="https://help.aliyun.com/document_detail/57184.html">shared instance type</a>, <a href="https://help.aliyun.com/document_detail/145468.html">SQL Server 2008 R2</a>, or <a href="https://help.aliyun.com/document_detail/603466.html">Serverless</a> type.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -80,7 +80,7 @@ public class CreateAccountRequest extends TeaModel {
     public Boolean checkPolicy;
 
     /**
-     * <p>The instance ID. You can call <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyActiveOperationTasksResponseBody extends TeaModel {
     /**
-     * <p>The O&amp;M task IDs. Multiple IDs are separated with commas (,).</p>
+     * <p>The IDs of the O&amp;M tasks. Separate multiple IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>11111,22222</p>

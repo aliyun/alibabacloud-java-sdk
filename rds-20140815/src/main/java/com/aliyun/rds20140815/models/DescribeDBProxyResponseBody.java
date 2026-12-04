@@ -11,7 +11,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public DescribeDBProxyResponseBodyDBProxyConnectStringItems DBProxyConnectStringItems;
 
     /**
-     * <p>This is an internal parameter and can be ignored.</p>
+     * <p>An internal parameter. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>
@@ -39,7 +39,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
 
     /**
      * <strong>example:</strong>
-     * <p>2.25.9</p>
+     * <p>[&quot;2.25.9_20251028&quot;]</p>
      */
     @NameInMap("DBProxyInstanceMinorVersions")
     public DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions DBProxyInstanceMinorVersions;
@@ -54,7 +54,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public String DBProxyInstanceName;
 
     /**
-     * <p>The number of enabled proxy instances.</p>
+     * <p>The number of proxy instances that are enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -63,8 +63,8 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public Integer DBProxyInstanceNum;
 
     /**
-     * <p>This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.</p>
-     * <p>Format: <code>CPU/Memory</code>.</p>
+     * <p>This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.</p>
+     * <p>Format: <code>CPU cores/Memory</code>.</p>
      * <p>Example: 4/8 indicates 4 CPU cores and 8 GB of memory.</p>
      * 
      * <strong>example:</strong>
@@ -91,9 +91,9 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     /**
      * <p>The type of the proxy service. Valid values:</p>
      * <ul>
-     * <li>1: shared proxy</li>
-     * <li>2: dedicated proxy</li>
-     * <li>3: general-purpose database proxy</li>
+     * <li>1: Shared proxy.</li>
+     * <li>2: Dedicated proxy.</li>
+     * <li>3: General-purpose database proxy.</li>
      * </ul>
      * <blockquote>
      * <p>ApsaraDB RDS for PostgreSQL does not support shared proxies.</p>
@@ -106,7 +106,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public String DBProxyInstanceType;
 
     /**
-     * <p>This is an internal parameter and can be ignored.</p>
+     * <p>An internal parameter. You can ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>18</p>
@@ -118,11 +118,11 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public DescribeDBProxyResponseBodyDBProxyNodes DBProxyNodes;
 
     /**
-     * <p>The status of connection persistence. Valid values:</p>
+     * <p>The connection keep-alive status. Valid values:</p>
      * <ul>
-     * <li><strong>Enabled</strong>: enabled</li>
-     * <li><strong>Disabled</strong>: disabled</li>
-     * <li><strong>Unsupported</strong>: The instance does not support connection persistence.</li>
+     * <li><strong>Enabled</strong>: Enabled.</li>
+     * <li><strong>Disabled</strong>: Disabled.</li>
+     * <li><strong>Unsupported</strong>: The instance does not support connection keep-alive.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -134,8 +134,8 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     /**
      * <p>The status of the database proxy feature. Valid values:</p>
      * <ul>
-     * <li>Shutdown: disabled</li>
-     * <li>Startup: enabled</li>
+     * <li>Shutdown: Disabled.</li>
+     * <li>Startup: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class DescribeDBProxyResponseBody extends TeaModel {
     public DescribeDBProxyResponseBodyDbProxyEndpointItems dbProxyEndpointItems;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>909A69EE-71C8-4417-A0B9-FF085407E1E3</p>

@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class AttachRCDiskRequest extends TeaModel {
     /**
-     * <p>Specifies whether to release the cloud disk when the instance is released. Valid values:</p>
+     * <p>Specifies whether the cloud disk is released together with the instance when the instance is released. Valid values:</p>
      * <ul>
      * <li>true: The cloud disk is released.</li>
-     * <li>false: The cloud disk is not released. The cloud disk is retained and converted to a pay-as-you-go data cloud disk.</li>
+     * <li>false: The cloud disk is not released. The cloud disk is retained and converted to a pay-as-you-go data cloud disk.
+     * Default value: false.</li>
      * </ul>
-     * <p>Default value: false.</p>
      * <p>When you configure this parameter, take note of the following items:</p>
-     * <p>If you set DeleteWithInstance to false and the instance is locked for security reasons (the &quot;LockReason&quot; : &quot;security&quot; attribute is included in OperationLocks), the cloud disk is released along with the instance regardless of this parameter setting.</p>
-     * <p>If the cloud disk you want to attach is an elastic ephemeral disk, you must set DeleteWithInstance to true.</p>
+     * <p>If you set DeleteWithInstance to false and the instance is locked for security reasons (OperationLocks contains &quot;LockReason&quot; : &quot;security&quot;), this property of the cloud disk is ignored and the cloud disk is released together with the instance.</p>
+     * <p>If the cloud disk to be attached is an elastic ephemeral disk, you must set DeleteWithInstance to true.</p>
      * <p>This parameter cannot be configured for cloud disks that have the multi-attach feature enabled.</p>
      * 
      * <strong>example:</strong>
@@ -23,7 +23,7 @@ public class AttachRCDiskRequest extends TeaModel {
     public Boolean deleteWithInstance;
 
     /**
-     * <p>The ID of the cloud disk to be attached. The cloud disk (DiskId) and the instance (InstanceId) must be in the same zone.</p>
+     * <p>The ID of the cloud disk to be attached. The cloud disk specified by DiskId and the instance specified by InstanceId must be in the same zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

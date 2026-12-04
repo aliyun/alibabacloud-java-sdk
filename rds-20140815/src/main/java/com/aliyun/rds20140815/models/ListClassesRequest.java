@@ -17,17 +17,17 @@ public class ListClassesRequest extends TeaModel {
      * <p>The commodity code of the instance to query.</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li><strong>bards</strong>: Pay-as-you-go primary instance.</li>
-     * <li><strong>rds</strong>: Subscription primary instance.</li>
-     * <li><strong>rords</strong>: Pay-as-you-go read-only instance.</li>
-     * <li><strong>rds_rordspre_public_cn</strong>: Subscription read-only instance.</li>
+     * <li><strong>bards</strong>: pay-as-you-go primary instance</li>
+     * <li><strong>rds</strong>: subscription primary instance</li>
+     * <li><strong>rords</strong>: pay-as-you-go read-only instance</li>
+     * <li><strong>rds_rordspre_public_cn</strong>: subscription read-only instance</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li><strong>bards_intl</strong>: Pay-as-you-go primary instance.</li>
-     * <li><strong>rds_intl</strong>: Subscription primary instance.</li>
-     * <li><strong>rords_intl</strong>: Pay-as-you-go read-only instance.</li>
-     * <li><strong>rds_rordspre_public_intl</strong>: Subscription read-only instance.</li>
+     * <li><strong>bards_intl</strong>: pay-as-you-go primary instance</li>
+     * <li><strong>rds_intl</strong>: subscription primary instance</li>
+     * <li><strong>rords_intl</strong>: pay-as-you-go read-only instance</li>
+     * <li><strong>rds_rordspre_public_intl</strong>: subscription read-only instance</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -38,9 +38,9 @@ public class ListClassesRequest extends TeaModel {
     public String commodityCode;
 
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
      * <blockquote>
-     * <p>When you query the list of instance types for read-only instances, which means you specify the commodity code of a read-only instance for the <strong>CommodityCode</strong> parameter, this parameter is required.</p>
+     * <p>When you query the instance types of read-only instances, which means you specify the commodity code of a read-only instance for the <strong>CommodityCode</strong> parameter, this parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,10 +67,10 @@ public class ListClassesRequest extends TeaModel {
     /**
      * <p>The order type to query. Valid values:</p>
      * <ul>
-     * <li><strong>BUY</strong>: Purchase.</li>
-     * <li><strong>UPGRADE</strong>: Upgrade.</li>
-     * <li><strong>RENEW</strong>: Renewal.</li>
-     * <li><strong>CONVERT</strong>: Billing method conversion.</li>
+     * <li><strong>BUY</strong>: purchase</li>
+     * <li><strong>UPGRADE</strong>: upgrade</li>
+     * <li><strong>RENEW</strong>: renewal</li>
+     * <li><strong>CONVERT</strong>: billing method conversion</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -86,7 +86,7 @@ public class ListClassesRequest extends TeaModel {
     /**
      * <p>The region ID. You can call the DescribeRegions operation to obtain the region ID.</p>
      * <blockquote>
-     * <p>If you use an Alibaba Cloud international site account, this parameter is required.</p>
+     * <p>If you use an Alibaba Cloud International site account, this parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceSecurityGroupRuleRequest extends TeaModel {
     /**
-     * <p>Instance ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/2628785.html">DescribeDBInstances</a> operation to query instance ID.</p>
+     * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/2628785.html">DescribeDBInstances</a> operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ModifyDBInstanceSecurityGroupRuleRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The transport layer protocol type. Valid values:</p>
+     * <p>The transport-layer Protocol Type. Valid values:</p>
      * <ul>
      * <li>TCP</li>
      * <li>UDP</li>
@@ -45,7 +45,7 @@ public class ModifyDBInstanceSecurityGroupRuleRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The range of destination ports for the transport layer protocol (TCP or UDP) that is supported by the security group.</p>
+     * <p>The port range for the transport layer protocol (TCP or UDP) that is allowed by the destination security group.</p>
      * <p>Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</p>
      * <p>This parameter is required.</p>
      * 
@@ -62,7 +62,7 @@ public class ModifyDBInstanceSecurityGroupRuleRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the security group rule. You can call the <a href="https://help.aliyun.com/document_detail/2834044.html">DescribeDBInstanceSecurityGroupRule</a> operation to query the ID.</p>
+     * <p>The security group rule ID. You can call the <a href="https://help.aliyun.com/document_detail/2834044.html">DescribeDBInstanceSecurityGroupRule</a> operation to query the security group rule ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

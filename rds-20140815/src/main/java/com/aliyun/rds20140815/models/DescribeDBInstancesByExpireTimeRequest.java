@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstancesByExpireTimeRequest extends TeaModel {
     /**
-     * <p>The number of remaining available days of the instance. Valid values: <strong>0</strong> to <strong>180</strong>.</p>
+     * <p>The number of remaining available days for the instance. Valid values: <strong>0</strong> to <strong>180</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>180</p>
@@ -16,8 +16,8 @@ public class DescribeDBInstancesByExpireTimeRequest extends TeaModel {
     /**
      * <p>The expiration status of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: The instance has expired.</li>
-     * <li><strong>False</strong>: The instance has not expired.</li>
+     * <li><strong>True</strong>: Expired.</li>
+     * <li><strong>False</strong>: Not expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeDBInstancesByExpireTimeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: an integer greater than <strong>0</strong> and less than or equal to the maximum value of the Integer data type.</p>
+     * <p>The page number. Valid values: any integer greater than <strong>0</strong> and up to the maximum value of the Integer type.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class DescribeDBInstancesByExpireTimeRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -77,7 +77,7 @@ public class DescribeDBInstancesByExpireTimeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tags added to the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: <code>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}</code>.</p>
+     * <p>The tags of the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: <code>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;...}</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key1&quot;:&quot;value1&quot;}</p>

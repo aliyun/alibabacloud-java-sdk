@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceDeletionProtectionRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -26,8 +26,8 @@ public class ModifyDBInstanceDeletionProtectionRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable release protection for the ApsaraDB RDS instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enabled.</li>
-     * <li><strong>false</strong>: Disabled.</li>
+     * <li><strong>true</strong>: Enables release protection.</li>
+     * <li><strong>false</strong>: Disables release protection.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

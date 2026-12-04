@@ -39,7 +39,7 @@ public class CreateDBProxyEndpointAddressRequest extends TeaModel {
     public String DBProxyConnectStringNetType;
 
     /**
-     * <p>The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.</p>
+     * <p>The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class CreateDBProxyEndpointAddressRequest extends TeaModel {
     public String DBProxyEndpointId;
 
     /**
-     * <p>A reserved parameter. No configuration is required.</p>
+     * <p>Reserved parameter. No configuration is required.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>
@@ -80,7 +80,7 @@ public class CreateDBProxyEndpointAddressRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -89,7 +89,7 @@ public class CreateDBProxyEndpointAddressRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The VPC ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.</p>
+     * <p>The ID of the VPC to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DBProxyConnectStringNetType</strong> is set to <strong>VPC</strong>.</p>
      * </blockquote>
@@ -101,7 +101,7 @@ public class CreateDBProxyEndpointAddressRequest extends TeaModel {
     public String VPCId;
 
     /**
-     * <p>The vSwitch ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.</p>
+     * <p>The ID of the vSwitch to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DBProxyConnectStringNetType</strong> is set to <strong>VPC</strong>.</p>
      * </blockquote>

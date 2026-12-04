@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListImportTasksResponseBody extends TeaModel {
     /**
-     * <p>None.</p>
+     * <p>The list of import tasks.</p>
      */
     @NameInMap("Items")
     public java.util.List<ListImportTasksResponseBodyItems> items;

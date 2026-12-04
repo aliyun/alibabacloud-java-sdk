@@ -51,10 +51,10 @@ public class RemoveRCInstancesFromDeploymentSetResponseBody extends TeaModel {
         public String RCInstanceId;
 
         /**
-         * <p>The status of the node. Valid values:</p>
+         * <p>The node status. Valid values:</p>
          * <ul>
-         * <li><strong>Success</strong>: Successful.</li>
-         * <li><strong>Failed</strong>: Failed.</li>
+         * <li><strong>Success</strong>: The operation succeeded.</li>
+         * <li><strong>Failed</strong>: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -25,7 +25,7 @@ public class CreateDBInstanceEndpointAddressRequest extends TeaModel {
     public String connectionStringPrefix;
 
     /**
-     * <p>The ID of the endpoint. You can call the DescribeDBInstanceEndpoints operation to query the ID.</p>
+     * <p>The endpoint ID of the instance. You can call the DescribeDBInstanceEndpoints operation to query the endpoint ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class CreateDBInstanceEndpointAddressRequest extends TeaModel {
     public String DBInstanceEndpointId;
 
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,7 +65,7 @@ public class CreateDBInstanceEndpointAddressRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.</p>
+     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

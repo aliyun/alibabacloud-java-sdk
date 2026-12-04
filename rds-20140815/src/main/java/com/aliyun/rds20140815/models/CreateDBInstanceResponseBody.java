@@ -14,7 +14,7 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public String connectionString;
 
     /**
-     * <p>The instance ID. If the <strong>Amount</strong> parameter is set to a value greater than <strong>1</strong>, the number of instance IDs returned corresponds to the value, separated by commas.</p>
+     * <p>The ID of the instance. If you set the <strong>Amount</strong> parameter to a value greater than <strong>1</strong>, the IDs of the corresponding number of instances are returned and separated by commas.</p>
      * <p>For example, if the <strong>Amount</strong> parameter is set to <strong>3</strong>, three instance IDs are returned. Example:
      * <code>rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3</code></p>
      * 
@@ -25,9 +25,9 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Indicates whether the current request requires a precheck before creating the instance.</p>
+     * <p>Indicates that the current request requires a precheck before the instance is created.</p>
      * <ul>
-     * <li>The return value is fixed to <strong>true</strong>.</li>
+     * <li>The value is fixed to <strong>true</strong>.</li>
      * <li>If no precheck is performed, this parameter is not returned.</li>
      * </ul>
      * 
@@ -38,7 +38,7 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>Indicates whether the precheck for creating the instance is successful. Valid values:</p>
+     * <p>Indicates whether the precheck for creating the instance passed. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Passed.</li>
      * <li><strong>false</strong>: Failed.</li>
@@ -69,7 +69,7 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The order ID.</p>
+     * <p>The ID of the order.</p>
      * 
      * <strong>example:</strong>
      * <p>1007893702****</p>
@@ -87,7 +87,7 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public String port;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1E43AAE0-BEE8-43DA-860D-EAF2AA0724DC</p>
@@ -96,13 +96,13 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the instance is successfully tagged. Valid values:</p>
+     * <p>Indicates whether tags were successfully bound to the instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
+     * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * <blockquote>
-     * <p>If no tag is bound to the instance, this parameter is not returned.</p>
+     * <p>If no tags are bound to the instance, this parameter is not returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -112,10 +112,10 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     public Boolean tagResult;
 
     /**
-     * <p>The task ID of the batch creation task.</p>
+     * <p>The ID of the batch creation task.</p>
      * <ul>
      * <li>This parameter is returned only when the <strong>Amount</strong> parameter is greater than 1.</li>
-     * <li>Currently, you cannot view the task by using the value of <strong>TaskId</strong>.</li>
+     * <li>You cannot currently view the task by using the <strong>TaskId</strong> value.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -17,8 +17,8 @@ public class ModifyDBInstanceHAConfigRequest extends TeaModel {
     /**
      * <p>The High-availability Mode. Valid values:</p>
      * <ul>
-     * <li>RPO: Data consistency is preferred. The instance ensures data reliability to the greatest extent, which minimizes the amount of data loss. Use RPO mode if you have high requirements for data consistency.</li>
-     * <li>RTO: Instance availability is preferred. The instance recovers services as soon as possible, which maximizes the active time. Use RTO mode if you have high requirements for database uptime.</li>
+     * <li>RPO: Recovery Point Objective. Data consistency is prioritized. The instance ensures data reliability to minimize data loss. This mode is suitable for users who have high requirements for data consistency.</li>
+     * <li>RTO: Recovery Time Objective. Instance availability is prioritized. The instance restores services as quickly as possible to maximize available time. This mode is suitable for users who have high requirements for database online time.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +41,7 @@ public class ModifyDBInstanceHAConfigRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The data replication method. Valid values:</p>
+     * <p>The data replication mode. Valid values:</p>
      * <ul>
      * <li>Semi-sync: semi-synchronous replication.</li>
      * <li>Sync: synchronous replication.</li>

@@ -15,7 +15,7 @@ public class ModifyDBInstancePayTypeRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The billing method. Set the value to <strong>Prepaid</strong>, which specifies the subscription billing method.</p>
+     * <p>The billing method. Set the value to <strong>Prepaid</strong>, which indicates the subscription billing method.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,10 @@ public class ModifyDBInstancePayTypeRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The unit of the subscription duration. Valid values:</p>
+     * <p>The subscription period. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong></li>
-     * <li><strong>Month</strong></li>
+     * <li><strong>Year</strong>: yearly subscription</li>
+     * <li><strong>Month</strong>: monthly subscription</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -42,10 +42,10 @@ public class ModifyDBInstancePayTypeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The subscription duration:</p>
+     * <p>The subscription duration. Valid values:</p>
      * <ul>
-     * <li>If <strong>Period</strong> is set to <strong>Year</strong>, valid values are 1 to 5.</li>
-     * <li>If <strong>Period</strong> is set to <strong>Month</strong>, valid values are 1 to 11.</li>
+     * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, valid values are 1 to 5.</li>
+     * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, valid values are 1 to 11.</li>
      * </ul>
      * 
      * <strong>example:</strong>

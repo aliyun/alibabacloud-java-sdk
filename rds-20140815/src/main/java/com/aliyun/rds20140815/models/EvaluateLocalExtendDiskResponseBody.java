@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EvaluateLocalExtendDiskResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the resource is available. Valid values:</p>
+     * <p>Specifies whether the disk space is available. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: Available.</p>
      * </li>
@@ -29,7 +29,7 @@ public class EvaluateLocalExtendDiskResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The transmission type of the database instance.</p>
+     * <p>The transfer type of the database instance.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

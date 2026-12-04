@@ -11,7 +11,7 @@ public class CreateRCDiskRequest extends TeaModel {
      * <li><strong>false</strong>: Only an order is generated and no payment is made.</li>
      * </ul>
      * <blockquote>
-     * <p>If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>If your payment method has insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class CreateRCDiskRequest extends TeaModel {
      * <li><strong>false</strong>: no.</li>
      * </ul>
      * <blockquote>
-     * <p>If you purchase the cloud disk on a monthly basis, the auto-renewal epoch is 1 month. If you purchase the cloud disk on a yearly basis, the auto-renewal epoch is 1 year.</p>
+     * <p>When you purchase a cloud disk on a monthly basis, the auto-renewal epoch is one month. When you purchase a cloud disk on a yearly basis, the auto-renewal epoch is one year.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class CreateRCDiskRequest extends TeaModel {
     public String diskCategory;
 
     /**
-     * <p>The name of the cloud disk. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The name of the cloud disk. The name must be 2 to 128 characters in length and can contain Unicode letters (including English letters, Chinese characters, and digits). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>testDisk</p>
@@ -72,8 +72,8 @@ public class CreateRCDiskRequest extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><strong>Postpaid</strong>: pay-as-you-go. Cloud disks of this billing method do not need to be mounted to instances. You can also mount a pay-as-you-go cloud disk to an instance of any billing method during creation as needed.</li>
-     * <li><strong>Prepaid</strong>: subscription. A cloud disk of this billing method must be mounted to a subscription instance. You must specify the <strong>InstanceId</strong> parameter, which is the instance ID of a subscription instance.</li>
+     * <li><strong>Postpaid</strong>: pay-as-you-go. Cloud disks of this billing method do not need to be mounted to instances. You can also mount them to instances of any billing method during creation as needed.</li>
+     * <li><strong>Prepaid</strong>: subscription. Cloud disks of this billing method must be mounted to subscription instances. You must specify the <strong>InstanceId</strong> parameter, which is the instance ID of a subscription instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +83,7 @@ public class CreateRCDiskRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>Instance ID of the instance to which the cloud disk is attached. If <strong>InstanceChargeType</strong> is set to <strong>Prepaid</strong>, you must specify instance ID of a subscription instance.</p>
+     * <p>Instance ID of the instance to which the cloud disk is attached. If <strong>InstanceChargeType</strong> is set to <strong>Prepaid</strong> (subscription), you must specify instance ID of a subscription instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rc-v28c6k3jupp61m2t****</p>
@@ -92,14 +92,14 @@ public class CreateRCDiskRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The performance level of the ESSD. This parameter does not apply to a standard SSD. Valid values:</p>
+     * <p>The performance level of the ESSD cloud disk. This parameter does not apply to a standard SSD. Valid values:</p>
      * <ul>
-     * <li><strong>PL0</strong>: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-     * <li><strong>PL1</strong> (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
-     * <li><strong>PL2</strong>: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
-     * <li><strong>PL3</strong>: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
+     * <li><strong>PL0</strong>: A single ESSD cloud disk can deliver up to 10,000 random read/write IOPS.</li>
+     * <li><strong>PL1</strong> (default): A single ESSD cloud disk can deliver up to 50,000 random read/write IOPS.</li>
+     * <li><strong>PL2</strong>: A single ESSD cloud disk can deliver up to 100,000 random read/write IOPS.</li>
+     * <li><strong>PL3</strong>: A single ESSD cloud disk can deliver up to 1,000,000 random read/write IOPS.</li>
      * </ul>
-     * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/2859916.html">ESSDs</a>.</p>
+     * <p>For more information about how to select the performance level of an ESSD cloud disk, see <a href="https://help.aliyun.com/document_detail/2859916.html">ESSD cloud disks</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>PL1</p>
@@ -150,7 +150,7 @@ public class CreateRCDiskRequest extends TeaModel {
      * <li><strong>cloud_efficiency</strong>: 20 to 32,768.</li>
      * <li><strong>cloud_ssd</strong>: 20 to 32,768.</li>
      * <li><strong>cloud_auto</strong>: 1 to 65,536.</li>
-     * <li><strong>cloud_essd</strong>: The valid values vary based on the value of <strong>PerformanceLevel</strong>.<ul>
+     * <li><strong>cloud_essd</strong>: The valid values depend on the <strong>PerformanceLevel</strong> parameter.<ul>
      * <li>PL0: 1 to 65,536.</li>
      * <li>PL1: 20 to 65,536.</li>
      * <li>PL2: 461 to 65,536.</li>
@@ -158,7 +158,7 @@ public class CreateRCDiskRequest extends TeaModel {
      * </ul>
      * </li>
      * </ul>
-     * <p>If you specify the <strong>SnapshotId</strong> parameter and the size of the snapshot is greater than the value of <strong>Size</strong>, the created cloud disk is the same size as the snapshot. If the snapshot size is smaller than the value of <strong>Size</strong>, the created cloud disk is the size specified by <strong>Size</strong>.</p>
+     * <p>If you specify the <strong>SnapshotId</strong> parameter and the snapshot size is larger than the value of <strong>Size</strong>, the created cloud disk size is the same as the snapshot size. If the snapshot size is smaller than the value of <strong>Size</strong>, the created cloud disk size is the value of <strong>Size</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2000</p>
@@ -167,11 +167,11 @@ public class CreateRCDiskRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The snapshot used to create the cloud disk.</p>
+     * <p>The ID of the snapshot used to create the cloud disk.</p>
      * <ul>
      * <li>You can use RDS Custom snapshots and ECS snapshots (excluding shared snapshots).</li>
-     * <li>If the size of the snapshot specified by <strong>SnapshotId</strong> is greater than the value of <strong>Size</strong>, the created cloud disk is the same size as the snapshot. If the snapshot size is smaller than the value of <strong>Size</strong>, the created cloud disk is the size specified by <strong>Size</strong>.</li>
-     * <li>You cannot use snapshots to create elastic ephemeral disks.</li>
+     * <li>If the size of the snapshot specified by <strong>SnapshotId</strong> is larger than the value of <strong>Size</strong>, the created cloud disk size is the same as the snapshot size. If the snapshot size is smaller than the value of <strong>Size</strong>, the created cloud disk size is the value of <strong>Size</strong>.</li>
+     * <li>You cannot use snapshots to create ephemeral disks.</li>
      * <li>Snapshots created on or before July 15, 2013 cannot be used to create cloud disks.</li>
      * </ul>
      * 
@@ -188,8 +188,8 @@ public class CreateRCDiskRequest extends TeaModel {
     public java.util.List<CreateRCDiskRequestTag> tag;
 
     /**
-     * <p>The ID of the active zone.</p>
-     * <p>This parameter is required if you do not specify the <strong>InstanceId</strong> parameter, which is the instance ID of the instance to which the cloud disk is mounted.</p>
+     * <p>The zone ID. Ensure that the zone is active.</p>
+     * <p>This parameter is required when you do not specify the <strong>InstanceId</strong> parameter, which is the instance ID of the instance to which the cloud disk is mounted.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>
@@ -332,7 +332,7 @@ public class CreateRCDiskRequest extends TeaModel {
 
     public static class CreateRCDiskRequestTag extends TeaModel {
         /**
-         * <p>The tag key. You can specify up to N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are not allowed.</p>
+         * <p>The tag key. You can specify N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>testkey1</p>
@@ -341,7 +341,7 @@ public class CreateRCDiskRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value that corresponds to the tag key. You can specify up to N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are allowed.</p>
+         * <p>The tag value that corresponds to the tag key. You can specify N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>testvalue1</p>

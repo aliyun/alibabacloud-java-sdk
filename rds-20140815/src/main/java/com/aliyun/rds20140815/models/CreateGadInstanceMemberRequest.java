@@ -45,7 +45,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
     public String centralRegionId;
 
     /**
-     * <p>The JSON array of database information in the central node. All database information in the array is synchronized to the current unit node. Parameter description:</p>
+     * <p>The JSON array of database information on the central node. All database information in the array is used for synchronization to the current unit node. Parameter description:</p>
      * <ul>
      * <li><strong>name</strong>: the name of the database.</li>
      * <li><strong>all</strong>: specifies whether to synchronize all data in the current database or table. Valid values: <strong>true</strong> and <strong>false</strong>.</li>
@@ -53,7 +53,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
      * </ul>
      * <p>Example: <code>{    &quot;testdb&quot;: {     &quot;name&quot;: &quot;testdb&quot;,     &quot;all&quot;: false,     &quot;Table&quot;: {       &quot;order&quot;: {         &quot;name&quot;: &quot;order&quot;,         &quot;all&quot;: true       },       &quot;ordernew&quot;: {         &quot;name&quot;: &quot;ordernew&quot;,         &quot;all&quot;: true       }     }   } }</code></p>
      * <blockquote>
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or subscription</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects to migrate, synchronize, or subscribe to</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -145,8 +145,8 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         /**
          * <p>The name of the new unit node. The naming rules are as follows:</p>
          * <ul>
-         * <li>The name must be <strong>2</strong> to <strong>255</strong> characters in length.</li>
-         * <li>The name must start with a letter or a Chinese character and can contain letters, digits, Chinese characters, underscores (_), and hyphens (-).</li>
+         * <li>The name must be <strong>2 to 255</strong> characters in length.</li>
+         * <li>The name must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).</li>
          * <li>The name cannot start with <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
@@ -157,7 +157,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String DBInstanceDescription;
 
         /**
-         * <p>The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>. You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.</p>
+         * <p>The storage capacity of the new unit node. Unit: GB. The value must be a multiple of 5. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">ApsaraDB RDS instance types</a>. You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -182,7 +182,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String DBInstanceStorageType;
 
         /**
-         * <p>The instance type of the new unit node. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Primary instance types</a>. You can also call the DescribeAvailableResource operation to query the available instance types in the target region.</p>
+         * <p>The instance type of the new unit node. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Primary ApsaraDB RDS instance types</a>. You can also call the DescribeAvailableResource operation to query the available instance types in the target region.</p>
          * 
          * <strong>example:</strong>
          * <p>rds.mysql.t1.small</p>
@@ -191,11 +191,11 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String dbInstanceClass;
 
         /**
-         * <p>The resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:</p>
+         * <p>The resolution policy for primary key conflicts that occur during data synchronization on the new unit node. Valid values:</p>
          * <ul>
-         * <li><strong>overwrite</strong>: Overwrites the conflicting primary keys in the destination node.</li>
+         * <li><strong>overwrite</strong>: Overwrites the conflicting primary keys on the destination node.</li>
          * <li><strong>interrupt</strong>: Interrupts the synchronization task, reports an error, and exits.</li>
-         * <li><strong>ignore</strong>: Overwrites the conflicting primary keys in the current node.</li>
+         * <li><strong>ignore</strong>: Overwrites the conflicting primary keys on the current node.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -259,10 +259,10 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String regionID;
 
         /**
-         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries can be added. The following two formats are supported:</p>
+         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries can be added. The following formats are supported:</p>
          * <ul>
          * <li>IP address format, such as <code>10.10.XX.XX</code>.</li>
-         * <li>CIDR format, such as <code>10.10.XX.XX/24</code>. <strong>24</strong> indicates the length of the prefix in the IP address, and the valid values are <strong>1</strong> to <strong>32</strong>.</li>
+         * <li>CIDR format, such as <code>10.10.XX.XX/24</code>. <strong>24</strong> indicates the length of the prefix in the IP address, and the valid values are <strong>1 to 32</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -301,7 +301,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String zoneID;
 
         /**
-         * <p>The zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the zone ID where the node is active.</p>
+         * <p>The zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the active zones.</p>
          * <ul>
          * <li>If the value is the same as the <strong>ZoneId</strong> of the current unit node, it is a single-zone deployment.</li>
          * <li>If the value is different from the <strong>ZoneId</strong> of the current unit node, it is a multi-zone deployment.</li>
@@ -314,7 +314,7 @@ public class CreateGadInstanceMemberRequest extends TeaModel {
         public String zoneIDSlave1;
 
         /**
-         * <p>The zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the zone ID where the node is active.</p>
+         * <p>The zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the active zones.</p>
          * <ul>
          * <li>If the value is the same as the <strong>ZoneId</strong> of the current unit node, it is a single-zone deployment.</li>
          * <li>If the value is different from the <strong>ZoneId</strong> of the current unit node, it is a multi-zone deployment.</li>

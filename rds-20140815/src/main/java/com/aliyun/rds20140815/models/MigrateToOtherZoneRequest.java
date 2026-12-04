@@ -8,9 +8,9 @@ public class MigrateToOtherZoneRequest extends TeaModel {
      * <p>The instance edition. Valid values:</p>
      * <ul>
      * <li><strong>Basic</strong>: Basic Edition.</li>
-     * <li><strong>HighAvailability</strong>: High-availability Edition.</li>
-     * <li><strong>AlwaysOn</strong>: Cluster Edition for SQL Server.</li>
-     * <li><strong>cluster</strong>: Cluster Edition for MySQL.</li>
+     * <li><strong>HighAvailability</strong>: high-availability series.</li>
+     * <li><strong>AlwaysOn</strong>: SQL Server Cluster Edition.</li>
+     * <li><strong>cluster</strong>: MySQL Cluster Edition.</li>
      * <li><strong>Finance</strong>: RDS Enterprise Edition.</li>
      * </ul>
      * 
@@ -20,13 +20,19 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     @NameInMap("Category")
     public String category;
 
+    /**
+     * <p>The custom extended parameter, which is used to pass additional internal information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>This is an internal reserved field and does not need to be specified</p>
+     */
     @NameInMap("CustomExtraInfo")
     public String customExtraInfo;
 
     /**
-     * <p>The instance type code of the destination instance. Only instance type changes are supported. Storage type changes are not supported.
-     * When the <strong>IsModifySpec</strong> parameter settings are <strong>true</strong>, you must specify at least one of this parameter and <strong>DBInstanceStorage</strong>.</p>
-     * <p>For more information about instance type codes, see <a href="https://help.aliyun.com/document_detail/276975.html">ApsaraDB RDS for MySQL primary instance types</a>.</p>
+     * <p>The destination instance type code. You can only change the instance type, not the storage type.
+     * When <strong>IsModifySpec</strong> is set to <strong>true</strong>, you must specify at least one of this parameter and <strong>DBInstanceStorage</strong>.</p>
+     * <p>For more information about instance type codes, see <a href="https://help.aliyun.com/document_detail/276975.html">Primary ApsaraDB RDS for MySQL instance types</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>mysql.x4.xlarge.2</p>
@@ -35,7 +41,7 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,9 +51,9 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The destination storage capacity. When the <strong>IsModifySpec</strong> parameter settings are <strong>true</strong>, you must specify at least one of this parameter and <strong>DBInstanceClass</strong>.</p>
+     * <p>The destination storage capacity. When <strong>IsModifySpec</strong> is set to <strong>true</strong>, you must specify at least one of this parameter and <strong>DBInstanceClass</strong>.</p>
      * <p>Unit: GB.
-     * Valid values: The storage capacity that can be expanded varies by instance type. For more information, see <a href="https://help.aliyun.com/document_detail/276975.html">ApsaraDB RDS for MySQL primary instance types</a>.</p>
+     * Valid values: The available storage capacity varies based on the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/276975.html">Primary ApsaraDB RDS for MySQL instance types</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -61,7 +67,7 @@ public class MigrateToOtherZoneRequest extends TeaModel {
      * <li>cloud_essd: PL1 ESSD.</li>
      * <li>cloud_essd2: PL2 ESSD.</li>
      * <li>cloud_essd3: PL3 ESSD.</li>
-     * <li>cloud_ssd: standard SSD. This is not recommended because standard SSDs are no longer available in some regions.</li>
+     * <li>cloud_ssd: standard SSD. This storage type is not recommended and is no longer sold in some regions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,11 +77,11 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String DBInstanceStorageType;
 
     /**
-     * <p>The effective period. Valid values:</p>
+     * <p>The effective time. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: Takes effect immediately. This is the default value.</li>
-     * <li><strong>MaintainTime</strong>: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
-     * <li><strong>ScheduleTime</strong>: Takes effect at a specified time.</li>
+     * <li><strong>Immediate</strong>: The migration takes effect immediately. This is the default value.</li>
+     * <li><strong>MaintainTime</strong>: The migration takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>ScheduleTime</strong>: The migration takes effect at a specified time.</li>
      * </ul>
      * <blockquote>
      * <p>If you set this parameter to <strong>ScheduleTime</strong>, you must also specify the <strong>SwitchTime</strong> parameter.</p>
@@ -88,13 +94,13 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String effectiveTime;
 
     /**
-     * <p>The Buffer Pool Extension (BPE) feature switch for premium cloud disks. Valid values:</p>
+     * <p>Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Enables the feature.</li>
      * <li><strong>0</strong>: Disables the feature.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about the BPE feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</p>
+     * <p>For more information about the Buffer Pool Extension (BPE) feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -104,13 +110,13 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String ioAccelerationEnabled;
 
     /**
-     * <p>Specifies whether to change the specifications during zone migration. Valid values:</p>
+     * <p>Specifies whether to change the specifications of the instance during the zone migration.</p>
      * <ul>
-     * <li><strong>true</strong>: Changes the specifications. If you set this parameter to <strong>true</strong>, you must specify at least one of the <strong>DBInstanceClass</strong> or <strong>DBInstanceStorage</strong> parameters.</li>
+     * <li><strong>true</strong>: Changes the specifications. If you set this parameter to <strong>true</strong>, you must specify at least one of the <strong>DBInstanceClass</strong> and <strong>DBInstanceStorage</strong> parameters.</li>
      * <li><strong>false</strong>: Does not change the specifications. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is only applicable to ApsaraDB RDS for MySQL instances.</p>
+     * <p>This parameter is applicable only to ApsaraDB RDS for MySQL instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -132,7 +138,7 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom effective time for switching zones. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).</p>
+     * <p>The custom effective time for zone switchover. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
      * <p>This parameter is used together with the <strong>EffectiveTime</strong> parameter and is required only when <strong>EffectiveTime</strong> is set to <strong>ScheduleTime</strong>.</p>
      * </blockquote>
@@ -144,10 +150,10 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     public String switchTime;
 
     /**
-     * <p>The ID of the virtual private cloud (VPC). The VPC cannot be changed during instance migration and must remain the same.</p>
+     * <p>The ID of the virtual private cloud (VPC). The VPC cannot be changed during the instance migration and must remain the same.</p>
      * <ul>
      * <li>This parameter is required when you migrate a VPC-connected instance across zones.</li>
-     * <li>If the instance runs SQL Server, the VPC can be changed during instance migration.</li>
+     * <li>If the instance runs SQL Server, the VPC can be changed during the instance migration.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -159,8 +165,8 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     /**
      * <p>The vSwitch ID.</p>
      * <ul>
-     * <li>This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query the created vSwitches.</li>
-     * <li>When you migrate an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance across zones and configure a secondary zone, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs must correspond to the zones.</li>
+     * <li>This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query created vSwitches.</li>
+     * <li>When you configure a secondary zone for an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance during zone migration, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs correspond to the zones.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -182,7 +188,7 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     /**
      * <p>The ID of secondary zone 1.</p>
      * <blockquote>
-     * <p>This parameter is required for instances that are not Basic Edition.</p>
+     * <p>This parameter is required for instances that are not of Basic Edition.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -194,7 +200,7 @@ public class MigrateToOtherZoneRequest extends TeaModel {
     /**
      * <p>The ID of secondary zone 2.</p>
      * <blockquote>
-     * <p>This parameter is only applicable to RDS Enterprise Edition instances.</p>
+     * <p>This parameter is valid only for instances of RDS Enterprise Edition.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

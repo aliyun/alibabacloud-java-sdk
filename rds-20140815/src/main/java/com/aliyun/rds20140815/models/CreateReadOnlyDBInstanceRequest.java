@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically create a database proxy. Valid values:</p>
+     * <p>Specifies whether to enable automatic creation of a proxy. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enables automatic creation. By default, a general-purpose database proxy is created.</p>
+     * <li><p><strong>true</strong>: enables automatic creation. By default, a general-purpose proxy is created.</p>
      * </li>
-     * <li><p><strong>false</strong>: does not enable automatic creation of a database proxy.</p>
+     * <li><p><strong>false</strong>: disables automatic creation.</p>
      * </li>
      * </ul>
      * 
@@ -23,10 +23,10 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables automatic payment. Make sure that your account balance is sufficient.</li>
-     * <li><strong>false</strong>: generates an order without charging your account.</li>
+     * <li><strong>false</strong>: generates an unpaid order without deducting fees.</li>
      * </ul>
      * <blockquote>
-     * <p>The default value is true. If your payment method has an insufficient balance, set AutoPay to false. In this case, an unpaid order is generated. You can log on to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>The default value is true. If your payment method has an insufficient balance, you can set this parameter to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to enable auto-renewal. This parameter is required only for subscription instances. Valid values:</p>
+     * <p>Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables auto-renewal.</li>
      * <li><strong>false</strong>: disables auto-renewal.</li>
@@ -55,10 +55,10 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>Specifies whether to use coupons. Valid values:</p>
+     * <p>Specifies whether to use a voucher. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: uses coupons.</li>
-     * <li><strong>false</strong> (default): does not use coupons.</li>
+     * <li><strong>true</strong>: uses a voucher.</li>
+     * <li><strong>false</strong>: does not use a voucher. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String bpeEnabled;
 
     /**
-     * <p>Specifies whether to enable the I/O performance burst feature for <a href="https://help.aliyun.com/document_detail/2340501.html">Premium ESSDs</a>. Valid values:</p>
+     * <p>Specifies whether to enable the I/O performance burst feature for the <a href="https://help.aliyun.com/document_detail/2340501.html">premium performance disk</a>. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables the feature.</li>
      * <li><strong>false</strong>: disables the feature.</li>
@@ -86,13 +86,13 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
      * <p>The instance edition. Valid values:</p>
      * <ul>
-     * <li><strong>Basic</strong>: Basic Edition</li>
-     * <li><strong>HighAvailability</strong>: High-availability Edition (default)</li>
-     * <li><strong>AlwaysOn</strong>: Cluster Edition</li>
+     * <li><strong>Basic</strong>: Basic Edition.</li>
+     * <li><strong>HighAvailability</strong>: high availability series (default).</li>
+     * <li><strong>AlwaysOn</strong>: Cluster Edition.</li>
      * </ul>
-     * <p>&lt;props=&quot;china&quot;&gt;* <strong>Finance</strong>: Finance Edition</p>
+     * <p>&lt;props=&quot;china&quot;&gt;* <strong>Finance</strong>: Finance Edition.</p>
      * <blockquote>
-     * <p>The read-only instances of ApsaraDB RDS for PostgreSQL cloud disk instances use the Basic Edition. You must set this parameter to <strong>Basic</strong>.</p>
+     * <p>Read-only instances of ApsaraDB RDS for PostgreSQL cloud disk instances are of the Basic Edition. Therefore, you must set this parameter to <strong>Basic</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token. The token must be unique across different requests and can contain a maximum of 64 ASCII characters. The token cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOC****</p>
@@ -111,7 +111,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -120,7 +120,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String customExtraInfo;
 
     /**
-     * <p>The instance type. For more information, see <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. We recommend that the specifications of the read-only instance be equal to or higher than those of the primary instance. Otherwise, the read-only instance may experience high latency and heavy loads.</p>
+     * <p>The instance type. For more information, see <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. The instance type of the read-only instance should be greater than or equal to that of the primary instance to prevent high latency and high loads on the read-only instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -130,9 +130,9 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The instance description. The description must be 2 to 256 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</p>
+     * <p>The description of the instance. It must be 2 to 256 characters in length. It must start with a Chinese character or an English letter and can contain digits, Chinese characters, English letters, underscores (_), and hyphens (-).</p>
      * <blockquote>
-     * <p>The description cannot start with http:// or https://.</p>
+     * <p>It cannot start with http:// or https://.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String DBInstanceDescription;
 
     /**
-     * <p>The primary instance ID. You can call <a href="https://help.aliyun.com/document_detail/26232.html">DescribeDBInstances</a> to query the instance ID.</p>
+     * <p>Instance ID of the primary instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Instance storage capacity. Instance storage capacity of the read-only instance must be greater than or equal to that of the primary instance. For more information, see the <strong>Storage capacity</strong> column in <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. The value is incremented in units of 5 GB. Unit: GB.</p>
+     * <p>Instance storage capacity. Instance storage capacity of the read-only instance must be greater than or equal to instance storage capacity of the primary instance. Valid values: See the <strong>Storage capacity</strong> column in <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. The value must be a multiple of 5. Unit: GB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -162,19 +162,19 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public Integer DBInstanceStorage;
 
     /**
-     * <p>The storage type of the instance. Valid values:</p>
+     * <p>The storage type. Valid values:</p>
      * <ul>
-     * <li><strong>local_ssd</strong>: Premium Local SSDs</li>
-     * <li><strong>cloud_ssd</strong>: standard SSDs</li>
-     * <li><strong>cloud_essd</strong>: PL1 ESSDs</li>
-     * <li><strong>cloud_essd2</strong>: PL2 ESSDs</li>
-     * <li><strong>cloud_essd3</strong>: PL3 ESSDs</li>
-     * <li><strong>general_essd</strong>: Premium ESSDs</li>
+     * <li><strong>local_ssd</strong>: Premium Local SSD.</li>
+     * <li><strong>cloud_ssd</strong>: standard SSD.</li>
+     * <li><strong>cloud_essd</strong>: PL1 ESSD.</li>
+     * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
+     * <li><strong>cloud_essd3</strong>: PL3 ESSD.</li>
+     * <li><strong>general_essd</strong>: Premium ESSD.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If the primary ApsaraDB RDS for MySQL instance uses Premium Local SSDs, only <strong>local_ssd</strong> is supported. If the primary ApsaraDB RDS for MySQL instance uses cloud disks, premium performance disk storage types are supported.</li>
-     * <li>ApsaraDB RDS for SQL Server supports premium performance disk storage types.</li>
+     * <li>If the primary ApsaraDB RDS for MySQL instance uses Premium Local SSDs, you can set this parameter only to <strong>local_ssd</strong>. If the primary ApsaraDB RDS for MySQL instance uses cloud disks, you can set this parameter only to premium performance disk storage type.</li>
+     * <li>For ApsaraDB RDS for SQL Server, you can set this parameter only to premium performance disk storage type.</li>
      * </ul>
      * </blockquote>
      * 
@@ -185,7 +185,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String DBInstanceStorageType;
 
     /**
-     * <p>The dedicated cluster ID. This parameter is required when you create a read-only instance in a dedicated cluster.</p>
+     * <p>The ID of the dedicated cluster. This parameter is required when you create a read-only instance in a dedicated cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>dhg-4n****</p>
@@ -194,13 +194,13 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String dedicatedHostGroupId;
 
     /**
-     * <p>Specifies whether to enable the release protection feature for the instance. Valid values:</p>
+     * <p>Specifies whether to enable the release protection feature for the ApsaraDB RDS instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables release protection.</li>
-     * <li><strong>false</strong>: disables release protection. (default)</li>
+     * <li><strong>true</strong>: enables the feature.</li>
+     * <li><strong>false</strong>: disables the feature (default).</li>
      * </ul>
      * <blockquote>
-     * <p>This feature is supported only when the <strong>billing method</strong> is <strong>pay-as-you-go</strong>.</p>
+     * <p>Release protection can be enabled only when the <strong>billing method</strong> is set to <strong>pay-as-you-go</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -212,9 +212,9 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
      * <p>The database engine version. The version must be the same as that of the primary instance.</p>
      * <ul>
-     * <li>Valid values for MySQL: <strong>5.6</strong>, <strong>5.7</strong>, and <strong>8.0</strong>.</li>
-     * <li>Valid values for SQL Server: <strong>2017_ent, 2019_ent, and 2022_ent</strong>.</li>
-     * <li>Valid values for PostgreSQL: <strong>10.0, 11.0, 12.0, 13.0, 14.0, and 15.0</strong>.</li>
+     * <li>Valid values for ApsaraDB RDS for MySQL: <strong>5.6</strong>, <strong>5.7</strong>, and <strong>8.0</strong>.</li>
+     * <li>Valid values for ApsaraDB RDS for SQL Server: <strong>2017_ent</strong>, <strong>2019_ent</strong>, and <strong>2022_ent</strong>.</li>
+     * <li>Valid values for ApsaraDB RDS for PostgreSQL: <strong>10.0</strong>, <strong>11.0</strong>, <strong>12.0</strong>, <strong>13.0</strong>, <strong>14.0</strong>, and <strong>15.0</strong>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -225,7 +225,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -236,10 +236,10 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
      * <p>The network type of the read-only instance. Valid values:</p>
      * <ul>
-     * <li><strong>VPC</strong>: virtual private cloud (VPC)</li>
-     * <li><strong>Classic</strong>: classic network</li>
+     * <li><strong>VPC</strong>: Virtual Private Cloud (VPC).</li>
+     * <li><strong>Classic</strong>: classic network.</li>
      * </ul>
-     * <p>By default, a VPC-connected instance is created. You must also specify <strong>VPCId</strong> and <strong>VSwitchId</strong>.</p>
+     * <p>By default, a VPC-type instance is created. If you set this parameter to VPC, you must also specify <strong>VPCId</strong> and <strong>VSwitchId</strong>.</p>
      * <blockquote>
      * <p>The network type of the read-only instance can be different from that of the primary instance.</p>
      * </blockquote>
@@ -251,7 +251,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String instanceNetworkType;
 
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -260,10 +260,10 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String instructionSetArch;
 
     /**
-     * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a> feature for Premium ESSDs. Valid values:</p>
+     * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a> feature for the premium performance disk. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: enables the feature.</li>
-     * <li><strong>0</strong>: does not enable the feature.</li>
+     * <li><strong>0</strong>: disables the feature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -294,8 +294,8 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><strong>Postpaid</strong>: pay-as-you-go</li>
-     * <li><strong>Prepaid</strong>: subscription</li>
+     * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
+     * <li><strong>Prepaid</strong>: subscription.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -306,10 +306,10 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The subscription type of the instance. Valid values:</p>
+     * <p>The subscription period. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong>: yearly subscription</li>
-     * <li><strong>Month</strong>: monthly subscription</li>
+     * <li><strong>Year</strong>: yearly subscription.</li>
+     * <li><strong>Month</strong>: monthly subscription.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The port that is initialized when you create a read-only instance for an ApsaraDB RDS for MySQL primary instance.</p>
+     * <p>Initializes the port when you create a read-only instance for an ApsaraDB RDS for MySQL primary instance.</p>
      * <p>Valid values: 1000 to 65534.</p>
      * 
      * <strong>example:</strong>
@@ -329,7 +329,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>The internal IP address of the read-only instance. The IP address must be within the address range of the specified vSwitch. The system automatically allocates an internal IP address based on the values of <strong>VPCId</strong> and <strong>VSwitchId</strong> by default.</p>
+     * <p>The internal IP address of the read-only instance. The IP address must be within the CIDR block of the specified vSwitch. By default, the system automatically allocates an IP address based on <strong>VPCId</strong> and <strong>VSwitchId</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.XX.XX</p>
@@ -347,7 +347,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String promotionCode;
 
     /**
-     * <p>The region ID. The read-only instance must reside in the same region as the primary instance. You can call <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. The region of the read-only instance must be the same as that of the primary instance. You can call the DescribeRegions operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -357,7 +357,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -372,7 +372,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The host ID of the primary instance in the dedicated cluster. This parameter is required when you create a read-only instance in a dedicated cluster.</p>
+     * <p>The ID of the host on which the primary instance resides. This parameter is required when you create a read-only instance in a dedicated cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp****</p>
@@ -381,7 +381,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String targetDedicatedHostIdForMaster;
 
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -390,7 +390,7 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String tddlBizType;
 
     /**
-     * <p>A reserved parameter. You do not need to specify this parameter.</p>
+     * <p>A reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -401,8 +401,8 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     /**
      * <p>The subscription duration. Valid values:</p>
      * <ul>
-     * <li>If <strong>Period</strong> is set to <strong>Year</strong>, the valid values of <strong>UsedTime</strong> are <strong>1</strong> to <strong>5</strong>.</li>
-     * <li>If <strong>Period</strong> is set to <strong>Month</strong>, the valid values of <strong>UsedTime</strong> are <strong>1</strong> to <strong>9</strong>.</li>
+     * <li>If <strong>Period</strong> is set to <strong>Year</strong>, the value of <strong>UsedTime</strong> ranges from <strong>1</strong> to <strong>5</strong>.</li>
+     * <li>If <strong>Period</strong> is set to <strong>Month</strong>, the value of <strong>UsedTime</strong> ranges from <strong>1</strong> to <strong>9</strong>.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is required when <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
@@ -418,8 +418,8 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
      * <p>The VPC ID of the read-only instance. This parameter is required when <strong>InstanceNetworkType</strong> is left empty or set to <strong>VPC</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li>If the storage type of the primary instance is Premium Local SSDs, the read-only instance can use any VPC.</li>
-     * <li>If the storage type of the primary instance is cloud disks, the VPC of the read-only instance must be the same as that of the primary instance.</li>
+     * <li>If the primary instance uses Premium Local SSDs, the read-only instance can be deployed in any VPC.</li>
+     * <li>If the primary instance uses cloud disks, the read-only instance must be deployed in the same VPC as the primary instance.</li>
      * </ul>
      * </blockquote>
      * 
@@ -439,11 +439,11 @@ public class CreateReadOnlyDBInstanceRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The zone ID. You can call <a href="https://help.aliyun.com/document_detail/26243.html">DescribeRegions</a> to query the most recent zone list.</p>
+     * <p>The zone ID. You can call the DescribeRegions operation to query the most recent zone list.</p>
      * <ul>
      * <li>For single-zone deployment, specify one zone ID, such as <code>cn-hangzhou-b</code>.</li>
-     * <li>For multi-zone deployment, specify multiple zone IDs separated by colons (:), such as <code>cn-hangzhou-b:cn-hangzhou-c</code>.</li>
-     * <li>The number of specified zones must be less than or equal to the number of nodes in the read-only instance. A Basic Edition read-only instance contains only one node. A High-availability Edition read-only instance contains two nodes (one primary node and one secondary node).</li>
+     * <li>For multi-zone deployment, specify multiple zone IDs and separate them with colons (:), such as <code>cn-hangzhou-b:cn-hangzhou-c</code>.</li>
+     * <li>The number of specified zones must be less than or equal to the number of nodes in the read-only instance. A read-only instance of the Basic Edition contains only one node. A read-only instance of the high availability series contains two nodes (one primary node and one secondary node).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

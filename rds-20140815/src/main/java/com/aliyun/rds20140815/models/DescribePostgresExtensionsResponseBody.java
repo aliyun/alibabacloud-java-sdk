@@ -11,7 +11,7 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
     public java.util.List<DescribePostgresExtensionsResponseBodyInstalledExtensions> installedExtensions;
 
     /**
-     * <p>The overview information about the extensions.</p>
+     * <p>The overview information about extensions.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -20,7 +20,7 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
     public java.util.Map<String, ?> overview;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7E4448A6-9FE6-4474-A0C1-AA7CFC772CAC</p>
@@ -77,7 +77,7 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
          * <ul>
          * <li><strong>external_access</strong>: external access</li>
          * <li><strong>index_support</strong>: index support</li>
-         * <li><strong>information_sta</strong>t: information statistics</li>
+         * <li><strong>information_stat</strong>: information statistics</li>
          * <li><strong>geography_space</strong>: geospatial</li>
          * <li><strong>vector_engine</strong>: vector engine</li>
          * <li><strong>timing_engine</strong>: time series engine</li>
@@ -142,8 +142,8 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
         /**
          * <p>The priority of the extension. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: displayed by default</li>
-         * <li><strong>1</strong>: displayed with priority</li>
+         * <li><strong>0</strong>: default display</li>
+         * <li><strong>1</strong>: priority display</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -164,7 +164,7 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
         /**
          * <p>The Alibaba Cloud account ID.</p>
          * <blockquote>
-         * <p>This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.</p>
+         * <p>This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -328,7 +328,7 @@ public class DescribePostgresExtensionsResponseBody extends TeaModel {
         /**
          * <p>The Alibaba Cloud account ID.</p>
          * <blockquote>
-         * <p>This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.</p>
+         * <p>This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

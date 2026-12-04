@@ -23,7 +23,7 @@ public class CreateRCImageRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query available regions.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -32,7 +32,7 @@ public class CreateRCImageRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query the snapshot ID.</p>
+     * <p>The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query snapshot IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>rcds-c9bjdl79vz5dx********</p>

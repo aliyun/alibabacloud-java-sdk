@@ -23,9 +23,9 @@ public class DescribeDBInstanceIPArrayListRequest extends TeaModel {
     /**
      * <p>The network type of the whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>Classic</strong>: the classic network in enhanced whitelist mode</li>
-     * <li><strong>VPC</strong>: the VPC in enhanced whitelist mode</li>
-     * <li><strong>MIX</strong>: the standard whitelist mode</li>
+     * <li><strong>Classic</strong>: classic network in enhanced whitelist mode</li>
+     * <li><strong>VPC</strong>: VPC in enhanced whitelist mode</li>
+     * <li><strong>MIX</strong>: standard whitelist mode</li>
      * </ul>
      * <p>By default, the IP addresses in the whitelists of all network types are returned.</p>
      * 

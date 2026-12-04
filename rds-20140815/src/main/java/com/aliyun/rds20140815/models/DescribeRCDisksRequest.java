@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRCDisksRequest extends TeaModel {
     /**
-     * <p>The disk IDs. The value is a JSON array that supports up to 100 IDs separated by commas (,). Example: [&quot;DiskId1&quot;, &quot;DiskId2&quot;].</p>
+     * <p>The disk IDs. The value is a JSON array that supports up to 100 IDs separated by commas (,). Format: <code>[&quot;disk ID 1&quot;, &quot;disk ID 2&quot;]</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;rcd-bp67acfmxazb4p****&quot;, &quot;rcd-bp67acfmxazb4g****&quot;, … &quot;rcd-bp67acfmxazb4d****&quot;]</p>
@@ -14,7 +14,7 @@ public class DescribeRCDisksRequest extends TeaModel {
     public String diskIds;
 
     /**
-     * <p>The type of the cloud disk or elastic ephemeral disk to query. Valid values:</p>
+     * <p>The type of cloud disk or elastic ephemeral disk to query. Valid values:</p>
      * <ul>
      * <li>all: Queries both system cloud disks and data cloud disks.</li>
      * <li>system: Queries only system cloud disks.</li>
@@ -69,7 +69,7 @@ public class DescribeRCDisksRequest extends TeaModel {
      * <p>The disk status. Valid values:</p>
      * <ul>
      * <li>In_use: In use.</li>
-     * <li>Available: Available.</li>
+     * <li>Available: Unattached.</li>
      * <li>Attaching: Attaching.</li>
      * <li>Detaching: Detaching.</li>
      * <li>Creating: Creating.</li>
@@ -85,7 +85,7 @@ public class DescribeRCDisksRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeRCDisksRequestTag> tag;
@@ -161,7 +161,7 @@ public class DescribeRCDisksRequest extends TeaModel {
 
     public static class DescribeRCDisksRequestTag extends TeaModel {
         /**
-         * <p>The tag key. Empty values and duplicates are not allowed.</p>
+         * <p>The tag key. Empty or duplicate values are <strong>not allowed</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>testkey1</p>
@@ -170,7 +170,7 @@ public class DescribeRCDisksRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. Empty values are allowed.</p>
+         * <p>The tag value. Empty values are <strong>allowed</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>testvalue1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ValidateImportTaskRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ValidateImportTaskRequest extends TeaModel {
     public String sourcePlatform;
 
     /**
-     * <p>The port number for backup transmission.</p>
+     * <p>The port number used for backup transmission.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class ValidateImportTaskRequest extends TeaModel {
     public String user;
 
     /**
-     * <p>The path to the XtraBackup tool on the source instance.</p>
+     * <p>The path of the XtraBackup tool on the source instance.</p>
      * 
      * <strong>example:</strong>
      * <p>/usr/local/bin/xtrabackup</p>

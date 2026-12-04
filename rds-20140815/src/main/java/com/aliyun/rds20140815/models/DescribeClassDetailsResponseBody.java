@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeClassDetailsResponseBody extends TeaModel {
     /**
-     * <p>The instance edition. Valid values:</p>
+     * <p>The edition. Valid values:</p>
      * <ul>
      * <li><strong>Basic</strong>: Basic Edition</li>
-     * <li><strong>HighAvailability</strong>: high availability series</li>
+     * <li><strong>HighAvailability</strong>: High availability Edition</li>
      * <li><strong>AlwaysOn</strong>: Cluster Edition</li>
      * <li><strong>Finance</strong>: RDS Enterprise Edition</li>
      * </ul>
@@ -29,7 +29,7 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String classCode;
 
     /**
-     * <p>The instance family.</p>
+     * <p>The instance type family.</p>
      * 
      * <strong>example:</strong>
      * <p>x</p>
@@ -38,7 +38,7 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String classGroup;
 
     /**
-     * <p>The number of CPU cores of the instance type. Unit: cores.</p>
+     * <p>The number of CPU cores corresponding to the instance type. Unit: cores.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -63,7 +63,7 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String DBInstanceStorageType;
 
     /**
-     * <p>The instruction set architecture.</p>
+     * <p>The architecture.</p>
      * 
      * <strong>example:</strong>
      * <p>x86</p>
@@ -81,7 +81,7 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String maxConnections;
 
     /**
-     * <p>The maximum I/O bandwidth of the instance type. Unit: Mbit/s.</p>
+     * <p>The maximum I/O bandwidth corresponding to the instance type. Unit: Mbit/s.</p>
      * 
      * <strong>example:</strong>
      * <p>1024</p>
@@ -90,10 +90,10 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String maxIOMBPS;
 
     /**
-     * <p>The maximum IOPS of the instance type. Unit: operations per second.</p>
+     * <p>The maximum IOPS corresponding to the instance type. Unit: operations per second.</p>
      * 
      * <strong>example:</strong>
-     * <p>N/A</p>
+     * <p>1000</p>
      */
     @NameInMap("MaxIOPS")
     public String maxIOPS;
@@ -108,13 +108,13 @@ public class DescribeClassDetailsResponseBody extends TeaModel {
     public String memoryClass;
 
     /**
-     * <p>The reference price.</p>
+     * <p>The price.</p>
      * <p>&lt;props=&quot;china&quot;&gt;Unit: cents (CNY).
      * &lt;props=&quot;intl&quot;&gt;Unit: cents (USD).</p>
      * <blockquote>
      * <ul>
-     * <li>If you specify a pay-as-you-go commodity code in the CommodityCode parameter, the hourly price is displayed.</li>
-     * <li>If you specify a subscription commodity code in the CommodityCode parameter, the monthly price is displayed.</li>
+     * <li>If you specify a pay-as-you-go commodity code for the CommodityCode parameter, the hourly price is displayed.</li>
+     * <li>If you specify a subscription commodity code for the CommodityCode parameter, the monthly price is displayed.</li>
      * </ul>
      * </blockquote>
      * 

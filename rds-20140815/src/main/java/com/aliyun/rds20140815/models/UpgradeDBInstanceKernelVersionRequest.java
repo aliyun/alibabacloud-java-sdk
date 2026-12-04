@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
     /**
-     * <p>The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
      * <blockquote>
      * <ul>
-     * <li>The storage type of the ApsaraDB RDS for PostgreSQL instance must be <strong>cloud disk</strong>. You can call the <a href="https://help.aliyun.com/document_detail/26230.html">restart the instance</a> operation to restart an instance with Premium Local SSDs to automatically upgrade the instance to the latest minor engine version.</li>
+     * <li>The storage type of the ApsaraDB RDS for PostgreSQL instance must be <strong>cloud disk</strong>. An instance with Premium Local SSDs can be restarted by calling the <a href="https://help.aliyun.com/document_detail/26230.html">restart instance</a> operation to automatically upgrade to the latest minor engine version.</li>
      * <li>Only ApsaraDB RDS for SQL Server 2019 instances support minor engine version upgrades.</li>
      * </ul>
      * </blockquote>
@@ -42,7 +42,7 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
     public String switchTime;
 
     /**
-     * <p>The target minor database version. Format:</p>
+     * <p>The minor engine version to upgrade to. Format:</p>
      * <ul>
      * <li><strong>PostgreSQL</strong>: <code>rds_postgres_&lt;Major version number&gt;00_&lt;Minor version number&gt;</code>. Example: <code>rds_postgres_1200_20200830</code> for PostgreSQL 12 version 20200830.</li>
      * <li><strong>MySQL</strong>: <code>&lt;Instance edition&gt;_&lt;Minor version number&gt;</code>. Examples: <code>rds_20200229</code>, <code>xcluster_20200229</code>, and <code>xcluster80_20200229</code>. The instance editions are as follows:<ul>
@@ -53,9 +53,9 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
      * </li>
      * <li><strong>SQL Server</strong>: <code>&lt;Minor version number&gt;</code>. Example: <code>15.0.4073.23</code>.</li>
      * </ul>
-     * <p>If you do not specify this parameter, the instance is upgraded to the latest minor database version by default.</p>
+     * <p>If you do not specify this parameter, the instance is upgraded to the latest minor engine version by default.</p>
      * <blockquote>
-     * <p>For more information about minor database versions, see <a href="https://help.aliyun.com/document_detail/126002.html">Release notes for minor engine versions of ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/96060.html">Release notes for minor engine versions of ApsaraDB RDS for MySQL</a>, and <a href="https://help.aliyun.com/document_detail/213577.html">Release notes for minor engine versions of ApsaraDB RDS for SQL Server</a>.</p>
+     * <p>For more information about minor engine versions, see <a href="https://help.aliyun.com/document_detail/126002.html">Release notes for minor engine versions of ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/96060.html">Release notes for minor engine versions of ApsaraDB RDS for MySQL</a>, and <a href="https://help.aliyun.com/document_detail/213577.html">Release notes for minor engine versions of ApsaraDB RDS for SQL Server</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,9 +67,9 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
     /**
      * <p>The time when the upgrade is performed. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: The upgrade is immediately performed. This is the default value.</li>
-     * <li><strong>MaintainTime</strong>: The upgrade is performed within the specified maintenance window. For more information about how to modify the maintenance window, see ModifyDBInstanceMaintainTime.</li>
-     * <li><strong>SpecifyTime</strong>: The upgrade is performed at the specified time.</li>
+     * <li><strong>Immediate</strong> (default): The upgrade is immediately performed.</li>
+     * <li><strong>MaintainTime</strong>: The upgrade is performed within the maintenance window. For more information about how to modify the maintenance window, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>SpecifyTime</strong>: The upgrade is performed at a specified time.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -14,7 +14,7 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,8 +26,8 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     /**
      * <p>The effective period. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong> (default): The upgrade takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The upgrade takes effect during the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>Immediate</strong> (default): Takes effect immediately.</li>
+     * <li><strong>MaintainTime</strong>: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,12 +37,7 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     public String effectiveTime;
 
     /**
-     * <p>The target database engine version. Valid values:</p>
-     * <ul>
-     * <li><strong>8.0</strong></li>
-     * <li><strong>5.7</strong></li>
-     * <li><strong>5.6</strong></li>
-     * </ul>
+     * <p>The target major engine version. Valid values: <strong>8.4</strong>, <strong>8.0</strong>, <strong>5.7</strong>, and <strong>5.6</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

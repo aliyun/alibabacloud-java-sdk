@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePostgresExtensionsRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate requests. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate requests. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -24,7 +24,7 @@ public class UpdatePostgresExtensionsRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the database in the instance. You can call the DescribeDatabases operation to query the name.</p>
+     * <p>The names of the databases in the instance. You can call the DescribeDatabases operation to query the names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class UpdatePostgresExtensionsRequest extends TeaModel {
     public String DBNames;
 
     /**
-     * <p>The names of the plug-ins. Separate multiple plug-in names with commas (,).</p>
+     * <p>The names of the extensions. Separate multiple extension names with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

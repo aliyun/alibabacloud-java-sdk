@@ -16,7 +16,7 @@ public class DescribeTagsRequest extends TeaModel {
     /**
      * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <blockquote>
-     * <p>If this parameter is specified, all tags of the instance are queried, and other filter conditions become invalid.</p>
+     * <p>If you specify this parameter, all tags of the instance are queried, and other filter conditions become invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class DescribeTagsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The resource type. This parameter has a fixed value.</p>
+     * <p>The resource type. This is a fixed value.</p>
      * 
      * <strong>example:</strong>
      * <p>INSTANCE</p>

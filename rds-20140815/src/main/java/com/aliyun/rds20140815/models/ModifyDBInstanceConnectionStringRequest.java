@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     /**
-     * <p>The TDS port number for Babelfish for RDS PostgreSQL.</p>
+     * <p>The TDS port number for Babelfish for ApsaraDB RDS for PostgreSQL.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for RDS PostgreSQL, see <a href="https://help.aliyun.com/document_detail/428613.html">Introduction to Babelfish</a>.</p>
+     * <p>This parameter is only applicable to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see <a href="https://help.aliyun.com/document_detail/428613.html">Babelfish overview</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public String babelfishPort;
 
     /**
-     * <p>The prefix of the endpoint. You can modify only the prefix of the value specified by the <strong>CurrentConnectionString</strong> parameter.</p>
+     * <p>The prefix of the new endpoint. You can only modify the prefix of the <strong>CurrentConnectionString</strong> parameter.</p>
      * <blockquote>
-     * <p>The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or special characters (~!#%^&amp;*=+\|{};:\&quot;&quot;,&lt;&gt;/?). The prefix can contain letters, digits, and hyphens (-).</p>
+     * <p>The prefix must be 8 to 64 characters in length and cannot contain Chinese characters or invalid characters (such as ~!#%^&amp;*=+|{}:&quot;&quot;,&lt;&gt;/?). We recommend that you use letters, digits, and hyphens (-).</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -30,9 +30,9 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public String connectionStringPrefix;
 
     /**
-     * <p>The current endpoint of the instance. The endpoint can be a public endpoint or internal endpoint, or a classic network connectivity endpoint in hybrid access mode.</p>
+     * <p>The current endpoint of the instance. The endpoint can be an internal endpoint or public endpoint, or a classic network endpoint in hybrid access mode.</p>
      * <blockquote>
-     * <p>Modification of read/write splitting connection endpoints is not supported.</p>
+     * <p>You cannot modify the read/write splitting endpoint.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -43,7 +43,7 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public String currentConnectionString;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the group to which the dedicated cluster MySQL general-purpose instance belongs.</p>
+     * <p>The name of the group to which the general-purpose instance in the dedicated cluster belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rgc-bp1tkv8****</p>
@@ -70,7 +70,7 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     /**
      * <p>The PgBouncer port number.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. If PgBouncer is enabled, you can modify the PgBouncer port number.</p>
+     * <p>This parameter is only applicable to ApsaraDB RDS for PostgreSQL instances. You can modify the PgBouncer port number only if PgBouncer is enabled.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public String PGBouncerPort;
 
     /**
-     * <p>The target port.</p>
+     * <p>The new port.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -96,13 +96,13 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Specifies whether to retain the virtual IP address (VIP) when swapping the endpoint.</p>
+     * <p>Specifies whether to retain the virtual IP address (VIP) when swapping endpoints.</p>
      * <ul>
-     * <li><strong>true</strong>: The VIP is retained.</li>
-     * <li><strong>false</strong> (default): The VIP is not retained.</li>
+     * <li><strong>true</strong>: Retains the VIP.</li>
+     * <li><strong>false</strong> (default): Does not retain the VIP.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances.</p>
+     * <p>This parameter is only supported for ApsaraDB RDS for PostgreSQL instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -112,9 +112,9 @@ public class ModifyDBInstanceConnectionStringRequest extends TeaModel {
     public Boolean retainVip;
 
     /**
-     * <p>The instance ID of the target ApsaraDB RDS for PostgreSQL instance with which you want to swap the endpoint.</p>
+     * <p>The instance ID of the destination ApsaraDB RDS for PostgreSQL instance with which you want to swap endpoints.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances.</p>
+     * <p>This parameter is only supported for ApsaraDB RDS for PostgreSQL instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

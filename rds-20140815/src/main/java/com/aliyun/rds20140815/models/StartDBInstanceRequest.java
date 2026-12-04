@@ -40,9 +40,9 @@ public class StartDBInstanceRequest extends TeaModel {
     /**
      * <p>The effective period. This parameter is only supported for instances in a dedicated cluster. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: The changes take effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The changes take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
-     * <li><strong>SpecificTime</strong>: The changes take effect at a specified time.</li>
+     * <li><strong>Immediate</strong>: The operation takes effect immediately.</li>
+     * <li><strong>MaintainTime</strong>: The operation takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>SpecificTime</strong>: The operation takes effect at a specified time.</li>
      * </ul>
      * <p>Default value: MaintainTime.</p>
      * 
@@ -80,7 +80,7 @@ public class StartDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The specified time when the changes take effect. This parameter is only supported for instances in a dedicated cluster. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The specified time when the switchover is performed. This parameter is only supported for instances in a dedicated cluster. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <blockquote>
      * <p>You must specify this parameter when <strong>EffectiveTime</strong> is set to <strong>Specified</strong>.</p>
      * </blockquote>
@@ -110,7 +110,7 @@ public class StartDBInstanceRequest extends TeaModel {
     public String targetDBInstanceClass;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be specified.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not need to be configured.</p>
      * 
      * <strong>example:</strong>
      * <p>dh-bp****</p>

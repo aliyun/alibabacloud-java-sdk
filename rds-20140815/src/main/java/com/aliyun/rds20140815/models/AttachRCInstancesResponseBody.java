@@ -77,9 +77,9 @@ public class AttachRCInstancesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The returned message of the request.</p>
+         * <p>The returned message.</p>
          * <blockquote>
-         * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
+         * <p>If the request is successful, this parameter returns <strong>Successful</strong>. If the request fails, this parameter returns exception information, such as an error code.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

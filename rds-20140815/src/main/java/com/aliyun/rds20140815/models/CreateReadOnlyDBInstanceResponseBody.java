@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateReadOnlyDBInstanceResponseBody extends TeaModel {
     /**
-     * <p>The internal database connection address of the read-only instance.</p>
+     * <p>The internal database endpoint of the created read-only instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rr-****.mysql.rds.aliyuncs.com</p>
@@ -14,7 +14,7 @@ public class CreateReadOnlyDBInstanceResponseBody extends TeaModel {
     public String connectionString;
 
     /**
-     * <p>The read-only instance ID.</p>
+     * <p>The instance ID of the created read-only instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rr-uf6wjk5****</p>
@@ -32,7 +32,7 @@ public class CreateReadOnlyDBInstanceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The internal database connection port of the read-only instance.</p>
+     * <p>The internal database port of the created read-only instance.</p>
      * 
      * <strong>example:</strong>
      * <p>3306</p>

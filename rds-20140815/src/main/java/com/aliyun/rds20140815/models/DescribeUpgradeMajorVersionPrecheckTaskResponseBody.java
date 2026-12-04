@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaModel {
     /**
-     * <p>The list of attributes in the check reports for major engine version upgrades.</p>
+     * <p>The list of attributes in the pre-check report for the major engine version upgrade.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems> items;
@@ -38,7 +38,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
     public String requestId;
 
     /**
-     * <p>The total number of entries in the upgrade check report.</p>
+     * <p>The total number of entries in the pre-check report for the major engine version upgrade.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
 
     public static class DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems extends TeaModel {
         /**
-         * <p>The time when the check is performed. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The time when the pre-check is performed. The time is displayed as a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1635143903000</p>
@@ -102,7 +102,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public String checkTime;
 
         /**
-         * <p>The content of the check report for the major engine version upgrade.</p>
+         * <p>The content of the pre-check report for the major engine version upgrade.</p>
          * 
          * <strong>example:</strong>
          * <p>[user_check_report]User check success\n[pg_upgrade_internal.log]Performing...</p>
@@ -111,7 +111,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public String detail;
 
         /**
-         * <p>The expiration time of the check report. The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The expiration time of the pre-check report. The time is displayed as a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1635748703000</p>
@@ -120,7 +120,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public String effectiveTime;
 
         /**
-         * <p>The recommended minimum disk capacity for the upgrade. Unit: GB.</p>
+         * <p>The minimum recommended disk capacity for the upgrade. Unit: GB.</p>
          * <blockquote>
          * <p>This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.</p>
          * </blockquote>
@@ -132,7 +132,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public Integer recommendDiskSize;
 
         /**
-         * <p>The recommended minimum memory size for the upgrade. Unit: GB.</p>
+         * <p>The minimum recommended memory size for the upgrade. Unit: GB.</p>
          * <blockquote>
          * <p>This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.</p>
          * </blockquote>
@@ -157,14 +157,15 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public Integer recommendMemSize;
 
         /**
-         * <p>The result of the check for the major engine version upgrade. Valid values:</p>
+         * <p>The result of the pre-check for the major engine version upgrade.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li>Success: The check is successful.</li>
-         * <li>Fail: The check fails.</li>
-         * <li>warning: A warning is returned. You must check the report to determine whether to continue the upgrade.</li>
+         * <li>Success: The pre-check is successful.</li>
+         * <li>Fail: The pre-check fails.</li>
+         * <li>warning: A warning is returned. You must check the report to determine whether to proceed with the upgrade.</li>
          * </ul>
          * <blockquote>
-         * <p>If the check result is <strong>Fail</strong>, check the value of the <strong>Detail</strong> parameter, troubleshoot the error, and try again. For more information about common errors and solutions, see <a href="https://help.aliyun.com/document_detail/218391.html">Interpret check reports for major engine version upgrades of ApsaraDB RDS for PostgreSQL instances</a>.</p>
+         * <p>If the result is <strong>Fail</strong>, check the value of the <strong>Detail</strong> parameter to troubleshoot the error and try again. For more information about common errors and solutions, see <a href="https://help.aliyun.com/document_detail/218391.html">Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -192,7 +193,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskResponseBody extends TeaMode
         public String targetMajorVersion;
 
         /**
-         * <p>The ID of the check task before the major engine version upgrade.</p>
+         * <p>The ID of the pre-check task for the major engine version upgrade.</p>
          * 
          * <strong>example:</strong>
          * <p>416980000</p>

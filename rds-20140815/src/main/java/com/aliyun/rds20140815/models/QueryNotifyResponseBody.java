@@ -51,10 +51,10 @@ public class QueryNotifyResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>Indicates whether the notification has been received. This indicates whether the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation was called to mark the notification as confirmed. Valid values:</p>
+         * <p>Indicates whether the notification has been received. This means whether the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation has been called to mark the notification as confirmed. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: The notification has been received.</li>
+         * <li><strong>false</strong>: The notification has not been received.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class QueryNotifyResponseBody extends TeaModel {
         public Boolean confirmFlag;
 
         /**
-         * <p>The UID of the user who received the notification under the current Alibaba Cloud account. This user called the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation to mark the notification as confirmed.</p>
+         * <p>The UID of the user who received the notification under the current Alibaba Cloud account and called the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation to mark the notification as confirmed.</p>
          * <p>A value of <strong>0</strong> indicates that the notification was automatically received by the system.</p>
          * 
          * <strong>example:</strong>
@@ -110,7 +110,7 @@ public class QueryNotifyResponseBody extends TeaModel {
         public String idempotentCount;
 
         /**
-         * <p>The ID used to ensure the idempotence of the notification and prevent duplicate notifications.</p>
+         * <p>The ID used to ensure the idempotence of the notification and prevent duplicate notifications from being sent.</p>
          * 
          * <strong>example:</strong>
          * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -122,11 +122,11 @@ public class QueryNotifyResponseBody extends TeaModel {
          * <p>The level of the notification. Valid values:</p>
          * <ul>
          * <li><strong>help</strong>: Help level.</li>
-         * <li><strong>success</strong>: Success level.</li>
+         * <li><strong>success</strong>: Execution success level.</li>
          * <li><strong>warning</strong>: Warning level.</li>
-         * <li><strong>error</strong>: Error level.</li>
-         * <li><strong>loading</strong>: In progress.</li>
-         * <li><strong>notice</strong>: Notice level.</li>
+         * <li><strong>error</strong>: Execution failure level.</li>
+         * <li><strong>loading</strong>: Task in progress.</li>
+         * <li><strong>notice</strong>: Normal level.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,14 +136,14 @@ public class QueryNotifyResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The elements in the notification template, which consist of a JSON string. The parameters contained in the JSON string vary based on the <strong>TemplateName</strong>.</p>
+         * <p>The elements in the notification template. The elements are formatted as a JSON string. The parameters contained in the JSON string vary based on the <strong>TemplateName</strong> value.</p>
          * <ul>
-         * <li>If <strong>TemplateName</strong> is <strong>RenewalRecommend</strong>:<ul>
+         * <li>If <strong>TemplateName</strong> is set to <strong>RenewalRecommend</strong>:<ul>
          * <li><strong>instanceName</strong>: the ID of the instance that is about to expire.</li>
          * <li><strong>reservedTime</strong>: the number of remaining days.</li>
          * </ul>
          * </li>
-         * <li>If <strong>TemplateName</strong> is <strong>InstanceCreateFailed</strong>:<ul>
+         * <li>If <strong>TemplateName</strong> is set to <strong>InstanceCreateFailed</strong>:<ul>
          * <li><strong>orderId</strong>: the order ID for purchasing the instance.</li>
          * <li><strong>reason</strong>: the reason why the instance failed to be created.</li>
          * </ul>
@@ -151,7 +151,7 @@ public class QueryNotifyResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;orderId\&quot;:21466****}</p>
+         * <p>{&quot;orderId&quot;:21466****}</p>
          */
         @NameInMap("NotifyElement")
         public String notifyElement;

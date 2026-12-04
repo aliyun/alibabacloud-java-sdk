@@ -27,7 +27,7 @@ public class DescribeDatabasesRequest extends TeaModel {
      * <p>The status of the database. Valid values:</p>
      * <ul>
      * <li><strong>Creating</strong>: The database is being created.</li>
-     * <li><strong>Running</strong>: The database is in use.</li>
+     * <li><strong>Running</strong>: The database is running.</li>
      * <li><strong>Deleting</strong>: The database is being deleted.</li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class DescribeDatabasesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.</p>
+     * <p>The page number. Valid values: a positive integer that does not exceed the maximum value of the Integer type.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>

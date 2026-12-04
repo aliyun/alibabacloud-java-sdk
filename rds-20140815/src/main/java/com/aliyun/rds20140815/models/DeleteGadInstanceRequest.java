@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteGadInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the ApsaraDB RDS global active database cluster that you want to delete. You can call DescribeGadInstances to query the cluster ID.</p>
+     * <p>The ID of the ApsaraDB RDS global active database cluster to be deleted. You can call the DescribeGadInstances operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteGadInstanceRequest extends TeaModel {
     public String gadInstanceName;
 
     /**
-     * <p>The region ID of the central node (primary node) in the cluster. You can call DescribeGadInstances to query the region ID.</p>
+     * <p>The region ID of the central node of the cluster. You can call the DescribeGadInstances operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -24,7 +24,7 @@ public class DeleteGadInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

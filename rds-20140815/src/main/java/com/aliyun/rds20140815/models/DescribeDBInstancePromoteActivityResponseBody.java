@@ -14,9 +14,10 @@ public class DescribeDBInstancePromoteActivityResponseBody extends TeaModel {
     public String aliUid;
 
     /**
+     * <p>The business ID. Valid values:</p>
      * <ul>
-     * <li>China site: 26842</li>
-     * <li>International site: 26888</li>
+     * <li>26842: China site.</li>
+     * <li>26888: International site.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,10 +59,10 @@ public class DescribeDBInstancePromoteActivityResponseBody extends TeaModel {
     public String DBType;
 
     /**
-     * <p>The dynamic attributes of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/2391834.html">Instance dynamics</a>.</p>
+     * <p>The dynamic properties of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/2391834.html">Instance activities</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>1 (indicating that the target instance does not participate in any promotional activities)</p>
+     * <p>1 (The target instance is not enrolled in any promotional activities.)</p>
      */
     @NameInMap("IsActivity")
     public String isActivity;

@@ -14,7 +14,7 @@ public class DescribeSQLCollectorRetentionResponseBody extends TeaModel {
      * <li><strong>1825</strong>: 5 years.</li>
      * </ul>
      * <blockquote>
-     * <p>Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server is fixed at 30 days.</p>
+     * <p>Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server instances is fixed at 30 days.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeSQLCollectorRetentionResponseBody extends TeaModel {
     public String configValue;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D5CEDCC2-CA75-43F7-9508-92F418CE6391</p>

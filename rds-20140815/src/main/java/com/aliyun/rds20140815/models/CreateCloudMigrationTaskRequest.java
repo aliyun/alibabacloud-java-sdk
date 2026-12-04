@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCloudMigrationTaskRequest extends TeaModel {
     /**
-     * <p>The instance ID of the destination instance. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateCloudMigrationTaskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The username. The database account created in the <a href="https://help.aliyun.com/document_detail/369500.html">Create a migration account</a> step.</p>
+     * <p>The username of the database account created in the <a href="https://help.aliyun.com/document_detail/369500.html">Create a migration account</a> step.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class CreateCloudMigrationTaskRequest extends TeaModel {
     /**
      * <p>The category of the source instance. Valid values:</p>
      * <ul>
-     * <li><strong>aliyunRDS</strong>: Alibaba Cloud RDS instance.</li>
+     * <li><strong>aliyunRDS</strong>: ApsaraDB RDS instance.</li>
      * <li><strong>other</strong>: Other.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -44,8 +44,8 @@ public class CreateCloudMigrationTaskRequest extends TeaModel {
     /**
      * <p>The internal or public IP address of the self-managed PostgreSQL database.</p>
      * <ul>
-     * <li>For the one-click cloud migration scenario of a self-managed PostgreSQL database on an ECS instance, set this parameter to the private IP address of the ECS instance. For more information, see <a href="https://help.aliyun.com/document_detail/98677.html">View IP addresses</a>.</li>
-     * <li>For the one-click cloud migration scenario of a self-managed PostgreSQL database in an IDC, set this parameter to the internal IP address of the IDC.</li>
+     * <li>In the one-click cloud migration scenario for a self-managed PostgreSQL database on an ECS instance, set this parameter to the private IP address of the ECS instance. For more information, see <a href="https://help.aliyun.com/document_detail/98677.html">View IP addresses</a>.</li>
+     * <li>In the one-click cloud migration scenario for a self-managed PostgreSQL database in an IDC, set this parameter to the internal IP address of the IDC.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -56,7 +56,7 @@ public class CreateCloudMigrationTaskRequest extends TeaModel {
     public String sourceIpAddress;
 
     /**
-     * <p>The password. The password of the database account created in the <a href="https://help.aliyun.com/document_detail/369500.html">Create a migration account</a> step.</p>
+     * <p>The password of the database account created in the <a href="https://help.aliyun.com/document_detail/369500.html">Create a migration account</a> step.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

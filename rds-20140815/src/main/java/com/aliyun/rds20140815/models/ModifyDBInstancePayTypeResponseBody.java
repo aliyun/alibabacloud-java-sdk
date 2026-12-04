@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstancePayTypeResponseBody extends TeaModel {
     /**
-     * <p>The ID of the order.</p>
+     * <p>The ID of the generated order.</p>
      * 
      * <strong>example:</strong>
      * <p>10078937023****</p>

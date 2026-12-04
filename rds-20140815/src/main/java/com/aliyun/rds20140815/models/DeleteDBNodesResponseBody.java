@@ -14,7 +14,7 @@ public class DeleteDBNodesResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The order ID.</p>
+     * <p>The ID of the order.</p>
      * 
      * <strong>example:</strong>
      * <p>100780000000000</p>
@@ -23,7 +23,7 @@ public class DeleteDBNodesResponseBody extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>8B993DA9-5272-5414-94E3-4CA8BA0146C2</p>

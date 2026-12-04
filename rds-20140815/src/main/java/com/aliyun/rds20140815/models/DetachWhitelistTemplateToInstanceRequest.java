@@ -24,7 +24,7 @@ public class DetachWhitelistTemplateToInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group. For more information about resource groups, see What is a resource group.</p>
+     * <p>The ID of the resource group. For more information about resource groups, see Resource groups.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmz3kjr******</p>

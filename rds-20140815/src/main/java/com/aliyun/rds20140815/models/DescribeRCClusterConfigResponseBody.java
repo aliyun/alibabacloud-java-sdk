@@ -14,7 +14,7 @@ public class DescribeRCClusterConfigResponseBody extends TeaModel {
     public String config;
 
     /**
-     * <p>The expiration time of the KubeConfig. The time is in UTC and follows the RFC 3339 format.</p>
+     * <p>The expiration time of the KubeConfig file. The time is displayed in UTC and follows the RFC 3339 standard.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-10T09:56:17Z</p>

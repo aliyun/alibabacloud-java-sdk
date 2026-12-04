@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceMonitorResponseBody extends TeaModel {
     /**
-     * <p>The interval at which monitoring data is collected. Unit: seconds.</p>
+     * <p>The data collection interval for monitoring. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -14,7 +14,7 @@ public class DescribeDBInstanceMonitorResponseBody extends TeaModel {
     public String period;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>30829FD4-1A84-4C2A-A625-2EADECB95CA3</p>

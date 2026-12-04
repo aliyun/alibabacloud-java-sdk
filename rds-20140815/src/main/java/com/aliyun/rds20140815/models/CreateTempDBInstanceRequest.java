@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateTempDBInstanceRequest extends TeaModel {
     /**
-     * <p>The backup set ID. You can call the DescribeBackups operation to query the backup set ID.</p>
+     * <p>The ID of the backup set. You can call the DescribeBackups operation to query the ID.</p>
      * <blockquote>
-     * <p>You must specify at least one of <strong>BackupId</strong> and <strong>RestoreTime</strong>.</p>
+     * <p>You must specify at least one of the <strong>BackupId</strong> and <strong>RestoreTime</strong> parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,11 +48,11 @@ public class CreateTempDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>A point in time within the backup retention period. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The point in time to which you want to restore the data. The point in time must be within the backup retention period. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
      * <ul>
-     * <li>You can specify any point in time within the last 7 days that is at least 30 minutes earlier than the current time. The default time zone is UTC.</li>
-     * <li>You must specify at least one of <strong>BackupId</strong> and <strong>RestoreTime</strong>.</li>
+     * <li>You can specify any point in time within the last seven days. The point in time must be at least 30 minutes earlier than the current time. The default time zone is UTC.</li>
+     * <li>You must specify at least one of the <strong>BackupId</strong> and <strong>RestoreTime</strong> parameters.</li>
      * </ul>
      * </blockquote>
      * 

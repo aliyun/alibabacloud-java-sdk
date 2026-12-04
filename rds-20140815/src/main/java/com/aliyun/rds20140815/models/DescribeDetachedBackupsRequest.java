@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDetachedBackupsRequest extends TeaModel {
     /**
-     * <p>The ID of the backup set.</p>
+     * <p>The backup set ID.</p>
      * 
      * <strong>example:</strong>
      * <p>327****</p>
@@ -40,7 +40,7 @@ public class DescribeDetachedBackupsRequest extends TeaModel {
     public String backupStatus;
 
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf6wjk5****</p>
@@ -59,7 +59,7 @@ public class DescribeDetachedBackupsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.</p>
+     * <p>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type.</p>
      * <blockquote>
      * <p>Default value: 1.</p>
      * </blockquote>
@@ -98,7 +98,7 @@ public class DescribeDetachedBackupsRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

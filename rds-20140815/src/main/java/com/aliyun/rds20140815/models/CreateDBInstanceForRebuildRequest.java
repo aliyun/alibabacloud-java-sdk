@@ -15,7 +15,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The name of the destination instance. The name must be 2 to 256 characters in length. It must start with a Chinese or English letter and can contain digits, Chinese characters, English letters, underscores (_), and hyphens (-).</p>
+     * <p>The name of the target instance. The name must be 2 to 256 characters in length. It must start with a Chinese character or an English letter and can contain digits, Chinese characters, English letters, underscores (_), and hyphens (-).</p>
      * <blockquote>
      * <p>The name cannot start with http:// or https://.</p>
      * </blockquote>
@@ -37,7 +37,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The network connectivity type of the instance. Valid values:</p>
+     * <p>The network connection type of the instance. Valid values:</p>
      * <ul>
      * <li><strong>Internet</strong>: public network connection.</li>
      * <li><strong>Intranet</strong>: internal network connection.</li>
@@ -50,14 +50,14 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String DBInstanceNetType;
 
     /**
-     * <p>The network type of the destination instance. Valid values:</p>
+     * <p>The network type of the target instance. Valid values:</p>
      * <ul>
      * <li><strong>VPC</strong>: VPC.</li>
      * <li><strong>Classic</strong>: classic network.</li>
      * </ul>
-     * <p>By default, an instance in the classic network is created.</p>
+     * <p>By default, instances of the classic network type are created.</p>
      * <blockquote>
-     * <p>If the instance is a cloud disk instance, you must set this parameter to <strong>VPC</strong>. If you set this parameter to <strong>VPC</strong>, you must also specify the <strong>VpcId</strong> and <strong>VSwitchId</strong> parameters.</p>
+     * <p>You must specify this parameter and set it to <strong>VPC</strong> when the instance is a cloud disk instance. When this parameter is set to <strong>VPC</strong>, you must also specify the <strong>VpcId</strong> and <strong>VSwitchId</strong> parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The billing method of the destination instance. Valid values:</p>
+     * <p>The billing method of the target instance. Valid values:</p>
      * <ul>
      * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
      * <li><strong>Prepaid</strong>: subscription.</li>
@@ -87,7 +87,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The subscription period of the subscription instance. Valid values:</p>
+     * <p>The subscription period of the instance. Valid values:</p>
      * <ul>
      * <li><strong>Year</strong>: yearly subscription.</li>
      * <li><strong>Month</strong>: monthly subscription.</li>
@@ -128,12 +128,12 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries are supported. The following formats are supported:</p>
+     * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP whitelist</a> of the instance. Separate multiple entries with commas (,). Entries must be unique. A maximum of 1,000 entries are supported. The following formats are supported:</p>
      * <ul>
      * <li>IP address format, such as 10.10.XX.XX.</li>
-     * <li>CIDR format, such as 10.10.XX.XX/24. In this format, 24 indicates the length of the prefix in the CIDR block, and the length ranges from 1 to 32.</li>
+     * <li>CIDR format, such as 10.10.XX.XX/24. In Classless Inter-Domain Routing (CIDR), 24 indicates the prefix length of the address, which ranges from 1 to 32.</li>
      * </ul>
-     * <p>If you do not specify this parameter, the default whitelist of the original instance is used.</p>
+     * <p>If this parameter is not specified, the IP whitelist of the default group of the original instance is used.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -147,8 +147,8 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     /**
      * <p>The subscription duration. Valid values:</p>
      * <ul>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, the value of the <strong>UsedTime</strong> parameter ranges from <strong>1</strong> to <strong>5</strong>.</li>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, the value of the <strong>UsedTime</strong> parameter ranges from <strong>1</strong> to <strong>11</strong>.</li>
+     * <li>When the <strong>Period</strong> parameter is set to <strong>Year</strong>, the value of <strong>UsedTime</strong> ranges from <strong>1</strong> to <strong>5</strong>.</li>
+     * <li>When the <strong>Period</strong> parameter is set to <strong>Month</strong>, the value of <strong>UsedTime</strong> ranges from <strong>1</strong> to <strong>11</strong>.</li>
      * </ul>
      * <blockquote>
      * <p>You must specify this parameter when <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
@@ -161,7 +161,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String usedTime;
 
     /**
-     * <p>The VPC ID of the destination instance. You must specify this parameter when <strong>InstanceNetworkType</strong> is set to <strong>VPC</strong>.</p>
+     * <p>The VPC ID of the target instance. You must specify this parameter when <strong>InstanceNetworkType</strong> is set to <strong>VPC</strong>.</p>
      * <blockquote>
      * <p>If you specify this parameter, you must also specify the <strong>ZoneId</strong> parameter.</p>
      * </blockquote>
@@ -173,11 +173,11 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String VPCId;
 
     /**
-     * <p>The vSwitch ID. The zone where the vSwitch is located must match the zone ID specified by the <strong>ZoneId</strong> parameter.</p>
+     * <p>The vSwitch ID. The zone of the vSwitch must match the zone ID specified in the <strong>ZoneId</strong> parameter.</p>
      * <blockquote>
      * <ul>
-     * <li>The <strong>InstanceNetworkType</strong> parameter must be set to <strong>VPC</strong>.</li>
-     * <li>If you specify the ZoneSlaveId1 (secondary zone ID) parameter, you must specify two vSwitch IDs and separate them with a comma (,).</li>
+     * <li>The network type <strong>InstanceNetworkType</strong> must be set to <strong>VPC</strong>.</li>
+     * <li>If you specify the ZoneIdSlave1 parameter (secondary zone ID), you must specify two vSwitch IDs and separate them with a comma (,).</li>
      * </ul>
      * </blockquote>
      * 
@@ -188,7 +188,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The zone ID of the primary node. You can call the DescribeRegions operation to query the zone ID.</p>
+     * <p>The zone ID of the primary node. You can call the DescribeRegions operation to query zone IDs.</p>
      * <blockquote>
      * <p>If you specify a VPC and a vSwitch, you must specify this parameter to match the zone of the vSwitch.</p>
      * </blockquote>
@@ -200,7 +200,7 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String zoneId;
 
     /**
-     * <p>The secondary zone 1.</p>
+     * <p>The ID of secondary zone 1.</p>
      * <blockquote>
      * <p>You must specify this parameter for instances that are not of the Basic Edition.</p>
      * </blockquote>
@@ -212,9 +212,9 @@ public class CreateDBInstanceForRebuildRequest extends TeaModel {
     public String zoneIdSlave1;
 
     /**
-     * <p>The secondary zone 2.</p>
+     * <p>The ID of secondary zone 2.</p>
      * <blockquote>
-     * <p>You can specify this parameter only for instances of the Enterprise Edition.</p>
+     * <p>You can specify this parameter only for instances of the RDS Enterprise Edition.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

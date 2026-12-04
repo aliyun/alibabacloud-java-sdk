@@ -11,7 +11,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
     public DescribeActiveOperationMaintainConfResponseBodyConfig config;
 
     /**
-     * <p>Specifies whether the configuration has been set. The value is 0 when you access the configuration for the first time. Valid values:</p>
+     * <p>Specifies whether the configuration has been set. The value is 0 for the first access. Valid values:</p>
      * <ul>
      * <li>1: Yes. </li>
      * <li>0: No.</li>
@@ -72,7 +72,11 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
         public String createdTime;
 
         /**
-         * <p>The cycle time. Multiple values are separated by commas. If cycleType is Week, valid values are 1 to 7, which represent Monday to Sunday. If cycleType is Month, valid values are 1 to 28.</p>
+         * <p>The cycle time. Multiple values are separated by commas.</p>
+         * <ul>
+         * <li>If cycleType is Week, valid values are 1 to 7, which represent Monday to Sunday.</li>
+         * <li>If cycleType is Month, valid values are 1 to 28.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +121,7 @@ public class DescribeActiveOperationMaintainConfResponseBody extends TeaModel {
         public String modifiedTime;
 
         /**
-         * <p>Specifies whether the configuration takes effect. Valid values: </p>
+         * <p>Specifies whether the configuration is valid. Valid values: </p>
          * <ul>
          * <li>1: Valid. </li>
          * <li>2: Invalid.</li>

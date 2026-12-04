@@ -23,7 +23,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The keyword used to perform a fuzzy match on the instance description.</p>
+     * <p>The keyword used for fuzzy matching of the instance description.</p>
      * 
      * <strong>example:</strong>
      * <p>Instance</p>
@@ -52,7 +52,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
     /**
      * <p>The instance ID. This parameter is used to query a single instance.</p>
      * <blockquote>
-     * <p>If no instance ID is specified (neither <strong>InstanceId</strong> nor <strong>InstanceIds</strong> is specified), the details of all RDS Custom instances in the specified region are returned.</p>
+     * <p>If no instance ID is specified (neither <strong>InstanceId</strong> nor <strong>InstanceIds</strong> is passed), the details of all RDS Custom instances in the specified region are returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
 
     /**
      * <p>The instance IDs.</p>
-     * <p>This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Input format: <code>[&quot;InstanceId1&quot;,&quot;InstanceId2&quot;]</code>.</p>
+     * <p>This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Format: <code>[&quot;Instance ID 1&quot;,&quot;Instance ID 2&quot;]</code>.</p>
      * <blockquote>
      * <p>If both <strong>InstanceIds</strong> and <strong>InstanceId</strong> are specified, the value of <strong>InstanceIds</strong> prevails.</p>
      * </blockquote>
@@ -94,7 +94,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paging query.</p>
+     * <p>The number of entries per page set in the paging settings for a paged query.</p>
      * <p>Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags used to filter instances. Input format: <code>{&quot;TagKey&quot;:&quot;TagValue&quot;}</code>.</p>
+     * <p>The tags used to filter instances. Format: <code>{&quot;TagKey&quot;:&quot;TagValue&quot;}</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;testRC&quot;:&quot;test01&quot;}</p>
@@ -147,7 +147,7 @@ public class DescribeRCInstancesRequest extends TeaModel {
     public String tag;
 
     /**
-     * <p>The ID of the VPC.</p>
+     * <p>The ID of the virtual private cloud (VPC).</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-uf6f7l4fg90****</p>

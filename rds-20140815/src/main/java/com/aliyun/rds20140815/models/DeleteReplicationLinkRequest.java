@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteReplicationLinkRequest extends TeaModel {
     /**
-     * <p>The instance ID of the disaster recovery instance.</p>
+     * <p>The ID of the disaster recovery instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,8 +17,8 @@ public class DeleteReplicationLinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to delete the data synchronization link between the primary instance and the disaster recovery instance, and promote the disaster recovery instance to a primary instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.</li>
-     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: yes.</li>
+     * <li><strong>false</strong>: no.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

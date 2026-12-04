@@ -17,7 +17,7 @@ public class DescribeSQLLogRecordsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of SQL audit logs on the current page.</p>
+     * <p>The number of SQL Audit logs on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

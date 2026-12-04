@@ -110,7 +110,7 @@ public class DescribeRCImageListResponseBody extends TeaModel {
 
     public static class DescribeRCImageListResponseBodyImagesDiskDeviceMappings extends TeaModel {
         /**
-         * <p>The device information of the cloud disk, such as <code>/dev/xvdb</code>.</p>
+         * <p>The device name of the cloud disk, such as <code>/dev/xvdb</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>/dev/xvdb</p>
@@ -128,10 +128,10 @@ public class DescribeRCImageListResponseBody extends TeaModel {
         public String size;
 
         /**
-         * <p>The property of the cloud disk. Valid values:</p>
+         * <p>The type of the cloud disk. Valid values:</p>
          * <ul>
-         * <li><strong>system</strong>: System cloud disk.</li>
-         * <li><strong>data</strong>: Data cloud disk.</li>
+         * <li><strong>system</strong>: system cloud disk</li>
+         * <li><strong>data</strong>: data cloud disk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class DescribeRCImageListResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The mapping between cloud disks and snapshots included in the image.</p>
+         * <p>The mappings between cloud disks and snapshots in the image.</p>
          */
         @NameInMap("DiskDeviceMappings")
         public java.util.List<DescribeRCImageListResponseBodyImagesDiskDeviceMappings> diskDeviceMappings;

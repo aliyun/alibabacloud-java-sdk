@@ -26,7 +26,7 @@ public class DescribeParametersResponseBody extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The information about the parameter template.</p>
+     * <p>The parameter template information.</p>
      */
     @NameInMap("ParamGroupInfo")
     public DescribeParametersResponseBodyParamGroupInfo paramGroupInfo;

@@ -7,9 +7,9 @@ public class ModifyDBProxyRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable or disable the database proxy. Valid values:</p>
      * <ul>
-     * <li><strong>Startup</strong>: enables the proxy service.</li>
-     * <li><strong>Shutdown</strong>: disables the proxy service.</li>
-     * <li><strong>Modify</strong>: modifies the proxy service.</li>
+     * <li><strong>Startup</strong>: Enables the proxy service.</li>
+     * <li><strong>Shutdown</strong>: Disables the proxy service.</li>
+     * <li><strong>Modify</strong>: Modifies the proxy service.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +41,7 @@ public class ModifyDBProxyRequest extends TeaModel {
     /**
      * <p>The number of proxy instances to enable. Valid values: <strong>1</strong> to <strong>16</strong>. Default value: <strong>1</strong>.</p>
      * <blockquote>
-     * <p>More proxy instances can process more requests. You can check the load of proxy instances based on monitoring data and specify an appropriate number of proxy instances.</p>
+     * <p>More proxy instances can process more requests. You can check the load of the proxy instances based on monitoring data and then adjust the Settings to an appropriate number of proxy instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class ModifyDBProxyRequest extends TeaModel {
      * <p>The type of the database proxy instance. Valid values:</p>
      * <ul>
      * <li><strong>common</strong>: general-purpose database proxy</li>
-     * <li><strong>exclusive</strong>: dedicated proxy (default)</li>
+     * <li><strong>exclusive</strong>: dedicated database proxy (default)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class ModifyDBProxyRequest extends TeaModel {
     public String DBProxyInstanceType;
 
     /**
-     * <p>The proxy nodes.</p>
+     * <p>The list of proxy nodes.</p>
      */
     @NameInMap("DBProxyNodes")
     public java.util.List<ModifyDBProxyRequestDBProxyNodes> DBProxyNodes;
@@ -87,12 +87,12 @@ public class ModifyDBProxyRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable connection keep-alive. Valid values:</p>
      * <ul>
-     * <li><strong>Enabled</strong>: enables connection keep-alive.</li>
-     * <li><strong>Disabled</strong>: disables connection keep-alive.</li>
+     * <li><strong>Enabled</strong>: Enables connection keep-alive.</li>
+     * <li><strong>Disabled</strong>: Disables connection keep-alive.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter is supported only for ApsaraDB RDS for MySQL.</li>
+     * <li>Only ApsaraDB RDS for MySQL supports this parameter.</li>
      * <li>When you modify the connection keep-alive status, set <strong>ConfigDBProxyService</strong> to <strong>Modify</strong>.</li>
      * </ul>
      * </blockquote>
@@ -128,7 +128,7 @@ public class ModifyDBProxyRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the VPC to which the instance belongs. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.</p>
+     * <p>The ID of the VPC to which the instance belongs. You can invoke the DescribeDBInstanceAttribute operation to query the VPC ID.</p>
      * <blockquote>
      * <p>This parameter is required when you enable the database proxy.</p>
      * </blockquote>
@@ -140,7 +140,7 @@ public class ModifyDBProxyRequest extends TeaModel {
     public String VPCId;
 
     /**
-     * <p>The ID of the vSwitch to which the instance belongs. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.</p>
+     * <p>The ID of the vSwitch to which the instance belongs. You can invoke the DescribeDBInstanceAttribute operation to query the vSwitch ID.</p>
      * <blockquote>
      * <p>This parameter is required when you enable the database proxy.</p>
      * </blockquote>

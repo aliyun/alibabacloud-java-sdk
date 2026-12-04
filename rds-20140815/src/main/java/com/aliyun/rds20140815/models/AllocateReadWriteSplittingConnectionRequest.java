@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AllocateReadWriteSplittingConnectionRequest extends TeaModel {
     /**
-     * <p>The prefix of the read-only endpoint. The prefix must be unique, can contain lowercase letters and hyphens (-), must start with a letter, and cannot exceed 30 characters in length.</p>
+     * <p>The prefix of the read-only endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and be up to 30 characters in length.</p>
      * <blockquote>
-     * <p>By default, the prefix is in the format of &quot;instance name + rw&quot;.</p>
+     * <p>By default, the prefix consists of the instance name followed by &quot;rw&quot;.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class AllocateReadWriteSplittingConnectionRequest extends TeaModel {
     public String connectionStringPrefix;
 
     /**
-     * <p>The ID of the primary instance. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the primary instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,10 @@ public class AllocateReadWriteSplittingConnectionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The mode of read weight distribution. Valid values:</p>
+     * <p>The read weight distribution mode. Valid values:</p>
      * <ul>
-     * <li><strong>Standard</strong>: Read weights are automatically assigned based on instance specifications.</li>
-     * <li><strong>Custom</strong>: Read weights are manually assigned.</li>
+     * <li><strong>Standard</strong>: automatic distribution based on instance specifications</li>
+     * <li><strong>Custom</strong>: custom weight distribution</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,11 +54,11 @@ public class AllocateReadWriteSplittingConnectionRequest extends TeaModel {
     /**
      * <p>The network type of the read-only endpoint. Valid values:</p>
      * <ul>
-     * <li><strong>Internet</strong>: public endpoint.</li>
-     * <li><strong>Intranet</strong>: internal endpoint.</li>
+     * <li><strong>Internet</strong>: public network</li>
+     * <li><strong>Intranet</strong>: internal network</li>
      * </ul>
      * <blockquote>
-     * <p>The default value is Intranet, and the network type of the internal endpoint is the same as that of the primary instance.</p>
+     * <p>Default value: Intranet. The internal network type is consistent with that of the primary instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -89,15 +89,15 @@ public class AllocateReadWriteSplittingConnectionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The read weight distribution, which specifies the ratio of read requests that are routed to the primary instance and read-only instances. The value is incremented in steps of 100. Maximum value: 10000.</p>
+     * <p>The read weight distribution, which specifies the ratio of read requests routed to the primary and read-only instances. The value must be a multiple of 100. Maximum value: 10000.</p>
      * <ul>
      * <li>Format for ApsaraDB RDS instances: <code>{&quot;&lt;Read-only instance ID&gt;&quot;:&lt;Weight&gt;,&quot;master&quot;:&lt;Weight&gt;,&quot;slave&quot;:&lt;Weight&gt;}</code></li>
-     * <li>Format for MyBASE instances: <code>[{&quot;instanceName&quot;:&quot;&lt;Primary instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;master&quot;},{&quot;instanceName&quot;:&quot;&lt;Primary instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;slave&quot;},{&quot;instanceName&quot;:&quot;&lt;Read-only instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;master&quot;}]</code></li>
+     * <li>Format for ApsaraDB MyBase instances: <code>[{&quot;instanceName&quot;:&quot;&lt;Primary instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;master&quot;},{&quot;instanceName&quot;:&quot;&lt;Primary instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;slave&quot;},{&quot;instanceName&quot;:&quot;&lt;Read-only instance ID&gt;&quot;,&quot;weight&quot;:&lt;Weight&gt;,&quot;role&quot;:&quot;master&quot;}]</code></li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter is required when <strong>DistributionType</strong> is set to <strong>Custom</strong>.</li>
-     * <li>This parameter is invalid when <strong>DistributionType</strong> is set to <strong>Standard</strong>.</li>
+     * <li>If <strong>DistributionType</strong> is set to <strong>Custom</strong>, this parameter is required.</li>
+     * <li>If <strong>DistributionType</strong> is set to <strong>Standard</strong>, this parameter is invalid.</li>
      * </ul>
      * </blockquote>
      * 

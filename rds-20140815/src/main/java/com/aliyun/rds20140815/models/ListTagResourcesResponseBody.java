@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesResponseBody extends TeaModel {
     /**
-     * <p>The token used to return more results. If a query does not return all results, pass in the token returned from the previous query to continue the query.</p>
+     * <p>The token used to retrieve the next page of results. If a query does not return all results, you can pass the token returned from the previous query to continue the query.</p>
      * 
      * <strong>example:</strong>
      * <p>212db86sca4384811e0b5e8707ec21345</p>

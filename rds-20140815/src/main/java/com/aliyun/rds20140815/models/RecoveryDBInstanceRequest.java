@@ -30,8 +30,8 @@ public class RecoveryDBInstanceRequest extends TeaModel {
      * <p>The ID of the original instance.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is not required when you restore data from a backup set (by specifying the BackupId parameter).</li>
-     * <li>This parameter is required when you restore data to a point in time (by specifying the RestoreTime parameter).</li>
+     * <li>This parameter is not required when you restore data from a backup set (that is, when you specify the BackupId parameter).</li>
+     * <li>This parameter is required when you restore data to a point in time (that is, when you specify the RestoreTime parameter).</li>
      * </ul>
      * </blockquote>
      * 
@@ -42,9 +42,9 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The storage capacity of the new instance. Unit: GB. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
+     * <p>The instance storage capacity of the new instance. Unit: GB. For more information, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
      * <blockquote>
-     * <p>The storage capacity of the new instance cannot be less than that of the original instance.</p>
+     * <p>The disk space of the new instance cannot be less than the disk space of the original instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     public Integer DBInstanceStorage;
 
     /**
-     * <p>The storage type of the new instance. Valid values:</p>
+     * <p>The instance storage type of the new instance. Valid values:</p>
      * <ul>
      * <li><strong>local_ssd/ephemeral_ssd</strong>: local SSD</li>
      * <li><strong>cloud_ssd</strong>: standard SSD</li>
@@ -86,7 +86,7 @@ public class RecoveryDBInstanceRequest extends TeaModel {
      * <li><strong>Classic</strong>: classic network</li>
      * <li><strong>VPC</strong>: Virtual Private Cloud (VPC)</li>
      * </ul>
-     * <p>The default value is the network type of the original instance.</p>
+     * <p>Default value: the network type of the original instance.</p>
      * 
      * <strong>example:</strong>
      * <p>VPC</p>
@@ -110,11 +110,11 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     /**
      * <p>The subscription period of the new subscription instance. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong>: yearly subscription</li>
-     * <li><strong>Month</strong>: monthly subscription</li>
+     * <li><strong>Year</strong>: yearly</li>
+     * <li><strong>Month</strong>: monthly</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required if the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>
+     * <p>This parameter is required when the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The internal IP address of the new instance. The IP address must be within the IP address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the <strong>VPCId</strong> and <strong>VSwitchId</strong> parameters.</p>
+     * <p>The internal IP address of the new instance. The IP address must be within the CIDR block of the specified vSwitch. By default, the system automatically allocates an IP address based on the <strong>VPCId</strong> and <strong>VSwitchId</strong> parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>172.XX.XX.69</p>
@@ -160,11 +160,11 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     /**
      * <p>The subscription duration of the new instance. Valid values:</p>
      * <ul>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, the value of the <strong>UsedTime</strong> parameter ranges from <strong>1</strong> to <strong>3</strong>.</li>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, the value of the <strong>UsedTime</strong> parameter ranges from <strong>1</strong> to <strong>9</strong>.</li>
+     * <li>When the <strong>Period</strong> parameter is set to <strong>Year</strong>, the valid values of the <strong>UsedTime</strong> parameter are <strong>1 to 3</strong>.</li>
+     * <li>When the <strong>Period</strong> parameter is set to <strong>Month</strong>, the valid values of the <strong>UsedTime</strong> parameter are <strong>1 to 9</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required if the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>
+     * <p>This parameter is required when the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -183,7 +183,7 @@ public class RecoveryDBInstanceRequest extends TeaModel {
     public String VPCId;
 
     /**
-     * <p>The vSwitch ID of the new instance. Separate multiple IDs with commas (,).</p>
+     * <p>The vSwitch ID of the new instance. Separate multiple vSwitch IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-****</p>

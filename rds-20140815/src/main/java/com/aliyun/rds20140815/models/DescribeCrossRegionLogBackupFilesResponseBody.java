@@ -14,7 +14,7 @@ public class DescribeCrossRegionLogBackupFilesResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-06-15T12:10:00Z</p>
@@ -26,7 +26,7 @@ public class DescribeCrossRegionLogBackupFilesResponseBody extends TeaModel {
     public DescribeCrossRegionLogBackupFilesResponseBodyItems items;
 
     /**
-     * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.</p>
+     * <p>The page number. Valid values: integers greater than 0 and up to the maximum integer value.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeCrossRegionLogBackupFilesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of backup files on the current page.</p>
+     * <p>The number of backup files returned on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -63,7 +63,7 @@ public class DescribeCrossRegionLogBackupFilesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-05-30T12:10:00Z</p>
@@ -72,7 +72,7 @@ public class DescribeCrossRegionLogBackupFilesResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

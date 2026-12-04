@@ -30,7 +30,7 @@ public class DescribeDBInstancePerformanceRequest extends TeaModel {
     /**
      * <p>The performance metrics that you want to query. Separate multiple values with commas (,). You can specify up to 30 metrics. For more information, see <a href="https://help.aliyun.com/document_detail/26316.html">Performance metrics</a>.</p>
      * <blockquote>
-     * <p>If <strong>Key</strong> is set to <strong>MySQL_SpaceUsage</strong> or <strong>SQLServer_SpaceUsage</strong>, you can query only the monitoring data collected within the last 24 hours.</p>
+     * <p>If <strong>Key</strong> is set to <strong>MySQL_SpaceUsage</strong> or <strong>SQLServer_SpaceUsage</strong>, you can query only the monitoring data within the last 24 hours.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

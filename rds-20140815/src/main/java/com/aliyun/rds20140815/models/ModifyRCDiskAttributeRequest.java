@@ -9,7 +9,7 @@ public class ModifyRCDiskAttributeRequest extends TeaModel {
      * <p>true: enables the feature.
      * false: disables the feature.
      * Note
-     * An error is returned if you specify any value for a disk that does not support the performance burst feature.</p>
+     * If you specify any value for a disk that does not support the performance burst feature, an error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -19,7 +19,7 @@ public class ModifyRCDiskAttributeRequest extends TeaModel {
 
     /**
      * <p>Specifies whether to release the disk when the instance is released. Default value: null. A value of null indicates that the current value remains unchanged.</p>
-     * <p>You cannot configure this parameter for cloud disks that have the multi-attach feature enabled.</p>
+     * <p>This parameter is not supported for cloud disks that have the multi-attach feature enabled.</p>
      * <p>An error is returned if you set the DeleteWithInstance parameter to false in the following scenarios:</p>
      * <p>The disk category is local disk (ephemeral).
      * The disk category is basic cloud disk (cloud) and the disk is not detachable (Portable=false).
@@ -52,7 +52,7 @@ public class ModifyRCDiskAttributeRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The cloud disk name. The name must be 2 to 128 characters in length and can contain characters in the Letter category of Unicode, such as English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The name of the disk. The name must be 2 to 128 characters in length. It can contain letters and digits in the Unicode Letter category, as well as colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>testDisk</p>
@@ -61,7 +61,7 @@ public class ModifyRCDiskAttributeRequest extends TeaModel {
     public String diskName;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the most recent region list.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

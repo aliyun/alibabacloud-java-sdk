@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token. The token must be unique across different requests and can be up to 64 ASCII characters in length. The token cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>6000170000591aed949d0f****</p>
@@ -14,33 +14,33 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The name of the configuration item to modify. This parameter is used together with ConfigValue.</p>
+     * <p>The name of the configuration item to be modified. This parameter must be used together with the ConfigValue parameter.</p>
      * <details>
-     * <summary>ApsaraDB RDS for PostgreSQL configuration items</summary>
+     * <summary>Configuration items for ApsaraDB RDS for PostgreSQL</summary>
      * 
      * <ul>
-     * <li><strong>pgbouncer</strong>: Modifies the PgBouncer feature.</li>
-     * <li><strong>encryptionKey</strong>: Modifies the cloud disk encryption feature.</li>
-     * <li><strong>duckdb_create_databases</strong>: Configures databases of the primary instance as DuckDB column store databases in batches.</li>
-     * <li><strong>duckdb_prepare_dependency</strong>: Configures the primary instance with one click so that its parameters and minor engine version meet the <a href="https://help.aliyun.com/document_detail/2977241.html">prerequisites</a> for creating a DuckDB-based analytical instance. If the primary instance already has read-only instances, the read-only instances are also updated.</li>
-     * <li><strong>enable_db_visible_by_connect_rls</strong>: Enables CONNECT RLS on the instance to control database visibility.</li>
-     * <li><strong>set_db_visible_by_connect_rls</strong>: Enables CONNECT RLS on a database to control database visibility. This can be called only after CONNECT RLS is enabled on the instance.</li>
+     * <li><strong>pgbouncer</strong>: modifies the PgBouncer feature.</li>
+     * <li><strong>encryptionKey</strong>: modifies the cloud disk encryption feature.</li>
+     * <li><strong>duckdb_create_databases</strong>: configures databases on the primary instance as DuckDB column store databases in batches.</li>
+     * <li><strong>duckdb_prepare_dependency</strong>: configures the primary instance with one click so that its parameters and minor engine version meet the <a href="https://help.aliyun.com/document_detail/2977241.html">prerequisites</a> for creating a DuckDB-based analytical instance. If read-only instances have been created for the primary instance, the read-only instances are also modified in synchronization.</li>
+     * <li><strong>enable_db_visible_by_connect_rls</strong>: enables CONNECT RLS to control database visibility for the instance.</li>
+     * <li><strong>set_db_visible_by_connect_rls</strong>: enables CONNECT RLS to control database visibility for a database. This parameter can be invoked only after CONNECT RLS is enabled for the instance.</li>
      * </ul>
      * </details>
      * 
      * <details>
-     * <summary>ApsaraDB RDS for SQL Server configuration items</summary>
+     * <summary>Configuration items for ApsaraDB RDS for SQL Server</summary>
      * 
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li><strong>clear_errorlog</strong>: Clears error logs.</li>
-     * <li><strong>encryptionKey</strong>: Modifies the cloud disk encryption feature. Serverless instances and shared instance types do not support this feature.</li>
+     * <li><strong>clear_errorlog</strong>: clears error logs.</li>
+     * <li><strong>encryptionKey</strong>: modifies the cloud disk encryption feature. This feature is not supported for serverless instances and the shared instance type.</li>
      * </ul>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li><strong>backup_recovery_model</strong>: Enables the simple recovery model feature. Only Basic Edition instances support this feature. <strong>This feature cannot be disabled after it is enabled</strong>.</li>
-     * <li><strong>clear_errorlog</strong>: Clears error logs.</li>
-     * <li><strong>encryptionKey</strong>: Modifies the cloud disk encryption feature. Serverless instances and shared instance types do not support this feature.</li>
+     * <li><strong>backup_recovery_model</strong>: enables the simple recovery model. Only Basic Edition instances support this feature. <strong>This feature does not support shutdown after it is enabled</strong>.</li>
+     * <li><strong>clear_errorlog</strong>: clears error logs.</li>
+     * <li><strong>encryptionKey</strong>: modifies the cloud disk encryption feature. This feature is not supported for serverless instances and the shared instance type.</li>
      * </ul>
      * </details>
      * 
@@ -53,45 +53,45 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public String configName;
 
     /**
-     * <p>The value of the configuration item to modify. This parameter is used together with ConfigName.</p>
+     * <p>The value of the configuration item to be modified. This parameter must be used together with the ConfigName parameter.</p>
      * <details>
-     * <summary>ApsaraDB RDS for PostgreSQL configuration item values</summary>
+     * <summary>Values of configuration items for ApsaraDB RDS for PostgreSQL</summary>
      * 
      * <ul>
-     * <li>PgBouncer feature: <strong>true</strong> (enable) or <strong>false</strong> (disable).</li>
+     * <li>PgBouncer feature: <strong>true</strong> (enable) and <strong>false</strong> (disable).</li>
      * <li>Cloud disk encryption feature:<ul>
-     * <li><strong>ServiceKey</strong>: Uses an automatically generated key from Alibaba Cloud, which is the RDS-managed service key (Default Service CMK), to enable cloud disk encryption.</li>
-     * <li><strong><Key></strong>: Uses a custom key to enable cloud disk encryption or replaces the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
-     * <li><strong>disabled</strong>: Disables cloud disk encryption.</li>
+     * <li><strong>ServiceKey</strong>: uses an automatically service key, which is the default service customer master key (CMK) managed by ApsaraDB RDS, to enable cloud disk encryption.</li>
+     * <li><strong><Key></strong>: uses a custom key to enable cloud disk encryption or replace the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
+     * <li><strong>disabled</strong>: disables cloud disk encryption.</li>
      * </ul>
      * </li>
-     * <li>One-click fix for prerequisites to create a DuckDB-based analytical instance: <strong>duckdb_prepare_dependency</strong></li>
-     * <li>Configure databases of the primary instance as DuckDB column store databases in batches. The value is a JSON string. Example: <code>{&quot;dbNames&quot;: &quot;db1,db2,db3&quot;, &quot;accountName&quot;: &quot;yourSuperAccountName&quot;}</code>, where:<ul>
-     * <li><strong>dbNames</strong>: The names of databases to convert to DuckDB column store databases. Separate multiple database names with commas (,).</li>
-     * <li><strong>accountName</strong>: The privileged user. Specify only one privileged user.</li>
+     * <li>One-click repair of prerequisites for creating a DuckDB-based analytical instance: <strong>duckdb_prepare_dependency</strong>.</li>
+     * <li>Batch configuration of databases on the primary instance as DuckDB column store databases. The value is a JSON string. Example: <code>{&quot;dbNames&quot;: &quot;db1,db2,db3&quot;, &quot;accountName&quot;: &quot;yourSuperAccountName&quot;}</code>. Parameters:<ul>
+     * <li><strong>dbNames</strong>: the names of the databases to be converted to DuckDB column store databases. Separate multiple database names with commas (,).</li>
+     * <li><strong>accountName</strong>: the privileged account. You need to configure only one privileged account.</li>
      * </ul>
      * </li>
-     * <li>Enable CONNECT RLS on the instance to control database visibility: <strong>true</strong> to enable.</li>
-     * <li>Enable CONNECT RLS on a database to control database visibility: The <strong>database names</strong> managed by CONNECT RLS. Separate multiple database names with commas (,). Example: <strong>testdb1,testdb2</strong>. When a client connects to a database with CONNECT RLS enabled, the database list is displayed based on whether the client has CONNECT permissions on other databases.</details>
+     * <li>Enable CONNECT RLS to control database visibility for the instance: <strong>true</strong> (enable).</li>
+     * <li>Enable CONNECT RLS to control database visibility for a database: the <strong>names of the databases</strong> controlled by CONNECT RLS. Separate multiple database names with commas (,). Example: <strong>testdb1,testdb2</strong>. When a client connects to a database for which CONNECT RLS is enabled, the database list is correctly displayed based on whether the client has the CONNECT permission on other databases.</details>
      * <details>
-     * <summary>ApsaraDB RDS for SQL Server configuration item values</summary></li>
+     * <summary>Values of configuration items for ApsaraDB RDS for SQL Server</summary></li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
      * <li>Error log cleanup feature: <strong>1</strong> (confirm cleanup).</li>
      * <li>Cloud disk encryption feature (<strong>this feature cannot be disabled after it is enabled</strong>):<ul>
-     * <li><strong>serviceKey</strong>: Uses an automatically generated key from Alibaba Cloud, which is the RDS-managed service key (Default Service CMK), to enable cloud disk encryption.</li>
-     * <li><strong><Key></strong>: Uses a custom key to enable cloud disk encryption or replaces the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
+     * <li><strong>serviceKey</strong>: uses an automatically service key, which is the default service CMK managed by ApsaraDB RDS, to enable cloud disk encryption.</li>
+     * <li><strong><Key></strong>: uses a custom key to enable cloud disk encryption or replace the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
      * </ul>
      * </li>
      * </ul>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>Simple recovery feature: <strong>simple</strong> (enable simple recovery).</li>
+     * <li>Simple recovery model feature: <strong>simple</strong> (enable simple recovery).</li>
      * <li>Error log cleanup feature: <strong>1</strong> (confirm cleanup).</li>
      * <li>Cloud disk encryption feature (<strong>this feature cannot be disabled after it is enabled</strong>):<ul>
-     * <li><strong>serviceKey</strong>: Uses an automatically generated key from Alibaba Cloud, which is the RDS-managed service key (Default Service CMK), to enable cloud disk encryption.</li>
-     * <li><strong><Key></strong>: Uses a custom key to enable cloud disk encryption or replaces the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
+     * <li><strong>serviceKey</strong>: uses an automatically service key, which is the default service CMK managed by ApsaraDB RDS, to enable cloud disk encryption.</li>
+     * <li><strong><Key></strong>: uses a custom key to enable cloud disk encryption or replace the current key. Example: <code>494c98ce-f2b5-48ab-96ab-36c986b6****</code>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -106,7 +106,7 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public String configValue;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The resource group ID. You can call DescribeDBInstanceAttribute to obtain the resource group ID.</p>
+     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4p****</p>
@@ -137,7 +137,7 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The time at which the modification takes effect. We recommend that you perform specification changes during off-peak hours. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The time when the modification is executed. Perform the specification change during off-peak hours. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-06T09:24:00Z</p>
@@ -146,10 +146,10 @@ public class ModifyDBInstanceConfigRequest extends TeaModel {
     public String switchTime;
 
     /**
-     * <p>The switchover time. Valid values:</p>
+     * <p>The switching time. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: The modification takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The modification takes effect during the maintenance window. You can call ModifyDBInstanceMaintainTime to modify the maintenance window.</li>
+     * <li><strong>Immediate</strong>: takes effect immediately.</li>
+     * <li><strong>MaintainTime</strong>: takes effect within the maintenance window. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.</li>
      * </ul>
      * 
      * <strong>example:</strong>

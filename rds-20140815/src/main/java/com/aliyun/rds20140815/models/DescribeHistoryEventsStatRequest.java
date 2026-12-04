@@ -7,9 +7,9 @@ public class DescribeHistoryEventsStatRequest extends TeaModel {
     /**
      * <p>The event status. Valid values:</p>
      * <ul>
-     * <li><strong>Archived</strong>: archived.</li>
-     * <li><strong>UnArchived</strong>: unarchived.</li>
-     * <li><strong>All</strong>: all.</li>
+     * <li><strong>Archived</strong>: The event is archived.</li>
+     * <li><strong>UnArchived</strong>: The event is not archived.</li>
+     * <li><strong>All</strong>: All events.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class DescribeHistoryEventsStatRequest extends TeaModel {
     public String archiveStatus;
 
     /**
-     * <p>The start time of the time range for querying task start times. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days before the current time. If you specify a time more than 30 days before the current time, the system automatically changes it to 30 days before the current time.</p>
+     * <p>The start time of the time range to query task start times. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically changed to 30 days ago.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-02T11:31:03Z</p>
@@ -41,7 +41,7 @@ public class DescribeHistoryEventsStatRequest extends TeaModel {
     public String securityToken;
 
     /**
-     * <p>The end time of the time range for querying task start times. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The end time of the time range to query task start times. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-03-02T11:31:03Z</p>

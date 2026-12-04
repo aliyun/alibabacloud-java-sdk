@@ -8,10 +8,10 @@ public class ModifyRCDiskSpecRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
      * <li><strong>true</strong> (default): Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
-     * <li><strong>false</strong>: Only an order is generated, and no payment is made.</li>
+     * <li><strong>false</strong>: Only an order is generated and no payment is made.</li>
      * </ul>
      * <blockquote>
-     * <p>If the balance of your payment method is insufficient, you can change the Settings of the parameter AutoPay to false. An unpaid order is generated. You can logon to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>If the balance of your payment method is insufficient, you can set the AutoPay parameter to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -23,7 +23,7 @@ public class ModifyRCDiskSpecRequest extends TeaModel {
     /**
      * <p>The new category of the cloud disk. Valid values:</p>
      * <ul>
-     * <li><strong>cloud_essd</strong> (default): ESSD cloud disk.</li>
+     * <li><strong>cloud_essd</strong> (default): ESSD.</li>
      * <li><strong>cloud_auto</strong>: ESSD AutoPL cloud disk.</li>
      * <li><strong>cloud_ssd</strong>: standard SSD.</li>
      * </ul>
@@ -44,10 +44,10 @@ public class ModifyRCDiskSpecRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>Specifies whether to perform a dry run for this operation. Valid values:</p>
+     * <p>Specifies whether to perform a precheck before the specification change. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: A dry run is performed, and the modification is not executed. The check items include request parameters, request format, business limits, and inventory.</li>
-     * <li><strong>false</strong> (default): A normal request is sent, and the modification is executed after the check is passed.</li>
+     * <li><strong>true</strong>: A precheck is performed, but the specification change is not executed. The precheck checks items such as request parameters, request format, service limits, and inventory.</li>
+     * <li><strong>false</strong> (default): A normal request is sent, and the specification change is executed immediately after the precheck succeeds.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class ModifyRCDiskSpecRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The new performance level (PL) of the ESSD cloud disk. Valid values:</p>
+     * <p>The new performance level (PL) of the ESSD. Valid values:</p>
      * <ul>
      * <li><p><strong>PL1</strong> (default): A single disk delivers up to 50,000 random read/write IOPS.</p>
      * </li>

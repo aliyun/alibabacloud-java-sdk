@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceAttributeRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
      * <blockquote>
-     * <p>Warning: Do not specify multiple instance IDs for batch queries. Otherwise, the query times out and fails.</p>
+     * <p><warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,8 +20,8 @@ public class DescribeDBInstanceAttributeRequest extends TeaModel {
     /**
      * <p>The expiration status of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: The instance has expired.</li>
-     * <li><strong>False</strong>: The instance has not expired.</li>
+     * <li><strong>True</strong>: Expired.</li>
+     * <li><strong>False</strong>: Not expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>

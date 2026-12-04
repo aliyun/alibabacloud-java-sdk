@@ -15,10 +15,10 @@ public class CreateReplicationLinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to perform a dry run for creating the synchronization link of the disaster recovery instance. Valid values:</p>
+     * <p>Specifies whether to perform a dry run before creating the data synchronization link for the disaster recovery instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Executes a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and inventory.</li>
-     * <li><strong>false</strong> (default): Sends a normal request and creates the instance after the check is passed.</li>
+     * <li><strong>true</strong>: performs a dry run without creating the instance. The system checks items such as request parameters, request format, service limits, and inventory.</li>
+     * <li><strong>false</strong> (default): sends a regular request and creates the instance directly if the request passes the check.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,7 +47,7 @@ public class CreateReplicationLinkRequest extends TeaModel {
     public String replicatorPassword;
 
     /**
-     * <p>The endpoint of the PostgreSQL source instance or the IP address of the SQL Server source instance.</p>
+     * <p>The connection endpoint of the source PostgreSQL instance or the IP address of the source SQL Server instance.</p>
      * 
      * <strong>example:</strong>
      * <p>PostgreSQL：pgm-****.pg.rds.aliyuncs.com
@@ -59,8 +59,8 @@ public class CreateReplicationLinkRequest extends TeaModel {
     /**
      * <p>The category of the source instance. Valid values:</p>
      * <ul>
-     * <li><strong>other</strong>: Other. (<strong>Not supported for SQL Server.</strong>)</li>
-     * <li><strong>aliyunRDS</strong>: ApsaraDB RDS instance.</li>
+     * <li><strong>other</strong>: other instances. (<strong>Not supported by SQL Server</strong>)</li>
+     * <li><strong>aliyunRDS</strong>: ApsaraDB RDS instances.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class CreateReplicationLinkRequest extends TeaModel {
     public String targetAddress;
 
     /**
-     * <p>The ID of a successful dry run task.</p>
+     * <p>The ID of the successful dry run task.</p>
      * 
      * <strong>example:</strong>
      * <p>43994****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDedicatedHostGroupsRequest extends TeaModel {
     /**
-     * <p>The dedicated cluster ID.</p>
+     * <p>The ID of the dedicated cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>dhg-7a9xxxxxxxx</p>
@@ -14,7 +14,7 @@ public class DescribeDedicatedHostGroupsRequest extends TeaModel {
     public String dedicatedHostGroupId;
 
     /**
-     * <p>The host image category used to query dedicated clusters. Valid values:</p>
+     * <p>The host image used to query dedicated clusters. Valid values:</p>
      * <ul>
      * <li><strong>WindowsWithMssqlStdLicense</strong>: Windows (with SQL Server Standard Edition license).</li>
      * <li><strong>WindowsWithMssqlEntLisence</strong>: Windows (with SQL Server Enterprise Edition license).</li>

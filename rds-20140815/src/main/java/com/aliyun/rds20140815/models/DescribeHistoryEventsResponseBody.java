@@ -29,7 +29,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7A41C147-C8D0-4DAE-A1A2-17EBCD60DFA1</p>
@@ -127,7 +127,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
          * <p>The details of the instance operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Instance type adjustment</p>
          */
         @NameInMap("DetailReason")
         public String detailReason;
@@ -142,12 +142,12 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The system event categorization. Valid values:</p>
+         * <p>The category of the system event. Valid values:</p>
          * <ul>
-         * <li><strong>Exception</strong>: abnormal event</li>
+         * <li><strong>Exception</strong>: exception events</li>
          * <li><strong>Optimize</strong>: optimization events</li>
-         * <li><strong>Notification</strong>: notification event</li>
-         * <li><strong>Maintenance</strong>: scheduled maintenance event</li>
+         * <li><strong>Notification</strong>: notification events</li>
+         * <li><strong>Maintenance</strong>: scheduled maintenance events</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
          * <p>The event details.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>The instance type adjustment task has started</p>
          */
         @NameInMap("EventDetail")
         public String eventDetail;
@@ -187,7 +187,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
          * <p>The impact overview of the event.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>The event may cause a brief connection interruption</p>
          */
         @NameInMap("EventImpact")
         public String eventImpact;
@@ -210,7 +210,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
          * <p>The source of the event operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>Initiated by the user</p>
          */
         @NameInMap("EventReason")
         public String eventReason;
@@ -239,7 +239,7 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
          * <li><strong>SystemMaintenance.Redeploy</strong>: The instance undergoes redeployment due to system maintenance.</li>
          * <li><strong>SystemFailure.Reboot</strong>: The instance is restarted due to a system fault.</li>
          * <li><strong>SystemFailure.Redeploy</strong>: The instance undergoes redeployment due to a system fault.</li>
-         * <li><strong>SystemFailure.Delete</strong>: The instance is released because instance creation failed.</li>
+         * <li><strong>SystemFailure.Delete</strong>: The instance is released due to a failed creation.</li>
          * <li><strong>InstanceFailure.Reboot</strong>: The instance is restarted due to an instance fault.</li>
          * <li><strong>InstanceExpiration.Stop</strong>: The subscription instance is stopped due to expiration.</li>
          * <li><strong>InstanceExpiration.Delete</strong>: The subscription instance is released due to expiration.</li>
@@ -308,10 +308,10 @@ public class DescribeHistoryEventsResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>Indicates whether the event is successfully closed. Valid values:</p>
+         * <p>Indicates whether the event is closed. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: closed</li>
-         * <li><strong>1</strong>: open</li>
+         * <li><strong>0</strong>: no</li>
+         * <li><strong>1</strong>: yes</li>
          * </ul>
          * 
          * <strong>example:</strong>

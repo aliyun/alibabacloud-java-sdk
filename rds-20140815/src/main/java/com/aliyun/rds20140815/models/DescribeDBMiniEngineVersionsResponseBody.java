@@ -38,7 +38,7 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
     public Integer pageNumbers;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EFB6083A-7699-489B-8278-C0CB4793A96E</p>
@@ -47,7 +47,7 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -146,13 +146,13 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
         public String expireDate;
 
         /**
-         * <p>The expiration status of the minor Milvus version. Valid values:</p>
+         * <p>The expiration status of the minor engine version. Valid values:</p>
          * <ul>
-         * <li><strong>vaild</strong>: The minor Milvus version is valid.</li>
-         * <li><strong>expired</strong>: The minor Milvus version has expired.</li>
+         * <li><strong>vaild</strong>: The minor engine version is valid.</li>
+         * <li><strong>expired</strong>: The minor engine version has expired.</li>
          * </ul>
          * <blockquote>
-         * <p>If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.</p>
+         * <p>If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -183,7 +183,7 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
          * <p>The instance edition that corresponds to the minor engine version. Valid values:</p>
          * <ul>
          * <li><strong>Basic</strong>: Basic Edition.</li>
-         * <li><strong>HighAvailability</strong>: High-availability Edition.</li>
+         * <li><strong>HighAvailability</strong>: high-availability series.</li>
          * <li><strong>Finance</strong>: RDS Enterprise Edition.</li>
          * </ul>
          * 
@@ -205,8 +205,8 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
         /**
          * <p>The release type. Valid values:</p>
          * <ul>
-         * <li><strong>LTS</strong>: Long-term support (LTS) version.</li>
-         * <li><strong>BETA</strong>: Beta version.</li>
+         * <li><strong>LTS</strong>: long-term support version</li>
+         * <li><strong>BETA</strong>: beta version</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,13 +216,13 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
         public String releaseType;
 
         /**
-         * <p>The offline status of the minor Milvus version. Valid values:</p>
+         * <p>The deprecation status of the minor engine version. Valid values:</p>
          * <ul>
-         * <li><strong>Offline</strong>: The minor Milvus version is offline.</li>
-         * <li><strong>Online</strong>: The minor Milvus version is online.</li>
+         * <li><strong>Offline</strong>: The minor engine version is deprecated.</li>
+         * <li><strong>Online</strong>: The minor engine version is active.</li>
          * </ul>
          * <blockquote>
-         * <p>If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.</p>
+         * <p>If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -234,8 +234,8 @@ public class DescribeDBMiniEngineVersionsResponseBody extends TeaModel {
         /**
          * <p>Instance tag that corresponds to the minor engine version. Valid values:</p>
          * <ul>
-         * <li><strong>pgsql_docker_image</strong>: Instance tag for general instances.</li>
-         * <li><strong>pgsql_babelfish_image</strong>: Instance tag for Babelfish-enabled instances.</li>
+         * <li><strong>pgsql_docker_image</strong>: instance tag for general instances</li>
+         * <li><strong>pgsql_babelfish_image</strong>: instance tag for Babelfish-enabled instances</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is returned only for <strong>PostgreSQL</strong>.</p>

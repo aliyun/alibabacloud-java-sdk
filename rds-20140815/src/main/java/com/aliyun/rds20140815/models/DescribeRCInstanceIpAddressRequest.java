@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRCInstanceIpAddressRequest extends TeaModel {
     /**
-     * <p>The number of the page to return. Default value: 1.</p>
+     * <p>The page number of the returned page. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,10 +23,10 @@ public class DescribeRCInstanceIpAddressRequest extends TeaModel {
     public String ddosRegionId;
 
     /**
-     * <p>The DDoS mitigation status of the assets that are assigned public IP addresses to query. Valid values:</p>
+     * <p>The DDoS mitigation status of the assets that are assigned public IP addresses. Valid values:</p>
      * <ul>
-     * <li><strong>defense</strong>: Cleaning. Queries assets that are assigned public IP addresses and for which the system scrubs traffic.</li>
-     * <li><strong>blackhole</strong>: Black Hole Activated. Queries assets that are assigned public IP addresses and are under the blackhole filtering status.</li>
+     * <li><strong>defense</strong>: Cleaning. Queries the assets that are assigned public IP addresses that are undergoing traffic scrubbing.</li>
+     * <li><strong>blackhole</strong>: Black Hole Activated. Queries the assets that are assigned public IP addresses that are in the blackhole filtering status.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeRCInstanceIpAddressRequest extends TeaModel {
     public String ddosStatus;
 
     /**
-     * <p>The instance ID of the RDS Custom instance to which the assets that are assigned public IP addresses belong.</p>
+     * <p>The instance ID of the Custom instance to which the assets that are assigned public IP addresses belong.</p>
      * 
      * <strong>example:</strong>
      * <p>rc-y6dn4pyuub1r89******</p>
@@ -54,7 +54,7 @@ public class DescribeRCInstanceIpAddressRequest extends TeaModel {
     public String instanceIp;
 
     /**
-     * <p>The name of the RDS Custom instance to which the assets that are assigned public IP addresses belong.</p>
+     * <p>The name of the Custom instance to which the assets that are assigned public IP addresses belong.</p>
      * 
      * <strong>example:</strong>
      * <p>rc-y6dn4pyuub1r89******</p>
@@ -72,7 +72,7 @@ public class DescribeRCInstanceIpAddressRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The number of instances per page in a paged query.</p>
+     * <p>The number of instances per page during a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

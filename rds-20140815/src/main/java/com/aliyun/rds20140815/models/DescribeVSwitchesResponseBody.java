@@ -14,7 +14,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. This value corresponds to the value specified for the <strong>PageSize</strong> request parameter.</p>
+     * <p>The number of entries per page. The value corresponds to the <strong>PageSize</strong> request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -32,7 +32,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -41,7 +41,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>The list of vSwitch information.</p>
+     * <p>The list of vSwitches.</p>
      */
     @NameInMap("VSwitchs")
     public java.util.List<DescribeVSwitchesResponseBodyVSwitchs> vSwitchs;
@@ -121,10 +121,10 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the vSwitch is the default vSwitch.</p>
+         * <p>Indicates whether the vSwitch is the default vSwitch. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The vSwitch is the default vSwitch.</li>
-         * <li><strong>false</strong>: The vSwitch is not the default vSwitch.</li>
+         * <li><strong>true</strong>: yes</li>
+         * <li><strong>false</strong>: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1pnaz94xc****</p>
@@ -165,7 +165,7 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The vSwitch name.</p>
+         * <p>The name of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

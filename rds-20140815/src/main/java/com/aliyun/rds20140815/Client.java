@@ -126,18 +126,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/365562.html">One-click cloud migration</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.</p>
+     * <p>Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.</p>
      * 
      * @param request ActivateMigrationTargetInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -185,18 +185,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/365562.html">One-click cloud migration</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.</p>
+     * <p>Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.</p>
      * 
      * @param request ActivateMigrationTargetInstanceRequest
      * @return ActivateMigrationTargetInstanceResponse
@@ -208,7 +208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.</p>
+     * <p>By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
      * <p>Adds an instance to a deployment set.</p>
@@ -259,7 +259,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.</p>
+     * <p>By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
      * <p>Adds an instance to a deployment set.</p>
@@ -274,14 +274,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Usage notes</h3>
+     * <h3>Precautions</h3>
      * <ul>
      * <li>Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.</li>
      * <li>The values of TagKey and TagValue cannot start with aliyun.</li>
@@ -291,7 +291,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Binds tags to one or more instances.</p>
+     * <p>Binds tags to an instance.</p>
      * 
      * @param request AddTagsToResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -363,14 +363,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Usage notes</h3>
+     * <h3>Precautions</h3>
      * <ul>
      * <li>Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.</li>
      * <li>The values of TagKey and TagValue cannot start with aliyun.</li>
@@ -380,7 +380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Binds tags to one or more instances.</p>
+     * <p>Binds tags to an instance.</p>
      * 
      * @param request AddTagsToResourceRequest
      * @return AddTagsToResourceResponse
@@ -401,17 +401,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/26128.html">Apply for a public endpoint for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97738.html">Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97736.html">Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97740.html">Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/26128.html">Allocate a public endpoint for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97738.html">Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97736.html">Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97740.html">Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Applies for a public endpoint for an ApsaraDB RDS instance.</p>
+     * <p>Allocates a public endpoint for an ApsaraDB RDS instance.</p>
      * 
      * @param request AllocateInstancePublicConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -488,17 +488,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/26128.html">Apply for a public endpoint for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97738.html">Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97736.html">Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97740.html">Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/26128.html">Allocate a public endpoint for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97738.html">Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97736.html">Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97740.html">Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Applies for a public endpoint for an ApsaraDB RDS instance.</p>
+     * <p>Allocates a public endpoint for an ApsaraDB RDS instance.</p>
      * 
      * @param request AllocateInstancePublicConnectionRequest
      * @return AllocateInstancePublicConnectionResponse
@@ -510,27 +510,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.</p>
-     * <h3>Before you begin</h3>
-     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:</p>
+     * <p>You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.</p>
+     * <h3>Prerequisites</h3>
+     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:</p>
      * <ul>
      * <li>The ApsaraDB RDS for MySQL instance uses a shared database proxy.</li>
-     * <li>The instance status is Normal.</li>
+     * <li>The instance is in the Running state.</li>
      * <li>The instance has read-only instances.</li>
-     * <li>The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.</li>
+     * <li>The instance does not have any ongoing DTS migration tasks.</li>
      * <li>The instance runs one of the following editions:<ul>
-     * <li>ApsaraDB RDS for SQL Server Cluster Edition.</li>
+     * <li>ApsaraDB RDS for SQL Server Cluster Edition</li>
      * <li>ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)</li>
-     * <li>ApsaraDB RDS for MySQL 5.6<blockquote>
-     * <p>To access this feature, the instance must be active and in high availability mode.</p>
-     * </blockquote>
-     * </li>
+     * <li>ApsaraDB RDS for MySQL 5.6</li>
      * </ul>
      * </li>
      * </ul>
@@ -608,27 +605,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.</p>
-     * <h3>Before you begin</h3>
-     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:</p>
+     * <p>You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.</p>
+     * <h3>Prerequisites</h3>
+     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:</p>
      * <ul>
      * <li>The ApsaraDB RDS for MySQL instance uses a shared database proxy.</li>
-     * <li>The instance status is Normal.</li>
+     * <li>The instance is in the Running state.</li>
      * <li>The instance has read-only instances.</li>
-     * <li>The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.</li>
+     * <li>The instance does not have any ongoing DTS migration tasks.</li>
      * <li>The instance runs one of the following editions:<ul>
-     * <li>ApsaraDB RDS for SQL Server Cluster Edition.</li>
+     * <li>ApsaraDB RDS for SQL Server Cluster Edition</li>
      * <li>ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)</li>
-     * <li>ApsaraDB RDS for MySQL 5.6<blockquote>
-     * <p>To access this feature, the instance must be active and in high availability mode.</p>
-     * </blockquote>
-     * </li>
+     * <li>ApsaraDB RDS for MySQL 5.6</li>
      * </ul>
      * </li>
      * </ul>
@@ -646,7 +640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
@@ -657,10 +651,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom for SQL Server</a></li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.</p>
+     * <p>If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Attaches an EIP to an RDS Custom instance.</p>
+     * <p>Attaches an EIP to a Custom instance to associate with an EIP.</p>
      * 
      * @param request AssociateEipAddressWithRCInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -700,7 +694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
@@ -711,10 +705,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom for SQL Server</a></li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.</p>
+     * <p>If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Attaches an EIP to an RDS Custom instance.</p>
+     * <p>Attaches an EIP to a Custom instance to associate with an EIP.</p>
      * 
      * @param request AssociateEipAddressWithRCInstanceRequest
      * @return AssociateEipAddressWithRCInstanceResponse
@@ -732,14 +726,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>When you attach a data cloud disk:<ul>
      * <li>The destination RDS Custom instance must be in the Running or Stopped state.</li>
      * <li>If the cloud disk was purchased separately, its billing method must be pay-as-you-go.</li>
-     * <li>If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.</li>
+     * <li>If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.</li>
      * <li>Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.</li>
      * </ul>
      * </li>
      * <li>When you attach a system cloud disk:<ul>
      * <li>The destination RDS Custom instance must be the source instance from which the system cloud disk was detached.</li>
      * <li>The destination RDS Custom instance must be in the Stopped state.</li>
-     * <li>You must configure the instance logon credentials.</li>
+     * <li>You must specify the logon credentials for the instance.</li>
      * <li>Elastic ephemeral disks cannot be attached as system cloud disks.</li>
      * </ul>
      * </li>
@@ -796,14 +790,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>When you attach a data cloud disk:<ul>
      * <li>The destination RDS Custom instance must be in the Running or Stopped state.</li>
      * <li>If the cloud disk was purchased separately, its billing method must be pay-as-you-go.</li>
-     * <li>If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.</li>
+     * <li>If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.</li>
      * <li>Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.</li>
      * </ul>
      * </li>
      * <li>When you attach a system cloud disk:<ul>
      * <li>The destination RDS Custom instance must be the source instance from which the system cloud disk was detached.</li>
      * <li>The destination RDS Custom instance must be in the Stopped state.</li>
-     * <li>You must configure the instance logon credentials.</li>
+     * <li>You must specify the logon credentials for the instance.</li>
      * <li>Elastic ephemeral disks cannot be attached as system cloud disks.</li>
      * </ul>
      * </li>
@@ -888,7 +882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -948,7 +942,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -1016,7 +1010,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds rules to a specified security group.</p>
+     * <p>Adds one or more rules to a specified security group.</p>
      * 
      * @param tmpReq AuthorizeRCSecurityGroupPermissionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1066,7 +1060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds rules to a specified security group.</p>
+     * <p>Adds one or more rules to a specified security group.</p>
      * 
      * @param request AuthorizeRCSecurityGroupPermissionRequest
      * @return AuthorizeRCSecurityGroupPermissionResponse
@@ -1089,8 +1083,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:</p>
      * <ul>
      * <li>The MySQL instance uses the shared database proxy.</li>
-     * <li>The instance runs one of the following engine versions:<ul>
-     * <li>MySQL 5.7 High-availability Edition (local SSDs)</li>
+     * <li>The instance runs one of the following editions:<ul>
+     * <li>MySQL 5.7 High-availability Edition (with local SSDs)</li>
      * <li>MySQL 5.6</li>
      * <li>SQL Server Cluster Edition</li>
      * </ul>
@@ -1098,7 +1092,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the system weight allocation values.</p>
+     * <p>Queries the system-assigned weights.</p>
      * 
      * @param request CalculateDBInstanceWeightRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1145,8 +1139,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:</p>
      * <ul>
      * <li>The MySQL instance uses the shared database proxy.</li>
-     * <li>The instance runs one of the following engine versions:<ul>
-     * <li>MySQL 5.7 High-availability Edition (local SSDs)</li>
+     * <li>The instance runs one of the following editions:<ul>
+     * <li>MySQL 5.7 High-availability Edition (with local SSDs)</li>
      * <li>MySQL 5.6</li>
      * <li>SQL Server Cluster Edition</li>
      * </ul>
@@ -1154,7 +1148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the system weight allocation values.</p>
+     * <p>Queries the system-assigned weights.</p>
      * 
      * @param request CalculateDBInstanceWeightRequest
      * @return CalculateDBInstanceWeightResponse
@@ -1166,7 +1160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -1175,7 +1169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
@@ -1184,15 +1178,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * <h3>Limits</h3>
-     * <p>You cannot cancel a task in the following scenarios:</p>
+     * <p>A task cannot be canceled in the following scenarios:</p>
      * <ul>
      * <li>The allowCancel parameter is set to 0.</li>
      * <li>The current time is later than the task start time.</li>
-     * <li>The task status is not 3 (Pending Execution).</li>
+     * <li>The task status is not 3 (Pending).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels proactive O&amp;M tasks that have not yet started.</p>
+     * <p>Cancels O&amp;M tasks that have not yet started.</p>
      * 
      * @param request CancelActiveOperationTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1244,7 +1238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -1253,7 +1247,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
@@ -1262,15 +1256,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * <h3>Limits</h3>
-     * <p>You cannot cancel a task in the following scenarios:</p>
+     * <p>A task cannot be canceled in the following scenarios:</p>
      * <ul>
      * <li>The allowCancel parameter is set to 0.</li>
      * <li>The current time is later than the task start time.</li>
-     * <li>The task status is not 3 (Pending Execution).</li>
+     * <li>The task status is not 3 (Pending).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels proactive O&amp;M tasks that have not yet started.</p>
+     * <p>Cancels O&amp;M tasks that have not yet started.</p>
      * 
      * @param request CancelActiveOperationTasksRequest
      * @return CancelActiveOperationTasksResponse
@@ -1284,14 +1278,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether a database account name is available for an ApsaraDB RDS instance.</p>
+     * <p>Checks whether the specified account name is available for creation.</p>
      * 
      * @param request CheckAccountNameAvailableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1345,14 +1339,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether a database account name is available for an ApsaraDB RDS instance.</p>
+     * <p>Checks whether the specified account name is available for creation.</p>
      * 
      * @param request CheckAccountNameAvailableRequest
      * @return CheckAccountNameAvailableResponse
@@ -1364,7 +1358,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.</p>
+     * <p>Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.</p>
      * 
      * @param request CheckBackupEncryptionAuthorizedRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1400,7 +1394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.</p>
+     * <p>Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.</p>
      * 
      * @param request CheckBackupEncryptionAuthorizedRequest
      * @return CheckBackupEncryptionAuthorizedResponse
@@ -1514,7 +1508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a>, <a href="https://help.aliyun.com/document_detail/120875.html">Cross-region restoration for ApsaraDB RDS for MySQL</a></li>
@@ -1523,7 +1517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.</p>
+     * <p>Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.</p>
      * 
      * @param request CheckCreateDdrDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1615,7 +1609,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a>, <a href="https://help.aliyun.com/document_detail/120875.html">Cross-region restoration for ApsaraDB RDS for MySQL</a></li>
@@ -1624,7 +1618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.</p>
+     * <p>Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.</p>
      * 
      * @param request CheckCreateDdrDBInstanceRequest
      * @return CheckCreateDdrDBInstanceResponse
@@ -1636,16 +1630,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether a database name is duplicate or does not comply with naming conventions.</p>
+     * <p>Checks whether a database name is duplicated or does not comply with naming conventions.</p>
      * 
      * @param request CheckDBNameAvailableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1701,16 +1695,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether a database name is duplicate or does not comply with naming conventions.</p>
+     * <p>Checks whether a database name is duplicated or does not comply with naming conventions.</p>
      * 
      * @param request CheckDBNameAvailableRequest
      * @return CheckDBNameAvailableResponse
@@ -1731,7 +1725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether a specified ApsaraDB RDS instance exists.</p>
+     * <p>Queries whether the target ApsaraDB RDS instance exists.</p>
      * 
      * @param request CheckInstanceExistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1784,7 +1778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether a specified ApsaraDB RDS instance exists.</p>
+     * <p>Queries whether the target ApsaraDB RDS instance exists.</p>
      * 
      * @param request CheckInstanceExistRequest
      * @return CheckInstanceExistResponse
@@ -1900,13 +1894,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether a service-linked role (SLR) has been created.</p>
+     * <p>Checks whether a service-linked role (SLR) has been created.</p>
      * 
      * @param request CheckServiceLinkedRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1958,13 +1952,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether a service-linked role (SLR) has been created.</p>
+     * <p>Checks whether a service-linked role (SLR) has been created.</p>
      * 
      * @param request CheckServiceLinkedRoleRequest
      * @return CheckServiceLinkedRoleResponse
@@ -1983,9 +1977,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96147.html">Restore data for an ApsaraDB RDS for MySQL instance</a></li>
@@ -2172,9 +2166,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96147.html">Restore data for an ApsaraDB RDS for MySQL instance</a></li>
@@ -2196,18 +2190,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2275,18 +2269,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2302,18 +2296,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Description</h3>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/610443.html">QueryNotify</a> to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.</p>
+     * <h3>Feature description</h3>
+     * <p>You can first call <a href="https://help.aliyun.com/document_detail/610443.html">QueryNotify</a> to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.</p>
+     * <p>Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.</p>
      * 
      * @param tmpReq ConfirmNotifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2355,18 +2349,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Description</h3>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/610443.html">QueryNotify</a> to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.</p>
+     * <h3>Feature description</h3>
+     * <p>You can first call <a href="https://help.aliyun.com/document_detail/610443.html">QueryNotify</a> to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.</p>
+     * <p>Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.</p>
      * 
      * @param request ConfirmNotifyRequest
      * @return ConfirmNotifyResponse
@@ -2378,7 +2372,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.</p>
+     * <p>Copies a database in ApsaraDB RDS for SQL Server 2008 R2.</p>
      * 
      * @param request CopyDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2438,7 +2432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.</p>
+     * <p>Copies a database in ApsaraDB RDS for SQL Server 2008 R2.</p>
      * 
      * @param request CopyDatabaseRequest
      * @return CopyDatabaseResponse
@@ -2454,14 +2448,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for SQL Server.</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/95702.html">Copy databases between ApsaraDB RDS for SQL Server instances</a></p>
      * </blockquote>
      * <h3>Limits</h3>
      * <ul>
      * <li>The source and target instances must belong to the same Alibaba Cloud account.</li>
-     * <li>The target instance <strong>must not contain</strong> a database that has the same name as the source database to be copied.</li>
-     * <li>The available storage space of the target instance <strong>must be greater than</strong> the space occupied by the source database to be copied. If the storage space is insufficient, <a href="https://help.aliyun.com/document_detail/95665.html">scale up the storage capacity</a>.</li>
+     * <li>The target instance <strong>must not contain</strong> a database that has the same name as the database to be copied from the source instance.</li>
+     * <li>The available storage space of the target instance <strong>must be greater than</strong> the space occupied by the database to be copied in the source instance. If the storage space is insufficient, <a href="https://help.aliyun.com/document_detail/95665.html">scale up the storage capacity</a> promptly.</li>
      * <li>The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.</li>
      * <li>The source and target instances do not support the <a href="https://help.aliyun.com/document_detail/603466.html">serverless instance</a> type. To migrate a serverless instance, <a href="https://help.aliyun.com/document_detail/210947.html">use DTS</a>.</li>
      * <li>When you call this operation, you <strong>must specify</strong> either the BackupId or RestoreTime parameter. If neither is specified, an error is returned.</li>
@@ -2528,14 +2522,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for SQL Server.</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/95702.html">Copy databases between ApsaraDB RDS for SQL Server instances</a></p>
      * </blockquote>
      * <h3>Limits</h3>
      * <ul>
      * <li>The source and target instances must belong to the same Alibaba Cloud account.</li>
-     * <li>The target instance <strong>must not contain</strong> a database that has the same name as the source database to be copied.</li>
-     * <li>The available storage space of the target instance <strong>must be greater than</strong> the space occupied by the source database to be copied. If the storage space is insufficient, <a href="https://help.aliyun.com/document_detail/95665.html">scale up the storage capacity</a>.</li>
+     * <li>The target instance <strong>must not contain</strong> a database that has the same name as the database to be copied from the source instance.</li>
+     * <li>The available storage space of the target instance <strong>must be greater than</strong> the space occupied by the database to be copied in the source instance. If the storage space is insufficient, <a href="https://help.aliyun.com/document_detail/95665.html">scale up the storage capacity</a> promptly.</li>
      * <li>The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.</li>
      * <li>The source and target instances do not support the <a href="https://help.aliyun.com/document_detail/603466.html">serverless instance</a> type. To migrate a serverless instance, <a href="https://help.aliyun.com/document_detail/210947.html">use DTS</a>.</li>
      * <li>When you call this operation, you <strong>must specify</strong> either the BackupId or RestoreTime parameter. If neither is specified, an error is returned.</li>
@@ -2563,13 +2557,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96089.html">Create an account for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96753.html">Create an account for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95810.html">Create an account for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97132.html">Create an account for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96089.html">Create an ApsaraDB RDS for MySQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96753.html">Create an ApsaraDB RDS for PostgreSQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95810.html">Create an ApsaraDB RDS for SQL Server account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97132.html">Create an ApsaraDB RDS for MariaDB account</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2650,13 +2644,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96089.html">Create an account for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96753.html">Create an account for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95810.html">Create an account for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97132.html">Create an account for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96089.html">Create an ApsaraDB RDS for MySQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96753.html">Create an ApsaraDB RDS for PostgreSQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95810.html">Create an ApsaraDB RDS for SQL Server account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97132.html">Create an ApsaraDB RDS for MariaDB account</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2672,7 +2666,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -2686,14 +2680,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The instance status is Running.</li>
      * <li>No backup nodes are being executed.</li>
-     * <li>The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.</li>
+     * <li>You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/378074.html">Back up data for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Back up data for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Back up data for ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Back up data for ApsaraDB RDS for MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/378074.html">Back up an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Back up an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Back up an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Back up an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2753,7 +2747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -2767,14 +2761,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The instance status is Running.</li>
      * <li>No backup nodes are being executed.</li>
-     * <li>The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.</li>
+     * <li>You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/378074.html">Back up data for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Back up data for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Back up data for ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Back up data for ApsaraDB RDS for MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/378074.html">Back up an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Back up an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Back up an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Back up an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2890,7 +2884,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/365562.html">One-click cloud migration</a></p>
      * </blockquote>
      * 
@@ -2961,7 +2955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/365562.html">One-click cloud migration</a></p>
      * </blockquote>
      * 
@@ -2978,7 +2972,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -2987,8 +2981,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-     * If an error occurs when you call the API operation, you can search for the error message to view the cause.</p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+     * If an error occurs when you call the API, you can search for the error message to find the cause.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></li>
@@ -3127,6 +3121,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
             query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableLakehouse)) {
+            query.put("EnableLakehouse", request.enableLakehouse);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.encryptionKey)) {
@@ -3288,7 +3286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -3297,8 +3295,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
-     * If an error occurs when you call the API operation, you can search for the error message to view the cause.</p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
+     * If an error occurs when you call the API, you can search for the error message to find the cause.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/148036.html">Create an ApsaraDB RDS for MySQL instance</a></li>
@@ -3461,14 +3459,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL
-     * &lt;props=&quot;intl&quot;&gt;RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL
+     * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.</li>
-     * <li>Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.</li>
+     * <li>You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.</li>
+     * <li>Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3535,14 +3533,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL
-     * &lt;props=&quot;intl&quot;&gt;RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL
+     * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.</li>
-     * <li>Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.</li>
+     * <li>You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.</li>
+     * <li>Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3558,7 +3556,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -3567,13 +3565,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.</p>
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96065.html">Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96752.html">Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95669.html">Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97131.html">Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96065.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96752.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95669.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97131.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3689,7 +3687,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -3698,13 +3696,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.</p>
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96065.html">Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96752.html">Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95669.html">Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97131.html">Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96065.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96752.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95669.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97131.html">Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3889,7 +3887,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -3975,7 +3973,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -3998,14 +3996,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/184921.html">Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance</a></li>
@@ -4085,14 +4083,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/184921.html">Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance</a></li>
@@ -4112,7 +4110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -4121,7 +4119,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96105.html">Create a database on an ApsaraDB RDS for MySQL instance</a></li>
@@ -4203,7 +4201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -4212,7 +4210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96105.html">Create a database on an ApsaraDB RDS for MySQL instance</a></li>
@@ -4244,7 +4242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -4253,7 +4251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Restores data across regions to a new instance.</p>
+     * <p>Restores data to a new instance across regions.</p>
      * 
      * @param request CreateDdrInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4423,7 +4421,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -4432,7 +4430,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Restores data across regions to a new instance.</p>
+     * <p>Restores data to a new instance across regions.</p>
      * 
      * @param request CreateDdrInstanceRequest
      * @return CreateDdrInstanceResponse
@@ -4451,12 +4449,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
      * <a href="https://help.aliyun.com/document_detail/328592.html">Create and release a global active database cluster</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApsaraDB RDS global active database cluster.</p>
+     * <p>Creates an ApsaraDB RDS global active database (GAD) cluster.</p>
      * 
      * @param request CreateGADInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4527,12 +4525,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
      * <a href="https://help.aliyun.com/document_detail/328592.html">Create and release a global active database cluster</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApsaraDB RDS global active database cluster.</p>
+     * <p>Creates an ApsaraDB RDS global active database (GAD) cluster.</p>
      * 
      * @param request CreateGADInstanceRequest
      * @return CreateGADInstanceResponse
@@ -4550,7 +4548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
      * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/331851.html">Add or remove unit nodes</a></p>
      * </blockquote>
      * 
@@ -4617,7 +4615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
      * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/331851.html">Add or remove unit nodes</a></p>
      * </blockquote>
      * 
@@ -4828,23 +4826,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Applicable DPI engine</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Before you begin</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/100019.html">Upload self-managed SQL Server backup data to OSS</a>.</p>
+     * <p><a href="https://help.aliyun.com/document_detail/100019.html">Self-managed SQL Server backup data is uploaded to OSS</a>.</p>
      * <h3>Limits</h3>
      * <ul>
      * <li>Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.</li>
-     * <li>To migrate data across accounts, first <a href="https://help.aliyun.com/document_detail/2401486.html">perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B</a>. Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.</li>
+     * <li>To migrate data across accounts, first <a href="https://help.aliyun.com/document_detail/2401486.html">perform data replication from the OSS of source Account A to the OSS bucket of destination Account B</a>. Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the <strong>prerequisites</strong>, <strong>preparations</strong>, and impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/100019.html">Migrate data at the instance level to the cloud</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the <strong>prerequisites</strong>, <strong>preparations</strong>, and impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/100019.html">Migrate a SQL Server instance to the cloud</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.</p>
+     * <p>Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.</p>
      * 
      * @param request CreateMigrateTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4920,23 +4918,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Applicable DPI engine</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Before you begin</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/100019.html">Upload self-managed SQL Server backup data to OSS</a>.</p>
+     * <p><a href="https://help.aliyun.com/document_detail/100019.html">Self-managed SQL Server backup data is uploaded to OSS</a>.</p>
      * <h3>Limits</h3>
      * <ul>
      * <li>Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.</li>
-     * <li>To migrate data across accounts, first <a href="https://help.aliyun.com/document_detail/2401486.html">perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B</a>. Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.</li>
+     * <li>To migrate data across accounts, first <a href="https://help.aliyun.com/document_detail/2401486.html">perform data replication from the OSS of source Account A to the OSS bucket of destination Account B</a>. Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the <strong>prerequisites</strong>, <strong>preparations</strong>, and impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/100019.html">Migrate data at the instance level to the cloud</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the <strong>prerequisites</strong>, <strong>preparations</strong>, and impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/100019.html">Migrate a SQL Server instance to the cloud</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.</p>
+     * <p>Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.</p>
      * 
      * @param request CreateMigrateTaskRequest
      * @return CreateMigrateTaskResponse
@@ -4954,7 +4952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * This operation migrates backup data to the cloud. Read the following documents before you call this operation:</p>
      * </blockquote>
      * <ul>
@@ -5038,7 +5036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * This operation migrates backup data to the cloud. Read the following documents before you call this operation:</p>
      * </blockquote>
      * <ul>
@@ -5064,7 +5062,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></p>
      * </blockquote>
      * 
@@ -5171,7 +5169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></p>
      * </blockquote>
      * 
@@ -5188,22 +5186,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for ApsaraDB RDS for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for ApsaraDB RDS for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a parameter template for ApsaraDB RDS.</p>
+     * <p>Creates an ApsaraDB RDS parameter template.</p>
      * 
      * @param request CreateParameterGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5271,22 +5269,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for ApsaraDB RDS for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for ApsaraDB RDS for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a parameter template for ApsaraDB RDS.</p>
+     * <p>Creates an ApsaraDB RDS parameter template.</p>
      * 
      * @param request CreateParameterGroupRequest
      * @return CreateParameterGroupResponse
@@ -5298,23 +5296,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.</p>
-     * <h3>Supported engines</h3>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <h3>Applicable engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
-     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage plug-ins</a></p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
+     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * <h3>Precautions</h3>
-     * <p>You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.</p>
+     * <p>You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.</p>
      * <ul>
-     * <li>For information about supported plug-ins, see <a href="https://help.aliyun.com/document_detail/142340.html">Supported plug-ins</a>.</li>
+     * <li>For the supported extensions, see <a href="https://help.aliyun.com/document_detail/142340.html">Supported extensions</a>.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/610394.html">DescribeDBInstanceAttribute</a> operation to query the major engine version of the instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs a specified plug-in in a destination database.</p>
+     * <p>Installs the specified extensions in a destination database.</p>
      * 
      * @param request CreatePostgresExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5390,23 +5388,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.</p>
-     * <h3>Supported engines</h3>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <h3>Applicable engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
-     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage plug-ins</a></p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
+     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * <h3>Precautions</h3>
-     * <p>You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.</p>
+     * <p>You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.</p>
      * <ul>
-     * <li>For information about supported plug-ins, see <a href="https://help.aliyun.com/document_detail/142340.html">Supported plug-ins</a>.</li>
+     * <li>For the supported extensions, see <a href="https://help.aliyun.com/document_detail/142340.html">Supported extensions</a>.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/610394.html">DescribeDBInstanceAttribute</a> operation to query the major engine version of the instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs a specified plug-in in a destination database.</p>
+     * <p>Installs the specified extensions in a destination database.</p>
      * 
      * @param request CreatePostgresExtensionsRequest
      * @return CreatePostgresExtensionsResponse
@@ -5492,9 +5490,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).</li>
-     * <li>When the billing method of the cloud disk is subscription (<strong>Prepaid</strong>), you must specify the instance ID (<strong>InstanceId</strong>) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.</li>
+     * <li>When the billing method of the cloud disk is subscription (<strong>Prepaid</strong>), you must specify the instance ID of a subscription instance (<strong>InstanceId</strong>) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.</li>
      * <li>You can create a pay-as-you-go (<strong>Postpaid</strong>) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.</li>
-     * <li>The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.</li>
+     * <li>The types and quantities of cloud disks that can be mounted vary based on instance specifications.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5592,9 +5590,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).</li>
-     * <li>When the billing method of the cloud disk is subscription (<strong>Prepaid</strong>), you must specify the instance ID (<strong>InstanceId</strong>) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.</li>
+     * <li>When the billing method of the cloud disk is subscription (<strong>Prepaid</strong>), you must specify the instance ID of a subscription instance (<strong>InstanceId</strong>) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.</li>
      * <li>You can create a pay-as-you-go (<strong>Postpaid</strong>) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.</li>
-     * <li>The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.</li>
+     * <li>The types and quantities of cloud disks that can be mounted vary based on instance specifications.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5612,22 +5610,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2844223.html">Introduction to RDS Custom for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom for SQL Server</a></li>
      * </ul>
-     * <h3>Usage</h3>
+     * <h3>Usage methods</h3>
      * <ul>
-     * <li>Method 1: Create a custom image from a snapshot generated from a <strong>system cloud disk</strong>. When passing values, use SnapshotId and ImageName together.</li>
-     * <li>Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.</li>
+     * <li>Method 1: Create a custom image from a snapshot of the <strong>system cloud disk</strong>. Specify both SnapshotId and ImageName.</li>
+     * <li>Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a custom image for an RDS Custom instance.</p>
+     * <p>Creates a custom image for an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request CreateRCImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5673,22 +5671,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2844223.html">Introduction to RDS Custom for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom for SQL Server</a></li>
      * </ul>
-     * <h3>Usage</h3>
+     * <h3>Usage methods</h3>
      * <ul>
-     * <li>Method 1: Create a custom image from a snapshot generated from a <strong>system cloud disk</strong>. When passing values, use SnapshotId and ImageName together.</li>
-     * <li>Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.</li>
+     * <li>Method 1: Create a custom image from a snapshot of the <strong>system cloud disk</strong>. Specify both SnapshotId and ImageName.</li>
+     * <li>Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a custom image for an RDS Custom instance.</p>
+     * <p>Creates a custom image for an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request CreateRCImageRequest
      * @return CreateRCImageResponse
@@ -5996,14 +5994,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/56991.html">Create a read-only ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/56991.html">Create a read-only instance for ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2950002.html">Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/108959.html">Create a read-only ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/108959.html">Create a read-only instance for ApsaraDB RDS for PostgreSQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2977241.html">Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/99005.html">Create a read-only ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/99005.html">Create a read-only instance for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6203,14 +6201,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/56991.html">Create a read-only ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/56991.html">Create a read-only instance for ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2950002.html">Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/108959.html">Create a read-only ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/108959.html">Create a read-only instance for ApsaraDB RDS for PostgreSQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2977241.html">Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/99005.html">Create a read-only ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/99005.html">Create a read-only instance for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6228,15 +6226,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server<blockquote>
-     * <p>The parameter requirements vary by engine. Specify parameters based on the engine type.</p>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server<blockquote>
+     * <p>Parameter requirements vary by engine. Specify parameters as required.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data synchronization link for an RDS disaster recovery instance.</p>
+     * <p>Creates a data synchronization link for a disaster recovery instance.</p>
      * 
      * @param request CreateReplicationLinkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6314,15 +6312,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server<blockquote>
-     * <p>The parameter requirements vary by engine. Specify parameters based on the engine type.</p>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server<blockquote>
+     * <p>Parameter requirements vary by engine. Specify parameters as required.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data synchronization link for an RDS disaster recovery instance.</p>
+     * <p>Creates a data synchronization link for a disaster recovery instance.</p>
      * 
      * @param request CreateReplicationLinkRequest
      * @return CreateReplicationLinkResponse
@@ -6438,15 +6436,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/342840.html">Service-linked role</a></p>
+     * <p>Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+     * <a href="https://help.aliyun.com/document_detail/342840.html">Service-linked roles</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6498,15 +6496,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/342840.html">Service-linked role</a></p>
+     * <p>Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+     * <a href="https://help.aliyun.com/document_detail/342840.html">Service-linked roles</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6523,10 +6521,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
-     * <p>ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)</p>
+     * <p>ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/95724.html">Restore SQL Server data by using a temporary instance</a></p>
      * </blockquote>
      * 
@@ -6592,10 +6590,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
-     * <p>ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)</p>
+     * <p>ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/95724.html">Restore SQL Server data by using a temporary instance</a></p>
      * </blockquote>
      * 
@@ -6612,7 +6610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Redeems a coupon.</p>
+     * <p>Claims a coupon.</p>
      * 
      * @param request CreateYouhuiForOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6664,7 +6662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Redeems a coupon.</p>
+     * <p>Claims a coupon.</p>
      * 
      * @param request CreateYouhuiForOrderRequest
      * @return CreateYouhuiForOrderResponse
@@ -6754,20 +6752,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
-     * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
-     * </blockquote>
+     * <p><notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96104.html">Delete a database account from an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/147649.html">Delete a database account from an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95694.html">Delete a database account from an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97135.html">Delete a database account from an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96104.html">Delete a database account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/147649.html">Delete a database account for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95694.html">Delete a database account for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97135.html">Delete a database account for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6825,20 +6821,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
-     * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
-     * </blockquote>
+     * <p><notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96104.html">Delete a database account from an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/147649.html">Delete a database account from an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95694.html">Delete a database account from an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97135.html">Delete a database account from an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96104.html">Delete a database account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/147649.html">Delete a database account for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95694.html">Delete a database account for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97135.html">Delete a database account for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6862,18 +6856,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Description</h3>
-     * <p>When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.</p>
+     * <h3>Feature description</h3>
+     * <p>Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.</p>
      * <h3>Precautions</h3>
-     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:</p>
+     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
      * <ul>
-     * <li>The instance status is active (Running).</li>
-     * <li>If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.</li>
-     * <li>If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.</li>
+     * <li>The instance is in the Running state.</li>
+     * <li>If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.</li>
+     * <li>If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes data backup files of an ApsaraDB RDS instance.</p>
+     * <p>Deletes the data backup files of an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteBackupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6933,18 +6927,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Description</h3>
-     * <p>When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.</p>
+     * <h3>Feature description</h3>
+     * <p>Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.</p>
      * <h3>Precautions</h3>
-     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:</p>
+     * <p>When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
      * <ul>
-     * <li>The instance status is active (Running).</li>
-     * <li>If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.</li>
-     * <li>If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.</li>
+     * <li>The instance is in the Running state.</li>
+     * <li>If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.</li>
+     * <li>If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes data backup files of an ApsaraDB RDS instance.</p>
+     * <p>Deletes the data backup files of an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteBackupRequest
      * @return DeleteBackupResponse
@@ -6956,14 +6950,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
-     * <p><strong>This operation is not available to new users.</strong> You can use other methods to <a href="https://help.aliyun.com/document_detail/95718.html">reduce or save backup storage costs</a>. Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.</p>
+     * <p><strong>This operation is not supported for new users</strong>. You can use other methods to <a href="https://help.aliyun.com/document_detail/95718.html">reduce or save backup storage costs</a>. Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.</p>
+     * <p>Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.</p>
      * 
      * @param request DeleteBackupFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7023,14 +7017,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
-     * <p><strong>This operation is not available to new users.</strong> You can use other methods to <a href="https://help.aliyun.com/document_detail/95718.html">reduce or save backup storage costs</a>. Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.</p>
+     * <p><strong>This operation is not supported for new users</strong>. You can use other methods to <a href="https://help.aliyun.com/document_detail/95718.html">reduce or save backup storage costs</a>. Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.</p>
+     * <p>Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.</p>
      * 
      * @param request DeleteBackupFileRequest
      * @return DeleteBackupFileResponse
@@ -7051,7 +7045,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></li>
@@ -7122,7 +7116,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96057.html">Release an ApsaraDB RDS for MySQL instance</a></li>
@@ -7153,14 +7147,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the read-only routing endpoint of a cluster</a></li>
-     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/96788.html">Delete the read-only routing endpoint of a cluster</a>
+     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the cluster read-only endpoint</a></li>
+     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/96788.html">Delete the cluster read-only endpoint</a>
      * &lt;props=&quot;intl&quot;&gt;
-     * ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the read-only routing endpoint of a cluster</a></li>
+     * ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the cluster read-only endpoint</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7217,14 +7211,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the read-only routing endpoint of a cluster</a></li>
-     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/96788.html">Delete the read-only routing endpoint of a cluster</a>
+     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the cluster read-only endpoint</a></li>
+     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/96788.html">Delete the cluster read-only endpoint</a>
      * &lt;props=&quot;intl&quot;&gt;
-     * ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the read-only routing endpoint of a cluster</a></li>
+     * ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464133.html">Delete the cluster read-only endpoint</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7240,7 +7234,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -7248,7 +7242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.</p>
+     * <p>Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.</p>
      * 
      * <b>summary</b> : 
      * <p>Releases the public endpoint of an endpoint for an ApsaraDB RDS Cluster Edition instance.</p>
@@ -7301,7 +7295,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -7309,7 +7303,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.</p>
+     * <p>Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.</p>
      * 
      * <b>summary</b> : 
      * <p>Releases the public endpoint of an endpoint for an ApsaraDB RDS Cluster Edition instance.</p>
@@ -7380,13 +7374,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DeleteDBInstanceSecurityGroupRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7446,13 +7440,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DeleteDBInstanceSecurityGroupRuleRequest
      * @return DeleteDBInstanceSecurityGroupRuleResponse
@@ -7473,18 +7467,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
-     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/2778876.html">Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance</a>
+     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464130.html">Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
+     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/2778876.html">Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance</a>
      * &lt;props=&quot;intl&quot;&gt;
-     * <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
+     * <a href="https://help.aliyun.com/document_detail/464130.html">Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes nodes from an ApsaraDB RDS Cluster Edition instance.</p>
+     * <p>Deletes a node from an ApsaraDB RDS Cluster Edition instance.</p>
      * 
      * @param tmpReq DeleteDBNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7559,18 +7553,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
-     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/2778876.html">Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance</a>
+     * <li>ApsaraDB RDS for MySQL: <a href="https://help.aliyun.com/document_detail/464130.html">Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
+     * <li>ApsaraDB RDS for PostgreSQL: <a href="https://help.aliyun.com/document_detail/2778876.html">Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance</a>
      * &lt;props=&quot;intl&quot;&gt;
-     * <a href="https://help.aliyun.com/document_detail/464130.html">Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
+     * <a href="https://help.aliyun.com/document_detail/464130.html">Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes nodes from an ApsaraDB RDS Cluster Edition instance.</p>
+     * <p>Deletes a node from an ApsaraDB RDS Cluster Edition instance.</p>
      * 
      * @param request DeleteDBNodesRequest
      * @return DeleteDBNodesResponse
@@ -7582,22 +7576,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure a database proxy endpoint for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the database proxy endpoint of an ApsaraDB RDS instance.</p>
+     * <p>Deletes a database proxy endpoint of an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteDBProxyEndpointAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7649,22 +7643,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure a database proxy endpoint for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the database proxy endpoint of an ApsaraDB RDS instance.</p>
+     * <p>Deletes a database proxy endpoint of an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteDBProxyEndpointAddressRequest
      * @return DeleteDBProxyEndpointAddressResponse
@@ -7678,24 +7672,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96106.html">Delete a database from an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96759.html">Delete a database from an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95699.html">Delete a database from an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97137.html">Delete a database from an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96106.html">Delete a database for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96759.html">Delete a database for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95699.html">Delete a database for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97137.html">Delete a database for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified database from an ApsaraDB RDS instance.</p>
+     * <p>Deletes a specified database in an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7737,24 +7731,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96106.html">Delete a database from an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96759.html">Delete a database from an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95699.html">Delete a database from an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97137.html">Delete a database from an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96106.html">Delete a database for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96759.html">Delete a database for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95699.html">Delete a database for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97137.html">Delete a database for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified database from an ApsaraDB RDS instance.</p>
+     * <p>Deletes a specified database in an ApsaraDB RDS instance.</p>
      * 
      * @param request DeleteDatabaseRequest
      * @return DeleteDatabaseResponse
@@ -7766,14 +7760,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.</li>
-     * <li>Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke <a href="https://help.aliyun.com/document_detail/26229.html">DeleteDBInstance</a> to manually release them.</li>
+     * <li>After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.</li>
+     * <li>Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the <a href="https://help.aliyun.com/document_detail/26229.html">DeleteDBInstance</a> operation to manually release the instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7817,14 +7811,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.</li>
-     * <li>Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke <a href="https://help.aliyun.com/document_detail/26229.html">DeleteDBInstance</a> to manually release them.</li>
+     * <li>After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.</li>
+     * <li>Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the <a href="https://help.aliyun.com/document_detail/26229.html">DeleteDBInstance</a> operation to manually release the instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7929,11 +7923,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7996,11 +7990,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8018,18 +8012,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
-     * <p><notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice></p>
+     * <h3>Related documentation</h3>
+     * <blockquote>
+     * <p>Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure instance parameters for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure instance parameters for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the scheduled task for modifying instance parameters.</p>
+     * <p>Deletes a scheduled task for modifying instance parameters.</p>
      * 
      * @param request DeleteParameterTimedScheduleTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8067,18 +8063,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
-     * <p><notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice></p>
+     * <h3>Related documentation</h3>
+     * <blockquote>
+     * <p>Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure instance parameters for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure instance parameters for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the scheduled task for modifying instance parameters.</p>
+     * <p>Deletes a scheduled task for modifying instance parameters.</p>
      * 
      * @param request DeleteParameterTimedScheduleTaskRequest
      * @return DeleteParameterTimedScheduleTaskResponse
@@ -8091,16 +8089,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified extension from the target database of an instance.</p>
+     * <p>Deletes the specified extensions from the target database of an instance.</p>
      * 
      * @param request DeletePostgresExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8165,16 +8163,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified extension from the target database of an instance.</p>
+     * <p>Deletes the specified extensions from the target database of an instance.</p>
      * 
      * @param request DeletePostgresExtensionsRequest
      * @return DeletePostgresExtensionsResponse
@@ -8302,13 +8300,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call this operation, note the following items:</p>
      * <ul>
-     * <li>Manual snapshots of the disk are retained.</li>
-     * <li>The disk must be in the Available state when it is released.</li>
-     * <li>If the disk with the specified ID does not exist, the request is ignored.</li>
+     * <li>Manual snapshots of the cloud disk are retained.</li>
+     * <li>The cloud disk must be in the Available state when it is released.</li>
+     * <li>If the cloud disk with the specified ID does not exist, the request is ignored.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.</p>
+     * <p>Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.</p>
      * 
      * @param request DeleteRCDiskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8346,13 +8344,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call this operation, note the following items:</p>
      * <ul>
-     * <li>Manual snapshots of the disk are retained.</li>
-     * <li>The disk must be in the Available state when it is released.</li>
-     * <li>If the disk with the specified ID does not exist, the request is ignored.</li>
+     * <li>Manual snapshots of the cloud disk are retained.</li>
+     * <li>The cloud disk must be in the Available state when it is released.</li>
+     * <li>If the cloud disk with the specified ID does not exist, the request is ignored.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.</p>
+     * <p>Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.</p>
      * 
      * @param request DeleteRCDiskRequest
      * @return DeleteRCDiskResponse
@@ -8540,11 +8538,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, take note of the following items:</p>
+     * <p>When you invoke this operation, note the following items:</p>
      * <ul>
      * <li>If the specified snapshot ID does not exist, the request is ignored.</li>
-     * <li>If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.</li>
-     * <li>If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.</li>
+     * <li>If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.</li>
+     * <li>If the snapshot has been used to create a cloud disk and the <code>Force</code> parameter is not specified or <code>Force=false</code>, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set <code>Force=true</code> to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8588,11 +8586,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, take note of the following items:</p>
+     * <p>When you invoke this operation, note the following items:</p>
      * <ul>
      * <li>If the specified snapshot ID does not exist, the request is ignored.</li>
-     * <li>If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.</li>
-     * <li>If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.</li>
+     * <li>If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.</li>
+     * <li>If the snapshot has been used to create a cloud disk and the <code>Force</code> parameter is not specified or <code>Force=false</code>, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set <code>Force=true</code> to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8722,7 +8720,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a Data API user credential by calling the DeleteSecret operation.</p>
+     * <p>Deletes a Data API user credential.</p>
      * 
      * @param request DeleteSecretRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8790,7 +8788,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a Data API user credential by calling the DeleteSecret operation.</p>
+     * <p>Deletes a Data API user credential.</p>
      * 
      * @param request DeleteSecretRequest
      * @return DeleteSecretResponse
@@ -8802,12 +8800,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>A replication slot can be deleted only when its status (SlotStatus) is <strong>INACTIVE</strong>. You can call the DescribeSlots operation to query the status of the replication slot.</p>
+     * <p>You can delete a replication slot only when its status (SlotStatus) is <strong>INACTIVE</strong>. You can call the DescribeSlots operation to query the status of the replication slot.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified replication slot of an instance.</p>
@@ -8874,12 +8872,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>A replication slot can be deleted only when its status (SlotStatus) is <strong>INACTIVE</strong>. You can call the DescribeSlots operation to query the status of the replication slot.</p>
+     * <p>You can delete a replication slot only when its status (SlotStatus) is <strong>INACTIVE</strong>. You can call the DescribeSlots operation to query the status of the replication slot.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified replication slot of an instance.</p>
@@ -8894,11 +8892,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
-     * <h3>Features</h3>
+     * <h3>Description</h3>
      * <ul>
      * <li>A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 database to the cloud</a>.</li>
      * <li>This operation only deletes the specified user backup from the ApsaraDB RDS console and does not affect the original backup file in OSS. After the deletion, you can call the ImportUserBackupFile operation to re-import the user backup.</li>
@@ -8957,11 +8955,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
-     * <h3>Features</h3>
+     * <h3>Description</h3>
      * <ul>
      * <li>A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 database to the cloud</a>.</li>
      * <li>This operation only deletes the specified user backup from the ApsaraDB RDS console and does not affect the original backup file in OSS. After the deletion, you can call the ImportUserBackupFile operation to re-import the user backup.</li>
@@ -8980,9 +8978,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9066,9 +9064,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9162,12 +9160,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.</li>
-     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.</li>
+     * <li>Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.</li>
+     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the encryption or masking permission configurations for accounts in a specified instance.</p>
+     * <p>Queries the encryption or data masking permission configurations for accounts in a specified instance.</p>
      * 
      * @param request DescribeAccountMaskingPrivilegeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9225,12 +9223,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.</li>
-     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.</li>
+     * <li>Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.</li>
+     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the encryption or masking permission configurations for accounts in a specified instance.</p>
+     * <p>Queries the encryption or data masking permission configurations for accounts in a specified instance.</p>
      * 
      * @param request DescribeAccountMaskingPrivilegeRequest
      * @return DescribeAccountMaskingPrivilegeResponse
@@ -9333,7 +9331,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether the historical events feature is enabled for ApsaraDB RDS.</p>
+     * <p>Queries whether the event history feature is enabled for ApsaraDB RDS.</p>
      * 
      * @param request DescribeActionEventPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9390,7 +9388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether the historical events feature is enabled for ApsaraDB RDS.</p>
+     * <p>Queries whether the event history feature is enabled for ApsaraDB RDS.</p>
      * 
      * @param request DescribeActionEventPolicyRequest
      * @return DescribeActionEventPolicyResponse
@@ -9402,7 +9400,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the O&amp;M configuration information of a user, which currently includes the cycle window information for scheduled events.</p>
+     * <p>Retrieves the O&amp;M configuration information of the user, including the periodic window information for planned events.</p>
      * 
      * @param request DescribeActiveOperationMaintainConfRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9450,7 +9448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the O&amp;M configuration information of a user, which currently includes the cycle window information for scheduled events.</p>
+     * <p>Retrieves the O&amp;M configuration information of the user, including the periodic window information for planned events.</p>
      * 
      * @param request DescribeActiveOperationMaintainConfRequest
      * @return DescribeActiveOperationMaintainConfResponse
@@ -9469,9 +9467,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
@@ -9580,9 +9578,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
@@ -9606,13 +9604,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whitelist templates in batches and supports fuzzy match.</p>
+     * <p>Queries whitelist templates in batches and supports fuzzy search.</p>
      * 
      * @param request DescribeAllWhitelistTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9674,13 +9672,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries whitelist templates in batches and supports fuzzy match.</p>
+     * <p>Queries whitelist templates in batches and supports fuzzy search.</p>
      * 
      * @param request DescribeAllWhitelistTemplateRequest
      * @return DescribeAllWhitelistTemplateResponse
@@ -9692,8 +9690,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>RDS MySQL</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/155180.html">Create and view MySQL analytical instances</a></p>
      * 
@@ -9746,8 +9744,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>RDS MySQL</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/155180.html">Create and view MySQL analytical instances</a></p>
      * 
@@ -9764,7 +9762,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -9845,7 +9843,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -9868,22 +9866,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for RDS PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for RDS SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the destination regions to which cross-region backups can be performed for a specified region.</p>
+     * <p>Queries the destination regions that support cross-region backup for the specified region.</p>
      * 
      * @param request DescribeAvailableCrossRegionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9929,22 +9927,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for RDS PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for RDS SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the destination regions to which cross-region backups can be performed for a specified region.</p>
+     * <p>Queries the destination regions that support cross-region backup for the specified region.</p>
      * 
      * @param request DescribeAvailableCrossRegionRequest
      * @return DescribeAvailableCrossRegionResponse
@@ -9956,13 +9954,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
      * <a href="https://help.aliyun.com/document_detail/299200.html">View enhanced monitoring</a>.</p>
      * </blockquote>
      * 
@@ -10007,13 +10005,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
      * <a href="https://help.aliyun.com/document_detail/299200.html">View enhanced monitoring</a>.</p>
      * </blockquote>
      * 
@@ -10031,18 +10029,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>To view the time range to which data can be restored from a regular backup file, see DescribeBackups.</p>
+     * <p>To view the restorable time range of a regular backup file, see DescribeBackups.</p>
      * </blockquote>
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>ApsaraDB RDS for MySQL (instances with Premium Local SSDs)</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the time range to which data can be restored from a specified cross-region backup file.</p>
+     * <p>Queries the restorable time range for a cross-region backup file.</p>
      * 
      * @param request DescribeAvailableRecoveryTimeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10099,18 +10097,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>To view the time range to which data can be restored from a regular backup file, see DescribeBackups.</p>
+     * <p>To view the restorable time range of a regular backup file, see DescribeBackups.</p>
      * </blockquote>
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>ApsaraDB RDS for MySQL (instances with Premium Local SSDs)</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
      * <a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the time range to which data can be restored from a specified cross-region backup file.</p>
+     * <p>Queries the restorable time range for a cross-region backup file.</p>
      * 
      * @param request DescribeAvailableRecoveryTimeRequest
      * @return DescribeAvailableRecoveryTimeResponse
@@ -10126,7 +10124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the <a href="https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL">purchase page</a>.</p>
+     * <p>This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the <a href="https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL">purchase page</a>.</p>
      * </blockquote>
      * </li>
      * <li>ApsaraDB RDS for SQL Server</li>
@@ -10202,7 +10200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the <a href="https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL">purchase page</a>.</p>
+     * <p>This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the <a href="https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL">purchase page</a>.</p>
      * </blockquote>
      * </li>
      * <li>ApsaraDB RDS for SQL Server</li>
@@ -10372,12 +10370,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10449,12 +10447,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10470,7 +10468,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -10547,7 +10545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -10568,18 +10566,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported DPI engine</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
      * <li>If <strong>DownloadLink</strong> is NULL, ApsaraDB RDS does not provide a download URL.</li>
-     * <li>If <strong>DownloadLink</strong> is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by <strong>LinkExpiredTime</strong>. Download the file before the expiration time.</li>
-     * <li>To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see <a href="https://help.aliyun.com/document_detail/100043.html">Grant a read-only RAM user the permissions to download backup files</a>.</li>
-     * <li>The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.</li>
+     * <li>If <strong>DownloadLink</strong> is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of <strong>LinkExpiredTime</strong>. Download the file before it expires.</li>
+     * <li>When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see <a href="https://help.aliyun.com/document_detail/100043.html">Grant the permissions to download backup files to a read-only RAM user</a>.</li>
+     * <li>The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10647,18 +10645,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported DPI engine</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
      * <li>If <strong>DownloadLink</strong> is NULL, ApsaraDB RDS does not provide a download URL.</li>
-     * <li>If <strong>DownloadLink</strong> is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by <strong>LinkExpiredTime</strong>. Download the file before the expiration time.</li>
-     * <li>To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see <a href="https://help.aliyun.com/document_detail/100043.html">Grant a read-only RAM user the permissions to download backup files</a>.</li>
-     * <li>The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.</li>
+     * <li>If <strong>DownloadLink</strong> is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of <strong>LinkExpiredTime</strong>. Download the file before it expires.</li>
+     * <li>When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see <a href="https://help.aliyun.com/document_detail/100043.html">Grant the permissions to download backup files to a read-only RAM user</a>.</li>
+     * <li>The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10674,7 +10672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -10739,7 +10737,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -10760,12 +10758,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10837,12 +10835,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10858,13 +10856,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the pre-check report for one-click cloud migration.</p>
+     * <p>Queries the details of a cloud migration precheck report.</p>
      * 
      * @param request DescribeCloudMigrationPrecheckResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10924,13 +10922,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the pre-check report for one-click cloud migration.</p>
+     * <p>Queries the details of a cloud migration precheck report.</p>
      * 
      * @param request DescribeCloudMigrationPrecheckResultRequest
      * @return DescribeCloudMigrationPrecheckResultResponse
@@ -11026,7 +11024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -11070,7 +11068,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -11174,7 +11172,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backups for ApsaraDB RDS for MySQL</a></li>
@@ -11259,7 +11257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backups for ApsaraDB RDS for MySQL</a></li>
@@ -11288,7 +11286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -11361,7 +11359,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -11384,13 +11382,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL (The <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>Premium Local SSDs</strong>. Cloud disks are not supported.)</li>
+     * <li>ApsaraDB RDS for MySQL (The <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>premium local SSDs</strong>. Cloud disks are not supported.)</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -11484,13 +11482,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL (The <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>Premium Local SSDs</strong>. Cloud disks are not supported.)</li>
+     * <li>ApsaraDB RDS for MySQL (The <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>premium local SSDs</strong>. Cloud disks are not supported.)</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -11514,7 +11512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL (the <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>Premium Local SSDs</strong>. Cloud disks are not supported.)</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -11522,13 +11520,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for ApsaraDB RDS for SQL Server</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for ApsaraDB RDS for PostgreSQL</a><blockquote>
-     * <p>To query cross-region data backup files, refer to DescribeCrossRegionBackups.</p>
+     * <p>To query cross-region data backup files, see DescribeCrossRegionBackups.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -11602,7 +11600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL (the <a href="https://help.aliyun.com/document_detail/69795.html">storage type</a> must be <strong>Premium Local SSDs</strong>. Cloud disks are not supported.)</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -11610,13 +11608,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/187923.html">Cross-region backup for ApsaraDB RDS for SQL Server</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/206671.html">Cross-region backup for ApsaraDB RDS for PostgreSQL</a><blockquote>
-     * <p>To query cross-region data backup files, refer to DescribeCrossRegionBackups.</p>
+     * <p>To query cross-region data backup files, see DescribeCrossRegionBackups.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -11762,12 +11760,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11811,12 +11809,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11932,8 +11930,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.</li>
-     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.</li>
+     * <li>Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.</li>
+     * <li>If you receive the <code>ColumnEncryptionErrorCode.NOT_PURCHASED</code> error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11987,8 +11985,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.</li>
-     * <li>If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.</li>
+     * <li>Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.</li>
+     * <li>If you receive the <code>ColumnEncryptionErrorCode.NOT_PURCHASED</code> error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12004,7 +12002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the connectivity diagnostics information for an instance.</p>
+     * <p>Retrieves the link diagnostic information for an instance.</p>
      * 
      * @param request DescribeDBInstanceConnectivityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12032,7 +12030,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the connectivity diagnostics information for an instance.</p>
+     * <p>Retrieves the link diagnostic information for an instance.</p>
      * 
      * @param request DescribeDBInstanceConnectivityRequest
      * @return DescribeDBInstanceConnectivityResponse
@@ -12044,7 +12042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -12104,7 +12102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -12212,16 +12210,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL
-     * &lt;props=&quot;intl&quot;&gt;RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL
+     * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.</p>
+     * <p>Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.</p>
      * 
      * @param request DescribeDBInstanceEndpointsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12265,16 +12263,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL
-     * &lt;props=&quot;intl&quot;&gt;RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL
+     * &lt;props=&quot;intl&quot;&gt;ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.</p>
+     * <p>Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.</p>
      * 
      * @param request DescribeDBInstanceEndpointsRequest
      * @return DescribeDBInstanceEndpointsResponse
@@ -12288,13 +12286,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96055.html">Query the data replication mode of an ApsaraDB RDS for MySQL instance</a></li>
@@ -12353,13 +12351,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96055.html">Query the data replication mode of an ApsaraDB RDS for MySQL instance</a></li>
@@ -12454,25 +12452,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Before you begin</h3>
      * <ul>
-     * <li>Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition</li>
-     * <li>Instance type: general-purpose or dedicated (shared instance types are not supported)</li>
-     * <li>Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.</li>
+     * <li>Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.</li>
+     * <li>Instance type: General-purpose or dedicated (shared instances are not supported).</li>
+     * <li>Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/124188.html">Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/124188.html">Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.</p>
      * 
      * @param request DescribeDBInstanceIpHostnameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12528,25 +12526,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Before you begin</h3>
      * <ul>
-     * <li>Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition</li>
-     * <li>Instance type: general-purpose or dedicated (shared instance types are not supported)</li>
-     * <li>Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.</li>
+     * <li>Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.</li>
+     * <li>Instance type: General-purpose or dedicated (shared instances are not supported).</li>
+     * <li>Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/124188.html">Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/124188.html">Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.</p>
      * 
      * @param request DescribeDBInstanceIpHostnameRequest
      * @return DescribeDBInstanceIpHostnameResponse
@@ -12564,8 +12562,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
-     * <a href="https://help.aliyun.com/document_detail/299200.html">View enhanced monitoring</a>.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/299200.html">Enhanced monitoring</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -12615,8 +12613,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
-     * <a href="https://help.aliyun.com/document_detail/299200.html">View enhanced monitoring</a>.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/299200.html">Enhanced monitoring</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -12632,15 +12630,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the monitoring frequency of an instance.</p>
+     * <p>Queries the monitoring frequency.</p>
      * 
      * @param request DescribeDBInstanceMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12692,15 +12690,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the monitoring frequency of an instance.</p>
+     * <p>Queries the monitoring frequency.</p>
      * 
      * @param request DescribeDBInstanceMonitorRequest
      * @return DescribeDBInstanceMonitorResponse
@@ -12806,7 +12804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -12875,7 +12873,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -12978,7 +12976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated: <strong>you can still call this operation, but Alibaba Cloud no longer maintains it</strong>.</p>
+     * <p>This operation is deprecated: <strong>the operation can still be called normally, but Alibaba Cloud no longer maintains it</strong>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the promotional activities applied to an instance. This operation is deprecated and no longer maintained, but remains callable.</p>
@@ -13037,7 +13035,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated: <strong>you can still call this operation, but Alibaba Cloud no longer maintains it</strong>.</p>
+     * <p>This operation is deprecated: <strong>the operation can still be called normally, but Alibaba Cloud no longer maintains it</strong>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the promotional activities applied to an instance. This operation is deprecated and no longer maintained, but remains callable.</p>
@@ -13128,16 +13126,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances in ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and configuration of a native replication instance.</p>
+     * <p>Queries the instance status and configuration of a native replication instance.</p>
      * 
      * @param request DescribeDBInstanceReplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13177,16 +13175,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances in ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and configuration of a native replication instance.</p>
+     * <p>Queries the instance status and configuration of a native replication instance.</p>
      * 
      * @param request DescribeDBInstanceReplicationRequest
      * @return DescribeDBInstanceReplicationResponse
@@ -13198,7 +13196,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -13206,9 +13204,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96120.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/229518.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95715.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13260,7 +13258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -13268,9 +13266,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96120.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/229518.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95715.html">Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96120.html">Configure SSL encryption for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/229518.html">Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95715.html">Configure SSL encryption for an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13286,7 +13284,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
@@ -13340,7 +13338,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
@@ -13358,7 +13356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.</p>
+     * <p>This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the primary/secondary switchover logs of an instance.</p>
@@ -13429,7 +13427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.</p>
+     * <p>This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the primary/secondary switchover logs of an instance.</p>
@@ -13522,10 +13520,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13695,10 +13693,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14006,10 +14004,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is no longer maintained: <strong>the operation can still be called, but Alibaba Cloud no longer maintains it</strong>. Use the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query the details of new instances.</p>
+     * <p>This operation is deprecated: <strong>the operation remains callable, but Alibaba Cloud no longer maintains it</strong>. Use the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query instance details.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries cloned database instances. <strong>[Deprecated]</strong> This operation can still be called, but it is no longer maintained.</p>
+     * <p>Queries cloned database instances. <strong>[Deprecated]</strong> This operation is no longer maintained. It remains callable but will not receive further updates.</p>
      * 
      * @deprecated OpenAPI DescribeDBInstancesForClone is deprecated, please use Rds::2014-08-15::DescribeDBInstances instead.
      * 
@@ -14145,10 +14143,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is no longer maintained: <strong>the operation can still be called, but Alibaba Cloud no longer maintains it</strong>. Use the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query the details of new instances.</p>
+     * <p>This operation is deprecated: <strong>the operation remains callable, but Alibaba Cloud no longer maintains it</strong>. Use the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query instance details.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries cloned database instances. <strong>[Deprecated]</strong> This operation can still be called, but it is no longer maintained.</p>
+     * <p>Queries cloned database instances. <strong>[Deprecated]</strong> This operation is no longer maintained. It remains callable but will not receive further updates.</p>
      * 
      * @deprecated OpenAPI DescribeDBInstancesForClone is deprecated, please use Rds::2014-08-15::DescribeDBInstances instead.
      * 
@@ -14173,7 +14171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the details of minor engine versions before you purchase or upgrade an ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instance. This helps you select a minor engine version based on your business requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of available minor engine versions for MySQL or PostgreSQL.</p>
+     * <p>Queries the list of available minor versions for MySQL or PostgreSQL.</p>
      * 
      * @param request DescribeDBMiniEngineVersionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14246,7 +14244,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the details of minor engine versions before you purchase or upgrade an ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instance. This helps you select a minor engine version based on your business requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of available minor engine versions for MySQL or PostgreSQL.</p>
+     * <p>Queries the list of available minor versions for MySQL or PostgreSQL.</p>
      * 
      * @param request DescribeDBMiniEngineVersionsRequest
      * @return DescribeDBMiniEngineVersionsResponse
@@ -14260,8 +14258,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14327,8 +14325,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14438,17 +14436,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14532,17 +14530,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14558,11 +14556,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist for SQL Server</a></p>
      * </blockquote>
      * 
@@ -14627,11 +14625,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist for SQL Server</a></p>
      * </blockquote>
      * 
@@ -14648,7 +14646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -14721,7 +14719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -14742,10 +14740,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Introduction to dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of ApsaraDB RDS dedicated clusters.</p>
+     * <p>Queries the information about ApsaraDB dedicated clusters.</p>
      * 
      * @param request DescribeDedicatedHostGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14797,10 +14795,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Introduction to dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of ApsaraDB RDS dedicated clusters.</p>
+     * <p>Queries the information about ApsaraDB dedicated clusters.</p>
      * 
      * @param request DescribeDedicatedHostGroupsRequest
      * @return DescribeDedicatedHostGroupsResponse
@@ -14812,10 +14810,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the host information in a dedicated cluster.</p>
+     * <p>Queries the information about hosts in a dedicated cluster.</p>
      * 
      * @param request DescribeDedicatedHostsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14887,10 +14885,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the host information in a dedicated cluster.</p>
+     * <p>Queries the information about hosts in a dedicated cluster.</p>
      * 
      * @param request DescribeDedicatedHostsRequest
      * @return DescribeDedicatedHostsResponse
@@ -14902,16 +14900,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engine</h3>
+     * <h3>Supported DPI engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/2836955.html">Configure the backup retention policy for a released instance</a></p>
+     * <p>Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/2836955.html">Settings for the backup data retention policy for released instances</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the backup sets of a released ApsaraDB RDS for MySQL instance.</p>
+     * <p>Queries the backup sets of released ApsaraDB RDS for MySQL instances.</p>
      * 
      * @param request DescribeDetachedBackupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14983,16 +14981,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engine</h3>
+     * <h3>Supported DPI engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/2836955.html">Configure the backup retention policy for a released instance</a></p>
+     * <p>Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/2836955.html">Settings for the backup data retention policy for released instances</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the backup sets of a released ApsaraDB RDS for MySQL instance.</p>
+     * <p>Queries the backup sets of released ApsaraDB RDS for MySQL instances.</p>
      * 
      * @param request DescribeDetachedBackupsRequest
      * @return DescribeDetachedBackupsResponse
@@ -15107,7 +15105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/468953.html">Historical events for ApsaraDB RDS for MySQL</a></li>
@@ -15117,7 +15115,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of historical event records for ApsaraDB RDS.</p>
+     * <p>Queries the list of historical event records for ApsaraDB RDS.</p>
      * 
      * @param request DescribeEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15186,7 +15184,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/468953.html">Historical events for ApsaraDB RDS for MySQL</a></li>
@@ -15196,7 +15194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of historical event records for ApsaraDB RDS.</p>
+     * <p>Queries the list of historical event records for ApsaraDB RDS.</p>
      * 
      * @param request DescribeEventsRequest
      * @return DescribeEventsResponse
@@ -15208,13 +15206,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.</p>
+     * <p>Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.</p>
      * 
      * @param request DescribeGadInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15254,13 +15252,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.</p>
+     * <p>Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.</p>
      * 
      * @param request DescribeGadInstancesRequest
      * @return DescribeGadInstancesResponse
@@ -15280,7 +15278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method?</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method</a></p>
      * 
      * <b>summary</b> : 
      * <p>Queries the availability detection method of an ApsaraDB RDS instance.</p>
@@ -15339,7 +15337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method?</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method</a></p>
      * 
      * <b>summary</b> : 
      * <p>Queries the availability detection method of an ApsaraDB RDS instance.</p>
@@ -15432,7 +15430,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the events in the Event Center.</p>
+     * <p>Queries the list of events in the Event Center.</p>
      * 
      * @param request DescribeHistoryEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15524,7 +15522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the events in the Event Center.</p>
+     * <p>Queries the list of events in the Event Center.</p>
      * 
      * @param request DescribeHistoryEventsRequest
      * @return DescribeHistoryEventsResponse
@@ -15536,7 +15534,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Counts historical events in the event center.</p>
+     * <p>Aggregates historical events in the Event Center.</p>
      * 
      * @param request DescribeHistoryEventsStatRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15584,7 +15582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Counts historical events in the event center.</p>
+     * <p>Aggregates historical events in the Event Center.</p>
      * 
      * @param request DescribeHistoryEventsStatRequest
      * @return DescribeHistoryEventsStatResponse
@@ -15604,7 +15602,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/474275.html">ApsaraDB RDS for MySQL task list</a></li>
@@ -15613,7 +15611,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries historical task records created within the last 30 days.</p>
+     * <p>Retrieves historical task records created within the last 30 days.</p>
      * 
      * @param request DescribeHistoryTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15717,7 +15715,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/474275.html">ApsaraDB RDS for MySQL task list</a></li>
@@ -15726,7 +15724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries historical task records created within the last 30 days.</p>
+     * <p>Retrieves historical task records created within the last 30 days.</p>
      * 
      * @param request DescribeHistoryTasksRequest
      * @return DescribeHistoryTasksResponse
@@ -16008,10 +16006,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of an import task.</p>
+     * <p>Queries the details of a data import task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.</p>
+     * <p>Queries the details of a data import task for an ApsaraDB RDS native replication instance.</p>
      * 
      * @param request DescribeImportTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16055,10 +16053,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of an import task.</p>
+     * <p>Queries the details of a data import task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.</p>
+     * <p>Queries the details of a data import task for an ApsaraDB RDS native replication instance.</p>
      * 
      * @param request DescribeImportTaskRequest
      * @return DescribeImportTaskResponse
@@ -16073,7 +16071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the precheck details of an import task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the precheck details of an import task, including specific precheck items and check results.</p>
+     * <p>Queries the precheck details of an import task and returns the specific precheck items and results.</p>
      * 
      * @param request DescribeImportTaskValidationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16116,7 +16114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries the precheck details of an import task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the precheck details of an import task, including specific precheck items and check results.</p>
+     * <p>Queries the precheck details of an import task and returns the specific precheck items and results.</p>
      * 
      * @param request DescribeImportTaskValidationRequest
      * @return DescribeImportTaskValidationResponse
@@ -16234,7 +16232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -16243,7 +16241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cross-region backup settings of an instance.</p>
+     * <p>Queries the cross-region backup settings.</p>
      * 
      * @param request DescribeInstanceCrossBackupPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16299,7 +16297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -16308,7 +16306,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cross-region backup settings of an instance.</p>
+     * <p>Queries the cross-region backup settings.</p>
      * 
      * @param request DescribeInstanceCrossBackupPolicyRequest
      * @return DescribeInstanceCrossBackupPolicyResponse
@@ -16329,7 +16327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.</p>
+     * <p>Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.</p>
      * 
      * @param request DescribeInstanceKeywordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16386,7 +16384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.</p>
+     * <p>Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.</p>
      * 
      * @param request DescribeInstanceKeywordsRequest
      * @return DescribeInstanceKeywordsResponse
@@ -16398,7 +16396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -16454,7 +16452,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -16574,7 +16572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -16634,7 +16632,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -16654,7 +16652,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
      * <p>To view log files of other engines, call DescribeBinlogFiles.</p>
@@ -16725,7 +16723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
      * <p>To view log files of other engines, call DescribeBinlogFiles.</p>
@@ -16820,10 +16818,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.</li>
-     * <li>If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.</li>
+     * <li>Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.</li>
+     * <li>If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -16883,10 +16881,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.</li>
-     * <li>If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.</li>
+     * <li>Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.</li>
+     * <li>If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -16902,7 +16900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <blockquote>
      * <p>Only MySQL 8.0, 5.7, and 5.6 High-availability Edition instances with local SSDs are supported.</p>
@@ -16991,7 +16989,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <blockquote>
      * <p>Only MySQL 8.0, 5.7, and 5.6 High-availability Edition instances with local SSDs are supported.</p>
@@ -17018,7 +17016,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DescribeMigrateTaskByIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17076,7 +17074,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DescribeMigrateTaskByIdRequest
      * @return DescribeMigrateTaskByIdResponse
@@ -17088,7 +17086,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
@@ -17096,7 +17094,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the backup data migration tasks of an instance within the last week.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>The source backup file for a backup data migration task must be a full backup file.</li>
+     * <li>The source backup file for migrating backup data to the cloud must be a full backup file.</li>
      * <li>ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.</li>
      * </ul>
      * 
@@ -17165,7 +17163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
@@ -17173,7 +17171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the backup data migration tasks of an instance within the last week.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>The source backup file for a backup data migration task must be a full backup file.</li>
+     * <li>The source backup file for migrating backup data to the cloud must be a full backup file.</li>
      * <li>ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.</li>
      * </ul>
      * 
@@ -17189,8 +17187,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>RDS PostgreSQL.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询PostgreSQL实例Hba配置变更日志</p>
+     * <p>Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request DescribeModifyPGHbaConfigLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17253,8 +17255,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>RDS PostgreSQL.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询PostgreSQL实例Hba配置变更日志</p>
+     * <p>Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request DescribeModifyPGHbaConfigLogRequest
      * @return DescribeModifyPGHbaConfigLogResponse
@@ -17366,14 +17372,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to a service account for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to a service account for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to a service account for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Authorize a service account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Authorize a service account for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Authorize a service account for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17431,14 +17437,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to a service account for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to a service account for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to a service account for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Authorize a service account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Authorize a service account for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Authorize a service account for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17454,12 +17460,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.</p>
+     * <p>This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the file details of a backup data migration task for an ApsaraDB RDS for SQL Server instance.</p>
@@ -17514,12 +17520,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.</p>
+     * <p>This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the file details of a backup data migration task for an ApsaraDB RDS for SQL Server instance.</p>
@@ -17533,8 +17539,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询PostgreSQL实例HBA配置</p>
+     * <p>Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request DescribePGHbaConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17589,8 +17599,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL.</p>
+     * 
      * <b>summary</b> : 
-     * <p>查询PostgreSQL实例HBA配置</p>
+     * <p>Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request DescribePGHbaConfigRequest
      * @return DescribePGHbaConfigResponse
@@ -17602,22 +17616,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a specified ApsaraDB RDS parameter template.</p>
+     * <p>Queries the details of a specified ApsaraDB RDS parameter template.</p>
      * 
      * @param request DescribeParameterGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17665,22 +17679,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL instances</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL instances</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a specified ApsaraDB RDS parameter template.</p>
+     * <p>Queries the details of a specified ApsaraDB RDS parameter template.</p>
      * 
      * @param request DescribeParameterGroupRequest
      * @return DescribeParameterGroupResponse
@@ -17699,15 +17713,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of parameter templates in a specified region.</p>
+     * <p>Queries the parameter templates in a specified region.</p>
      * 
      * @param request DescribeParameterGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17766,15 +17780,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use a parameter template for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use a parameter template for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/457176.html">Use parameter templates in ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of parameter templates in a specified region.</p>
+     * <p>Queries the parameter templates in a specified region.</p>
      * 
      * @param request DescribeParameterGroupsRequest
      * @return DescribeParameterGroupsResponse
@@ -17786,12 +17800,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17863,12 +17877,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17884,18 +17898,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure instance parameters for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure instance parameters for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17927,18 +17941,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure instance parameters for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure instance parameters for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17954,7 +17968,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -18015,7 +18029,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -18036,17 +18050,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.</p>
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about all extensions in the specified database of an instance.</p>
+     * <p>Queries the information about all extensions in the specified database of an instance.</p>
      * 
      * @param request DescribePostgresExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18106,17 +18120,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.</p>
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about all extensions in the specified database of an instance.</p>
+     * <p>Queries the information about all extensions in the specified database of an instance.</p>
      * 
      * @param request DescribePostgresExtensionsRequest
      * @return DescribePostgresExtensionsResponse
@@ -18518,7 +18532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.</p>
+     * <p>The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by credential exposure.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the KubeConfig of an RDS Custom ACK cluster.</p>
@@ -18561,7 +18575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.</p>
+     * <p>The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by credential exposure.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the KubeConfig of an RDS Custom ACK cluster.</p>
@@ -18836,7 +18850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of custom images available for creating RDS Custom instances.</p>
+     * <p>Queries the custom images available for creating RDS Custom instances.</p>
      * 
      * @param request DescribeRCImageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18864,7 +18878,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of custom images available for creating RDS Custom instances.</p>
+     * <p>Queries the custom images available for creating RDS Custom instances.</p>
      * 
      * @param request DescribeRCImageListRequest
      * @return DescribeRCImageListResponse
@@ -18936,17 +18950,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>ApsaraDB RDS for SQL Server</p>
-     * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2864363.html">RDS Custom overview</a>
+     * <h3>Applicable engine</h3>
+     * <p>RDS SQL Server</p>
+     * <h3>Related documentation</h3>
+     * <p><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom</a>
      * &lt;props=&quot;china&quot;&gt;</p>
      * <blockquote>
-     * <p>A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see <a href="https://www.aliyun.com/getting-started/what-is/what-is-ddos">DDoS attacks</a>.</p>
+     * <p>A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see <a href="https://www.aliyun.com/getting-started/what-is/what-is-ddos">DDoS attacks</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.</p>
+     * <p>Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.</p>
      * 
      * @param request DescribeRCInstanceDdosCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18986,17 +19000,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>ApsaraDB RDS for SQL Server</p>
-     * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2864363.html">RDS Custom overview</a>
+     * <h3>Applicable engine</h3>
+     * <p>RDS SQL Server</p>
+     * <h3>Related documentation</h3>
+     * <p><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom</a>
      * &lt;props=&quot;china&quot;&gt;</p>
      * <blockquote>
-     * <p>A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see <a href="https://www.aliyun.com/getting-started/what-is/what-is-ddos">DDoS attacks</a>.</p>
+     * <p>A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see <a href="https://www.aliyun.com/getting-started/what-is/what-is-ddos">DDoS attacks</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.</p>
+     * <p>Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.</p>
      * 
      * @param request DescribeRCInstanceDdosCountRequest
      * @return DescribeRCInstanceDdosCountResponse
@@ -19112,16 +19126,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>ApsaraDB RDS for SQL Server</p>
+     * <h3>Applicable engine</h3>
+     * <p>RDS SQL Server</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom</a></p>
      * <blockquote>
-     * <p>If an <a href="https://help.aliyun.com/document_detail/63643.html">Anti-DDoS Origin</a> instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.</p>
+     * <p>If an <a href="https://help.aliyun.com/document_detail/63643.html">Anti-DDoS Origin</a> instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.</p>
+     * <p>Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.</p>
      * 
      * @param request DescribeRCInstanceIpAddressRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19189,16 +19203,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
-     * <p>ApsaraDB RDS for SQL Server</p>
+     * <h3>Applicable engine</h3>
+     * <p>RDS SQL Server</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2864363.html">Introduction to RDS Custom</a></p>
      * <blockquote>
-     * <p>If an <a href="https://help.aliyun.com/document_detail/63643.html">Anti-DDoS Origin</a> instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.</p>
+     * <p>If an <a href="https://help.aliyun.com/document_detail/63643.html">Anti-DDoS Origin</a> instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.</p>
+     * <p>Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.</p>
      * 
      * @param request DescribeRCInstanceIpAddressRequest
      * @return DescribeRCInstanceIpAddressResponse
@@ -19374,7 +19388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.</p>
+     * <p>Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.</p>
      * 
      * @param request DescribeRCInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19462,7 +19476,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.</p>
+     * <p>Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.</p>
      * 
      * @param request DescribeRCInstancesRequest
      * @return DescribeRCInstancesResponse
@@ -19994,10 +20008,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.</p>
+     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.</p>
+     * <p>Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.</p>
      * 
      * @deprecated OpenAPI DescribeRdsResourceSettings is deprecated
      * 
@@ -20045,10 +20059,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.</p>
+     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.</p>
+     * <p>Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.</p>
      * 
      * @deprecated OpenAPI DescribeRdsResourceSettings is deprecated
      * 
@@ -20150,7 +20164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20159,7 +20173,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of available regions.</p>
+     * <p>Queries the list of regions.</p>
      * 
      * @param request DescribeRegionInfosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20207,7 +20221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20216,7 +20230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of available regions.</p>
+     * <p>Queries the list of regions.</p>
      * 
      * @param request DescribeRegionInfosRequest
      * @return DescribeRegionInfosResponse
@@ -20294,7 +20308,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20391,7 +20405,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20412,13 +20426,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.</p>
+     * <p>Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.</p>
      * 
      * @param request DescribeReplicationLinkLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20470,13 +20484,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.</p>
+     * <p>Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.</p>
      * 
      * @param request DescribeReplicationLinkLogsRequest
      * @return DescribeReplicationLinkLogsResponse
@@ -20556,7 +20570,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20617,7 +20631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20638,10 +20652,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.</p>
+     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</p>
      * 
      * @param request DescribeSQLCollectorPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20697,10 +20711,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.</p>
+     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</p>
      * 
      * @param request DescribeSQLCollectorPolicyRequest
      * @return DescribeSQLCollectorPolicyResponse
@@ -20712,10 +20726,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.</p>
+     * <p><em>[Deprecated]</em>* Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.</p>
      * 
      * @param request DescribeSQLCollectorRetentionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20771,10 +20785,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.</p>
+     * <p><em>[Deprecated]</em>* Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.</p>
      * 
      * @param request DescribeSQLCollectorRetentionRequest
      * @return DescribeSQLCollectorRetentionResponse
@@ -20786,7 +20800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20797,10 +20811,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.</li>
+     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</li>
      * <li>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <strong>Form</strong> request parameter set to <strong>File</strong>.</li>
      * <li>Files exported by using this operation are retained for only 2 days.<blockquote>
-     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
+     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -20866,7 +20880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -20877,10 +20891,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.</li>
+     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</li>
      * <li>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <strong>Form</strong> request parameter set to <strong>File</strong>.</li>
      * <li>Files exported by using this operation are retained for only 2 days.<blockquote>
-     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
+     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -20898,16 +20912,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</p>
+     * <p>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.</li>
-     * <li>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.</li>
+     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</li>
+     * <li>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
      * <li>When this API operation generates an audit file (the <strong>Form</strong> request parameter is set to <strong>File</strong>), it records up to 1 million log entries and does not support filtering logs by keyword.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.</p>
+     * <p>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</p>
      * 
      * @param request DescribeSQLLogRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20995,16 +21009,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</p>
+     * <p>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.</li>
-     * <li>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.</li>
+     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</li>
+     * <li>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
      * <li>When this API operation generates an audit file (the <strong>Form</strong> request parameter is set to <strong>File</strong>), it records up to 1 million log entries and does not support filtering logs by keyword.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.</p>
+     * <p>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</p>
      * 
      * @param request DescribeSQLLogRecordsRequest
      * @return DescribeSQLLogRecordsResponse
@@ -21016,16 +21030,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of SQL log running reports.</p>
+     * <p>Queries the list of SQL log operation reports.</p>
      * 
      * @param request DescribeSQLLogReportListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21089,16 +21103,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of SQL log running reports.</p>
+     * <p>Queries the list of SQL log operation reports.</p>
      * 
      * @param request DescribeSQLLogReportListRequest
      * @return DescribeSQLLogReportListResponse
@@ -21110,13 +21124,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Supported engine:</p>
+     * <p>Applicable engines:</p>
      * <ul>
      * <li>SQL Server (only SQL Server 2016 and earlier versions are supported)</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.</p>
+     * <p>Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.</p>
      * 
      * @param request DescribeSQLServerUpgradeVersionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21168,13 +21182,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Supported engine:</p>
+     * <p>Applicable engines:</p>
      * <ul>
      * <li>SQL Server (only SQL Server 2016 and earlier versions are supported)</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.</p>
+     * <p>Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.</p>
      * 
      * @param request DescribeSQLServerUpgradeVersionsRequest
      * @return DescribeSQLServerUpgradeVersionsResponse
@@ -21286,7 +21300,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -21294,16 +21308,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure a security group for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure a security group for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure a security group for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure security groups for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure security groups for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security groups for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the association between a specified ApsaraDB RDS instance and ECS security groups.</p>
+     * <p>Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.</p>
      * 
      * @param request DescribeSecurityGroupConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21347,7 +21361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -21355,16 +21369,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure a security group for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure a security group for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure a security group for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure security groups for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure security groups for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security groups for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the association between a specified ApsaraDB RDS instance and ECS security groups.</p>
+     * <p>Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.</p>
      * 
      * @param request DescribeSecurityGroupConfigurationRequest
      * @return DescribeSecurityGroupConfigurationResponse
@@ -21698,7 +21712,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -21738,7 +21752,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -21763,8 +21777,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.</li>
-     * <li>If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.</li>
+     * <li>If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.</li>
+     * <li>If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -21845,8 +21859,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.</li>
-     * <li>If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.</li>
+     * <li>If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.</li>
+     * <li>If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -21862,14 +21876,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
-     * <p>For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use <a href="https://help.aliyun.com/document_detail/2627863.html">DescribeHistoryTasks</a>.</p>
+     * <p>For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use <a href="https://help.aliyun.com/document_detail/2627863.html">DescribeHistoryTasks</a> to query tasks.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DescribeTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21941,14 +21955,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <blockquote>
-     * <p>For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use <a href="https://help.aliyun.com/document_detail/2627863.html">DescribeHistoryTasks</a>.</p>
+     * <p>For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use <a href="https://help.aliyun.com/document_detail/2627863.html">DescribeHistoryTasks</a> to query tasks.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request DescribeTasksRequest
      * @return DescribeTasksResponse
@@ -21965,16 +21979,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Check reports major engine version upgrades of ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/218391.html">Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/218391.html">Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
+     * <p>Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
      * 
      * @param request DescribeUpgradeMajorVersionPrecheckTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22043,16 +22057,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Check reports major engine version upgrades of ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/218391.html">Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/218391.html">Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
+     * <p>Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
      * 
      * @param request DescribeUpgradeMajorVersionPrecheckTaskRequest
      * @return DescribeUpgradeMajorVersionPrecheckTaskResponse
@@ -22208,7 +22222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -22217,7 +22231,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of vSwitches in a virtual private cloud (VPC).</p>
+     * <p>Queries the details of vSwitches in a VPC.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22293,7 +22307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
@@ -22302,7 +22316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of vSwitches in a virtual private cloud (VPC).</p>
+     * <p>Queries the details of vSwitches in a VPC.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @return DescribeVSwitchesResponse
@@ -22314,7 +22328,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.</p>
+     * <p>Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.</p>
      * 
      * @param request DescribeVpcsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22390,7 +22404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.</p>
+     * <p>Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.</p>
      * 
      * @param request DescribeVpcsRequest
      * @return DescribeVpcsResponse
@@ -22404,9 +22418,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22460,9 +22474,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22480,9 +22494,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22538,9 +22552,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22620,7 +22634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
@@ -22672,7 +22686,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
@@ -22880,7 +22894,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Evaluates the available disk space that can be unlocked by emergency local disk scaling.</p>
+     * <p>Evaluates the available disk space that can be unlocked through emergency local disk expansion.</p>
      * 
      * @param request EvaluateLocalExtendDiskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22936,7 +22950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Evaluates the available disk space that can be unlocked by emergency local disk scaling.</p>
+     * <p>Evaluates the available disk space that can be unlocked through emergency local disk expansion.</p>
      * 
      * @param request EvaluateLocalExtendDiskRequest
      * @return EvaluateLocalExtendDiskResponse
@@ -22948,7 +22962,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <p>ApsaraDB RDS for MySQL.</p>
      * 
      * <b>summary</b> : 
@@ -22992,7 +23006,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <p>ApsaraDB RDS for MySQL.</p>
      * 
      * <b>summary</b> : 
@@ -23074,20 +23088,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96101.html">Modify account permissions for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95692.html">Modify account permissions for ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97134.html">Modify account permissions for ApsaraDB RDS for MariaDB</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/257684.html">Permission details for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96101.html">Modify account permissions for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95692.html">Modify account permissions for RDS SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97134.html">Modify account permissions for RDS MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/257684.html">Account permissions for RDS PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -23141,20 +23155,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96101.html">Modify account permissions for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95692.html">Modify account permissions for ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97134.html">Modify account permissions for ApsaraDB RDS for MariaDB</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/257684.html">Permission details for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96101.html">Modify account permissions for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95692.html">Modify account permissions for RDS SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97134.html">Modify account permissions for RDS MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/257684.html">Account permissions for RDS PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -23170,22 +23184,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to a service account for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Authorize a service account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Authorize a service account for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Grants permissions to a service account.</p>
+     * <p>Authorizes a service account.</p>
      * 
      * @param request GrantOperatorPermissionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23241,22 +23255,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS SQL Server</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to a service account for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Authorize a service account for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Authorize a service account for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Grants permissions to a service account.</p>
+     * <p>Authorizes a service account.</p>
      * 
      * @param request GrantOperatorPermissionRequest
      * @return GrantOperatorPermissionResponse
@@ -23268,21 +23282,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</p>
      * <h3>Precautions</h3>
-     * <p><strong>Before you call this operation, make sure that the following conditions are met:</strong></p>
+     * <p><strong>To call this operation, you must meet the following requirements:</strong></p>
      * <ul>
      * <li>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <code>_qp.xb</code>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * <li>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.</p>
+     * <p>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</p>
      * 
      * @param request ImportUserBackupFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23378,21 +23392,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</p>
      * <h3>Precautions</h3>
-     * <p><strong>Before you call this operation, make sure that the following conditions are met:</strong></p>
+     * <p><strong>To call this operation, you must meet the following requirements:</strong></p>
      * <ul>
      * <li>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <code>_qp.xb</code>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * <li>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.</p>
+     * <p>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</p>
      * 
      * @param request ImportUserBackupFileRequest
      * @return ImportUserBackupFileResponse
@@ -23467,7 +23481,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of all instance types for ApsaraDB RDS instances.</p>
+     * <p>Queries the details of all instance types for ApsaraDB RDS.</p>
      * 
      * @param request ListClassesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23540,7 +23554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of all instance types for ApsaraDB RDS instances.</p>
+     * <p>Queries the details of all instance types for ApsaraDB RDS.</p>
      * 
      * @param request ListClassesRequest
      * @return ListClassesResponse
@@ -23662,7 +23676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -23671,7 +23685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are bound to one or more ApsaraDB RDS instances.</p>
+     * <p>Queries the tags bound to one or more ApsaraDB RDS instances.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23731,7 +23745,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -23740,7 +23754,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are bound to one or more ApsaraDB RDS instances.</p>
+     * <p>Queries the tags bound to one or more ApsaraDB RDS instances.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -23756,7 +23770,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
-     * <h3>Features</h3>
+     * <h3>Description</h3>
      * <ul>
      * <li>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 database to the cloud</a>.</li>
      * <li>When you call the <a href="https://help.aliyun.com/document_detail/26228.html">CreateDBInstance</a> operation to create an ApsaraDB RDS for MySQL instance for backup migration to the cloud, you can call this operation to query the user backup ID.</li>
@@ -23836,7 +23850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
-     * <h3>Features</h3>
+     * <h3>Description</h3>
      * <ul>
      * <li>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 database to the cloud</a>.</li>
      * <li>When you call the <a href="https://help.aliyun.com/document_detail/26228.html">CreateDBInstance</a> operation to create an ApsaraDB RDS for MySQL instance for backup migration to the cloud, you can call this operation to query the user backup ID.</li>
@@ -23857,11 +23871,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
-     * <p>RDS PostgreSQL</p>
-     * <h3>Related documentation</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
-     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an RDS PostgreSQL account</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an ApsaraDB RDS for PostgreSQL account</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -23914,11 +23928,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Applicable engine</h3>
-     * <p>RDS PostgreSQL</p>
-     * <h3>Related documentation</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
-     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an RDS PostgreSQL account</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an ApsaraDB RDS for PostgreSQL account</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -23940,9 +23954,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96746.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></li>
@@ -24005,9 +24019,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96746.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></li>
@@ -24028,7 +24042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Dedicated cluster overview</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Migrates an ApsaraDB RDS instance within a dedicated cluster.</p>
@@ -24107,7 +24121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Dedicated cluster overview</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Migrates an ApsaraDB RDS instance within a dedicated cluster.</p>
@@ -24122,7 +24136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.</p>
+     * <p>Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.</p>
      * 
      * @param tmpReq MigrateDBNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24196,7 +24210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.</p>
+     * <p>Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.</p>
      * 
      * @param request MigrateDBNodesRequest
      * @return MigrateDBNodesResponse
@@ -24210,20 +24224,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96117.html">Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96767.html">Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96117.html">Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96767.html">Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.</p>
+     * <p>Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.</p>
      * 
      * @param request MigrateSecurityIPModeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24269,20 +24283,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96117.html">Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96767.html">Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96117.html">Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96767.html">Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.</p>
+     * <p>Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.</p>
      * 
      * @param request MigrateSecurityIPModeRequest
      * @return MigrateSecurityIPModeResponse
@@ -24294,7 +24308,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -24302,7 +24316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></li>
@@ -24311,7 +24325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Migrates an ApsaraDB RDS instance to a different zone.</p>
+     * <p>Migrates an ApsaraDB RDS instance across zones.</p>
      * 
      * @param request MigrateToOtherZoneRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24415,7 +24429,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -24423,7 +24437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96053.html">Migrate an ApsaraDB RDS for MySQL instance across zones</a></li>
@@ -24432,7 +24446,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Migrates an ApsaraDB RDS instance to a different zone.</p>
+     * <p>Migrates an ApsaraDB RDS instance across zones.</p>
      * 
      * @param request MigrateToOtherZoneRequest
      * @return MigrateToOtherZoneResponse
@@ -24448,12 +24462,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/170734.html">Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/170734.html">Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -24529,12 +24543,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/170734.html">Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/170734.html">Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -24551,15 +24565,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)</p>
+     * <p>ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)</p>
      * <blockquote>
-     * <p>Before calling this operation, you must configure the account password policy for SQL Server. For more information, see <a href="https://help.aliyun.com/document_detail/2848321.html">ModifyAccountSecurityPolicy</a>.</p>
+     * <p>Before you call this operation, you must configure the account password policy for SQL Server. For more information, see <a href="https://help.aliyun.com/document_detail/2848321.html">ModifyAccountSecurityPolicy</a>.</p>
      * </blockquote>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2845728.html">Custom account password policies for ApsaraDB RDS for SQL Server</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2845728.html">Customize the account password policy for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request ModifyAccountCheckPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24624,15 +24638,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)</p>
+     * <p>ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)</p>
      * <blockquote>
-     * <p>Before calling this operation, you must configure the account password policy for SQL Server. For more information, see <a href="https://help.aliyun.com/document_detail/2848321.html">ModifyAccountSecurityPolicy</a>.</p>
+     * <p>Before you call this operation, you must configure the account password policy for SQL Server. For more information, see <a href="https://help.aliyun.com/document_detail/2848321.html">ModifyAccountSecurityPolicy</a>.</p>
      * </blockquote>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2845728.html">Custom account password policies for ApsaraDB RDS for SQL Server</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2845728.html">Customize the account password policy for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request ModifyAccountCheckPolicyRequest
      * @return ModifyAccountCheckPolicyResponse
@@ -24644,7 +24658,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -24709,7 +24723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -24820,12 +24834,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)</p>
+     * <h3>Supported DPI engine</h3>
+     * <p>ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
      * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-     * <a href="https://help.aliyun.com/document_detail/95640.html">Custom password policy for ApsaraDB RDS for SQL Server</a></p>
+     * <a href="https://help.aliyun.com/document_detail/95640.html">Custom account password policy for ApsaraDB RDS for SQL Server</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -24889,12 +24903,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)</p>
+     * <h3>Supported DPI engine</h3>
+     * <p>ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
      * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
-     * <a href="https://help.aliyun.com/document_detail/95640.html">Custom password policy for ApsaraDB RDS for SQL Server</a></p>
+     * <a href="https://help.aliyun.com/document_detail/95640.html">Custom account password policy for ApsaraDB RDS for SQL Server</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -24910,26 +24924,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/129759.html">ApsaraDB RDS for MySQL historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131008.html">ApsaraDB RDS for PostgreSQL historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131013.html">ApsaraDB RDS for SQL Server historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131010.html">ApsaraDB RDS for MariaDB historical events</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/129759.html">Event history for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131008.html">Event history for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131013.html">Event history for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131010.html">Event history for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the historical events feature for an ApsaraDB RDS instance.</p>
+     * <p>Enables or disables the event history feature for ApsaraDB RDS.</p>
      * 
      * @param request ModifyActionEventPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24977,26 +24991,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/129759.html">ApsaraDB RDS for MySQL historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131008.html">ApsaraDB RDS for PostgreSQL historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131013.html">ApsaraDB RDS for SQL Server historical events</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/131010.html">ApsaraDB RDS for MariaDB historical events</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/129759.html">Event history for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131008.html">Event history for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131013.html">Event history for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/131010.html">Event history for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the historical events feature for an ApsaraDB RDS instance.</p>
+     * <p>Enables or disables the event history feature for ApsaraDB RDS.</p>
      * 
      * @param request ModifyActionEventPolicyRequest
      * @return ModifyActionEventPolicyResponse
@@ -25008,7 +25022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -25017,13 +25031,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events of ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104452.html">Scheduled events of ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104451.html">Scheduled events of ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events of ApsaraDB RDS for MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104452.html">Scheduled events for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104451.html">Scheduled events for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25087,7 +25101,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -25096,13 +25110,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events of ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104452.html">Scheduled events of ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104451.html">Scheduled events of ApsaraDB RDS for SQL Server</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events of ApsaraDB RDS for MariaDB</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104183.html">Scheduled events for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104452.html">Scheduled events for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104451.html">Scheduled events for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/104454.html">Scheduled events for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25130,10 +25144,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25309,10 +25323,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/98818.html">Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/98818.html">Automatic backup policy settings for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96772.html">Automatic backup policy settings for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95717.html">Automatic backup policy settings for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97147.html">Automatic backup policy settings for ApsaraDB RDS for MariaDB</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25402,11 +25416,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engine</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
      * <a href="https://help.aliyun.com/document_detail/95700.html">Modify the character set collation and time zone</a></p>
      * </blockquote>
      * 
@@ -25463,11 +25477,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engine</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
      * <a href="https://help.aliyun.com/document_detail/95700.html">Modify the character set collation and time zone</a></p>
      * </blockquote>
      * 
@@ -25682,10 +25696,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25747,10 +25761,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -25910,9 +25924,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96059.html">Modify the automatic upgrade settings for ApsaraDB RDS for MySQL</a></li>
@@ -25979,9 +25993,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96059.html">Modify the automatic upgrade settings for ApsaraDB RDS for MySQL</a></li>
@@ -26004,8 +26018,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.</li>
-     * <li>If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.</li>
+     * <li>Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.</li>
+     * <li>If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26087,8 +26101,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.</li>
-     * <li>If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.</li>
+     * <li>Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.</li>
+     * <li>If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26108,7 +26122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server<blockquote>
-     * <p>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">ApsaraDB RDS for PostgreSQL PgBouncer</a>, <a href="https://help.aliyun.com/document_detail/124822.html">ApsaraDB RDS for PostgreSQL cloud disk encryption</a>, <a href="https://help.aliyun.com/document_detail/135391.html">ApsaraDB RDS for SQL Server cloud disk encryption</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">ApsaraDB RDS for SQL Server simple recovery</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">ApsaraDB RDS for SQL Server error log cleanup</a>.</p>
+     * <p>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -26190,7 +26204,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server<blockquote>
-     * <p>Currently supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">ApsaraDB RDS for PostgreSQL PgBouncer</a>, <a href="https://help.aliyun.com/document_detail/124822.html">ApsaraDB RDS for PostgreSQL cloud disk encryption</a>, <a href="https://help.aliyun.com/document_detail/135391.html">ApsaraDB RDS for SQL Server cloud disk encryption</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">ApsaraDB RDS for SQL Server simple recovery</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">ApsaraDB RDS for SQL Server error log cleanup</a>.</p>
+     * <p>Supported configuration items include <a href="https://help.aliyun.com/document_detail/2398301.html">PgBouncer for ApsaraDB RDS for PostgreSQL</a>, <a href="https://help.aliyun.com/document_detail/124822.html">cloud disk encryption for ApsaraDB RDS for PostgreSQL</a>, and <a href="https://help.aliyun.com/document_detail/135391.html">cloud disk encryption for ApsaraDB RDS for SQL Server</a>&lt;props=&quot;china&quot;&gt;, <a href="https://help.aliyun.com/document_detail/2618484.html">simple recovery model for ApsaraDB RDS for SQL Server</a>, and <a href="https://help.aliyun.com/document_detail/95645.html">error log cleanup for ApsaraDB RDS for SQL Server</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -26208,7 +26222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -26217,7 +26231,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96163.html">Modify the endpoint and port of an ApsaraDB RDS for MySQL instance</a></li>
@@ -26227,7 +26241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manages the endpoint and port of an instance.</p>
+     * <p>Manages the endpoints and ports of an instance.</p>
      * 
      * @param request ModifyDBInstanceConnectionStringRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26307,7 +26321,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -26316,7 +26330,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96163.html">Modify the endpoint and port of an ApsaraDB RDS for MySQL instance</a></li>
@@ -26326,7 +26340,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manages the endpoint and port of an instance.</p>
+     * <p>Manages the endpoints and ports of an instance.</p>
      * 
      * @param request ModifyDBInstanceConnectionStringRequest
      * @return ModifyDBInstanceConnectionStringResponse
@@ -26338,16 +26352,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96056.html">Read-only instance delayed replication</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication for read-only instances</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26399,16 +26413,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96056.html">Read-only instance delayed replication</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication for read-only instances</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26424,7 +26438,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -26433,7 +26447,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/414512.html">Enable and disable release protection for an ApsaraDB RDS for MySQL instance</a></li>
@@ -26499,7 +26513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -26508,7 +26522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/414512.html">Enable and disable release protection for an ApsaraDB RDS for MySQL instance</a></li>
@@ -26700,7 +26714,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -26709,8 +26723,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.</li>
-     * <li>When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.</li>
+     * <li>You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.</li>
+     * <li>When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26782,7 +26796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -26791,8 +26805,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.</li>
-     * <li>When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.</li>
+     * <li>You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.</li>
+     * <li>When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26815,15 +26829,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96055.html">Modify the data replication method of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/151265.html">Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96055.html">Modify the data replication mode of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/151265.html">Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyDBInstanceHAConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26886,15 +26900,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96055.html">Modify the data replication method of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/151265.html">Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96055.html">Modify the data replication mode of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/151265.html">Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyDBInstanceHAConfigRequest
      * @return ModifyDBInstanceHAConfigResponse
@@ -26908,20 +26922,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96052.html">Set the maintenance window of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96799.html">Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95657.html">Set the maintenance window of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97473.html">Set the maintenance window of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96052.html">Set the maintenance window for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96799.html">Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95657.html">Set the maintenance window for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97473.html">Set the maintenance window for an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -26983,20 +26997,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96052.html">Set the maintenance window of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96799.html">Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95657.html">Set the maintenance window of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97473.html">Set the maintenance window of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96052.html">Set the maintenance window for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96799.html">Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95657.html">Set the maintenance window for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97473.html">Set the maintenance window for an ApsaraDB RDS for MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -27012,13 +27026,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/299200.html">Enhanced monitoring</a>.</p>
      * </blockquote>
      * 
@@ -27067,13 +27081,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engine</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/299200.html">Enhanced monitoring</a>.</p>
      * </blockquote>
      * 
@@ -27097,13 +27111,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <p>Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/45020.html">billing methods and pricing</a> of ApsaraDB RDS before you call this operation.</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
      * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96112.html">Set the monitoring frequency for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95710.html">Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96112.html">Set the monitoring frequency for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95710.html">Set the monitoring frequency for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -27170,13 +27184,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <p>Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/45020.html">billing methods and pricing</a> of ApsaraDB RDS before you call this operation.</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
      * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96112.html">Set the monitoring frequency for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95710.html">Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96112.html">Set the monitoring frequency for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95710.html">Set the monitoring frequency for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -27194,17 +27208,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96110.html">Temporary hybrid access solution for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95708.html">Temporary hybrid access solution for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96110.html">Temporary hybrid access solution for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95708.html">Temporary hybrid access solution for RDS SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the expiration time of a classic network endpoint in hybrid access mode.</p>
+     * <p>Modifies the expiration time of the classic network endpoint in hybrid access mode.</p>
      * 
      * @param request ModifyDBInstanceNetworkExpireTimeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27262,17 +27276,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96110.html">Temporary hybrid access solution for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95708.html">Temporary hybrid access solution for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96110.html">Temporary hybrid access solution for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95708.html">Temporary hybrid access solution for RDS SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the expiration time of a classic network endpoint in hybrid access mode.</p>
+     * <p>Modifies the expiration time of the classic network endpoint in hybrid access mode.</p>
      * 
      * @param request ModifyDBInstanceNetworkExpireTimeRequest
      * @return ModifyDBInstanceNetworkExpireTimeResponse
@@ -27292,7 +27306,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96109.html">Change the network type of an ApsaraDB RDS for MySQL instance</a></li>
@@ -27301,7 +27315,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.</p>
+     * <p>Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.</p>
      * 
      * @param request ModifyDBInstanceNetworkTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27389,7 +27403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96109.html">Change the network type of an ApsaraDB RDS for MySQL instance</a></li>
@@ -27398,7 +27412,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.</p>
+     * <p>Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.</p>
      * 
      * @param request ModifyDBInstanceNetworkTypeRequest
      * @return ModifyDBInstanceNetworkTypeResponse
@@ -27412,24 +27426,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.</p>
+     * <p>Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96743.html">Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95631.html">Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97120.html">Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96743.html">Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95631.html">Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97120.html">Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the billing method of a pay-as-you-go instance to subscription.</p>
+     * <p>Changes the billing method of a pay-as-you-go database instance to subscription.</p>
      * 
      * @param request ModifyDBInstancePayTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27479,24 +27493,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.</p>
+     * <p>Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96743.html">Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95631.html">Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97120.html">Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96743.html">Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95631.html">Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97120.html">Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the billing method of a pay-as-you-go instance to subscription.</p>
+     * <p>Changes the billing method of a pay-as-you-go database instance to subscription.</p>
      * 
      * @param request ModifyDBInstancePayTypeRequest
      * @return ModifyDBInstancePayTypeResponse
@@ -27508,7 +27522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:</p>
+     * <p>An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:</p>
      * <ul>
      * <li>DPI engine version: MySQL 5.7</li>
      * <li>Edition: Basic Edition</li>
@@ -27566,7 +27580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:</p>
+     * <p>An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:</p>
      * <ul>
      * <li>DPI engine version: MySQL 5.7</li>
      * <li>Edition: Basic Edition</li>
@@ -27588,15 +27602,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96120.html">Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL</a></li>
@@ -27713,15 +27727,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96120.html">Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL</a></li>
@@ -27745,7 +27759,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the security group rules of an ApsaraDB RDS for SQL Server instance.</p>
@@ -27819,7 +27833,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for an ApsaraDB RDS for SQL Server instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security group rules for ApsaraDB RDS for SQL Server</a></p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the security group rules of an ApsaraDB RDS for SQL Server instance.</p>
@@ -27834,7 +27848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -27842,8 +27856,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Billing</h3>
-     * <p>This API operation involves <a href="https://help.aliyun.com/document_detail/57178.html">specification change fees</a>. Read the relevant feature documentation before you proceed.</p>
-     * <h3>Relevant feature documentation</h3>
+     * <p>This API operation incurs <a href="https://help.aliyun.com/document_detail/57178.html">specification change fees</a>. Read the relevant feature documentation before you call this operation.</p>
+     * <h3>Related documentation</h3>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96061.html">Change the specifications of an ApsaraDB RDS for MySQL instance</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/96750.html">Change the specifications of an ApsaraDB RDS for PostgreSQL instance</a></li>
@@ -28018,7 +28032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -28026,8 +28040,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * <h3>Billing</h3>
-     * <p>This API operation involves <a href="https://help.aliyun.com/document_detail/57178.html">specification change fees</a>. Read the relevant feature documentation before you proceed.</p>
-     * <h3>Relevant feature documentation</h3>
+     * <p>This API operation incurs <a href="https://help.aliyun.com/document_detail/57178.html">specification change fees</a>. Read the relevant feature documentation before you call this operation.</p>
+     * <h3>Related documentation</h3>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96061.html">Change the specifications of an ApsaraDB RDS for MySQL instance</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/96750.html">Change the specifications of an ApsaraDB RDS for PostgreSQL instance</a></li>
@@ -28048,24 +28062,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
      * <li>RDS SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96121.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/465652.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95716.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96121.html">Configure TDE for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/465652.html">Configure TDE for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95716.html">Configure TDE for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.</p>
+     * <p>Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.</p>
      * 
      * @param request ModifyDBInstanceTDERequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28145,24 +28159,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>RDS MySQL</li>
      * <li>RDS PostgreSQL</li>
      * <li>RDS SQL Server</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96121.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/465652.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95716.html">Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96121.html">Configure TDE for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/465652.html">Configure TDE for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95716.html">Configure TDE for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.</p>
+     * <p>Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.</p>
      * 
      * @param request ModifyDBInstanceTDERequest
      * @return ModifyDBInstanceTDEResponse
@@ -28180,7 +28194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2998661.html">Vector storage for ApsaraDB RDS for MySQL</a></li>
@@ -28229,7 +28243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2998661.html">Vector storage for ApsaraDB RDS for MySQL</a></li>
@@ -28255,7 +28269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Related documentation</h3>
      * <p> <a href="https://help.aliyun.com/document_detail/2627998.html">Modify node configurations</a></p>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning></p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -28352,7 +28366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Related documentation</h3>
      * <p> <a href="https://help.aliyun.com/document_detail/2627998.html">Modify node configurations</a></p>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning></p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -28368,21 +28382,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/197456.html">Enable the database proxy for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418272.html">Enable the database proxy for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/197456.html">Enable database proxy for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418272.html">Enable database proxy for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28484,21 +28498,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
+     * <p>Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/197456.html">Enable the database proxy for ApsaraDB RDS for MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418272.html">Enable the database proxy for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/197456.html">Enable database proxy for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418272.html">Enable database proxy for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28514,18 +28528,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2621331.html">Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418273.html">Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2621331.html">Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418273.html">Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28649,18 +28663,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported DPI engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2621331.html">Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418273.html">Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2621331.html">Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418273.html">Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28678,16 +28692,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported database engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for RDS MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for RDS PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28761,16 +28775,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported database engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for RDS MySQL</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for RDS PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/184921.html">Configure the database proxy endpoint for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418274.html">Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -28788,9 +28802,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL<blockquote>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -28892,9 +28906,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL<blockquote>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -28912,16 +28926,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist</a></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/124321.html">Set the distributed transaction whitelist</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request ModifyDTCSecurityIpHostsForSQLServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28985,16 +28999,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS SQL Server</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for SQL Server</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist</a></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/124321.html">Set the distributed transaction whitelist</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.</p>
+     * <p>Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.</p>
      * 
      * @param request ModifyDTCSecurityIpHostsForSQLServerRequest
      * @return ModifyDTCSecurityIpHostsForSQLServerResponse
@@ -29018,7 +29032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -29031,7 +29045,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures the automatic storage expansion feature for an ApsaraDB RDS instance.</p>
+     * <p>Configures automatic storage expansion for an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyDasInstanceConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -29103,7 +29117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -29116,7 +29130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures the automatic storage expansion feature for an ApsaraDB RDS instance.</p>
+     * <p>Configures automatic storage expansion for an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyDasInstanceConfigRequest
      * @return ModifyDasInstanceConfigResponse
@@ -29133,9 +29147,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related feature documentation</h3>
-     * <p>The features supported by this operation include <a href="https://help.aliyun.com/document_detail/2401398.html">Modifying the attributes of an SQL Server database</a> and <a href="https://help.aliyun.com/document_detail/2767189.html">Archiving cloud disk data to OSS</a>. Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.</p>
+     * <p>This operation supports the following features: <a href="https://help.aliyun.com/document_detail/2401398.html">Modify the attributes of an SQL Server database</a> and <a href="https://help.aliyun.com/document_detail/2767189.html">Archive cloud disk data to OSS</a>. Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.</p>
      * <blockquote>
-     * <p>Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -29204,9 +29218,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Related feature documentation</h3>
-     * <p>The features supported by this operation include <a href="https://help.aliyun.com/document_detail/2401398.html">Modifying the attributes of an SQL Server database</a> and <a href="https://help.aliyun.com/document_detail/2767189.html">Archiving cloud disk data to OSS</a>. Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.</p>
+     * <p>This operation supports the following features: <a href="https://help.aliyun.com/document_detail/2401398.html">Modify the attributes of an SQL Server database</a> and <a href="https://help.aliyun.com/document_detail/2767189.html">Archive cloud disk data to OSS</a>. Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.</p>
      * <blockquote>
-     * <p>Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -29222,12 +29236,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engine</h3>
      * <p>ApsaraDB RDS for MySQL</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
-     * <a href="https://help.aliyun.com/document_detail/188164.html">Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/188164.html">Configure database proxy SSL encryption for ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -29287,12 +29301,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engine</h3>
      * <p>ApsaraDB RDS for MySQL</p>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
-     * <a href="https://help.aliyun.com/document_detail/188164.html">Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/188164.html">Configure database proxy SSL encryption for ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -29375,14 +29389,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-     * <a href="https://help.aliyun.com/document_detail/207467.html">What is the availability check method?</a>.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the availability check method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the availability detection method of an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyHADiagnoseConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -29441,14 +29455,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
-     * <a href="https://help.aliyun.com/document_detail/207467.html">What is the availability check method?</a>.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+     * <a href="https://help.aliyun.com/document_detail/207467.html">What is the availability detection method</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the availability check method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the availability detection method of an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyHADiagnoseConfigRequest
      * @return ModifyHADiagnoseConfigResponse
@@ -29460,7 +29474,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -29469,7 +29483,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96054.html">Automatic primary/secondary switchover for ApsaraDB RDS for MySQL</a></li>
@@ -29479,7 +29493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.</p>
+     * <p>Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyHASwitchConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -29535,7 +29549,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -29544,7 +29558,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96054.html">Automatic primary/secondary switchover for ApsaraDB RDS for MySQL</a></li>
@@ -29554,7 +29568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.</p>
+     * <p>Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.</p>
      * 
      * @param request ModifyHASwitchConfigRequest
      * @return ModifyHASwitchConfigResponse
@@ -29632,16 +29646,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.</p>
+     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96049.html">Auto-renewal for ApsaraDB RDS for MySQL</a></li>
@@ -29715,16 +29729,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
-     * <h3>Related feature documentation</h3>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.</p>
+     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96049.html">Auto-renewal for ApsaraDB RDS for MySQL</a></li>
@@ -29754,7 +29768,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -29843,7 +29857,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -29967,8 +29981,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
+     * <blockquote>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</p>
+     * </blockquote>
+     * <ul>
+     * <li><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></li>
+     * <li><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>修改PostgreSQL数据库的HBA配置文件</p>
+     * <p>Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request ModifyPGHbaConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30027,8 +30053,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>Applicable engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
+     * <blockquote>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.</p>
+     * </blockquote>
+     * <ul>
+     * <li><a href="https://help.aliyun.com/document_detail/349288.html">Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain</a></li>
+     * <li><a href="https://www.postgresql.org/docs/11/auth-pg-hba-conf.html">PostgreSQL pg_hba.conf introduction</a></li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>修改PostgreSQL数据库的HBA配置文件</p>
+     * <p>Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.</p>
      * 
      * @param request ModifyPGHbaConfigRequest
      * @return ModifyPGHbaConfigResponse
@@ -30042,20 +30080,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95667.html">Configure the parameters of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97130.html">Configure the parameters of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure the parameters of an RDS MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure the parameters of an RDS PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95667.html">Configure the parameters of an RDS SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97130.html">Configure the parameters of an RDS MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -30133,20 +30171,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure the parameters of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure the parameters of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95667.html">Configure the parameters of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97130.html">Configure the parameters of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96063.html">Configure the parameters of an RDS MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96751.html">Configure the parameters of an RDS PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95667.html">Configure the parameters of an RDS SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97130.html">Configure the parameters of an RDS MariaDB instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -30169,7 +30207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
@@ -30252,7 +30290,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/130565.html">Use parameter templates in ApsaraDB RDS for MySQL</a></li>
@@ -30277,9 +30315,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
@@ -30287,7 +30325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the effective time of a scheduled parameter modification task.</p>
+     * <p>Modifies the effective period of a scheduled parameter modification node.</p>
      * 
      * @param request ModifyParameterTimedScheduleTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30332,9 +30370,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a></li>
@@ -30342,7 +30380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the effective time of a scheduled parameter modification task.</p>
+     * <p>Modifies the effective period of a scheduled parameter modification node.</p>
      * 
      * @param request ModifyParameterTimedScheduleTaskRequest
      * @return ModifyParameterTimedScheduleTaskResponse
@@ -30410,7 +30448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.</p>
+     * <p>You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the attributes of a block storage device, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior with the disk, automatic snapshot policy, and performance burst feature.</p>
@@ -30465,7 +30503,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.</p>
+     * <p>You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the attributes of a block storage device, such as the name, description, release behavior with the instance, automatic snapshot deletion behavior with the disk, automatic snapshot policy, and performance burst feature.</p>
@@ -30569,14 +30607,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * When you invoke this operation, take note of the following items:</p>
      * </blockquote>
      * <ul>
-     * <li>ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.</li>
-     * <li>The ESSD cloud disk must be in the In_Use or Available state.</li>
-     * <li>If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.</li>
-     * <li>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.</li>
+     * <li>You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.</li>
+     * <li>The ESSD must be in the In_Use or Available state.</li>
+     * <li>If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.</li>
+     * <li>The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.</p>
+     * <p>Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.</p>
      * 
      * @param request ModifyRCDiskSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30633,14 +30671,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * When you invoke this operation, take note of the following items:</p>
      * </blockquote>
      * <ul>
-     * <li>ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.</li>
-     * <li>The ESSD cloud disk must be in the In_Use or Available state.</li>
-     * <li>If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.</li>
-     * <li>The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.</li>
+     * <li>You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.</li>
+     * <li>The ESSD must be in the In_Use or Available state.</li>
+     * <li>If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.</li>
+     * <li>The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.</p>
+     * <p>Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.</p>
      * 
      * @param request ModifyRCDiskSpecRequest
      * @return ModifyRCDiskSpecResponse
@@ -30716,11 +30754,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
      * When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</li>
-     * <li>Only <strong>standard cloud disk instances</strong> support instance type changes.</li>
+     * <li>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</li>
+     * <li>Only <strong>Standard Edition cloud disk instances</strong> support instance type changes.</li>
      * <li>When you upgrade or downgrade the instance type, take note of the following items:<ul>
      * <li>The instance must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</li>
      * <li>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</li>
@@ -30730,7 +30768,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the instance type of an RDS Custom instance.</p>
+     * <p>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request ModifyRCInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30802,11 +30840,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
      * When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot modify the instance type of an expired instance. You can try again after you renew the instance.</li>
-     * <li>Only <strong>standard cloud disk instances</strong> support instance type changes.</li>
+     * <li>You cannot change the instance type of an expired instance. You can try again after you renew the instance.</li>
+     * <li>Only <strong>Standard Edition cloud disk instances</strong> support instance type changes.</li>
      * <li>When you upgrade or downgrade the instance type, take note of the following items:<ul>
      * <li>The instance must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</li>
      * <li>The price difference for the downgrade is refunded to your original payment method. Vouchers that have been used are not refunded.</li>
@@ -30816,7 +30854,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the instance type of an RDS Custom instance.</p>
+     * <p>Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request ModifyRCInstanceRequest
      * @return ModifyRCInstanceResponse
@@ -30924,10 +30962,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.</li>
-     * <li>Make sure that the target instance is in the <strong>Running</strong> or <strong>Stopped</strong> state and your account has no overdue payments.</li>
-     * <li>Make sure that the cloud disk is in the <strong>In_use</strong> state and its billing method has not been modified in the last 15 minutes.</li>
-     * <li>After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</li>
+     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.</li>
+     * <li>Make sure that the target instance is in the <strong>Running</strong> or <strong>Stopped</strong> state, and your account has no overdue payments.</li>
+     * <li>Make sure that the cloud disk is in the <strong>In_use</strong> state, and its billing method has not been modified in the last 15 minutes.</li>
+     * <li>After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <p>Refer to the corresponding feature documentation:</p>
@@ -30937,7 +30975,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.</p>
+     * <p>Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.</p>
      * 
      * @param request ModifyRCInstanceChargeTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31027,10 +31065,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.</li>
-     * <li>Make sure that the target instance is in the <strong>Running</strong> or <strong>Stopped</strong> state and your account has no overdue payments.</li>
-     * <li>Make sure that the cloud disk is in the <strong>In_use</strong> state and its billing method has not been modified in the last 15 minutes.</li>
-     * <li>After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</li>
+     * <li>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.</li>
+     * <li>Make sure that the target instance is in the <strong>Running</strong> or <strong>Stopped</strong> state, and your account has no overdue payments.</li>
+     * <li>Make sure that the cloud disk is in the <strong>In_use</strong> state, and its billing method has not been modified in the last 15 minutes.</li>
+     * <li>After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <p>Refer to the corresponding feature documentation:</p>
@@ -31040,7 +31078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.</p>
+     * <p>Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.</p>
      * 
      * @param request ModifyRCInstanceChargeTypeRequest
      * @return ModifyRCInstanceChargeTypeResponse
@@ -31052,7 +31090,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of an RDS Custom instance.</p>
+     * <p>Modifies the name of an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request ModifyRCInstanceDescriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31092,7 +31130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of an RDS Custom instance.</p>
+     * <p>Modifies the name of an ApsaraDB RDS Custom instance.</p>
      * 
      * @param request ModifyRCInstanceDescriptionRequest
      * @return ModifyRCInstanceDescriptionResponse
@@ -31416,9 +31454,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
+     * <p>When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:</p>
      * <ul>
-     * <li>The MySQL instance uses a shared database proxy.</li>
+     * <li>The MySQL instance uses the shared database proxy.</li>
      * <li>Read/write splitting is enabled for the MySQL instance.</li>
      * <li>The instance runs one of the following editions:<ul>
      * <li>MySQL 5.7 high availability series (with local SSDs)</li>
@@ -31429,7 +31467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the latency threshold of a read/write splitting link and the read weights of instances.</p>
+     * <p>Modifies the latency threshold and read weights for a read/write splitting link.</p>
      * 
      * @param request ModifyReadWriteSplittingConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31503,9 +31541,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
+     * <p>When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:</p>
      * <ul>
-     * <li>The MySQL instance uses a shared database proxy.</li>
+     * <li>The MySQL instance uses the shared database proxy.</li>
      * <li>Read/write splitting is enabled for the MySQL instance.</li>
      * <li>The instance runs one of the following editions:<ul>
      * <li>MySQL 5.7 high availability series (with local SSDs)</li>
@@ -31516,7 +31554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the latency threshold of a read/write splitting link and the read weights of instances.</p>
+     * <p>Modifies the latency threshold and read weights for a read/write splitting link.</p>
      * 
      * @param request ModifyReadWriteSplittingConnectionRequest
      * @return ModifyReadWriteSplittingConnectionResponse
@@ -31528,12 +31566,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication of ApsaraDB RDS for MySQL read-only instances</a></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication for ApsaraDB RDS for MySQL read-only instances</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -31589,12 +31627,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication of ApsaraDB RDS for MySQL read-only instances</a></p>
+     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/96056.html">Delayed replication for ApsaraDB RDS for MySQL read-only instances</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -31619,8 +31657,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/94487.html">Move resources across resource groups</a></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/94487.html">Transfer resources across resource groups</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -31693,8 +31731,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/94487.html">Move resources across resource groups</a></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+     * <a href="https://help.aliyun.com/document_detail/94487.html">Transfer resources across resource groups</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -31713,7 +31751,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.</p>
+     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31772,7 +31810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.</p>
+     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @return ModifySQLCollectorPolicyResponse
@@ -31784,10 +31822,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
+     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.</p>
+     * <p>Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.</p>
      * 
      * @param request ModifySQLCollectorRetentionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31847,10 +31885,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
+     * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.</p>
+     * <p>Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.</p>
      * 
      * @param request ModifySQLCollectorRetentionRequest
      * @return ModifySQLCollectorRetentionResponse
@@ -31868,14 +31906,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure a security group for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure a security group for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure a security group for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure security groups for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure security groups for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security groups for an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -31933,14 +31971,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Related documentation</h3>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure a security group for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure a security group for an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure a security group for an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/201042.html">Configure security groups for an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/206310.html">Configure security groups for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2392322.html">Configure security groups for an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -31965,7 +32003,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96118.html">Configure an IP whitelist for an ApsaraDB RDS for MySQL instance</a></li>
@@ -31975,7 +32013,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.</p>
+     * <p>Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.</p>
      * 
      * @param request ModifySecurityIpsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32056,7 +32094,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96118.html">Configure an IP whitelist for an ApsaraDB RDS for MySQL instance</a></li>
@@ -32066,7 +32104,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.</p>
+     * <p>Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.</p>
      * 
      * @param request ModifySecurityIpsRequest
      * @return ModifySecurityIpsResponse
@@ -32158,7 +32196,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Edits a whitelist template, including creating, modifying, and deleting whitelist templates.</p>
+     * <p>Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.</p>
      * 
      * @param request ModifyWhitelistTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32222,7 +32260,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Edits a whitelist template, including creating, modifying, and deleting whitelist templates.</p>
+     * <p>Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.</p>
      * 
      * @param request ModifyWhitelistTemplateRequest
      * @return ModifyWhitelistTemplateResponse
@@ -32234,7 +32272,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a pre-check for creating an order to delete a node.</p>
+     * <p>Performs a pre-check before creating an order to delete a node.</p>
      * 
      * @param tmpReq PreCheckCreateOrderForDeleteDBNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32328,7 +32366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a pre-check for creating an order to delete a node.</p>
+     * <p>Performs a pre-check before creating an order to delete a node.</p>
      * 
      * @param request PreCheckCreateOrderForDeleteDBNodesRequest
      * @return PreCheckCreateOrderForDeleteDBNodesResponse
@@ -32340,13 +32378,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2977241.html">DuckDB-based analytical instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2977241.html">DuckDB-based analytical instances</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.</p>
+     * <p>Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.</p>
      * 
      * @param request PrecheckDuckDBDependencyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32394,13 +32432,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2977241.html">DuckDB-based analytical instance</a></p>
+     * <p><a href="https://help.aliyun.com/document_detail/2977241.html">DuckDB-based analytical instances</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.</p>
+     * <p>Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.</p>
      * 
      * @param request PrecheckDuckDBDependencyRequest
      * @return PrecheckDuckDBDependencyResponse
@@ -32412,23 +32450,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Description</h3>
-     * <p>ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
-     * Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.</p>
+     * <p>ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
+     * This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Uploading log backups does not affect data restoration.</li>
-     * <li>The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.</li>
-     * <li>The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.</li>
+     * <li>Uploading log backups does not affect the data restoration feature.</li>
+     * <li>This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.</li>
+     * <li>The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Clears the binary logs of an ApsaraDB RDS instance.</p>
+     * <p>Clears the local logs of an ApsaraDB RDS instance.</p>
      * 
      * @param request PurgeDBInstanceLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32480,23 +32518,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Description</h3>
-     * <p>ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
-     * Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.</p>
+     * <p>ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
+     * This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Uploading log backups does not affect data restoration.</li>
-     * <li>The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.</li>
-     * <li>The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.</li>
+     * <li>Uploading log backups does not affect the data restoration feature.</li>
+     * <li>This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.</li>
+     * <li>The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Clears the binary logs of an ApsaraDB RDS instance.</p>
+     * <p>Clears the local logs of an ApsaraDB RDS instance.</p>
      * 
      * @param request PurgeDBInstanceLogRequest
      * @return PurgeDBInstanceLogResponse
@@ -32520,7 +32558,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * After you query notifications by calling this operation, you can call the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation to mark a notification as confirmed. This indicates that you have acknowledged the content of the notification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries ApsaraDB RDS notifications.</p>
+     * <p>Queries notifications for ApsaraDB RDS.</p>
      * 
      * @param request QueryNotifyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32580,7 +32618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * After you query notifications by calling this operation, you can call the <a href="https://help.aliyun.com/document_detail/610444.html">ConfirmNotify</a> operation to mark a notification as confirmed. This indicates that you have acknowledged the content of the notification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries ApsaraDB RDS notifications.</p>
+     * <p>Queries notifications for ApsaraDB RDS.</p>
      * 
      * @param request QueryNotifyRequest
      * @return QueryNotifyResponse
@@ -32826,10 +32864,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.</p>
+     * <p>Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.</p>
      * 
      * @param request RebuildDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32889,10 +32927,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
+     * <p>The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see <a href="https://help.aliyun.com/document_detail/141455.html">Overview of dedicated clusters</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.</p>
+     * <p>Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.</p>
      * 
      * @param request RebuildDBInstanceRequest
      * @return RebuildDBInstanceResponse
@@ -32904,7 +32942,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
@@ -32942,7 +32980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
@@ -32964,7 +33002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.</p>
+     * <p>Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.</p>
      * 
      * @param request ReceiveDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -33020,7 +33058,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.</p>
+     * <p>Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.</p>
      * 
      * @param request ReceiveDBInstanceRequest
      * @return ReceiveDBInstanceResponse
@@ -33033,10 +33071,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later) </p>
-     * <h3>Related documentation</h3>
+     * <p>ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later) </p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * <a href="https://help.aliyun.com/document_detail/95722.html">Restore SQL Server data</a></p>
      * </blockquote>
      * 
@@ -33134,10 +33172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later) </p>
-     * <h3>Related documentation</h3>
+     * <p>ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later) </p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
      * <a href="https://help.aliyun.com/document_detail/95722.html">Restore SQL Server data</a></p>
      * </blockquote>
      * 
@@ -33304,14 +33342,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/26128.html">Release the public endpoint of an ApsaraDB RDS for MySQL instance</a></li>
@@ -33375,14 +33413,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/26128.html">Release the public endpoint of an ApsaraDB RDS for MySQL instance</a></li>
@@ -33409,8 +33447,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Prerequisites</h3>
-     * <p>When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:</p>
+     * <h3>Before you begin</h3>
+     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
      * <ul>
      * <li>The MySQL instance uses the shared database proxy.</li>
      * <li>Read/write splitting is enabled for the instance.</li>
@@ -33423,7 +33461,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Releases the read/write splitting endpoint.</p>
+     * <p>Releases a read/write splitting endpoint.</p>
      * 
      * @param request ReleaseReadWriteSplittingConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -33480,8 +33518,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
-     * <h3>Prerequisites</h3>
-     * <p>When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:</p>
+     * <h3>Before you begin</h3>
+     * <p>When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:</p>
      * <ul>
      * <li>The MySQL instance uses the shared database proxy.</li>
      * <li>Read/write splitting is enabled for the instance.</li>
@@ -33494,7 +33532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Releases the read/write splitting endpoint.</p>
+     * <p>Releases a read/write splitting endpoint.</p>
      * 
      * @param request ReleaseReadWriteSplittingConnectionRequest
      * @return ReleaseReadWriteSplittingConnectionResponse
@@ -33509,7 +33547,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Removing an instance from a deployment set is a lossless operation and does not cause the instance to restart.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes ApsaraDB RDS Custom instances from a deployment set.</p>
+     * <p>Removes an ApsaraDB RDS Custom instance from a deployment set.</p>
      * 
      * @param request RemoveRCInstancesFromDeploymentSetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -33552,7 +33590,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Removing an instance from a deployment set is a lossless operation and does not cause the instance to restart.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes ApsaraDB RDS Custom instances from a deployment set.</p>
+     * <p>Removes an ApsaraDB RDS Custom instance from a deployment set.</p>
      * 
      * @param request RemoveRCInstancesFromDeploymentSetRequest
      * @return RemoveRCInstancesFromDeploymentSetResponse
@@ -33564,7 +33602,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -33573,14 +33611,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can unbind up to 10 tags at a time.</li>
-     * <li>If all instances bound to a tag are unbound, the tag is automatically deleted.</li>
-     * <li>If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.</li>
-     * <li>You must specify at least one key-value pair or a single tag key.</li>
+     * <li>You can remove up to 10 tags at a time.</li>
+     * <li>If a tag is removed from all instances to which it is attached, the tag is automatically deleted.</li>
+     * <li>If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.</li>
+     * <li>You must specify at least one tag key-value pair or a single tag key.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds tags from an ApsaraDB RDS instance.</p>
+     * <p>Removes one or more tags from an ApsaraDB RDS instance.</p>
      * 
      * @param request RemoveTagsFromResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -33652,7 +33690,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -33661,14 +33699,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>You can unbind up to 10 tags at a time.</li>
-     * <li>If all instances bound to a tag are unbound, the tag is automatically deleted.</li>
-     * <li>If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.</li>
-     * <li>You must specify at least one key-value pair or a single tag key.</li>
+     * <li>You can remove up to 10 tags at a time.</li>
+     * <li>If a tag is removed from all instances to which it is attached, the tag is automatically deleted.</li>
+     * <li>If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.</li>
+     * <li>You must specify at least one tag key-value pair or a single tag key.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds tags from an ApsaraDB RDS instance.</p>
+     * <p>Removes one or more tags from an ApsaraDB RDS instance.</p>
      * 
      * @param request RemoveTagsFromResourceRequest
      * @return RemoveTagsFromResourceResponse
@@ -33680,7 +33718,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -33689,7 +33727,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.</p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96050.html">Manually renew an ApsaraDB RDS for MySQL instance</a></li>
@@ -33771,7 +33809,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -33780,7 +33818,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.</p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96050.html">Manually renew an ApsaraDB RDS for MySQL instance</a></li>
@@ -33982,15 +34020,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/140724.html">Reset the permissions of a privileged account</a></p>
      * </blockquote>
      * 
@@ -34051,15 +34089,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/140724.html">Reset the permissions of a privileged account</a></p>
      * </blockquote>
      * 
@@ -34076,22 +34114,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96100.html">Reset the password of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96814.html">Reset the password of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95691.html">Reset the password of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97133.html">Reset the password of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96100.html">Reset the password of an ApsaraDB RDS for MySQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96814.html">Reset the password of an ApsaraDB RDS for PostgreSQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95691.html">Reset the password of an ApsaraDB RDS for SQL Server account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97133.html">Reset the password of an ApsaraDB RDS for MariaDB account</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -34151,22 +34189,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96100.html">Reset the password of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/96814.html">Reset the password of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95691.html">Reset the password of an ApsaraDB RDS for SQL Server instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/97133.html">Reset the password of an ApsaraDB RDS for MariaDB instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96100.html">Reset the password of an ApsaraDB RDS for MySQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96814.html">Reset the password of an ApsaraDB RDS for PostgreSQL account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95691.html">Reset the password of an ApsaraDB RDS for SQL Server account</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/97133.html">Reset the password of an ApsaraDB RDS for MariaDB account</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -34182,7 +34220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Storage space changes are not supported for instances with local disks.</p>
+     * <p>Instances with local disks do not support storage space modifications.</p>
      * 
      * <b>summary</b> : 
      * <p>Expands the instance storage of an ApsaraDB RDS Custom instance.</p>
@@ -34241,7 +34279,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Storage space changes are not supported for instances with local disks.</p>
+     * <p>Instances with local disks do not support storage space modifications.</p>
      * 
      * <b>summary</b> : 
      * <p>Expands the instance storage of an ApsaraDB RDS Custom instance.</p>
@@ -34258,14 +34296,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96051.html">Restart an ApsaraDB RDS for MySQL instance</a></li>
@@ -34275,7 +34313,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manually restarts an ApsaraDB RDS instance.</p>
+     * <p>Restarts an ApsaraDB RDS instance.</p>
      * 
      * @param request RestartDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -34333,14 +34371,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96051.html">Restart an ApsaraDB RDS for MySQL instance</a></li>
@@ -34350,7 +34388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Manually restarts an ApsaraDB RDS instance.</p>
+     * <p>Restarts an ApsaraDB RDS instance.</p>
      * 
      * @param request RestartDBInstanceRequest
      * @return RestartDBInstanceResponse
@@ -34369,7 +34407,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -34464,7 +34502,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice></p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -34491,10 +34529,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/103175.html">Restore individual databases and tables of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/103175.html">Restore databases and tables of an ApsaraDB RDS for MySQL instance</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/613672.html">Restore specific databases of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
@@ -34574,10 +34612,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/103175.html">Restore individual databases and tables of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/103175.html">Restore databases and tables of an ApsaraDB RDS for MySQL instance</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/613672.html">Restore specific databases of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
@@ -34608,11 +34646,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Precautions</h3>
      * <ul>
      * <li>The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.</li>
-     * <li>This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.</li>
+     * <li>This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an account on a database.</p>
+     * <p>Revokes the access permissions of an account to a database.</p>
      * 
      * @param request RevokeAccountPrivilegeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -34682,11 +34720,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Precautions</h3>
      * <ul>
      * <li>The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.</li>
-     * <li>This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.</li>
+     * <li>This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an account on a database.</p>
+     * <p>Revokes the access permissions of an account to a database.</p>
      * 
      * @param request RevokeAccountPrivilegeRequest
      * @return RevokeAccountPrivilegeResponse
@@ -34706,16 +34744,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to the service account of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to service accounts for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to service accounts for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.</p>
+     * <p>Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.</p>
      * 
      * @param request RevokeOperatorPermissionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -34771,16 +34809,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to the service account of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/96102.html">Grant permissions to service accounts for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146887.html">Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/95693.html">Grant permissions to service accounts for ApsaraDB RDS for SQL Server</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.</p>
+     * <p>Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.</p>
      * 
      * @param request RevokeOperatorPermissionRequest
      * @return RevokeOperatorPermissionResponse
@@ -35320,7 +35358,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -35436,7 +35474,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </blockquote>
      * <ul>
@@ -35574,7 +35612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * &lt;props=&quot;china&quot;&gt; </p>
      * </blockquote>
      * <ul>
@@ -35642,7 +35680,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
      * &lt;props=&quot;china&quot;&gt; </p>
      * </blockquote>
      * <ul>
@@ -35666,7 +35704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.</p>
+     * <p>Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.</p>
      * 
      * @param request StopRCInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -35710,7 +35748,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.</p>
+     * <p>Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.</p>
      * 
      * @param request StopRCInstanceRequest
      * @return StopRCInstanceResponse
@@ -35898,20 +35936,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <ul>
-     * <li>The instance has only one of the following addresses: an internal endpoint or a public endpoint.</li>
-     * <li>The instance is in the Running state.</li>
-     * <li>The number of switchovers within the last 24 hours is less than 20.</li>
+     * <li>The instance has only an internal network endpoint or a public endpoint.</li>
+     * <li>The instance status is Running.</li>
+     * <li>The number of switches within the last 24 hours is less than 20.</li>
      * <li>The network type of the instance is classic network.</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.</p>
+     * <p>After the switch, the endpoints change. You must update the endpoints in your code and restart your application.</p>
      * 
      * <b>summary</b> : 
      * <p>Switches the internal and public endpoints of a classic network instance.</p>
@@ -35978,20 +36016,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported DPI engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <ul>
-     * <li>The instance has only one of the following addresses: an internal endpoint or a public endpoint.</li>
-     * <li>The instance is in the Running state.</li>
-     * <li>The number of switchovers within the last 24 hours is less than 20.</li>
+     * <li>The instance has only an internal network endpoint or a public endpoint.</li>
+     * <li>The instance status is Running.</li>
+     * <li>The number of switches within the last 24 hours is less than 20.</li>
      * <li>The network type of the instance is classic network.</li>
      * </ul>
      * <h3>Precautions</h3>
-     * <p>After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.</p>
+     * <p>After the switch, the endpoints change. You must update the endpoints in your code and restart your application.</p>
      * 
      * <b>summary</b> : 
      * <p>Switches the internal and public endpoints of a classic network instance.</p>
@@ -36006,7 +36044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -36014,12 +36052,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/137567.html">Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146885.html">Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/347675.html">Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/137567.html">Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146885.html">Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/347675.html">Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -36071,7 +36109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -36079,12 +36117,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice></p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/137567.html">Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/146885.html">Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/347675.html">Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/137567.html">Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/146885.html">Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/347675.html">Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -36100,7 +36138,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applicable engines:</p>
+     * <p>Supported engines:</p>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
@@ -36174,7 +36212,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applicable engines:</p>
+     * <p>Supported engines:</p>
      * <ul>
      * <li>ApsaraDB RDS for PostgreSQL</li>
      * </ul>
@@ -36192,7 +36230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -36240,7 +36278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for SQL Server.</p>
      * 
      * <b>summary</b> : 
@@ -36252,6 +36290,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SwitchReplicationLinkResponse switchReplicationLink(SwitchReplicationLinkRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.switchReplicationLinkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</p>
+     * 
+     * @param request SwitchToPrimaryInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SwitchToPrimaryInstanceResponse
+     */
+    public SwitchToPrimaryInstanceResponse switchToPrimaryInstanceWithOptions(SwitchToPrimaryInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.effectiveTime)) {
+            query.put("EffectiveTime", request.effectiveTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.forceSwitch)) {
+            query.put("ForceSwitch", request.forceSwitch);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SwitchToPrimaryInstance"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SwitchToPrimaryInstanceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs an instance switchover to switch a disaster recovery instance to a primary instance.</p>
+     * 
+     * @param request SwitchToPrimaryInstanceRequest
+     * @return SwitchToPrimaryInstanceResponse
+     */
+    public SwitchToPrimaryInstanceResponse switchToPrimaryInstance(SwitchToPrimaryInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.switchToPrimaryInstanceWithOptions(request, runtime);
     }
 
     /**
@@ -36547,7 +36637,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning></p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription</a> and <a href="https://help.aliyun.com/document_detail/161875.html">Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go</a></li>
@@ -36557,7 +36647,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the billing method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the billable method of an ApsaraDB RDS instance.</p>
      * 
      * @param request TransformDBInstancePayTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36646,7 +36736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning></p>
+     * <p>Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96048.html">Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription</a> and <a href="https://help.aliyun.com/document_detail/161875.html">Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go</a></li>
@@ -36656,7 +36746,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the billing method of an ApsaraDB RDS instance.</p>
+     * <p>Modifies the billable method of an ApsaraDB RDS instance.</p>
      * 
      * @param request TransformDBInstancePayTypeRequest
      * @return TransformDBInstancePayTypeResponse
@@ -36720,12 +36810,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS PostgreSQL</p>
+     * <h3>Supported engine</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an account of an ApsaraDB RDS for PostgreSQL instance</a></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an ApsaraDB RDS for PostgreSQL account</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -36777,12 +36867,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
-     * <p>RDS PostgreSQL</p>
+     * <h3>Supported engine</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an account of an ApsaraDB RDS for PostgreSQL instance</a></p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+     * <a href="https://help.aliyun.com/document_detail/147649.html">Lock an ApsaraDB RDS for PostgreSQL account</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -36812,7 +36902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags from a specified ApsaraDB RDS instance.</p>
+     * <p>Removes tags from the specified ApsaraDB RDS instances.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36886,7 +36976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags from a specified ApsaraDB RDS instance.</p>
+     * <p>Removes tags from the specified ApsaraDB RDS instances.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -36898,16 +36988,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS MySQL</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL</p>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Updates the replication channel of a native replication instance.</p>
+     * <p>Updates the replication channel for a native replication instance.</p>
      * 
      * @param request UpdateDBInstanceReplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36971,16 +37061,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS MySQL</p>
-     * <h3>Related feature documentation</h3>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL</p>
+     * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
      * <a href="https://help.aliyun.com/document_detail/2856487.html">Native replication instances of ApsaraDB RDS for MySQL</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Updates the replication channel of a native replication instance.</p>
+     * <p>Updates the replication channel for a native replication instance.</p>
      * 
      * @param request UpdateDBInstanceReplicationRequest
      * @return UpdateDBInstanceReplicationResponse
@@ -36992,17 +37082,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.</p>
-     * <h3>Supported engine</h3>
-     * <p>RDS PostgreSQL</p>
-     * <h3>Related documentation</h3>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage plug-ins</a></p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
+     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades specified plug-ins in a specified database.</p>
+     * <p>Upgrades the specified extensions in the target database.</p>
      * 
      * @param request UpdatePostgresExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -37066,17 +37156,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.</p>
-     * <h3>Supported engine</h3>
-     * <p>RDS PostgreSQL</p>
-     * <h3>Related documentation</h3>
+     * <p>&lt;props=&quot;china&quot;&gt;You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
-     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage plug-ins</a></p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
+     * <a href="https://help.aliyun.com/document_detail/2402409.html">Manage extensions</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades specified plug-ins in a specified database.</p>
+     * <p>Upgrades the specified extensions in the target database.</p>
      * 
      * @param request UpdatePostgresExtensionsRequest
      * @return UpdatePostgresExtensionsResponse
@@ -37091,9 +37181,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud</a>.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud</a>.</p>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -37160,9 +37250,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engines</h3>
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud</a>.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud</a>.</p>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice></p>
+     * <p>Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -37182,8 +37272,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the database engine version of an ApsaraDB RDS for MySQL instance</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
+     * <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -37251,8 +37341,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>ApsaraDB RDS for MySQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
-     * <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the database engine version of an ApsaraDB RDS for MySQL instance</a></p>
+     * <p>Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
+     * <a href="https://help.aliyun.com/document_detail/96058.html">Upgrade the engine version of an ApsaraDB RDS for MySQL instance</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -37276,7 +37366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96059.html">Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance</a></li>
@@ -37349,7 +37439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/96059.html">Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance</a></li>
@@ -37373,8 +37463,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
-     * <p>This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
-     * <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></p>
+     * <p>This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+     * <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance</a></p>
      * 
      * <b>summary</b> : 
      * <p>Initiates a major engine version upgrade task for an ApsaraDB RDS for PostgreSQL instance.</p>
@@ -37500,8 +37590,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
-     * <p>This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
-     * <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></p>
+     * <p>This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
+     * <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance</a></p>
      * 
      * <b>summary</b> : 
      * <p>Initiates a major engine version upgrade task for an ApsaraDB RDS for PostgreSQL instance.</p>
@@ -37516,20 +37606,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS MySQL
-     * RDS PostgreSQL</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL
+     * ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Major engine version upgrade check report for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2879540.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.</p>
+     * <p>Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
      * 
      * @param request UpgradeDBInstanceMajorVersionPrecheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -37573,20 +37663,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS MySQL
-     * RDS PostgreSQL</p>
+     * <h3>Supported engines</h3>
+     * <p>ApsaraDB RDS for MySQL
+     * ApsaraDB RDS for PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.</p>
+     * <p>Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Major engine version upgrade check report for RDS MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/2794383.html">Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2879540.html">Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.</p>
+     * <p>Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.</p>
      * 
      * @param request UpgradeDBInstanceMajorVersionPrecheckRequest
      * @return UpgradeDBInstanceMajorVersionPrecheckResponse
@@ -37600,16 +37690,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/197465.html">Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418469.html">Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/197465.html">Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418469.html">Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -37675,16 +37765,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/197465.html">Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418469.html">Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/197465.html">Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418469.html">Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -37700,10 +37790,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
+     * <p>Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
+     * <p>Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
      * 
      * @param request ValidateImportTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -37779,10 +37869,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
+     * <p>Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
+     * <p>Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.</p>
      * 
      * @param request ValidateImportTaskRequest
      * @return ValidateImportTaskResponse

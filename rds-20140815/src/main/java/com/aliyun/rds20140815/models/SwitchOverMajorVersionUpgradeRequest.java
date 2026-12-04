@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SwitchOverMajorVersionUpgradeRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Specifies the client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCzxxxxxxxxxx</p>
@@ -64,9 +64,9 @@ public class SwitchOverMajorVersionUpgradeRequest extends TeaModel {
     /**
      * <p>Specifies the operation type for the switchover. Valid values:</p>
      * <ul>
-     * <li>switch: Switchover.</li>
-     * <li>cancel: Cancel.</li>
-     * <li>interrupt: Interrupt.</li>
+     * <li>switch: switches the traffic.</li>
+     * <li>cancel: cancels the switchover.</li>
+     * <li>interrupt: interrupts the switchover.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateGADInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the primary instance. You can call the DescribeDBInstances operation to query the ID. This instance serves as the central node (primary node) of the ApsaraDB RDS global active database cluster.</p>
+     * <p>The ID of the primary instance. You can call the DescribeDBInstances operation to query the instance ID. This instance serves as the central node (primary node) of the ApsaraDB RDS GAD cluster.</p>
      * <blockquote>
      * <ul>
-     * <li>A primary instance ID can serve as the central node of only one ApsaraDB RDS global active database cluster.</li>
-     * <li>Only primary ApsaraDB RDS for MySQL instances in the China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), and China (Chengdu) regions can serve as the central node of an ApsaraDB RDS global active database cluster.</li>
+     * <li>A primary instance ID can serve as the central node of only one ApsaraDB RDS GAD cluster.</li>
+     * <li>Only primary ApsaraDB RDS for MySQL instances in the China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), and China (Chengdu) regions can serve as the central node of an ApsaraDB RDS GAD cluster.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -31,7 +31,7 @@ public class CreateGADInstanceRequest extends TeaModel {
     public String centralRdsDtsAdminAccount;
 
     /**
-     * <p>The password of the privileged account for the central node.</p>
+     * <p>The password of the privileged account of the central node.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,11 +51,11 @@ public class CreateGADInstanceRequest extends TeaModel {
     public String centralRegionId;
 
     /**
-     * <p>The JSON array of database information in the central node. All database information in the array is used for synchronization to the current unit node (secondary node). Parameter description:</p>
+     * <p>The JSON array of database information in the central node. All database information in the array is used for synchronization to the current unit node (secondary node). Metric description:</p>
      * <ul>
      * <li><strong>name</strong>: the name of the database.</li>
-     * <li><strong>all</strong>: specifies whether to synchronize all data in the current database or table. Valid values: <strong>true</strong> and <strong>false</strong>.</li>
-     * <li><strong>Table</strong>: the name of the table. If the <strong>all</strong> parameter is set to <strong>false</strong>, you must also include the names of the tables to be synchronized in the JSON array.</li>
+     * <li><strong>all</strong>: specifies whether to perform synchronization for all data in the current database or table. Valid values: <strong>true</strong> and <strong>false</strong>.</li>
+     * <li><strong>Table</strong>: the name of the table. If the <strong>all</strong> parameter is set to <strong>false</strong>, you must also include the names of the tables that require synchronization in the JSON array.</li>
      * </ul>
      * <p>Example: <code>{    &quot;testdb&quot;: {     &quot;name&quot;: &quot;testdb&quot;,     &quot;all&quot;: false,     &quot;Table&quot;: {       &quot;order&quot;: {         &quot;name&quot;: &quot;order&quot;,         &quot;all&quot;: true       },       &quot;ordernew&quot;: {         &quot;name&quot;: &quot;ordernew&quot;,         &quot;all&quot;: true       }     }   } }</code></p>
      * <p>This parameter is required.</p>
@@ -67,7 +67,7 @@ public class CreateGADInstanceRequest extends TeaModel {
     public String DBList;
 
     /**
-     * <p>The name of the ApsaraDB RDS global active database cluster.</p>
+     * <p>The name of the ApsaraDB RDS GAD cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -232,7 +232,7 @@ public class CreateGADInstanceRequest extends TeaModel {
         public String DBInstanceDescription;
 
         /**
-         * <p>The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Primary instance types</a>. You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.</p>
+         * <p>The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>. You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -271,7 +271,7 @@ public class CreateGADInstanceRequest extends TeaModel {
         public String dbInstanceClass;
 
         /**
-         * <p>The resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:</p>
+         * <p>The conflict resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:</p>
          * <ul>
          * <li><strong>overwrite</strong>: overwrites the conflicting primary keys in the destination node.</li>
          * <li><strong>interrupt</strong>: interrupts the synchronization task, reports an error, and exits.</li>
@@ -294,7 +294,7 @@ public class CreateGADInstanceRequest extends TeaModel {
          * <li><strong>micro</strong></li>
          * </ul>
          * <blockquote>
-         * <p>For more information about the differences between specifications, see <a href="https://help.aliyun.com/document_detail/26605.html">Data synchronization link specifications</a>.</p>
+         * <p>For more information about the differences between the specifications, see <a href="https://help.aliyun.com/document_detail/26605.html">Data synchronization link specifications</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -355,10 +355,10 @@ public class CreateGADInstanceRequest extends TeaModel {
         public String regionID;
 
         /**
-         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP whitelist</a> of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries are supported. The following two formats are supported:</p>
+         * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP whitelist</a> of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following formats are supported:</p>
          * <ul>
          * <li>IP address format, such as <code>10.10.10.10</code>.</li>
-         * <li>CIDR block format, such as <code>10.10.10.10/24</code> (Classless Inter-Domain Routing, where <strong>24</strong> indicates the length of the prefix in the address, ranging from <strong>1</strong> to <strong>32</strong>).</li>
+         * <li>CIDR format, such as <code>10.10.10.10/24</code>. <strong>24</strong> indicates the length of the prefix in the CIDR block, and the valid values are <strong>1</strong> to <strong>32</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -395,7 +395,7 @@ public class CreateGADInstanceRequest extends TeaModel {
         public String zoneID;
 
         /**
-         * <p>The active zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the active zone ID.</p>
+         * <p>The active zone ID of the secondary node for the new unit node. You can invoke the DescribeRegions operation to query the active zone ID.</p>
          * <ul>
          * <li>If this value is the same as the <strong>ZoneId</strong> of the current unit node, it is a single-zone deployment.</li>
          * <li>If this value is different from the <strong>ZoneId</strong> of the current unit node, it is a multi-zone deployment.</li>
@@ -408,7 +408,7 @@ public class CreateGADInstanceRequest extends TeaModel {
         public String zoneIDSlave1;
 
         /**
-         * <p>The active zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the active zone ID.</p>
+         * <p>The active zone ID of the logger node for the new unit node. You can invoke the DescribeRegions operation to query the active zone ID.</p>
          * <ul>
          * <li>If this value is the same as the <strong>ZoneId</strong> of the current unit node, it is a single-zone deployment.</li>
          * <li>If this value is different from the <strong>ZoneId</strong> of the current unit node, it is a multi-zone deployment.</li>

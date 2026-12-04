@@ -69,7 +69,7 @@ public class DescribeCurrentModifyOrderResponseBody extends TeaModel {
         public String dbInstanceId;
 
         /**
-         * <p>The effective time. Valid values:</p>
+         * <p>The effective period. Valid values:</p>
          * <ul>
          * <li><strong>Immediate</strong> (default): takes effect immediately.</li>
          * <li><strong>MaintainTime</strong>: takes effect within the maintenance window. For more information, see <a href="https://help.aliyun.com/document_detail/610402.html">ModifyDBInstanceMaintainTime</a>.</li>

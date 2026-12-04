@@ -9,7 +9,7 @@ public class DescribeAvailableZonesRequest extends TeaModel {
      * <ul>
      * <li>Regular instances<ul>
      * <li><strong>Basic</strong>: Basic Edition</li>
-     * <li><strong>HighAvailability</strong>: high-availability (active) series</li>
+     * <li><strong>HighAvailability</strong>: High Availability series</li>
      * <li><strong>cluster</strong>: Cluster Edition for MySQL</li>
      * <li><strong>AlwaysOn</strong>: Cluster Edition for SQL Server</li>
      * <li><strong>Finance</strong>: RDS Enterprise Edition</li>
@@ -17,8 +17,8 @@ public class DescribeAvailableZonesRequest extends TeaModel {
      * </li>
      * <li>Serverless instances<ul>
      * <li><strong>serverless_basic</strong>: Serverless Basic Edition (only applicable to MySQL and PostgreSQL)</li>
-     * <li><strong>serverless_standard</strong>: MySQL Serverless high-availability (active) series</li>
-     * <li><strong>serverless_ha</strong>: SQL Server Serverless high-availability (active) series</li>
+     * <li><strong>serverless_standard</strong>: MySQL Serverless High Availability series</li>
+     * <li><strong>serverless_ha</strong>: SQL Server Serverless High Availability series</li>
      * </ul>
      * </li>
      * </ul>
@@ -30,18 +30,18 @@ public class DescribeAvailableZonesRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The commodity code of the instance. The available resources are queried based on the specified commodity code. Valid values:</p>
+     * <p>The commodity code of the instance, which is used to query available resources. Valid values:</p>
      * <ul>
-     * <li><strong>bards</strong>: pay-as-you-go primary instances on the China site</li>
-     * <li><strong>rds</strong>: subscription primary instances on the China site</li>
-     * <li><strong>rords</strong>: pay-as-you-go read-only instances on the China site</li>
-     * <li><strong>rds_rordspre_public_cn</strong>: subscription read-only instances on the China site</li>
-     * <li><strong>bards_intl</strong>: pay-as-you-go primary instances on the international site</li>
-     * <li><strong>rds_intl</strong>: subscription primary instances on the international site</li>
-     * <li><strong>rords_intl</strong>: pay-as-you-go read-only instances on the international site</li>
-     * <li><strong>rds_rordspre_public_intl</strong>: subscription read-only instances on the international site</li>
-     * <li><strong>rds_serverless_public_cn</strong>: Serverless instances on the China site</li>
-     * <li><strong>rds_serverless_public_intl</strong>: Serverless instances on the international site</li>
+     * <li><strong>bards</strong>: pay-as-you-go primary instances (China site)</li>
+     * <li><strong>rds</strong>: subscription primary instances (China site)</li>
+     * <li><strong>rords</strong>: pay-as-you-go read-only instances (China site)</li>
+     * <li><strong>rds_rordspre_public_cn</strong>: subscription read-only instances (China site)</li>
+     * <li><strong>bards_intl</strong>: pay-as-you-go primary instances (International site)</li>
+     * <li><strong>rds_intl</strong>: subscription primary instances (International site)</li>
+     * <li><strong>rords_intl</strong>: pay-as-you-go read-only instances (International site)</li>
+     * <li><strong>rds_rordspre_public_intl</strong>: subscription read-only instances (International site)</li>
+     * <li><strong>rds_serverless_public_cn</strong>: Serverless instances (China site)</li>
+     * <li><strong>rds_serverless_public_intl</strong>: Serverless instances (International site)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +83,7 @@ public class DescribeAvailableZonesRequest extends TeaModel {
     public String dispenseMode;
 
     /**
-     * <p>The database engine. Valid values:</p>
+     * <p>The database engine type. Valid values:</p>
      * <ul>
      * <li><strong>MySQL</strong></li>
      * <li><strong>SQLServer</strong></li>
@@ -116,7 +116,7 @@ public class DescribeAvailableZonesRequest extends TeaModel {
      * <li>PostgreSQL: <strong>14.0</strong></li>
      * </ul>
      * <blockquote>
-     * <p>ApsaraDB RDS for MariaDB does not support Serverless instances.</p>
+     * <p>You cannot create Serverless instances for MariaDB.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -141,7 +141,7 @@ public class DescribeAvailableZonesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The zone ID. The format of a multi-zone ID is different from that of a single-zone ID and contains <code>MAZ</code>, such as <code>cn-hangzhou-MAZ6(b,f)</code> and <code>cn-hangzhou-MAZ5(b,e,f)</code>. You can call the DescribeRegions operation to query the zone ID.</p>
+     * <p>The zone ID. The format of a multi-zone ID is different from that of a single-zone ID and contains <code>MAZ</code>, such as <code>cn-hangzhou-MAZ6(b,f)</code> and <code>cn-hangzhou-MAZ5(b,e,f)</code>. You can call the DescribeRegions operation to query zone IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-e</p>

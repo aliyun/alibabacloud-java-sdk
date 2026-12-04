@@ -87,8 +87,8 @@ public class DescribeAvailableMetricsResponseBody extends TeaModel {
         /**
          * <p>The category of the enhanced monitoring metric. Valid values:</p>
          * <ul>
-         * <li><strong>os</strong>: operating system metrics</li>
-         * <li><strong>db</strong>: database metrics</li>
+         * <li><strong>os</strong>: operating system metrics.</li>
+         * <li><strong>db</strong>: database metrics.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,11 +116,11 @@ public class DescribeAvailableMetricsResponseBody extends TeaModel {
         public String groupKeyType;
 
         /**
-         * <p>The statistical method of the enhanced monitoring metric. Valid values:</p>
+         * <p>The statistical method for the enhanced monitoring metric. Valid values:</p>
          * <ul>
-         * <li><strong>avg</strong>: average value</li>
-         * <li><strong>min</strong>: minimum value</li>
-         * <li><strong>max</strong>: maximum value</li>
+         * <li><strong>avg</strong>: average value.</li>
+         * <li><strong>min</strong>: minimum value.</li>
+         * <li><strong>max</strong>: maximum value.</li>
          * </ul>
          * 
          * <strong>example:</strong>

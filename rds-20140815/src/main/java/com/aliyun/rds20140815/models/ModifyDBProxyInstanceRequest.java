@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBProxyInstanceRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,14 +53,14 @@ public class ModifyDBProxyInstanceRequest extends TeaModel {
     /**
      * <p>The list of proxy nodes.</p>
      * <blockquote>
-     * <p>This parameter is required when the current proxy instance is active in a multi-zone deployment.</p>
+     * <p>This parameter is required when the current proxy instance is deployed across multiple active zones.</p>
      * </blockquote>
      */
     @NameInMap("DBProxyNodes")
     public java.util.List<ModifyDBProxyInstanceRequestDBProxyNodes> DBProxyNodes;
 
     /**
-     * <p>The specified time when the modifications take effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+     * <p>The specific time when the modification takes effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>EffectiveTime</strong> is set to <strong>SpecificTime</strong>.</p>
      * </blockquote>
@@ -72,11 +72,11 @@ public class ModifyDBProxyInstanceRequest extends TeaModel {
     public String effectiveSpecificTime;
 
     /**
-     * <p>The time when the modifications take effect. Valid values:</p>
+     * <p>The time when the modification takes effect. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: The modifications take effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The modifications take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
-     * <li><strong>SpecificTime</strong>: The modifications take effect at a specified time.</li>
+     * <li><strong>Immediate</strong>: The modification immediately takes effect.</li>
+     * <li><strong>MaintainTime</strong>: The modification takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>SpecificTime</strong>: The modification takes effect at a specified time.</li>
      * </ul>
      * <p>Default value: <strong>MaintainTime</strong>.</p>
      * 
@@ -87,9 +87,9 @@ public class ModifyDBProxyInstanceRequest extends TeaModel {
     public String effectiveTime;
 
     /**
-     * <p>The list of zones to which the proxy is migrated.</p>
+     * <p>The list of active zones for proxy migration.</p>
      * <blockquote>
-     * <p>Currently, only ApsaraDB RDS for MySQL instances with cloud disks support proxy instance migration across zones.</p>
+     * <p>Currently, only ApsaraDB RDS for MySQL instances with cloud disks support migrating proxy instances to other active zones.</p>
      * </blockquote>
      */
     @NameInMap("MigrateAZ")
@@ -99,7 +99,7 @@ public class ModifyDBProxyInstanceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -245,7 +245,7 @@ public class ModifyDBProxyInstanceRequest extends TeaModel {
         public String cpuCores;
 
         /**
-         * <p>The number of proxy nodes in the zone. Valid values: <strong>1</strong> and <strong>2</strong>.</p>
+         * <p>The number of proxy nodes in the zone. Valid values: <strong>1</strong> to <strong>2</strong>.</p>
          * <blockquote>
          * <p>This parameter is required when <strong>DBProxyNodes</strong> is specified.</p>
          * </blockquote>

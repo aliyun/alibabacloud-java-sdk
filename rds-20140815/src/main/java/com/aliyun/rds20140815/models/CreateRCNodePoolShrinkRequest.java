@@ -17,11 +17,11 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
+     * <li><strong>true</strong>: Automatic payment is enabled. You must ensure that your account balance is sufficient.</li>
      * <li><strong>false</strong>: Only an order is generated and no payment is made.</li>
      * </ul>
      * <blockquote>
-     * <p>Default value: <strong>true</strong>. If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>Default value: true. If your payment method has insufficient balance, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -33,13 +33,13 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong>: no.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If the subscription duration is one month, the auto-renewal cycle is 1 month.</li>
-     * <li>If the subscription duration is one year, the auto-renewal cycle is 1 year.</li>
+     * <li>If you purchase the instance on a monthly basis, the epoch of the Unified Auto Renewal Cycle is one month.</li>
+     * <li>If you purchase the instance on a yearly basis, the epoch of the Unified Auto Renewal Cycle is one year.</li>
      * </ul>
      * </blockquote>
      * 
@@ -59,7 +59,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The RDS Custom container cluster ID.</p>
+     * <p>The ID of the RDS Custom container cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,10 +69,10 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether the instance is allowed to join an ACK cluster. When this parameter is set to <strong>1</strong>, the created instance can be added to an ACK cluster for efficient management of containerized applications.</p>
+     * <p>Specifies whether to allow the instance to join an ACK cluster. If the parameter settings are set to <strong>1</strong>, the created instance can be added to an ACK cluster for efficient management of containerized applications. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: yes.</li>
-     * <li><strong>0</strong> (default): no.</li>
+     * <li><strong>1</strong>: Yes.</li>
+     * <li><strong>0</strong>: No. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String createMode;
 
     /**
-     * <p>The data cloud disks.</p>
+     * <p>The list of data cloud disks.</p>
      */
     @NameInMap("DataDisk")
     public String dataDiskShrink;
@@ -108,8 +108,8 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run before creating the instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: A dry run is performed and no instance is created. The system checks the request parameters, request format, service limits, and available resources.</li>
-     * <li><strong>false</strong> (default): A normal request is sent and the instance is created if the request passes the dry run.</li>
+     * <li><strong>true</strong>: Performs a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and resource inventory.</li>
+     * <li><strong>false</strong>: Does not perform a dry run and sends a normal request. If the request passes the check, the instance is directly created. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -139,8 +139,8 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><strong>Prepaid</strong>: subscription.</li>
-     * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
+     * <li><strong>Prepaid</strong>: Subscription.</li>
+     * <li><strong>Postpaid</strong>: Pay-as-you-go.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -178,7 +178,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String internetChargeType;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -187,7 +187,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public Integer internetMaxBandwidthOut;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -196,7 +196,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String ioOptimized;
 
     /**
-     * <p>The key pair name. Only one key pair name is supported.</p>
+     * <p>The key pair name. Only one name is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>dell5502</p>
@@ -232,10 +232,10 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The time unit of the subscription billing method. Valid values:</p>
+     * <p>The time unit of the billing for the subscription Billable methods. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong>: year.</li>
-     * <li><strong>Month</strong> (default): month.</li>
+     * <li><strong>Year</strong>: Year.</li>
+     * <li><strong>Month</strong>: Month. Default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -264,7 +264,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -273,7 +273,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String securityEnhancementStrategy;
 
     /**
-     * <p>The security group ID. You can specify an existing security group ID. If the specified security group does not exist, a security group is automatically created.</p>
+     * <p>The security group ID. You can specify an existing security group ID. If the specified security group does not exist, the system performs automatic creation of a security group.</p>
      * 
      * <strong>example:</strong>
      * <p>sg-m5e9abdu1rtxa12b****</p>
@@ -282,7 +282,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -306,13 +306,13 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     public String systemDiskShrink;
 
     /**
-     * <p>The tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateRCNodePoolShrinkRequestTag> tag;
 
     /**
-     * <p>Reserved parameter. Not supported.</p>
+     * <p>The reserved parameter. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -323,7 +323,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
     /**
      * <p>The vSwitch ID.</p>
      * <blockquote>
-     * <p>The vSwitch must be in the same zone as the RDS instance.</p>
+     * <p>The vSwitch must reside in the same zone as the RDS instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -624,7 +624,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
 
     public static class CreateRCNodePoolShrinkRequestTag extends TeaModel {
         /**
-         * <p>The tag key. You can create up to N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. The tag key cannot be an empty string.</p>
+         * <p>The tag key. You can create up to N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>testkey1</p>
@@ -633,7 +633,7 @@ public class CreateRCNodePoolShrinkRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. The tag value can be an empty string.</p>
+         * <p>The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>testvalue1</p>

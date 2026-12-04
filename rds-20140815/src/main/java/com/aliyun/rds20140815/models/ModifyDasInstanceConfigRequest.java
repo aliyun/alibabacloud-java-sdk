@@ -68,12 +68,12 @@ public class ModifyDasInstanceConfigRequest extends TeaModel {
     /**
      * <p>The upper limit for automatic storage expansion. The value must be greater than or equal to the current total storage capacity of the instance.</p>
      * <ul>
-     * <li>Upper limit for ESSDs: 32,000 GB</li>
-     * <li>Upper limit for standard SSDs: 6,000 GB<blockquote>
+     * <li>Upper limit for ESSDs: 32,000 GB.</li>
+     * <li>Upper limit for standard SSDs: 6,000 GB.</li>
+     * </ul>
+     * <blockquote>
      * <p>This parameter is required when <strong>StorageAutoScale</strong> is set to <strong>Enable</strong>.</p>
      * </blockquote>
-     * </li>
-     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

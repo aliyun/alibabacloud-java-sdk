@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeParameterGroupsRequest extends TeaModel {
     /**
-     * <p>The parameter overview information.</p>
+     * <p>Specifies whether to return the parameter overview information. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Returns parameter overview information. This is the default value.</p>
+     * <li><p><strong>false</strong>: returns the parameter overview information. This is the default value.</p>
      * </li>
-     * <li><p><strong>true</strong>: Does not return parameter overview information.</p>
+     * <li><p><strong>true</strong>: does not return the parameter overview information.</p>
      * </li>
      * </ul>
      * 
@@ -33,7 +33,7 @@ public class DescribeParameterGroupsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

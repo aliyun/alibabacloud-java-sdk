@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class AuthorizeRCSecurityGroupPermissionShrinkRequest extends TeaModel {
     /**
-     * <p>The rule direction. Valid values:</p>
+     * <p>The direction of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>ingress</strong>: inbound traffic to the security group.</li>
-     * <li><strong>egress</strong>: outbound traffic from the security group.</li>
+     * <li><strong>ingress</strong>: inbound</li>
+     * <li><strong>egress</strong>: outbound</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class AuthorizeRCSecurityGroupPermissionShrinkRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The security group information.</p>
+     * <p>The security group rules.</p>
      */
     @NameInMap("SecurityGroupPermissions")
     public String securityGroupPermissionsShrink;

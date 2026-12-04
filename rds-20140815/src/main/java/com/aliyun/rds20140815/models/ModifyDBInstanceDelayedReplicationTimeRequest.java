@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceDelayedReplicationTimeRequest extends TeaModel {
     /**
-     * <p>The ID of the read-only instance. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the read-only instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ModifyDBInstanceDelayedReplicationTimeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The replication delay time of the read-only instance. Unit: seconds.</p>
+     * <p>The replication delay time for the read-only instance. Unit: seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

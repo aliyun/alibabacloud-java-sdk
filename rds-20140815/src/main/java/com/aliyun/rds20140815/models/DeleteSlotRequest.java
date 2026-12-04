@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteSlotRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the value from your client and make sure that the value is unique across different requests. The client token supports only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOC****</p>
@@ -15,7 +14,7 @@ public class DeleteSlotRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Instance ID of the target instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,8 +57,8 @@ public class DeleteSlotRequest extends TeaModel {
     /**
      * <p>The status of the replication slot. You can call the DescribeSlots operation to query the status. Valid values:</p>
      * <ul>
-     * <li><strong>ACTIVE</strong>: The replication slot is active.</li>
-     * <li><strong>INACTIVE</strong>: The replication slot is inactive.</li>
+     * <li><strong>ACTIVE</strong>: Active.</li>
+     * <li><strong>INACTIVE</strong>: Inactive.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

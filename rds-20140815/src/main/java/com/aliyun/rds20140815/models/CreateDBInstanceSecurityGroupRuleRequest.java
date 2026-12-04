@@ -43,7 +43,7 @@ public class CreateDBInstanceSecurityGroupRuleRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The range of destination ports for the transport layer protocol (TCP or UDP) specified in the security group rule. Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</p>
+     * <p>The range of destination ports that are open for the transport layer protocol (TCP or UDP) in the security group. Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class CreateDBInstanceSecurityGroupRuleRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The source IP address range. IP address ranges in CIDR format and IPv4 format are supported.</p>
+     * <p>The source IP address range. CIDR blocks and IPv4 addresses are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>192.XX.XX.100</p>

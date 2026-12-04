@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDatabaseRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/610396.html">DescribeDBInstances</a> operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteDatabaseRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>You cannot delete multiple databases at a time.</p>
      * <p>This parameter is required.</p>
      * 

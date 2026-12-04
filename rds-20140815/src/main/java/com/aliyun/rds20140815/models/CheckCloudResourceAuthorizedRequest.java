@@ -29,7 +29,7 @@ public class CheckCloudResourceAuthorizedRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -47,7 +47,7 @@ public class CheckCloudResourceAuthorizedRequest extends TeaModel {
     public String securityToken;
 
     /**
-     * <p>The ID of the destination region. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The destination region ID. You can call the DescribeRegions operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>us-east-1</p>

@@ -29,7 +29,7 @@ public class DescribeDBInstanceEncryptionKeyRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the instance. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The region ID of the instance. You can call the DescribeRegions operation to obtain the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -47,7 +47,7 @@ public class DescribeDBInstanceEncryptionKeyRequest extends TeaModel {
     public String securityToken;
 
     /**
-     * <p>The ID of the destination region. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The ID of the destination region. You can call the DescribeRegions operation to obtain the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-qingdao</p>

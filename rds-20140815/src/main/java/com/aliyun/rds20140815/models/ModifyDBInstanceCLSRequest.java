@@ -49,8 +49,8 @@ public class ModifyDBInstanceCLSRequest extends TeaModel {
     /**
      * <p>The column encryption key mode. Valid values:</p>
      * <ul>
-     * <li>client_key: A user-generated random key configured on the client side.</li>
-     * <li>kms_key: A custom key configured by using Alibaba Cloud KMS.</li>
+     * <li>client_key: Use a user-generated random key configured on the client side.</li>
+     * <li>kms_key: Use a custom key configured by using Alibaba Cloud KMS.</li>
      * </ul>
      * <p>Note
      * After an instance is configured to use a KMS key, you can no longer use a random key configured on the client side.</p>
@@ -64,8 +64,8 @@ public class ModifyDBInstanceCLSRequest extends TeaModel {
     /**
      * <p>The column encryption status. Valid values:</p>
      * <ul>
-     * <li>1: Encryption is enabled.</li>
-     * <li>0: Encryption is disabled.</li>
+     * <li>1: Enable encryption.</li>
+     * <li>0: Disable encryption.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -97,9 +97,9 @@ public class ModifyDBInstanceCLSRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The global resource descriptor of the role, used to specify the specific role. For details, see RAM role overview.
+     * <p>The global resource descriptor of the role, used to specify a specific role. For details, see RAM role overview.
      * Note
-     * This parameter takes effect only when the column encryption key pattern is set to kms_key. If you do not specify this parameter, the internal default value is used.</p>
+     * This parameter takes effect only when the column encryption key mode is kms_key. If this parameter is not specified, the internal default value is used.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::1406926****:role/aliyunrdsinstanceencryptiondefaultrole</p>

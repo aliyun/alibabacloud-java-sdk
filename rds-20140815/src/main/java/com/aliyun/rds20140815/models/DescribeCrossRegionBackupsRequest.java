@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCrossRegionBackupsRequest extends TeaModel {
     /**
-     * <p>The ID of the user backup.</p>
+     * <p>The backup ID.</p>
      * 
      * <strong>example:</strong>
      * <p>603524****</p>
@@ -16,7 +16,7 @@ public class DescribeCrossRegionBackupsRequest extends TeaModel {
     /**
      * <p>The ID of the cross-region backup file.</p>
      * <blockquote>
-     * <p>You must specify either <strong>CrossBackupId</strong> or the start and end time parameters (<strong>StartTime</strong> and <strong>EndTime</strong>).</p>
+     * <p>You must specify either <strong>CrossBackupId</strong> or the time range parameters (<strong>StartTime</strong> and <strong>EndTime</strong>).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class DescribeCrossRegionBackupsRequest extends TeaModel {
     /**
      * <p>The end time of the query. Specify the time in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>If the time zone is not UTC+0, you must subtract 8 hours from the actual time.</p>
+     * <p>For time zones other than UTC+0, subtract 8 hours from the local time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class DescribeCrossRegionBackupsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer type.</p>
+     * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class DescribeCrossRegionBackupsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -112,7 +112,7 @@ public class DescribeCrossRegionBackupsRequest extends TeaModel {
     /**
      * <p>The start time of the query. Specify the time in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>If the time zone is not UTC+0, you must subtract 8 hours from the actual time.</p>
+     * <p>For time zones other than UTC+0, subtract 8 hours from the local time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

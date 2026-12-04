@@ -15,7 +15,7 @@ public class QueryNotifyRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The page number. Valid values: integers greater than <strong>0</strong> and less than or equal to the maximum value of the Integer type.</p>
+     * <p>The page number. Valid values: integers greater than <strong>0</strong> and less than or equal to the maximum value of the Integer data type.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -52,9 +52,9 @@ public class QueryNotifyRequest extends TeaModel {
     /**
      * <p>Specifies whether the query results include confirmed notifications. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Includes confirmed notifications.</li>
-     * <li><strong>false</strong>: Does not include confirmed notifications.<blockquote>
-     * <p>Confirmed notifications are those that have been marked as confirmed by calling the ConfirmNotify operation.</p>
+     * <li><strong>true</strong>: The query results include confirmed notifications.</li>
+     * <li><strong>false</strong>: The query results do not include confirmed notifications.<blockquote>
+     * <p>Confirmed notifications are notifications that have been marked as confirmed by calling the ConfirmNotify operation.</p>
      * </blockquote>
      * </li>
      * </ul>

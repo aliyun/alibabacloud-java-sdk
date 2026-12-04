@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupDatabaseResponseBody extends TeaModel {
     /**
-     * <p>The database names, in the format of &quot;db1,db2&quot;.</p>
+     * <p>The names of the databases, in the format of &quot;db1,db2&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>db1,db2</p>
@@ -14,7 +14,7 @@ public class DescribeBackupDatabaseResponseBody extends TeaModel {
     public String databaseNames;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>08A3B71B-FE08-xxxx-974F-CC7EA6DBxxxx</p>

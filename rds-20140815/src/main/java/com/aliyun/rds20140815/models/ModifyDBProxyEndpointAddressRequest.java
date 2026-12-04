@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBProxyEndpointAddressRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class ModifyDBProxyEndpointAddressRequest extends TeaModel {
      * <li><strong>VPC</strong> (default): VPC</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when the database engine is RDS MySQL.</p>
+     * <p>This parameter is required when the database engine is ApsaraDB RDS for MySQL.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class ModifyDBProxyEndpointAddressRequest extends TeaModel {
     public String DBProxyEndpointId;
 
     /**
-     * <p><strong>[Deprecated]</strong> You do not need to configure this parameter.</p>
+     * <p>Deprecated. You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>

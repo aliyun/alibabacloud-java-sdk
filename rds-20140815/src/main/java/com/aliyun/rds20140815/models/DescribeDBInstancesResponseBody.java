@@ -8,7 +8,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
     public DescribeDBInstancesResponseBodyItems items;
 
     /**
-     * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page.</p>
+     * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>o7PORW5o2TJg****</p>
@@ -170,6 +170,9 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
 
         @NameInMap("ColdDataEnabled")
         public Boolean coldDataEnabled;
+
+        @NameInMap("ColdDataType")
+        public String coldDataType;
 
         @NameInMap("ConnectionMode")
         public String connectionMode;
@@ -386,6 +389,14 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         }
         public Boolean getColdDataEnabled() {
             return this.coldDataEnabled;
+        }
+
+        public DescribeDBInstancesResponseBodyItemsDBInstance setColdDataType(String coldDataType) {
+            this.coldDataType = coldDataType;
+            return this;
+        }
+        public String getColdDataType() {
+            return this.coldDataType;
         }
 
         public DescribeDBInstancesResponseBodyItemsDBInstance setConnectionMode(String connectionMode) {

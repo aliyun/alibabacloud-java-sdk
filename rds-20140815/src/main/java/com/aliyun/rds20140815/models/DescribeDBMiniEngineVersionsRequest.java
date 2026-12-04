@@ -37,8 +37,8 @@ public class DescribeDBMiniEngineVersionsRequest extends TeaModel {
     /**
      * <p>The database engine version. Valid values:</p>
      * <ul>
-     * <li>MySQL: <strong>8.0</strong>, <strong>5.7</strong>, <strong>5.6</strong>, and <strong>5.5</strong>.</li>
-     * <li>PostgreSQL: <strong>17.0</strong>, <strong>16.0</strong>, <strong>15.0</strong>, <strong>14.0</strong>, <strong>13.0</strong>, <strong>12.0</strong>, <strong>11.0</strong>, and <strong>10.0</strong>.</li>
+     * <li>MySQL: <strong>8.0</strong>, <strong>5.7</strong>, <strong>5.6</strong>, and <strong>5.5</strong></li>
+     * <li>PostgreSQL: <strong>17.0</strong>, <strong>16.0</strong>, <strong>15.0</strong>, <strong>14.0</strong>, <strong>13.0</strong>, <strong>12.0</strong>, <strong>11.0</strong>, and <strong>10.0</strong></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class DescribeDBMiniEngineVersionsRequest extends TeaModel {
      * <p>The instance edition. Valid values:</p>
      * <ul>
      * <li><strong>Basic</strong>: Basic Edition.</li>
-     * <li><strong>HighAvailability</strong>: High-availability Edition.</li>
+     * <li><strong>HighAvailability</strong>: high-availability series.</li>
      * <li><strong>cluster</strong>: Cluster Edition.</li>
      * <li><strong>Finance</strong>: RDS Enterprise Edition.</li>
      * </ul>
@@ -90,12 +90,12 @@ public class DescribeDBMiniEngineVersionsRequest extends TeaModel {
     /**
      * <p>The instance storage type. Valid values:</p>
      * <ul>
-     * <li><strong>local_ssd</strong>: premium local SSD.</li>
-     * <li><strong>general_essd</strong>: premium performance disk.</li>
-     * <li><strong>cloud_ssd</strong>: standard SSD.</li>
-     * <li><strong>cloud_essd</strong>: PL1 ESSD.</li>
-     * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
-     * <li><strong>cloud_essd3</strong>: PL3 ESSD.</li>
+     * <li><strong>local_ssd</strong>: premium local SSD</li>
+     * <li><strong>general_essd</strong>: premium performance disk</li>
+     * <li><strong>cloud_ssd</strong>: standard SSD cloud disk</li>
+     * <li><strong>cloud_essd</strong>: PL1 ESSD cloud disk</li>
+     * <li><strong>cloud_essd2</strong>: PL2 ESSD cloud disk</li>
+     * <li><strong>cloud_essd3</strong>: PL3 ESSD cloud disk</li>
      * </ul>
      * 
      * <strong>example:</strong>

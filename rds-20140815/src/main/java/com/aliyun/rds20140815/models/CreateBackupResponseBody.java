@@ -14,7 +14,7 @@ public class CreateBackupResponseBody extends TeaModel {
     public String backupJobId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2C125605-266F-41CA-8AC5-3A643D4F42C5</p>

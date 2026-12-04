@@ -8,10 +8,10 @@ public class DescribeRdsResourceSettingsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The resource position. Valid values:</p>
+     * <p>The resource slot.</p>
      * <ul>
-     * <li>noticeBar: The notification bar.</li>
-     * <li>popUp: The pop-up window.</li>
+     * <li>noticeBar: notification bar</li>
+     * <li>popUp: pop-up window</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -9,7 +9,7 @@ public class ModifyRCInstanceRequest extends TeaModel {
      * <ul>
      * <li><strong>true</strong> (default): enables automatic payment. Make sure that your account balance is sufficient.</li>
      * <li><strong>false</strong>: generates an order without deducting fees.<blockquote>
-     * <p>If your account balance is insufficient, you can set the AutoPay parameter to false. An unpaid order is generated. You can log on to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. An unpaid order is generated, and you can log on to the ApsaraDB RDS console to pay for the order.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -23,8 +23,8 @@ public class ModifyRCInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically use coupons. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: automatically uses coupons. This is the default value.</li>
-     * <li><strong>false</strong>: does not automatically use coupons.</li>
+     * <li><strong>true</strong>: yes. This is the default value.</li>
+     * <li><strong>false</strong>: no.</li>
      * </ul>
      * <blockquote>
      * <p>If you use a coupon and then downgrade the instance type, the amount deducted by the voucher is not refunded.</p>
@@ -36,17 +36,23 @@ public class ModifyRCInstanceRequest extends TeaModel {
     @NameInMap("AutoUseCoupon")
     public Boolean autoUseCoupon;
 
+    /**
+     * <p>The extended business information. Pass the information as a JSON-formatted string.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;rds_ai_app&quot;:&quot;fvv_szgk&quot;}</p>
+     */
     @NameInMap("BusinessInfo")
     public String businessInfo;
 
     /**
-     * <p>The instance upgrade or downgrade type. Valid values:</p>
+     * <p>The upgrade or downgrade direction of the instance. Valid values:</p>
      * <blockquote>
-     * <p>You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you want to specify it, follow these rules:</p>
+     * <p>You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance. If you want to specify this parameter, follow these rules:</p>
      * </blockquote>
      * <ul>
-     * <li><strong>Up</strong> (default): upgrades the instance type. Make sure that your account balance is sufficient.</li>
-     * <li><strong>Down</strong>: downgrades the instance type. When the instance type specified in InstanceType is lower than the current instance type, set Direction to Down.</li>
+     * <li><strong>Up</strong> (default): upgrades the instance type. Make sure that the balance of your payment method is sufficient.</li>
+     * <li><strong>Down</strong>: downgrades the instance type. When the instance type specified by InstanceType is lower than the current instance type, set Direction to Down.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,10 +62,10 @@ public class ModifyRCInstanceRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>Specifies whether to perform a precheck on the instance creation operation. Valid values:</p>
+     * <p>Specifies whether to perform a precheck on this operation. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a precheck without creating an instance. Check items include request parameters, request format, service limits, and inventory.</li>
-     * <li><strong>false</strong>: sends a normal request and directly creates the instance after the request passes the precheck. This is the default value.</li>
+     * <li><strong>true</strong>: performs a precheck without modifying the instance. The system checks items such as request parameters, request format, service limits, and inventory.</li>
+     * <li><strong>false</strong>: sends a normal request and modifies the instance directly after the request passes the precheck. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +84,7 @@ public class ModifyRCInstanceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The destination instance type. For more information about the instance types supported by RDS Target instances, see <a href="https://help.aliyun.com/document_detail/2844823.html">RDS Target instance types</a>.</p>
+     * <p>The destination instance type. For more information about the resource specifications supported by ApsaraDB RDS Target instances, see <a href="https://help.aliyun.com/document_detail/2844823.html">ApsaraDB RDS Target instance types</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>mysql.i8.large.2cm</p>
@@ -98,7 +104,7 @@ public class ModifyRCInstanceRequest extends TeaModel {
     /**
      * <p>The restart time of the instance.</p>
      * <ul>
-     * <li>If <strong>RebootWhenFinished</strong> is set to <strong>false</strong> and the instance is in the <strong>Running</strong> state, you <strong>must</strong> specify a restart time within 48 hours.</li>
+     * <li>If RebootWhenFinished is set to <strong>false</strong> and the instance is in the <strong>Running</strong> state, you <strong>must</strong> specify a restart time within 48 hours.</li>
      * <li>Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</li>
      * </ul>
      * 
@@ -111,11 +117,11 @@ public class ModifyRCInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to immediately restart the instance after the instance type change is complete. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: restarts the instance immediately. This is the default value.</li>
-     * <li><strong>false</strong>: does not restart the instance immediately.</li>
+     * <li><strong>true</strong>: yes. This is the default value.</li>
+     * <li><strong>false</strong>: no.</li>
      * </ul>
      * <blockquote>
-     * <p>If the instance is in the <strong>Stopped</strong> state, it remains in the Stopped state and is not restarted even if you set RebootWhenFinished to true.</p>
+     * <p>If the instance is in the <strong>Stopped</strong> state, it remains in the original state and is not restarted even if you set RebootWhenFinished=true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

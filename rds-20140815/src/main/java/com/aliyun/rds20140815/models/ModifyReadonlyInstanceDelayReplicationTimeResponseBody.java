@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyReadonlyInstanceDelayReplicationTimeResponseBody extends TeaModel {
     /**
-     * <p>The instance ID of the read-only instance.</p>
+     * <p>The ID of the read-only instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rr-bp****</p>

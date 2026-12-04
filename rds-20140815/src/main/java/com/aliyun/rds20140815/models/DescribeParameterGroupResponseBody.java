@@ -11,7 +11,7 @@ public class DescribeParameterGroupResponseBody extends TeaModel {
     public DescribeParameterGroupResponseBodyRelatedCustinsInfo relatedCustinsInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>498AE8CA-8C81-4A01-AF37-2B902014ED30</p>

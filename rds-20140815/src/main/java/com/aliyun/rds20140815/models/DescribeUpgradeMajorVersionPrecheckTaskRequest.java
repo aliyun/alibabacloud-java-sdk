@@ -21,7 +21,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number of the check report for the major version upgrade.</p>
+     * <p>The page number of the pre-check report for the major engine version upgrade.</p>
      * <p>Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,8 @@ public class DescribeUpgradeMajorVersionPrecheckTaskRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for the check report before a major engine version upgrade. Valid values:</p>
+     * <p>The number of entries to return on each page for the pre-check report of the major engine version upgrade.</p>
+     * <p>Valid values:</p>
      * <ul>
      * <li>30 (default)</li>
      * <li>50</li>
@@ -51,7 +52,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The target major engine version of target instance. The value must be later than the current major engine version of target instance.</p>
+     * <p>The major engine version of the target instance. The value must be later than the major engine version of the current instance.</p>
      * 
      * <strong>example:</strong>
      * <p>12.0</p>
@@ -60,7 +61,7 @@ public class DescribeUpgradeMajorVersionPrecheckTaskRequest extends TeaModel {
     public String targetMajorVersion;
 
     /**
-     * <p>The ID of the pre-upgrade check task. You can obtain the task ID from the <strong>TaskId</strong> response parameter after you call the UpgradeDBInstanceMajorVersionPrecheck operation to perform a pre-upgrade check.</p>
+     * <p>The ID of the pre-check task for the major engine version upgrade. After you call the UpgradeDBInstanceMajorVersionPrecheck operation to perform a pre-check, you can obtain the task ID from the <strong>TaskId</strong> response parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>416980000</p>

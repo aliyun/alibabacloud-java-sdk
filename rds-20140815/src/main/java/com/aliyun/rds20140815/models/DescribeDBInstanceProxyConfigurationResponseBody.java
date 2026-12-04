@@ -26,7 +26,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;check_interval_seconds\&quot;:\&quot;0\&quot;,\&quot;max_failed_login_attempts\&quot;:\&quot;0\&quot;,\&quot;blocking_seconds\&quot;:\&quot;0\&quot;,\&quot;status\&quot;:\&quot;Disable\&quot;}</p>
+     * <p>{&quot;check_interval_seconds&quot;:&quot;0&quot;,&quot;max_failed_login_attempts&quot;:&quot;0&quot;,&quot;blocking_seconds&quot;:&quot;0&quot;,&quot;status&quot;:&quot;Disable&quot;}</p>
      */
     @NameInMap("AttacksProtectionConfiguration")
     public String attacksProtectionConfiguration;
@@ -42,7 +42,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
      * </code></pre>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;status\&quot;:\&quot;Disable\&quot;}</p>
+     * <p>{&quot;status&quot;:&quot;Disable&quot;}</p>
      */
     @NameInMap("PersistentConnectionsConfiguration")
     public String persistentConnectionsConfiguration;
@@ -67,7 +67,7 @@ public class DescribeDBInstanceProxyConfigurationResponseBody extends TeaModel {
      * </code></pre>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;status\&quot;:\&quot;Enable\&quot;}</p>
+     * <p>{&quot;status&quot;:&quot;Enable&quot;}</p>
      */
     @NameInMap("TransparentSwitchConfiguration")
     public String transparentSwitchConfiguration;

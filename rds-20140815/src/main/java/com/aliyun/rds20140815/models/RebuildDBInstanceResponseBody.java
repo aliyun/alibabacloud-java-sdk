@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RebuildDBInstanceResponseBody extends TeaModel {
     /**
-     * <p>The queue number for the rebuild. When the number is 0, the rebuild migration starts.</p>
+     * <p>The queue number for the rebuild task. When the number is 0, the rebuild and migration process starts.</p>
      * 
      * <strong>example:</strong>
      * <p>3298015</p>
@@ -14,7 +14,7 @@ public class RebuildDBInstanceResponseBody extends TeaModel {
     public Integer migrationId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>355DA57C-8CC4-40AB-B3F8-B684BA32EB9E</p>
@@ -23,7 +23,7 @@ public class RebuildDBInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>208676661</p>

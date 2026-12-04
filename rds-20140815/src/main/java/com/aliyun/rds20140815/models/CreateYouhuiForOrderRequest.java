@@ -18,7 +18,7 @@ public class CreateYouhuiForOrderRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The promotion ID. You can call the GetResourcePrice operation to obtain the promotion ID.</p>
+     * <p>The promotion ID. You can obtain this ID by calling the GetResourcePrice operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class CreateYouhuiForOrderRequest extends TeaModel {
     public Long promotionId;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query region IDs.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

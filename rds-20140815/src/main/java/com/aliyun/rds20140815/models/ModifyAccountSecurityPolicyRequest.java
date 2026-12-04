@@ -26,9 +26,9 @@ public class ModifyAccountSecurityPolicyRequest extends TeaModel {
     /**
      * <p>The custom account password policy for ApsaraDB RDS for SQL Server. Supported policies:</p>
      * <ul>
-     * <li>Set only the maximum password age. The password must be changed after this period: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MaximumPasswordAge&quot;: &lt;maximum_age&gt;}}</code></li>
-     * <li>Set only the minimum password age. The password cannot be changed again within this period: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MinimumPasswordAge&quot;: &lt;minimum_age&gt;}}</code></li>
-     * <li>Set both the maximum and minimum password ages: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MaximumPasswordAge&quot;: &lt;maximum_age&gt;, &quot;MinimumPasswordAge&quot;: &lt;minimum_age&gt;}}</code></li>
+     * <li>Specify only the maximum password age, after which the password must be changed: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MaximumPasswordAge&quot;: maximum age}}</code></li>
+     * <li>Specify only the minimum password age, during which the password cannot be changed: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MaximumPasswordAge&quot;: minimum age}}</code></li>
+     * <li>Specify both the maximum and minimum password ages: <code>{&quot;accountSecurityPolicy&quot;: {&quot;MaximumPasswordAge&quot;: maximum age, &quot;MinimumPasswordAge&quot;: minimum age}}</code></li>
      * </ul>
      * <blockquote>
      * <p>The minimum password age (valid values: 0 to 998) cannot be greater than the maximum password age (valid values: 0 to 999).</p>

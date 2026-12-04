@@ -14,7 +14,7 @@ public class DescribeDBInstanceIpHostnameResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The internal IP addresses and hostnames of the underlying ECS instances for the ApsaraDB RDS for SQL Server instance, including the primary and secondary instances. Format: <code>ip1,hostname1;ip2,hostname2</code>.</p>
+     * <p>The internal IP addresses and ECS hostnames of the underlying ECS instances where the ApsaraDB RDS for SQL Server instance is deployed, including the primary and secondary instances. Format: <code>ip1,hostname1;ip2,hostname2</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.xx.xx,sd<strong><strong>B;172.16.xx.xx,sd</strong></strong>A</p>

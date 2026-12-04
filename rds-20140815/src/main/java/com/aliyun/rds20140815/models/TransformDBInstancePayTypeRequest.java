@@ -7,8 +7,8 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enables auto-renewal.</li>
-     * <li><strong>false</strong>: Disables auto-renewal.</li>
+     * <li><strong>true</strong>: enables auto-renewal.</li>
+     * <li><strong>false</strong>: disables auto-renewal.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -26,8 +26,8 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to use vouchers to offset fees. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Uses vouchers.</li>
-     * <li><strong>false</strong>: Does not use vouchers. This is the default value.</li>
+     * <li><strong>true</strong>: uses vouchers.</li>
+     * <li><strong>false</strong>: does not use vouchers. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     public Boolean autoUseCoupon;
 
     /**
-     * <p>The extended business parameters.</p>
+     * <p>The business extension parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -46,7 +46,7 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     public String businessInfo;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request and prevents duplicate requests. The client generates the value of this parameter. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -55,7 +55,7 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,8 +73,8 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     /**
      * <p>The billing method to which the instance is changed. Valid values:</p>
      * <ul>
-     * <li><strong>Postpaid</strong>: Pay-as-you-go.</li>
-     * <li><strong>Prepaid</strong>: Subscription.</li>
+     * <li><strong>Postpaid</strong>: pay-as-you-go</li>
+     * <li><strong>Prepaid</strong>: subscription</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -85,10 +85,10 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The subscription type of the subscription instance. Valid values:</p>
+     * <p>Specifies the subscription type of the subscription instance. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong>: Yearly subscription.</li>
-     * <li><strong>Month</strong>: Monthly subscription.</li>
+     * <li><strong>Year</strong>: yearly subscription</li>
+     * <li><strong>Month</strong>: monthly subscription</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is required if the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>
@@ -116,10 +116,10 @@ public class TransformDBInstancePayTypeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The subscription duration. Valid values:</p>
+     * <p>Specifies the subscription duration. Valid values:</p>
      * <ul>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, the value of the UsedTime parameter ranges from <strong>1</strong> to <strong>5</strong>.</li>
-     * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, the value of the UsedTime parameter ranges from <strong>1</strong> to <strong>11</strong>.</li>
+     * <li>If the <strong>Period</strong> parameter is set to <strong>Year</strong>, set the value to <strong>1</strong> to <strong>5</strong>.</li>
+     * <li>If the <strong>Period</strong> parameter is set to <strong>Month</strong>, set the value to <strong>1</strong> to <strong>11</strong>.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is required if the <strong>PayType</strong> parameter is set to <strong>Prepaid</strong>.</p>

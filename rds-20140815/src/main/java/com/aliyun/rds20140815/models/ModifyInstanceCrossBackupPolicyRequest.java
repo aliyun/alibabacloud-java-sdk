@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the overall cross-region backup feature, which includes data backup and log backup. Valid values:</p>
+     * <p>Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: disabled</li>
-     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: disabled.</li>
+     * <li><strong>1</strong>: enabled.</li>
      * </ul>
      * <blockquote>
      * <p>When you enable cross-region backup, you must specify the destination region ID.</p>
@@ -21,7 +21,7 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public String backupEnabled;
 
     /**
-     * <p>The ID of the destination region for cross-region backup.</p>
+     * <p>The ID of the destination region for cross-region backups.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -30,7 +30,7 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public String crossBackupRegion;
 
     /**
-     * <p>The retention type of cross-region backups. Only <strong>1</strong> is supported, which indicates that all backups are retained.</p>
+     * <p>The retention type for cross-region backups. Valid value: <strong>1</strong>, which indicates that all backups are retained.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -49,13 +49,13 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to enable cross-region log backup. Valid values:</p>
+     * <p>Specifies whether to enable the cross-region log backup switch. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: disabled</li>
-     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: disabled.</li>
+     * <li><strong>1</strong>: enabled.</li>
      * </ul>
      * <blockquote>
-     * <p>You can configure this parameter only when the overall cross-region backup feature is enabled.</p>
+     * <p>You can configure this parameter only when the overall cross-region backup switch is enabled.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The retention method for cross-region backups. Only <strong>1</strong> is supported, which indicates that backups are retained based on a specified retention period.</p>
+     * <p>The retention method for cross-region backups. Valid value: <strong>1</strong>, which indicates that backups are retained based on a specified retention period.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public Integer retentType;
 
     /**
-     * <p>The retention period of cross-region backups. Valid values: <strong>7 to 1825</strong>. Unit: days.</p>
+     * <p>The number of days to retain cross-region backups. Valid values: <strong>7 to 1825</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>

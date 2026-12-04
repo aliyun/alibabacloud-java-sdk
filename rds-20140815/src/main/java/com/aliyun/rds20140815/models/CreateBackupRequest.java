@@ -7,15 +7,15 @@ public class CreateBackupRequest extends TeaModel {
     /**
      * <p>The backup method. Valid values:</p>
      * <ul>
-     * <li><strong>Logical</strong>: logical backup (supported only for ApsaraDB RDS for MySQL instances with local SSDs)</li>
-     * <li><strong>Physical</strong>: physical backup (supported for ApsaraDB RDS for MySQL instances with local SSDs, ApsaraDB RDS for SQL Server, and ApsaraDB RDS for PostgreSQL)</li>
-     * <li><strong>Snapshot</strong>: snapshot backup (supported for ApsaraDB RDS for MySQL instances with cloud disks, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for MariaDB)</li>
+     * <li><strong>Logical</strong>: logical backup. This value is supported only for ApsaraDB RDS for MySQL instances with local SSDs.</li>
+     * <li><strong>Physical</strong>: physical backup. This value is supported for ApsaraDB RDS for MySQL instances with local SSDs, ApsaraDB RDS for SQL Server instances, and ApsaraDB RDS for PostgreSQL instances.</li>
+     * <li><strong>Snapshot</strong>: snapshot backup. This value is supported for ApsaraDB RDS for MySQL instances with cloud disks, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for MariaDB instances.</li>
      * </ul>
      * <p>Default value: <strong>Physical</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li>When you use logical backup, the database must contain data.</li>
-     * <li>ApsaraDB RDS for MariaDB instances support only snapshot backup, but you must set this parameter to <strong>Physical</strong>.</li>
+     * <li>When you use logical backup, the databases must contain data.</li>
+     * <li>ApsaraDB RDS for MariaDB instances support only snapshot backup. However, you must set this parameter to <strong>Physical</strong> for these instances.</li>
      * </ul>
      * </blockquote>
      * 
@@ -26,9 +26,10 @@ public class CreateBackupRequest extends TeaModel {
     public String backupMethod;
 
     /**
+     * <p>The retention period of the backup set.</p>
      * <ul>
-     * <li><strong>SQL Server</strong>: When the BackupStrategy parameter is set to db, the BackupMethod parameter is set to Physical, and the BackupType parameter is set to FullBackup, you can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).</li>
-     * <li><strong>MySQL</strong>: You can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).</li>
+     * <li><strong>ApsaraDB RDS for SQL Server</strong>: When the BackupStrategy parameter is set to db, the BackupMethod parameter is set to Physical, and the BackupType parameter is set to FullBackup, you can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).</li>
+     * <li><strong>ApsaraDB RDS for MySQL</strong>: You can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,8 +41,8 @@ public class CreateBackupRequest extends TeaModel {
     /**
      * <p>The backup strategy. Valid values:</p>
      * <ul>
-     * <li><strong>db</strong>: database-level backup</li>
-     * <li><strong>instance</strong>: instance-level backup</li>
+     * <li><strong>db</strong>: database-level backup.</li>
+     * <li><strong>instance</strong>: instance-level backup.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter takes effect only when the following conditions are met:</p>
@@ -60,8 +61,8 @@ public class CreateBackupRequest extends TeaModel {
     /**
      * <p>The backup type for ApsaraDB RDS for SQL Server instances. Valid values:</p>
      * <ul>
-     * <li><strong>Auto</strong> (default): automatically selects full backup or incremental backup</li>
-     * <li><strong>FullBackup</strong>: full backup</li>
+     * <li><strong>Auto</strong>: The system automatically selects full backup or incremental backup. This is the default value.</li>
+     * <li><strong>FullBackup</strong>: full backup.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter takes effect only when the <strong>BackupMethod</strong> parameter is set to <strong>Physical</strong>.</p>
@@ -74,7 +75,7 @@ public class CreateBackupRequest extends TeaModel {
     public String backupType;
 
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +85,7 @@ public class CreateBackupRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of databases. Separate multiple databases with commas (,).</p>
+     * <p>The names of the databases. Separate multiple database names with commas (,).</p>
      * <blockquote>
      * <p>This parameter takes effect only when the <strong>BackupStrategy</strong> parameter is set to <strong>db</strong>.</p>
      * </blockquote>

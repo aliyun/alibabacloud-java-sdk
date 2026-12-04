@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBProxyInstanceKernelVersionRequest extends TeaModel {
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class UpgradeDBProxyInstanceKernelVersionRequest extends TeaModel {
     /**
      * <p>The specified time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>If you set <strong>UpgradeTime</strong> to <strong>SpecifyTime</strong>, you must specify this parameter.</p>
+     * <p>This parameter is required when <strong>UpgradeTime</strong> is set to <strong>SpecifyTime</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class UpgradeDBProxyInstanceKernelVersionRequest extends TeaModel {
     public String targetMinorVersion;
 
     /**
-     * <p>The time when you want to perform the upgrade. Valid values:</p>
+     * <p>The time when the upgrade is performed. Valid values:</p>
      * <ul>
      * <li><strong>MaintainTime</strong> (default): The upgrade is performed within the <a href="https://help.aliyun.com/document_detail/610402.html">maintenance window</a>.</li>
      * <li><strong>Immediate</strong>: The upgrade is performed immediately.</li>

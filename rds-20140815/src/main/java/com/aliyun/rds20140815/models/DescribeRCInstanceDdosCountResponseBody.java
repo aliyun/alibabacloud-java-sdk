@@ -42,7 +42,7 @@ public class DescribeRCInstanceDdosCountResponseBody extends TeaModel {
 
     public static class DescribeRCInstanceDdosCountResponseBodyDdosCount extends TeaModel {
         /**
-         * <p>The number of instances under blackhole filtering.</p>
+         * <p>The number of instances that are in the blackhole filtering status.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -51,7 +51,7 @@ public class DescribeRCInstanceDdosCountResponseBody extends TeaModel {
         public String blackholeCount;
 
         /**
-         * <p>The number of instances that are undergoing traffic scrubbing.</p>
+         * <p>The number of instances for which traffic is being scrubbed.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

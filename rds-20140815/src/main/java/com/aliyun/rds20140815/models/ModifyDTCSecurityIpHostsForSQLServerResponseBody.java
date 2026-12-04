@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends TeaModel {
     /**
-     * <p>The ApsaraDB RDS instance ID.</p>
+     * <p>The instance ID of the ApsaraDB RDS instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf6wjk5****</p>
@@ -14,10 +14,10 @@ public class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The result of configuring the whitelist. Valid values:</p>
+     * <p>The result of setting the whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>Success</strong>: The configuration is successful.</li>
-     * <li><strong>Fail</strong>: The configuration failed.</li>
+     * <li><strong>Success</strong>: The whitelist is set.</li>
+     * <li><strong>Fail</strong>: The whitelist fails to be set.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class ModifyDTCSecurityIpHostsForSQLServerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task ID of the configuration task.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>178968983</p>

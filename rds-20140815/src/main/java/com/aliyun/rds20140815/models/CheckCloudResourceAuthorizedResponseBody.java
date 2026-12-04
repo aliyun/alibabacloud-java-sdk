@@ -27,7 +27,7 @@ public class CheckCloudResourceAuthorizedResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The global resource descriptor of the role, which is used to specify a specific role. For details, see <a href="https://help.aliyun.com/document_detail/93689.html">RAM role overview</a>.</p>
+     * <p>The global resource descriptor of the role, used to specify a specific role. For details, see <a href="https://help.aliyun.com/document_detail/93689.html">RAM role overview</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::1406926****:role/aliyunrdsinstanceencryptiondefaultrole</p>

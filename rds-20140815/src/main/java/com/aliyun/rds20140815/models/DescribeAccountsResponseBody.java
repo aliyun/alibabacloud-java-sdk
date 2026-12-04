@@ -35,7 +35,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The time when the super administrator (SA) account was first activated. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+     * <p>The time when the privileged account was enabled for the first time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).</p>
      * <blockquote>
      * <p>This parameter is returned only for ApsaraDB RDS for SQL Server instances.</p>
      * </blockquote>
@@ -47,13 +47,13 @@ public class DescribeAccountsResponseBody extends TeaModel {
     public String systemAdminAccountFirstActivationTime;
 
     /**
-     * <p>Indicates whether the super administrator (SA) account is activated. Valid values:</p>
+     * <p>Specifies whether the privileged account is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: Activated.</li>
-     * <li><strong>False</strong>: Not activated.</li>
+     * <li><strong>True</strong>: The account is enabled.</li>
+     * <li><strong>False</strong>: The account is not enabled.</li>
      * </ul>
      * <blockquote>
-     * <p>Only ApsaraDB RDS for SQL Server instances support the <a href="https://help.aliyun.com/document_detail/170736.html">super administrator (SA) account</a>, and this parameter has a return value. For instances of other engines, the return value is empty.</p>
+     * <p>Only ApsaraDB RDS for SQL Server instances support <a href="https://help.aliyun.com/document_detail/170736.html">privileged accounts</a> and return a value for this parameter. Instances of other database engines return an empty value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class DescribeAccountsResponseBody extends TeaModel {
     public String systemAdminAccountStatus;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

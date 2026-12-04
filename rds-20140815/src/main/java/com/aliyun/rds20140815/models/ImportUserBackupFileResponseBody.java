@@ -17,7 +17,7 @@ public class ImportUserBackupFileResponseBody extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>A140DD14-DCC9-4548-9C72-52A49A58A310</p>
@@ -26,7 +26,7 @@ public class ImportUserBackupFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the user backup is imported. If the import is successful, <strong>true</strong> is returned. Otherwise, an error message is returned.</p>
+     * <p>Indicates whether the user backup was imported. If the import was successful, <strong>true</strong> is returned. Otherwise, an error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

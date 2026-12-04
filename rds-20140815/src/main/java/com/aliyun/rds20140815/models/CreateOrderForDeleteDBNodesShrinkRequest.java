@@ -6,15 +6,11 @@ import com.aliyun.tea.*;
 public class CreateOrderForDeleteDBNodesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
-     * <ol>
-     * <li><p><strong>true</strong>: enables automatic payment. You must ensure that your account balance is sufficient.</p>
-     * </li>
-     * <li><p><strong>false</strong>: generates an unpaid order without deducting fees.</p>
-     * </li>
-     * </ol>
-     * <blockquote>
-     * <p>Default value: true. If your payment method has an insufficient balance, you can change the Settings of the AutoPay parameter to false. In this case, an unpaid order is generated, and you can logon to the ApsaraDB RDS console to pay for the order.</p>
-     * </blockquote>
+     * <ul>
+     * <li><strong>true</strong>: Enables automatic payment. You must ensure that your account balance is sufficient.</li>
+     * <li><strong>false</strong>: Generates an unpaid order without deducting fees.</li>
+     * </ul>
+     * <p>Default value: true. If your payment method has an insufficient balance, you can set the AutoPay parameter to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +28,7 @@ public class CreateOrderForDeleteDBNodesShrinkRequest extends TeaModel {
     public String businessInfo;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 characters in length and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCzxxxxxxx</p>
@@ -76,8 +72,7 @@ public class CreateOrderForDeleteDBNodesShrinkRequest extends TeaModel {
     public String DBNodeIdShrink;
 
     /**
-     * <p>The current database engine version. Valid values:</p>
-     * <p>MySQL: <strong>5.5, 5.6, 5.7, and 8.0</strong></p>
+     * <p>The current database engine version. Valid values for MySQL: <strong>5.5</strong>, <strong>5.6</strong>, <strong>5.7</strong>, and <strong>8.0</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>5.7</p>

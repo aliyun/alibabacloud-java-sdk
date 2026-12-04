@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether native replication mode is enabled. Valid values:</p>
+     * <p>Indicates whether the native replication mode is enabled. Valid values:</p>
      * <ul>
      * <li><strong>ON</strong>: Enabled.</li>
      * <li><strong>OFF</strong>: Disabled.</li>
@@ -18,7 +18,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
     public String externalReplication;
 
     /**
-     * <p>The executed global transaction identifier.</p>
+     * <p>The executed global transaction identifier (GTID).</p>
      * 
      * <strong>example:</strong>
      * <p>bd2a34b9-8b8d-11ef-8917-00163e1298b9:1-20567</p>
@@ -27,7 +27,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
     public String gtidExecuted;
 
     /**
-     * <p>The import status, which indicates whether full data is successfully imported.</p>
+     * <p>The import status, which indicates whether the full data is successfully imported.</p>
      * 
      * <strong>example:</strong>
      * <p>COMPLETED</p>
@@ -217,7 +217,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
         public String channelName;
 
         /**
-         * <p>The executed GTID set.</p>
+         * <p>The set of executed GTIDs.</p>
          * 
          * <strong>example:</strong>
          * <p>bd2a34b9-8b8d-11ef-8917-00163e1298b9:1-20567</p>
@@ -247,7 +247,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
          * <p>The last error message of the I/O thread.</p>
          * 
          * <strong>example:</strong>
-         * <p>error connecting to master \&quot;<a href="mailto:user@192.0.2.1">user@192.0.2.1</a>:3306\&quot; - retry-time: 60  retries: 5</p>
+         * <p>error connecting to master &quot;<a href="mailto:user@192.0.2.1">user@192.0.2.1</a>:3306&quot; - retry-time: 60  retries: 5</p>
          */
         @NameInMap("LastIoError")
         public String lastIoError;
@@ -265,13 +265,13 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
          * <p>The last error message of the SQL thread.</p>
          * 
          * <strong>example:</strong>
-         * <p>Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction \&quot;00000000-0000-0000-0000-000000000000:1\&quot; at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.</p>
+         * <p>Coordinator stopped because there were error(s) in the worker(s). The most recent failure being: Worker 1 failed executing transaction &quot;00000000-0000-0000-0000-000000000000:1&quot; at source log mysql-bin.000001, end_log_pos 12345. See error log and/or performance_schema.replication_applier_status_by_worker table for more details about this failure or others, if any.</p>
          */
         @NameInMap("LastSqlError")
         public String lastSqlError;
 
         /**
-         * <p>The address of the primary database.</p>
+         * <p>The address of the primary instance.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.10.100</p>
@@ -280,7 +280,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
         public String masterHost;
 
         /**
-         * <p>The account of the primary database.</p>
+         * <p>The account of the primary instance.</p>
          * 
          * <strong>example:</strong>
          * <p>repl_user</p>
@@ -289,7 +289,7 @@ public class DescribeDBInstanceReplicationResponseBody extends TeaModel {
         public String masterUser;
 
         /**
-         * <p>The UUID of the primary database.</p>
+         * <p>The UUID of the primary instance.</p>
          * 
          * <strong>example:</strong>
          * <p>bd2a34b9-8b8d-11ef-8917-00163e1298b9</p>

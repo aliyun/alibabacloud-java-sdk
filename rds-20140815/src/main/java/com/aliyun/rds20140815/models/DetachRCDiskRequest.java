@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DetachRCDiskRequest extends TeaModel {
     /**
-     * <p>A reserved parameter. This parameter is not supported.</p>
+     * <p>A reserved parameter that is not currently supported.</p>
      * 
      * <strong>example:</strong>
      * <p>none</p>
@@ -14,7 +14,7 @@ public class DetachRCDiskRequest extends TeaModel {
     public Boolean deleteWithInstance;
 
     /**
-     * <p>The ID of the cloud disk to detach.</p>
+     * <p>The ID of the cloud disk to be detached.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

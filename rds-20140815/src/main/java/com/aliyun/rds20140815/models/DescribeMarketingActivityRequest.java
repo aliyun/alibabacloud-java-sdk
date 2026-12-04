@@ -15,9 +15,10 @@ public class DescribeMarketingActivityRequest extends TeaModel {
     public Long aliUid;
 
     /**
+     * <p>The business ID. Valid values:</p>
      * <ul>
-     * <li>China site: 26842</li>
-     * <li>International site: 26888</li>
+     * <li>26842: Chinese mainland.</li>
+     * <li>26888: International.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +28,7 @@ public class DescribeMarketingActivityRequest extends TeaModel {
     public String bid;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. It cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCzxxxxxxx</p>

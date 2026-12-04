@@ -16,8 +16,8 @@ public class DescribeBackupsRequest extends TeaModel {
     /**
      * <p>The backup mode. Valid values:</p>
      * <ul>
-     * <li><strong>Automated</strong>: automatic backup</li>
-     * <li><strong>Manual</strong>: manual backup</li>
+     * <li><strong>Automated</strong>: Automatic backup.</li>
+     * <li><strong>Manual</strong>: Manual backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,8 +42,8 @@ public class DescribeBackupsRequest extends TeaModel {
     /**
      * <p>The backup type. Valid values:</p>
      * <ul>
-     * <li><strong>FullBackup</strong>: full backup</li>
-     * <li><strong>IncrementalBackup</strong>: incremental backup</li>
+     * <li><strong>FullBackup</strong>: Full backup.</li>
+     * <li><strong>IncrementalBackup</strong>: Incremental backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class DescribeBackupsRequest extends TeaModel {
     public String backupType;
 
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
+     * <p>The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,7 +65,7 @@ public class DescribeBackupsRequest extends TeaModel {
     /**
      * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>When you call this operation to query backup sets, keep the time range short. A long time range may cause a timeout.</p>
+     * <p>To prevent timeouts, specify a shorter time range when you call this operation to query backup sets.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,7 +75,7 @@ public class DescribeBackupsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The page number. Valid values: an integer greater than 0 and less than or equal to the maximum integer value.</p>
+     * <p>The page number. Valid values: integers greater than 0 and less than or equal to the maximum integer value.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>

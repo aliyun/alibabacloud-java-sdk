@@ -75,7 +75,7 @@ public class DescribeParameterTimedScheduleTaskResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The effective period of the parameter modification.</p>
+         * <p>The effective period of the parameter modifications.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-06T09:24:00Z</p>
@@ -84,7 +84,7 @@ public class DescribeParameterTimedScheduleTaskResponseBody extends TeaModel {
         public String switchTime;
 
         /**
-         * <p>The ID of the scheduled parameter modification task.</p>
+         * <p>The ID of the scheduled task for modifying parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>27056921</p>

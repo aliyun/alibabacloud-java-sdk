@@ -50,7 +50,7 @@ public class ModifyWhitelistTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. The ID is unique for each request and can be used for troubleshooting.</p>
+     * <p>The ID of the request. Each request has a unique ID to facilitate troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>08A3B71B-FE08-4B03-974F-CC7EA6DB1828</p>
@@ -61,8 +61,8 @@ public class ModifyWhitelistTemplateResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -128,8 +128,8 @@ public class ModifyWhitelistTemplateResponseBody extends TeaModel {
         /**
          * <p>The returned status. Valid values:</p>
          * <ul>
-         * <li><strong>ok</strong>: Normal response.</li>
-         * <li><strong>error</strong>: Error response.</li>
+         * <li><strong>ok</strong>: Normal.</li>
+         * <li><strong>error</strong>: Error.</li>
          * </ul>
          * 
          * <strong>example:</strong>

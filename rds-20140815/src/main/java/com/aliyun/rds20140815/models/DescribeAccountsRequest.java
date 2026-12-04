@@ -14,9 +14,9 @@ public class DescribeAccountsRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to obtain the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
      * <blockquote>
-     * <p>SQL Server 2017 Cluster Edition instances are not supported.</p>
+     * <p>ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -27,7 +27,7 @@ public class DescribeAccountsRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The page number. Default value: <strong>1</strong>. The value must be a positive integer that does not exceed the maximum value of the Integer data type.</p>
+     * <p>The page number. Default value: <strong>1</strong>. The value must be a positive integer that does not exceed the maximum value of the Integer type.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

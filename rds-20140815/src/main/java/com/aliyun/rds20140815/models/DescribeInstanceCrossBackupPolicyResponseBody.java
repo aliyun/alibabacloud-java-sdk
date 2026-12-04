@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     /**
-     * <p>The status of the cross-region backup feature. Valid values:</p>
+     * <p>Indicates whether the cross-region backup feature is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>Disable</strong>: disabled.</li>
-     * <li><strong>Enable</strong>: enabled.</li>
+     * <li><strong>Disable</strong>: Disabled.</li>
+     * <li><strong>Enable</strong>: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String crossBackupRegion;
 
     /**
-     * <p>The storage type for cross-region backup. Default value: <strong>1</strong>, which indicates that each backup is retained.</p>
+     * <p>The retention type of cross-region backups. Default value: <strong>1</strong>, which indicates that all backups are retained.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -45,9 +45,9 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String crossBackupType;
 
     /**
-     * <p>The instance name. The name is 2 to 256 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter or a Chinese character.</p>
+     * <p>The instance name. The name must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).</p>
      * <blockquote>
-     * <p>The name cannot start with http:// or https://.</p>
+     * <p>It cannot start with http:// or https://.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The instance status. For more information, see <a href="https://help.aliyun.com/document_detail/26315.html">Instance states</a>.</p>
+     * <p>The instance status. For more information, see <a href="https://help.aliyun.com/document_detail/26315.html">Instance statuses</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
@@ -97,9 +97,9 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
      * <ul>
      * <li><strong>Unlock</strong>: The instance is not locked.</li>
      * <li><strong>ManualLock</strong>: The instance is manually locked.</li>
-     * <li><strong>LockByExpiration</strong>: The instance is automatically locked due to instance expiration.</li>
+     * <li><strong>LockByExpiration</strong>: The instance is automatically locked because it has expired.</li>
      * <li><strong>LockByRestoration</strong>: The instance is automatically locked before a rollback.</li>
-     * <li><strong>LockByDiskQuota</strong>: The instance is automatically locked because the storage space is exhausted. The instance is inaccessible.</li>
+     * <li><strong>LockByDiskQuota</strong>: The instance is automatically locked because its storage space is exhausted. In this case, the instance is inaccessible.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,10 +109,10 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String lockMode;
 
     /**
-     * <p>The status of the cross-region log backup feature. Valid values:</p>
+     * <p>Indicates whether cross-region log backup is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>Disable</strong>: disabled.</li>
-     * <li><strong>Enable</strong>: enabled.</li>
+     * <li><strong>Disable</strong>: Disabled.</li>
+     * <li><strong>Enable</strong>: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The retention method for cross-region backup. Default value: <strong>1</strong>, which indicates that backups are retained based on the specified retention period.</p>
+     * <p>The retention method for cross-region backups. Default value: <strong>1</strong>, which indicates that backups are retained based on a specified retention period.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -158,7 +158,7 @@ public class DescribeInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public Integer retentType;
 
     /**
-     * <p>The number of days for which cross-region backups are retained. Valid values: <strong>7 to 1825</strong>.</p>
+     * <p>The retention period of cross-region backups. Valid values: <strong>7 to 1825</strong>. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>

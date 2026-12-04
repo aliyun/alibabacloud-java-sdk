@@ -43,7 +43,7 @@ public class EvaluateLocalExtendDiskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The storage capacity after scaling. Unit: GB.</p>
+     * <p>The storage capacity after the expansion. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

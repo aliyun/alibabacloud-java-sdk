@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckServiceLinkedRoleResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the service-linked role (SLR) has been created.</p>
+     * <p>Indicates whether a service-linked role (SLR) has been created.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

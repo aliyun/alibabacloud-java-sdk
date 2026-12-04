@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SwitchReplicationLinkResponseBody extends TeaModel {
     /**
-     * <p>The instance ID of the disaster recovery instance.</p>
+     * <p>The disaster recovery instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>135****</p>

@@ -8,14 +8,13 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public Boolean allowDDL;
 
     /**
-     * <p>Specifies when to execute statistics collection for the database.
-     * Valid values:</p>
+     * <p>The time when statistics information is collected for the database.</p>
      * <ul>
-     * <li><strong>Before</strong>: collects statistics before the cutover. This ensures business stability. If the data volume of the instance is too large, the upgrade may take a long time.</li>
-     * <li><strong>After</strong>: collects statistics after the cutover. This accelerates the instance upgrade. Accessing tables for which no statistics are generated after the upgrade may lead to inaccurate execution plans and even database breakdown during peak hours.</li>
+     * <li><strong>Before</strong>: Collects statistics information before the switchover. This ensures business stability. If the instance has a large data volume, the upgrade may take a long time.</li>
+     * <li><strong>After</strong>: Collects statistics information after the switchover. This speeds up the instance upgrade. Accessing tables for which no statistics information is generated after the upgrade may result in inaccurate execution plans and even database breakdown during peak hours.</li>
      * </ul>
      * <blockquote>
-     * <p>For scenarios where no cutover is performed, collecting statistics before the cutover means collecting statistics before the new instance enables read and write operations, and collecting statistics after the cutover means collecting statistics after the new instance enables read and write operations.</p>
+     * <p>If you do not perform a switchover, collecting statistics information before the switchover means collecting statistics information before the new instance enables read and write operations, and collecting statistics information after the switchover means collecting statistics information after the new instance enables read and write operations.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -25,19 +24,19 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String collectStatMode;
 
     /**
-     * <p>An internal reserved field. You do not need to specify this parameter.</p>
+     * <p>An internal reserved parameter. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
-     * <p>An internal reserved field. You do not need to specify this parameter</p>
+     * <p>An internal reserved parameter. You do not need to configure this parameter</p>
      */
     @NameInMap("CustomExtraInfo")
     public String customExtraInfo;
 
     /**
-     * <p>The instance type after the upgrade. The CPU and memory configurations must be greater than or equal to those of the original instance. When <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
-     * <p>For example, if the original instance type is <code>pg.n2.small.2c</code> with 1 core and 2 GB of memory, you can upgrade it to <code>pg.n2.medium.2c</code> with 2 cores and 4 GB of memory.</p>
+     * <p>The instance type after the upgrade. The CPU and memory configurations must be greater than or equal to those of the original instance. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>For example, if the original instance type is <code>pg.n2.small.2c</code> with 1 vCPU and 2 GB of memory, you can upgrade it to <code>pg.n2.medium.2c</code> with 2 vCPUs and 4 GB of memory.</p>
      * <blockquote>
-     * <p>For more information about ApsaraDB RDS for PostgreSQL instance types, see <a href="https://help.aliyun.com/document_detail/276990.html">Primary ApsaraDB RDS for PostgreSQL instance types</a>.</p>
+     * <p>For more information about the instance type codes of ApsaraDB RDS for PostgreSQL, see <a href="https://help.aliyun.com/document_detail/276990.html">Primary ApsaraDB RDS for PostgreSQL instance types</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,7 +46,7 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The ID of the original instance.</p>
+     * <p>The original instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pgm-bp1gm3yh0ht1****</p>
@@ -56,16 +55,16 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The instance storage after the upgrade. Unit: GB. When <strong>UpgradeMode</strong> (upgrade mode) is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>The storage capacity of the instance after the upgrade. Unit: GB. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li><strong>ESSD PL1 cloud disk</strong>: 20 GB to 3,200 GB</li>
-     * <li><strong>ESSD PL2 cloud disk</strong>: 500 GB to 3,200 GB</li>
-     * <li><strong>ESSD PL3 cloud disk</strong>: 1,500 GB to 3,200 GB</li>
-     * <li><strong>premium cloud disk</strong>: 40 GB to 2,000 GB</li>
+     * <li><strong>PL1 ESSD cloud disk</strong>: 20 GB to 3,200 GB</li>
+     * <li><strong>PL2 ESSD cloud disk</strong>: 500 GB to 3,200 GB</li>
+     * <li><strong>PL3 ESSD cloud disk</strong>: 1,500 GB to 3,200 GB</li>
+     * <li><strong>Premium ESSD cloud disk</strong>: 40 GB to 2,000 GB</li>
      * </ul>
      * <blockquote>
-     * <p>When you upgrade the major database version of an instance with premium local SSDs, storage capacity reduction is supported. For more information about the minimum storage capacity, see <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version</a>.</p>
+     * <p>When you perform a major engine version upgrade for an instance with Premium Local SSDs, storage capacity reduction is supported. For more information about the minimum storage capacity that you can select, see <a href="https://help.aliyun.com/document_detail/203309.html">Upgrade the major engine version of the database</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -79,16 +78,16 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
      * <p>Valid values:</p>
      * <ul>
      * <li><strong>cloud_ssd</strong>: standard SSD cloud disk</li>
-     * <li><strong>cloud_essd</strong>: ESSD PL1 cloud disk</li>
-     * <li><strong>cloud_essd2</strong>: ESSD PL2 cloud disk</li>
-     * <li><strong>cloud_essd3</strong>: ESSD PL3 cloud disk</li>
-     * <li><strong>general_essd</strong>: premium cloud disk</li>
+     * <li><strong>cloud_essd</strong>: PL1 ESSD cloud disk</li>
+     * <li><strong>cloud_essd2</strong>: PL2 ESSD cloud disk</li>
+     * <li><strong>cloud_essd3</strong>: PL3 ESSD cloud disk</li>
+     * <li><strong>general_essd</strong>: Premium ESSD cloud disk</li>
      * </ul>
      * <p>The major engine version upgrade feature is based on cloud disk snapshots. The following storage types are supported after the upgrade:</p>
      * <ul>
-     * <li>When the original instance uses standard SSD cloud disks, you can select standard SSD cloud disks.</li>
-     * <li>When the original instance uses ESSD cloud disks, you can select ESSD PL1 cloud disks, ESSD PL2 cloud disks, ESSD PL3 cloud disks, or premium cloud disks.</li>
-     * <li>When the original instance uses premium local SSDs, you can select ESSD PL1 cloud disks, ESSD PL2 cloud disks, ESSD PL3 cloud disks, or premium cloud disks.</li>
+     * <li>If the original instance uses standard SSD cloud disks, you can select standard SSD cloud disks.</li>
+     * <li>If the original instance uses ESSD cloud disks, you can select PL1 ESSD cloud disks, PL2 ESSD cloud disks, PL3 ESSD cloud disks, or Premium ESSD cloud disks.</li>
+     * <li>If the original instance uses Premium Local SSDs, you can select PL1 ESSD cloud disks, PL2 ESSD cloud disks, PL3 ESSD cloud disks, or Premium ESSD cloud disks.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +98,7 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
 
     /**
      * <p>The network type of the instance after the upgrade. Set the value to VPC. Only VPC-connected instances support major engine version upgrades.</p>
-     * <p>If the instance is connected to the classic network, switch the network type to VPC first. For more information about how to view or switch the network type, see <a href="https://help.aliyun.com/document_detail/96761.html">Switch the network type</a>.</p>
+     * <p>If the network type is classic network, switch the network type to VPC first. For more information about how to view or switch the network type, see <a href="https://help.aliyun.com/document_detail/96761.html">Change the network type of an instance</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>VPC</p>
@@ -110,7 +109,7 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     /**
      * <p>The billing method. Set the value to Postpaid, which indicates the pay-as-you-go billing method.</p>
      * <blockquote>
-     * <p>If you want to change the billing method of the instance after the upgrade, see <a href="https://help.aliyun.com/document_detail/96743.html">Switch the billing method from pay-as-you-go to subscription</a>.</p>
+     * <p>If you need to change the billing method of the instance after the upgrade, see <a href="https://help.aliyun.com/document_detail/96743.html">Switch the billing method of an instance from pay-as-you-go to subscription</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -130,7 +129,7 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>You do not need to configure this parameter. It specifies the internal IP address of the target instance. By default, the system automatically allocates an IP address based on the VPCId and vSwitchId parameters.</p>
+     * <p>The internal IP address of the target instance. You do not need to configure this parameter. The system automatically assigns an IP address based on the VPCId and vSwitchId parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.XX.XX</p>
@@ -142,23 +141,23 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The cutover configuration. Specifies whether to switch traffic to the new-version instance based on your business requirements.</p>
+     * <p>The switchover configuration. Specify whether to switch traffic to the new version instance based on your business requirements.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs the cutover and automatic switchover. This option is generally used to execute a formal upgrade after you confirm that your business can run stably on the new version.</li>
-     * <li><strong>false</strong>: does not perform the cutover and does not perform automatic switchover. This option is generally used to test the compatibility of your current business with the new version before a formal upgrade.</li>
+     * <li><strong>true</strong>: Switchover. The system automatically switches traffic. This option is typically used to execute a formal upgrade after you confirm that your business can run stably on the new version.</li>
+     * <li><strong>false</strong>: No switchover. The system does not automatically switch traffic. This option is typically used to test the compatibility of your current business with the new version before a formal upgrade.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If you choose to perform the cutover:<ul>
-     * <li>Backoff is not supported after the cutover. Proceed with caution.</li>
-     * <li>During the switchover procedure, the original instance becomes read-only and your business cannot write data to the instance. Make sure that you execute the cutover during off-peak hours.</li>
-     * <li>If read-only instances are attached to the original instance, you cannot perform the cutover. You can only upgrade the instance without performing the cutover, and the original read-only instances are not cloned. After the upgrade is complete, you must create PostgreSQL read-only instances for the new-version instance.</li>
+     * <li>If you choose to perform automatic switchover:<ul>
+     * <li>No backoff is supported after the switchover. Proceed with caution.</li>
+     * <li>During the switchover procedure, the original instance becomes read-only and data cannot be written. Make sure that you perform the switchover during off-peak hours.</li>
+     * <li>If read-only instances are created for the original instance, you cannot perform automatic switchover. You can only upgrade the instance without automatic switchover, and the original read-only instances are not cloned. After the upgrade is complete, you must create new read-only instances for the new version instance.</li>
      * </ul>
      * </li>
-     * <li>If you choose not to perform the cutover:<ul>
-     * <li>Your business on the original instance is not affected during the migration.</li>
-     * <li>If you upgrade the instance without performing the cutover, you must change the database endpoint in your application to the endpoint of the new instance after the migration is complete. For more information about how to view the endpoint, see <a href="https://help.aliyun.com/document_detail/96788.html">View or change the internal and public endpoints and port numbers</a>.</li>
+     * <li>If you choose not to perform automatic switchover:<ul>
+     * <li>The business on the original instance is not affected during the migration.</li>
+     * <li>If you upgrade the instance without automatic switchover, you must change the database endpoint in your application to the endpoint of the new instance after the migration is complete. For more information about how to view the endpoint, see <a href="https://help.aliyun.com/document_detail/96788.html">View or change the internal and public endpoints and port numbers</a>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -180,11 +179,11 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String switchTime;
 
     /**
-     * <p>The cutover time. This parameter is used together with SwitchOver and takes effect only when <strong>SwitchOver</strong> is set to <strong>true</strong>.</p>
+     * <p>The time when the switchover is performed. This parameter is used together with SwitchOver and takes effect only when <strong>SwitchOver</strong> is set to <strong>true</strong>.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: The cutover takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The cutover takes effect within the maintenance window. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.</li>
+     * <li><strong>Immediate</strong>: The switchover takes effect immediately.</li>
+     * <li><strong>MaintainTime</strong>: The switchover takes effect within the maintenance window. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -194,9 +193,9 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String switchTimeMode;
 
     /**
-     * <p>The target major engine version after the upgrade. The value must be the same as the target version specified when you perform the pre-upgrade check.</p>
+     * <p>The target major engine version of the instance after the upgrade. The value must be the same as the target version in the settings when you execute the pre-upgrade check.</p>
      * <blockquote>
-     * <p>You can call the UpgradeDBInstanceMajorVersionPrecheck operation to perform a pre-upgrade check for a major engine version upgrade.</p>
+     * <p>You can invoke the UpgradeDBInstanceMajorVersionPrecheck operation to execute a pre-upgrade check for a major engine version upgrade.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -206,11 +205,11 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String targetMajorVersion;
 
     /**
-     * <p>The upgrade mode. When <strong>SwitchOver</strong> is set to <strong>true</strong>, you must configure this parameter. Valid values:</p>
+     * <p>The upgrade mode. If <strong>SwitchOver</strong> is set to <strong>true</strong>, you must configure this parameter. Valid values:</p>
      * <ul>
-     * <li><strong>inPlaceUpgrade</strong>: in-place upgrade. The major engine version upgrade task is executed on the original instance, and no new-version instance is created. The major engine version of the original instance is upgraded, and the original instance inherits the existing orders, instance name, tags, CloudMonitor alert rules, and backup rules.</li>
-     * <li><strong>blueGreenDeployment</strong>: blue-green deployment. The major engine version upgrade retains the original instance and creates a new-version instance. You are not charged for the new instance while it is being created, but you are charged after it is created, and the billing method may change. After the upgrade is complete, both the original instance and the new instance incur fees, and the new instance does not enjoy the discounts of the original instance.</li>
-     * <li><strong>zeroDownTimeUpgrade</strong>: zero-downtime upgrade. The system uses pg_upgrade to upgrade the original instance to the target version and implements incremental updates through native logical replication. Manual switchover is supported during the upgrade procedure, and you can verify the higher-version instance before the switchover. From the start of the upgrade to the manual switchover, the instance can maintain normal read and write operations. During the switchover, the read-only duration of the instance is measured in seconds.</li>
+     * <li><strong>inPlaceUpgrade</strong>: In-place upgrade. The major engine version upgrade task is performed on the original instance, and no new version instance is created. The major engine version of the original instance is upgraded, and the original instance will inherit its original orders, instance name, tags, CloudMonitor alert rules, and backup rules.</li>
+     * <li><strong>blueGreenDeployment</strong>: Blue-green deployment. The major engine version upgrade retains the original instance and creates a new version instance. You are not charged for the new instance while it is being created. After the new instance is created, fees are generated, and the billing method may change. After the upgrade is complete, both the original instance and the new instance generate fees, and the new instance does not enjoy the discounts of the original instance.</li>
+     * <li><strong>zeroDownTimeUpgrade</strong>: Zero-downtime upgrade. The system uses pg_upgrade to upgrade the original instance to the target version and implements incremental updates through native logical replication. Manual switchover is supported during the upgrade procedure, and you can verify the new version instance before the switchover. From the start of the upgrade to the manual switchover, the instance can maintain normal read and write operations. During the switchover, the read-only duration of the instance is measured in seconds.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -229,7 +228,7 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String usedTime;
 
     /**
-     * <p>The VPC ID. When <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>The VPC ID. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
      * <p>You can call the DescribeDBInstanceAttribute operation to view the VPC ID of the original instance.</p>
      * 
      * <strong>example:</strong>
@@ -239,13 +238,13 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String VPCId;
 
     /**
-     * <p>The vSwitch ID of the target instance. When <strong>UpgradeMode</strong> (upgrade mode) is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>The vSwitch ID of the target instance. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
      * <ul>
-     * <li>When the original instance is a Basic Edition instance, configure the vSwitch ID of the target instance.</li>
-     * <li>When the original instance is a high availability instance, you can configure the vSwitch IDs of the target primary and secondary instances, separated by commas (,).</li>
+     * <li>If the original instance is a Basic Edition instance, configure the vSwitch ID of the target instance.</li>
+     * <li>If the original instance is a high availability series instance, you can configure the vSwitch IDs of the target primary and secondary instances, separated by commas (,).</li>
      * </ul>
      * <blockquote>
-     * <p>The configured vSwitch of the target instance must be in the same zone as the original instance. You can call the DescribeVSwitches operation to query the vSwitch ID.</p>
+     * <p>The configured vSwitch of the target instance must be in the same zone as the original instance. You can invoke the DescribeVSwitches operation to query the vSwitch ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -255,9 +254,9 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The ID of the destination primary zone. When <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>The ID of the target primary zone. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
      * <p>You can call the DescribeRegions operation to view the zone ID.</p>
-     * <p>ApsaraDB RDS for PostgreSQL allows you to configure the new instance in a different zone within the same region as the original instance after the upgrade.</p>
+     * <p>ApsaraDB RDS for PostgreSQL supports deploying the new instance in a different zone within the same region as the original instance after the upgrade.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-j</p>
@@ -266,9 +265,9 @@ public class UpgradeDBInstanceMajorVersionRequest extends TeaModel {
     public String zoneId;
 
     /**
-     * <p>The ID of the secondary zone of the target instance. This parameter is available only when the original instance is a high availability instance. When <strong>UpgradeMode</strong> (upgrade mode) is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
-     * <p>ApsaraDB RDS for PostgreSQL allows you to configure the new secondary instance in a different zone within the same region as the original instance after the upgrade.</p>
-     * <p>You can call the DescribeRegions operation to view the zone ID.</p>
+     * <p>The ID of the target secondary zone. You can configure this parameter only when the original instance is a high availability series instance. If <strong>UpgradeMode</strong> is set to <strong>inPlaceUpgrade</strong> or <strong>zeroDownTimeUpgrade</strong>, you <strong>do not need to configure</strong> this parameter.</p>
+     * <p>ApsaraDB RDS for PostgreSQL supports deploying the new secondary instance in a different zone within the same region as the original instance after the upgrade.</p>
+     * <p>You can invoke the DescribeRegions operation to view the zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-j</p>

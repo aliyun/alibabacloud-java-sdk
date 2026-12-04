@@ -14,7 +14,7 @@ public class ModifyDBInstanceDelayedReplicationTimeResponseBody extends TeaModel
     public String DBInstanceId;
 
     /**
-     * <p>The replication delay time of the read-only instance. Unit: seconds.</p>
+     * <p>The replication delay time for the read-only instance. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

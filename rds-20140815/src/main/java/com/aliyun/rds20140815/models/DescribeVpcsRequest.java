@@ -29,7 +29,7 @@ public class DescribeVpcsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The cloud product type.</p>
+     * <p>The cloud service type.</p>
      * 
      * <strong>example:</strong>
      * <p>rds</p>

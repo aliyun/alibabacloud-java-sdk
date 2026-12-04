@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRCMetricListRequest extends TeaModel {
     /**
-     * <p>The dimensions used to query the monitoring data of specified resources in batches for Custom for SQL Server. Format: a collection of <code>key:value</code> pairs.</p>
+     * <p>The dimensions used to batch query the monitoring data of specified resources for Custom for SQL Server. Format: a collection of <code>key:value</code> pairs.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;instanceId&quot;:&quot;rc-l9hv3rv74ql7oa******&quot;},{&quot;instanceId&quot;:&quot;rc-b532l1uj8n6sex******&quot;}]</p>
@@ -41,7 +41,8 @@ public class DescribeRCMetricListRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The number of records to return on each page for paging in a paged query. Default value: 1000.</p>
+     * <p>The number of records to return on each page for paging in a paged query.</p>
+     * <p>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -50,7 +51,7 @@ public class DescribeRCMetricListRequest extends TeaModel {
     public String length;
 
     /**
-     * <p>The <a href="https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs">monitored metric</a>.</p>
+     * <p>The <a href="https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs">metrics to monitor</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

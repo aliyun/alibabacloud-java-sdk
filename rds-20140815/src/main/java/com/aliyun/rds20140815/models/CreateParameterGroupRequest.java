@@ -21,21 +21,8 @@ public class CreateParameterGroupRequest extends TeaModel {
     /**
      * <p>The database engine version. Valid values:</p>
      * <ul>
-     * <li>MySQL:<ul>
-     * <li><strong>5.6</strong></li>
-     * <li><strong>5.7</strong></li>
-     * <li><strong>8.0</strong></li>
-     * </ul>
-     * </li>
-     * <li>PostgreSQL:<ul>
-     * <li><strong>10.0</strong></li>
-     * <li><strong>11.0</strong></li>
-     * <li><strong>12.0</strong></li>
-     * <li><strong>13.0</strong></li>
-     * <li><strong>14.0</strong></li>
-     * <li><strong>15.0</strong></li>
-     * </ul>
-     * </li>
+     * <li>MySQL: <strong>5.6</strong>, <strong>5.7</strong>, <strong>8.0</strong>, and <strong>8.4</strong></li>
+     * <li>PostgreSQL: <strong>10.0</strong>, <strong>11.0</strong>, <strong>12.0</strong>, <strong>13.0</strong>, <strong>14.0</strong>, and <strong>15.0</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -49,7 +36,7 @@ public class CreateParameterGroupRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The description of the parameter template. The description can be up to 200 characters in length.</p>
+     * <p>The description of the parameter template. The description must be 0 to 200 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -58,10 +45,11 @@ public class CreateParameterGroupRequest extends TeaModel {
     public String parameterGroupDesc;
 
     /**
-     * <p>The name of the parameter template.</p>
+     * <p>The name of the parameter template. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name must start with a letter and can contain letters, digits, periods (.), and underscores (_).</li>
-     * <li>The name must be 8 to 64 characters in length.</li>
+     * <li>It must start with a letter.</li>
+     * <li>It can contain letters, digits, periods (.), and underscores (_).</li>
+     * <li>It must be 8 to 64 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -72,7 +60,7 @@ public class CreateParameterGroupRequest extends TeaModel {
     public String parameterGroupName;
 
     /**
-     * <p>A JSON string that consists of parameters and their values. Format: {&quot;Parameter 1&quot;:&quot;Value of Parameter 1&quot;,&quot;Parameter 2&quot;:&quot;Value of Parameter 2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Modify the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Modify the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</p>
+     * <p>The JSON string of parameters and their values. Format: {&quot;Parameter1&quot;:&quot;Value1&quot;,&quot;Parameter2&quot;:&quot;Value2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +70,7 @@ public class CreateParameterGroupRequest extends TeaModel {
     public String parameters;
 
     /**
-     * <p>The region ID of the parameter template. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the parameter template. You can call the DescribeRegions operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -92,7 +80,7 @@ public class CreateParameterGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

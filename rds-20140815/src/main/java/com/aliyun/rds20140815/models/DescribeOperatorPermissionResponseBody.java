@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOperatorPermissionResponseBody extends TeaModel {
     /**
-     * <p>The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-12T02:27:04Z</p>
@@ -14,7 +14,7 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
     public String createdTime;
 
     /**
-     * <p>The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
+     * <p>The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
      * 
      * <strong>example:</strong>
      * <p>2030-01-01T11:58:17Z</p>
@@ -23,14 +23,14 @@ public class DescribeOperatorPermissionResponseBody extends TeaModel {
     public String expiredTime;
 
     /**
-     * <p>The types of permissions that are granted. Valid values:</p>
+     * <p>The type of authorization obtained. Valid values:</p>
      * <ul>
      * <li><strong>Control</strong>: configuration permissions. Allows you to view and modify instance configurations.</li>
      * <li><strong>Data</strong>: database permissions. Allows you to view table schemas, indexes, and SQL statements.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Control,Data</p>
+     * <p>Data</p>
      */
     @NameInMap("Privileges")
     public String privileges;

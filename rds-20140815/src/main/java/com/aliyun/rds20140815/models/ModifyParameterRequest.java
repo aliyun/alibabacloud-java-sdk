@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyParameterRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and you must ensure that the value is unique across different requests. The value can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -24,10 +24,10 @@ public class ModifyParameterRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to forcefully restart the database after the modification. Valid values:</p>
+     * <p>Specifies whether to restart the database after the parameters are modified. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: forcefully restarts the database. If any of the modified parameters require a restart to take effect, you must set this parameter to true. Otherwise, the modification does not take effect.</li>
-     * <li><strong>false</strong>: does not forcefully restart the database.</li>
+     * <li><strong>true</strong>: forces a restart. If any of the modified parameters require a restart, you must set this parameter to true. Otherwise, the modifications do not take effect.</li>
+     * <li><strong>false</strong>: does not force a restart.</li>
      * </ul>
      * <p>Default value: <strong>false</strong>.</p>
      * 
@@ -44,11 +44,11 @@ public class ModifyParameterRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The parameter template ID.</p>
+     * <p>The ID of the parameter template.</p>
      * <blockquote>
      * <ul>
-     * <li>If you specify this parameter, you do not need to specify <strong>Parameters</strong>.</li>
-     * <li>If applying the parameter template requires a restart of the instance, you must specify <strong>Forcerestart</strong>.</li>
+     * <li>If you specify this parameter, you do not need to specify the <strong>Parameters</strong> parameter.</li>
+     * <li>If the instance must be restarted to apply the parameter template, you must specify the <strong>Forcerestart</strong> parameter.</li>
      * </ul>
      * </blockquote>
      * 
@@ -59,9 +59,9 @@ public class ModifyParameterRequest extends TeaModel {
     public String parameterGroupId;
 
     /**
-     * <p>The JSON string that consists of parameters and their values. All parameter values are of the string type. Format: {&quot;Parameter name 1&quot;:&quot;Parameter value 1&quot;,&quot;Parameter name 2&quot;:&quot;Parameter value 2&quot;...}. You can call the DescribeParameterTemplates operation to query parameter names and values.</p>
+     * <p>The JSON string of parameters and their values. All parameter values are of the string type. Format: {&quot;ParameterName1&quot;:&quot;ParameterValue1&quot;,&quot;ParameterName2&quot;:&quot;ParameterValue2&quot;...}. You can call the DescribeParameterTemplates operation to query parameter names and values.</p>
      * <blockquote>
-     * <p>If you specify this parameter, you do not need to specify <strong>ParameterGroupId</strong>.</p>
+     * <p>If you specify this parameter, you do not need to specify the <strong>ParameterGroupId</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -77,9 +77,9 @@ public class ModifyParameterRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The scheduled time for the modification to take effect. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The time when the parameter modifications take effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>The specified time must be later than the current time when you call this operation.</p>
+     * <p>The specified time must be later than the current time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -89,11 +89,11 @@ public class ModifyParameterRequest extends TeaModel {
     public String switchTime;
 
     /**
-     * <p>The time at which the modification takes effect. Valid values:</p>
+     * <p>The time when the parameter modifications take effect. Valid values:</p>
      * <ul>
-     * <li><strong>Immediate</strong>: default value. The modification takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The modification takes effect during the maintenance window of the instance. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.</li>
-     * <li><strong>ScheduleTime</strong>: The modification takes effect at a manually specified time. If you set this parameter to ScheduleTime, you must also specify <strong>SwitchTime</strong>.</li>
+     * <li><strong>Immediate</strong>: takes effect immediately. This is the default value.</li>
+     * <li><strong>MaintainTime</strong>: takes effect within the maintenance window of the instance. You can call the ModifyDBInstanceMaintainTime operation to modify the maintenance window.</li>
+     * <li><strong>ScheduleTime</strong>: takes effect at a specified time. If you set this parameter to ScheduleTime, you must also specify the <strong>SwitchTime</strong> parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>

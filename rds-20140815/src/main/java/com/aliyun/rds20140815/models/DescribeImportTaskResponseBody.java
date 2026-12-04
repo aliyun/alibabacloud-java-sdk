@@ -23,7 +23,7 @@ public class DescribeImportTaskResponseBody extends TeaModel {
     public String dbVersion;
 
     /**
-     * <p>The task details.</p>
+     * <p>The detailed information about the task.</p>
      * 
      * <strong>example:</strong>
      * <p>Error Message</p>
@@ -43,8 +43,8 @@ public class DescribeImportTaskResponseBody extends TeaModel {
     /**
      * <p>The category of the source instance. Valid values:</p>
      * <ul>
-     * <li><strong>ECS</strong>: Alibaba Cloud ECS.</li>
-     * <li><strong>other</strong>: Other.</li>
+     * <li><strong>ECS</strong>: an Alibaba Cloud ECS instance.</li>
+     * <li><strong>other</strong>: an instance of another type.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -81,7 +81,7 @@ public class DescribeImportTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The name of the destination disaster recovery instance for the switchover.</p>
+     * <p>The name of the target disaster recovery instance for the switchover.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-t4neh0q12v1******</p>
@@ -108,7 +108,7 @@ public class DescribeImportTaskResponseBody extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The task type, which is used to query tasks of specific types. Separate multiple values with commas (,). A maximum of 30 values are supported. By default, this parameter is left empty, which indicates that no limit is applied.</p>
+     * <p>The task type. This parameter is used to query tasks of a specific type. Separate multiple task types with commas (,). You can specify up to 30 task types. By default, this parameter is left empty, which indicates that no limit is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>import</p>

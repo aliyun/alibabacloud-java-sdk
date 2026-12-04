@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyCollationTimeZoneRequest extends TeaModel {
     /**
-     * <p>The system character set collation. By default, the value is not modified. Valid values:</p>
+     * <p>The system character set collation. By default, this parameter is not modified. Valid values:</p>
      * <ul>
      * <li><strong>Chinese_PRC_CI_AS</strong></li>
      * <li><strong>Chinese_PRC_CS_AS</strong></li>
@@ -22,7 +22,7 @@ public class ModifyCollationTimeZoneRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>The default character set collation of the instance is <strong>Chinese_PRC_CI_AS</strong>.</li>
-     * <li>You must specify at least one of <strong>Collation</strong> and <strong>Timezone</strong>.</li>
+     * <li>You must specify at least one of the <strong>Collation</strong> and <strong>Timezone</strong> parameters.</li>
      * </ul>
      * </blockquote>
      * 
@@ -52,11 +52,11 @@ public class ModifyCollationTimeZoneRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The system time zone. By default, the value is not modified.</p>
+     * <p>The system time zone. By default, this parameter is not modified.</p>
      * <blockquote>
      * <ul>
      * <li>The default time zone of the instance is <strong>China Standard Time</strong>.</li>
-     * <li>You must specify at least one of <strong>Collation</strong> and <strong>Timezone</strong>.</li>
+     * <li>You must specify at least one of the <strong>Collation</strong> and <strong>Timezone</strong> parameters.</li>
      * </ul>
      * </blockquote>
      * 

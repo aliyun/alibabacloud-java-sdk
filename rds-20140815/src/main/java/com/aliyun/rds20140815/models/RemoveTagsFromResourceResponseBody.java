@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveTagsFromResourceResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AE00ACCD-1CF9-4920-9BB9-0175EFF43405</p>

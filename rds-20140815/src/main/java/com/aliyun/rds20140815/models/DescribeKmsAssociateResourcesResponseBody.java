@@ -89,7 +89,7 @@ public class DescribeKmsAssociateResourcesResponseBody extends TeaModel {
          * <p>The usage of the key. Valid values:</p>
          * <ul>
          * <li><strong>DiskEncryption</strong>: cloud disk encryption.</li>
-         * <li><strong>TDE</strong>: transparent data encryption.</li>
+         * <li><strong>TDE</strong>: Transparent Data Encryption (TDE).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class DescribeKmsAssociateResourcesResponseBody extends TeaModel {
          * <li><strong>DELETING</strong>: The instance is being deleted.</li>
          * <li><strong>RESTARTING</strong>: The instance is being restarted.</li>
          * <li><strong>CLASS_CHANGING</strong>: The instance is undergoing a specification change.</li>
-         * <li><strong>INS_MAINTAINING</strong>: The instance is undergoing maintenance.</li>
+         * <li><strong>INS_MAINTAINING</strong>: The instance is under maintenance.</li>
          * <li><strong>BACKUP_RECOVERING</strong>: The instance is being restored from a backup.</li>
          * <li><strong>NET_MODIFYING</strong>: The network configuration of the instance is being changed.</li>
          * </ul>

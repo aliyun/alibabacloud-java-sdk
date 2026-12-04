@@ -15,7 +15,7 @@ public class ModifyDatabaseConfigRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <blockquote>
      * <p>You cannot specify multiple database names.</p>
      * </blockquote>
@@ -28,10 +28,10 @@ public class ModifyDatabaseConfigRequest extends TeaModel {
     public String DBName;
 
     /**
-     * <p>The database attribute to be modified.</p>
+     * <p>The database attribute that you want to modify.</p>
      * <ul>
-     * <li><strong>Modify database attributes feature</strong>: Specify the name of the attribute for the destination database.</li>
-     * <li><strong>Data archiving to OSS feature</strong>: Specify the status of the destination database. Set the value to <code>covert_online_db_to_cold_storage</code> to convert an online database to a cold storage database, or set the value to <code>convert_cold_storage_db_to_online</code> to convert a cold storage database to an online database.</li>
+     * <li><strong>Modify database attributes</strong>: Specify the name of the attribute for the target database.</li>
+     * <li><strong>Archive data to OSS</strong>: Specify the status of the target database. Set the value to <code>covert_online_db_to_cold_storage</code> to convert an online database to a cold storage database, or set the value to <code>convert_cold_storage_db_to_online</code> to convert a cold storage database to an online database.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -42,10 +42,10 @@ public class ModifyDatabaseConfigRequest extends TeaModel {
     public String databasePropertyName;
 
     /**
-     * <p>The expected value of the database attribute.</p>
+     * <p>The value of the database attribute that you want to modify.</p>
      * <ul>
-     * <li><strong>Modify database attributes feature</strong>: Specify the value of the attribute for the destination database.</li>
-     * <li><strong>Data archiving to OSS feature</strong>: Set the value to <strong>1</strong> to convert the destination database to a cold storage or online state.</li>
+     * <li><strong>Modify database attributes</strong>: Specify the value of the attribute for the target database.</li>
+     * <li><strong>Archive data to OSS</strong>: Set the value to <strong>1</strong> to convert the target database to the cold storage or online state.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

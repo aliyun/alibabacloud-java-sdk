@@ -17,7 +17,7 @@ public class RestoreDdrTableRequest extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token. The token must be unique across different requests. The token can be up to 64 characters in length and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -26,7 +26,7 @@ public class RestoreDdrTableRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The instance ID of the existing instance to be recovered.</p>
+     * <p>The instance ID of the existing instance to which data is recovered.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class RestoreDdrTableRequest extends TeaModel {
      * <p>The restoration method. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: restores data based on a backup set. If you set this parameter to 0, you must also specify the <strong>BackupId</strong> parameter.</li>
-     * <li><strong>1</strong>: restores data to a point in time. If you set this parameter to 1, you must also specify the <strong>RestoreTime</strong>, <strong>SourceRegion</strong>, and <strong>SourceDBInstanceName</strong> parameters.</li>
+     * <li><strong>1</strong>: restores data to a specific point in time. If you set this parameter to 1, you must also specify the <strong>RestoreTime</strong>, <strong>SourceRegion</strong>, and <strong>SourceDBInstanceName</strong> parameters.</li>
      * </ul>
      * <p>Default value: <strong>0</strong>.</p>
      * <p>This parameter is required.</p>
@@ -90,7 +90,7 @@ public class RestoreDdrTableRequest extends TeaModel {
     public String restoreType;
 
     /**
-     * <p>The instance ID of the source instance to recover data to a point in time.</p>
+     * <p>The instance ID of the source instance for point-in-time recovery.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>RestoreType</strong> is set to <strong>1</strong>.</p>
      * </blockquote>
@@ -114,7 +114,7 @@ public class RestoreDdrTableRequest extends TeaModel {
     public String sourceRegion;
 
     /**
-     * <p>The databases and tables that you want to restore. Format:
+     * <p>The databases and tables to be restored. Format:
      * <code>[{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Name of database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of database 1&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of table 1 in database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of table 1&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of table 2 in database 1&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of table 2&gt;&quot;}]},{&quot;type&quot;:&quot;db&quot;,&quot;name&quot;:&quot;&lt;Name of database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of database 2&gt;&quot;,&quot;tables&quot;:[{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of table 3 in database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of table 3&gt;&quot;},{&quot;type&quot;:&quot;table&quot;,&quot;name&quot;:&quot;&lt;Name of table 4 in database 2&gt;&quot;,&quot;newname&quot;:&quot;&lt;New name of table 4&gt;&quot;}]}]</code></p>
      * <p>This parameter is required.</p>
      * 

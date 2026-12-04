@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     /**
-     * <p>The type of the OSS backup migration task. Valid values:</p>
+     * <p>The type of the backup-to-cloud task. Valid values:</p>
      * <ul>
-     * <li><strong>FULL</strong>: restores data by using a full log file.</li>
-     * <li><strong>UPDF</strong>: restores incremental data by using differential or log log files.</li>
+     * <li><strong>FULL</strong>: restores data by using a full backup file.</li>
+     * <li><strong>UPDF</strong>: restores incremental data by using an incremental backup file or a log file.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     public String backupMode;
 
     /**
-     * <p>The time when the OSS backup migration task was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+     * <p>The time when the backup-to-cloud task was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-05-30T12:11:04Z</p>
@@ -45,7 +45,7 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     public String DBName;
 
     /**
-     * <p>The description of the OSS backup migration task.</p>
+     * <p>The description of the backup-to-cloud task.</p>
      * 
      * <strong>example:</strong>
      * <p>Success to DBCC checkdb asynchronously</p>
@@ -54,7 +54,7 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The time when the OSS backup migration task ended. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+     * <p>The time when the backup-to-cloud task ended. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-05-30T15:15:05Z</p>
@@ -65,8 +65,8 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     /**
      * <p>Specifies whether the import overwrites the existing database. Valid values: </p>
      * <ul>
-     * <li><strong>False</strong>: no</li>
-     * <li><strong>True</strong>: yes</li>
+     * <li><strong>False</strong>: no.</li>
+     * <li><strong>True</strong>: yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     public String isDBReplaced;
 
     /**
-     * <p>The ID of the OSS backup migration task.</p>
+     * <p>The ID of the OSS backup-to-cloud task.</p>
      * 
      * <strong>example:</strong>
      * <p>235943</p>
@@ -94,7 +94,7 @@ public class DescribeMigrateTaskByIdResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the OSS backup migration task. Valid values:</p>
+     * <p>The status of the backup-to-cloud task. Valid values:</p>
      * <ul>
      * <li><strong>NoStart</strong>: The task is not started.</li>
      * <li><strong>Running</strong>: The task is running.</li>

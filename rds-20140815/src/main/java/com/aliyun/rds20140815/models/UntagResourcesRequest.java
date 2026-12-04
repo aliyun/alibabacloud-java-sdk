@@ -35,11 +35,11 @@ public class UntagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of instance IDs. You can remove labels from N instances at a time. Valid values of N: <strong>1</strong> to <strong>50</strong>.</p>
+     * <p>The instance IDs. You can remove tags from up to N instances at a time. Valid values of N: <strong>1</strong> to <strong>50</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>rm-uf6wjk5xxxxxxx</p>
+     * <p>[&quot;rm-uf6wjk5****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -53,7 +53,7 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>INSTANCE</strong>: Regular ApsaraDB RDS instance.</li>
+     * <li><strong>INSTANCE</strong>: regular ApsaraDB RDS instance.</li>
      * <li><strong>CUSTOM</strong>: ApsaraDB RDS Custom instance.</li>
      * <li><strong>CUSTOMDEPLOYMENTSET</strong>: ApsaraDB RDS Custom deployment set.</li>
      * <li><strong>CUSTOMDISK</strong>: ApsaraDB RDS Custom cloud disk.</li>
@@ -68,10 +68,10 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys. You can remove N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are not allowed.</p>
+     * <p>The tag keys. You can remove up to N tag keys at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are not allowed.</p>
      * 
      * <strong>example:</strong>
-     * <p>testkey1</p>
+     * <p>[&quot;key1&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

@@ -15,14 +15,14 @@ public class ModifyHASwitchConfigRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The primary/secondary switchover setting. Valid values:</p>
+     * <p>The primary/secondary switchover settings. Valid values:</p>
      * <ul>
-     * <li><strong>Auto</strong>: The system automatically switches over between the primary and secondary instances upon a fault.</li>
-     * <li><strong>Manual</strong>: Temporarily disables automatic switchover.</li>
+     * <li><strong>Auto</strong>: automatically performs a primary/secondary switchover when a fault occurs.</li>
+     * <li><strong>Manual</strong>: temporarily disables automatic switchover.</li>
      * </ul>
      * <p>Default value: <strong>Auto</strong>.</p>
      * <blockquote>
-     * <p>If you set this parameter to <strong>Manual</strong>, you must also specify the <strong>ManualHATime</strong> parameter.</p>
+     * <p>If you set this parameter to <strong>Manual</strong>, you must specify the <strong>ManualHATime</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,9 +32,9 @@ public class ModifyHASwitchConfigRequest extends TeaModel {
     public String HAConfig;
 
     /**
-     * <p>The deadline for temporarily disabling automatic switchover. You can set this parameter to a point in time up to 23:59:59 seven days later. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+     * <p>The end time of the temporary disabling period. The latest time can be set to 23:59:59 seven days later. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>This parameter takes effect only when <strong>HAConfig</strong> is set to <strong>Manual</strong>.</p>
+     * <p>This parameter is valid only when the <strong>HAConfig</strong> parameter is set to <strong>Manual</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

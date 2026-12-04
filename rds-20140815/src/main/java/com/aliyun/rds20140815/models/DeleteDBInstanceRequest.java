@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDBInstanceRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,12 +23,12 @@ public class DeleteDBInstanceRequest extends TeaModel {
     /**
      * <p>The data retention policy for archived backups after the instance is released. Valid values:</p>
      * <ul>
-     * <li><strong>None</strong>: No archived backups are retained.</li>
-     * <li><strong>Lastest</strong>: Only the last archived backup is retained.</li>
-     * <li><strong>All</strong>: All archived backups are retained.</li>
+     * <li><strong>None</strong>: Not retained.</li>
+     * <li><strong>Lastest</strong>: Retain the last one.</li>
+     * <li><strong>All</strong>: Retain all.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is supported only for ApsaraDB RDS for MySQL instances with Premium Local SSDs.</p>
+     * <p>This is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

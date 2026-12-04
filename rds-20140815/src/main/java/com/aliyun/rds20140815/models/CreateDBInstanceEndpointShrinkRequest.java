@@ -14,8 +14,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The prefix of the internal endpoint.</p>
-     * <p>When you create an endpoint, an internal endpoint is automatically created. This parameter specifies the prefix of the internal endpoint.</p>
+     * <p>The prefix of the internal endpoint. Creating an endpoint automatically creates an internal endpoint. This parameter specifies the prefix of the internal endpoint.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +33,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String DBInstanceEndpointDescription;
 
     /**
-     * <p>The endpoint type. Valid values:</p>
+     * <p>The type of the endpoint. Valid values:</p>
      * <ul>
      * <li><p>Primary: the read/write endpoint of the instance.</p>
      * </li>
@@ -50,7 +49,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String DBInstanceEndpointType;
 
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,15 +59,14 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of nodes associated with the endpoint.</p>
+     * <p>The list of node information for the endpoint.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeItems")
     public String nodeItemsShrink;
 
     /**
-     * <p>The port number for the internal network connection. You can specify a custom port number when you create an internal network connection.</p>
-     * <p>Valid values: 3000 to 5999.</p>
+     * <p>The port number for the internal connection. You can specify a custom port number when you create an internal connection. Valid values: 3000 to 5999.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +76,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>The IP address for the internal network connection.</p>
+     * <p>The IP address for the internal connection.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.XX.XX</p>
@@ -87,7 +85,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String privateIpAddress;
 
     /**
-     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -99,7 +97,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the vSwitch for the internal network connection.</p>
+     * <p>The vSwitch ID for the internal connection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -109,7 +107,7 @@ public class CreateDBInstanceEndpointShrinkRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The ID of the VPC for the internal network connection.</p>
+     * <p>The VPC ID for the internal connection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

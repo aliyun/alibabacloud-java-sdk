@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DetachGadInstanceMemberResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>65BDA532-28AF-4122-AA39-B382721EEE64</p>

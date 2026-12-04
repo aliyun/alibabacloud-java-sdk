@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySecurityGroupConfigurationRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ModifySecurityGroupConfigurationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ECS security group ID. You can associate up to 10 security groups with an instance. Separate multiple security group IDs with commas (,). To disassociate all ECS security groups, pass an empty string. You can call DescribeSecurityGroups to query ECS security group IDs.</p>
+     * <p>The ID of the ECS security group. You can associate up to 10 security groups. Separate multiple security group IDs with commas (,). To clear the ECS security groups, pass an empty string. You can call the DescribeSecurityGroups operation to query the ECS security group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

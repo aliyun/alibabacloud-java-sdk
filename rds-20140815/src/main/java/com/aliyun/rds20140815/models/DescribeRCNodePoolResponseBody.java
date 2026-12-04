@@ -51,7 +51,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -60,10 +60,10 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public Boolean deleteWithInstance;
 
         /**
-         * <p>Indicates whether the cloud disk is encrypted. Valid values:</p>
+         * <p>Specifies whether to encrypt the cloud disk. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The cloud disk is encrypted.</li>
-         * <li><strong>false</strong> (default): The cloud disk is not encrypted.</li>
+         * <li><strong>true</strong>: yes</li>
+         * <li><strong>false</strong> (default): no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String encrypted;
 
         /**
-         * <p>The performance level of the ESSD cloud disk. Valid values:</p>
+         * <p>The performance level of the cloud disk. Valid values:</p>
          * <ul>
          * <li><strong>PL0</strong>: A single cloud disk delivers up to 10,000 random read/write IOPS.</li>
          * <li><strong>PL1</strong>: A single cloud disk delivers up to 50,000 random read/write IOPS.</li>
@@ -154,7 +154,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The performance level of the ESSD cloud disk. Valid values:</p>
+         * <p>The performance level of the cloud disk. Valid values:</p>
          * <ul>
          * <li><strong>PL0</strong>: A single cloud disk delivers up to 10,000 random read/write IOPS.</li>
          * <li><strong>PL1</strong>: A single cloud disk delivers up to 50,000 random read/write IOPS.</li>
@@ -252,10 +252,10 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
 
     public static class DescribeRCNodePoolResponseBodyNodePoolList extends TeaModel {
         /**
-         * <p>Indicates whether automatic payment is enabled. Valid values:</p>
+         * <p>Specifies whether to enable automatic payment. Valid values:</p>
          * <ul>
          * <li><strong>true</strong> (default): Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
-         * <li><strong>false</strong>: Only an order is generated and no payment is made.</li>
+         * <li><strong>false</strong>: An order is generated but no payment is made.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -265,10 +265,10 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public Boolean autoPay;
 
         /**
-         * <p>Indicates whether auto-renewal is enabled for the instance. Valid values:</p>
+         * <p>Specifies whether to enable auto-renewal for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): Auto-renewal is enabled.</li>
-         * <li><strong>false</strong>: Auto-renewal is disabled.</li>
+         * <li><strong>true</strong> (default): yes</li>
+         * <li><strong>false</strong>: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,7 +287,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>Indicates whether joining an ACK cluster is allowed.</p>
+         * <p>Specifies whether the node pool is allowed to join an ACK cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -340,8 +340,8 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>Prepaid</strong>: Subscription.</li>
-         * <li><strong>Postpaid</strong>: Pay-as-you-go.</li>
+         * <li><strong>Prepaid</strong>: subscription</li>
+         * <li><strong>Postpaid</strong>: pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -369,7 +369,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -378,7 +378,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String internetChargeType;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -387,7 +387,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public Integer internetMaxBandwidthOut;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -441,10 +441,10 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public Integer period;
 
         /**
-         * <p>The unit of the subscription duration for the subscription Billable methods. Valid values:</p>
+         * <p>The unit of the billing duration for the subscription billing method. Valid values:</p>
          * <ul>
-         * <li><strong>Year</strong>: Year.</li>
-         * <li><strong>Month</strong> (default): Month.</li>
+         * <li><strong>Year</strong>: year</li>
+         * <li><strong>Month</strong> (default): month</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -463,7 +463,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The resource group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmy****</p>
@@ -472,7 +472,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -481,7 +481,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String securityEnhancementStrategy;
 
         /**
-         * <p>The ID of the security group.</p>
+         * <p>The security group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-uf6av412xaxixuez****</p>
@@ -490,7 +490,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>A reserved parameter. This parameter is not supported.</p>
+         * <p>A reserved parameter. This parameter is not currently supported.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -499,7 +499,7 @@ public class DescribeRCNodePoolResponseBody extends TeaModel {
         public String spotStrategy;
 
         /**
-         * <p>The specifications of the system cloud disk.</p>
+         * <p>The system cloud disk specifications.</p>
          */
         @NameInMap("SystemDisk")
         public DescribeRCNodePoolResponseBodyNodePoolListSystemDisk systemDisk;

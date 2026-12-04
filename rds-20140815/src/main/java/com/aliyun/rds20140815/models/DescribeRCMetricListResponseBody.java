@@ -14,16 +14,16 @@ public class DescribeRCMetricListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The monitoring data points.</p>
+     * <p>The list of monitoring data.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;timestamp\&quot;:1722909960000,\&quot;instanceId\&quot;:\&quot;rc-dh2jf9n6j4s14926****\&quot;,\&quot;userId\&quot;:\&quot;1695619988******\&quot;,\&quot;Minimum\&quot;:0.097,\&quot;Maximum\&quot;:0.097,\&quot;Average\&quot;:0.097},{\&quot;timestamp\&quot;:1722910020000,\&quot;instanceId\&quot;:\&quot;rc-dh2jf9n6j4s14926****\&quot;,\&quot;userId\&quot;:\&quot;1695619988******\&quot;,\&quot;Minimum\&quot;:0.093,\&quot;Maximum\&quot;:0.093,\&quot;Average\&quot;:0.093}]</p>
+     * <p>[{&quot;timestamp&quot;:1722909960000,&quot;instanceId&quot;:&quot;rc-dh2jf9n6j4s14926****&quot;,&quot;userId&quot;:&quot;1695619988******&quot;,&quot;Minimum&quot;:0.097,&quot;Maximum&quot;:0.097,&quot;Average&quot;:0.097},{&quot;timestamp&quot;:1722910020000,&quot;instanceId&quot;:&quot;rc-dh2jf9n6j4s14926****&quot;,&quot;userId&quot;:&quot;1695619988******&quot;,&quot;Minimum&quot;:0.093,&quot;Maximum&quot;:0.093,&quot;Average&quot;:0.093}]</p>
      */
     @NameInMap("Datapoints")
     public String datapoints;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned for the request.</p>
      * <blockquote>
      * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>

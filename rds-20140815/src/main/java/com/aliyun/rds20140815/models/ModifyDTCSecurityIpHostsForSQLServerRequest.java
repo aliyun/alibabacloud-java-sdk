@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDTCSecurityIpHostsForSQLServerRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class ModifyDTCSecurityIpHostsForSQLServerRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call DescribeDBInstanceAttribute to query the region ID.</p>
+     * <p>The region ID. You can call the DescribeDBInstanceAttribute operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,9 +37,9 @@ public class ModifyDTCSecurityIpHostsForSQLServerRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The IP addresses of ECS instances and the computer names of the Windows operating systems. Format: <code>ip,hostname</code>. Separate multiple instances with semicolons (;).</p>
+     * <p>The IP addresses of the ECS instances and the computer names of the Windows systems. Format: <code>ip,hostname</code>. Separate multiple instances with semicolons (;).</p>
      * <blockquote>
-     * <p>For more information about how to view the computer name, see <a href="https://help.aliyun.com/document_detail/124321.html">Configure a distributed transaction whitelist</a>.</p>
+     * <p>For more information about how to view the computer name, see <a href="https://help.aliyun.com/document_detail/124321.html">Set the distributed transaction whitelist</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyReadWriteSplittingConnectionRequest extends TeaModel {
     /**
-     * <p>The prefix of the read/write splitting endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and be up to 30 characters in length.</p>
+     * <p>The prefix of the read/write splitting endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and cannot exceed 30 characters in length.</p>
      * <blockquote>
      * <p>By default, the prefix consists of the instance name and the &quot;rw&quot; string.</p>
      * </blockquote>
@@ -29,8 +29,8 @@ public class ModifyReadWriteSplittingConnectionRequest extends TeaModel {
     /**
      * <p>The read weight distribution mode. Valid values:</p>
      * <ul>
-     * <li><strong>Standard</strong>: automatically distributes weights based on instance specifications.</li>
-     * <li><strong>Custom</strong>: uses custom weights.</li>
+     * <li><strong>Standard</strong>: The system automatically assigns weights based on instance specifications.</li>
+     * <li><strong>Custom</strong>: You manually assign weights.</li>
      * </ul>
      * <blockquote>
      * <p>You must specify at least one of the <strong>MaxDelayTime</strong> and <strong>DistributionType</strong> parameters.</p>
@@ -46,7 +46,7 @@ public class ModifyReadWriteSplittingConnectionRequest extends TeaModel {
      * <p>The latency threshold, in seconds. If the latency of a read-only instance exceeds this threshold, read traffic is not routed to the instance. If you do not specify this parameter, the original value is retained.</p>
      * <blockquote>
      * <ul>
-     * <li>The <strong>MaxDelayTime</strong> parameter does not apply to SQL Server 2017 Cluster Edition instances.</li>
+     * <li>The <strong>MaxDelayTime</strong> parameter does not apply to ApsaraDB RDS for SQL Server 2017 Cluster Edition instances.</li>
      * <li>You must specify at least one of the <strong>MaxDelayTime</strong> and <strong>DistributionType</strong> parameters.</li>
      * </ul>
      * </blockquote>

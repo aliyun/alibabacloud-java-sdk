@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
     /**
-     * <p>The rule direction. Valid values:</p>
+     * <p>The direction of the rule. Valid values:</p>
      * <ul>
-     * <li><strong>ingress</strong>: inbound traffic to the security group.</li>
-     * <li><strong>egress</strong>: outbound traffic from the security group.</li>
+     * <li><strong>ingress</strong>: inbound</li>
+     * <li><strong>egress</strong>: outbound</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The security group information.</p>
+     * <p>The security group rules.</p>
      */
     @NameInMap("SecurityGroupPermissions")
     public java.util.List<AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions> securityGroupPermissions;
@@ -80,7 +80,7 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
 
     public static class AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions extends TeaModel {
         /**
-         * <p>The destination IP address range for outbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.</p>
+         * <p>The destination IP address range for outbound authorization. CIDR format and IPv4 format IP addresses are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.1/12</p>
@@ -89,7 +89,7 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
         public String destCidrIp;
 
         /**
-         * <p>The protocol type. This parameter is not case-sensitive. Valid values: </p>
+         * <p>The protocol type. The value is not case-sensitive. Valid values: </p>
          * <ul>
          * <li><strong>ICMP</strong></li>
          * <li><strong>GRE</strong></li>
@@ -114,9 +114,9 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
         public String policy;
 
         /**
-         * <p>The destination port range for the transport layer protocol. Valid values:</p>
+         * <p>The range of destination ports for the transport layer protocol. Valid values:</p>
          * <ul>
-         * <li>TCP or UDP: <strong>1</strong> to <strong>65535</strong>. Separate the start port and the end port with a forward slash (/). Example: <strong>1/200</strong>. Invalid example: <strong>200/1</strong>.</li>
+         * <li>TCP or UDP: <strong>1</strong> to <strong>65535</strong>. Use a forward slash (/) to separate the start port and the end port. Correct example: <strong>1/200</strong>. Incorrect example: <strong>200/1</strong>.</li>
          * <li>ICMP: <strong>-1/-1</strong>.</li>
          * <li>GRE: <strong>-1/-1</strong>.</li>
          * <li>ALL: <strong>-1/-1</strong>.</li>
@@ -129,7 +129,7 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
         public String portRange;
 
         /**
-         * <p>The rule priority. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple security group rules have the same priority, the drop rule takes precedence.</p>
+         * <p>The priority of the rule. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple rules have the same priority, the drop rule takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The source IP address range for inbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.</p>
+         * <p>The source IP address range for inbound authorization. CIDR format and IPv4 format IP addresses are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.1/12</p>
@@ -147,9 +147,9 @@ public class AuthorizeRCSecurityGroupPermissionRequest extends TeaModel {
         public String sourceCidrIp;
 
         /**
-         * <p>The source port range for the transport layer protocol. Valid values:</p>
+         * <p>The range of source ports for the transport layer protocol. Valid values:</p>
          * <ul>
-         * <li>TCP or UDP: <strong>1</strong> to <strong>65535</strong>. Separate the start port and the end port with a forward slash (/). Example: <strong>1/200</strong>. Invalid example: <strong>200/1</strong>.</li>
+         * <li>TCP or UDP: <strong>1</strong> to <strong>65535</strong>. Use a forward slash (/) to separate the start port and the end port. Correct example: <strong>1/200</strong>. Incorrect example: <strong>200/1</strong>.</li>
          * <li>ICMP: <strong>-1/-1</strong>.</li>
          * <li>GRE: <strong>-1/-1</strong>.</li>
          * <li>ALL: <strong>-1/-1</strong>.</li>

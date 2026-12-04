@@ -25,7 +25,7 @@ public class DescribeDBInstanceReplicationRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can leave this parameter empty.</p>
+     * <p>The resource group ID. This parameter can be left empty.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmx****</p>

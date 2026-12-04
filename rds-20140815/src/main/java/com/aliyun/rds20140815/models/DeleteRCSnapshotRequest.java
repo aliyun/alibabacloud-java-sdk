@@ -7,8 +7,8 @@ public class DeleteRCSnapshotRequest extends TeaModel {
     /**
      * <p>Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Force deletes the snapshot. After the snapshot is forcefully deleted, the cloud disk cannot be reinitialized.</li>
-     * <li><strong>false</strong> (default): Does not force delete the snapshot.</li>
+     * <li><strong>true</strong>: force deletes the snapshot. After the snapshot is forcibly deleted, the cloud disk cannot be reinitialized.</li>
+     * <li><strong>false</strong> (default): does not force delete the snapshot.</li>
      * </ul>
      * 
      * <strong>example:</strong>

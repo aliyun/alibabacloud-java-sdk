@@ -16,8 +16,8 @@ public class DescribeHADiagnoseConfigResponseBody extends TeaModel {
     /**
      * <p>The availability detection method used by Alibaba Cloud for the ApsaraDB RDS instance. Valid values:</p>
      * <ul>
-     * <li><strong>LONG</strong>: persistent connection.</li>
-     * <li><strong>SHORT</strong>: short-lived connection.</li>
+     * <li><strong>LONG</strong>: persistent connection</li>
+     * <li><strong>SHORT</strong>: short-lived connection</li>
      * </ul>
      * 
      * <strong>example:</strong>

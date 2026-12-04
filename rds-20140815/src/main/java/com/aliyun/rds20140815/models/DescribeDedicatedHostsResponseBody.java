@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDedicatedHostsResponseBody extends TeaModel {
     /**
-     * <p>The host group ID.</p>
+     * <p>The dedicated host group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dhg-7a9xxxxxxxx</p>

@@ -9,7 +9,7 @@ public class ModifyParameterGroupRequest extends TeaModel {
      * <ul>
      * <li><p><strong>Collectivity</strong>: adds or modifies parameters. This is the default value.</p>
      * <blockquote>
-     * <p>The parameters specified in the <strong>Parameters</strong> parameter are added to the current parameter template, or the existing parameters in the current parameter template are modified. Other parameters in the current parameter template remain unaffected.</p>
+     * <p>The parameters specified in the <strong>Parameters</strong> parameter are added to the current parameter template, or the existing parameters in the current parameter template are modified. Other parameters in the current parameter template are not affected.</p>
      * </blockquote>
      * </li>
      * <li><p><strong>Individual</strong>: overwrites parameters.</p>
@@ -41,7 +41,7 @@ public class ModifyParameterGroupRequest extends TeaModel {
     public String parameterGroupDesc;
 
     /**
-     * <p>The ID of the parameter template. You can call the DescribeParameterGroups operation to query the ID of the parameter template.</p>
+     * <p>The ID of the parameter template. You can call the DescribeParameterGroups operation to query the parameter template ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class ModifyParameterGroupRequest extends TeaModel {
     public String parameterGroupName;
 
     /**
-     * <p>The JSON string of parameters and values. Format: {&quot;Parameter 1&quot;:&quot;Value 1&quot;,&quot;Parameter 2&quot;:&quot;Value 2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Set the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Set the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</p>
+     * <p>The JSON string of parameters and their values. Format: {&quot;Parameter 1&quot;:&quot;Value 1&quot;,&quot;Parameter 2&quot;:&quot;Value 2&quot;...}. For more information about the parameters that can be modified, see <a href="https://help.aliyun.com/document_detail/96063.html">Configure the parameters of an ApsaraDB RDS for MySQL instance</a> or <a href="https://help.aliyun.com/document_detail/96751.html">Configure the parameters of an ApsaraDB RDS for PostgreSQL instance</a>.</p>
      * <blockquote>
      * <ul>
      * <li>If the <strong>ModifyMode</strong> parameter is set to <strong>Individual</strong>, the specified parameters overwrite the original parameters in the parameter template.</li>
@@ -96,7 +96,7 @@ public class ModifyParameterGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID of the resource group.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>

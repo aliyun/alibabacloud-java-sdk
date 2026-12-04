@@ -9,7 +9,7 @@ public class DescribeWhitelistTemplateLinkedInstanceResponseBody extends TeaMode
      * <ul>
      * <li><strong>200</strong>: Normal.</li>
      * <li><strong>400</strong>: Client fault.</li>
-     * <li><strong>401</strong>: Authentication failed.</li>
+     * <li><strong>401</strong>: Identity verification failed. Please authenticate.</li>
      * <li><strong>404</strong>: The requested page is not found.</li>
      * <li><strong>500</strong>: Server fault.</li>
      * </ul>
@@ -50,7 +50,7 @@ public class DescribeWhitelistTemplateLinkedInstanceResponseBody extends TeaMode
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9F8C06AD-3F37-57A0-ABBF-ABD7824F55CE</p>
@@ -59,10 +59,10 @@ public class DescribeWhitelistTemplateLinkedInstanceResponseBody extends TeaMode
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request is successful.</li>
-     * <li><strong>false</strong>: The request fails.</li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -8,10 +8,10 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
      * <p>The response code. Valid values:</p>
      * <ul>
      * <li><strong>200</strong>: Normal.</li>
-     * <li><strong>400</strong>: Client error.</li>
+     * <li><strong>400</strong>: Client fault.</li>
      * <li><strong>401</strong>: Failed to authenticate.</li>
      * <li><strong>404</strong>: Requested page not found.</li>
-     * <li><strong>500</strong>: Server error.</li>
+     * <li><strong>500</strong>: Server fault.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>16C62438-491B-5C02-9B49-BA924A1372A2</p>
@@ -59,10 +59,10 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Successful.</li>
-     * <li><strong>false</strong>: Failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
 
     public static class DescribeAllWhitelistTemplateResponseBodyData extends TeaModel {
         /**
-         * <p>The current page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -230,8 +230,8 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the queried data has a next page. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,8 +243,8 @@ public class DescribeAllWhitelistTemplateResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the queried data has a previous page. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>

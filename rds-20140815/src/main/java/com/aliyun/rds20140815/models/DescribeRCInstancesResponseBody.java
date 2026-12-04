@@ -104,8 +104,8 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><code>ALIYUN::RDS::INSTANCE</code>: ApsaraDB RDS instance</li>
-         * <li><code>ALIYUN::RDS::CUSTOM</code>: RDS Custom instance</li>
+         * <li><code>ALIYUN::RDS::INSTANCE</code>: ApsaraDB RDS instance.</li>
+         * <li><code>ALIYUN::RDS::CUSTOM</code>: RDS Custom instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,8 +184,8 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><code>ALIYUN::RDS::INSTANCE</code>: ApsaraDB RDS instance</li>
-         * <li><code>ALIYUN::RDS::CUSTOM</code>: RDS Custom instance</li>
+         * <li><code>ALIYUN::RDS::INSTANCE</code>: ApsaraDB RDS instance.</li>
+         * <li><code>ALIYUN::RDS::CUSTOM</code>: RDS Custom instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -359,10 +359,10 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public Integer cpu;
 
         /**
-         * <p>Specifies whether the instance is allowed to join an ACK cluster. If the parameter settings are <strong>1</strong>, the created instance can be added to an ACK cluster by calling the <strong>AttachRCInstances</strong> API operation to efficiently manage containerized applications. Valid values:</p>
+         * <p>Specifies whether the instance can be added to an ACK cluster. If the parameter settings are <strong>1</strong>, the created instance can be added to an ACK cluster by calling the <strong>AttachRCInstances</strong> API operation to efficiently manage containerized applications. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: yes</li>
-         * <li><strong>0</strong> (default): no</li>
+         * <li><strong>1</strong>: yes.</li>
+         * <li><strong>0</strong>: no. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -390,7 +390,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String deploymentSetId;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -408,9 +408,9 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String ecsHostName;
 
         /**
-         * <p>The time when the instance expires. The time follows the ISO 8601 standard and uses the UTC+0 time zone in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
+         * <p>The time when the instance expires. The time is displayed in UTC and follows the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.</p>
          * <blockquote>
-         * <p>The expiration time displayed in the console is 8 hours ahead of this time.</p>
+         * <p>The expiration time displayed in the console is 8 hours ahead of the UTC time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -420,7 +420,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String expiredTime;
 
         /**
-         * <p>The time when the task was created in GMT.</p>
+         * <p>The time when the instance was created in GMT.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 07:56:53.0</p>
@@ -438,7 +438,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String hostIp;
 
         /**
-         * <p>The hostname of the host.</p>
+         * <p>The hostname.</p>
          * 
          * <strong>example:</strong>
          * <p>i-2zeaiz4g9u23f40m****</p>
@@ -456,10 +456,10 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The billing method. Valid values:</p>
+         * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PrePaid</strong>: subscription</li>
-         * <li><strong>PostPaid</strong>: pay-as-you-go</li>
+         * <li><strong>PrePaid</strong>: subscription.</li>
+         * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -534,7 +534,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String OSName;
 
         /**
-         * <p>The type of the operating system. The operating system can be Windows Server or Linux. Valid values:</p>
+         * <p>The type of the operating system, which can be Windows Server or Linux. Valid values:</p>
          * <ul>
          * <li>windows</li>
          * <li>linux</li>
@@ -574,7 +574,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The bidding strategy for the pay-as-you-go instance. Valid values:</p>
+         * <p>The bidding policy for the pay-as-you-go instance. Valid values:</p>
          * <ul>
          * <li><strong>NoSpot</strong>: The instance is a regular pay-as-you-go instance.</li>
          * <li><strong>SpotAsPriceGo</strong>: The system automatically places bids based on the current market price.</li>
@@ -596,7 +596,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The instance status. Valid values:</p>
+         * <p>The status of the instance. Valid values:</p>
          * <ul>
          * <li><strong>Pending</strong>: The instance is being created.</li>
          * <li><strong>Running</strong>: The instance is running.</li>
@@ -615,7 +615,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The stop mode of the instance. KeepCharging indicates the standard mode. StopCharging indicates the economical mode. Not-applicable indicates that the instance does not support the economical mode.</p>
+         * <p>The stop mode of the instance. KeepCharging indicates the standard stop mode. StopCharging indicates the economical stop mode. Not-applicable indicates that the instance does not support the economical stop mode.</p>
          * 
          * <strong>example:</strong>
          * <p>KeepCharging</p>
@@ -624,13 +624,13 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public String stoppedMode;
 
         /**
-         * <p>The queried instance and tag details.</p>
+         * <p>The details of the queried instances and tags.</p>
          */
         @NameInMap("TagResources")
         public java.util.List<DescribeRCInstancesResponseBodyRCInstancesTagResources> tagResources;
 
         /**
-         * <p>The tag details.</p>
+         * <p>The details of the tags.</p>
          */
         @NameInMap("Tags")
         public java.util.List<DescribeRCInstancesResponseBodyRCInstancesTags> tags;
@@ -645,7 +645,7 @@ public class DescribeRCInstancesResponseBody extends TeaModel {
         public DescribeRCInstancesResponseBodyRCInstancesVpcAttributes vpcAttributes;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>The ID of the virtual private cloud (VPC).</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf6f7l4fg90****</p>

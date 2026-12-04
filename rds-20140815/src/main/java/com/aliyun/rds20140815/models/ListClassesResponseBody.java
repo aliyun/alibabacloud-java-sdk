@@ -77,7 +77,7 @@ public class ListClassesResponseBody extends TeaModel {
         public String classGroup;
 
         /**
-         * <p>The number of CPU cores for the instance type. Unit: cores.</p>
+         * <p>The number of CPU cores for the instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -95,7 +95,7 @@ public class ListClassesResponseBody extends TeaModel {
         public String encryptedMemory;
 
         /**
-         * <p>The architecture type of the instance type. Valid values:</p>
+         * <p>The architecture type of the instance type.</p>
          * <ul>
          * <li>If the instance uses the <strong>x86</strong> architecture, this parameter is left empty by default.</li>
          * <li>If the instance uses the <strong>arm</strong> architecture, <strong>arm</strong> is returned.</li>
@@ -117,7 +117,7 @@ public class ListClassesResponseBody extends TeaModel {
         public String maxConnections;
 
         /**
-         * <p>The maximum I/O bandwidth for the instance type. Unit: Mbps.</p>
+         * <p>The maximum I/O bandwidth for the instance type. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>1024Mbps</p>
@@ -147,11 +147,11 @@ public class ListClassesResponseBody extends TeaModel {
          * <p>The price of the instance type.</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <ul>
-         * <li>Unit: cents (CNY).</li>
+         * <li>Unit: cent (CNY).</li>
          * </ul>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <ul>
-         * <li>Unit: cents (USD).</li>
+         * <li>Unit: cent (USD).</li>
          * </ul>
          * <blockquote>
          * <ul>
@@ -170,17 +170,17 @@ public class ListClassesResponseBody extends TeaModel {
          * <p>The instance edition. Valid values:</p>
          * <ul>
          * <li>Regular instances<ul>
-         * <li><strong>Basic</strong>: Basic Edition.</li>
-         * <li><strong>HighAvailability</strong>: High-availability Edition.</li>
-         * <li><strong>cluster</strong>: Cluster Edition for MySQL or PostgreSQL.</li>
-         * <li><strong>AlwaysOn</strong>: Cluster Edition for SQL Server.</li>
-         * <li><strong>Finance</strong>: RDS Enterprise Edition.</li>
+         * <li><strong>Basic</strong>: Basic Edition</li>
+         * <li><strong>HighAvailability</strong>: high-availability series</li>
+         * <li><strong>cluster</strong>: Cluster Edition for MySQL or PostgreSQL</li>
+         * <li><strong>AlwaysOn</strong>: Cluster Edition for SQL Server</li>
+         * <li><strong>Finance</strong>: RDS Enterprise Edition</li>
          * </ul>
          * </li>
          * <li>Serverless instances<ul>
-         * <li><strong>serverless_basic</strong>: Serverless Basic Edition. (Applicable only to MySQL and PostgreSQL)</li>
-         * <li><strong>serverless_standard</strong>: Serverless High-availability Edition. (Applicable only to MySQL and PostgreSQL)</li>
-         * <li><strong>serverless_ha</strong>: Serverless High-availability Edition for SQL Server.</li>
+         * <li><strong>serverless_basic</strong>: Serverless Basic Edition (applicable only to MySQL and PostgreSQL)</li>
+         * <li><strong>serverless_standard</strong>: Serverless high-availability series (applicable only to MySQL and PostgreSQL)</li>
+         * <li><strong>serverless_ha</strong>: SQL Server Serverless high-availability series</li>
          * </ul>
          * </li>
          * </ul>

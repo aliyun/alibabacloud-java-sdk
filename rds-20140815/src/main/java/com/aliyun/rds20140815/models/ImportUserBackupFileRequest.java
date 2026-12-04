@@ -7,13 +7,13 @@ public class ImportUserBackupFileRequest extends TeaModel {
     /**
      * <p>The JSON array that describes the information about the backup file in the OSS bucket. Example:
      * <code>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</code></p>
-     * <p>Parameters in the array:</p>
+     * <p>The following list describes the parameters in the array:</p>
      * <ul>
-     * <li><strong>Bucket</strong>: the name of the OSS bucket where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31965.html">GetBucket</a> operation to query the name.</li>
-     * <li><strong>Object</strong>: the detailed path of the directory where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31980.html">GetObject</a> operation to query the path.</li>
+     * <li><strong>Bucket</strong>: the name of the OSS bucket where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31965.html">GetBucket</a> operation to query the bucket name.</li>
+     * <li><strong>Object</strong>: the detailed path of the directory where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31980.html">GetObject</a> operation to query the object path.</li>
      * <li><strong>Location</strong>: the region ID of the OSS bucket. You can call the <a href="https://help.aliyun.com/document_detail/31967.html">GetBucketLocation</a> operation to query the region ID.</li>
      * </ul>
-     * <p>This parameter is required when <strong>Mode</strong> is set to <strong>oss</strong>. For <strong>Location</strong>, specify the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.</p>
+     * <p>This parameter is required when <strong>Mode</strong> is set to <strong>oss</strong>. For <strong>Location</strong>, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</p>
@@ -33,11 +33,11 @@ public class ImportUserBackupFileRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically set up replication. Valid values:</p>
      * <ul>
-     * <li>true: yes. The MasterInfo parameter is required.</li>
-     * <li>false: no.</li>
+     * <li>true: Yes. The <code>MasterInfo</code> parameter is required.</li>
+     * <li>false: No.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,18 +74,18 @@ public class ImportUserBackupFileRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The case-sensitive JSON array that provides the master information for setting up MySQL replication. Example:</p>
+     * <p>The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:</p>
      * <pre><code>{&quot;masterIp&quot;:&quot;172.20.xx.xx&quot;,&quot;masterPort&quot;:&quot;3306&quot;,&quot;masterUser&quot;:&quot;replica&quot;,&quot;masterPassword&quot;:&quot;W33uopkehBQ=&quot;}
      * </code></pre>
-     * <p>Parameters in the array:</p>
+     * <p>The following list describes the parameters in the array:</p>
      * <ul>
-     * <li>masterIp: the IP address of the primary database.</li>
-     * <li>masterPort: the port of the primary database.</li>
-     * <li>masterUser: the replication account of the primary database.</li>
-     * <li>masterPassword: the password of the replication account of the primary database. The password must be Base64-encoded.</li>
+     * <li><code>masterIp</code>: the IP address of the primary node.</li>
+     * <li><code>masterPort</code>: the port of the primary node.</li>
+     * <li><code>masterUser</code>: the replication account of the primary node.</li>
+     * <li><code>masterPassword</code>: the password of the replication account of the primary node. The password must be Base64-encoded.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -97,8 +97,8 @@ public class ImportUserBackupFileRequest extends TeaModel {
     /**
      * <p>The import mode. Valid values:</p>
      * <ul>
-     * <li>oss: downloads the backup from OSS and imports it.</li>
-     * <li>stream: imports the backup over the network.</li>
+     * <li>oss: Downloads and imports the backup from OSS.</li>
+     * <li>stream: Imports the backup over the network.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class ImportUserBackupFileRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -167,17 +167,18 @@ public class ImportUserBackupFileRequest extends TeaModel {
 
     /**
      * <p>The case-sensitive JSON array that provides the source information of the full backup. Example:</p>
-     * <pre><code>{&quot;sourceIp&quot;:&quot;172.20.xx.xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
+     * <pre><code>{&quot;sourceIp&quot;:&quot;172.20.xx
+     * .xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
      * </code></pre>
-     * <p>Parameters in the array:</p>
+     * <p>The following list describes the parameters in the array:</p>
      * <ul>
-     * <li><p>sourceIp: the source IP address.</p>
+     * <li><p><code>sourceIp</code>: the source IP address.</p>
      * </li>
-     * <li><p>sourcePort: the port listened by Netcat on the source.</p>
+     * <li><p><code>sourcePort</code>: the port listened by Netcat on the source.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the DBInstanceId parameter when you call this operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

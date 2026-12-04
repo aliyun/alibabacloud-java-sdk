@@ -42,12 +42,12 @@ public class DescribeHistoryEventsStatResponseBody extends TeaModel {
 
     public static class DescribeHistoryEventsStatResponseBodyItems extends TeaModel {
         /**
-         * <p>The categorization of system events. Valid values:</p>
+         * <p>The category of the system event. Valid values:</p>
          * <ul>
-         * <li><strong>Exception</strong>: abnormal events.</li>
-         * <li><strong>Optimize</strong>: optimization events.</li>
-         * <li><strong>Notification</strong>: notification events.</li>
-         * <li><strong>Maintenance</strong>: scheduled O&amp;M events.</li>
+         * <li><strong>Exception</strong>: Exception events.</li>
+         * <li><strong>Optimize</strong>: Optimization events.</li>
+         * <li><strong>Notification</strong>: Notification events.</li>
+         * <li><strong>Maintenance</strong>: Scheduled O&amp;M events.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -19,12 +19,12 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public String archiveStatus;
 
     /**
-     * <p>The system event categorization. Valid values:</p>
+     * <p>The category of the system event. Valid values:</p>
      * <ul>
-     * <li><strong>Exception</strong>: abnormal event</li>
+     * <li><strong>Exception</strong>: exception events</li>
      * <li><strong>Optimize</strong>: optimization events</li>
-     * <li><strong>Notification</strong>: notification event</li>
-     * <li><strong>Maintenance</strong>: scheduled maintenance event</li>
+     * <li><strong>Notification</strong>: notification events</li>
+     * <li><strong>Maintenance</strong>: scheduled maintenance events</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,13 +83,13 @@ public class DescribeHistoryEventsRequest extends TeaModel {
      * <li><strong>SystemMaintenance.Redeploy</strong>: The instance undergoes redeployment due to system maintenance.</li>
      * <li><strong>SystemFailure.Reboot</strong>: The instance is restarted due to a system fault.</li>
      * <li><strong>SystemFailure.Redeploy</strong>: The instance undergoes redeployment due to a system fault.</li>
-     * <li><strong>SystemFailure.Delete</strong>: The instance is released because instance creation failed.</li>
+     * <li><strong>SystemFailure.Delete</strong>: The instance is released due to a failed creation.</li>
      * <li><strong>InstanceFailure.Reboot</strong>: The instance is restarted due to an instance fault.</li>
      * <li><strong>InstanceExpiration.Stop</strong>: The subscription instance is stopped due to expiration.</li>
      * <li><strong>InstanceExpiration.Delete</strong>: The subscription instance is released due to expiration.</li>
      * <li><strong>AccountUnbalanced.Stop</strong>: The pay-as-you-go instance is stopped due to an overdue payment.</li>
      * <li><strong>AccountUnbalanced.Delete</strong>: The pay-as-you-go instance is released due to an overdue payment.<blockquote>
-     * <p>You can specify only instance system events for this parameter. Disk system events are not supported.</p>
+     * <p>This parameter can only be set to an instance system event, not a disk system event.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -101,7 +101,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>The start time of the time range to query the task start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in <code>UTC +0</code>. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.</p>
+     * <p>The start time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public String fromStartTime;
 
     /**
-     * <p>The RDS instance ID.</p>
+     * <p>The ApsaraDB RDS instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf62br2491p5l****</p>
@@ -120,7 +120,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number. The value must be greater than 0 and cannot exceed the maximum value of an integer. Default value: <strong>1</strong>.</p>
+     * <p>The page number. The value must be greater than 0 and cannot exceed the maximum value of the integer type. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -161,7 +161,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
      * <li><strong>Instance</strong>: instance</li>
      * <li><strong>Host</strong>: host</li>
      * <li><strong>User</strong>: user<blockquote>
-     * <p>If you do not specify this parameter, all resource types are queried.</p>
+     * <p>If this parameter is left empty, all resource types are queried.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -185,7 +185,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The end time of the time range to query the task start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in <code>UTC +0</code>.</p>
+     * <p>The end time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

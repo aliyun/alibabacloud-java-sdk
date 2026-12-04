@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHistoryTasksRequest extends TeaModel {
     /**
-     * <p>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates no limit.</p>
+     * <p>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,7 +14,7 @@ public class DescribeHistoryTasksRequest extends TeaModel {
     public Integer fromExecTime;
 
     /**
-     * <p>The start time of the time range to query the task start time. This parameter specifies that the start time of the task is later than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.</p>
+     * <p>The start time of the task start time range. This parameter specifies that only tasks whose start time is later than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class DescribeHistoryTasksRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number of the query result. Valid values: positive integers.
+     * <p>The page number of the returned page. Valid values: positive integers.
      * Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -94,9 +94,9 @@ public class DescribeHistoryTasksRequest extends TeaModel {
      * <p>The task status. Valid values:</p>
      * <ul>
      * <li><strong>Scheduled</strong>: Pending execution.</li>
-     * <li><strong>Running</strong>: Running.</li>
-     * <li><strong>Succeed</strong>: Succeeded.</li>
-     * <li><strong>Failed</strong>: Failed.</li>
+     * <li><strong>Running</strong>: Executing.</li>
+     * <li><strong>Succeed</strong>: Executed successfully.</li>
+     * <li><strong>Failed</strong>: Execution failed.</li>
      * <li><strong>Cancelling</strong>: Cancelling.</li>
      * <li><strong>Canceled</strong>: Canceled.</li>
      * <li><strong>Waiting</strong>: Waiting for the scheduled time.</li>
@@ -128,7 +128,7 @@ public class DescribeHistoryTasksRequest extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than or equal to the specified value. Unit: seconds. Default value: 0, which indicates no limit.</p>
+     * <p>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than this value. Unit: seconds. Default value: 0, which indicates no limit.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -137,7 +137,7 @@ public class DescribeHistoryTasksRequest extends TeaModel {
     public Integer toExecTime;
 
     /**
-     * <p>The end time of the time range to query the task start time. This parameter specifies that the start time of the task is earlier than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The end time of the task start time range. This parameter specifies that only tasks whose start time is earlier than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

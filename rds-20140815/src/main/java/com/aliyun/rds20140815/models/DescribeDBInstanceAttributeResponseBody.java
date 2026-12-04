@@ -511,6 +511,9 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @NameInMap("ColdDataEnabled")
         public Boolean coldDataEnabled;
 
+        @NameInMap("ColdDataType")
+        public String coldDataType;
+
         @NameInMap("Collation")
         public String collation;
 
@@ -860,6 +863,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public Boolean getColdDataEnabled() {
             return this.coldDataEnabled;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setColdDataType(String coldDataType) {
+            this.coldDataType = coldDataType;
+            return this;
+        }
+        public String getColdDataType() {
+            return this.coldDataType;
         }
 
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setCollation(String collation) {

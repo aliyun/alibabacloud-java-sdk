@@ -38,6 +38,9 @@ public class ListRCVClustersResponseBody extends TeaModel {
         @NameInMap("DashboardPublicEndpointExpireTime")
         public String dashboardPublicEndpointExpireTime;
 
+        @NameInMap("DashboardPublicSourceCidrIps")
+        public String dashboardPublicSourceCidrIps;
+
         @NameInMap("DashboardUsername")
         public String dashboardUsername;
 
@@ -69,6 +72,14 @@ public class ListRCVClustersResponseBody extends TeaModel {
         }
         public String getDashboardPublicEndpointExpireTime() {
             return this.dashboardPublicEndpointExpireTime;
+        }
+
+        public ListRCVClustersResponseBodyVClustersMysqlOperator setDashboardPublicSourceCidrIps(String dashboardPublicSourceCidrIps) {
+            this.dashboardPublicSourceCidrIps = dashboardPublicSourceCidrIps;
+            return this;
+        }
+        public String getDashboardPublicSourceCidrIps() {
+            return this.dashboardPublicSourceCidrIps;
         }
 
         public ListRCVClustersResponseBodyVClustersMysqlOperator setDashboardUsername(String dashboardUsername) {

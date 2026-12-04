@@ -8,7 +8,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
     public java.util.List<RemoveTagsFromResourceRequestTag> tag;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -43,7 +43,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. You can call the ListResourceGroups operation to obtain the resource group ID.</p>
+     * <p>The ID of the resource group. You can call the ListResourceGroups operation to query the resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmy****</p>
@@ -58,10 +58,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tags to unbind, including TagKey and TagValue. Format: {&quot;key1&quot;:&quot;value1&quot;}.</p>
-     * <blockquote>
-     * <p>TagKey cannot be empty. TagValue can be empty.</p>
-     * </blockquote>
+     * <p>The tags to be removed, including TagKey and TagValue. Format: {&quot;key1&quot;:&quot;value1&quot;}. &gt;TagKey cannot be empty, but TagValue can be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key1&quot;:&quot;value1&quot;}</p>
@@ -70,7 +67,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
     public String tags;
 
     /**
-     * <p>The proxy mode ID.</p>
+     * <p>The ID of the proxy mode.</p>
      * 
      * <strong>example:</strong>
      * <p>API</p>
@@ -173,7 +170,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
 
     public static class RemoveTagsFromResourceRequestTag extends TeaModel {
         /**
-         * <p>The TagKey of the first tag to unbind. The tags to unbind include TagKey and TagValue. You can specify up to 5 pairs at a time. TagKey cannot be empty. TagValue can be empty.</p>
+         * <p>The key of the first tag to be removed. You can specify up to 5 tag key-value pairs at a time. TagKey cannot be empty, but TagValue can be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>key1</p>
@@ -182,7 +179,7 @@ public class RemoveTagsFromResourceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The TagValue of the first tag to unbind. The tags to unbind include TagKey and TagValue. You can specify up to 5 pairs at a time. TagKey cannot be empty. TagValue can be empty.</p>
+         * <p>The value of the first tag to be removed. You can specify up to 5 tag key-value pairs at a time. TagKey cannot be empty, but TagValue can be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>value1</p>

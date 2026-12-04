@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesRequest extends TeaModel {
     /**
-     * <p>The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, pass in the token returned from the previous query to continue the query.</p>
+     * <p>The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, you can pass the token returned from the previous query to continue the query.</p>
      * 
      * <strong>example:</strong>
      * <p>212db86sca4384811e0b5e8707ec21345</p>
@@ -17,7 +17,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query available region IDs.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to view available region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,13 +27,13 @@ public class ListTagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of instance IDs. You can query tags for multiple instances at a time. Valid values of the number of instances: <strong>1</strong> to <strong>50</strong>.</p>
+     * <p>The instance IDs. You can query the labels of multiple instances at a time. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
      * <blockquote>
      * <p>You must specify at least one of the <strong>ResourceId</strong> and <strong>Tag.Key</strong> parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>rm-uf6wjk5xxxxxxx</p>
+     * <p>[&quot;rm-uf6wjk****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -47,11 +47,11 @@ public class ListTagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>INSTANCE</strong>: regular ApsaraDB RDS instance.</li>
-     * <li><strong>CUSTOM</strong>: RDS Custom instance.</li>
-     * <li><strong>CUSTOMDEPLOYMENTSET</strong>: RDS Custom deployment set.</li>
-     * <li><strong>CUSTOMDISK</strong>: RDS Custom cloud disk.</li>
-     * <li><strong>CUSTOMSNAPSHOT</strong>: RDS Custom snapshot.</li>
+     * <li><strong>INSTANCE</strong>: regular ApsaraDB RDS instance</li>
+     * <li><strong>CUSTOM</strong>: RDS Custom instance</li>
+     * <li><strong>CUSTOMDEPLOYMENTSET</strong>: RDS Custom deployment set</li>
+     * <li><strong>CUSTOMDISK</strong>: RDS Custom cloud disk</li>
+     * <li><strong>CUSTOMSNAPSHOT</strong>: RDS Custom snapshot</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -150,7 +150,7 @@ public class ListTagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value that corresponds to the tag key. You can query N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are allowed.</p>
+         * <p>The tag value corresponding to the tag key. You can query N tag values at a time. Valid values of N: <strong>1</strong> to <strong>20</strong>. Empty strings are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>testvalue1</p>

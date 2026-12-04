@@ -32,7 +32,7 @@ public class DescribeDBInstanceNetInfoResponseBody extends TeaModel {
     /**
      * <p>The whitelist mode. Valid values:</p>
      * <ul>
-     * <li><strong>normal</strong>: general mode.</li>
+     * <li><strong>normal</strong>: standard mode.</li>
      * <li><strong>safety</strong>: enhanced whitelist mode.</li>
      * </ul>
      * 

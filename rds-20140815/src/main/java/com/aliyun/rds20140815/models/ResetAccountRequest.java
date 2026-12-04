@@ -20,7 +20,7 @@ public class ResetAccountRequest extends TeaModel {
      * <ul>
      * <li>The password must be 8 to 32 characters in length.</li>
      * <li>The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
-     * <li>Special characters include <code>!@#$&amp;%^*()_+-=</code>.</li>
+     * <li>Special characters include <code>!@#$&amp;amp;%^*()_+-=</code>.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -32,7 +32,7 @@ public class ResetAccountRequest extends TeaModel {
     public String accountPassword;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

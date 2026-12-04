@@ -7,8 +7,8 @@ public class DescribeRegionsRequest extends TeaModel {
     /**
      * <p>Specifies the language of the <strong>LocalName</strong> parameter in the response. Valid values:</p>
      * <ul>
-     * <li><strong>zh-CN</strong>: Chinese</li>
-     * <li><strong>en-US</strong>: English</li>
+     * <li><strong>zh-CN</strong>: Chinese.</li>
+     * <li><strong>en-US</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en-US</strong>.</p>
      * 

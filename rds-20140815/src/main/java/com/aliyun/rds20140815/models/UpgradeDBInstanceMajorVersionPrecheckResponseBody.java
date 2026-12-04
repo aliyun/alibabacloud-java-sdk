@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends TeaModel {
     /**
-     * <p>The instance name.</p>
+     * <p>The name of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>pgm-bp1c808s731l****</p>
@@ -14,7 +14,7 @@ public class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends TeaModel 
     public String DBInstanceName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>99C1FEEE-FB44-5342-8EBA-DC1E1A1557A4</p>
@@ -32,7 +32,7 @@ public class UpgradeDBInstanceMajorVersionPrecheckResponseBody extends TeaModel 
     public String targetMajorVersion;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>41698****</p>
