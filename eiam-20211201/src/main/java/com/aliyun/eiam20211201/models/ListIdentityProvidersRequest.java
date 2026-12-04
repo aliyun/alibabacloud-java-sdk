@@ -14,6 +14,15 @@ public class ListIdentityProvidersRequest extends TeaModel {
     public String direction;
 
     /**
+     * <p>Filters identity providers by an exact identity provider type URN. This parameter can be used with Direction. If this parameter is omitted, all visible types are queried.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>urn:alibaba:idaas:idp:alibaba:dingtalk:orgapp:pull</p>
+     */
+    @NameInMap("IdentityProviderType")
+    public String identityProviderType;
+
+    /**
      * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
@@ -52,6 +61,14 @@ public class ListIdentityProvidersRequest extends TeaModel {
     }
     public String getDirection() {
         return this.direction;
+    }
+
+    public ListIdentityProvidersRequest setIdentityProviderType(String identityProviderType) {
+        this.identityProviderType = identityProviderType;
+        return this;
+    }
+    public String getIdentityProviderType() {
+        return this.identityProviderType;
     }
 
     public ListIdentityProvidersRequest setInstanceId(String instanceId) {

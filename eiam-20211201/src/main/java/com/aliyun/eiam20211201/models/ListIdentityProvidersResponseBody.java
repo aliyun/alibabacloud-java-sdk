@@ -59,7 +59,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
 
     public static class ListIdentityProvidersResponseBodyIdentityProviders extends TeaModel {
         /**
-         * <p>Specifies whether the advanced configuration capability is enabled. Valid values:</p>
+         * <p>Specifies whether the advanced configuration feature is enabled. Valid values:</p>
          * <ul>
          * <li><p>disabled: Disabled.</p>
          * </li>
@@ -74,7 +74,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String advancedStatus;
 
         /**
-         * <p>The authentication source product, such as Okta, Google, or Azure AD. Valid values:</p>
+         * <p>The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:</p>
          * <ul>
          * <li><p>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</p>
          * </li>
@@ -101,7 +101,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String authnSourceSupplier;
 
         /**
-         * <p>The authentication method type, which can be OIDC or SAML. Valid values:</p>
+         * <p>The authentication method type, such as OIDC or SAML. Valid values:</p>
          * <ul>
          * <li><p>urn:alibaba:idaas:authntype:oidc: OIDC.</p>
          * </li>
@@ -116,7 +116,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String authnSourceType;
 
         /**
-         * <p>Specifies whether the IdP supports authentication. Valid values:</p>
+         * <p>Specifies whether the corresponding IdP supports authentication. Valid values:</p>
          * <ul>
          * <li><p>disabled: Disabled.</p>
          * </li>
@@ -176,7 +176,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String identityProviderName;
 
         /**
-         * <p>The identity provider synchronization type. Valid values:</p>
+         * <p>The synchronization type of the identity provider. Valid values:</p>
          * <ul>
          * <li><p>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</p>
          * </li>
@@ -186,7 +186,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
          * </li>
          * <li><p>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</p>
          * </li>
-         * <li><p>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.</p>
+         * <li><p>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</p>
          * </li>
          * <li><p>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</p>
          * </li>
@@ -203,7 +203,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String identityProviderType;
 
         /**
-         * <p>The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:</p>
+         * <p>The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:</p>
          * <ul>
          * <li><p>disabled: Disabled.</p>
          * </li>
@@ -236,7 +236,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String lastStatusCheckJobResult;
 
         /**
-         * <p>The lock reason.</p>
+         * <p>The reason for locking.</p>
          * 
          * <strong>example:</strong>
          * <p>financial</p>
@@ -254,7 +254,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String logoUrl;
 
         /**
-         * <p>The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.</p>
+         * <p>The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -287,7 +287,7 @@ public class ListIdentityProvidersResponseBody extends TeaModel {
         public String udPullTargetScope;
 
         /**
-         * <p>Specifies whether the outbound synchronization capability is enabled. Valid values:</p>
+         * <p>Specifies whether the outbound synchronization feature is enabled. Valid values:</p>
          * <ul>
          * <li><p>disabled: Disabled.</p>
          * </li>

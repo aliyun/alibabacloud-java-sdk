@@ -11,7 +11,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     public java.util.List<ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates> cloudPermissionTemplates;
 
     /**
-     * <p>The maximum number of entries per page during paging in a paged query.</p>
+     * <p>The maximum number of entries per page for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token returned by the current request for subsequent queries.</p>
+     * <p>The pagination token returned by the current request for the next paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>NTxxxexample</p>
@@ -38,7 +38,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of items.</p>
+     * <p>The total number of entries in the list.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -93,19 +93,19 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope extends TeaModel {
         /**
-         * <p>The list of specified group IDs. This parameter is returned only when ScopeType is set to custom.</p>
+         * <p>The list of specified group IDs. This parameter has a value when ScopeType is set to custom.</p>
          */
         @NameInMap("GroupIds")
         public java.util.List<String> groupIds;
 
         /**
-         * <p>The list of specified organizational unit IDs. This parameter is returned only when ScopeType is set to custom.</p>
+         * <p>The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.</p>
          */
         @NameInMap("OrganizationalUnitIds")
         public java.util.List<String> organizationalUnitIds;
 
         /**
-         * <p>The type of the application scope. Valid values: global and custom.</p>
+         * <p>The type of the applicable scope. Valid values: global and custom.</p>
          * 
          * <strong>example:</strong>
          * <p>custom</p>
@@ -114,7 +114,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String scopeType;
 
         /**
-         * <p>The list of specified user IDs. This parameter is returned only when ScopeType is set to custom.</p>
+         * <p>The list of specified user IDs. This parameter has a value when ScopeType is set to custom.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -219,7 +219,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends TeaModel {
         /**
-         * <p>The error code returned when initialization fails.</p>
+         * <p>The error code returned when the initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -228,10 +228,10 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when initialization fails.</p>
+         * <p>The error message returned when the initialization fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>Permission template initialization failed. Try again later</p>
+         * <p>Failed to initialize the permission template. Try again later</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
@@ -278,19 +278,28 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates extends TeaModel {
         /**
-         * <p>Specifies whether users are allowed to apply.</p>
+         * <p>Specifies whether users are allowed to apply for the template.</p>
          */
         @NameInMap("AllowRequest")
         public Boolean allowRequest;
 
         /**
-         * <p>The application scope of the permission template.</p>
+         * <p>The applicable scope of the permission template.</p>
          */
         @NameInMap("ApplicableScope")
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope applicableScope;
 
         /**
-         * <p>The ID of the associated cloud account.</p>
+         * <p>The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>disabled</p>
+         */
+        @NameInMap("ApprovalExemptStatus")
+        public String approvalExemptStatus;
+
+        /**
+         * <p>The ID of the cloud account to which the template belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ca_01kmegjc11qa1txxxxx</p>
@@ -356,7 +365,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String cloudPermissionTemplateSharingMode;
 
         /**
-         * <p>The usage type of the permission template. Valid values: user (privilege elevation for human users) and application (privilege elevation for M2M applications).</p>
+         * <p>The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -377,7 +386,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
          * <p>The description of the permission template.</p>
          * 
          * <strong>example:</strong>
-         * <p>Administrator permission template for managing cloud accounts</p>
+         * <p>The administrator permission template used to manage cloud accounts</p>
          */
         @NameInMap("Description")
         public String description;
@@ -428,7 +437,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The last update time in UNIX timestamp format, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830227000</p>
@@ -455,6 +464,14 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         }
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope getApplicableScope() {
             return this.applicableScope;
+        }
+
+        public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setApprovalExemptStatus(String approvalExemptStatus) {
+            this.approvalExemptStatus = approvalExemptStatus;
+            return this;
+        }
+        public String getApprovalExemptStatus() {
+            return this.approvalExemptStatus;
         }
 
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setCloudAccountId(String cloudAccountId) {

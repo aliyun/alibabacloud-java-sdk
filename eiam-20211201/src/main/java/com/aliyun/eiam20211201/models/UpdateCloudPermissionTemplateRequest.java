@@ -20,7 +20,16 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
     public UpdateCloudPermissionTemplateRequestApplicableScope applicableScope;
 
     /**
-     * <p>The idempotency token.</p>
+     * <p>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>disabled</p>
+     */
+    @NameInMap("ApprovalExemptStatus")
+    public String approvalExemptStatus;
+
+    /**
+     * <p>The client token that is used to ensure idempotence.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-example</p>
@@ -103,6 +112,14 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
         return this.applicableScope;
     }
 
+    public UpdateCloudPermissionTemplateRequest setApprovalExemptStatus(String approvalExemptStatus) {
+        this.approvalExemptStatus = approvalExemptStatus;
+        return this;
+    }
+    public String getApprovalExemptStatus() {
+        return this.approvalExemptStatus;
+    }
+
     public UpdateCloudPermissionTemplateRequest setClientToken(String clientToken) {
         this.clientToken = clientToken;
         return this;
@@ -179,7 +196,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
         public java.util.List<String> organizationalUnitIds;
 
         /**
-         * <p>The application scope type. Valid values: global and custom.</p>
+         * <p>The type of the application scope. Valid values: global and custom.</p>
          * 
          * <strong>example:</strong>
          * <p>global</p>

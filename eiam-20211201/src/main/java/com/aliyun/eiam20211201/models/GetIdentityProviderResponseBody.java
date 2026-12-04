@@ -42,6 +42,15 @@ public class GetIdentityProviderResponseBody extends TeaModel {
 
     public static class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig extends TeaModel {
         /**
+         * <p>The AgentId of the DingTalk first-party inbound application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1289xxxxx</p>
+         */
+        @NameInMap("AgentId")
+        public String agentId;
+
+        /**
          * <p>The AppKey of the DingTalk first-party application.</p>
          * 
          * <strong>example:</strong>
@@ -69,7 +78,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String corpId;
 
         /**
-         * <p>The DingTalk scan-to-logon version.</p>
+         * <p>The DingTalk QR code logon version.</p>
          * 
          * <strong>example:</strong>
          * <p>old_version</p>
@@ -80,8 +89,10 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The DingTalk version. Valid values:</p>
          * <ul>
-         * <li>public_dingtalk: Standard DingTalk.</li>
-         * <li>private_dingtalk: Exclusive DingTalk.</li>
+         * <li><p>public_dingtalk: Standard DingTalk.</p>
+         * </li>
+         * <li><p>private_dingtalk: Exclusive DingTalk.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -111,6 +122,14 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public static GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig build(java.util.Map<String, ?> map) throws Exception {
             GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig self = new GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig();
             return TeaModel.build(map, self);
+        }
+
+        public GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
         }
 
         public GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig setAppKey(String appKey) {
@@ -224,7 +243,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the DingTalk user.</p>
+         * <p>The user ID of the DingTalk user.</p>
          * 
          * <strong>example:</strong>
          * <p>130308333929200479</p>
@@ -386,7 +405,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
 
     public static class GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig extends TeaModel {
         /**
-         * <p>The App ID of the Lark custom application.</p>
+         * <p>The CorpId of the Lark custom application.</p>
          * 
          * <strong>example:</strong>
          * <p>cli_a7a99f53a317100c</p>
@@ -497,10 +516,12 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String administratorUsername;
 
         /**
-         * <p>Specifies whether to verify the certificate fingerprint. Valid values:</p>
+         * <p>Specifies whether the certificate fingerprint is verified. Valid values:</p>
          * <ul>
-         * <li>disabled: Disabled.</li>
-         * <li>enabled: Enabled.</li>
+         * <li><p>disabled: Disabled.</p>
+         * </li>
+         * <li><p>enabled: Enabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -525,7 +546,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String ldapProtocol;
 
         /**
-         * <p>The AD/LDAP server address.</p>
+         * <p>The address of the AD/LDAP server.</p>
          * 
          * <strong>example:</strong>
          * <p>127.xx.xx.100</p>
@@ -534,7 +555,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String ldapServerHost;
 
         /**
-         * <p>The AD/LDAP server address.</p>
+         * <p>The address of the AD/LDAP server.</p>
          * 
          * <strong>example:</strong>
          * <p>389</p>
@@ -639,7 +660,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String authnMethod;
 
         /**
-         * <p>The OIDC client ID.</p>
+         * <p>The ID of the OIDC client.</p>
          * 
          * <strong>example:</strong>
          * <p>mkv7rgt4d7i4u7zqtzev2mxxxx</p>
@@ -648,7 +669,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String clientId;
 
         /**
-         * <p>The OIDC client secret.</p>
+         * <p>The secret of the OIDC client.</p>
          * 
          * <strong>example:</strong>
          * <p>CSEHDddddddxxxxuxkJEHPveWRXBGqVqRsxxxx</p>
@@ -707,7 +728,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>The OIDC JWKS URI.</p>
+         * <p>The URI of the OIDC JWKS.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/oauth/jwks">https://example.com/oauth/jwks</a></p>
@@ -725,7 +746,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String tokenEndpoint;
 
         /**
-         * <p>The OIDC userinfo endpoint.</p>
+         * <p>The OIDC user information endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/oauth/userinfo">https://example.com/oauth/userinfo</a></p>
@@ -782,13 +803,13 @@ public class GetIdentityProviderResponseBody extends TeaModel {
 
     public static class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig extends TeaModel {
         /**
-         * <p>The OIDC client authentication configuration.</p>
+         * <p>The authentication configuration for the OIDC client.</p>
          */
         @NameInMap("AuthnParam")
         public GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuthnParam authnParam;
 
         /**
-         * <p>The OIDC endpoint configuration.</p>
+         * <p>The endpoint configuration for OIDC.</p>
          */
         @NameInMap("EndpointConfig")
         public GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointConfig endpointConfig;
@@ -814,7 +835,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The PKCE algorithm. Valid values:</p>
          * <ul>
-         * <li><p>S256: SHA-256.</p>
+         * <li><p>SHA256: S256.</p>
          * </li>
          * <li><p>plain: Plaintext.</p>
          * </li>
@@ -827,7 +848,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String pkceChallengeMethod;
 
         /**
-         * <p>Specifies whether to use PKCE in the authorization code mode.</p>
+         * <p>Specifies whether PKCE is used in the Authorization Code grant mode.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1015,7 +1036,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public Long maxClockSkew;
 
         /**
-         * <p>Specifies whether requests are required to be signed.</p>
+         * <p>Specifies whether requests must be signed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1024,7 +1045,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public Boolean requireRequestSigned;
 
         /**
-         * <p>Specifies whether the external IdP is required to sign the assertion.</p>
+         * <p>Specifies whether the external IdP must sign assertions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1033,7 +1054,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public Boolean wantAssertionsSigned;
 
         /**
-         * <p>Specifies whether the external IdP is required to sign the response.</p>
+         * <p>Specifies whether the external IdP must sign responses.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1183,7 +1204,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String incrementalCallbackStatus;
 
         /**
-         * <p>The synchronization scope configuration information.</p>
+         * <p>The synchronization scope configuration.</p>
          */
         @NameInMap("UdSyncScopeConfig")
         public GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfigUdSyncScopeConfig udSyncScopeConfig;
@@ -1299,7 +1320,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
 
     public static class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig extends TeaModel {
         /**
-         * <p>The ID of the WeCom custom application.</p>
+         * <p>The ID of the WeCom self-built application.</p>
          * 
          * <strong>example:</strong>
          * <p>1242350</p>
@@ -1317,7 +1338,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String authorizeCallbackDomain;
 
         /**
-         * <p>The WeCom address book secret.</p>
+         * <p>The secret of the WeCom address book.</p>
          * 
          * <strong>example:</strong>
          * <p>mPLLiWv-_9witxxxEJCpk1xkF5hOgBzpRt4kBkxxxx</p>
@@ -1326,7 +1347,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String contactSecret;
 
         /**
-         * <p>The CorpId of the WeCom custom application.</p>
+         * <p>The corpId of the WeCom self-built application.</p>
          * 
          * <strong>example:</strong>
          * <p>3562012953454577801</p>
@@ -1335,7 +1356,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String corpId;
 
         /**
-         * <p>The CorpSecret of the WeCom custom application.</p>
+         * <p>The corpSecret of the WeCom self-built application.</p>
          * 
          * <strong>example:</strong>
          * <p>weaseiszjskejskaj12sjeszojxxxx</p>
@@ -1411,8 +1432,10 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The advanced configuration capabilities. Valid values:</p>
          * <ul>
-         * <li>disabled: Disabled.</li>
-         * <li>enabled: Enabled.</li>
+         * <li><p>disabled: Disabled.</p>
+         * </li>
+         * <li><p>enabled: Enabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1424,14 +1447,22 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The authentication source product, such as Okta, Google, or Azure AD. Valid values:</p>
          * <ul>
-         * <li>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</li>
-         * <li>urn:alibaba:idaas:idp:unknown:ldap: LDAP.</li>
-         * <li>urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.</li>
-         * <li>urn:alibaba:idaas:idp:tencent:wecom: WeCom.</li>
-         * <li>urn:alibaba:idaas:idp:bytedance:lark: Lark.</li>
-         * <li>urn:alibaba:idaas:idp:microsoft:ad: Active Directory.</li>
-         * <li>urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.</li>
-         * <li>urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.</li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:unknown:ldap: LDAP.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:tencent:wecom: WeCom.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:bytedance:lark: Lark.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:microsoft:ad: Active Directory.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1443,8 +1474,10 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The authentication method type, such as OIDC or SAML. Valid values:</p>
          * <ul>
-         * <li>urn:alibaba:idaas:authntype:oidc: OIDC.</li>
-         * <li>urn:alibaba:idaas:authntype:saml2: SAML.</li>
+         * <li><p>urn:alibaba:idaas:authntype:oidc: OIDC.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:authntype:saml2: SAML.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1456,8 +1489,10 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the corresponding IdP supports authentication. Valid values:</p>
          * <ul>
-         * <li>disabled: Disabled.</li>
-         * <li>enabled: Enabled.</li>
+         * <li><p>disabled: Disabled.</p>
+         * </li>
+         * <li><p>enabled: Enabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1532,14 +1567,22 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The synchronization type of the identity provider. Valid values:</p>
          * <ul>
-         * <li>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</li>
-         * <li>urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.</li>
-         * <li>urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.</li>
-         * <li>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</li>
-         * <li>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</li>
-         * <li>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</li>
-         * <li>urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.</li>
-         * <li>urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.</li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.</p>
+         * </li>
+         * <li><p>urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1579,7 +1622,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig ldapConfig;
 
         /**
-         * <p>The lock reason.</p>
+         * <p>The reason for the lock.</p>
          * 
          * <strong>example:</strong>
          * <p>financial</p>
@@ -1597,7 +1640,7 @@ public class GetIdentityProviderResponseBody extends TeaModel {
         public String logoUrl;
 
         /**
-         * <p>The network endpoint ID.</p>
+         * <p>The ID of the network endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>nae_mx4vsadfe6govkqkwckxxxx</p>

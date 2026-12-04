@@ -42,23 +42,19 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
 
     public static class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope extends TeaModel {
         /**
-         * <p>The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.</p>
+         * <p>The list of specified group IDs. This field has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("GroupIds")
         public java.util.List<String> groupIds;
 
         /**
-         * <p>The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.</p>
+         * <p>The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("OrganizationalUnitIds")
         public java.util.List<String> organizationalUnitIds;
 
         /**
-         * <p>The scope type. Valid values:</p>
-         * <ul>
-         * <li>global</li>
-         * <li>custom</li>
-         * </ul>
+         * <p>The type of the applicable scope. Valid values: global and custom.</p>
          * 
          * <strong>example:</strong>
          * <p>global</p>
@@ -67,7 +63,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String scopeType;
 
         /**
-         * <p>The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.</p>
+         * <p>The list of specified user IDs. This field has a value only when ScopeType is set to custom.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -131,11 +127,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The creator type. Valid values:</p>
-         * <ul>
-         * <li>idaas_admin: Created by an administrator.</li>
-         * <li>idaas_user: Created by a user.</li>
-         * </ul>
+         * <p>The type of the creator. Valid values: idaas_admin and idaas_user.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_user</p>
@@ -194,11 +186,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The initialization result. Valid values:</p>
-         * <ul>
-         * <li>success</li>
-         * <li>failed</li>
-         * </ul>
+         * <p>The initialization result. Valid values: success and failed.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -239,7 +227,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
 
     public static class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate extends TeaModel {
         /**
-         * <p>Specifies whether users are allowed to apply for the permission template.</p>
+         * <p>Specifies whether users are allowed to apply.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -254,7 +242,16 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope applicableScope;
 
         /**
-         * <p>The cloud account ID.</p>
+         * <p>The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>disabled</p>
+         */
+        @NameInMap("ApprovalExemptStatus")
+        public String approvalExemptStatus;
+
+        /**
+         * <p>The ID of the cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>ca_01kq1us6frlbo3rr8m216vj3bkak2</p>
@@ -278,7 +275,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String cloudPermissionTemplateId;
 
         /**
-         * <p>The initialization result. This parameter is returned only when the status is init_failed.</p>
+         * <p>The initialization result. This field is returned only when the status is init_failed.</p>
          */
         @NameInMap("CloudPermissionTemplateInitResult")
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult cloudPermissionTemplateInitResult;
@@ -293,7 +290,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String cloudPermissionTemplateName;
 
         /**
-         * <p>The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.</p>
+         * <p>The ID of the application to which the exclusive template belongs. This field is empty for shared templates.</p>
          * 
          * <strong>example:</strong>
          * <p>user_01kexamplexxxx</p>
@@ -302,12 +299,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String cloudPermissionTemplateOwnerId;
 
         /**
-         * <p>The owner type of the exclusive template. Valid values:</p>
-         * <ul>
-         * <li>application: M2M application.</li>
-         * <li>user: Human user.
-         * This parameter is empty for shared templates.</li>
-         * </ul>
+         * <p>The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -316,11 +308,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String cloudPermissionTemplateOwnerType;
 
         /**
-         * <p>The sharing mode of the permission template. Valid values:</p>
-         * <ul>
-         * <li>shared: Shared.</li>
-         * <li>exclusive: Exclusive.</li>
-         * </ul>
+         * <p>The sharing mode of the permission template. Valid values: shared and exclusive.</p>
          * 
          * <strong>example:</strong>
          * <p>shared</p>
@@ -329,11 +317,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String cloudPermissionTemplateSharingMode;
 
         /**
-         * <p>The usage type of the permission template. Valid values:</p>
-         * <ul>
-         * <li>user: Privilege escalation for human users.</li>
-         * <li>application: Privilege escalation for M2M applications.</li>
-         * </ul>
+         * <p>The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -387,7 +371,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String permissionEntityId;
 
         /**
-         * <p>The permission entity type. Fixed value: cloud_account_role.</p>
+         * <p>The type of the permission entity. Fixed value: cloud_account_role.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_account_role</p>
@@ -396,13 +380,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         public String permissionEntityType;
 
         /**
-         * <p>The status of the permission template. Valid values:</p>
-         * <ul>
-         * <li>initializing</li>
-         * <li>init_failed</li>
-         * <li>enabled</li>
-         * <li>disabled</li>
-         * </ul>
+         * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -438,6 +416,14 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         }
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope getApplicableScope() {
             return this.applicableScope;
+        }
+
+        public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate setApprovalExemptStatus(String approvalExemptStatus) {
+            this.approvalExemptStatus = approvalExemptStatus;
+            return this;
+        }
+        public String getApprovalExemptStatus() {
+            return this.approvalExemptStatus;
         }
 
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate setCloudAccountId(String cloudAccountId) {

@@ -1916,6 +1916,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ApplicableScope", request.applicableScope);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.approvalExemptStatus)) {
+            query.put("ApprovalExemptStatus", request.approvalExemptStatus);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
         }
@@ -9257,7 +9261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a permission template.</p>
+     * <p>Queries permission templates.</p>
      * 
      * @param request GetCloudPermissionTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9297,7 +9301,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a permission template.</p>
+     * <p>Queries permission templates.</p>
      * 
      * @param request GetCloudPermissionTemplateRequest
      * @return GetCloudPermissionTemplateResponse
@@ -12778,7 +12782,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</p>
+     * <p>Queries the information of one or more permission templates by using paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12838,7 +12842,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</p>
+     * <p>Queries the information of one or more permission templates by using paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @return ListCloudPermissionTemplatesResponse
@@ -13927,7 +13931,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of identity providers.</p>
+     * <p>Queries a list of identity providers.</p>
      * 
      * @param request ListIdentityProvidersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13938,6 +13942,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.direction)) {
             query.put("Direction", request.direction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.identityProviderType)) {
+            query.put("IdentityProviderType", request.identityProviderType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
@@ -13971,7 +13979,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of identity providers.</p>
+     * <p>Queries a list of identity providers.</p>
      * 
      * @param request ListIdentityProvidersRequest
      * @return ListIdentityProvidersResponse
@@ -19210,6 +19218,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("CloudAccountName", request.cloudAccountName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountOwner)) {
+            query.put("CloudAccountOwner", request.cloudAccountOwner);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
         }
@@ -19379,6 +19391,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.applicableScope)) {
             query.put("ApplicableScope", request.applicableScope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.approvalExemptStatus)) {
+            query.put("ApprovalExemptStatus", request.approvalExemptStatus);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
@@ -20207,7 +20223,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the basic configuration of an identity provider.</p>
+     * <p>Updates the basic configuration information of an identity provider.</p>
      * 
      * @param request UpdateIdentityProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20283,7 +20299,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the basic configuration of an identity provider.</p>
+     * <p>Updates the basic configuration information of an identity provider.</p>
      * 
      * @param request UpdateIdentityProviderRequest
      * @return UpdateIdentityProviderResponse

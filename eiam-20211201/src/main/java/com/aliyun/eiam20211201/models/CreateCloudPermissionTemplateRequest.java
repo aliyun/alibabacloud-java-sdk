@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCloudPermissionTemplateRequest extends TeaModel {
     /**
-     * <p>Specifies whether users are allowed to apply for the permission template. Default value: true.</p>
+     * <p>Specifies whether users can apply for the template. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,13 +14,22 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
     public Boolean allowRequest;
 
     /**
-     * <p>The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.</p>
+     * <p>The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.</p>
      */
     @NameInMap("ApplicableScope")
     public CreateCloudPermissionTemplateRequestApplicableScope applicableScope;
 
     /**
-     * <p>Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>disabled</p>
+     */
+    @NameInMap("ApprovalExemptStatus")
+    public String approvalExemptStatus;
+
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-example</p>
@@ -101,6 +110,14 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
     }
     public CreateCloudPermissionTemplateRequestApplicableScope getApplicableScope() {
         return this.applicableScope;
+    }
+
+    public CreateCloudPermissionTemplateRequest setApprovalExemptStatus(String approvalExemptStatus) {
+        this.approvalExemptStatus = approvalExemptStatus;
+        return this;
+    }
+    public String getApprovalExemptStatus() {
+        return this.approvalExemptStatus;
     }
 
     public CreateCloudPermissionTemplateRequest setClientToken(String clientToken) {
