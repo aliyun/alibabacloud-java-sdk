@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteTenantSkillsRequest extends TeaModel {
     /**
-     * <p>The skill channel. Valid values:</p>
-     * <ul>
-     * <li>ENTERPRISE: Enterprise edition.</li>
-     * <li>BUSINESS: Business edition.</li>
-     * </ul>
+     * <p>The skill channel.</p>
      * 
      * <strong>example:</strong>
      * <p>ENTERPRISE</p>

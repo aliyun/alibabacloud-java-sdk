@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetIdentitySkillAuthRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically install. Valid values:</p>
-     * <ul>
-     * <li>true: yes</li>
-     * <li>false: no</li>
-     * </ul>
+     * <p>Specifies whether to enable automatic installation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,7 +15,7 @@ public class SetIdentitySkillAuthRequest extends TeaModel {
     public Boolean autoInstall;
 
     /**
-     * <p>The list of authorized objects.</p>
+     * <p>The list of authorization objects.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Identities")
@@ -36,11 +32,7 @@ public class SetIdentitySkillAuthRequest extends TeaModel {
     public String operationType;
 
     /**
-     * <p>The skill channel. Valid values:</p>
-     * <ul>
-     * <li>ENTERPRISE: enterprise edition</li>
-     * <li>BUSINESS: business edition</li>
-     * </ul>
+     * <p>The skill channel.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -103,7 +95,7 @@ public class SetIdentitySkillAuthRequest extends TeaModel {
 
     public static class SetIdentitySkillAuthRequestIdentities extends TeaModel {
         /**
-         * <p>The ID of the authorized object.</p>
+         * <p>The ID of the authorization object.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -14,6 +14,15 @@ public class ListTenantAppRequest extends TeaModel {
     public String keyName;
 
     /**
+     * <p>The operating system.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Windows</p>
+     */
+    @NameInMap("OsType")
+    public String osType;
+
+    /**
      * <p>The page number, starting from 1. If this parameter is not specified or is set to a value less than or equal to 0, the value 1 is used.</p>
      * 
      * <strong>example:</strong>
@@ -32,12 +41,7 @@ public class ListTenantAppRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The application source. Valid values:</p>
-     * <ul>
-     * <li>MARKET: marketplace applications.</li>
-     * <li>TENANT: applications uploaded by the current tenant.</li>
-     * </ul>
-     * <p>If this parameter is not specified, both types of visible applications are queried.</p>
+     * <p>The application source. MARKET indicates a marketplace application, and TENANT indicates an application uploaded by the current tenant. If this parameter is not specified, both types of visible applications are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>TENANT</p>
@@ -56,6 +60,14 @@ public class ListTenantAppRequest extends TeaModel {
     }
     public String getKeyName() {
         return this.keyName;
+    }
+
+    public ListTenantAppRequest setOsType(String osType) {
+        this.osType = osType;
+        return this;
+    }
+    public String getOsType() {
+        return this.osType;
     }
 
     public ListTenantAppRequest setPageNumber(Integer pageNumber) {

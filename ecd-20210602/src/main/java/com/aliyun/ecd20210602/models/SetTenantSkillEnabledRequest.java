@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetTenantSkillEnabledRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the skill.</p>
+     * <p>Specifies whether to enable the skills.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

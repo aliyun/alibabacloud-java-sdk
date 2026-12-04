@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetParseProgressResponseBody extends TeaModel {
     /**
-     * <p>The response data object for parsing the skill package.</p>
+     * <p>The response data object of the skill package parsing task.</p>
      */
     @NameInMap("Data")
     public GetParseProgressResponseBodyData data;
@@ -41,11 +41,17 @@ public class GetParseProgressResponseBody extends TeaModel {
     }
 
     public static class GetParseProgressResponseBodyData extends TeaModel {
+        /**
+         * <p>The skill description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>This skill is used for****</p>
+         */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The error code returned when an execution exception occurs.</p>
+         * <p>The error code returned when an exception occurs during execution.</p>
          * 
          * <strong>example:</strong>
          * <p>Package.ReadFailed</p>
@@ -54,7 +60,7 @@ public class GetParseProgressResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when an execution exception occurs.</p>
+         * <p>The error message returned when an exception occurs during execution.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed to read skill package</p>
@@ -62,9 +68,18 @@ public class GetParseProgressResponseBody extends TeaModel {
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
+        /**
+         * <p>The list of environment variable names required by the skill.</p>
+         */
         @NameInMap("RequiredEnvVars")
         public java.util.List<String> requiredEnvVars;
 
+        /**
+         * <p>Specifies whether the skill requires an API key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("RequiresApiKey")
         public Boolean requiresApiKey;
 
@@ -78,7 +93,7 @@ public class GetParseProgressResponseBody extends TeaModel {
         public String skillName;
 
         /**
-         * <p>The skill slug identifier. This is user-defined and unique within the tenant dimension.</p>
+         * <p>The slug identifier of the skill. It is user-defined and unique within a tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>admapix******</p>
@@ -87,12 +102,7 @@ public class GetParseProgressResponseBody extends TeaModel {
         public String slug;
 
         /**
-         * <p>The task status. Valid values:</p>
-         * <ul>
-         * <li>PARSING_METADATA: parsing in progress.</li>
-         * <li>COMPLETED: completed.</li>
-         * <li>FAILED: failed.</li>
-         * </ul>
+         * <p>The task status.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
@@ -101,7 +111,7 @@ public class GetParseProgressResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The task key for parsing the skill package.</p>
+         * <p>The task key of the skill package parsing task.</p>
          * 
          * <strong>example:</strong>
          * <p>2E7D8B71-2677-1B4C-9E25-A88B9C5******</p>

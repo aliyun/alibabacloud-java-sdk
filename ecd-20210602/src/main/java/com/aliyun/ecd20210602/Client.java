@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ecd";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("ecd", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -114,7 +117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes skills in batches.</p>
+     * <p>Deletes multiple skills.</p>
      * 
      * @param request DeleteTenantSkillsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -150,7 +153,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes skills in batches.</p>
+     * <p>Deletes multiple skills.</p>
      * 
      * @param request DeleteTenantSkillsRequest
      * @return DeleteTenantSkillsResponse
@@ -162,10 +165,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The obtained SecurityToken is valid for 15 minutes.</p>
+     * <p>The retrieved SecurityToken is valid for 15 minutes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a temporary OSS token for authentication.</p>
+     * <p>Retrieves temporary OSS token credentials.</p>
      * 
      * @param request GetOssStsTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -197,10 +200,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The obtained SecurityToken is valid for 15 minutes.</p>
+     * <p>The retrieved SecurityToken is valid for 15 minutes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a temporary OSS token for authentication.</p>
+     * <p>Retrieves temporary OSS token credentials.</p>
      * 
      * @param request GetOssStsTokenRequest
      * @return GetOssStsTokenResponse
@@ -261,11 +264,91 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries a list of cloud desktops based on application control rules.</p>
+     * 
+     * @param request ListGlobalDesktopRuleRelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListGlobalDesktopRuleRelResponse
+     */
+    public ListGlobalDesktopRuleRelResponse listGlobalDesktopRuleRelWithOptions(ListGlobalDesktopRuleRelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizRegionId)) {
+            body.put("BizRegionId", request.bizRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bound)) {
+            body.put("Bound", request.bound);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            body.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopId)) {
+            body.put("DesktopId", request.desktopId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopName)) {
+            body.put("DesktopName", request.desktopName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopStatus)) {
+            body.put("DesktopStatus", request.desktopStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleId)) {
+            body.put("RuleId", request.ruleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleType)) {
+            body.put("RuleType", request.ruleType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListGlobalDesktopRuleRel"),
+            new TeaPair("version", "2021-06-02"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListGlobalDesktopRuleRelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a list of cloud desktops based on application control rules.</p>
+     * 
+     * @param request ListGlobalDesktopRuleRelRequest
+     * @return ListGlobalDesktopRuleRelResponse
+     */
+    public ListGlobalDesktopRuleRelResponse listGlobalDesktopRuleRel(ListGlobalDesktopRuleRelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listGlobalDesktopRuleRelWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <p>The resource type supports only cloud computers.</p>
+     * <p>Only cloud desktops are supported as the resource type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of identities for which security policies are enabled.</p>
+     * <p>Queries the identities for which security policies are enabled.</p>
      * 
      * @param request ListSecureSkillIdentitiesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -305,10 +388,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The resource type supports only cloud computers.</p>
+     * <p>Only cloud desktops are supported as the resource type.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of identities for which security policies are enabled.</p>
+     * <p>Queries the identities for which security policies are enabled.</p>
      * 
      * @param request ListSecureSkillIdentitiesRequest
      * @return ListSecureSkillIdentitiesResponse
@@ -320,7 +403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Authorized objects support only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorized objects.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of identities authorized for a skill.</p>
@@ -367,7 +450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Authorized objects support only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorized objects.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of identities authorized for a skill.</p>
@@ -382,7 +465,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of skills.</p>
+     * <p>Queries a list of skills.</p>
      * 
      * @param request ListSkillsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -434,7 +517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of skills.</p>
+     * <p>Queries a list of skills.</p>
      * 
      * @param request ListSkillsRequest
      * @return ListSkillsResponse
@@ -446,13 +529,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</p>
+     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</p>
      * <ul>
-     * <li><strong>Application identity</strong>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</li>
+     * <li><strong>Application identity</strong>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</li>
      * <li><strong>Authorization scope</strong>: DistributeType is used together with AuthType. For example, <code>AuthType=auth_type_user</code> and <code>DistributeType=ALL</code> indicate that the application is allocated to all users on a per-user dimension.</li>
      * <li><strong>Auto-installation</strong>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</li>
      * <li><strong>Partial auto-installation</strong>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</li>
-     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</li>
+     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</li>
      * <li><strong>Optional information</strong>: Information such as timestamps may be empty.</li>
      * <li><strong>Compatibility handling</strong>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</li>
      * </ul>
@@ -469,6 +552,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.keyName)) {
             query.put("KeyName", request.keyName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.osType)) {
+            query.put("OsType", request.osType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
@@ -502,13 +589,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</p>
+     * <p>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</p>
      * <ul>
-     * <li><strong>Application identity</strong>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</li>
+     * <li><strong>Application identity</strong>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</li>
      * <li><strong>Authorization scope</strong>: DistributeType is used together with AuthType. For example, <code>AuthType=auth_type_user</code> and <code>DistributeType=ALL</code> indicate that the application is allocated to all users on a per-user dimension.</li>
      * <li><strong>Auto-installation</strong>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</li>
      * <li><strong>Partial auto-installation</strong>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</li>
-     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</li>
+     * <li><strong>Capabilities and execution results</strong>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</li>
      * <li><strong>Optional information</strong>: Information such as timestamps may be empty.</li>
      * <li><strong>Compatibility handling</strong>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</li>
      * </ul>
@@ -574,10 +661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The authorized object supports only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorization objects.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets skill permissions for an identity.</p>
+     * <p>Configures skill authorization for identities.</p>
      * 
      * @param request SetIdentitySkillAuthRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -625,10 +712,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The authorized object supports only cloud computers.</p>
+     * <p>Only cloud computers are supported as authorization objects.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets skill permissions for an identity.</p>
+     * <p>Configures skill authorization for identities.</p>
      * 
      * @param request SetIdentitySkillAuthRequest
      * @return SetIdentitySkillAuthResponse
@@ -643,7 +730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The resource type supports only cloud computers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets the security policy for identity skills.</p>
+     * <p>Configures the identity skill security policy.</p>
      * 
      * @param request SetIdentitySkillSecurityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -686,7 +773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The resource type supports only cloud computers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets the security policy for identity skills.</p>
+     * <p>Configures the identity skill security policy.</p>
      * 
      * @param request SetIdentitySkillSecurityRequest
      * @return SetIdentitySkillSecurityResponse
@@ -698,7 +785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the enabling status of skills at the tenant level.</p>
+     * <p>Sets the enablement status of skills for a tenant.</p>
      * 
      * @param request SetTenantSkillEnabledRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -738,7 +825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the enabling status of skills at the tenant level.</p>
+     * <p>Sets the enablement status of skills for a tenant.</p>
      * 
      * @param request SetTenantSkillEnabledRequest
      * @return SetTenantSkillEnabledResponse

@@ -20,7 +20,7 @@ public class ListSkillsResponseBody extends TeaModel {
     public java.util.List<ListSkillsResponseBodySkills> skills;
 
     /**
-     * <p>The total number of query results.</p>
+     * <p>The total number of results.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -58,24 +58,60 @@ public class ListSkillsResponseBody extends TeaModel {
     }
 
     public static class ListSkillsResponseBodySkillsSkillVersions extends TeaModel {
+        /**
+         * <p>The changelog of the skill version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>修复已知问题。</p>
+         */
         @NameInMap("ChangeLog")
         public String changeLog;
 
+        /**
+         * <p>The creation time of the skill version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("CreatedAt")
         public Long createdAt;
 
+        /**
+         * <p>The publish status of the skill version.</p>
+         */
         @NameInMap("PublishStatus")
         public String publishStatus;
 
+        /**
+         * <p>The reason for the security scan failure of the skill version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>安全扫描未通过。</p>
+         */
         @NameInMap("SecurityScanFailReason")
         public String securityScanFailReason;
 
+        /**
+         * <p>The security scan score of the skill version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("SecurityScanScore")
         public Integer securityScanScore;
 
+        /**
+         * <p>The security scan status of the skill version.</p>
+         */
         @NameInMap("SecurityScanStatus")
         public String securityScanStatus;
 
+        /**
+         * <p>The skill version number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.0.0</p>
+         */
         @NameInMap("Version")
         public String version;
 
@@ -143,9 +179,18 @@ public class ListSkillsResponseBody extends TeaModel {
     }
 
     public static class ListSkillsResponseBodySkillsSupportAgentList extends TeaModel {
+        /**
+         * <p>The agent tag ID.</p>
+         */
         @NameInMap("TagId")
         public String tagId;
 
+        /**
+         * <p>The agent tag value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>JVSClaw</p>
+         */
         @NameInMap("TagValue")
         public String tagValue;
 
@@ -192,7 +237,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String author;
 
         /**
-         * <p>The currently effective version number. If no version is effective, an empty value is returned.</p>
+         * <p>The current effective version number. If no effective version is available, an empty value is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -201,7 +246,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String defaultVersion;
 
         /**
-         * <p>The skill description.</p>
+         * <p>The detailed description of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>This skill is used for****</p>
@@ -269,11 +314,14 @@ public class ListSkillsResponseBody extends TeaModel {
         @NameInMap("SkillName")
         public String skillName;
 
+        /**
+         * <p>The list of skill versions.</p>
+         */
         @NameInMap("SkillVersions")
         public java.util.List<ListSkillsResponseBodySkillsSkillVersions> skillVersions;
 
         /**
-         * <p>The skill slug identifier, which is user-defined and unique within the tenant dimension.</p>
+         * <p>The slug identifier of the skill, which is user-defined and unique within a tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>find-skills****</p>
@@ -282,7 +330,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String slug;
 
         /**
-         * <p>The source marketplace code.</p>
+         * <p>The code of the source market.</p>
          * 
          * <strong>example:</strong>
          * <p>CLAWHUB</p>
@@ -291,7 +339,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String sourceMarket;
 
         /**
-         * <p>The source marketplace name.</p>
+         * <p>The name of the source market.</p>
          * 
          * <strong>example:</strong>
          * <p>ClawHub</p>
@@ -300,7 +348,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String sourceMarketName;
 
         /**
-         * <p>The supply type.</p>
+         * <p>The supplier type.</p>
          * 
          * <strong>example:</strong>
          * <p>TENANT</p>
@@ -308,6 +356,9 @@ public class ListSkillsResponseBody extends TeaModel {
         @NameInMap("SupplierType")
         public String supplierType;
 
+        /**
+         * <p>The list of agent tags that support this skill.</p>
+         */
         @NameInMap("SupportAgentList")
         public java.util.List<ListSkillsResponseBodySkillsSupportAgentList> supportAgentList;
 

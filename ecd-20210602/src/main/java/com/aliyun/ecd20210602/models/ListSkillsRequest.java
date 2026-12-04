@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSkillsRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListSkillsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The maximum number of rows per page in a paged query. Default value: 20.</p>
+     * <p>The maximum number of rows per page for paging. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -39,7 +39,7 @@ public class ListSkillsRequest extends TeaModel {
     public java.util.List<String> skillIds;
 
     /**
-     * <p>The supply type.</p>
+     * <p>The supplier type.</p>
      * 
      * <strong>example:</strong>
      * <p>WUYING</p>

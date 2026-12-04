@@ -20,7 +20,7 @@ public class ListSkillAuthedIdentitiesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -59,11 +59,7 @@ public class ListSkillAuthedIdentitiesResponseBody extends TeaModel {
 
     public static class ListSkillAuthedIdentitiesResponseBodyIdentities extends TeaModel {
         /**
-         * <p>Indicates whether automatic installation is enabled. Valid values:</p>
-         * <ul>
-         * <li>true: Automatic installation is enabled.</li>
-         * <li>false: Automatic installation is disabled.</li>
-         * </ul>
+         * <p>Indicates whether automatic installation is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
