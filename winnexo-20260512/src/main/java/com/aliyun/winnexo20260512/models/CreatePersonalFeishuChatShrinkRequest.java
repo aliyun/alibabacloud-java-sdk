@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The group chat session ID.</p>
+     * <p>The group chat ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,10 +24,10 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String chatId;
 
     /**
-     * <p>The description of the source.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Product R&amp;D group chat records</p>
+     * <p>Product R&amp;D group chat history</p>
      */
     @NameInMap("description")
     public String description;
@@ -42,7 +42,7 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The start time for historical messages. Supports YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If not specified, all visible history is pulled.</p>
+     * <p>The start time of historical messages. The YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format is supported. If this parameter is not specified, all visible history is pulled.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-01 00:00:00</p>
@@ -51,16 +51,16 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String historyStartTime;
 
     /**
-     * <p>The meeting notes content (optional). Used for auxiliary analysis.</p>
+     * <p>The content of meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
      * 
      * <strong>example:</strong>
-     * <p>Focus on extracting decisions and action items</p>
+     * <p>Extract key decisions and to-do items</p>
      */
     @NameInMap("notes")
     public String notes;
 
     /**
-     * <p>The digital employee name (operating object name, optional).</p>
+     * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>R&amp;D Assistant</p>
@@ -69,7 +69,7 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -78,7 +78,7 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -96,7 +96,7 @@ public class CreatePersonalFeishuChatShrinkRequest extends TeaModel {
     public String sourceTags;
 
     /**
-     * <p>The tenant ID to take effect.</p>
+     * <p>The ID of the effective tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

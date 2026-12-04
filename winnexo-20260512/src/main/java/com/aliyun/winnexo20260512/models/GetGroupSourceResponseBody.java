@@ -23,7 +23,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The time when the resource was created.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-26T10:00:00+08:00</p>
@@ -32,7 +32,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The time when the resource was last modified, in ISO 8601 format.</p>
+     * <p>The last modification time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-20T14:00:00+08:00</p>
@@ -50,7 +50,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -68,7 +68,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -95,11 +95,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The knowledge base ownership type. Valid values:</p>
-     * <ul>
-     * <li>aliding_kb_doc: DingTalk knowledge base document.</li>
-     * <li>normal: Common knowledge.</li>
-     * </ul>
+     * <p>The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -108,7 +104,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String sourceKind;
 
     /**
-     * <p>The resource tags. This parameter is optional. The value is a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+     * <p>The resource tags. This parameter is optional and accepts a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;Important&quot;,&quot;Document&quot;]</p>
@@ -119,9 +115,9 @@ public class GetGroupSourceResponseBody extends TeaModel {
     /**
      * <p>The type of the resource source. Valid values:</p>
      * <ul>
-     * <li>ExportTaskId: The resource export ID.</li>
-     * <li>TaskId: The module execution task ID.</li>
-     * <li>StatePath: The OSS path where the resource state is stored.</li>
+     * <li>ExportTaskId: the resource export ID.</li>
+     * <li>TaskId: the module execution task ID.</li>
+     * <li>StatePath: the OSS address where the resource status is stored.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -131,7 +127,7 @@ public class GetGroupSourceResponseBody extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The resource status. The initial status during the creation process is typically PENDING. If the on_create operation fails, the status is FAILED.</p>
+     * <p>The resource status. The initial status of the creation pipeline is typically PENDING. If the on_create operation fails, the status is FAILED.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>

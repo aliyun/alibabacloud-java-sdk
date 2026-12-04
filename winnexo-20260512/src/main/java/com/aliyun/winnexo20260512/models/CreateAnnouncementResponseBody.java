@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAnnouncementResponseBody extends TeaModel {
     /**
-     * <p>The business ID of the notice.</p>
+     * <p>The business ID of the announcement.</p>
      * 
      * <strong>example:</strong>
      * <p>1001</p>
@@ -32,7 +32,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public Long createdBy;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -41,7 +41,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The publish time in ISO 8601 format. This field is empty for drafts.</p>
+     * <p>The publish time in ISO 8601 format. This parameter is empty for drafts.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-20T14:00:00+08:00</p>
@@ -59,7 +59,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.</p>
+     * <p>The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>PLATFORM</p>
@@ -68,9 +68,9 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The refund status. You need to query and confirm the refund status during the refund process. Valid values:</p>
+     * <p>The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:</p>
      * <ul>
-     * <li>SUCCESS: All succeeded.</li>
+     * <li>SUCCESS: All successful.</li>
      * <li>FAIL: Failed.</li>
      * <li>WAIT_PAY: Waiting for refund.</li>
      * <li>EXPIRE: Expired.</li>

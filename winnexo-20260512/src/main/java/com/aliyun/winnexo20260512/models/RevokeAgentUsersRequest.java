@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAgentUsersRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class RevokeAgentUsersRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The name of the digital human.</p>
+     * <p>The name of the digital employee.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class RevokeAgentUsersRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class RevokeAgentUsersRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -51,19 +51,19 @@ public class RevokeAgentUsersRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The list of user group IDs to be revoked (16-character hex strings).</p>
+     * <p>The list of user group IDs whose permissions are to be revoked. Each ID is a 16-character hexadecimal string.</p>
      * 
      * <strong>example:</strong>
-     * <p>string_value</p>
+     * <p>[&quot;string_value&quot;]</p>
      */
     @NameInMap("userGroupIds")
     public java.util.List<String> userGroupIds;
 
     /**
-     * <p>The list of user IDs to be revoked.</p>
+     * <p>The list of user IDs whose permissions are to be revoked.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>[&quot;1&quot;]</p>
      */
     @NameInMap("userIds")
     public java.util.List<String> userIds;

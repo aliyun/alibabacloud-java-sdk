@@ -32,7 +32,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The node dependency edges. Each item contains a from and to field, referencing a stable stepId.</p>
+     * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -41,7 +41,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> edges;
 
     /**
-     * <p>The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.</p>
+     * <p>The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -68,7 +68,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.</p>
+     * <p>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -86,7 +86,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The step name. This can be empty for drafts but is required upon submission.</p>
+     * <p>The step name. This field can be empty for drafts but is required upon submission.</p>
      * 
      * <strong>example:</strong>
      * <p>Customer complaint handling process</p>
@@ -309,7 +309,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         public String modelMode;
 
         /**
-         * <p>The step name. This can be empty for drafts but is required upon submission.</p>
+         * <p>The step name. This field can be empty for drafts but is required upon submission.</p>
          * 
          * <strong>example:</strong>
          * <p>Collect customer information</p>
@@ -345,7 +345,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review deliverables. This is disabled by default and can only be enabled for digital employees. Review tasks are automatically sent to the owner.</p>
+         * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -372,7 +372,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         public Long sortOrder;
 
         /**
-         * <p>The display text derived from ordered segments. Fixed titles are not added, and it is not stored independently.</p>
+         * <p>The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.</p>
          * 
          * <strong>example:</strong>
          * <p>Collect customer information and submit it to the owner for review</p>
@@ -381,7 +381,7 @@ public class SetWorkflowTemplateEffectiveVersionResponseBody extends TeaModel {
         public String specification;
 
         /**
-         * <p>The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</p>
+         * <p>The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</p>

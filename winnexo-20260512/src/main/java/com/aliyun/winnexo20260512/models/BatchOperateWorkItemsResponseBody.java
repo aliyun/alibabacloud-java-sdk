@@ -14,16 +14,16 @@ public class BatchOperateWorkItemsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The results for each item. The order of the results matches the order of the items in the request.</p>
+     * <p>The item-by-item results. The order is the same as that in the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[{&quot;reason&quot;:&quot;example&quot;,&quot;success&quot;:false,&quot;workItemId&quot;:&quot;example&quot;}]</p>
      */
     @NameInMap("items")
     public java.util.List<BatchOperateWorkItemsResponseBodyItems> items;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -32,7 +32,7 @@ public class BatchOperateWorkItemsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -41,7 +41,7 @@ public class BatchOperateWorkItemsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of skipped or failed operations.</p>
+     * <p>The number of skipped or failed items.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class BatchOperateWorkItemsResponseBody extends TeaModel {
     public Long skipped;
 
     /**
-     * <p>The number of successful operations.</p>
+     * <p>The number of successful items.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -131,7 +131,7 @@ public class BatchOperateWorkItemsResponseBody extends TeaModel {
         public Boolean success;
 
         /**
-         * <p>The ID of the work item.</p>
+         * <p>The work item ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

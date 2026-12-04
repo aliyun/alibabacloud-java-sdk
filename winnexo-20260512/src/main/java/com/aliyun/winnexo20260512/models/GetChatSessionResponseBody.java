@@ -23,7 +23,7 @@ public class GetChatSessionResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The message data details structure.</p>
+     * <p>The message data detail structure.</p>
      */
     @NameInMap("messages")
     public java.util.List<GetChatSessionResponseBodyMessages> messages;
@@ -99,7 +99,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>Indicates whether the LLM context was cleared after this message.</p>
+         * <p>Indicates whether the large language model (LLM) context is cleared after this message.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -108,7 +108,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public Boolean contextCleared;
 
         /**
-         * <p>Indicates whether the message was copied from a shared conversation.</p>
+         * <p>Indicates whether the message is copied from a shared continued chat.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -129,7 +129,7 @@ public class GetChatSessionResponseBody extends TeaModel {
          * <p>The message metadata.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>{&quot;source&quot;:&quot;openapi&quot;}</p>
          */
         @NameInMap("metadata")
         public java.util.Map<String, ?> metadata;
@@ -153,7 +153,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>The username of the sharing source. This field has a value only when from_share is set to True.</p>
+         * <p>The username of the share source. This parameter has a value only when <code>from_share</code> is set to <code>True</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -302,7 +302,7 @@ public class GetChatSessionResponseBody extends TeaModel {
 
     public static class GetChatSessionResponseBodySession extends TeaModel {
         /**
-         * <p>会话归档状态 ACTIVE/ARCHIVING/ARCHIVED</p>
+         * <p>The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -311,7 +311,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public String conversationArchiveStatus;
 
         /**
-         * <p>会话归档完成时间戳（秒）</p>
+         * <p>The timestamp when the conversation archiving is completed, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1735689600</p>
@@ -338,7 +338,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the creation time exceeds 30 days.</p>
+         * <p>Indicates whether the creation time is more than 30 days ago.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -347,16 +347,16 @@ public class GetChatSessionResponseBody extends TeaModel {
         public Boolean isExpired;
 
         /**
-         * <p>The session metadata.</p>
+         * <p>The conversation metadata.</p>
          * 
          * <strong>example:</strong>
-         * <p>exampleObjectId</p>
+         * <p>{&quot;source&quot;:&quot;openapi&quot;}</p>
          */
         @NameInMap("metadata")
         public java.util.Map<String, ?> metadata;
 
         /**
-         * <p>The abstract model name used by the session. Valid values: quick, standard, and flagship.</p>
+         * <p>The abstract model name used for the session (quick/standard/flagship).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -374,7 +374,7 @@ public class GetChatSessionResponseBody extends TeaModel {
         public String object;
 
         /**
-         * <p>The associated object ID.</p>
+         * <p>The ID of the associated object.</p>
          * 
          * <strong>example:</strong>
          * <p>2676</p>
@@ -386,7 +386,7 @@ public class GetChatSessionResponseBody extends TeaModel {
          * <p>The list of digital employee names.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;Customer&quot;]</p>
          */
         @NameInMap("operatingObjectName")
         public java.util.List<String> operatingObjectName;

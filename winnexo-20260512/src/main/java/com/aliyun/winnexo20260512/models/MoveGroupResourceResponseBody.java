@@ -14,7 +14,7 @@ public class MoveGroupResourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The collaboration space ID.</p>
+     * <p>The ID of the collaboration workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>group_example</p>
@@ -32,7 +32,7 @@ public class MoveGroupResourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -41,7 +41,7 @@ public class MoveGroupResourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The directory ID before the move.</p>
+     * <p>The ID of the directory before the move.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -50,7 +50,7 @@ public class MoveGroupResourceResponseBody extends TeaModel {
     public String sourceDirectoryId;
 
     /**
-     * <p>The ID of the moved resource. This value remains unchanged before and after the move.</p>
+     * <p>The ID of the moved resource. The ID remains unchanged before and after the move.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -59,7 +59,7 @@ public class MoveGroupResourceResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The directory ID after the move.</p>
+     * <p>The ID of the directory after the move.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

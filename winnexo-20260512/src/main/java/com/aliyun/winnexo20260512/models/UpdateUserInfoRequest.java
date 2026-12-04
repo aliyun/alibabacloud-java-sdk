@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateUserInfoRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The profile picture URL.</p>
+     * <p>The avatar URL.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/avatar.png">https://example.com/avatar.png</a></p>
@@ -23,7 +23,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String avatar;
 
     /**
-     * <p>The language preference: zh-CN or en-US.</p>
+     * <p>The language preference. Valid values: zh-CN and en-US.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -35,13 +35,13 @@ public class UpdateUserInfoRequest extends TeaModel {
      * <p>The name.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleName.pdf</p>
+     * <p>Sample_Name.pdf</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The user service description. Maximum length: 1000 characters.</p>
+     * <p>The user service description. Maximum length: 1,000 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -50,7 +50,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String offering;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -59,7 +59,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -77,7 +77,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String profileRoleInfo;
 
     /**
-     * <p>The user self-introduction. Maximum length: 1000 characters.</p>
+     * <p>The user self-introduction. Maximum length: 1,000 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -86,7 +86,7 @@ public class UpdateUserInfoRequest extends TeaModel {
     public String selfIntroduction;
 
     /**
-     * <p>The ID of the effective tenant.</p>
+     * <p>The effective tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

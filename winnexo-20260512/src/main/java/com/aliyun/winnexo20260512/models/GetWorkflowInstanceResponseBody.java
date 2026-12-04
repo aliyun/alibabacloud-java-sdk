@@ -41,19 +41,19 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public String createdAt;
 
     /**
-     * <p>The first active node. This value is null when the instance reaches a terminal state.</p>
+     * <p>The first active node. This value is null in the terminal state.</p>
      */
     @NameInMap("currentNode")
     public GetWorkflowInstanceResponseBodyCurrentNode currentNode;
 
     /**
-     * <p>All active nodes. Parallel DAGs are supported.</p>
+     * <p>All active nodes, which support parallel DAGs.</p>
      */
     @NameInMap("currentNodes")
     public java.util.List<GetWorkflowInstanceResponseBodyCurrentNodes> currentNodes;
 
     /**
-     * <p>The time when the current plan reached a terminal state. This value is null if the plan has not ended.</p>
+     * <p>The time when the current plan reached the terminal state. This value is null if the plan has not ended.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16T10:30:00+08:00</p>
@@ -62,16 +62,16 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public String endedAt;
 
     /**
-     * <p>The external initiator label. This label is not used for authentication.</p>
+     * <p>The external initiator label, which is not used for authentication.</p>
      * 
      * <strong>example:</strong>
-     * <p>External Initiator Zhang San</p>
+     * <p>External initiator Zhang San</p>
      */
     @NameInMap("initiator")
     public String initiator;
 
     /**
-     * <p>The stable logical instance ID. This ID does not change when the work item is restarted.</p>
+     * <p>The stable logical instance ID, which remains unchanged when the work item is restarted.</p>
      * 
      * <strong>example:</strong>
      * <p>wfi_20261016_abc123</p>
@@ -140,7 +140,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>The current run ID. This ID changes after a restart.</p>
+     * <p>The current run ID, which changes after a restart.</p>
      * 
      * <strong>example:</strong>
      * <p>run_20261016_abc123</p>
@@ -149,7 +149,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public String runId;
 
     /**
-     * <p>The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.</p>
+     * <p>The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
@@ -158,7 +158,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public String runtimeStatus;
 
     /**
-     * <p>The time when the current plan node started for the first time. This value is null if the node has not been executed.</p>
+     * <p>The time when the current plan node was first started. This value is null if the node has not been executed.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16T10:30:00+08:00</p>
@@ -419,7 +419,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital worker.</p>
+         * <p>The identifier of the handler or digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -529,7 +529,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital worker.</p>
+         * <p>The identifier of the handler or digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -639,7 +639,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long completedCount;
 
         /**
-         * <p>The total number of visible nodes in the current graph. This number is not fixed to six.</p>
+         * <p>The total number of visible nodes in the current graph, which is not fixed at six.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

@@ -14,7 +14,7 @@ public class BatchRemoveOperatingObjectFavoritesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The graph name.</p>
+     * <p>The name of the graph.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -23,7 +23,7 @@ public class BatchRemoveOperatingObjectFavoritesResponseBody extends TeaModel {
     public String graphName;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -41,7 +41,7 @@ public class BatchRemoveOperatingObjectFavoritesResponseBody extends TeaModel {
     public String objectType;
 
     /**
-     * <p>The digital worker name, which is the name of the operating object. This parameter is optional.</p>
+     * <p>The name of the digital worker, which is the name of the operating object. This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -77,7 +77,7 @@ public class BatchRemoveOperatingObjectFavoritesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p><strong>The number of requested members before deduplication.</strong></p>
+     * <p><strong>The number of requested items before deduplication.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -196,7 +196,7 @@ public class BatchRemoveOperatingObjectFavoritesResponseBody extends TeaModel {
         public String objectId;
 
         /**
-         * <p>Indicates whether the request has been processed.</p>
+         * <p>Indicates whether the request is processed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

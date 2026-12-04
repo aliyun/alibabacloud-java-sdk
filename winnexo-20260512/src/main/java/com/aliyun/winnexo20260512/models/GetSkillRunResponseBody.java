@@ -14,7 +14,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The task creation time in ISO 8601 format.</p>
+     * <p>The time when the task was created. The time is in the ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -41,7 +41,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The task end time in ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).</p>
+     * <p>The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -56,7 +56,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> logs;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -65,7 +65,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The progress percentage. This parameter is meaningful only when the status is Running.</p>
+     * <p>The progress percentage. This parameter is valid only when the status is Running.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,7 +92,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.</p>
+     * <p>The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;content&quot;:[{&quot;type&quot;:&quot;Text&quot;,&quot;text&quot;:&quot;Execution completed&quot;}]}</p>
@@ -128,7 +128,7 @@ public class GetSkillRunResponseBody extends TeaModel {
     public String skillName;
 
     /**
-     * <p>The task start time in ISO 8601 format.</p>
+     * <p>The time when the task started. The time is in the ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

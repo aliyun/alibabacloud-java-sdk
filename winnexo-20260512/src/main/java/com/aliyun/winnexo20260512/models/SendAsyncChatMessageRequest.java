@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendAsyncChatMessageRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>AUTO 偏好：none=默认、performance=效果优先、credit=成本优先；缺省或 null 继承会话，空白重置为 none</p>
+     * <p>The AUTO preference. Valid values: none (default), performance (prioritizes effectiveness), and credit (prioritizes cost). If this parameter is not specified or is null, the session setting is inherited. An empty value resets the preference to none.</p>
      * 
      * <strong>example:</strong>
      * <p>credit</p>
@@ -51,7 +51,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public java.util.List<SendAsyncChatMessageRequestContextItems> contextItems;
 
     /**
-     * <p>The list of digital employee names. For compatibility with the old format, a single string can also be passed.</p>
+     * <p>The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;pcitc-magent&quot;]</p>
@@ -60,7 +60,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public java.util.List<String> digitalEmployeeName;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use workMode=direct instead. If set to true, winnexo_chat is retained and processed in request-level direct mode.</p>
+     * <p><strong>[Deprecated]</strong> Use workMode=direct instead. If this parameter is set to true, winnexo_chat is retained and the request is processed in direct mode at the request level.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -69,7 +69,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public Boolean directChat;
 
     /**
-     * <p>The maximum number of history rounds referenced in the current turn for the direct mode. Valid values: integers from 0 to 100. Default value: 0. Invalid values fall back to the original single-turn path. This parameter is ignored in non-direct modes.</p>
+     * <p>The maximum number of historical rounds referenced in the current turn for the direct mode. The value must be an integer from 0 to 100. Default value: 0. Invalid values fall back to the original single-round path. This parameter is ignored in non-direct modes.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -78,7 +78,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public Object directMaxHistoryRounds;
 
     /**
-     * <p>Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is passed), the task configuration prevails.</p>
+     * <p>Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is provided), the task configuration prevails.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -93,7 +93,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public java.util.List<SendAsyncChatMessageRequestFiles> files;
 
     /**
-     * <p>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If omitted, the current language behavior is retained and user settings are not modified.</p>
+     * <p>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>en-US</p>
@@ -102,7 +102,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String locale;
 
     /**
-     * <p>The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If not specified, the model tier of the session is inherited. For a new session, the default value is standard.</p>
+     * <p>The model tier. Valid values: quick, standard, flagship, auto, or other currently available model names (case-insensitive). If this parameter is not provided, the session setting is inherited. For a new session, the default value is standard.</p>
      * 
      * <strong>example:</strong>
      * <p>quick</p>
@@ -111,7 +111,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String model;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -120,7 +120,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -147,7 +147,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public java.util.List<SendAsyncChatMessageRequestSegments> segments;
 
     /**
-     * <p>The session ID. If not specified, a new session is created.</p>
+     * <p>The session ID. If this parameter is not provided, a new session is created.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSessionId</p>
@@ -165,13 +165,13 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public Boolean stream;
 
     /**
-     * <p>The task execution metadata returned by executeScheduledTask. If passed, the request is processed through the task execution pipeline.</p>
+     * <p>The task execution metadata returned by executeScheduledTask. If this parameter is provided, the request is processed through the task execution pipeline.</p>
      */
     @NameInMap("taskExecution")
     public SendAsyncChatMessageRequestTaskExecution taskExecution;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -180,7 +180,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>本轮显式覆盖是否思考；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关</p>
+     * <p>Specifies whether to explicitly override the thinking mode for the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -189,7 +189,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public Boolean thinkingEnabled;
 
     /**
-     * <p>本轮显式覆盖思考强度；AUTO 未传时由决策模型判断，固定档未传时沿用个人设置，最终遵守模型能力与租户开关</p>
+     * <p>The explicit override for the thinking intensity in the current turn. If the AUTO tier is used and this parameter is not provided, the decision model determines the behavior. If a fixed tier is used and this parameter is not provided, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
      * 
      * <strong>example:</strong>
      * <p>high</p>
@@ -198,7 +198,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
     public String thinkingLevel;
 
     /**
-     * <p>The session work mode. Valid values: ask (quick Q&amp;A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork. In multi-digital employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
+     * <p>The session work mode. Valid values: ask (quick Q&amp;A), work (deep work, default), and direct (direct connection mode, which does not start the sandbox, uses independent direct history controlled by directMaxHistoryRounds, and is equivalent to directChat=true). The ask and work modes are session-level. For continued chats, the session mode is inherited by default. To switch modes, create a new session or fork the current one. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>work</p>
@@ -400,7 +400,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
          * <p>The file name of the attachment.</p>
          * 
          * <strong>example:</strong>
-         * <p>Supplementary notes.pdf</p>
+         * <p>Supplementary Notes.pdf</p>
          */
         @NameInMap("fileName")
         public String fileName;
@@ -476,13 +476,13 @@ public class SendAsyncChatMessageRequest extends TeaModel {
          * <p>The annotation content entered by the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>Please verify the data for the East China region</p>
+         * <p>Verify the data for the East China region</p>
          */
         @NameInMap("annotation")
         public String annotation;
 
         /**
-         * <p>The list of attachments associated with the output annotation. This parameter is only applicable when type is set to output_annotation.</p>
+         * <p>The list of attachments associated with the output annotation. This parameter is only used when type is output_annotation.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -491,7 +491,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         public java.util.List<SendAsyncChatMessageRequestContextItemsAnnotationFiles> annotationFiles;
 
         /**
-         * <p>The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided.</p>
+         * <p>The content corresponding to the reference or annotation. For output_annotation, this parameter is optional, but annotationFiles must be provided at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales revenue for this month</p>
@@ -512,7 +512,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
          * <p>The name of the referenced or annotated output file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales data.xlsx</p>
+         * <p>Sales Data.xlsx</p>
          */
         @NameInMap("fileName")
         public String fileName;
@@ -545,7 +545,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         public String senderName;
 
         /**
-         * <p>The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, and output_annotation.</p>
+         * <p>The context type. Valid values: message_reference, message_selection, message_annotation, output_selection, or output_annotation.</p>
          * 
          * <strong>example:</strong>
          * <p>message_annotation</p>
@@ -634,7 +634,7 @@ public class SendAsyncChatMessageRequest extends TeaModel {
 
     public static class SendAsyncChatMessageRequestFiles extends TeaModel {
         /**
-         * <p>The file ID, returned by uploadChatFile.</p>
+         * <p>The file ID returned by uploadChatFile.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

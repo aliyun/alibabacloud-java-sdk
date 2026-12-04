@@ -17,13 +17,13 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
      * <p>The list of historical artifacts.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[{&quot;artifactId&quot;:&quot;example&quot;,&quot;artifactKey&quot;:&quot;example&quot;,&quot;attemptSeq&quot;:1,&quot;contentType&quot;:&quot;example&quot;,&quot;createdAt&quot;:&quot;example&quot;,&quot;nodeKey&quot;:&quot;example&quot;,&quot;planId&quot;:&quot;example&quot;,&quot;ref&quot;:{&quot;id&quot;:&quot;example&quot;,&quot;kind&quot;:&quot;WORK_ITEM_ARTIFACT&quot;,&quot;url&quot;:&quot;example&quot;},&quot;runId&quot;:&quot;example&quot;,&quot;sha256&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;summary&quot;:&quot;example&quot;,&quot;title&quot;:&quot;example&quot;,&quot;turnSeq&quot;:1,&quot;type&quot;:&quot;example&quot;,&quot;workItemId&quot;:&quot;example&quot;}]</p>
      */
     @NameInMap("items")
     public java.util.List<ListWorkItemArtifactsResponseBodyItems> items;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -32,7 +32,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -96,7 +96,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
 
     public static class ListWorkItemArtifactsResponseBodyItemsRef extends TeaModel {
         /**
-         * <p>The artifact ID.</p>
+         * <p>The ID of the artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -114,7 +114,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String kind;
 
         /**
-         * <p>The OpenAPI artifact access endpoint.</p>
+         * <p>The OpenAPI access URL for the artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -155,7 +155,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
 
     public static class ListWorkItemArtifactsResponseBodyItems extends TeaModel {
         /**
-         * <p>The artifact ID.</p>
+         * <p>The ID of the artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -173,7 +173,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String artifactKey;
 
         /**
-         * <p>The node attempt sequence number.</p>
+         * <p>The attempt sequence number of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -209,7 +209,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String nodeKey;
 
         /**
-         * <p>The plan ID.</p>
+         * <p>The ID of the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -221,13 +221,13 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
          * <p>The reference information.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>{&quot;id&quot;:&quot;example&quot;,&quot;kind&quot;:&quot;WORK_ITEM_ARTIFACT&quot;,&quot;url&quot;:&quot;example&quot;}</p>
          */
         @NameInMap("ref")
         public ListWorkItemArtifactsResponseBodyItemsRef ref;
 
         /**
-         * <p>The run ID.</p>
+         * <p>The ID of the run.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -245,7 +245,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String sha256;
 
         /**
-         * <p>The artifact size in bytes.</p>
+         * <p>The size of the artifact in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -272,7 +272,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The session turn sequence number.</p>
+         * <p>The turn sequence number of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -290,7 +290,7 @@ public class ListWorkItemArtifactsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The work item ID.</p>
+         * <p>The ID of the work item.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

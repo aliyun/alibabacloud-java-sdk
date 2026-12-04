@@ -14,7 +14,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether more pages are available.</p>
+     * <p>Indicates whether there is a next page.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -29,7 +29,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
     public java.util.List<ListAliDingGroupMessagesResponseBodyItems> items;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -38,7 +38,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The time when the next plan is scheduled.</p>
+     * <p>The time when next_plan is scheduled.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T09:01:00+08:00</p>
@@ -137,7 +137,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public Long durationMs;
 
         /**
-         * <p>The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.</p>
+         * <p>The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>Plan.pdf</p>
@@ -146,7 +146,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The file size, in <strong>bytes</strong>.</p>
+         * <p>The file size in <strong>bytes</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>102400</p>
@@ -155,7 +155,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public Long fileSize;
 
         /**
-         * <p>The thumbnail height, in pixels.</p>
+         * <p>The thumbnail height in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>1080</p>
@@ -164,7 +164,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public Long height;
 
         /**
-         * <p>The media type. The file name extension is in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.</p>
+         * <p>The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.</p>
          * 
          * <strong>example:</strong>
          * <p>application/pdf</p>
@@ -173,7 +173,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public String mimeType;
 
         /**
-         * <p>The image width, in pixels.</p>
+         * <p>The image width in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>1920</p>
@@ -290,10 +290,10 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
          * <p>The message type. Valid values:</p>
          * <ul>
          * <li><strong>MARKDOWN</strong>: Markdown message.</li>
-         * <li><strong>ACTIONCARD</strong>: card message.</li>
+         * <li><strong>ACTIONCARD</strong>: Card message.</li>
          * </ul>
          * <blockquote>
-         * <p>Markdown messages do not support message buttons.</p>
+         * <p>Message buttons are not supported in Markdown messages.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -303,7 +303,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
         public String messageType;
 
         /**
-         * <p>The DingTalk ID of the business-side customer service representative.</p>
+         * <p>The DingTalk ID of the enterprise customer service representative.</p>
          * 
          * <strong>example:</strong>
          * <p>user-example</p>
@@ -315,7 +315,7 @@ public class ListAliDingGroupMessagesResponseBody extends TeaModel {
          * <p>The name of the message sender.</p>
          * 
          * <strong>example:</strong>
-         * <p>John</p>
+         * <p>John Doe</p>
          */
         @NameInMap("senderName")
         public String senderName;

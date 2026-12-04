@@ -14,7 +14,7 @@ public class UpdateTenantDirectoryResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API operation.</p>
+     * <p>The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-example</p>
@@ -23,7 +23,7 @@ public class UpdateTenantDirectoryResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The response message. The value is success if the request is successful. If the request fails, the message describes the cause of the error.</p>
+     * <p>The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

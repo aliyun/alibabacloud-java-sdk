@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseConfigurationRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application credential. Pass this parameter when using the application proxy mode, and specify the operator by using opsUserId or opsUserCode based on the application configuration. Do not use real credentials in logs or public examples.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class GetKnowledgeBaseConfigurationRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>普通企业知识库根目录 ID</p>
+     * <p>The business ID of the root directory for the standard enterprise knowledge base of the current tenant. You can obtain this ID from the response of the CreateTenantDirectory operation. Do not use the internal primary key of the directory, or the IDs of personal spaces, group knowledge bases, subdirectories, or special knowledge bases.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class GetKnowledgeBaseConfigurationRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The unique code of the proxied user within the tenant. This parameter is used only when the identity mapping mode of the application credential is source_uid. You cannot use this parameter to bypass tenant or knowledge base permission verification.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class GetKnowledgeBaseConfigurationRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The ID of the proxied WINNEXO platform user. This parameter is used only when the identity mapping mode of the application credential is winnexo_uid. You cannot use this parameter to bypass tenant or knowledge base permission verification.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -42,7 +42,7 @@ public class GetKnowledgeBaseConfigurationRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入</p>
+     * <p>The ID of the target tenant. This parameter is used for tenant routing in public requests. The server-side authentication chain verifies access permissions. You cannot use this parameter to access unauthorized tenants.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUserRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If you pass this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -24,7 +24,7 @@ public class CreateUserRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class CreateUserRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -61,7 +61,7 @@ public class CreateUserRequest extends TeaModel {
     public java.util.List<String> roleCodes;
 
     /**
-     * <p>The type of the SSO provider. This parameter is optional if the tenant has only one external logon method, and is required if the tenant has multiple external logon methods. Currently, createUser supports BUILD_IN and AGENT_ONE.</p>
+     * <p>The SSO provider type. This parameter is optional if the tenant has only one external logon method, and required if the tenant has multiple external logon methods. Valid values for createUser: BUILD_IN and AGENT_ONE.</p>
      * 
      * <strong>example:</strong>
      * <p>AGENT_ONE</p>

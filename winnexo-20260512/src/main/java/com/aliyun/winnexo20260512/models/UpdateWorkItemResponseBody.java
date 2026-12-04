@@ -26,7 +26,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
      * <p>The list of input attachments.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
      */
     @NameInMap("attachments")
     public java.util.List<UpdateWorkItemResponseBodyAttachments> attachments;
@@ -98,7 +98,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
      * <p>The list of user IDs of the collaborators.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[10001]</p>
      */
     @NameInMap("collaboratorUserIds")
     public java.util.List<Long> collaboratorUserIds;
@@ -131,7 +131,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public Long createdByUserId;
 
     /**
-     * <p>The creation source. Valid values: DEFAULT and TASK.</p>
+     * <p>The creation source. Valid values: DEFAULT, TASK.</p>
      * 
      * <strong>example:</strong>
      * <p>DEFAULT</p>
@@ -221,7 +221,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String lastProcessingAt;
 
     /**
-     * <p>Indicates whether it is a free exploration topic during the compatibility period.</p>
+     * <p>Indicates whether the topic is a free exploration topic during the compatibility period.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -233,7 +233,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
      * <p>The list of user IDs of visible members.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[10001]</p>
      */
     @NameInMap("memberUserIds")
     public java.util.List<Long> memberUserIds;
@@ -266,7 +266,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public Long ownerUserId;
 
     /**
-     * <p>The personal pin status of the caller.</p>
+     * <p>The personal pin status for the caller.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -365,7 +365,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String title;
 
     /**
-     * <p>The task trigger time zone.</p>
+     * <p>The time zone for the task trigger.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -374,7 +374,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String triggerTimezone;
 
     /**
-     * <p>The task trigger time (ISO 8601).</p>
+     * <p>The time when the task was triggered (ISO 8601).</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -401,7 +401,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.</p>
+     * <p>The visibility scope source. Valid values: SELF, TASK, TEMPLATE.</p>
      * 
      * <strong>example:</strong>
      * <p>SELF</p>
@@ -419,7 +419,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String workItemId;
 
     /**
-     * <p>The workflow status projection (four states).</p>
+     * <p>The four-state projection of the workflow status.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -428,10 +428,10 @@ public class UpdateWorkItemResponseBody extends TeaModel {
     public String workflowStatus;
 
     /**
-     * <p>The list of IDs for the bound workflow templates.</p>
+     * <p>The list of associated workflow template IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[&quot;tpl_example&quot;]</p>
      */
     @NameInMap("workflowTemplateIds")
     public java.util.List<String> workflowTemplateIds;
@@ -845,7 +845,7 @@ public class UpdateWorkItemResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The access URL of the attachment (prefixed with an OpenAPI 302 redirect).</p>
+         * <p>The access URL for the attachment (prefixed with an OpenAPI 302 redirect).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

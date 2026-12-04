@@ -14,7 +14,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of groups for automatically collected memories. If no automatic memories exist, an empty array is returned.</p>
+     * <p>The list of groups for automatically collected memories. If no automatic memories exist, this is an empty array.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;type&quot;:&quot;user&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;user/example.md&quot;,&quot;title&quot;:&quot;Sample preference&quot;,&quot;content&quot;:&quot;Prefers concise answers&quot;,&quot;description&quot;:&quot;Preference summary from recent conversations&quot;}],&quot;gmtModified&quot;:1720000000}]</p>
@@ -105,7 +105,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The additional description of the automatic memory. If no description is available, an empty string is returned.</p>
+         * <p>The additional description of the automatic memory. If no description is available, this is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Preference summary from recent conversations</p>
@@ -114,7 +114,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The unique identifier of the automatic memory entry, which is a relative OSS path.</p>
+         * <p>The unique identifier of the automatic memory entry, which is the relative OSS path.</p>
          * 
          * <strong>example:</strong>
          * <p>user/example.md</p>
@@ -123,7 +123,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The title of the automatic memory, which is derived from the file metadata or file name.</p>
+         * <p>The title of the automatic memory, derived from the file metadata or file name.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample preference</p>
@@ -172,7 +172,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
 
     public static class GetMemoryDetailResponseBodyGroups extends TeaModel {
         /**
-         * <p>The last modification time of the group. The value is a UNIX timestamp in seconds. If no files exist, null is returned.</p>
+         * <p>The last modification time of the group, in UNIX seconds. If no files exist, the value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>1720000000</p>
@@ -181,7 +181,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
-         * <p>The list of automatic memory entries under this type. If no entries exist, an empty array is returned.</p>
+         * <p>The list of automatic memory entries under this type. If no entries exist, this is an empty array.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;id&quot;:&quot;user/example.md&quot;,&quot;title&quot;:&quot;Sample preference&quot;,&quot;content&quot;:&quot;Prefers concise answers&quot;,&quot;description&quot;:&quot;Preference summary from recent conversations&quot;}]</p>
@@ -190,7 +190,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public java.util.List<GetMemoryDetailResponseBodyGroupsItems> items;
 
         /**
-         * <p>The type of the automatic memory. Valid values: user, feedback, reference, and project.</p>
+         * <p>The automatic memory type. Valid values: user, feedback, reference, and project.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -231,7 +231,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
 
     public static class GetMemoryDetailResponseBodyProfile extends TeaModel {
         /**
-         * <p>The full body of the manual memory. If the memory has never been saved, an empty string is returned.</p>
+         * <p>The full body of the manual memory. If the memory has never been saved, this is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample manual memory</p>
@@ -240,7 +240,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>Indicates whether profile.md exists. If the memory has never been saved, false is returned.</p>
+         * <p>Indicates whether profile.md exists. If the memory has never been saved, the value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -249,7 +249,7 @@ public class GetMemoryDetailResponseBody extends TeaModel {
         public Boolean exists;
 
         /**
-         * <p>The last modification time of profile.md. The value is a UNIX timestamp in seconds. If the file does not exist or its metadata cannot be obtained, null is returned.</p>
+         * <p>The last modification time of profile.md, in UNIX seconds. If the file does not exist or its metadata cannot be retrieved, the value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>1720000000</p>

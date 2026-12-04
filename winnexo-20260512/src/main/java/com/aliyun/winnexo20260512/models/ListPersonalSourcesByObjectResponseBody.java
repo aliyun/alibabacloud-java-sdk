@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
     /**
-     * <p>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,16 +14,16 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>错误描述，成功时为 success</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>请求的资源不存在</p>
+     * <p>The requested resource does not exist</p>
      */
     @NameInMap("message")
     public String message;
 
     /**
-     * <p>当前页码</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
     public Long page;
 
     /**
-     * <p>每页条数</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,7 +41,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>请求追踪 ID</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -50,13 +50,13 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>当前页资源列表；空数组表示当前页没有可见匹配资源</p>
+     * <p>The referenced sources. The key is the project name, and the value is the list of selected Logstores under the project, which is consistent with the structure submitted during creation. <code>[&quot;*&quot;]</code> indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no source is referenced, an empty object <code>{}</code> is returned.</p>
      */
     @NameInMap("sources")
     public java.util.List<ListPersonalSourcesByObjectResponseBodySources> sources;
 
     /**
-     * <p>权限过滤并按 Source ID 去重后的匹配总数</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -127,7 +127,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
 
     public static class ListPersonalSourcesByObjectResponseBodySources extends TeaModel {
         /**
-         * <p>资源描述，可为空</p>
+         * <p>The pipeline description.</p>
          * 
          * <strong>example:</strong>
          * <p>user-data test user_data_test fa6c967-20260928141235</p>
@@ -136,7 +136,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>权限过滤后选择的代表目录 ID；不暴露不可读目录</p>
+         * <p>The ID of the enterprise knowledge base directory, which recursively includes failed resources in subdirectories.</p>
          * 
          * <strong>example:</strong>
          * <p>root</p>
@@ -145,7 +145,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String directoryId;
 
         /**
-         * <p>资源名称</p>
+         * <p>The updated name of the filter view.</p>
          * 
          * <strong>example:</strong>
          * <p>openapi-personal-public-url-7vw69qzc</p>
@@ -154,7 +154,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>资源范围，固定为 PERSONAL</p>
+         * <p>The business travel scale of the integrated party.</p>
          * 
          * <strong>example:</strong>
          * <p>read:user,read:repo,write:repo,read:org,read:group</p>
@@ -163,7 +163,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String scope;
 
         /**
-         * <p>资源 ID</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>src-da170aem1hkj8qfor7ig</p>
@@ -172,7 +172,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>资源类型，如 TEXT、FILE、ONLINE_DOC、VOICE_MEETING 等</p>
+         * <p>The type of the skill source.</p>
          * 
          * <strong>example:</strong>
          * <p>BUILTIN</p>
@@ -181,7 +181,7 @@ public class ListPersonalSourcesByObjectResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>资源实际处理状态，如 READY、RUNNING、PENDING、FAILED 等</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>Stopped</p>

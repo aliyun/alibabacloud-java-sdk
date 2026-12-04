@@ -23,7 +23,7 @@ public class GetTodoResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -32,16 +32,16 @@ public class GetTodoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The single result returned when you query by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.</p>
+     * <p>The single result returned when querying by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample to-do key-value pair</p>
+     * <p>{&quot;todoId&quot;:&quot;todo_abc123&quot;,&quot;status&quot;:&quot;PENDING&quot;,&quot;priority&quot;:&quot;MEDIUM&quot;,&quot;title&quot;:&quot;Governance approval&quot;,&quot;summary&quot;:&quot;To-do item summary&quot;,&quot;sourceContext&quot;:{&quot;source&quot;:&quot;openapi&quot;},&quot;completedByUserId&quot;:&quot;42&quot;,&quot;completedAt&quot;:&quot;2026-10-12 10:00:00&quot;,&quot;messageId&quot;:&quot;msg-1&quot;,&quot;gmtCreate&quot;:&quot;2026-10-12 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-12 10:00:00&quot;}</p>
      */
     @NameInMap("todo")
     public java.util.Map<String, ?> todo;
 
     /**
-     * <p>The multiple results returned when you query by workItemId or messageId. This field is empty for todoId queries.</p>
+     * <p>The multiple results returned when querying by workItemId or messageId. This field is empty when querying by todoId.</p>
      */
     @NameInMap("todos")
     public java.util.List<GetTodoResponseBodyTodos> todos;
@@ -93,7 +93,7 @@ public class GetTodoResponseBody extends TeaModel {
 
     public static class GetTodoResponseBodyTodosAssignees extends TeaModel {
         /**
-         * <p>The processing time in UTC+8. This field is empty if the item is unprocessed.</p>
+         * <p>The action time in UTC+8. This field is empty if no action is taken.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-16T10:30:00+08:00</p>
@@ -102,7 +102,7 @@ public class GetTodoResponseBody extends TeaModel {
         public String actedAt;
 
         /**
-         * <p>The source of the assignee. Valid values: ORIGINAL and TRANSFERRED.</p>
+         * <p>The source of the assignee. Valid values: ORIGINAL, TRANSFERRED.</p>
          * 
          * <strong>example:</strong>
          * <p>ORIGINAL</p>
@@ -138,7 +138,7 @@ public class GetTodoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The user ID of the person who transferred the task. This field is populated only when the task is transferred.</p>
+         * <p>The user ID of the transferor. This field is populated only when the to-do item is transferred.</p>
          * 
          * <strong>example:</strong>
          * <p>43</p>
@@ -203,7 +203,7 @@ public class GetTodoResponseBody extends TeaModel {
 
     public static class GetTodoResponseBodyTodos extends TeaModel {
         /**
-         * <p>The assignees.</p>
+         * <p>All assignees.</p>
          */
         @NameInMap("assignees")
         public java.util.List<GetTodoResponseBodyTodosAssignees> assignees;
@@ -245,7 +245,7 @@ public class GetTodoResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The ID of the assistant message. This field is empty if there is no conversation source.</p>
+         * <p>The assistant message ID. This field is empty if there is no conversation source.</p>
          * 
          * <strong>example:</strong>
          * <p>msg-1</p>
@@ -263,28 +263,28 @@ public class GetTodoResponseBody extends TeaModel {
         public String priority;
 
         /**
-         * <p>The list of questions in the original JSONB format.</p>
+         * <p>The question list in raw JSONB format.</p>
          * 
          * <strong>example:</strong>
-         * <p>q1=Sample question</p>
+         * <p>{&quot;Whether to approve&quot;:&quot;Approved&quot;}</p>
          */
         @NameInMap("questions")
         public java.util.Map<String, ?> questions;
 
         /**
-         * <p>The response content in the original JSONB format.</p>
+         * <p>The answer payload in raw JSONB format.</p>
          * 
          * <strong>example:</strong>
-         * <p>result=Approved</p>
+         * <p>{&quot;answers&quot;:[{&quot;question&quot;:&quot;Whether to approve&quot;,&quot;answer&quot;:[&quot;Approved&quot;]}]}</p>
          */
         @NameInMap("resultPayload")
         public java.util.Map<String, ?> resultPayload;
 
         /**
-         * <p>The source context passed through in its original format.</p>
+         * <p>The source context passed through as-is.</p>
          * 
          * <strong>example:</strong>
-         * <p>source=openapi</p>
+         * <p>{&quot;source&quot;:&quot;openapi&quot;}</p>
          */
         @NameInMap("sourceContext")
         public java.util.Map<String, ?> sourceContext;
@@ -317,7 +317,7 @@ public class GetTodoResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The ID of the to-do item.</p>
+         * <p>The to-do item ID.</p>
          * 
          * <strong>example:</strong>
          * <p>todo_abc123</p>

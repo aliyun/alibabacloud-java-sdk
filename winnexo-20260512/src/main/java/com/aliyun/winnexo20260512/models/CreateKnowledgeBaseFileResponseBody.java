@@ -59,11 +59,7 @@ public class CreateKnowledgeBaseFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The export scope. Valid values:</p>
-     * <ul>
-     * <li>ALL: all.</li>
-     * <li>SELECT: selected rows.</li>
-     * </ul>
+     * <p>The export scope. Valid values: ALL: all data. SELECT: selected rows.</p>
      * 
      * <strong>example:</strong>
      * <p>user_info projects pull_requests hook gists emails</p>
@@ -72,7 +68,7 @@ public class CreateKnowledgeBaseFileResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The unique identifier on the business system side, which is the business ID.</p>
+     * <p>The unique identifier in the business system, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2001549</p>

@@ -23,7 +23,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The configuration version. Use this value as the expectedVersion when updating or restoring.</p>
+     * <p>The configuration version. Use this value as the expectedVersion parameter when you update or restore configurations.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -32,7 +32,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
     public Long configVersion;
 
     /**
-     * <p>The default executor defined in the template.</p>
+     * <p>The default executor specified in the template.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</p>
@@ -41,7 +41,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
     public UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor defaultExecutor;
 
     /**
-     * <p>The default model profile defined in the template.</p>
+     * <p>The default model profile specified in the template.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen-max</p>
@@ -50,7 +50,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String defaultModel;
 
     /**
-     * <p>The list of user IDs for the default owners defined in the template.</p>
+     * <p>The list of user IDs for the default owners specified in the template.</p>
      * 
      * <strong>example:</strong>
      * <p>[10001]</p>
@@ -113,7 +113,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The instance override values. If a field is null, the default value defined in the template is used.</p>
+     * <p>The instance override values. If a field is set to null, the default value from the template is used.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;model&quot;:&quot;qwen-max-plus&quot;}</p>
@@ -300,7 +300,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class UpdateWorkflowNodeConfigurationResponseBodyDefaultExecutor extends TeaModel {
         /**
-         * <p>The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
+         * <p>The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -309,7 +309,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.</p>
+         * <p>The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -342,7 +342,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class UpdateWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends TeaModel {
         /**
-         * <p>The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
+         * <p>The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -351,7 +351,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.</p>
+         * <p>The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -384,7 +384,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class UpdateWorkflowNodeConfigurationResponseBodyOverridesExecutor extends TeaModel {
         /**
-         * <p>The executor ID. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
+         * <p>The ID of the executor. If the type is USER, the value is a string representing a positive integer platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -393,7 +393,7 @@ public class UpdateWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The executor type. Valid values: USER (a human user), AGENT (a digital worker), and SYSTEM (a legacy system executor). The SYSTEM value is used only in responses.</p>
+         * <p>The type of the default executor. Valid values: USER for a human user, AGENT for a digital worker, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>

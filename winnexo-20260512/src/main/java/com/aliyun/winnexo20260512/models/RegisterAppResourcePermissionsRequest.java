@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RegisterAppResourcePermissionsRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -21,7 +21,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
     public java.util.List<RegisterAppResourcePermissionsRequestItems> items;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -30,7 +30,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -111,7 +111,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
 
     public static class RegisterAppResourcePermissionsRequestItemsGrantees extends TeaModel {
         /**
-         * <p>The principal ID. Omit this parameter for ALL_USERS.</p>
+         * <p>The principal ID. This parameter is omitted for ALL_USERS.</p>
          * 
          * <strong>example:</strong>
          * <p>10086</p>
@@ -120,7 +120,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
         public String granteeId;
 
         /**
-         * <p>The tenant to which the cross-tenant USER belongs.</p>
+         * <p>The tenant to which the cross-tenant user belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -171,7 +171,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
 
     public static class RegisterAppResourcePermissionsRequestItems extends TeaModel {
         /**
-         * <p>The expiration time with a time zone. If omitted, the permissions never expire.</p>
+         * <p>The expiration time with time zone. If omitted, the permissions never expire.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-31T23:59:59+08:00</p>
@@ -194,7 +194,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
         public java.util.List<String> permissions;
 
         /**
-         * <p>The dot-separated resource key with the first segment as the APP application key.</p>
+         * <p>The dot-separated resource key with the application key as the first segment.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class RegisterAppResourcePermissionsRequest extends TeaModel {
         public String resourceKey;
 
         /**
-         * <p>The resource type. Fixed to APP_RESOURCE.</p>
+         * <p>The resource type. Set the value to APP_RESOURCE.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -15,7 +15,7 @@ public class BatchOperateWorkItemsShrinkRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -24,7 +24,7 @@ public class BatchOperateWorkItemsShrinkRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the collaboration workspace.</p>
+     * <p>The collaboration workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class BatchOperateWorkItemsShrinkRequest extends TeaModel {
     public String idempotencyKey;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -53,7 +53,7 @@ public class BatchOperateWorkItemsShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -71,11 +71,11 @@ public class BatchOperateWorkItemsShrinkRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The IDs of the target work items. You can specify 1 to 100 IDs.</p>
+     * <p>The list of target work item IDs. Specify 1 to 100 IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[&quot;wi_example&quot;]</p>
      */
     @NameInMap("workItemIds")
     public String workItemIdsShrink;

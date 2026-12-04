@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReparseSourceRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class ReparseSourceRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which indicates asynchronous queuing.</p>
+     * <p>Specifies whether to synchronously wait for the reparsing to complete. Default value: false, which indicates asynchronous queue processing.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class ReparseSourceRequest extends TeaModel {
     public Boolean forceSync;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class ReparseSourceRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,7 +41,7 @@ public class ReparseSourceRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The ID of the data source to re-parse. This ID is unique within the tenant.</p>
+     * <p>The ID of the data source to be reparsed. The ID is unique within the tenant.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class ReparseSourceRequest extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. In winnexo-cli, pass this value explicitly by using --tenant-id.</p>
+     * <p>The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

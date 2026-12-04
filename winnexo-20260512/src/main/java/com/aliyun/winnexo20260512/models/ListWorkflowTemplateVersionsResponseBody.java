@@ -14,7 +14,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The current effective version number. An empty value indicates that only a draft exists.</p>
+     * <p>The current effective version number. An empty value indicates that only drafts exist.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -26,7 +26,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
      * <p>All versions, sorted in descending order by version number.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Add a review step&quot;}]</p>
+     * <p>[{&quot;createdByUserId&quot;:1,&quot;description&quot;:&quot;Automatically generate weekly reports&quot;,&quot;gmtCreate&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtModified&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;gmtSubmitted&quot;:&quot;2026-10-19T10:00:00+08:00&quot;,&quot;isEffective&quot;:false,&quot;name&quot;:&quot;example&quot;,&quot;sourceVersion&quot;:&quot;v1&quot;,&quot;status&quot;:&quot;DRAFT&quot;,&quot;stepCount&quot;:3,&quot;submittedByUserId&quot;:1,&quot;updatedByUserId&quot;:1,&quot;version&quot;:&quot;v2&quot;,&quot;versionDescription&quot;:&quot;Added approval step&quot;}]</p>
      */
     @NameInMap("items")
     public java.util.List<ListWorkflowTemplateVersionsResponseBodyItems> items;
@@ -113,7 +113,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
 
     public static class ListWorkflowTemplateVersionsResponseBodyItems extends TeaModel {
         /**
-         * <p>The ID of the user who created the version.</p>
+         * <p>The user ID of the creator of this version.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -122,7 +122,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public Long createdByUserId;
 
         /**
-         * <p>The template description for this version. This can be displayed when version v1 has no version description.</p>
+         * <p>The template description for this version. This can be used for display when v1 has no version description.</p>
          * 
          * <strong>example:</strong>
          * <p>Automatically generate weekly reports</p>
@@ -131,7 +131,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The creation time of the version in ISO 8601 format.</p>
+         * <p>The time when the version was created, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -140,7 +140,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The modification time of the version in ISO 8601 format.</p>
+         * <p>The time when the version was last modified, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -149,7 +149,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The submission time of the version in ISO 8601 format. This is empty for drafts.</p>
+         * <p>The time when the version was submitted, in ISO 8601 format. This is empty for drafts.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -187,8 +187,8 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         /**
          * <p>The version status. Valid values:</p>
          * <ul>
-         * <li>DRAFT: Draft.</li>
-         * <li>SUBMITTED: Submitted.</li>
+         * <li>DRAFT: draft</li>
+         * <li>SUBMITTED: submitted</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public Long stepCount;
 
         /**
-         * <p>The ID of the user who submitted the version. This is empty for drafts.</p>
+         * <p>The user ID of the user who submitted this version. This is empty for drafts.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -216,7 +216,7 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public Long submittedByUserId;
 
         /**
-         * <p>The ID of the user who last modified the version.</p>
+         * <p>The user ID of the user who last modified this version.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -234,10 +234,10 @@ public class ListWorkflowTemplateVersionsResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The persisted version change description. An empty value indicates that it is left blank.</p>
+         * <p>The persisted version change description. An empty value indicates that no description is provided.</p>
          * 
          * <strong>example:</strong>
-         * <p>Added an approval step</p>
+         * <p>Added approval step</p>
          */
         @NameInMap("versionDescription")
         public String versionDescription;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MoveGroupResourceRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The collaboration space ID.</p>
+     * <p>The ID of the collaboration workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -42,7 +42,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The real ID of the physical directory in the space where the resource currently resides. The root sentinel is not supported.</p>
+     * <p>The actual ID of the physical directory in the workspace where the resource currently resides. The root sentinel value is not supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String sourceDirectoryId;
 
     /**
-     * <p>The physical GROUP resource ID to be moved. Referenced resources are read-only.</p>
+     * <p>The ID of the physical GROUP resource to be moved. Referenced resources are read-only.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The real ID of the target physical directory in the same space. This value must be different from the source directory ID.</p>
+     * <p>The actual ID of the target physical directory in the same workspace. It must be different from the source directory.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,7 +72,7 @@ public class MoveGroupResourceRequest extends TeaModel {
     public String targetDirectoryId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -14,7 +14,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.</p>
+     * <p>The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -23,7 +23,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
     public java.util.List<ListGroupDirectoryResponseBodyItems> items;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -50,7 +50,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -59,7 +59,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.</p>
+     * <p>The total number of items before pagination after filtering, including matched physical content and referenced content.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -130,7 +130,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
 
     public static class ListGroupDirectoryResponseBodyItemsObjectBindings extends TeaModel {
         /**
-         * <p>The name of the knowledge graph to which the binding belongs.</p>
+         * <p>The name of the graph to which the binding belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -223,7 +223,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
 
     public static class ListGroupDirectoryResponseBodyItems extends TeaModel {
         /**
-         * <p>The name of the directory creator or resource submitter.</p>
+         * <p>The name of the directory creator or the resource submitter.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -232,7 +232,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String creatorName;
 
         /**
-         * <p>The directory ownership category. This follows the service output, such as normal.</p>
+         * <p>The directory ownership category. The output of the service is used, such as normal.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -241,7 +241,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String directoryKind;
 
         /**
-         * <p>The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.</p>
+         * <p>The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -268,7 +268,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
-         * <p>The directoryId of a directory or the sourceId of a resource.</p>
+         * <p>The directoryId of the directory or the sourceId of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>source_example</p>
@@ -277,7 +277,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String itemId;
 
         /**
-         * <p>The content type. Valid values: directory (subdirectory) and resource.</p>
+         * <p>The content type. Valid values: directory and resource.</p>
          * 
          * <strong>example:</strong>
          * <p>resource</p>
@@ -286,7 +286,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String itemType;
 
         /**
-         * <p>The name of the last modifier.</p>
+         * <p>The name of the user who last modified the item.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -295,16 +295,16 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String modifierName;
 
         /**
-         * <p>The content name.</p>
+         * <p>The name of the content.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project Resources</p>
+         * <p>Project resources</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.</p>
+         * <p>The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -313,7 +313,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public java.util.List<ListGroupDirectoryResponseBodyItemsObjectBindings> objectBindings;
 
         /**
-         * <p>Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.</p>
+         * <p>Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -322,7 +322,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The resource ownership category. This follows the service output.</p>
+         * <p>The resource ownership category. The output of the service is used.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -331,7 +331,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String sourceKind;
 
         /**
-         * <p>The resource parsing status. This field has a value only for resource items.</p>
+         * <p>The resource parsing status. This parameter has a value for resource items.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -340,7 +340,7 @@ public class ListGroupDirectoryResponseBody extends TeaModel {
         public String sourceStatus;
 
         /**
-         * <p>The resource type. This field has a value only for resource items. The type display rules of the service are used.</p>
+         * <p>The resource type. This parameter has a value for resource items. The type display rules of the service are used.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

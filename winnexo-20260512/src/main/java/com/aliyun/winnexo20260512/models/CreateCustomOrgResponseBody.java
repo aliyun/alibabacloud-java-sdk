@@ -23,7 +23,7 @@ public class CreateCustomOrgResponseBody extends TeaModel {
     public String corpId;
 
     /**
-     * <p>The organization name.</p>
+     * <p>The name of the organization.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -32,7 +32,7 @@ public class CreateCustomOrgResponseBody extends TeaModel {
     public String corpName;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

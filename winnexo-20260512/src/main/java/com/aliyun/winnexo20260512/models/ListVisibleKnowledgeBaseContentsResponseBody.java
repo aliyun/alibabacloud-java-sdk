@@ -56,7 +56,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of context libraries that match the query conditions.</p>
+     * <p>The total number of context libraries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -127,7 +127,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
 
     public static class ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings extends TeaModel {
         /**
-         * <p>The semantic graph name to which the object belongs. The object_id is unique within this graph.</p>
+         * <p>The name of the semantic graph to which the object belongs. The object_id is unique within this graph.</p>
          * 
          * <strong>example:</strong>
          * <p>product</p>
@@ -163,7 +163,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public String objectType;
 
         /**
-         * <p>The display name of the object type (such as &quot;Customer&quot;), parsed from the graph schema. The value is null when the cache is missed.</p>
+         * <p>The display name of the object type, such as &quot;Customer&quot;. This name is parsed from the graph schema. If the cache is missing, the value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -250,7 +250,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
          * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-11-14T02:18:27Z</p>
+         * <p>1763086707000</p>
          */
         @NameInMap("gmtCreate")
         public Long gmtCreate;
@@ -259,13 +259,13 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
          * <p>The modification time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-11-26T08:46:25Z</p>
+         * <p>1764146785000</p>
          */
         @NameInMap("gmtModified")
         public Long gmtModified;
 
         /**
-         * <p>The ID of the data item. When tabId and orgId are the same, itemId uniquely identifies a data item. The maximum length is 128 characters.</p>
+         * <p>The ID of the data item. If the tabId and orgId are the same, the itemId uniquely identifies a data item. The length cannot exceed 128 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>8525934734583554048_prod</p>
@@ -298,7 +298,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public java.util.List<ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings> objectBindings;
 
         /**
-         * <p>The number of resources in the FAILED state. This field is returned only when listing top-level knowledge base directories.</p>
+         * <p>The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -307,7 +307,11 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public Long sourceFailedCount;
 
         /**
-         * <p>The knowledge base affiliation type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).</p>
+         * <p>The ownership type of the knowledge base. Valid values:</p>
+         * <ul>
+         * <li>aliding_kb_doc: DingTalk knowledge base document.</li>
+         * <li>normal: Common knowledge.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -316,7 +320,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public String sourceKind;
 
         /**
-         * <p>The number of resources in the READY state. This field is returned only when listing top-level knowledge base directories.</p>
+         * <p>The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -325,7 +329,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public Long sourceReadyCount;
 
         /**
-         * <p>The resource status. This field has a value only when itemType is resource.</p>
+         * <p>The resource status. This parameter has a value only when itemType is set to resource.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -334,7 +338,7 @@ public class ListVisibleKnowledgeBaseContentsResponseBody extends TeaModel {
         public String sourceStatus;
 
         /**
-         * <p>The total number of resources under the directory and its subdirectories. This field is returned only when listing top-level knowledge base directories.</p>
+         * <p>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

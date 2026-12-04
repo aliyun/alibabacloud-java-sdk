@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListActiveAnnouncementsResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -139,7 +139,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
          * <p>The returned content.</p>
          * 
          * <strong>example:</strong>
-         * <p>The system will undergo maintenance tonight</p>
+         * <p>The system will be maintained tonight</p>
          */
         @NameInMap("content")
         public String content;
@@ -181,7 +181,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         public String effectiveEnd;
 
         /**
-         * <p>The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the announcement takes effect immediately.</p>
+         * <p>The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-20T14:00:00+08:00</p>
@@ -190,9 +190,9 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         public String effectiveStart;
 
         /**
-         * <p>The task priority.</p>
+         * <p>The priority of the free task.</p>
          * <ul>
-         * <li><p>Use the default priority of the project, as shown in the following figure. The default priority values are as follows:</p>
+         * <li><p>Use the default priority of the project, as shown in the following figure. The default priorities are as follows:</p>
          * <ul>
          * <li><p><strong>-10</strong>: Low. This is the default value.</p>
          * </li>
@@ -207,9 +207,9 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
          * </ul>
          * <p><img src="https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png" alt=""></p>
          * <ul>
-         * <li>Custom priority, as shown in the following figure, with an additional &quot;Generally urgent&quot; level.</li>
+         * <li>Custom priority defined by the user, as shown in the following figure, with &quot;Generally urgent&quot; added.</li>
          * </ul>
-         * <p>The actual value of this parameter is subject to the API response. A higher priority corresponds to a larger value.</p>
+         * <p>The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.</p>
          * <p><img src="https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png" alt=""></p>
          * 
          * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         public String publishedAt;
 
         /**
-         * <p>The task status. Running is returned upon submission.</p>
+         * <p>The task status. A value of Running is returned immediately after submission.</p>
          * 
          * <strong>example:</strong>
          * <p>PUBLISHED</p>
@@ -237,10 +237,10 @@ public class ListActiveAnnouncementsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The meeting title.</p>
+         * <p>The title of the scheduled meeting.</p>
          * 
          * <strong>example:</strong>
-         * <p>System maintenance notice</p>
+         * <p>System Maintenance Notice</p>
          */
         @NameInMap("title")
         public String title;

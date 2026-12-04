@@ -14,7 +14,7 @@ public class GetGraphDraftAssembledResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The knowledge graph name.</p>
+     * <p>The graph name.</p>
      * 
      * <strong>example:</strong>
      * <p>crm_graph</p>
@@ -23,7 +23,7 @@ public class GetGraphDraftAssembledResponseBody extends TeaModel {
     public String graphName;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>The current zone list is illegal.</p>
@@ -50,7 +50,7 @@ public class GetGraphDraftAssembledResponseBody extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.</p>
+     * <p>The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

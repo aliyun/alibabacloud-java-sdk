@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalFeishuMinuteResponseBody extends TeaModel {
     /**
-     * <p>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+     * <p>The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -68,7 +68,7 @@ public class CreatePersonalFeishuMinuteResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The original project ID.</p>
+     * <p>The source item ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2001086</p>

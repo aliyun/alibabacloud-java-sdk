@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGroupDirectoryRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of a visible directory within the space. If omitted or set to root, the internal root is queried. On the first query, the existing service initialization for the root directory is used.</p>
+     * <p>The ID of the visible directory in the workspace. If you omit this parameter or set it to root, the internal root directory is queried. For the first query, the existing service initialization for the root directory is used.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_example</p>
@@ -23,7 +23,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The collaboration space ID.</p>
+     * <p>The ID of the collaboration workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -42,7 +42,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -51,7 +51,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The page number, starting from 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -69,7 +69,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The sort field within the group. Valid values: name, gmt_create, and gmt_modified. Directories are listed first.</p>
+     * <p>The field used to sort items within the group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.</p>
      * 
      * <strong>example:</strong>
      * <p>name</p>
@@ -87,7 +87,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String sortOrder;
 
     /**
-     * <p>The resource status filter. Physical subdirectories are retained. Immediate reference directories are not returned when a status filter is set. This follows the existing behavior.</p>
+     * <p>The resource status filter. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -96,7 +96,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public String sourceStatus;
 
     /**
-     * <p>The array of resource types. If values are specified, only resources are returned. If the array is empty or omitted, no type-based filtering is applied, and the existing resource type filtering logic is used.</p>
+     * <p>The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, resources are not filtered by type, and the existing resource type filtering logic is used.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;TEXT&quot;]</p>
@@ -105,7 +105,7 @@ public class ListGroupDirectoryRequest extends TeaModel {
     public java.util.List<String> sourceTypes;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If you do not specify this parameter, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

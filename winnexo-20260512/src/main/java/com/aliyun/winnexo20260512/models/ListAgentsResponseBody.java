@@ -14,13 +14,13 @@ public class ListAgentsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of skill cards.</p>
+     * <p>The list of Skill cards.</p>
      */
     @NameInMap("items")
     public java.util.List<ListAgentsResponseBodyItems> items;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -94,7 +94,7 @@ public class ListAgentsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>Indicates whether the account is activated.</p>
+         * <p>Specifies whether the account is activated.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddUserGroupMembersResponseBody extends TeaModel {
     /**
-     * <p>The number of user group member relationships that were actually added.</p>
+     * <p>The actual number of user group member relationships added.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -32,7 +32,7 @@ public class AddUserGroupMembersResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -41,7 +41,7 @@ public class AddUserGroupMembersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of requested members before deduplication.</p>
+     * <p><strong>The number of requested members before deduplication.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -50,7 +50,7 @@ public class AddUserGroupMembersResponseBody extends TeaModel {
     public Long requestedCount;
 
     /**
-     * <p>The ID of the target user group.</p>
+     * <p><strong>The ID of the target user group.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11</p>

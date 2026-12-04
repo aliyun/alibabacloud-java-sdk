@@ -1,0 +1,125 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.winnexo20260512.models;
+
+import com.aliyun.tea.*;
+
+public class DeleteAgentSessionResponseBody extends TeaModel {
+    /**
+     * <p>业务状态码；成功为 200，失败时为对应错误码</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
+    @NameInMap("code")
+    public String code;
+
+    /**
+     * <p>是否删除成功</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("deleted")
+    public Boolean deleted;
+
+    /**
+     * <p>CodeAgent 返回的删除结果详情；无详情时为空</p>
+     */
+    @NameInMap("detail")
+    public java.util.Map<String, ?> detail;
+
+    /**
+     * <p>实际执行删除的 CodeAgent 环境标识</p>
+     * 
+     * <strong>example:</strong>
+     * <p>prod</p>
+     */
+    @NameInMap("env")
+    public String env;
+
+    /**
+     * <p>错误描述；成功时为空字符串</p>
+     */
+    @NameInMap("message")
+    public String message;
+
+    /**
+     * <p>请求追踪 ID，用于定位本次调用</p>
+     * 
+     * <strong>example:</strong>
+     * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
+     */
+    @NameInMap("requestId")
+    public String requestId;
+
+    /**
+     * <p>已执行删除的 CodeAgent Session ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>exampleSessionId</p>
+     */
+    @NameInMap("sessionId")
+    public String sessionId;
+
+    public static DeleteAgentSessionResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        DeleteAgentSessionResponseBody self = new DeleteAgentSessionResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public DeleteAgentSessionResponseBody setCode(String code) {
+        this.code = code;
+        return this;
+    }
+    public String getCode() {
+        return this.code;
+    }
+
+    public DeleteAgentSessionResponseBody setDeleted(Boolean deleted) {
+        this.deleted = deleted;
+        return this;
+    }
+    public Boolean getDeleted() {
+        return this.deleted;
+    }
+
+    public DeleteAgentSessionResponseBody setDetail(java.util.Map<String, ?> detail) {
+        this.detail = detail;
+        return this;
+    }
+    public java.util.Map<String, ?> getDetail() {
+        return this.detail;
+    }
+
+    public DeleteAgentSessionResponseBody setEnv(String env) {
+        this.env = env;
+        return this;
+    }
+    public String getEnv() {
+        return this.env;
+    }
+
+    public DeleteAgentSessionResponseBody setMessage(String message) {
+        this.message = message;
+        return this;
+    }
+    public String getMessage() {
+        return this.message;
+    }
+
+    public DeleteAgentSessionResponseBody setRequestId(String requestId) {
+        this.requestId = requestId;
+        return this;
+    }
+    public String getRequestId() {
+        return this.requestId;
+    }
+
+    public DeleteAgentSessionResponseBody setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+        return this;
+    }
+    public String getSessionId() {
+        return this.sessionId;
+    }
+
+}

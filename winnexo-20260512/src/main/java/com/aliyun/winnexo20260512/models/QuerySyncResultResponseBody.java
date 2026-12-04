@@ -14,7 +14,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The time when the task was completed (ISO 8601 format).</p>
+     * <p>The task completion time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -38,7 +38,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public QuerySyncResultResponseBodyDeptStats deptStats;
 
     /**
-     * <p>The execution duration, in seconds.</p>
+     * <p>The execution duration in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -62,7 +62,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public QuerySyncResultResponseBodyMemberStats memberStats;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -80,7 +80,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public String platformType;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -89,7 +89,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the task started (ISO 8601 format).</p>
+     * <p>The task execution start time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -107,7 +107,7 @@ public class QuerySyncResultResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The time when the task was submitted (ISO 8601 format).</p>
+     * <p>The task submission time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

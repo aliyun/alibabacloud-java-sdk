@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The number of data sources successfully enqueued for retry.</p>
+     * <p>The number of resources successfully enqueued for retry.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,16 +32,16 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     public Long enqueuedCount;
 
     /**
-     * <p>The list of knowledge base source IDs that have been re-enqueued.</p>
+     * <p>The list of IDs of the knowledge base sources that have been re-enqueued.</p>
      * 
      * <strong>example:</strong>
-     * <p>string_value</p>
+     * <p>[&quot;ID&quot;]</p>
      */
     @NameInMap("enqueuedIds")
     public java.util.List<String> enqueuedIds;
 
     /**
-     * <p>The total number of failed resources under the directory.</p>
+     * <p>The total number of failed resources in the directory.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -56,7 +56,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     public java.util.List<RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources> failedSources;
 
     /**
-     * <p>The error description. This value is empty on success.</p>
+     * <p>The error message. This parameter is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -65,7 +65,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -74,7 +74,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of data sources skipped because they are not in FAILED status.</p>
+     * <p>The number of skipped resources that are not in the FAILED state.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -170,7 +170,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>
@@ -179,7 +179,7 @@ public class RetryKnowledgeBaseFailedSourcesResponseBody extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>The data source type.</p>
+         * <p>The type of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

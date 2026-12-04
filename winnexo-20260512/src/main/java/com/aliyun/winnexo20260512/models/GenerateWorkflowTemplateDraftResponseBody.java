@@ -23,7 +23,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
     public GenerateWorkflowTemplateDraftResponseBodyDraft draft;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -32,7 +32,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -88,10 +88,10 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public String modelMode;
 
         /**
-         * <p>The name of the step.</p>
+         * <p>The step name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer complaint handling process</p>
+         * <p>Customer Complaint Handling Process</p>
          */
         @NameInMap("name")
         public String name;
@@ -106,11 +106,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public String ownerAgentName;
 
         /**
-         * <p>The type of the owner. Valid values:</p>
-         * <ul>
-         * <li>MEMBER: Human user.</li>
-         * <li>AGENT: Agent.</li>
-         * </ul>
+         * <p>The owner type. Valid values: MEMBER (human) and AGENT (agent).</p>
          * 
          * <strong>example:</strong>
          * <p>MEMBER</p>
@@ -128,7 +124,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.</p>
+         * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers, and review tasks are automatically sent to the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -140,13 +136,13 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
          * <p>The list of user IDs of the reviewers.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10001]</p>
          */
         @NameInMap("reviewerUserIds")
         public java.util.List<Long> reviewerUserIds;
 
         /**
-         * <p>The sort order of the step.</p>
+         * <p>The step order.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +151,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public Long sortOrder;
 
         /**
-         * <p>The processing instructions for the step.</p>
+         * <p>The step processing instructions.</p>
          * 
          * <strong>example:</strong>
          * <p>Collect customer information and submit it to the owner for review</p>
@@ -164,10 +160,10 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public String specification;
 
         /**
-         * <p>The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. This field preserves the referenced identities and the order.</p>
+         * <p>The ordered array of segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</p>
+         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect customer information&quot;}]</p>
          */
         @NameInMap("specificationJson")
         public java.util.List<java.util.Map<String, ?>> specificationJson;
@@ -278,7 +274,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
 
     public static class GenerateWorkflowTemplateDraftResponseBodyDraft extends TeaModel {
         /**
-         * <p>The description of the template.</p>
+         * <p>The template description.</p>
          * 
          * <strong>example:</strong>
          * <p>Standard process for handling customer complaints</p>
@@ -287,7 +283,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The node dependency edges. Each item contains a from field and a to field, which reference stable step IDs.</p>
+         * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -296,7 +292,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> edges;
 
         /**
-         * <p>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</p>
+         * <p>The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -305,16 +301,16 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
         public java.util.Map<String, ?> layout;
 
         /**
-         * <p>The name of the template.</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer complaint handling process</p>
+         * <p>Customer Complaint Handling Process</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The schema version of the template. The current value is 2, which is independent of the business version vN.</p>
+         * <p>The template structure version. The current value is 2, which is independent of the business version vN.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -326,7 +322,7 @@ public class GenerateWorkflowTemplateDraftResponseBody extends TeaModel {
          * <p>The ordered steps.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</p>
+         * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect Customer Information&quot;}]</p>
          */
         @NameInMap("steps")
         public java.util.List<GenerateWorkflowTemplateDraftResponseBodyDraftSteps> steps;

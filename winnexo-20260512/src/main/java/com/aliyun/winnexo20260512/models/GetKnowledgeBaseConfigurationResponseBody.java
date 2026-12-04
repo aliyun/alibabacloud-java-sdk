@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseConfigurationResponseBody extends TeaModel {
     /**
-     * <p>是否开启后续内容更新的 AI 版本摘要</p>
+     * <p>Specifies whether to enable the AI version summary for subsequent content updates. If this parameter was not configured historically, false is returned.</p>
      */
     @NameInMap("changeRecordEnabled")
     public Boolean changeRecordEnabled;
 
     /**
-     * <p>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</p>
+     * <p>The business status code. A value of 200 indicates success. If the call fails, a specific business error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class GetKnowledgeBaseConfigurationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>企业知识库根目录 ID</p>
+     * <p>The business ID of the root directory for the enterprise knowledge base. Subsequent configuration operations use this ID.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-example</p>
@@ -29,7 +29,7 @@ public class GetKnowledgeBaseConfigurationResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>错误描述，成功时为 success</p>
+     * <p>The response message. The value is success if the call is successful. If the call fails, this parameter describes the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class GetKnowledgeBaseConfigurationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>数字员工可见模式；历史未显式设置 ALL 的配置按 SPECIFIED 返回</p>
+     * <p>The digital employee association mode. A value of ALL indicates that the knowledge base is visible to all digital employees. A value of SPECIFIED indicates that the knowledge base is associated based on an explicit list. If ALL was not explicitly configured historically, SPECIFIED is returned. You cannot infer the mode solely based on whether the list is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>SPECIFIED</p>
@@ -47,13 +47,13 @@ public class GetKnowledgeBaseConfigurationResponseBody extends TeaModel {
     public String ooVisibilityMode;
 
     /**
-     * <p>显式关联的数字员工名称；ALL 返回空数组，SPECIFIED 空数组表示没有关联员工</p>
+     * <p>The internal names of the explicitly associated digital employees. The names are deduplicated and sorted. If the mode is ALL, an empty array is returned. If the mode is SPECIFIED, an empty array indicates that no employees are associated.</p>
      */
     @NameInMap("operatingObjectNames")
     public java.util.List<String> operatingObjectNames;
 
     /**
-     * <p>请求追踪 ID</p>
+     * <p>The request tracking ID. You can use this ID to troubleshoot issues related to this call.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetGraphSchemaDetailResponseBody extends TeaModel {
     /**
-     * <p>The business description of the graph. An empty string is returned if this parameter is not configured.</p>
+     * <p>The business description of the graph. This is an empty string if not configured.</p>
      * 
      * <strong>example:</strong>
-     * <p>Customer domain semantic graph</p>
+     * <p>Customer Domain Semantic Graph</p>
      */
     @NameInMap("businessProfile")
     public String businessProfile;
@@ -80,15 +80,15 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
      * <p>The status of the semantic graph.</p>
      * 
      * <strong>example:</strong>
-     * <p>PUBLISHING: A publish task is in progress for this graph.
-     * DEVELOPING: An active draft exists for this graph (being edited, not yet published).
-     * PUBLISHED: Normal status</p>
+     * <p>PUBLISHING: A publishing task is in progress on the graph.
+     * DEVELOPING: The graph has an active draft that is being edited and has not been published.
+     * PUBLISHED: The normal status</p>
      */
     @NameInMap("graphStatus")
     public String graphStatus;
 
     /**
-     * <p>Indicates whether the graph contains a draft.</p>
+     * <p>Indicates whether a draft is included.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -97,7 +97,7 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
     public Boolean hasDraft;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -124,7 +124,7 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The original YAML text of the graph schema trimmed by READ permission. The $ref references within the authorized subgraph are retained.</p>
+     * <p>The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>name: crm_graph</p>

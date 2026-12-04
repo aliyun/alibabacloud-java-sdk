@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaModel {
     /**
-     * <p>已发布产物引用</p>
+     * <p>The references to published smart index artifacts. This value is empty if no artifacts are available or if the configuration is disabled. Internal storage credentials are not included.</p>
      */
     @NameInMap("artifacts")
     public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts artifacts;
 
     /**
-     * <p>当前或最近任务账单标识</p>
+     * <p>The bill ID of the current or most recent task. This value is empty if no corresponding task exists. The presence of a bill ID does not indicate that the deduction is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>billing-example</p>
@@ -20,7 +20,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String billingId;
 
     /**
-     * <p>业务状态码：成功为 200，失败为后端错误码（ERR.* / InvalidParameter.*）</p>
+     * <p>The business status code. A value of 200 indicates success. If the request fails, a specific business error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String code;
 
     /**
-     * <p>企业知识库根目录业务 ID</p>
+     * <p>The business ID of the root directory of the enterprise knowledge base. Subsequent configuration operations use this ID.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-example</p>
@@ -38,7 +38,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String directoryId;
 
     /**
-     * <p>是否开启 LLM Wiki 智能索引</p>
+     * <p>Specifies whether the LLM Wiki smart index is enabled. This parameter indicates the configuration toggle and does not indicate that the build task is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -47,16 +47,16 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public Boolean enabled;
 
     /**
-     * <p>最近一次配置或扫描错误</p>
+     * <p>The description of the most recent configuration or scan error. This value is empty if no errors occurred.</p>
      * 
      * <strong>example:</strong>
-     * <p>自动扫描失败</p>
+     * <p>Automatic scan failed</p>
      */
     @NameInMap("lastError")
     public String lastError;
 
     /**
-     * <p>最近成功任务标识</p>
+     * <p>The business ID of the most recent successful build task. This value is empty if no successful task exists.</p>
      * 
      * <strong>example:</strong>
      * <p>0123456789abcdef0123456789abcdef</p>
@@ -65,7 +65,12 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String lastSuccessTaskId;
 
     /**
-     * <p>配置生命周期：DISABLED、ENABLED 或 DISABLING</p>
+     * <p>The configuration lifecycle. Valid values:</p>
+     * <ul>
+     * <li>DISABLED: The configuration is disabled.</li>
+     * <li>ENABLED: The configuration is enabled.</li>
+     * <li>DISABLING: Artifacts are being cleaned up after the configuration is disabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ENABLED</p>
@@ -74,7 +79,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String lifecycle;
 
     /**
-     * <p>错误描述，成功时为 success</p>
+     * <p>The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -83,7 +88,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String message;
 
     /**
-     * <p>请求追踪 ID</p>
+     * <p>The request tracking ID. You can use this ID to troubleshoot issues with the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -92,7 +97,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String requestId;
 
     /**
-     * <p>配置版本；更新时作为 expectedRevision 提交</p>
+     * <p>The current configuration version. Submit this value as expectedRevision during the next update. The value is 0 if not configured, and increments by 1 after each successful save.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -101,13 +106,13 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public Long revision;
 
     /**
-     * <p>自动执行计划</p>
+     * <p>The automatic execution plan. If cronExpression is empty, manual execution is used.</p>
      */
     @NameInMap("schedule")
     public GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule schedule;
 
     /**
-     * <p>智能索引产物目录业务 ID</p>
+     * <p>The business ID of the smart index artifact directory. This value is empty if no artifact directory exists or if the configuration is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-artifacts-example</p>
@@ -116,7 +121,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
     public String targetDirId;
 
     /**
-     * <p>当前或最近任务状态</p>
+     * <p>The task status generated by the current save operation, or the current or most recent task status returned by the read operation. This value is empty if no corresponding task exists.</p>
      */
     @NameInMap("task")
     public GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask task;
@@ -240,7 +245,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights extends TeaModel {
         /**
-         * <p>产物资源业务 ID</p>
+         * <p>The business ID of the knowledge insights resource.</p>
          * 
          * <strong>example:</strong>
          * <p>2001187</p>
@@ -265,7 +270,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards extends TeaModel {
         /**
-         * <p>产物目录业务 ID</p>
+         * <p>The business ID of the topic cards artifact directory.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-topic-cards-example</p>
@@ -290,7 +295,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph extends TeaModel {
         /**
-         * <p>产物资源业务 ID</p>
+         * <p>The business ID of the topic graph resource.</p>
          * 
          * <strong>example:</strong>
          * <p>2001085</p>
@@ -315,7 +320,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview extends TeaModel {
         /**
-         * <p>产物资源业务 ID</p>
+         * <p>The business ID of the topic overview resource.</p>
          * 
          * <strong>example:</strong>
          * <p>2001186</p>
@@ -340,25 +345,25 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifacts extends TeaModel {
         /**
-         * <p>知识洞察</p>
+         * <p>The resource reference for knowledge insights. This value is empty if the artifact is not yet available.</p>
          */
         @NameInMap("knowledgeInsights")
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsKnowledgeInsights knowledgeInsights;
 
         /**
-         * <p>主题卡片目录</p>
+         * <p>The reference to the directory where topic cards are located. This value is empty if the artifact is not yet available.</p>
          */
         @NameInMap("topicCards")
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicCards topicCards;
 
         /**
-         * <p>主题关系图</p>
+         * <p>The resource reference for the topic graph. This value is empty if the artifact is not yet available.</p>
          */
         @NameInMap("topicGraph")
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicGraph topicGraph;
 
         /**
-         * <p>主题概览</p>
+         * <p>The resource reference for the topic overview. This value is empty if the artifact is not yet available.</p>
          */
         @NameInMap("topicOverview")
         public GetKnowledgeBaseSmartIndexConfigurationResponseBodyArtifactsTopicOverview topicOverview;
@@ -404,7 +409,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodySchedule extends TeaModel {
         /**
-         * <p>Cron 表达式；空表示手动执行</p>
+         * <p>The current five-part cron expression for the automatic execution plan. An empty value indicates manual execution.</p>
          * 
          * <strong>example:</strong>
          * <p>0 2 * * *</p>
@@ -413,7 +418,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String cronExpression;
 
         /**
-         * <p>下次计划执行时间，ISO 8601 格式</p>
+         * <p>The next scheduled execution time in ISO 8601 format. This value is empty if no automatic plan is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-19T02:00:00+08:00</p>
@@ -422,7 +427,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String nextRunAt;
 
         /**
-         * <p>计划使用的 IANA 时区</p>
+         * <p>The IANA time zone name for the execution plan. The default value is Asia/Shanghai if not configured.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -463,7 +468,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
 
     public static class GetKnowledgeBaseSmartIndexConfigurationResponseBodyTask extends TeaModel {
         /**
-         * <p>任务账单标识</p>
+         * <p>The bill ID corresponding to the task. The presence of a bill ID does not indicate that the deduction is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>billing-example</p>
@@ -472,7 +477,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String billingId;
 
         /**
-         * <p>任务计费状态</p>
+         * <p>The billing status of the task, such as PENDING (settlement is not complete) and ENDED (the billing process has ended). This status is returned separately from the task execution status.</p>
          * 
          * <strong>example:</strong>
          * <p>PENDING</p>
@@ -481,7 +486,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String billingStatus;
 
         /**
-         * <p>任务执行状态</p>
+         * <p>The execution status of the task, such as QUEUED (queued), RUNNING (running), SUCCEEDED (succeeded), and FAILED (failed). Evaluate the build result based on the task status. A successful configuration save does not indicate a successful task.</p>
          * 
          * <strong>example:</strong>
          * <p>QUEUED</p>
@@ -490,7 +495,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String executionStatus;
 
         /**
-         * <p>任务创建时间，ISO 8601 格式</p>
+         * <p>The creation time of the task in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-18T09:00:00+00:00</p>
@@ -499,7 +504,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String gmtCreate;
 
         /**
-         * <p>任务更新时间，ISO 8601 格式</p>
+         * <p>The update time of the task in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-18T09:01:00+00:00</p>
@@ -508,16 +513,16 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String gmtModified;
 
         /**
-         * <p>最近一次任务错误</p>
+         * <p>The description of the most recent task error. This value is empty if no errors occurred.</p>
          * 
          * <strong>example:</strong>
-         * <p>任务执行失败</p>
+         * <p>Task execution failed</p>
          */
         @NameInMap("lastError")
         public String lastError;
 
         /**
-         * <p>任务操作类型</p>
+         * <p>The operation type of the smart index task. Valid values: full (full build) and incremental (incremental update).</p>
          * 
          * <strong>example:</strong>
          * <p>full</p>
@@ -526,7 +531,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String operation;
 
         /**
-         * <p>任务执行进度</p>
+         * <p>The execution progress reported by the task. This value is empty if the task has not yet provided progress.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -535,7 +540,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public Long progress;
 
         /**
-         * <p>任务结果上报状态</p>
+         * <p>The reporting status of the task result, such as pending (waiting to be reported) and not_required (no reporting required).</p>
          * 
          * <strong>example:</strong>
          * <p>pending</p>
@@ -544,13 +549,13 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String reportStatus;
 
         /**
-         * <p>是否复用已有任务</p>
+         * <p>Specifies whether an existing task is reused. The value is false if no task is reused.</p>
          */
         @NameInMap("reused")
         public Boolean reused;
 
         /**
-         * <p>任务业务标识</p>
+         * <p>The business ID of the smart index task.</p>
          * 
          * <strong>example:</strong>
          * <p>0123456789abcdef0123456789abcdef</p>
@@ -559,7 +564,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String taskKey;
 
         /**
-         * <p>任务触发类型</p>
+         * <p>The trigger type of the task. Valid values: manual (manually triggered) and scheduled (triggered by an automatic plan). The build task generated upon initial enabling uses manual.</p>
          * 
          * <strong>example:</strong>
          * <p>manual</p>
@@ -568,7 +573,7 @@ public class GetKnowledgeBaseSmartIndexConfigurationResponseBody extends TeaMode
         public String triggerType;
 
         /**
-         * <p>用量统计是否完成</p>
+         * <p>Specifies whether the task usage statistics are complete. This is independent of the task execution status and billing status.</p>
          */
         @NameInMap("usageComplete")
         public Boolean usageComplete;

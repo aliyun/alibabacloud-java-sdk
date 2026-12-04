@@ -20,7 +20,7 @@ public class CreateTodoResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.</p>
+     * <p>The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-12T15:00:00+08:00</p>
@@ -29,7 +29,7 @@ public class CreateTodoResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>

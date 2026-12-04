@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecommendNextActionsResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class RecommendNextActionsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -38,7 +38,7 @@ public class RecommendNextActionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The scheduled meeting title.</p>
+     * <p>The title of the scheduled meeting.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample session title</p>
@@ -114,7 +114,7 @@ public class RecommendNextActionsResponseBody extends TeaModel {
          * <p>The skill name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleSkill</p>
+         * <p>Sample skill</p>
          */
         @NameInMap("skillName")
         public String skillName;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalFeishuDocResponseBody extends TeaModel {
     /**
-     * <p>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+     * <p>The status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class CreatePersonalFeishuDocResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -53,7 +53,7 @@ public class CreatePersonalFeishuDocResponseBody extends TeaModel {
      * <p>The name of the AI assistant.</p>
      * 
      * <strong>example:</strong>
-     * <p>ProjectPlan</p>
+     * <p>Project proposal</p>
      */
     @NameInMap("name")
     public String name;

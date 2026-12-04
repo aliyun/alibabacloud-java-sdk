@@ -32,7 +32,7 @@ public class GetUserCreditUsageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The remaining credits in real time.</p>
+     * <p>The real-time remaining credits.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -59,7 +59,7 @@ public class GetUserCreditUsageResponseBody extends TeaModel {
     public String shadowCreditLimit;
 
     /**
-     * <p>The remaining shadow credits in real time.</p>
+     * <p>The real-time remaining shadow credits.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -68,7 +68,7 @@ public class GetUserCreditUsageResponseBody extends TeaModel {
     public String shadowRemainingCredits;
 
     /**
-     * <p>The consumed shadow credits in real time.</p>
+     * <p>The real-time consumed shadow credits.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -86,7 +86,7 @@ public class GetUserCreditUsageResponseBody extends TeaModel {
     public Long tenantId;
 
     /**
-     * <p>The consumed credits in real time.</p>
+     * <p>The real-time consumed credits.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

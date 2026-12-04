@@ -26,7 +26,7 @@ public class CreateUserWithGroupsResponseBody extends TeaModel {
      * <p>The display name of the user.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang San</p>
+     * <p>John Doe</p>
      */
     @NameInMap("displayName")
     public String displayName;

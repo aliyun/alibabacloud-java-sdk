@@ -14,7 +14,7 @@ public class GetInstanceExpireTimeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether a standard package instance is found.</p>
+     * <p>Indicates whether the standard package instance is found.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -43,10 +43,10 @@ public class GetInstanceExpireTimeResponseBody extends TeaModel {
     /**
      * <p>The instance status. Valid values:</p>
      * <ul>
-     * <li>RUNNING: Running.</li>
-     * <li>TERMINATED: Terminated.</li>
-     * <li>COMPLETED: Completed.</li>
-     * <li>ERROR: Error.</li>
+     * <li>RUNNING: The instance is running.</li>
+     * <li>TERMINATED: The instance is terminated.</li>
+     * <li>COMPLETED: The instance is completed.</li>
+     * <li>ERROR: An error occurred.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class GetInstanceExpireTimeResponseBody extends TeaModel {
     public String instanceStatus;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>

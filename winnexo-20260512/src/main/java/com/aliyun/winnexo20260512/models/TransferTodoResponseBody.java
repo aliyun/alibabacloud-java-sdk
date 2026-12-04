@@ -38,7 +38,7 @@ public class TransferTodoResponseBody extends TeaModel {
     public java.util.List<TransferTodoResponseBodyTargets> targets;
 
     /**
-     * <p>The list of target user IDs for the transfer (1 to 100).</p>
+     * <p>The list of target user IDs for the transfer. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>todo_abc123</p>

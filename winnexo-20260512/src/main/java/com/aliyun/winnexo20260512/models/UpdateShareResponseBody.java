@@ -68,7 +68,7 @@ public class UpdateShareResponseBody extends TeaModel {
     public Boolean shareEnabled;
 
     /**
-     * <p>The time when sharing was most recently enabled, in ISO 8601 format.</p>
+     * <p>The time when sharing was last enabled, in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-16T13:00:00+00:00</p>
@@ -86,7 +86,7 @@ public class UpdateShareResponseBody extends TeaModel {
     public String sharePath;
 
     /**
-     * <p>The sharing token, which is returned when sharing is enabled. You can use this token to access the public sharing preview API.</p>
+     * <p>The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleShareToken</p>
@@ -95,7 +95,7 @@ public class UpdateShareResponseBody extends TeaModel {
     public String shareToken;
 
     /**
-     * <p>The absolute URL of the current sharing link. This parameter is empty when sharing is disabled.</p>
+     * <p>The current absolute sharing URL. This parameter is empty when sharing is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/10001/share/output/token">https://example.com/10001/share/output/token</a></p>
@@ -104,7 +104,7 @@ public class UpdateShareResponseBody extends TeaModel {
     public String shareUrl;
 
     /**
-     * <p>The list of currently specified user group IDs.</p>
+     * <p>The current list of specified user group IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -113,7 +113,7 @@ public class UpdateShareResponseBody extends TeaModel {
     public java.util.List<String> shareUserGroupIds;
 
     /**
-     * <p>The list of currently specified user IDs.</p>
+     * <p>The current list of specified user IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[10001]</p>
@@ -124,9 +124,9 @@ public class UpdateShareResponseBody extends TeaModel {
     /**
      * <p>The type of the current permission. Valid values:</p>
      * <ul>
-     * <li>period: Period type.</li>
-     * <li>objective: Objective type.</li>
-     * <li>kr: Key result type.</li>
+     * <li>period: period type</li>
+     * <li>objective: objective type</li>
+     * <li>kr: key result type</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RerunWorkflowNodeResponseBody extends TeaModel {
     /**
-     * <p>The list of node keys affected by this rerun, which the caller can use to refresh data. This list is always included in a successful response and may be omitted in an error response.</p>
+     * <p>The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;query.amount&quot;]</p>
@@ -23,7 +23,7 @@ public class RerunWorkflowNodeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -59,7 +59,7 @@ public class RerunWorkflowNodeResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.</p>
+     * <p>The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.</p>
      * 
      * <strong>example:</strong>
      * <p>run_20261105_01</p>

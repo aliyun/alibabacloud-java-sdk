@@ -14,7 +14,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The completion time in milliseconds.</p>
+     * <p>The completion time, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-10-01T12:00:00Z</p>
@@ -59,7 +59,7 @@ public class GetSourceResponseBody extends TeaModel {
     public Boolean hasNotes;
 
     /**
-     * <p>Indicates whether settings configurations exist.</p>
+     * <p>Indicates whether the settings configuration exists.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -86,7 +86,7 @@ public class GetSourceResponseBody extends TeaModel {
     public Boolean hasUnstructuredDocs;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -95,7 +95,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The username.</p>
+     * <p>The user name.</p>
      * 
      * <strong>example:</strong>
      * <p>SampleName.pdf</p>
@@ -104,7 +104,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The content of the meeting notes. This field is optional and is used for auxiliary analysis.</p>
+     * <p>The meeting notes content. This field is optional and is used for auxiliary analysis.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -128,7 +128,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The object type, such as customer. This field has a value only when the type is mention.</p>
+     * <p>The object type, such as customer. This field has a value only when type is set to mention.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -137,7 +137,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String objectType;
 
     /**
-     * <p>The name of the digital employee. This field is optional and represents the name of the operations object.</p>
+     * <p>The name of the digital employee (the name of the operations object, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -155,7 +155,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The scope of the task.</p>
+     * <p>The task scope.</p>
      * 
      * <strong>example:</strong>
      * <p>PERSONAL</p>
@@ -173,7 +173,7 @@ public class GetSourceResponseBody extends TeaModel {
     public java.util.Map<String, ?> settings;
 
     /**
-     * <p>The ID of the skill output. This field is included when the output is saved as a resource.</p>
+     * <p>The skill output ID, which is included when the output is saved as a resource.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSkillOutputId</p>
@@ -182,7 +182,7 @@ public class GetSourceResponseBody extends TeaModel {
     public String skillOutputId;
 
     /**
-     * <p>The ID of the data source.</p>
+     * <p>The data source ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSourceId</p>
@@ -473,7 +473,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String graphName;
 
         /**
-         * <p>The ID of the recommended item. The value can be a <strong>feedId</strong> or a mini-app ID.</p>
+         * <p>The ID of the recommended item, which can be a <strong>feedId</strong> or a mini-app ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleObjectId</p>
@@ -482,7 +482,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String objectId;
 
         /**
-         * <p>The object type, such as customer. This field has a value only when the type is mention.</p>
+         * <p>The object type, such as customer. This field has a value only when type is set to mention.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -523,7 +523,7 @@ public class GetSourceResponseBody extends TeaModel {
 
     public static class GetSourceResponseBodyUnstructuredDocs extends TeaModel {
         /**
-         * <p>The completion time in milliseconds.</p>
+         * <p>The completion time, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-10-01T12:00:00Z</p>
@@ -541,7 +541,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The ID of the file record. This field is optional and corresponds to settings.file_record_id.</p>
+         * <p>The file record ID. This field is optional and corresponds to settings.file_record_id.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleFileRecordId</p>
@@ -550,7 +550,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String fileRecordId;
 
         /**
-         * <p>The file type.</p>
+         * <p>The file type. Valid values:</p>
          * <ul>
          * <li><strong>file</strong>: File.</li>
          * <li><strong>folder</strong>: Folder.</li>
@@ -563,7 +563,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String fileType;
 
         /**
-         * <p>The result of the session analysis in the form of an OSS URL. The URL expires in one hour.</p>
+         * <p>The session analysis result in the form of an OSS URL. The URL expires in one hour.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -572,7 +572,7 @@ public class GetSourceResponseBody extends TeaModel {
         public String ossUrl;
 
         /**
-         * <p>The semantic ID of DocumentAgent.</p>
+         * <p>The DocumentAgent semantic ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSemanticsId</p>

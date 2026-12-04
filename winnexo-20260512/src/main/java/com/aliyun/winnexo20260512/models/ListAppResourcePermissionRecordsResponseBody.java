@@ -20,7 +20,7 @@ public class ListAppResourcePermissionRecordsResponseBody extends TeaModel {
     public java.util.List<ListAppResourcePermissionRecordsResponseBodyItems> items;
 
     /**
-     * <p>The error message. This parameter is empty if the request is successful.</p>
+     * <p>The error description. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -29,7 +29,7 @@ public class ListAppResourcePermissionRecordsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The number of items per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class ListAppResourcePermissionRecordsResponseBody extends TeaModel {
     public Long page;
 
     /**
-     * <p>The principal type filter.</p>
+     * <p>The grantee type filter.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -163,7 +163,7 @@ public class ListAppResourcePermissionRecordsResponseBody extends TeaModel {
         public String granteeId;
 
         /**
-         * <p>The principal name.</p>
+         * <p>The grantee name.</p>
          * 
          * <strong>example:</strong>
          * <p>Zhang San</p>
@@ -181,7 +181,7 @@ public class ListAppResourcePermissionRecordsResponseBody extends TeaModel {
         public String granteeTenantId;
 
         /**
-         * <p>The principal ID filter.</p>
+         * <p>The grantee ID filter.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>

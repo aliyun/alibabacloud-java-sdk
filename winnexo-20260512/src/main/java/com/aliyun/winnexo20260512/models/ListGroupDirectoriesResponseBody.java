@@ -14,7 +14,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The query root itself and all its descendant directories, including visible referenced directories in the space. The results are not paginated.</p>
+     * <p>The root directory and all its descendant directories, including visible referenced directories in the workspace. The results are not paginated.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -23,7 +23,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
     public java.util.List<ListGroupDirectoriesResponseBodyDirectories> directories;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -32,7 +32,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -41,7 +41,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of returned directories, which equals the length of the directories array.</p>
+     * <p>The number of returned directories, which is equal to the length of the directories array.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -105,7 +105,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The directory ID, including the query root itself and its descendants.</p>
+         * <p>The directory ID, which includes the queried root directory and its descendants.</p>
          * 
          * <strong>example:</strong>
          * <p>dir_example</p>
@@ -114,7 +114,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
         public String directoryId;
 
         /**
-         * <p>The original directory type. The value is GROUP for physical directories in the space. Referenced directories retain their original type.</p>
+         * <p>The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.</p>
          * 
          * <strong>example:</strong>
          * <p>GROUP</p>
@@ -126,13 +126,13 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
          * <p>The directory name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project resources</p>
+         * <p>Project Materials</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The parent directory ID. This value is empty for the internal root of the space.</p>
+         * <p>The parent directory ID. This value is empty for the internal root directory of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>dir_parent</p>
@@ -141,7 +141,7 @@ public class ListGroupDirectoriesResponseBody extends TeaModel {
         public String parentDirectoryId;
 
         /**
-         * <p>Indicates whether the directory is a read-only referenced directory. A value of false still requires creator or administrator permissions to modify the directory. The internal root is always unmodifiable.</p>
+         * <p>Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

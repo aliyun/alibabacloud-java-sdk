@@ -29,7 +29,7 @@ public class SearchAliDingGroupChatsResponseBody extends TeaModel {
     public java.util.List<SearchAliDingGroupChatsResponseBodyItems> items;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -110,7 +110,7 @@ public class SearchAliDingGroupChatsResponseBody extends TeaModel {
 
     public static class SearchAliDingGroupChatsResponseBodyItems extends TeaModel {
         /**
-         * <p>The conversation ID. This ID is typically used for JSSDK.</p>
+         * <p>The conversation ID, which is generally used for JSSDK.</p>
          * 
          * <strong>example:</strong>
          * <p>cid-example</p>
@@ -119,13 +119,13 @@ public class SearchAliDingGroupChatsResponseBody extends TeaModel {
         public String chatId;
 
         /**
-         * <p>The conversation type. Valid values:</p>
+         * <p>The type of the conversation:</p>
          * <ul>
-         * <li><strong>0</strong>: one-on-one chat.</li>
-         * <li><strong>1</strong>: group chat.</li>
+         * <li><strong>0</strong>: One-on-one chat</li>
+         * <li><strong>1</strong>: Group chat</li>
          * </ul>
          * <blockquote>
-         * <p>For a one-on-one chat, you do not need to specify <strong>openConversationId</strong>. Specify the employee ID in <strong>receiverUserIdList</strong>. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.</p>
+         * <p>For a one-on-one chat, <strong>openConversationId</strong> is not required. Set <strong>receiverUserIdList</strong> to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class SearchAliDingGroupChatsResponseBody extends TeaModel {
         public String conversationType;
 
         /**
-         * <p>Indicates whether the current user has enabled the Do Not Disturb mode.</p>
+         * <p>Indicates whether the current user has enabled the do-not-disturb mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

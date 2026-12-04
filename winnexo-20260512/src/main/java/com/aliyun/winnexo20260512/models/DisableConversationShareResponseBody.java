@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableConversationShareResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+     * <p>SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DisableConversationShareResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid request parameters</p>
@@ -32,7 +32,7 @@ public class DisableConversationShareResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the source one-on-one session.</p>
+     * <p>The source one-on-one session ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSessionId</p>
@@ -77,7 +77,7 @@ public class DisableConversationShareResponseBody extends TeaModel {
     public String sharePath;
 
     /**
-     * <p>The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.</p>
+     * <p>The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -95,7 +95,7 @@ public class DisableConversationShareResponseBody extends TeaModel {
     public String shareUrl;
 
     /**
-     * <p>The currently specified user group IDs.</p>
+     * <p>The currently specified user group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -104,7 +104,7 @@ public class DisableConversationShareResponseBody extends TeaModel {
     public java.util.List<String> shareUserGroupIds;
 
     /**
-     * <p>The list of most recently specified user IDs.</p>
+     * <p>The list of recently specified user IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>

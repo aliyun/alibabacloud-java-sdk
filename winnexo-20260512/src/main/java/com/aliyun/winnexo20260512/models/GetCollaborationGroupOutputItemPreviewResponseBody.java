@@ -23,7 +23,7 @@ public class GetCollaborationGroupOutputItemPreviewResponseBody extends TeaModel
     public String content;
 
     /**
-     * <p>Indicates whether the preview is downgraded to a download preview.</p>
+     * <p>Indicates whether the preview is degraded to a download preview.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -71,7 +71,7 @@ public class GetCollaborationGroupOutputItemPreviewResponseBody extends TeaModel
      * <p>The common error description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Access denied to tenant 2147483647 because the user does not belong to the tenant</p>
+     * <p>Access denied to tenant 2147483647. The user does not belong to this tenant</p>
      */
     @NameInMap("message")
     public String message;

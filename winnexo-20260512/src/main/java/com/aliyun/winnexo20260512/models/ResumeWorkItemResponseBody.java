@@ -23,10 +23,10 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Long appliedStatusVersion;
 
     /**
-     * <p>The list of input attachments.</p>
+     * <p>The list of attachments.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[{&quot;attachmentId&quot;:&quot;example&quot;,&quot;contentType&quot;:&quot;example&quot;,&quot;refUrl&quot;:&quot;example&quot;,&quot;resourceId&quot;:&quot;example&quot;,&quot;resourceKind&quot;:&quot;example&quot;,&quot;sizeBytes&quot;:1,&quot;title&quot;:&quot;example&quot;}]</p>
      */
     @NameInMap("attachments")
     public java.util.List<ResumeWorkItemResponseBodyAttachments> attachments;
@@ -41,7 +41,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String businessStatus;
 
     /**
-     * <p>Indicates whether the caller can delete this item.</p>
+     * <p>Specifies whether the caller can delete the work item.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -50,7 +50,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Boolean canDelete;
 
     /**
-     * <p>Indicates whether the caller can manage this item.</p>
+     * <p>Specifies whether the caller can manage the work item.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -59,7 +59,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Boolean canManage;
 
     /**
-     * <p>Indicates whether the visibility scope can be adjusted independently.</p>
+     * <p>Specifies whether the visibility scope can be adjusted independently.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -68,7 +68,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Boolean canManageVisibility;
 
     /**
-     * <p>Indicates whether the caller can rename this item.</p>
+     * <p>Specifies whether the caller can rename the work item.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -77,7 +77,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Boolean canRename;
 
     /**
-     * <p>The business status code. 200 indicates success.</p>
+     * <p>The business status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -86,7 +86,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The collaboration space ID.</p>
+     * <p>The collaboration workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -95,10 +95,10 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The list of collaborator user IDs.</p>
+     * <p>The list of user IDs of the collaborators.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[10001]</p>
      */
     @NameInMap("collaboratorUserIds")
     public java.util.List<Long> collaboratorUserIds;
@@ -131,7 +131,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Long createdByUserId;
 
     /**
-     * <p>The creation source. Valid values: DEFAULT, TASK.</p>
+     * <p>The creation source. Valid values: DEFAULT and TASK.</p>
      * 
      * <strong>example:</strong>
      * <p>DEFAULT</p>
@@ -212,7 +212,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String itemType;
 
     /**
-     * <p>The most recent time the item entered processing state, in ISO 8601 format.</p>
+     * <p>The time when the work item last entered the processing state, in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -221,7 +221,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String lastProcessingAt;
 
     /**
-     * <p>Indicates whether this is a legacy free-exploration topic.</p>
+     * <p>Specifies whether the topic is a free exploration topic during the compatibility period.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -230,16 +230,16 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Boolean legacyTopic;
 
     /**
-     * <p>The list of visible member user IDs.</p>
+     * <p>The list of user IDs of visible members.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[10001]</p>
      */
     @NameInMap("memberUserIds")
     public java.util.List<Long> memberUserIds;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -257,7 +257,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String modifiedAt;
 
     /**
-     * <p>The owner user ID.</p>
+     * <p>The user ID of the owner.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -266,7 +266,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Long ownerUserId;
 
     /**
-     * <p>Indicates whether the caller has pinned this item.</p>
+     * <p>The personal pin status of the caller.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -302,7 +302,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public Long progressTotal;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -311,7 +311,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task execution ID.</p>
+     * <p>The execution ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -320,7 +320,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String sourceExecutionId;
 
     /**
-     * <p>The task source ID.</p>
+     * <p>The source ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -329,7 +329,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String sourceTaskId;
 
     /**
-     * <p>The task source name.</p>
+     * <p>The source name of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -338,7 +338,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String sourceTaskName;
 
     /**
-     * <p>The task trigger key.</p>
+     * <p>The trigger key of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -347,7 +347,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String sourceTriggerKey;
 
     /**
-     * <p>The task source type.</p>
+     * <p>The source type of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -365,7 +365,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String title;
 
     /**
-     * <p>The task trigger time zone.</p>
+     * <p>The time zone when the task is triggered.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -374,7 +374,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String triggerTimezone;
 
     /**
-     * <p>The task trigger time, in ISO 8601 format.</p>
+     * <p>The trigger time of the task, in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -401,7 +401,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The visibility scope source. Valid values: SELF, TASK, TEMPLATE.</p>
+     * <p>The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.</p>
      * 
      * <strong>example:</strong>
      * <p>SELF</p>
@@ -419,7 +419,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
     public String workItemId;
 
     /**
-     * <p>The workflow four-state projection.</p>
+     * <p>The workflow status projection (four states).</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -431,7 +431,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
      * <p>The list of bound workflow template IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>example</p>
+     * <p>[&quot;tpl_example&quot;]</p>
      */
     @NameInMap("workflowTemplateIds")
     public java.util.List<String> workflowTemplateIds;
@@ -845,7 +845,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The attachment access entry (OpenAPI 302 pre-redirect).</p>
+         * <p>The access URL of the attachment, which uses an OpenAPI 302 redirect.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -854,7 +854,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
         public String refUrl;
 
         /**
-         * <p>The attachment resource ID.</p>
+         * <p>The resource ID of the attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -863,7 +863,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The attachment resource type.</p>
+         * <p>The resource type of the attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -872,7 +872,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
         public String resourceKind;
 
         /**
-         * <p>The attachment size, in bytes.</p>
+         * <p>The size of the attachment in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -881,7 +881,7 @@ public class ResumeWorkItemResponseBody extends TeaModel {
         public Long sizeBytes;
 
         /**
-         * <p>The attachment title.</p>
+         * <p>The title of the attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

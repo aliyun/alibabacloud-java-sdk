@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalPublicUrlRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The resource description.</p>
+     * <p>The description of the resource.</p>
      * 
      * <strong>example:</strong>
      * <p>Project design document</p>
@@ -23,7 +23,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the target personal directory. If not specified, the current user&quot;s default personal root directory is used.</p>
+     * <p>The ID of the destination personal directory. If this parameter is not specified, the default personal root directory of the current user is used.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_personal_child</p>
@@ -32,16 +32,16 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The resource name. If omitted, the URL is used.</p>
+     * <p>The name of the resource. If this parameter is omitted, the URL is used.</p>
      * 
      * <strong>example:</strong>
-     * <p>Project Plan</p>
+     * <p>Project plan</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The analysis instruction.</p>
+     * <p>The analysis instructions.</p>
      * 
      * <strong>example:</strong>
      * <p>Extract decisions and to-do items</p>
@@ -53,13 +53,13 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
      * <p>The name of the operating object.</p>
      * 
      * <strong>example:</strong>
-     * <p>R&amp;D Assistant</p>
+     * <p>R&amp;D assistant</p>
      */
     @NameInMap("operatingObjectName")
     public String operatingObjectName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -68,7 +68,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -77,7 +77,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The URL of the public HTTP/HTTPS web page.</p>
+     * <p>The URL of the public HTTP or HTTPS web page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String originalUrl;
 
     /**
-     * <p>The list of resource tag JSON strings.</p>
+     * <p>The list of resource tags in JSON string format.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;R&amp;D&quot;]</p>
@@ -96,7 +96,7 @@ public class CreatePersonalPublicUrlRequest extends TeaModel {
     public String sourceTags;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

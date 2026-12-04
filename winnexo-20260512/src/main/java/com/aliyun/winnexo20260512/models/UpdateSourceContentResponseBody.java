@@ -14,7 +14,7 @@ public class UpdateSourceContentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -23,7 +23,7 @@ public class UpdateSourceContentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The username.</p>
+     * <p>The user name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class UpdateSourceContentResponseBody extends TeaModel {
      * <p>The source type of the dictionary file. Valid values:</p>
      * <ul>
      * <li>OSS: Object Storage Service (OSS).</li>
-     * <li>ORIGIN: retains the previously uploaded dictionary.</li>
+     * <li>ORIGIN: The previously uploaded dictionary is retained.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

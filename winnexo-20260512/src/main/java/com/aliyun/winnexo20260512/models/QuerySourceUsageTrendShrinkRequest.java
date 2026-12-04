@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the associated collaboration group, such as cg_101. If you specify this parameter, a group workspace task is created, and the caller must be a valid group member. If you leave this parameter empty, a personal task is created.</p>
+     * <p>The ID of the associated collaboration group, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -23,7 +23,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The actual end timestamp of the live stream, in milliseconds.</p>
+     * <p>The actual end timestamp, in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>The trend aggregation granularity. Valid values: DAY (daily), WEEK (weekly), and MONTH (monthly).</p>
+     * <p>The trend aggregation granularity. Valid values: DAY: daily, WEEK: weekly, and MONTH: monthly.</p>
      * 
      * <strong>example:</strong>
      * <p>DAY</p>
@@ -60,7 +60,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String knowledgeBaseIdsShrink;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -69,7 +69,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -80,8 +80,8 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     /**
      * <p>The role scope type. Valid values:</p>
      * <ul>
-     * <li><strong>ALL_VISIBLE</strong>: All members.</li>
-     * <li><strong>PART_VISIBLE</strong>: Partial members.</li>
+     * <li><strong>ALL_VISIBLE</strong>: All users.</li>
+     * <li><strong>PART_VISIBLE</strong>: Partial.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -92,7 +92,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
     public String scopeType;
 
     /**
-     * <p>The IDs of the resource sources.</p>
+     * <p>The IDs of the sources.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;src_9401&quot;]</p>
@@ -104,7 +104,7 @@ public class QuerySourceUsageTrendShrinkRequest extends TeaModel {
      * <p>The resume channel source.</p>
      * 
      * <strong>example:</strong>
-     * <p>Naming content of the source</p>
+     * <p>Source name content</p>
      */
     @NameInMap("sourceName")
     public String sourceName;

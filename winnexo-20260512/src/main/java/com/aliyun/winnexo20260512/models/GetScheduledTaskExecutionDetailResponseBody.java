@@ -14,7 +14,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The completion time (ISO 8601).</p>
+     * <p>The completion time (ISO8601).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -23,7 +23,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String completedAt;
 
     /**
-     * <p>The complete execution content.</p>
+     * <p>The full execution content.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample content</p>
@@ -32,7 +32,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>The ID of the actual session used for this task execution.</p>
+     * <p>The actual session ID used for this task execution.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleConversationId</p>
@@ -83,7 +83,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public java.util.List<GetScheduledTaskExecutionDetailResponseBodyFiles> files;
 
     /**
-     * <p>The creation time (ISO 8601).</p>
+     * <p>The creation time (ISO8601).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -134,7 +134,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String pushResult;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -152,7 +152,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public java.util.List<String> skillCodes;
 
     /**
-     * <p>The start time (ISO 8601).</p>
+     * <p>The start time (ISO8601).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

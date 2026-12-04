@@ -32,7 +32,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The node dependency edges. Each item contains a from and to field, referencing stable step IDs.</p>
+     * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -68,7 +68,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.</p>
+     * <p>The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -86,7 +86,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The step name. This field can be left empty for a draft and is required upon submission.</p>
+     * <p>The step name. This field can be empty for a draft but is required upon submission.</p>
      * 
      * <strong>example:</strong>
      * <p>Customer complaint handling process</p>
@@ -104,7 +104,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The schema version of the template. The current value is 2, which is independent of the business version vN.</p>
+     * <p>The template schema version. The current value is 2, which is independent of the business version vN.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -143,7 +143,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
      * <p>The change description for this version. An empty value indicates that no description is provided.</p>
      * 
      * <strong>example:</strong>
-     * <p>Add a review step</p>
+     * <p>Added a review step</p>
      */
     @NameInMap("versionDescription")
     public String versionDescription;
@@ -313,7 +313,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
         public String modelMode;
 
         /**
-         * <p>The step name. This field can be left empty for a draft and is required upon submission.</p>
+         * <p>The step name. This field can be empty for a draft but is required upon submission.</p>
          * 
          * <strong>example:</strong>
          * <p>Customer complaint handling process</p>
@@ -353,7 +353,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.</p>
+         * <p>Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -365,7 +365,7 @@ public class CreateWorkflowTemplateDraftVersionResponseBody extends TeaModel {
          * <p>The list of reviewer user IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>example</p>
+         * <p>[10086]</p>
          */
         @NameInMap("reviewerUserIds")
         public java.util.List<Long> reviewerUserIds;

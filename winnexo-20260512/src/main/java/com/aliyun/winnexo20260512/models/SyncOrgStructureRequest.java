@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SyncOrgStructureRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.</p>
+     * <p>The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,20 +24,20 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String corpId;
 
     /**
-     * <p>The department list. At least one root department must be included.</p>
+     * <p>The list of departments. The list must contain at least one root department.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("departments")
     public java.util.List<SyncOrgStructureRequestDepartments> departments;
 
     /**
-     * <p>The member list. This parameter is required when syncMembers is set to true.</p>
+     * <p>The list of members. This parameter is required when syncMembers is set to true.</p>
      */
     @NameInMap("members")
     public java.util.List<SyncOrgStructureRequestMembers> members;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -46,7 +46,7 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -55,7 +55,7 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The platform type. Valid values: saml, oauth2, or custom.</p>
+     * <p>The platform type. Valid values: saml, oauth2, and custom.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,7 +65,7 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String platformType;
 
     /**
-     * <p>The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</p>
+     * <p>The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSsoSettingsId</p>
@@ -74,7 +74,7 @@ public class SyncOrgStructureRequest extends TeaModel {
     public String ssoSettingsId;
 
     /**
-     * <p>Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.</p>
+     * <p>Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -178,7 +178,7 @@ public class SyncOrgStructureRequest extends TeaModel {
 
     public static class SyncOrgStructureRequestDepartments extends TeaModel {
         /**
-         * <p>The department ID. This is an external identifier. The client is responsible for ensuring uniqueness.</p>
+         * <p>The department ID. This is an external identifier, and the client must ensure its uniqueness.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDeptId</p>
@@ -205,7 +205,7 @@ public class SyncOrgStructureRequest extends TeaModel {
         public Long order;
 
         /**
-         * <p>The parent department ID. A value of null indicates a top-level department or root department.</p>
+         * <p>The parent department ID. A value of null indicates a level-1 or root department.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleParentDeptId</p>
@@ -254,7 +254,7 @@ public class SyncOrgStructureRequest extends TeaModel {
 
     public static class SyncOrgStructureRequestMembers extends TeaModel {
         /**
-         * <p>The user identifier. In the SAML scenario, this is an email address or UPN, which must match rbj_user_account.account_id.</p>
+         * <p>The user identifier. In SAML scenarios, this is the email address or UPN, which must match rbj_user_account.account_id.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleAccountId</p>
@@ -263,7 +263,7 @@ public class SyncOrgStructureRequest extends TeaModel {
         public String accountId;
 
         /**
-         * <p>The department ID to which the member belongs. This value must correspond to a deptId in the departments list.</p>
+         * <p>The ID of the department to which the member belongs. The value must correspond to a deptId in departments.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDeptId</p>
@@ -272,7 +272,7 @@ public class SyncOrgStructureRequest extends TeaModel {
         public String deptId;
 
         /**
-         * <p>The username for display purposes. This parameter is optional.</p>
+         * <p>The user display name. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>SampleName.pdf</p>

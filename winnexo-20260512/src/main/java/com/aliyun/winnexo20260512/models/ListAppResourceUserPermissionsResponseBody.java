@@ -38,7 +38,7 @@ public class ListAppResourceUserPermissionsResponseBody extends TeaModel {
     public Long page;
 
     /**
-     * <p>The permission filter.</p>
+     * <p>The permission point filter.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -127,7 +127,7 @@ public class ListAppResourceUserPermissionsResponseBody extends TeaModel {
 
     public static class ListAppResourceUserPermissionsResponseBodyItems extends TeaModel {
         /**
-         * <p>The permission filter.</p>
+         * <p>The permission point filter.</p>
          */
         @NameInMap("permissions")
         public java.util.List<String> permissions;

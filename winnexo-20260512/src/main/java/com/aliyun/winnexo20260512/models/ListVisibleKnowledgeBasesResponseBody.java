@@ -111,7 +111,7 @@ public class ListVisibleKnowledgeBasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.</p>
+         * <p>The directory ID. You can obtain this ID by calling the API operation to query textbook directories.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>
@@ -156,7 +156,7 @@ public class ListVisibleKnowledgeBasesResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.</p>
+         * <p>The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class ListVisibleKnowledgeBasesResponseBody extends TeaModel {
         public Long sourceFailedCount;
 
         /**
-         * <p>The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.</p>
+         * <p>The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -174,7 +174,7 @@ public class ListVisibleKnowledgeBasesResponseBody extends TeaModel {
         public Long sourceReadyCount;
 
         /**
-         * <p>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.</p>
+         * <p>The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

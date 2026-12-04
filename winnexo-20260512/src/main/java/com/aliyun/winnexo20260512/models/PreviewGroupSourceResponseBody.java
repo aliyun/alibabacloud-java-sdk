@@ -14,7 +14,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The text content. This field is used for the CONTENT preview type.</p>
+     * <p>The text content. This parameter is used for the CONTENT type.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample content</p>
@@ -23,17 +23,13 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>Indicates whether the preview is degraded to a download, meaning the resource cannot be opened in the online previewer. Valid values:</p>
-     * <ul>
-     * <li>true: The preview is degraded to a download.</li>
-     * <li>false: The resource can be previewed online.</li>
-     * </ul>
+     * <p>Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.</p>
      */
     @NameInMap("degraded")
     public Boolean degraded;
 
     /**
-     * <p>The file name extension. This field is used for the OSS_IMM preview type.</p>
+     * <p>The file name extension. This parameter is used for the OSS_IMM type.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -42,7 +38,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String fileExt;
 
     /**
-     * <p>The file name. This field is used for the OSS_IMM preview type.</p>
+     * <p>The file name. This parameter is used for the OSS_IMM type.</p>
      * 
      * <strong>example:</strong>
      * <p>example.pdf</p>
@@ -69,7 +65,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String previewType;
 
     /**
-     * <p>The preview URL. This field is used for the OSS_IMM, DING_TALK, and VOICE_MEETING preview types.</p>
+     * <p>The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -78,7 +74,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String previewUrl;
 
     /**
-     * <p>The public download URL of the file.</p>
+     * <p>The public download URL, which is the URL of the downloadable file.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>

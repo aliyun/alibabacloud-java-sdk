@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableOutputItemShareRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class DisableOutputItemShareRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -23,7 +23,7 @@ public class DisableOutputItemShareRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,16 +41,16 @@ public class DisableOutputItemShareRequest extends TeaModel {
     public String outputItemId;
 
     /**
-     * <p>The name of the output item. This parameter must be used together with sessionId.</p>
+     * <p>The output item name. Must be used together with sessionId.</p>
      * 
      * <strong>example:</strong>
-     * <p>Quarterly Review.pptx</p>
+     * <p>Quarterly review.pptx</p>
      */
     @NameInMap("outputItemName")
     public String outputItemName;
 
     /**
-     * <p>The session ID used for exact filtering. The value must be 1 to 128 characters in length. It applies to common sessions, skill sessions, and the execution ID of task executions.</p>
+     * <p>The session ID used for exact filtering. The length is 1 to 128 characters. This covers common sessions, skill sessions, and the executionId of task executions.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSessionId</p>

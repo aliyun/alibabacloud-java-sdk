@@ -14,7 +14,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -139,11 +139,11 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The object ID. Set this parameter to the project task ID.</p>
+         * <p>The object ID. Pass the project task ID.</p>
          * <ul>
-         * <li><p>For internal enterprise applications, this is the taskId obtained by calling the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> operation.</p>
+         * <li><p>For internal enterprise applications, call the <a href="https://open.dingtalk.com/document/orgapp-server/create-a-project-task">Create a project task</a> operation to obtain the taskId.</p>
          * </li>
-         * <li><p>For third-party enterprise applications, this is the taskId obtained by calling the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> operation.</p>
+         * <li><p>For third-party enterprise applications, call the <a href="https://open.dingtalk.com/document/isvapp-server/create-a-project-task">Create a project task</a> operation to obtain the taskId.</p>
          * </li>
          * </ul>
          * 
@@ -272,10 +272,10 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         public String skillCode;
 
         /**
-         * <p>The list of related skill source IDs.</p>
+         * <p>The source ID list of the related skill.</p>
          * 
          * <strong>example:</strong>
-         * <p>string_value</p>
+         * <p>[&quot;10013,10024&quot;]</p>
          */
         @NameInMap("sourceIds")
         public java.util.List<String> sourceIds;

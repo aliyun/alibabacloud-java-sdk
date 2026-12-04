@@ -23,7 +23,7 @@ public class RerunNodeAIResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -41,7 +41,7 @@ public class RerunNodeAIResponseBody extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -50,7 +50,7 @@ public class RerunNodeAIResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the rerun request is accepted. A value of true indicates that the rerun is accepted, but does not mean that the AI has completed the task. Failures are returned through the Code and Message fields.</p>
+     * <p>Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

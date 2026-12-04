@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryPrimaryObjectDataRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the request is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,16 +14,16 @@ public class QueryPrimaryObjectDataRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The keyword for search. The keyword is matched against the name field. If the schema defines a description field, the keyword is also matched against the description field.</p>
+     * <p>The keyword for search. It matches the name field by default. If the description field is defined in the schema, it also matches the description field.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleKeyword</p>
+     * <p>Sample keyword</p>
      */
     @NameInMap("keyword")
     public String keyword;
 
     /**
-     * <p>Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited flag.</p>
+     * <p>Specifies whether to return only favorited primary objects. If this parameter is set to false or not specified, all objects are returned, including the isFavorited identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -42,7 +42,7 @@ public class QueryPrimaryObjectDataRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -51,7 +51,7 @@ public class QueryPrimaryObjectDataRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -60,7 +60,7 @@ public class QueryPrimaryObjectDataRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The page number. Pages start from page 1.</p>
+     * <p>The page number, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -78,7 +78,7 @@ public class QueryPrimaryObjectDataRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The tenant ID. This is a common parameter. You can explicitly pass this parameter by using --tenant-id in winnexo-cli.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryPrimaryObjectDataResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code, such as ERR.* or InvalidParameter.*, indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -17,13 +17,13 @@ public class QueryPrimaryObjectDataResponseBody extends TeaModel {
      * <p>The list of incremental information.</p>
      * 
      * <strong>example:</strong>
-     * <p>string_value</p>
+     * <p>[{&quot;name&quot;:&quot;Sample customer&quot;}]</p>
      */
     @NameInMap("items")
     public java.util.List<java.util.Map<String, String>> items;
 
     /**
-     * <p>The error description. This parameter is empty if the request is successful.</p>
+     * <p>The error message. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -50,7 +50,7 @@ public class QueryPrimaryObjectDataResponseBody extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

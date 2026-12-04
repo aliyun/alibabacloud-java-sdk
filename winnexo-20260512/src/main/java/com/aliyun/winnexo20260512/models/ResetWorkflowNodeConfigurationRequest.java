@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -24,7 +24,7 @@ public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The configuration version returned by the read API. This must be a non-negative integer. Refresh the data if a version conflict occurs.</p>
+     * <p>The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>The current physical plan ID.</p>
+     * <p>The ID of the current physical plan.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The business node key.</p>
+     * <p>The key of the business node.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -63,7 +63,7 @@ public class ResetWorkflowNodeConfigurationRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveGraphDraftResourceRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -34,7 +34,7 @@ public class SaveGraphDraftResourceRequest extends TeaModel {
     public String graphName;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -43,7 +43,7 @@ public class SaveGraphDraftResourceRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -63,7 +63,7 @@ public class SaveGraphDraftResourceRequest extends TeaModel {
 
     /**
      * <p>The resource type.</p>
-     * <p>This parameter is set to <strong>instance</strong>, which indicates that the resource type is instance.</p>
+     * <p>The fixed value for this parameter is <strong>instance</strong>, which indicates that the resource type is an instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class SaveGraphDraftResourceRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The original YAML text of the graph schema trimmed by READ permissions, with $ref references within the authorized subgraph retained.</p>
+     * <p>The original YAML text of the graph schema pruned based on READ permissions, retaining $ref within the authorized subgraph.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

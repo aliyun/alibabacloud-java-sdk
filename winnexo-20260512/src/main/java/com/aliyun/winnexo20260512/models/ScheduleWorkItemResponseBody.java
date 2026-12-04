@@ -14,7 +14,7 @@ public class ScheduleWorkItemResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether a new plan is created in this request.</p>
+     * <p>Indicates whether a plan is newly created in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class ScheduleWorkItemResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the physical plan.</p>
+     * <p>The physical plan ID.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -77,7 +77,7 @@ public class ScheduleWorkItemResponseBody extends TeaModel {
     public Long runSeq;
 
     /**
-     * <p>The ID of the work item.</p>
+     * <p>The work item ID.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

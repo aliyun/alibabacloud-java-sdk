@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveUserGroupMembersResponseBody extends TeaModel {
     /**
-     * <p>The number of member relationships actually removed.</p>
+     * <p><strong>The actual number of removed memberships.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -23,7 +23,7 @@ public class RemoveUserGroupMembersResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -41,7 +41,7 @@ public class RemoveUserGroupMembersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of requested members before deduplication.</p>
+     * <p><strong>The number of requested members before deduplication.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -50,7 +50,7 @@ public class RemoveUserGroupMembersResponseBody extends TeaModel {
     public Long requestedCount;
 
     /**
-     * <p>The ID of the target user group.</p>
+     * <p><strong>The ID of the target user group.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>7ea8973f-7a5c-4e8a-956b-4fe0e7e2eb11</p>

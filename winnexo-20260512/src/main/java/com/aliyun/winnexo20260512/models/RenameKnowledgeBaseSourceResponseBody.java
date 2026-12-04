@@ -14,7 +14,7 @@ public class RenameKnowledgeBaseSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The last modified time.</p>
+     * <p>The last update time.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -41,7 +41,7 @@ public class RenameKnowledgeBaseSourceResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -59,7 +59,7 @@ public class RenameKnowledgeBaseSourceResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The data source status after re-parsing.</p>
+     * <p>The status of the data source after re-parsing.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>

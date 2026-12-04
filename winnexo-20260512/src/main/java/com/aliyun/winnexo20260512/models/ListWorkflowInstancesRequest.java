@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListWorkflowInstancesRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String businessId;
 
     /**
-     * <p>The collaboration space ID.</p>
+     * <p>The ID of the collaboration space.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String initiator;
 
     /**
-     * <p>The keyword for the title or requirement ID.</p>
+     * <p>The keyword used to search titles or requirement IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>Quarterly report</p>
@@ -51,7 +51,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -60,7 +60,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -87,25 +87,25 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The sort field.</p>
+     * <p>The field used for sorting.</p>
      * 
      * <strong>example:</strong>
-     * <p>GMT_CREATE</p>
+     * <p>createdAt</p>
      */
     @NameInMap("sortBy")
     public String sortBy;
 
     /**
-     * <p>The sort order.</p>
+     * <p>The sorting direction.</p>
      * 
      * <strong>example:</strong>
-     * <p>DESC</p>
+     * <p>desc</p>
      */
     @NameInMap("sortOrder")
     public String sortOrder;
 
     /**
-     * <p>Filters the instances by status. Valid values: Running, Completed, Failed, and Terminated.</p>
+     * <p>The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
@@ -114,7 +114,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If you use winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

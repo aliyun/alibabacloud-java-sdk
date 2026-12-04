@@ -14,7 +14,7 @@ public class ReparseGroupSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -26,13 +26,13 @@ public class ReparseGroupSourceResponseBody extends TeaModel {
      * <p>The file name.</p>
      * 
      * <strong>example:</strong>
-     * <p>ProjectResource</p>
+     * <p>Project materials</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

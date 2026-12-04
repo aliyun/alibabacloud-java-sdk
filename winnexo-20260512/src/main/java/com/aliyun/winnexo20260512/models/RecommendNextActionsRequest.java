@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecommendNextActionsRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -17,13 +17,13 @@ public class RecommendNextActionsRequest extends TeaModel {
      * <p>The extraction instruction.</p>
      * 
      * <strong>example:</strong>
-     * <p>Only recommend next steps related to data analysis</p>
+     * <p>Recommend only next steps related to data analysis</p>
      */
     @NameInMap("customPrompt")
     public String customPrompt;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class RecommendNextActionsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,7 +41,7 @@ public class RecommendNextActionsRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The output type: <code>conversation/skill/task</code>.</p>
+     * <p>The output type: conversation, skill, or task.</p>
      * 
      * <strong>example:</strong>
      * <p>followUpOnly</p>
@@ -59,7 +59,7 @@ public class RecommendNextActionsRequest extends TeaModel {
     public Long recentMessageCount;
 
     /**
-     * <p>The session ID to filter by. If specified, returns all Active/Expired status information associated with this session.</p>
+     * <p>The session ID used for filtering. If specified, all Active and Expired status information associated with this session is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,7 +69,7 @@ public class RecommendNextActionsRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. In winnexo-cli, pass this value explicitly by using --tenant-id.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

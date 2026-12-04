@@ -14,7 +14,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_tenant_kb_child</p>
@@ -23,7 +23,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The document URL.</p>
+     * <p>The URL of the document.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.feishu.cn/docx/doxcnExample">https://example.feishu.cn/docx/doxcnExample</a></p>
@@ -53,7 +53,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
      * <p>The mirror name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Enterprise Policy</p>
+     * <p>Enterprise policies</p>
      */
     @NameInMap("name")
     public String name;
@@ -86,7 +86,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The data source status after re-parsing.</p>
+     * <p>The status of the data source after re-parsing.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

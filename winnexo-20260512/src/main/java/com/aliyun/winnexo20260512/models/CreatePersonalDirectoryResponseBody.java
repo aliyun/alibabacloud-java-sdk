@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalDirectoryResponseBody extends TeaModel {
     /**
-     * <p>SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+     * <p>The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description.</p>
+     * <p>The schedule description.</p>
      * 
      * <strong>example:</strong>
      * <p>PublicApplication</p>
@@ -23,7 +23,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>
@@ -32,7 +32,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The folder type.</p>
+     * <p>The directory type.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -50,7 +50,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public Long gmtCreate;
 
     /**
-     * <p>The last modification time.</p>
+     * <p>The last update time.</p>
      * 
      * <strong>example:</strong>
      * <p>1763086707</p>
@@ -59,7 +59,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public Long gmtModified;
 
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -77,7 +77,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The name of the digital employee (operating object name, optional).</p>
+     * <p>The name of the digital employee (the name of the operating object, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -86,7 +86,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>wd-lxykjnnw4lyl9eq</p>
@@ -95,7 +95,7 @@ public class CreatePersonalDirectoryResponseBody extends TeaModel {
     public String parentDirectoryId;
 
     /**
-     * <p>The path.</p>
+     * <p>The table path.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://clg-paimon-4a00f1ac43464714b86fb54ca41a84c9/db-abc73646-6a08-4b96-820f-3d1d547a1e3b.db/tbl-c8a33522-5398-4f8e-9a2a-fba1efad94d1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAgentUsersResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class RevokeAgentUsersResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error description. This is empty when the call succeeds.</p>
+     * <p>The error message. This parameter is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class RevokeAgentUsersResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -32,7 +32,7 @@ public class RevokeAgentUsersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of records successfully revoked in this call.</p>
+     * <p>The number of records successfully revoked in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

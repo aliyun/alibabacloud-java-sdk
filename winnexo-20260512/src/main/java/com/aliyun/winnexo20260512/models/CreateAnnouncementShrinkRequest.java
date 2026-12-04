@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAnnouncementShrinkRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,11 +14,11 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The content of the notice.</p>
+     * <p>The returned content.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>The system will undergo maintenance tonight</p>
+     * <p>The system will be under maintenance tonight</p>
      */
     @NameInMap("content")
     public String content;
@@ -42,7 +42,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String displayType;
 
     /**
-     * <p>The effective end time.</p>
+     * <p>The custom effective end time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-21T14:00:00+08:00</p>
@@ -51,7 +51,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String effectiveEnd;
 
     /**
-     * <p>The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the notice takes effect immediately.</p>
+     * <p>The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-20T14:00:00+08:00</p>
@@ -60,7 +60,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String effectiveStart;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -69,7 +69,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -88,7 +88,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String priority;
 
     /**
-     * <p>Specifies whether to publish the notice immediately after creation.</p>
+     * <p>Specifies whether to publish the announcement immediately after creation.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -133,7 +133,7 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String targetTenantMode;
 
     /**
-     * <p>The ID of the tenant for which the notice takes effect.</p>
+     * <p>The ID of the tenant where the announcement takes effect.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -142,11 +142,11 @@ public class CreateAnnouncementShrinkRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The title of the notice.</p>
+     * <p>The title of the reserved meeting.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>System Maintenance Notification</p>
+     * <p>System maintenance notice</p>
      */
     @NameInMap("title")
     public String title;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateGroupFileRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token (issued by the console). When provided, the operation is performed on behalf of the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class CreateGroupFileRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_example</p>
@@ -32,7 +32,7 @@ public class CreateGroupFileRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The file record ID. This parameter is optional and corresponds to settings.file_record_id.</p>
+     * <p>The file record ID (optional, corresponding to settings.file_record_id).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class CreateGroupFileRequest extends TeaModel {
     public String fileRecordId;
 
     /**
-     * <p>The project group ID.</p>
+     * <p>The group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,13 +56,13 @@ public class CreateGroupFileRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Project Files</p>
+     * <p>Project Materials</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserId; if both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -71,7 +71,7 @@ public class CreateGroupFileRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserCode; if both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -89,7 +89,7 @@ public class CreateGroupFileRequest extends TeaModel {
     public String sourceTags;
 
     /**
-     * <p>The tenant ID.</p>
+     * <p>The effective tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

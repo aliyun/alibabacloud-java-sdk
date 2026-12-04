@@ -14,7 +14,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -23,7 +23,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The DingTalk minutes ID.</p>
+     * <p>The DingTalk meeting minutes ID.</p>
      * 
      * <strong>example:</strong>
      * <p>76327569643231383535353939365f3436383537393431335f32</p>
@@ -41,7 +41,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The intelligent meeting summary content.</p>
+     * <p>The content of the intelligent meeting summary.</p>
      * 
      * <strong>example:</strong>
      * <h1>Meeting Summary</h1>
@@ -53,13 +53,13 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
      * <p>The new session title.</p>
      * 
      * <strong>example:</strong>
-     * <p>Weekly Project Meeting</p>
+     * <p>Project Weekly Meeting</p>
      */
     @NameInMap("title")
     public String title;
 
     /**
-     * <p>The to-do item details.</p>
+     * <p>The content of the to-do details.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;dingtalkTodoList&quot;:[]}</p>
@@ -68,7 +68,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
     public String todoContent;
 
     /**
-     * <p>The speech-type execution parameters.</p>
+     * <p>The execution parameters for the speech type.</p>
      */
     @NameInMap("transcription")
     public java.util.List<GetAliDingMinutesContentResponseBodyTranscription> transcription;
@@ -147,7 +147,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
          * <p>The returned content.</p>
          * 
          * <strong>example:</strong>
-         * <p>Meeting started</p>
+         * <p>Meeting starts</p>
          */
         @NameInMap("content")
         public String content;
@@ -156,7 +156,7 @@ public class GetAliDingMinutesContentResponseBody extends TeaModel {
          * <p>The speaker.</p>
          * 
          * <strong>example:</strong>
-         * <p>John</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("speaker")
         public String speaker;

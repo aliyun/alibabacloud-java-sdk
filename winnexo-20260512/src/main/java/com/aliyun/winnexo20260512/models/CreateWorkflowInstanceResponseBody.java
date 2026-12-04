@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWorkflowInstanceResponseBody extends TeaModel {
     /**
-     * <p>The unique external requirement ID in the workspace.</p>
+     * <p>The unique external requirement ID within the workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>REQ-1001</p>
@@ -23,7 +23,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The collaboration workspace ID.</p>
+     * <p>The ID of the collaboration workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>cg_20261016_abc123</p>
@@ -41,7 +41,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String createdAt;
 
     /**
-     * <p>The first active node. This value is null in the desired state.</p>
+     * <p>The first active node. This value is null in the terminal state.</p>
      */
     @NameInMap("currentNode")
     public CreateWorkflowInstanceResponseBodyCurrentNode currentNode;
@@ -53,7 +53,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public java.util.List<CreateWorkflowInstanceResponseBodyCurrentNodes> currentNodes;
 
     /**
-     * <p>The time when the current plan reached the desired state. This value is null if the plan has not ended.</p>
+     * <p>The time when the current plan reached the terminal state. This value is null if the plan has not ended.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16T10:30:00+08:00</p>
@@ -62,10 +62,10 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String endedAt;
 
     /**
-     * <p>The external initiator label. This label is not used for authentication.</p>
+     * <p>The label of the external initiator. This field is not used for authentication.</p>
      * 
      * <strong>example:</strong>
-     * <p>External Initiator Zhang San</p>
+     * <p>External initiator Zhang San</p>
      */
     @NameInMap("initiator")
     public String initiator;
@@ -98,7 +98,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String pauseScope;
 
     /**
-     * <p>The current physical plan revision ID.</p>
+     * <p>The revision ID of the current physical plan.</p>
      * 
      * <strong>example:</strong>
      * <p>plan_20261016_abc123</p>
@@ -107,7 +107,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String planId;
 
     /**
-     * <p>The visible graph progress.</p>
+     * <p>The progress of the visible graph.</p>
      */
     @NameInMap("progress")
     public CreateWorkflowInstanceResponseBodyProgress progress;
@@ -131,7 +131,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String reviewStatus;
 
     /**
-     * <p>The current physical plan revision number.</p>
+     * <p>The revision number of the current physical plan.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -140,7 +140,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>The current run ID. This ID changes after a restart.</p>
+     * <p>The ID of the current run. This ID changes after a restart.</p>
      * 
      * <strong>example:</strong>
      * <p>run_20261016_abc123</p>
@@ -158,7 +158,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String runtimeStatus;
 
     /**
-     * <p>The time when the current plan node started for the first time. This value is null if the node has not been executed.</p>
+     * <p>The time when the current plan node was first started. This value is null if the node has not been executed.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-16T10:30:00+08:00</p>
@@ -185,7 +185,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The workflow template ID bound during creation.</p>
+     * <p>The ID of the workflow template bound at creation.</p>
      * 
      * <strong>example:</strong>
      * <p>wft_20261016_abc123</p>
@@ -194,16 +194,16 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The current requirement title.</p>
+     * <p>The current title of the requirement.</p>
      * 
      * <strong>example:</strong>
-     * <p>Quarterly Business Analysis Report</p>
+     * <p>Quarterly business analysis report</p>
      */
     @NameInMap("title")
     public String title;
 
     /**
-     * <p>The associated work item ID.</p>
+     * <p>The ID of the associated work item.</p>
      * 
      * <strong>example:</strong>
      * <p>wi_20261016_abc123</p>
@@ -419,7 +419,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital worker.</p>
+         * <p>The identifier of the handler or digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -440,7 +440,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
          * <p>The display name of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>Requirement Confirmation</p>
+         * <p>Requirement confirmation</p>
          */
         @NameInMap("nodeName")
         public String nodeName;
@@ -529,7 +529,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital worker.</p>
+         * <p>The identifier of the handler or digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -550,7 +550,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
          * <p>The display name of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>Requirement Confirmation</p>
+         * <p>Requirement confirmation</p>
          */
         @NameInMap("nodeName")
         public String nodeName;
@@ -639,7 +639,7 @@ public class CreateWorkflowInstanceResponseBody extends TeaModel {
         public Long completedCount;
 
         /**
-         * <p>The total number of visible nodes in the current graph. This is not fixed to six nodes.</p>
+         * <p>The total number of visible nodes in the current graph. This value is not fixed to six nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

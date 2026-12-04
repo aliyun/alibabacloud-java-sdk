@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public String initiatorUserId;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,7 +41,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The page number. Default value: 1.</p>
+     * <p>The page number for pagination. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The maximum number of data records to return in this request.</p>
+     * <p>The maximum number of data records to read in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -68,7 +68,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The execution status filter in lowercase. Valid values: pending (queued), running (running), success (successful), failed (failed), timeout (timed out), and cancelled (cancelled). If you do not specify this parameter, no filtering is applied. If you specify this parameter, future scheduled items are not generated.</p>
+     * <p>The execution status filter in lowercase. Valid values: pending (queued), running (running), success (successful), failed (failed), timeout (timed out), and cancelled (cancelled). If this parameter is not passed, no filtering is applied. If this parameter is passed, future planned items are no longer generated.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleTaskId</p>
@@ -77,7 +77,7 @@ public class GetScheduledTaskConversationRecordsRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If you do not specify this parameter, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -14,7 +14,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>
@@ -32,7 +32,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
     public String filePublicUrl;
 
     /**
-     * <p>The timestamp when the customer group was created. Unit: milliseconds.</p>
+     * <p>The timestamp when the customer group was created, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-22T08:15:28.000+00:00</p>
@@ -77,7 +77,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The unique ID on the business system side, which is the business ID.</p>
+     * <p>The unique identifier on the business system side, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2000413</p>
@@ -88,7 +88,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
     /**
      * <p>The call status. Valid values:</p>
      * <ul>
-     * <li><strong>PENDING</strong>: Waiting for a receipt.</li>
+     * <li><strong>PENDING</strong>: Waiting for receipt.</li>
      * <li><strong>SUCCESS</strong>: Successful.</li>
      * <li><strong>FAILED</strong>: Failed.</li>
      * <li><strong>TIMEOUT</strong>: Timed out.</li>

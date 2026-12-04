@@ -118,7 +118,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
 
     public static class UpdateUserInfoResponseBodyUser extends TeaModel {
         /**
-         * <p>The profile picture URL of the user.</p>
+         * <p>The user profile picture URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/avatar.png">https://example.com/avatar.png</a></p>
@@ -136,7 +136,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public Boolean isAdmin;
 
         /**
-         * <p>Indicates whether the current logged-in tenant is a system tenant.</p>
+         * <p>Indicates whether the current logon tenant is a system tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -145,7 +145,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public Boolean isSystemTenant;
 
         /**
-         * <p>The language preference of the user.</p>
+         * <p>The user language preference.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -154,16 +154,16 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String languagePreference;
 
         /**
-         * <p>The name of the user.</p>
+         * <p>The user name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample_Name.pdf</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The service description of the user.</p>
+         * <p>The user service description.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -172,7 +172,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String offering;
 
         /**
-         * <p>The parsed result of the user service in JSON format.</p>
+         * <p>The user service parsing result in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -181,7 +181,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String parsedOffering;
 
         /**
-         * <p>The role of the user.</p>
+         * <p>The user role.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -190,7 +190,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String profileRole;
 
         /**
-         * <p>The role description of the user.</p>
+         * <p>The user role description.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -199,7 +199,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String profileRoleInfo;
 
         /**
-         * <p>The self-introduction of the user.</p>
+         * <p>The user self-introduction.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -208,7 +208,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public String selfIntroduction;
 
         /**
-         * <p>The ID of the current tenant.</p>
+         * <p>The current tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -223,7 +223,7 @@ public class UpdateUserInfoResponseBody extends TeaModel {
         public java.util.List<UpdateUserInfoResponseBodyUserTenantList> tenantList;
 
         /**
-         * <p>The name of the current tenant.</p>
+         * <p>The current tenant name.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>

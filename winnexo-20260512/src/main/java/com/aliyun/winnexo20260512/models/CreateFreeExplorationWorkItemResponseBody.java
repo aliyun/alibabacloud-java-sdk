@@ -32,7 +32,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.</p>
+     * <p>The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.</p>
      * 
      * <strong>example:</strong>
      * <p>conv_20261105_9f2c</p>
@@ -41,7 +41,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The user ID of the creator on the platform.</p>
+     * <p>The platform user ID of the creator.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -50,7 +50,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public Long createdByUserId;
 
     /**
-     * <p>The work item mode. The value is fixed to FREE_EXPLORATION.</p>
+     * <p>The work item mode. The value is fixed as FREE_EXPLORATION.</p>
      * 
      * <strong>example:</strong>
      * <p>FREE_EXPLORATION</p>
@@ -59,7 +59,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String itemType;
 
     /**
-     * <p>The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.</p>
+     * <p>The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.</p>
      * 
      * <strong>example:</strong>
      * <p>[43]</p>
@@ -77,7 +77,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

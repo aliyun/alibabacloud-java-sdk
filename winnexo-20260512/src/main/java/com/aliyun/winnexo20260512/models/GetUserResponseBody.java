@@ -41,7 +41,7 @@ public class GetUserResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>Indicates whether the account is activated. Valid values:</p>
+     * <p>Specifies whether the account is activated. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Activated.</li>
      * <li><strong>false</strong>: Not activated.</li>
@@ -99,7 +99,7 @@ public class GetUserResponseBody extends TeaModel {
     public java.util.List<String> userGroupIds;
 
     /**
-     * <p>The user ID on the WINNEXO platform.</p>
+     * <p>The WINNEXO platform user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

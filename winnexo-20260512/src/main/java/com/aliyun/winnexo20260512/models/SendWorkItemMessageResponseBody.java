@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendWorkItemMessageResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. Other values indicate backend error codes.</p>
+     * <p>The business status code. The value is 200 for success, or a backend error code for failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class SendWorkItemMessageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the assistant message. The reply is generated asynchronously in the background.</p>
+     * <p>The assistant message ID. The reply is generated asynchronously in the background.</p>
      * 
      * <strong>example:</strong>
      * <p>23456789-abcd-4ef0-8123-456789abcdef</p>
@@ -50,7 +50,7 @@ public class SendWorkItemMessageResponseBody extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The ID of the user message.</p>
+     * <p>The user message ID.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678-9abc-4def-8123-456789abcdef</p>

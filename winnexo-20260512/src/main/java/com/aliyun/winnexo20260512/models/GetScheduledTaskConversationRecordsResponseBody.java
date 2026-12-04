@@ -14,7 +14,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether a next page exists.</p>
+     * <p>Indicates whether there is a next page.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.</p>
+     * <p>The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -59,7 +59,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of tasks.</p>
+     * <p>The task list.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -159,7 +159,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
          * <p>The name of the schedule location.</p>
          * 
          * <strong>example:</strong>
-         * <p>Daily sales weekly report</p>
+         * <p>Daily Sales Weekly Report</p>
          */
         @NameInMap("displayName")
         public String displayName;
@@ -257,7 +257,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
 
     public static class GetScheduledTaskConversationRecordsResponseBodyTasks extends TeaModel {
         /**
-         * <p>Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.</p>
+         * <p>Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleCollaborationGroupId</p>
@@ -266,7 +266,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
         public String collaborationGroupId;
 
         /**
-         * <p>The list of sessions.</p>
+         * <p>The session list.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -293,7 +293,7 @@ public class GetScheduledTaskConversationRecordsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether public access is enabled.</p>
+         * <p>Indicates whether public access is allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

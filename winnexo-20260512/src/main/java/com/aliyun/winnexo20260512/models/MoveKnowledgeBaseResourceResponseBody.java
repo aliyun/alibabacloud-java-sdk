@@ -14,7 +14,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The target knowledge base ID. This value is echoed from the request parameter.</p>
+     * <p>The target knowledge base ID, which is echoed back from the request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleKnowledgeId</p>
@@ -23,7 +23,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
     public String knowledgeId;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -41,7 +41,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The source directory ID. This value is echoed from the request parameter.</p>
+     * <p>The source directory ID, which is echoed back from the request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSourceDirectoryId</p>
@@ -50,7 +50,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
     public String sourceDirectoryId;
 
     /**
-     * <p>The unique identifier on the business system side, that is, the business ID.</p>
+     * <p>The unique identifier on the business system side, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2000358</p>
@@ -59,7 +59,7 @@ public class MoveKnowledgeBaseResourceResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The target directory ID. This value is echoed from the request parameter.</p>
+     * <p>The target directory ID, which is echoed back from the request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleTargetDirectoryId</p>

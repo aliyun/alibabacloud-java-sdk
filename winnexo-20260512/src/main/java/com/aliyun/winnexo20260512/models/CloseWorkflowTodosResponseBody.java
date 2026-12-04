@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CloseWorkflowTodosResponseBody extends TeaModel {
     /**
-     * <p>The number of closed to-do items. The value is 0 for idempotent repeated calls.</p>
+     * <p>The number of closed to-do items. For idempotent repeated calls, the value is 0.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -41,7 +41,7 @@ public class CloseWorkflowTodosResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The workflow ID, returned as provided.</p>
+     * <p>The workflow ID, returned as is.</p>
      * 
      * <strong>example:</strong>
      * <p>wf-1</p>

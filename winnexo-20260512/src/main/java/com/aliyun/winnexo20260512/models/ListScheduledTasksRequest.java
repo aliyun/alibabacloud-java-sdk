@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScheduledTasksRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.</p>
+     * <p>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is passed, a group space task is created, and the caller must be a valid group member. If this parameter is left empty, a personal task is created.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleCollaborationGroupId</p>
@@ -23,7 +23,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>Specifies whether to view only tasks created by yourself. This parameter takes effect only at the group level (at the personal level, tasks are always your own). If this parameter is not specified, no filtering is applied.</p>
+     * <p>Specifies whether to view only the tasks created by the current user. This parameter takes effect only at the group level. At the personal level, tasks are always those created by the current user. If this parameter is not passed, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public Boolean creatorOnly;
 
     /**
-     * <p>The keyword in the rule name for fuzzy matching.</p>
+     * <p>The keyword in the rule name for fuzzy match.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample keyword</p>
@@ -59,7 +59,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -68,7 +68,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -86,9 +86,9 @@ public class ListScheduledTasksRequest extends TeaModel {
     public Long page;
 
     /**
-     * <p>The number of entries to return per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * <blockquote>
-     * <p>The maximum number of entries per page is 30.</p>
+     * <p>The maximum number of entries returned per page is 30.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -98,7 +98,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The effective tenant ID.</p>
+     * <p>The ID of the effective tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -107,7 +107,7 @@ public class ListScheduledTasksRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>Filters tasks by visibility scope. Multiple values can be selected. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not specified or an empty list is passed, no filtering is applied. This parameter takes effect only at the group level (when collaborationGroupId is specified) and is ignored at the personal level.</p>
+     * <p>Filters tasks by visibility scope. Valid values: PRIVATE (visible only to the creator and group owner), COLLABORATIVE (visible to specified collaboration members), and PUBLIC (visible to all group members). If this parameter is not passed or an empty list is passed, no filtering is applied. This parameter takes effect only at the group level when collaborationGroupId is passed, and is ignored at the personal level.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;PRIVATE&quot;]</p>

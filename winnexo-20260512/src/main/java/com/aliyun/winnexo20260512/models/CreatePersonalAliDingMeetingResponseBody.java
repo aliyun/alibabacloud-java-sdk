@@ -68,7 +68,7 @@ public class CreatePersonalAliDingMeetingResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The unique identifier on the business system side, that is, the business ID.</p>
+     * <p>The unique identifier on the business system side, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2000358</p>
@@ -80,7 +80,7 @@ public class CreatePersonalAliDingMeetingResponseBody extends TeaModel {
      * <p>The signing status. Valid values:</p>
      * <ul>
      * <li>CREATED: Created but not signed.</li>
-     * <li>SUCCESS: Signed.</li>
+     * <li>SUCCESS: Signed successfully.</li>
      * <li>STOP: Terminated.</li>
      * </ul>
      * 

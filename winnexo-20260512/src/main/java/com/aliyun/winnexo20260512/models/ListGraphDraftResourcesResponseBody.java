@@ -14,13 +14,13 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The MCP card list.</p>
+     * <p>The list of MCP cards.</p>
      */
     @NameInMap("items")
     public java.util.List<ListGraphDraftResourcesResponseBodyItems> items;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -29,7 +29,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -85,7 +85,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String baseContentHash;
 
         /**
-         * <p>The active schema version number on which the draft is based.</p>
+         * <p>The version number of the active schema on which the draft is based.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.0</p>
@@ -94,7 +94,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String baseSchemaVersion;
 
         /**
-         * <p>The unique ID of the draft change. This ID is referenced when you revoke a draft or publish changes.</p>
+         * <p>The unique ID of the draft change, which is referenced when revoking or publishing the draft.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public Long draftChangeId;
 
         /**
-         * <p>The hash of the online content on which the draft was based when it was saved (draft starting point). The value is a 64-character SHA-256 hexadecimal string.</p>
+         * <p>The online content hash on which the draft was based when it was saved, which serves as the starting point of the draft. The value is a 64-character SHA-256 hexadecimal string.</p>
          * 
          * <strong>example:</strong>
          * <p>a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e</p>
@@ -113,7 +113,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String draftContentHash;
 
         /**
-         * <p>The edit mode. In the current implementation, the value is always YAML, which corresponds to sourceType.</p>
+         * <p>The edit mode. The current implementation is always YAML, which corresponds to sourceType.</p>
          * 
          * <strong>example:</strong>
          * <p>ADVANCED</p>
@@ -122,7 +122,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String editMode;
 
         /**
-         * <p>The actual publish effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.</p>
+         * <p>The actual publishing effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.</p>
          * 
          * <strong>example:</strong>
          * <p>UPDATE</p>
@@ -131,7 +131,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String effectiveOperation;
 
         /**
-         * <p>The element type. Currently, only text is supported.</p>
+         * <p>The element type. Only text is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The last modification time in ISO 8601 format.</p>
+         * <p>The update time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-08T10:30:00+00:00</p>
@@ -159,11 +159,15 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>Indicates whether the draft baseline has expired. The value is true if the hash of the online content at the time the draft was saved is inconsistent with the hash of the current active content. The ONLINE_CHANGED risk is prompted during publishing.</p>
+         * <p>Specifies whether the draft baseline has expired. If the online content hash when the draft was saved is inconsistent with the current active content hash, the value is true, which indicates an ONLINE_CHANGED risk during publishing. Valid values:</p>
+         * <ul>
+         * <li>true: The draft baseline has expired.</li>
+         * <li>false: The draft baseline has not expired.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>true/false</p>
+         * <p>true</p>
          */
         @NameInMap("hasOnlineChanged")
         public Boolean hasOnlineChanged;
@@ -178,7 +182,7 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String operationType;
 
         /**
-         * <p>The resource name of the agent at runtime.</p>
+         * <p>The resource name in the agent runtime.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,10 +202,10 @@ public class ListGraphDraftResourcesResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The online risk aggregation JSON text (risk_code / risk_message). The value is null if no risk exists.</p>
+         * <p>The aggregated JSON text of online risks, including risk_code and risk_message. If no risk exists, the value is null.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;risk_code&quot;: &quot;ONLINE_CHANGED&quot;, &quot;risk_message&quot;: &quot;The online content has changed.&quot;}</p>
+         * <p>{&quot;risk_code&quot;: &quot;ONLINE_CHANGED&quot;, &quot;risk_message&quot;: &quot;The online content has changed&quot;}</p>
          */
         @NameInMap("risk")
         public String risk;

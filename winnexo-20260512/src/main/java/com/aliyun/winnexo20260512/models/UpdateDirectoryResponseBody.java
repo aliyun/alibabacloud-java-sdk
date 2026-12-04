@@ -41,10 +41,10 @@ public class UpdateDirectoryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the API operation was successful. Valid values:</p>
      * <ul>
-     * <li>true: The call is successful.</li>
-     * <li>false: The call fails.</li>
+     * <li>true: The API operation was successful.</li>
+     * <li>false: The API operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

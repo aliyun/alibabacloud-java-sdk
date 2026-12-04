@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveGraphDraftResourceResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* / InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class SaveGraphDraftResourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The draft change ID (the draftChangeId returned by listGraphDraftResources).</p>
+     * <p>The draft change ID, which is the draftChangeId returned by listGraphDraftResources.</p>
      * 
      * <strong>example:</strong>
      * <p>401001</p>
@@ -23,7 +23,7 @@ public class SaveGraphDraftResourceResponseBody extends TeaModel {
     public Long draftChangeId;
 
     /**
-     * <p>The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.</p>
+     * <p>The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.</p>
      * 
      * <strong>example:</strong>
      * <p>sha256:abc123</p>
@@ -41,7 +41,7 @@ public class SaveGraphDraftResourceResponseBody extends TeaModel {
     public String elementType;
 
     /**
-     * <p>The last modified time in ISO 8601 format.</p>
+     * <p>The last modification time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T10:30:00+00:00</p>
@@ -59,7 +59,7 @@ public class SaveGraphDraftResourceResponseBody extends TeaModel {
     public String graphName;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>The current zone list is illegal.</p>
@@ -77,7 +77,7 @@ public class SaveGraphDraftResourceResponseBody extends TeaModel {
     public String operationType;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

@@ -14,7 +14,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The OSS persistent address of the file after replacement.</p>
+     * <p>The OSS persistence address of the file after the replacement.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -23,7 +23,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String filePath;
 
     /**
-     * <p>The OSS persistent address of the file after replacement.</p>
+     * <p>The OSS persistence address of the file after the replacement.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -32,7 +32,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String filePublicUrl;
 
     /**
-     * <p>The file record ID after replacement.</p>
+     * <p>The file record ID after the replacement.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleFileRecordId</p>
@@ -41,7 +41,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String fileRecordId;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -60,7 +60,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -79,7 +79,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The data source type. The value is fixed to FILE.</p>
+     * <p>The data source type. The value is fixed as FILE.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -88,7 +88,7 @@ public class ReplaceSourceFileResponseBody extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The data source status after re-parsing.</p>
+     * <p>The data source status after reparsing.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>

@@ -27,13 +27,13 @@ public class ReparseSourceResponseBody extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleName.pdf</p>
+     * <p>Sample_name.pdf</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -62,7 +62,7 @@ public class ReparseSourceResponseBody extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The data source status after re-parsing.</p>
+     * <p>The data source status after reparsing.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

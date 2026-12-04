@@ -32,7 +32,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.</p>
+     * <p>The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;from&quot;:&quot;collect&quot;,&quot;to&quot;:&quot;deliver&quot;}]</p>
@@ -68,7 +68,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.</p>
+     * <p>The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -77,7 +77,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
     public java.util.Map<String, ?> layout;
 
     /**
-     * <p>The error description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -89,7 +89,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
      * <p>The template name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Customer Complaint Handling Process</p>
+     * <p>Customer complaint handling process</p>
      */
     @NameInMap("name")
     public String name;
@@ -116,7 +116,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
      * <p>The ordered steps.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect Customer Information&quot;}]</p>
+     * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</p>
      */
     @NameInMap("steps")
     public java.util.List<CreateWorkflowTemplateResponseBodySteps> steps;
@@ -140,7 +140,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
     public String version;
 
     /**
-     * <p>The change description of the version. If the description for v1 is empty, the template description can be displayed.</p>
+     * <p>The change description of the version. If this field is empty for v1, the template description can be displayed.</p>
      * 
      * <strong>example:</strong>
      * <p>Initial template creation</p>
@@ -316,7 +316,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
          * <p>The step name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer Complaint Handling Process</p>
+         * <p>Customer complaint handling process</p>
          */
         @NameInMap("name")
         public String name;
@@ -331,7 +331,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
         public String ownerAgentName;
 
         /**
-         * <p>The type of the assignee. Valid values:</p>
+         * <p>The assignee type. Valid values:</p>
          * <ul>
          * <li>MEMBER: Human.</li>
          * <li>AGENT: Agent.</li>
@@ -353,7 +353,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.</p>
+         * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -362,7 +362,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
         public Boolean reviewOutput;
 
         /**
-         * <p>The list of user IDs of the reviewers.</p>
+         * <p>The list of reviewer user IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[10001]</p>
@@ -380,7 +380,7 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
         public Long sortOrder;
 
         /**
-         * <p>The processing instructions for the step.</p>
+         * <p>The step processing instructions.</p>
          * 
          * <strong>example:</strong>
          * <p>Collect customer information and submit it to the assignee for review</p>
@@ -389,10 +389,10 @@ public class CreateWorkflowTemplateResponseBody extends TeaModel {
         public String specification;
 
         /**
-         * <p>The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.</p>
+         * <p>The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Collect customer information&quot;}]</p>
+         * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect customer information&quot;}]</p>
          */
         @NameInMap("specificationJson")
         public java.util.List<java.util.Map<String, ?>> specificationJson;

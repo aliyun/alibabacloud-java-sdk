@@ -23,7 +23,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The configuration version. It is used as the expectedVersion when updating or restoring the configuration.</p>
+     * <p>The configuration version. This value is used as the expectedVersion when updating or resuming.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -113,7 +113,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The override values for the instance. If a field is null, the default value of the template is used.</p>
+     * <p>The override values for the instance. If a field is null, the default value from the template is used.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;model&quot;:&quot;qwen-max-plus&quot;}</p>
@@ -131,7 +131,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The state refresh cursor. This cannot be used as a configuration version.</p>
+     * <p>The state refresh cursor. This value cannot be used as the configuration version.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -140,7 +140,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
     public Long stateVersion;
 
     /**
-     * <p>The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.</p>
+     * <p>The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-11-05T08:00:00Z</p>
@@ -149,7 +149,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
     public String updatedAt;
 
     /**
-     * <p>The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.</p>
+     * <p>The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -300,7 +300,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class GetWorkflowNodeConfigurationResponseBodyDefaultExecutor extends TeaModel {
         /**
-         * <p>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</p>
+         * <p>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -309,7 +309,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
+         * <p>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -342,7 +342,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class GetWorkflowNodeConfigurationResponseBodyEffectiveExecutor extends TeaModel {
         /**
-         * <p>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</p>
+         * <p>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -351,7 +351,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
+         * <p>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -384,7 +384,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class GetWorkflowNodeConfigurationResponseBodyOverridesExecutor extends TeaModel {
         /**
-         * <p>The ID of the executor. If the type is USER, this is a positive integer string representing the platform user ID. If the type is AGENT, this is the technical name of the digital employee in the workspace.</p>
+         * <p>The ID of the executor. For USER, this is a positive integer string representing the platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_1001</p>
@@ -393,7 +393,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The type of the executor. Valid values: USER for a real person, AGENT for a digital employee, and SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
+         * <p>The type of the executor. Valid values: USER for a human user, AGENT for a digital worker, or SYSTEM for a legacy system executor. The SYSTEM value is used only in responses.</p>
          * 
          * <strong>example:</strong>
          * <p>AGENT</p>
@@ -426,7 +426,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
 
     public static class GetWorkflowNodeConfigurationResponseBodyOverrides extends TeaModel {
         /**
-         * <p>The override executor. A null value indicates that the default is used.</p>
+         * <p>The override executor. A null value indicates the default.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;AGENT&quot;,&quot;id&quot;:&quot;agent_1001&quot;}</p>
@@ -435,7 +435,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
         public GetWorkflowNodeConfigurationResponseBodyOverridesExecutor executor;
 
         /**
-         * <p>The override model runtime profile. A null value indicates that the default is used.</p>
+         * <p>The override model runtime profile. A null value indicates the default.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-max</p>
@@ -444,7 +444,7 @@ public class GetWorkflowNodeConfigurationResponseBody extends TeaModel {
         public String model;
 
         /**
-         * <p>The list of override responsible user IDs. A null value indicates that the default is used.</p>
+         * <p>The list of override responsible user IDs. A null value indicates the default.</p>
          * 
          * <strong>example:</strong>
          * <p>[10001]</p>

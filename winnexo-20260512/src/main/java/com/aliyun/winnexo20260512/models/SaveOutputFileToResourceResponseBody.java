@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveOutputFileToResourceResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.* or InvalidParameter.*).</p>
+     * <p>The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.* or InvalidParameter.*.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error description. This value is empty when the operation succeeds.</p>
+     * <p>The error description. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>The current zone list is illegal.</p>
@@ -23,7 +23,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -32,7 +32,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The per-record results, in the same order as the input itemIds. A failure of a single record does not affect other records.</p>
+     * <p>The results for each record, in the same order as the itemIds input parameter. The failure of a single record does not affect other records.</p>
      */
     @NameInMap("results")
     public java.util.List<SaveOutputFileToResourceResponseBodyResults> results;
@@ -76,7 +76,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
 
     public static class SaveOutputFileToResourceResponseBodyResults extends TeaModel {
         /**
-         * <p>The business error code (i18n key) returned on failure.</p>
+         * <p>The business error code, which is an i18n key. This field is returned only when the operation fails.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -85,7 +85,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error description returned on failure, localized based on the request locale.</p>
+         * <p>The error description, internationalized based on the request locale. This field is returned only when the operation fails.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -94,7 +94,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The output detail ID.</p>
+         * <p>The ID of the output detail.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleItemId</p>
@@ -103,7 +103,7 @@ public class SaveOutputFileToResourceResponseBody extends TeaModel {
         public String itemId;
 
         /**
-         * <p>The sourceId of the newly created resource, returned on success.</p>
+         * <p>The sourceId of the newly created resource. This field is returned only when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

@@ -14,7 +14,7 @@ public class CreateKnowledgeBaseTextResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>

@@ -79,10 +79,10 @@ public class QuerySourceUsageTrendResponseBody extends TeaModel {
 
     public static class QuerySourceUsageTrendResponseBodyTrend extends TeaModel {
         /**
-         * <p>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.</p>
+         * <p>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.</p>
          * 
          * <strong>example:</strong>
-         * <p>Start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime</p>
+         * <p>The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime</p>
          */
         @NameInMap("bucketStart")
         public String bucketStart;
@@ -97,7 +97,7 @@ public class QuerySourceUsageTrendResponseBody extends TeaModel {
         public Long retrievalCount;
 
         /**
-         * <p>The deduplicated number of sources with retrieval events.</p>
+         * <p>The deduplicated number of sources that have retrieval events.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -115,7 +115,7 @@ public class QuerySourceUsageTrendResponseBody extends TeaModel {
         public Long sourceCount;
 
         /**
-         * <p>The number of times used by the agent.</p>
+         * <p>The number of times used in agents.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -124,7 +124,7 @@ public class QuerySourceUsageTrendResponseBody extends TeaModel {
         public Long usageCount;
 
         /**
-         * <p>The deduplicated number of sources with usage events.</p>
+         * <p>The deduplicated number of sources that have usage events.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
