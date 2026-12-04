@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteEntityPortraitResponseBody extends TeaModel {
     /**
-     * <p>Specifies whether the document is deleted.</p>
+     * <p>Indicates whether the document is deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class DeleteEntityPortraitResponseBody extends TeaModel {
     public Boolean deleted;
 
     /**
-     * <p>The cognitive dimension ID.</p>
+     * <p>The cognitive dimension identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>infrastructure</p>

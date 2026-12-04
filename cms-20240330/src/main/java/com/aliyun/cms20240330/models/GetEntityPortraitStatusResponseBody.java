@@ -23,7 +23,7 @@ public class GetEntityPortraitStatusResponseBody extends TeaModel {
     public Integer failedOperations;
 
     /**
-     * <p>Specifies whether a refresh failure alert exists.</p>
+     * <p>Indicates whether a refresh failure alert exists.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class GetEntityPortraitStatusResponseBody extends TeaModel {
     public Boolean hasRefreshAlert;
 
     /**
-     * <p>Specifies whether the portrait template is ready.</p>
+     * <p>Indicates whether the portrait template is ready.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -190,7 +190,7 @@ public class GetEntityPortraitStatusResponseBody extends TeaModel {
         public String dimension;
 
         /**
-         * <p>Specifies whether the portrait is stale.</p>
+         * <p>Indicates whether the portrait is stale.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -199,7 +199,7 @@ public class GetEntityPortraitStatusResponseBody extends TeaModel {
         public Boolean isStale;
 
         /**
-         * <p>The last refresh failure time. The value is null if no failure records exist.</p>
+         * <p>The last refresh failure time. This value is null if there are no failure records.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>
@@ -211,7 +211,7 @@ public class GetEntityPortraitStatusResponseBody extends TeaModel {
         public String lastRefreshFailedAt;
 
         /**
-         * <p>The last refresh time. The value is null if the portrait has not been refreshed.</p>
+         * <p>The last refresh time. This value is null if the portrait has not been refreshed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>

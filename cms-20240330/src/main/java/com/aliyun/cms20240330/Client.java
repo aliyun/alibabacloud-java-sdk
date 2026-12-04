@@ -3305,7 +3305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an architecture document from the entity portrait.</p>
@@ -3336,7 +3336,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an architecture document from the entity portrait.</p>
@@ -5690,10 +5690,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the cognitive profile of an entity.</p>
+     * <p>Retrieves the profile of an entity.</p>
      * 
      * @param request GetEntityPortraitRequest
      * @param headers map
@@ -5727,10 +5727,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the cognitive profile of an entity.</p>
+     * <p>Retrieves the profile of an entity.</p>
      * 
      * @param request GetEntityPortraitRequest
      * @return GetEntityPortraitResponse
@@ -5743,10 +5743,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the fact graph of an entity portrait.</p>
+     * <p>Retrieves the fact graph of an entity profile.</p>
      * 
      * @param request GetEntityPortraitGraphRequest
      * @param headers map
@@ -5792,10 +5792,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the fact graph of an entity portrait.</p>
+     * <p>Retrieves the fact graph of an entity profile.</p>
      * 
      * @param request GetEntityPortraitGraphRequest
      * @return GetEntityPortraitGraphResponse
@@ -5808,7 +5808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the status of an entity portrait.</p>
@@ -5839,7 +5839,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the status of an entity portrait.</p>
@@ -6688,7 +6688,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</p>
+     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</p>
      * 
      * @param request GetRumSymbolFilesRequest
      * @param headers map
@@ -6750,7 +6750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</p>
+     * <p>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</p>
      * 
      * @param request GetRumSymbolFilesRequest
      * @return GetRumSymbolFilesResponse
@@ -6763,7 +6763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the RUM symbolicated stack.</p>
+     * <p>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</p>
      * 
      * @param request GetRumSymbolicStackRequest
      * @param headers map
@@ -6825,7 +6825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the RUM symbolicated stack.</p>
+     * <p>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</p>
      * 
      * @param request GetRumSymbolicStackRequest
      * @return GetRumSymbolicStackResponse
@@ -10733,10 +10733,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs inference based on an entity portrait.</p>
+     * <p>Performs inference based on an entity profile.</p>
      * 
      * @param request ReflectEntityPortraitRequest
      * @param headers map
@@ -10782,10 +10782,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</p>
+     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs inference based on an entity portrait.</p>
+     * <p>Performs inference based on an entity profile.</p>
      * 
      * @param request ReflectEntityPortraitRequest
      * @return ReflectEntityPortraitResponse
@@ -11066,7 +11066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unbinds tags from resources.</p>
+     * <p>Removes tags.</p>
      * 
      * @param tmpReq UntagResourcesRequest
      * @param headers map
@@ -11122,7 +11122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unbinds tags from resources.</p>
+     * <p>Removes tags.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -13198,7 +13198,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
      * 
      * <b>summary</b> : 
      * <p>Writes entity profile materials.</p>
@@ -13263,7 +13263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
      * 
      * <b>summary</b> : 
      * <p>Writes entity profile materials.</p>

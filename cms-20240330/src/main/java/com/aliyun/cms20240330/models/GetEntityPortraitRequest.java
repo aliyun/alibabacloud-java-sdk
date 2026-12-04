@@ -7,16 +7,16 @@ public class GetEntityPortraitRequest extends TeaModel {
     /**
      * <p>The comma-separated cognitive dimension identifiers. If you do not specify this parameter, all dimensions are returned. Valid values:</p>
      * <ul>
-     * <li>user_input: user input, facts provided by the user that serve as the foundation for other dimensions</li>
-     * <li>infrastructure: infrastructure and runtime foundation</li>
-     * <li>compute: computing power supply and elasticity</li>
-     * <li>workload: applications and workloads</li>
-     * <li>delivery: CI/CD and changes</li>
-     * <li>dependency: external dependencies</li>
-     * <li>security: security, identity, and compliance</li>
-     * <li>resilience: resilience, backup and recovery</li>
-     * <li>observability: observability overwrite and diagnostics capabilities
-     * Currently, acs.ack.cluster and k8s.cluster use the same set of dimensions.</li>
+     * <li>user_input: User input. Facts provided by the user, which serve as the foundation for other dimensions.</li>
+     * <li>infrastructure: Infrastructure and runtime foundation.</li>
+     * <li>compute: Computing power supply and elasticity.</li>
+     * <li>workload: Applications and workloads.</li>
+     * <li>delivery: CI/CD and changes.</li>
+     * <li>dependency: External dependencies.</li>
+     * <li>security: Security, identity, and compliance.</li>
+     * <li>resilience: Resilience, backup and recovery.</li>
+     * <li>observability: Observability overwrite and diagnostics capabilities.
+     * acs.ack.cluster and k8s.cluster currently use the same set of dimensions.</li>
      * </ul>
      * 
      * <strong>example:</strong>

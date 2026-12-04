@@ -14,7 +14,7 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
     public java.util.List<QueryEntityPortraitResponseBodyItems> items;
 
     /**
-     * <p>The raw evidence chunks. This parameter is empty if need_raw_evidence is set to false.</p>
+     * <p>The raw evidence chunks. This field is empty if need_raw_evidence is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -88,7 +88,7 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
         public java.util.List<String> entities;
 
         /**
-         * <p>The fact type. This parameter is null if the evidence has no type.</p>
+         * <p>The fact type. This value is null if the evidence has no type.</p>
          * 
          * <strong>example:</strong>
          * <p>world</p>
@@ -127,7 +127,7 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
         public String text;
 
         /**
-         * <p>The fact time. This parameter is null if the evidence has no time.</p>
+         * <p>The fact timestamp. This value is null if the evidence has no timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEntityPortraitGraphResponseBody extends TeaModel {
     /**
-     * <p>The edges between facts. The edges connect only the nodes returned in the current request.</p>
+     * <p>The edges between facts. These edges connect only the nodes returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;id&quot;:&quot;edge_01&quot;,&quot;source&quot;:&quot;mem_01&quot;,&quot;target&quot;:&quot;mem_02&quot;,&quot;linkType&quot;:&quot;semantic&quot;,&quot;weight&quot;:0.8,&quot;entityName&quot;:&quot;nodepool&quot;}]</p>
@@ -14,7 +14,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
     public java.util.List<GetEntityPortraitGraphResponseBodyEdges> edges;
 
     /**
-     * <p>The actual maximum number of nodes returned in the current request.</p>
+     * <p>The maximum number of nodes actually returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -32,7 +32,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
     public java.util.List<GetEntityPortraitGraphResponseBodyNodes> nodes;
 
     /**
-     * <p>The total number of facts that meet the filter conditions.</p>
+     * <p>The total number of facts that match the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -96,7 +96,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
 
     public static class GetEntityPortraitGraphResponseBodyEdges extends TeaModel {
         /**
-         * <p>The entity name on the relationship.</p>
+         * <p>The name of the entity on the relationship.</p>
          * 
          * <strong>example:</strong>
          * <p>nodepool</p>
@@ -215,6 +215,18 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         public String context;
 
         /**
+         * <p>The time when the fact was written. This value is null if the write time is not available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T06:00:00Z</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("createdAt")
+        public String createdAt;
+
+        /**
          * <p>The entities.</p>
          * 
          * <strong>example:</strong>
@@ -224,7 +236,19 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         public String entities;
 
         /**
-         * <p>The fact type. The value is null if the node does not have a type.</p>
+         * <p>The event date of the fact. This value is null if the event date is not available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01 06:00</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("eventDate")
+        public String eventDate;
+
+        /**
+         * <p>The fact type. This value is null if the node does not have a type.</p>
          * 
          * <strong>example:</strong>
          * <p>world</p>
@@ -254,7 +278,7 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         public String label;
 
         /**
-         * <p>The time when the fact was mentioned. The value is null if the mention time is not available.</p>
+         * <p>The time when the fact was mentioned. This value is null if the mentioned time is not available.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>
@@ -266,7 +290,19 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         public String mentionedAt;
 
         /**
-         * <p>The time when the fact occurred. The value is null if the occurrence time is not available.</p>
+         * <p>The time when the fact occurrence ended. This value is null if the end time is not available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:00:00Z</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("occurredEnd")
+        public String occurredEnd;
+
+        /**
+         * <p>The time when the fact occurred. This value is null if the occurrence time is not available.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>
@@ -308,12 +344,28 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
             return this.context;
         }
 
+        public GetEntityPortraitGraphResponseBodyNodes setCreatedAt(String createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+        public String getCreatedAt() {
+            return this.createdAt;
+        }
+
         public GetEntityPortraitGraphResponseBodyNodes setEntities(String entities) {
             this.entities = entities;
             return this;
         }
         public String getEntities() {
             return this.entities;
+        }
+
+        public GetEntityPortraitGraphResponseBodyNodes setEventDate(String eventDate) {
+            this.eventDate = eventDate;
+            return this;
+        }
+        public String getEventDate() {
+            return this.eventDate;
         }
 
         public GetEntityPortraitGraphResponseBodyNodes setFactType(String factType) {
@@ -346,6 +398,14 @@ public class GetEntityPortraitGraphResponseBody extends TeaModel {
         }
         public String getMentionedAt() {
             return this.mentionedAt;
+        }
+
+        public GetEntityPortraitGraphResponseBodyNodes setOccurredEnd(String occurredEnd) {
+            this.occurredEnd = occurredEnd;
+            return this;
+        }
+        public String getOccurredEnd() {
+            return this.occurredEnd;
         }
 
         public GetEntityPortraitGraphResponseBodyNodes setOccurredStart(String occurredStart) {

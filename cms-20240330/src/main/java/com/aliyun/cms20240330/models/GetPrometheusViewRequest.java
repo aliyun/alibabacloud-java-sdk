@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPrometheusViewRequest extends TeaModel {
     /**
-     * <p>The language. Default value: zh. Valid values: zh and en.</p>
+     * <p>The language environment. Default value: zh. Valid values: zh, en.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>

@@ -11,7 +11,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
     public GetPrometheusInstanceResponseBodyPrometheusInstance prometheusInstance;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC</p>
@@ -84,8 +84,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
 
     public static class GetPrometheusInstanceResponseBodyPrometheusInstance extends TeaModel {
         /**
-         * <p>The access type. Valid values:
-         * readWrite, readOnly, httpReadOnly</p>
+         * <p>The access type. Valid values: readWrite, readOnly, and httpReadOnly.</p>
          * 
          * <strong>example:</strong>
          * <p>readOnly</p>
@@ -94,7 +93,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String accessType;
 
         /**
-         * <p>The number of days to automatically archive and retain data after the storage expires. A value of 0 indicates that data is not archived, and a value of 3650 indicates permanent retention.</p>
+         * <p>The number of days to automatically archive data after the storage period expires. A value of 0 indicates that data is not archived. A value of 3650 indicates that data is permanently archived.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -139,7 +138,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String authFreeWritePolicy;
 
         /**
-         * <p>The authentication token string.</p>
+         * <p>The authentication token.</p>
          * 
          * <strong>example:</strong>
          * <p>eJwixxxxx</p>
@@ -148,7 +147,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String authToken;
 
         /**
-         * <p>The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.</p>
+         * <p>The time when the instance was created. The time is displayed in UTC+0 format: yyyy-MM-ddTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-10T02:07:53Z</p>
@@ -193,7 +192,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public java.util.Map<String, String> extraInfo;
 
         /**
-         * <p>The URL of the visualization dashboard directory.</p>
+         * <p>The URL of the dashboard directory.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://gnew.console.aliyun.com/dashboards/f/c49a80d2a551d4a20a8c4b996b0be4e52/xxxxxxx">https://gnew.console.aliyun.com/dashboards/f/c49a80d2a551d4a20a8c4b996b0be4e52/xxxxxxx</a></p>
@@ -202,7 +201,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String folderUrl;
 
         /**
-         * <p>The instance ID of the attached managed Grafana instance.</p>
+         * <p>The instance ID of the attached Managed Service for Grafana instance.</p>
          * 
          * <strong>example:</strong>
          * <p>SHARED</p>
@@ -211,12 +210,13 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String grafanaInstanceId;
 
         /**
-         * <p>The name of the bound managed Grafana instance.</p>
+         * <p>The name of the bound Managed Service for Grafana instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Shared Edition</p>
+         * <p>Shared edition</p>
          */
         @NameInMap("grafanaInstanceName")
+        @Deprecated
         public String grafanaInstanceName;
 
         /**
@@ -256,9 +256,11 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The billing method. Valid values:
-         * POSTPAY: Pay-as-you-go based on the number of reported metrics.
-         * POSTPAY_GB: Pay-as-you-go based on the volume of written metrics.</p>
+         * <p>The billing method. Valid values:</p>
+         * <ul>
+         * <li>POSTPAY: pay-as-you-go based on the number of reported metrics.</li>
+         * <li>POSTPAY_GB: pay-as-you-go based on the volume of written metrics.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>POSTPAY</p>
@@ -339,7 +341,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The public read endpoint.</p>
+         * <p>The public remote read endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://workspace-default-cms-xxxxxxx">http://workspace-default-cms-xxxxxxx</a></p>
@@ -348,7 +350,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String remoteReadInterUrl;
 
         /**
-         * <p>The internal RemoteRead endpoint.</p>
+         * <p>The internal remote read endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workspace-default-cms-1xxxxxxxxxx">https://workspace-default-cms-1xxxxxxxxxx</a></p>
@@ -357,7 +359,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String remoteReadInternalUrl;
 
         /**
-         * <p>The private read endpoint.</p>
+         * <p>The private remote read endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workspace-default-cms-1xxxxxxxxxx">https://workspace-default-cms-1xxxxxxxxxx</a></p>
@@ -366,7 +368,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String remoteReadIntraUrl;
 
         /**
-         * <p>The public write endpoint.</p>
+         * <p>The public remote write endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workspace-default-cms-xxxxxxxxxx">https://workspace-default-cms-xxxxxxxxxx</a></p>
@@ -375,7 +377,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String remoteWriteInterUrl;
 
         /**
-         * <p>The internal RemoteWrite endpoint.</p>
+         * <p>The internal remote write endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workspace-default-cms-xxxxxxxxxx">https://workspace-default-cms-xxxxxxxxxx</a></p>
@@ -384,7 +386,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String remoteWriteInternalUrl;
 
         /**
-         * <p>The private write endpoint.</p>
+         * <p>The private remote write endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workspace-default-cms-xxxxxxxxxx">https://workspace-default-cms-xxxxxxxxxx</a></p>
@@ -402,7 +404,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The resource type. Fixed value: PrometheusInstance.</p>
+         * <p>The resource type. The value is fixed as PrometheusInstance.</p>
          * 
          * <strong>example:</strong>
          * <p>Prometheus</p>
@@ -574,6 +576,7 @@ public class GetPrometheusInstanceResponseBody extends TeaModel {
             return this.grafanaInstanceId;
         }
 
+        @Deprecated
         public GetPrometheusInstanceResponseBodyPrometheusInstance setGrafanaInstanceName(String grafanaInstanceName) {
             this.grafanaInstanceName = grafanaInstanceName;
             return this;

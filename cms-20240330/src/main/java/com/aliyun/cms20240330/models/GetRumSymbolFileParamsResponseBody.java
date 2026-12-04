@@ -23,7 +23,7 @@ public class GetRumSymbolFileParamsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The form upload URL for directly uploading symbol files to OSS.</p>
+     * <p>The form upload URL for directly uploading the symbol file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com">https://bucket.oss-cn-hangzhou.aliyuncs.com</a></p>

@@ -101,7 +101,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
 
     public static class GetPrometheusViewResponseBodyPrometheusViewTags extends TeaModel {
         /**
-         * <p>The integration key of PagerDuty.</p>
+         * <p>The integration key for PagerDuty.</p>
          * 
          * <strong>example:</strong>
          * <p>global_score_series</p>
@@ -143,7 +143,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
 
     public static class GetPrometheusViewResponseBodyPrometheusView extends TeaModel {
         /**
-         * <p>The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.</p>
+         * <p>The password-free read policy, which supports CIDR blocks and VPC IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -161,7 +161,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String authFreeReadPolicy;
 
         /**
-         * <p>The authentication token string.</p>
+         * <p>The auth token string.</p>
          * 
          * <strong>example:</strong>
          * <p>eJxxxxxx</p>
@@ -170,7 +170,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String authToken;
 
         /**
-         * <p>The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.</p>
+         * <p>The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-10T02:07:53Z</p>
@@ -179,7 +179,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>Indicates whether authentication-free read is enabled.</p>
+         * <p>Specifies whether password-free read is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -188,7 +188,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public Boolean enableAuthFreeRead;
 
         /**
-         * <p>Indicates whether the authentication token is enabled.</p>
+         * <p>Specifies whether the auth token is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -197,7 +197,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public Boolean enableAuthToken;
 
         /**
-         * <p>The dashboard URL.</p>
+         * <p>The URL of the observability dashboard.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxxx">https://xxxx</a></p>
@@ -215,12 +215,13 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String grafanaInstanceId;
 
         /**
-         * <p>The name of the associated managed Grafana instance.</p>
+         * <p>The name of the associated Managed Service for Grafana instance.</p>
          * 
          * <strong>example:</strong>
          * <p>gxxx</p>
          */
         @NameInMap("grafanaInstanceName")
+        @Deprecated
         public String grafanaInstanceName;
 
         /**
@@ -251,7 +252,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String httpApiIntraUrl;
 
         /**
-         * <p>The instance type. The value is fixed as prom-view.</p>
+         * <p>The instance type. Fixed value: prom-view.</p>
          * 
          * <strong>example:</strong>
          * <p>prom-view</p>
@@ -260,7 +261,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The billing type. The value is currently fixed as FREE.</p>
+         * <p>The billing method. Fixed value: FREE.</p>
          * 
          * <strong>example:</strong>
          * <p>FREE</p>
@@ -311,7 +312,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The public URL for remote read.</p>
+         * <p>The public URL for Remote Read.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></p>
@@ -320,7 +321,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String remoteReadInterUrl;
 
         /**
-         * <p>The internal endpoint for remote read.</p>
+         * <p>The internal URL for Remote Read.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></p>
@@ -329,7 +330,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String remoteReadInternalUrl;
 
         /**
-         * <p>The internal URL for remote read.</p>
+         * <p>The internal URL for Remote Read.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-intranet.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-intranet.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></p>
@@ -347,7 +348,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The resource type. The value is fixed as PrometheusView.</p>
+         * <p>The resource type. Fixed value: PrometheusView.</p>
          * 
          * <strong>example:</strong>
          * <p>RegistryModule</p>
@@ -356,7 +357,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The status of the backend data storage.</p>
+         * <p>The backend data storage status.</p>
          * 
          * <strong>example:</strong>
          * <p>Pending2Running</p>
@@ -464,6 +465,7 @@ public class GetPrometheusViewResponseBody extends TeaModel {
             return this.grafanaInstanceId;
         }
 
+        @Deprecated
         public GetPrometheusViewResponseBodyPrometheusView setGrafanaInstanceName(String grafanaInstanceName) {
             this.grafanaInstanceName = grafanaInstanceName;
             return this;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRumSymbolFilesRequest extends TeaModel {
     /**
-     * <p>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</p>
+     * <p>The symbol file type filter. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</p>
      * 
      * <strong>example:</strong>
      * <p>txt</p>
@@ -23,7 +23,7 @@ public class GetRumSymbolFilesRequest extends TeaModel {
     public java.util.List<String> keywords;
 
     /**
-     * <p>The paged query token. When paging to the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</p>
+     * <p>The pagination token for a paged query. To query the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</p>
      * 
      * <strong>example:</strong>
      * <p>next</p>
@@ -41,7 +41,7 @@ public class GetRumSymbolFilesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The filter for the platform type. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.</p>
+     * <p>The platform type filter. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.</p>
      * 
      * <strong>example:</strong>
      * <p>android</p>
@@ -60,7 +60,7 @@ public class GetRumSymbolFilesRequest extends TeaModel {
     public String serviceId;
 
     /**
-     * <p>The filter for the application version number.</p>
+     * <p>The application version filter.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0.0</p>
