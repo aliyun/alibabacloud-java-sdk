@@ -3375,7 +3375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</p>
+     * <p>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</p>
      * 
      * @param request DescribeCloudPhoneNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3455,7 +3455,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</p>
+     * <p>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</p>
      * 
      * @param request DescribeCloudPhoneNodesRequest
      * @return DescribeCloudPhoneNodesResponse
@@ -4613,7 +4613,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution records of an agent scheduled task.</p>
+     * <p>Queries the execution records of scheduled tasks for an agent.</p>
      * 
      * @param request DescribeScheduledTaskExecutionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4669,7 +4669,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution records of an agent scheduled task.</p>
+     * <p>Queries the execution records of scheduled tasks for an agent.</p>
      * 
      * @param request DescribeScheduledTaskExecutionsRequest
      * @return DescribeScheduledTaskExecutionsResponse
@@ -4681,7 +4681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of scheduled tasks for an agent.</p>
+     * <p>Queries the list of scheduled tasks for an agent.</p>
      * 
      * @param request DescribeScheduledTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4741,7 +4741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of scheduled tasks for an agent.</p>
+     * <p>Queries the list of scheduled tasks for an agent.</p>
      * 
      * @param request DescribeScheduledTasksRequest
      * @return DescribeScheduledTasksResponse
@@ -6909,7 +6909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a scheduled task for an agent.</p>
+     * <p>Modifies a scheduled task for an agent.</p>
      * 
      * @param tmpReq ModifyScheduledTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6975,7 +6975,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a scheduled task for an agent.</p>
+     * <p>Modifies a scheduled task for an agent.</p>
      * 
      * @param request ModifyScheduledTaskRequest
      * @return ModifyScheduledTaskResponse
@@ -7887,7 +7887,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers an agent on a Mobile node to execute an AI automation task.</p>
+     * <p>Triggers an agent on a mobile node to execute AI automation tasks.</p>
      * 
      * @param tmpReq RunAgentTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7961,7 +7961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers an agent on a Mobile node to execute an AI automation task.</p>
+     * <p>Triggers an agent on a mobile node to execute AI automation tasks.</p>
      * 
      * @param request RunAgentTaskRequest
      * @return RunAgentTaskResponse

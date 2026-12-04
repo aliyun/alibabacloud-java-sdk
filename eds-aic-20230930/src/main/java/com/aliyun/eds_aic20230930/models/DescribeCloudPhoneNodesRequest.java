@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudPhoneNodesRequest extends TeaModel {
     /**
-     * <p>The instance ID of the bandwidth plan.</p>
+     * <p>The bandwidth plan instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cbwp-bp17psa7fhxqmm*****</p>
@@ -23,7 +23,7 @@ public class DescribeCloudPhoneNodesRequest extends TeaModel {
     public String bizRegionId;
 
     /**
-     * <p>The billing method. Only the subscription billing method is supported.</p>
+     * <p>The billing method. Currently, only subscription is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>PrePaid</p>
@@ -41,7 +41,7 @@ public class DescribeCloudPhoneNodesRequest extends TeaModel {
     public String maxResults;
 
     /**
-     * <p>The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.</p>
+     * <p>The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6l5V9uONHqPtDLM2U8s****</p>
@@ -80,7 +80,7 @@ public class DescribeCloudPhoneNodesRequest extends TeaModel {
     public String serverType;
 
     /**
-     * <p>The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.</p>
+     * <p>The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.</p>
      * 
      * <strong>example:</strong>
      * <p>CreationTime</p>
@@ -107,7 +107,7 @@ public class DescribeCloudPhoneNodesRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags of the node.</p>
+     * <p>The node tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<DescribeCloudPhoneNodesRequestTags> tags;

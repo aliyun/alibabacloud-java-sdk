@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     /**
-     * <p>The status code of the operation.</p>
+     * <p>The status code of the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     public java.util.List<DescribeScheduledTaskExecutionsResponseBodyExecutions> executions;
 
     /**
-     * <p>The maximum number of results returned in this request.</p>
+     * <p>The maximum number of entries read in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The response message.</p>
+     * <p>The message returned by the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>Success.</p>
@@ -38,7 +38,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination token for the next page.</p>
+     * <p>The token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU****</p>
@@ -47,7 +47,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9A51B1DF-96FF-3BCC-B08C-783161D3****</p>
@@ -56,7 +56,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of results returned.</p>
+     * <p>The number of entries returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -136,7 +136,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The OSS pre-signed download URL.</p>
+         * <p>The presigned OSS download URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/">https://bucket.oss-cn-hangzhou.aliyuncs.com/</a>...</p>
@@ -145,7 +145,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>The file name.</p>
+         * <p>The name of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>screenshot.png</p>
@@ -154,7 +154,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The file size in bytes.</p>
+         * <p>The size of the file in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -163,7 +163,7 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The upload time in ISO 8601 format.</p>
+         * <p>The upload time in ISO-8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-05T10:00:00+08:00</p>
@@ -219,6 +219,15 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
     }
 
     public static class DescribeScheduledTaskExecutionsResponseBodyExecutions extends TeaModel {
+        /**
+         * <p>The ID of the agent pinned for the current execution. This value is an empty string for historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ag-260612-001</p>
+         */
+        @NameInMap("AgentId")
+        public String agentId;
+
         /**
          * <p>The number of task artifacts.</p>
          * 
@@ -307,6 +316,15 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public String scheduledId;
 
         /**
+         * <p>The ID of the session. Multiple executions within the same session share the context.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ses-260612-001</p>
+         */
+        @NameInMap("SessionId")
+        public String sessionId;
+
+        /**
          * <p>The start time.</p>
          * 
          * <strong>example:</strong>
@@ -325,6 +343,15 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The task digest.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Open the album and delete two screenshots</p>
+         */
+        @NameInMap("TaskDigest")
+        public String taskDigest;
+
+        /**
          * <p>The ID of the scheduled task execution record.</p>
          * 
          * <strong>example:</strong>
@@ -336,6 +363,14 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         public static DescribeScheduledTaskExecutionsResponseBodyExecutions build(java.util.Map<String, ?> map) throws Exception {
             DescribeScheduledTaskExecutionsResponseBodyExecutions self = new DescribeScheduledTaskExecutionsResponseBodyExecutions();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeScheduledTaskExecutionsResponseBodyExecutions setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
         }
 
         public DescribeScheduledTaskExecutionsResponseBodyExecutions setArtifactCount(Integer artifactCount) {
@@ -418,6 +453,14 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
             return this.scheduledId;
         }
 
+        public DescribeScheduledTaskExecutionsResponseBodyExecutions setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
         public DescribeScheduledTaskExecutionsResponseBodyExecutions setStartedAt(String startedAt) {
             this.startedAt = startedAt;
             return this;
@@ -432,6 +475,14 @@ public class DescribeScheduledTaskExecutionsResponseBody extends TeaModel {
         }
         public String getStatus() {
             return this.status;
+        }
+
+        public DescribeScheduledTaskExecutionsResponseBodyExecutions setTaskDigest(String taskDigest) {
+            this.taskDigest = taskDigest;
+            return this;
+        }
+        public String getTaskDigest() {
+            return this.taskDigest;
         }
 
         public DescribeScheduledTaskExecutionsResponseBodyExecutions setTaskId(String taskId) {

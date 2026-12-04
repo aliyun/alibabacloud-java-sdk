@@ -14,7 +14,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>
@@ -203,6 +203,15 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
 
     public static class DescribeScheduledTasksResponseBodyTasks extends TeaModel {
         /**
+         * <p>The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agt-custom-001</p>
+         */
+        @NameInMap("AgentId")
+        public String agentId;
+
+        /**
          * <p>The cron expression.</p>
          * 
          * <strong>example:</strong>
@@ -230,7 +239,7 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The list of bound instance IDs.</p>
+         * <p>The list of associated instance IDs.</p>
          */
         @NameInMap("InstanceIds")
         public java.util.List<String> instanceIds;
@@ -334,6 +343,14 @@ public class DescribeScheduledTasksResponseBody extends TeaModel {
         public static DescribeScheduledTasksResponseBodyTasks build(java.util.Map<String, ?> map) throws Exception {
             DescribeScheduledTasksResponseBodyTasks self = new DescribeScheduledTasksResponseBodyTasks();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeScheduledTasksResponseBodyTasks setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
         }
 
         public DescribeScheduledTasksResponseBodyTasks setCronExpression(String cronExpression) {

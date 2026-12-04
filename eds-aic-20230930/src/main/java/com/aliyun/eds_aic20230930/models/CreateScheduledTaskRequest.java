@@ -47,7 +47,7 @@ public class CreateScheduledTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Automatically reply to DingTalk messages</p>
+     * <p>Auto-reply to DingTalk messages</p>
      */
     @NameInMap("TaskName")
     public String taskName;
@@ -117,6 +117,15 @@ public class CreateScheduledTaskRequest extends TeaModel {
 
     public static class CreateScheduledTaskRequestRunConfig extends TeaModel {
         /**
+         * <p>The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agt-0muk99r30hc7*****</p>
+         */
+        @NameInMap("AgentId")
+        public String agentId;
+
+        /**
          * <p>The JSON string of extended parameters.</p>
          * 
          * <strong>example:</strong>
@@ -155,6 +164,14 @@ public class CreateScheduledTaskRequest extends TeaModel {
         public static CreateScheduledTaskRequestRunConfig build(java.util.Map<String, ?> map) throws Exception {
             CreateScheduledTaskRequestRunConfig self = new CreateScheduledTaskRequestRunConfig();
             return TeaModel.build(map, self);
+        }
+
+        public CreateScheduledTaskRequestRunConfig setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
         }
 
         public CreateScheduledTaskRequestRunConfig setExtraParams(String extraParams) {

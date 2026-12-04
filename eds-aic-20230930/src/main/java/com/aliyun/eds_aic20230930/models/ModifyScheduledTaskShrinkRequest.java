@@ -42,7 +42,7 @@ public class ModifyScheduledTaskShrinkRequest extends TeaModel {
     public String scheduledId;
 
     /**
-     * <p>The status toggle. Valid values: ACTIVE and DISABLED.</p>
+     * <p>The status switch. Valid values: ACTIVE, DISABLED.</p>
      * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
@@ -73,7 +73,7 @@ public class ModifyScheduledTaskShrinkRequest extends TeaModel {
      * <p>The user prompt.</p>
      * 
      * <strong>example:</strong>
-     * <p>Execute daily data synchronization task</p>
+     * <p>Execute the daily data synchronization task</p>
      */
     @NameInMap("UserPrompt")
     public String userPrompt;

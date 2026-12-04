@@ -47,7 +47,7 @@ public class CreateScheduledTaskShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Automatically reply to DingTalk messages</p>
+     * <p>Auto-reply to DingTalk messages</p>
      */
     @NameInMap("TaskName")
     public String taskName;

@@ -32,7 +32,7 @@ public class ModifyScheduledTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of update results.</p>
+     * <p>The list of modification results.</p>
      */
     @NameInMap("Tasks")
     public java.util.List<ModifyScheduledTaskResponseBodyTasks> tasks;
@@ -152,7 +152,7 @@ public class ModifyScheduledTaskResponseBody extends TeaModel {
 
     public static class ModifyScheduledTaskResponseBodyTasks extends TeaModel {
         /**
-         * <p>The list of results for batch delivery of scheduled tasks to instances.</p>
+         * <p>The list of batch delivery results for instance scheduled tasks.</p>
          */
         @NameInMap("InstanceResults")
         public java.util.List<ModifyScheduledTaskResponseBodyTasksInstanceResults> instanceResults;

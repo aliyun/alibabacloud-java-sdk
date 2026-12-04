@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateScheduledTaskResponseBody extends TeaModel {
     /**
-     * <p>The status code of the API operation.</p>
+     * <p>The API status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message returned by the API operation.</p>
+     * <p>The message returned by the API.</p>
      * 
      * <strong>example:</strong>
      * <p>Success.</p>
@@ -152,7 +152,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
 
     public static class CreateScheduledTaskResponseBodyTasks extends TeaModel {
         /**
-         * <p>The list of batch delivery results for the scheduled tasks of instances.</p>
+         * <p>The list of batch delivery results for the scheduled task across instances.</p>
          */
         @NameInMap("InstanceResults")
         public java.util.List<CreateScheduledTaskResponseBodyTasksInstanceResults> instanceResults;

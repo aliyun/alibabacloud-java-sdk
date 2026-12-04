@@ -42,7 +42,7 @@ public class ModifyScheduledTaskRequest extends TeaModel {
     public String scheduledId;
 
     /**
-     * <p>The status toggle. Valid values: ACTIVE and DISABLED.</p>
+     * <p>The status switch. Valid values: ACTIVE, DISABLED.</p>
      * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
@@ -73,7 +73,7 @@ public class ModifyScheduledTaskRequest extends TeaModel {
      * <p>The user prompt.</p>
      * 
      * <strong>example:</strong>
-     * <p>Execute daily data synchronization task</p>
+     * <p>Execute the daily data synchronization task</p>
      */
     @NameInMap("UserPrompt")
     public String userPrompt;
@@ -149,6 +149,15 @@ public class ModifyScheduledTaskRequest extends TeaModel {
 
     public static class ModifyScheduledTaskRequestRunConfig extends TeaModel {
         /**
+         * <p>The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agt-0hbe4n5gm9uc*****</p>
+         */
+        @NameInMap("AgentId")
+        public String agentId;
+
+        /**
          * <p>The JSON string of extended parameters.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +176,7 @@ public class ModifyScheduledTaskRequest extends TeaModel {
         public Integer maxSteps;
 
         /**
-         * <p>The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.</p>
+         * <p>The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;sk-abc&quot;]</p>
@@ -190,6 +199,14 @@ public class ModifyScheduledTaskRequest extends TeaModel {
         public static ModifyScheduledTaskRequestRunConfig build(java.util.Map<String, ?> map) throws Exception {
             ModifyScheduledTaskRequestRunConfig self = new ModifyScheduledTaskRequestRunConfig();
             return TeaModel.build(map, self);
+        }
+
+        public ModifyScheduledTaskRequestRunConfig setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
         }
 
         public ModifyScheduledTaskRequestRunConfig setExtraParams(String extraParams) {

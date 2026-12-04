@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeScheduledTaskExecutionsRequest extends TeaModel {
     /**
-     * <p>The end time of the time range in ISO 8601 format.</p>
+     * <p>The end time of the time range in ISO-8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-12T23:59:59</p>
@@ -23,7 +23,7 @@ public class DescribeScheduledTaskExecutionsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The maximum number of results to return per request. Default value: 20. Maximum value: 100.</p>
+     * <p>The maximum number of entries to return per request. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class DescribeScheduledTaskExecutionsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Leave this parameter empty for the first request.</p>
+     * <p>The pagination token. Do not specify this parameter for the first request.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU****</p>
@@ -51,7 +51,7 @@ public class DescribeScheduledTaskExecutionsRequest extends TeaModel {
     public String scheduledId;
 
     /**
-     * <p>The start time of the time range in ISO 8601 format.</p>
+     * <p>The start time of the time range in ISO-8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-01T00:00:00</p>

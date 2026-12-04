@@ -11,7 +11,7 @@ public class DescribeScheduledTasksRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class DescribeScheduledTasksRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</p>

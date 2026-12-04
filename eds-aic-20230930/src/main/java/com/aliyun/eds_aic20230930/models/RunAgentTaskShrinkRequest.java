@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunAgentTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The region ID of the Mobile node.</p>
+     * <p>The region ID of the mobile node.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -14,7 +14,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public String bizRegionId;
 
     /**
-     * <p>The list of Mobile node IDs. A single request supports up to 100 nodes.</p>
+     * <p>The list of mobile node IDs. A single request supports up to 100 nodes.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
@@ -29,7 +29,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public Integer maxSteps;
 
     /**
-     * <p>The runtime configuration that carries the runtime parameters such as skills for the current task.</p>
+     * <p>The runtime configuration that contains the runtime parameters for the current task, such as skills.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Skills&quot;:[&quot;sk-abc&quot;,&quot;sk-def&quot;]}</p>
@@ -38,7 +38,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public String runConfigShrink;
 
     /**
-     * <p>Specifies whether to write the task artifacts to the user&quot;s OSS.</p>
+     * <p>Specifies whether to write the task artifacts to your OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -47,7 +47,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public Boolean saveArtifacts;
 
     /**
-     * <p>The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.</p>
+     * <p>The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.</p>
      * 
      * <strong>example:</strong>
      * <p>sch-260625-pbj2****</p>
@@ -56,13 +56,13 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public String scheduleId;
 
     /**
-     * <p>The Targets array. Each element is an object that contains InstanceId and SessionId.</p>
+     * <p>The target array. Each element is an object that contains InstanceId and SessionId.</p>
      */
     @NameInMap("Targets")
     public java.util.List<RunAgentTaskShrinkRequestTargets> targets;
 
     /**
-     * <p>The task configuration ID used to trigger a task with the specified configuration.</p>
+     * <p>The task configuration ID. This ID is used to trigger a task with the specified configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>tsk-260625-49be****</p>
@@ -71,7 +71,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public String taskConfigId;
 
     /**
-     * <p>The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.</p>
+     * <p>The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -80,7 +80,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
     public Integer timeoutSeconds;
 
     /**
-     * <p>The user prompt in natural language based on which the agent performs operations.</p>
+     * <p>The user prompt in natural language. The agent performs operations based on this prompt.</p>
      * 
      * <strong>example:</strong>
      * <p>Download DingTalk from the app store</p>
@@ -175,7 +175,7 @@ public class RunAgentTaskShrinkRequest extends TeaModel {
 
     public static class RunAgentTaskShrinkRequestTargets extends TeaModel {
         /**
-         * <p>The Mobile node ID, such as acp-xxx.</p>
+         * <p>The mobile node ID, such as acp-xxx.</p>
          * 
          * <strong>example:</strong>
          * <p>acp-5hh4a31emkt6u****</p>

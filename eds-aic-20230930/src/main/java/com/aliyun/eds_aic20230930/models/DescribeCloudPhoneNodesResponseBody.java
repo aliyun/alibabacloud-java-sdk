@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>The maximum number of entries per page for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -42,7 +42,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>31</p>
@@ -232,7 +232,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
 
     public static class DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo extends TeaModel {
         /**
-         * <p>The ID of the dedicated internal storage.</p>
+         * <p>The ID of the independent device storage.</p>
          * 
          * <strong>example:</strong>
          * <p>pd-dhusabisshj****</p>
@@ -241,7 +241,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public String phoneDataId;
 
         /**
-         * <p>The storage capacity of the dedicated internal storage. Unit: GiB.</p>
+         * <p>The storage capacity of the independent device storage. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -327,9 +327,9 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         /**
          * <p>The status of the bandwidth plan. Valid values:</p>
          * <ul>
-         * <li>0: Initialized.</li>
-         * <li>1: Normal.</li>
-         * <li>2: Deleted.</li>
+         * <li>0: initializing</li>
+         * <li>1: normal</li>
+         * <li>2: deleted</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -354,7 +354,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public java.util.List<DescribeCloudPhoneNodesResponseBodyNodeModelBizTags> bizTags;
 
         /**
-         * <p>The order source. A value of CLOUDPHONE indicates an AI cloud phone.</p>
+         * <p>The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.</p>
          * 
          * <strong>example:</strong>
          * <p>CLOUDPHONE</p>
@@ -468,7 +468,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public String nodeName;
 
         /**
-         * <p>The ID of the package.</p>
+         * <p>The ID of the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>cmag-bp19i1yxu60r7twy****</p>
@@ -477,7 +477,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public String packageId;
 
         /**
-         * <p>The number of instances provisioned under the cloud phone matrix.</p>
+         * <p>The number of instances in the cloud phone matrix.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -486,7 +486,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public Integer phoneCount;
 
         /**
-         * <p>The dedicated internal storage information.</p>
+         * <p>The independent device storage information.</p>
          */
         @NameInMap("PhoneDataInfo")
         public DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo phoneDataInfo;
@@ -528,7 +528,7 @@ public class DescribeCloudPhoneNodesResponseBody extends TeaModel {
         public String serverType;
 
         /**
-         * <p>The size of the shared internal storage. Unit: GiB.</p>
+         * <p>The size of the shared device storage. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

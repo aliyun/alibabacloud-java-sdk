@@ -23,7 +23,7 @@ public class RunAgentTaskResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The message returned by the API operation.</p>
+     * <p>The message returned by the API.</p>
      * 
      * <strong>example:</strong>
      * <p>Success.</p>
@@ -100,7 +100,7 @@ public class RunAgentTaskResponseBody extends TeaModel {
          * <li>COMPLETED: The task is completed.</li>
          * <li>FAILED: The task failed.</li>
          * <li>TIMEOUT: The task execution timed out.</li>
-         * <li>CALL_FOR_USER: The task is waiting for user action.</li>
+         * <li>CALL_FOR_USER: Waiting for user operations.</li>
          * <li>PAUSING: The task is being paused.</li>
          * <li>PAUSED: The task is paused.</li>
          * <li>CANCELLING: The task is being canceled.</li>
@@ -116,7 +116,7 @@ public class RunAgentTaskResponseBody extends TeaModel {
         public String currentStatus;
 
         /**
-         * <p>The Mobile node ID.</p>
+         * <p>The mobile node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>acp-ek65k51zoxia3x8xz</p>
@@ -152,7 +152,7 @@ public class RunAgentTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The user prompt in natural language based on which the agent performs operations.</p>
+         * <p>The user prompt in natural language. The agent performs operations based on this prompt.</p>
          * 
          * <strong>example:</strong>
          * <p>Download DingTalk from the app store</p>
