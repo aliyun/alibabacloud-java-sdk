@@ -77,7 +77,7 @@ public class AppInstanceProfile extends TeaModel {
     public String commodityCode;
 
     /**
-     * <p>The contact information or instructions for customer service.</p>
+     * <p>The customer service contact information or instructions.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:support@example.com">support@example.com</a></p>
@@ -86,7 +86,7 @@ public class AppInstanceProfile extends TeaModel {
     public String customerService;
 
     /**
-     * <p>The code of the application deployment area.</p>
+     * <p>The deployment area code of the application.</p>
      * 
      * <strong>example:</strong>
      * <p>HongKong</p>
@@ -95,7 +95,7 @@ public class AppInstanceProfile extends TeaModel {
     public String deployArea;
 
     /**
-     * <p>The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).</p>
+     * <p>The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>京ICP备12345678号-1</p>
@@ -104,13 +104,13 @@ public class AppInstanceProfile extends TeaModel {
     public String icpbaNo;
 
     /**
-     * <p>The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.</p>
+     * <p>The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.</p>
      */
     @NameInMap("IndependentDeployment")
     public AppInstanceProfileIndependentDeployment independentDeployment;
 
     /**
-     * <p>The associated Lingxiao instance ID.</p>
+     * <p>The ID of the associated Lingxiao instance.</p>
      * 
      * <strong>example:</strong>
      * <p>lx-1</p>
@@ -125,7 +125,7 @@ public class AppInstanceProfile extends TeaModel {
     public Boolean openChatBi;
 
     /**
-     * <p>The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.</p>
+     * <p>The order time in the yyyy-MM-dd HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-17 10:30:00</p>
@@ -143,7 +143,7 @@ public class AppInstanceProfile extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.</p>
+     * <p>The payment time in the yyyy-MM-dd HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-17 10:35:00</p>
@@ -161,7 +161,25 @@ public class AppInstanceProfile extends TeaModel {
     public String previewUrl;
 
     /**
-     * <p>The configuration identifier of the SEO site.</p>
+     * <p>The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>YUNQI_NATIVE</p>
+     */
+    @NameInMap("ProductEdition")
+    public String productEdition;
+
+    /**
+     * <p>The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3</p>
+     */
+    @NameInMap("ProductEditionRevision")
+    public Long productEditionRevision;
+
+    /**
+     * <p>The SEO site configuration identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>seo-site-1</p>
@@ -170,13 +188,28 @@ public class AppInstanceProfile extends TeaModel {
     public String seoSite;
 
     /**
-     * <p>Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.</p>
+     * <p>The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("ShareRenderWatermark")
     public String shareRenderWatermark;
+
+    /**
+     * <p>The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://site.example.com/login">https://site.example.com/login</a></p>
+     */
+    @NameInMap("SiteAccessUrl")
+    public String siteAccessUrl;
+
+    /**
+     * <p>The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.</p>
+     */
+    @NameInMap("SiteBrand")
+    public AppInstanceProfileSiteBrand siteBrand;
 
     /**
      * <p>The site version code.</p>
@@ -188,16 +221,16 @@ public class AppInstanceProfile extends TeaModel {
     public String siteVersion;
 
     /**
-     * <p>The display name of the site version, which includes the deployment area.</p>
+     * <p>The display name of the site version, including the deployment area.</p>
      * 
      * <strong>example:</strong>
-     * <p>Ultimate Edition [Hong Kong]</p>
+     * <p>Flagship Edition [Hong Kong]</p>
      */
     @NameInMap("SiteVersionText")
     public String siteVersionText;
 
     /**
-     * <p>The identifier of the creation or synchronization source.</p>
+     * <p>The creation or synchronization source identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>MARKET_CLOUD_DREAM</p>
@@ -224,7 +257,7 @@ public class AppInstanceProfile extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).</p>
+     * <p>The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCC</p>
@@ -381,6 +414,22 @@ public class AppInstanceProfile extends TeaModel {
         return this.previewUrl;
     }
 
+    public AppInstanceProfile setProductEdition(String productEdition) {
+        this.productEdition = productEdition;
+        return this;
+    }
+    public String getProductEdition() {
+        return this.productEdition;
+    }
+
+    public AppInstanceProfile setProductEditionRevision(Long productEditionRevision) {
+        this.productEditionRevision = productEditionRevision;
+        return this;
+    }
+    public Long getProductEditionRevision() {
+        return this.productEditionRevision;
+    }
+
     public AppInstanceProfile setSeoSite(String seoSite) {
         this.seoSite = seoSite;
         return this;
@@ -395,6 +444,22 @@ public class AppInstanceProfile extends TeaModel {
     }
     public String getShareRenderWatermark() {
         return this.shareRenderWatermark;
+    }
+
+    public AppInstanceProfile setSiteAccessUrl(String siteAccessUrl) {
+        this.siteAccessUrl = siteAccessUrl;
+        return this;
+    }
+    public String getSiteAccessUrl() {
+        return this.siteAccessUrl;
+    }
+
+    public AppInstanceProfile setSiteBrand(AppInstanceProfileSiteBrand siteBrand) {
+        this.siteBrand = siteBrand;
+        return this;
+    }
+    public AppInstanceProfileSiteBrand getSiteBrand() {
+        return this.siteBrand;
     }
 
     public AppInstanceProfile setSiteVersion(String siteVersion) {
@@ -447,13 +512,13 @@ public class AppInstanceProfile extends TeaModel {
 
     public static class AppInstanceProfileIndependentDeployment extends TeaModel {
         /**
-         * <p>Specifies whether retries are allowed after the independent server fails to start.</p>
+         * <p>Specifies whether a retry is allowed after the independent server fails to be enabled.</p>
          */
         @NameInMap("CanRetry")
         public Boolean canRetry;
 
         /**
-         * <p>The code of the deployment area for the independent server.</p>
+         * <p>The deployment area code of the independent server.</p>
          * 
          * <strong>example:</strong>
          * <p>HongKong</p>
@@ -462,7 +527,7 @@ public class AppInstanceProfile extends TeaModel {
         public String deployArea;
 
         /**
-         * <p>The DNS record type used when binding a domain name to an independent IP address.</p>
+         * <p>The DNS record type used when binding a domain name to the independent IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>A</p>
@@ -471,7 +536,7 @@ public class AppInstanceProfile extends TeaModel {
         public String dnsRecordType;
 
         /**
-         * <p>The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).</p>
+         * <p>The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -480,7 +545,7 @@ public class AppInstanceProfile extends TeaModel {
         public String eligibility;
 
         /**
-         * <p>The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).</p>
+         * <p>The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -501,7 +566,7 @@ public class AppInstanceProfile extends TeaModel {
          * <p>The unified display specification of the independent server, which does not represent the real-time resource usage of the container.</p>
          * 
          * <strong>example:</strong>
-         * <p>2 vCPUs and 2 GB</p>
+         * <p>2 vCPUs and 2 GB memory</p>
          */
         @NameInMap("ServerSpec")
         public String serverSpec;
@@ -582,6 +647,82 @@ public class AppInstanceProfile extends TeaModel {
         }
         public Long getTaskId() {
             return this.taskId;
+        }
+
+    }
+
+    public static class AppInstanceProfileSiteBrand extends TeaModel {
+        /**
+         * <p>The object key of the logo saved for the current site. This field is optional.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png</p>
+         */
+        @NameInMap("LogoRef")
+        public String logoRef;
+
+        /**
+         * <p>The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&Signature=example-signature">https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&amp;Signature=example-signature</a></p>
+         */
+        @NameInMap("LogoUrl")
+        public String logoUrl;
+
+        /**
+         * <p>The brand name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample brand</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The revision number of the brand configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("Revision")
+        public Long revision;
+
+        public static AppInstanceProfileSiteBrand build(java.util.Map<String, ?> map) throws Exception {
+            AppInstanceProfileSiteBrand self = new AppInstanceProfileSiteBrand();
+            return TeaModel.build(map, self);
+        }
+
+        public AppInstanceProfileSiteBrand setLogoRef(String logoRef) {
+            this.logoRef = logoRef;
+            return this;
+        }
+        public String getLogoRef() {
+            return this.logoRef;
+        }
+
+        public AppInstanceProfileSiteBrand setLogoUrl(String logoUrl) {
+            this.logoUrl = logoUrl;
+            return this;
+        }
+        public String getLogoUrl() {
+            return this.logoUrl;
+        }
+
+        public AppInstanceProfileSiteBrand setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public AppInstanceProfileSiteBrand setRevision(Long revision) {
+            this.revision = revision;
+            return this;
+        }
+        public Long getRevision() {
+            return this.revision;
         }
 
     }

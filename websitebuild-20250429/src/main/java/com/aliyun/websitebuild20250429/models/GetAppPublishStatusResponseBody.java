@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAppPublishStatusResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The detailed reasons for access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -191,17 +191,35 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
     }
 
     public static class GetAppPublishStatusResponseBodyModule extends TeaModel {
+        /**
+         * <p>The SHA-256 digest of the build artifact for this build. The value starts with sha256:.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+         */
         @NameInMap("ArtifactDigest")
         public String artifactDigest;
 
+        /**
+         * <p>The review order number returned after WeChat accepts the review submission for this candidate. This field is returned as a string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456789</p>
+         */
         @NameInMap("AuditId")
         public String auditId;
 
+        /**
+         * <p>The ID of the binding record generated after the server associates the upload ticket with the artifact.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bind-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("BindingId")
         public String bindingId;
 
         /**
-         * <p>Indicates whether quick rollback is supported.</p>
+         * <p>Specifies whether quick rollback is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -209,12 +227,30 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         @NameInMap("CanQuickRevert")
         public String canQuickRevert;
 
+        /**
+         * <p>The candidate version ID of the WeChat mini program bound to the publishing order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cand-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("CandidateId")
         public String candidateId;
 
+        /**
+         * <p>The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is ready and pending user confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PENDING_CONFIRMATION</p>
+         */
         @NameInMap("CandidateStatus")
         public String candidateStatus;
 
+        /**
+         * <p>The Git commit hash used for this build.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0123456789abcdef0123456789abcdef01234567</p>
+         */
         @NameInMap("CommitHash")
         public String commitHash;
 
@@ -228,7 +264,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String currentStep;
 
         /**
-         * <p>The code of the current publish step.</p>
+         * <p>The code of the current publishing step.</p>
          * 
          * <strong>example:</strong>
          * <p>INIT</p>
@@ -255,7 +291,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The publish process.</p>
+         * <p>The publishing process.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>
@@ -264,7 +300,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String errorStep;
 
         /**
-         * <p>The code of the publish step where the error occurred.</p>
+         * <p>The code of the publishing step where the error occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>BUILDING</p>
@@ -283,7 +319,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
          * <ul>
          * <li><p><code>true</code>: The call is successful.</p>
          * </li>
-         * <li><p><code>false</code>: The call fails.</p>
+         * <li><p><code>false</code>: The call failed.</p>
          * </li>
          * </ul>
          * 
@@ -303,7 +339,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String msg;
 
         /**
-         * <p>The sort order. Valid values: ASC and DESC.</p>
+         * <p>The sort order.</p>
          * 
          * <strong>example:</strong>
          * <p>DESC</p>
@@ -312,7 +348,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String orderType;
 
         /**
-         * <p>The code of the publish order type.</p>
+         * <p>The code of the publishing order type.</p>
          * 
          * <strong>example:</strong>
          * <p>DEPLOY</p>
@@ -321,7 +357,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String orderTypeCode;
 
         /**
-         * <p>The completion percentage of the task.</p>
+         * <p>The task completion percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -329,29 +365,71 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         @NameInMap("Percent")
         public Integer percent;
 
+        /**
+         * <p>The AppID of the WeChat mini program bound to this release.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wx0000000000000000</p>
+         */
         @NameInMap("PlatformAppid")
         public String platformAppid;
 
+        /**
+         * <p>The plugin declaration fingerprint of this candidate, used to verify whether the declaration remains consistent upon confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</p>
+         */
         @NameInMap("PluginDeclarationHash")
         public String pluginDeclarationHash;
 
+        /**
+         * <p>The plugin declaration detection state of this artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NO_PLUGINS_CONFIRMED</p>
+         */
         @NameInMap("PluginState")
         public String pluginState;
 
+        /**
+         * <p>The ID of the privacy statement draft associated with the current candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>draft-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("PrivacyDraftId")
         public String privacyDraftId;
 
+        /**
+         * <p>The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
+         */
         @NameInMap("PrivacyRevision")
         public String privacyRevision;
 
+        /**
+         * <p>The structured diagnostics of the publishing process. This field is a JSON string and can be used to display categorized faults and corresponding actions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;schema&quot;:&quot;wxz.weapp-diagnostic/v1&quot;,&quot;stage&quot;:&quot;WECHAT_UPLOAD&quot;,&quot;reason&quot;:&quot;UPLOAD_UNKNOWN&quot;,&quot;action&quot;:&quot;CHECK_STATUS&quot;,&quot;title&quot;:&quot;Upload result pending verification&quot;,&quot;summary&quot;:&quot;Query the status of the original publishing order first.&quot;}</p>
+         */
         @NameInMap("PublishDiagnostics")
         public String publishDiagnostics;
 
+        /**
+         * <p>The publishing purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROD</p>
+         */
         @NameInMap("PublishEnv")
         public String publishEnv;
 
         /**
-         * <p>The publish number.</p>
+         * <p>The publishing number.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -360,7 +438,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String publishNumber;
 
         /**
-         * <p>The publish order ID.</p>
+         * <p>The publishing order number.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -369,7 +447,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public Long publishOrderId;
 
         /**
-         * <p>The scheduled publish time in UTC format yyyy-MM-dd&quot;T&quot;HH:mm:ss.SSS&quot;Z&quot;.</p>
+         * <p>The scheduled publishing time in UTC format yyyy-MM-dd&quot;T&quot;HH:mm:ss.SSS&quot;Z&quot;.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ</p>
          * 
          * <strong>example:</strong>
@@ -378,6 +456,12 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         @NameInMap("PublishTime")
         public String publishTime;
 
+        /**
+         * <p>The readback state of the WeChat privacy statement. A value of READY indicates that the readback is ready.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
         @NameInMap("ReadbackStatus")
         public String readbackStatus;
 
@@ -391,7 +475,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public String siteId;
 
         /**
-         * <p>The list of publish step codes.</p>
+         * <p>The list of publishing step codes.</p>
          */
         @NameInMap("StepCodes")
         public java.util.List<String> stepCodes;
@@ -403,7 +487,7 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         public java.util.List<String> steps;
 
         /**
-         * <p>The publish subchannel.</p>
+         * <p>The publishing subchannel.</p>
          * 
          * <strong>example:</strong>
          * <p>wx0123456789abcdef</p>
@@ -411,21 +495,57 @@ public class GetAppPublishStatusResponseBody extends TeaModel {
         @NameInMap("Subchannel")
         public String subchannel;
 
+        /**
+         * <p>The processing state of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUBMITTED</p>
+         */
         @NameInMap("SubmitIntentStatus")
         public String submitIntentStatus;
 
+        /**
+         * <p>The last update time of the publishing status, in Unix timestamp format and measured in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1795363200000</p>
+         */
         @NameInMap("UpdatedAt")
         public Long updatedAt;
 
+        /**
+         * <p>The ID of the attempt record used to distinguish different upload executions under the same candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>attempt-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("UploadAttemptId")
         public String uploadAttemptId;
 
+        /**
+         * <p>The upload lease state for this upload. A value of RELEASED indicates that the lease is released.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RELEASED</p>
+         */
         @NameInMap("UploadLeaseState")
         public String uploadLeaseState;
 
+        /**
+         * <p>The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to this candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("UploadSequence")
         public Long uploadSequence;
 
+        /**
+         * <p>The processing state of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to this ticket is confirmed as completed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UPLOADED</p>
+         */
         @NameInMap("UploadTicketState")
         public String uploadTicketState;
 

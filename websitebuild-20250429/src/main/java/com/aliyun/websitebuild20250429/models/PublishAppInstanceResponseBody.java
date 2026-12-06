@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PublishAppInstanceResponseBody extends TeaModel {
     /**
-     * <p>The access denial information.</p>
+     * <p>The access denied details.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class PublishAppInstanceResponseBody extends TeaModel {
     public Boolean allowRetry;
 
     /**
-     * <p>The app name.</p>
+     * <p>The application name.</p>
      * 
      * <strong>example:</strong>
      * <p>dewuApp</p>
@@ -41,7 +41,7 @@ public class PublishAppInstanceResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic message. This parameter is currently unused and can be ignored.</p>
+     * <p>The dynamic message. This parameter is not used and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM_ERROR</p>
@@ -191,39 +191,111 @@ public class PublishAppInstanceResponseBody extends TeaModel {
     }
 
     public static class PublishAppInstanceResponseBodyModule extends TeaModel {
+        /**
+         * <p>The SHA-256 digest of the build artifact for this release. The value starts with sha256:.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+         */
         @NameInMap("ArtifactDigest")
         public String artifactDigest;
 
+        /**
+         * <p>The audit order ID returned after WeChat accepts the submission for this candidate. This field is returned as a string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456789</p>
+         */
         @NameInMap("AuditId")
         public String auditId;
 
+        /**
+         * <p>The ID of the WeChat mini program candidate version bound to the publish order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cand-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("CandidateId")
         public String candidateId;
 
+        /**
+         * <p>The current status of the candidate version. PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PENDING_CONFIRMATION</p>
+         */
         @NameInMap("CandidateStatus")
         public String candidateStatus;
 
+        /**
+         * <p>The Git commit hash used for this build.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0123456789abcdef0123456789abcdef01234567</p>
+         */
         @NameInMap("CommitHash")
         public String commitHash;
 
+        /**
+         * <p>The WeChat mini program AppID bound to this release.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wx0000000000000000</p>
+         */
         @NameInMap("PlatformAppid")
         public String platformAppid;
 
+        /**
+         * <p>The plugin declaration fingerprint of this candidate, used to verify whether the declarations remain consistent upon confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</p>
+         */
         @NameInMap("PluginDeclarationHash")
         public String pluginDeclarationHash;
 
+        /**
+         * <p>The plugin declaration detection status of this artifact. NO_PLUGINS_CONFIRMED indicates that the detection is complete and no plugin declarations are found.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NO_PLUGINS_CONFIRMED</p>
+         */
         @NameInMap("PluginState")
         public String pluginState;
 
+        /**
+         * <p>The ID of the privacy statement draft associated with the current candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>draft-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("PrivacyDraftId")
         public String privacyDraftId;
 
+        /**
+         * <p>The version check value of the current privacy statement, used to verify whether the corresponding privacy statement has changed upon confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
+         */
         @NameInMap("PrivacyRevision")
         public String privacyRevision;
 
+        /**
+         * <p>The publish environment. PREVIEW indicates the WeChat trial version, and PROD indicates the official release.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROD</p>
+         */
         @NameInMap("PublishEnv")
         public String publishEnv;
 
+        /**
+         * <p>The version number used for this publish task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1.0.0</p>
+         */
         @NameInMap("PublishNumber")
         public String publishNumber;
 
@@ -236,15 +308,39 @@ public class PublishAppInstanceResponseBody extends TeaModel {
         @NameInMap("PublishOrderId")
         public Long publishOrderId;
 
+        /**
+         * <p>The readback status of the WeChat privacy statement. READY indicates that the readback is ready.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
         @NameInMap("ReadbackStatus")
         public String readbackStatus;
 
+        /**
+         * <p>The processing status of the submission intent. SUBMITTED indicates that WeChat has accepted the submission for review.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUBMITTED</p>
+         */
         @NameInMap("SubmitIntentStatus")
         public String submitIntentStatus;
 
+        /**
+         * <p>The last update time of the publish status, in UNIX timestamp format and measured in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1795363200000</p>
+         */
         @NameInMap("UpdatedAt")
         public Long updatedAt;
 
+        /**
+         * <p>The sequence number of uploads for the same WeChat mini program, used to verify the upload corresponding to this candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("UploadSequence")
         public Long uploadSequence;
 

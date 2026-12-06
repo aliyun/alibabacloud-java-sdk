@@ -47,7 +47,7 @@ public class GetAIStaffPreviewUrlResponseBody extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>DtsJobId</p>
+     * <p>xxx</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
@@ -86,7 +86,7 @@ public class GetAIStaffPreviewUrlResponseBody extends TeaModel {
      * <p>The exception message.</p>
      * 
      * <strong>example:</strong>
-     * <p>系统异常</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
@@ -196,9 +196,6 @@ public class GetAIStaffPreviewUrlResponseBody extends TeaModel {
     public static class GetAIStaffPreviewUrlResponseBodyModule extends TeaModel {
         /**
          * <p>The preview URL information, including fields such as previewUrl and sessionId.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("UrlMap")
         public java.util.Map<String, String> urlMap;

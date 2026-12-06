@@ -50,6 +50,15 @@ public class AppInstanceAggregate extends TeaModel {
     public String bizId;
 
     /**
+     * <p>The domain name type of the Domain field, returned only in the BRAND_KNOWLEDGE query mode. Valid values: CUSTOM and PLATFORM_PREFIX.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CUSTOM</p>
+     */
+    @NameInMap("BrandKnowledgeDomainType")
+    public String brandKnowledgeDomainType;
+
+    /**
      * <p>The build type.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +68,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String buildType;
 
     /**
-     * <p>The associated conversation information. This field is null if no associated conversation exists.</p>
+     * <p>The associated session information. The value is null if no session is associated.</p>
      */
     @NameInMap("ConversationInfo")
     public AppInstanceAggregateConversationInfo conversationInfo;
@@ -74,7 +83,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String createTime;
 
     /**
-     * <p>Indicates whether the instance is deleted.</p>
+     * <p>Specifies whether the instance is deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -101,7 +110,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String designSpecBizId;
 
     /**
-     * <p>The ID of the design configuration sheet.</p>
+     * <p>The design specification ID.</p>
      */
     @NameInMap("DesignSpecId")
     public String designSpecId;
@@ -143,7 +152,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String gmtDelete;
 
     /**
-     * <p>The modification time.</p>
+     * <p>The update time.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-08-28T02:25:41Z</p>
@@ -152,7 +161,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The publication time.</p>
+     * <p>The publish time.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-01-01 00:00:00</p>
@@ -161,7 +170,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String gmtPublish;
 
     /**
-     * <p>The URL of the application icon.</p>
+     * <p>The application icon.</p>
      * 
      * <strong>example:</strong>
      * <p>icon/WS20250626112715000001/thumbnail.jpg</p>
@@ -179,13 +188,13 @@ public class AppInstanceAggregate extends TeaModel {
     public String name;
 
     /**
-     * <p>The current offline status. A value of true explicitly indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default the unknown status to online.</p>
+     * <p>The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.</p>
      */
     @NameInMap("Offline")
     public Boolean offline;
 
     /**
-     * <p>The details.</p>
+     * <p>The partner details.</p>
      */
     @NameInMap("PartnerDetail")
     public AppInstanceAggregatePartnerDetail partnerDetail;
@@ -272,7 +281,7 @@ public class AppInstanceAggregate extends TeaModel {
     public TemplateRecord templateRecord;
 
     /**
-     * <p>The URL of the application thumbnail.</p>
+     * <p>The application thumbnail.</p>
      * 
      * <strong>example:</strong>
      * <p>thumbnails/WS20250626112715000001/thumbnail.jpg</p>
@@ -349,6 +358,14 @@ public class AppInstanceAggregate extends TeaModel {
     }
     public String getBizId() {
         return this.bizId;
+    }
+
+    public AppInstanceAggregate setBrandKnowledgeDomainType(String brandKnowledgeDomainType) {
+        this.brandKnowledgeDomainType = brandKnowledgeDomainType;
+        return this;
+    }
+    public String getBrandKnowledgeDomainType() {
+        return this.brandKnowledgeDomainType;
     }
 
     public AppInstanceAggregate setBuildType(String buildType) {
@@ -593,7 +610,7 @@ public class AppInstanceAggregate extends TeaModel {
 
     public static class AppInstanceAggregateConversationInfo extends TeaModel {
         /**
-         * <p>The number of user conversation turns. A value of 0 indicates an empty conversation.</p>
+         * <p>0 indicates that an empty session exists.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -636,7 +653,7 @@ public class AppInstanceAggregate extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The modification time.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>Wed Nov 26 10:15:28 CST 2025</p>
@@ -774,7 +791,7 @@ public class AppInstanceAggregate extends TeaModel {
         public String partnerId;
 
         /**
-         * <p>The partner binding status. Valid values: BOUND (bound) and UNBOUND (to be bound).</p>
+         * <p>The partner binding status. Valid values: BOUND (bound) and UNBOUND (pending binding).</p>
          * 
          * <strong>example:</strong>
          * <p>BOUND</p>
@@ -815,8 +832,8 @@ public class AppInstanceAggregate extends TeaModel {
 
     public static class AppInstanceAggregateTags extends TeaModel {
         /**
-         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it cannot be an empty string.</p>
-         * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. The value cannot be an empty string.</p>
+         * <p>The value can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Group</p>
@@ -825,8 +842,8 @@ public class AppInstanceAggregate extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. The value can be an empty string.</p>
+         * <p>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ufo</p>

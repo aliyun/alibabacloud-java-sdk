@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AppOperationAddress extends TeaModel {
     /**
-     * <p>The action button list.</p>
+     * <p>The list of action buttons.</p>
      */
     @NameInMap("Actions")
     public java.util.List<AppOperateAction> actions;
@@ -38,7 +38,7 @@ public class AppOperationAddress extends TeaModel {
     public String appPublishUrl;
 
     /**
-     * <p>The overview page action button list.</p>
+     * <p>The list of action buttons on the overview page.</p>
      */
     @NameInMap("DashboardActions")
     public java.util.List<AppOperateAction> dashboardActions;

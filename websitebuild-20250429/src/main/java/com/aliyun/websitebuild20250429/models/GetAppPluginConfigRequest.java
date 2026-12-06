@@ -15,7 +15,7 @@ public class GetAppPluginConfigRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The gateway plugin ID.</p>
+     * <p>The gateway plug-in ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

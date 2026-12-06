@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ContentPlan extends TeaModel {
     /**
-     * <p>The additional user comments.</p>
+     * <p>The additional requirements provided by the user.</p>
      * 
      * <strong>example:</strong>
      * <p>Highlight the differentiated capabilities of the product and avoid exaggerated claims</p>
@@ -23,13 +23,22 @@ public class ContentPlan extends TeaModel {
     public String analysisTaskId;
 
     /**
-     * <p>The current configuration version of the workspace when the analysis is initiated.</p>
+     * <p>The current configuration version of the business workspace when the analysis is initiated.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
      */
     @NameInMap("ConfigRevision")
     public Long configRevision;
+
+    /**
+     * <p>The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BOTH</p>
+     */
+    @NameInMap("DeliveryMode")
+    public String deliveryMode;
 
     /**
      * <p>The completion time of the GEO diagnosis, in milliseconds.</p>
@@ -41,7 +50,7 @@ public class ContentPlan extends TeaModel {
     public Long diagnosisCompletedAt;
 
     /**
-     * <p>The ID of the GEO diagnostic node.</p>
+     * <p>The GEO diagnosis node ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5</p>
@@ -50,7 +59,7 @@ public class ContentPlan extends TeaModel {
     public String diagnosisTaskId;
 
     /**
-     * <p>The type of the GEO diagnosis.</p>
+     * <p>The GEO diagnosis type.</p>
      * 
      * <strong>example:</strong>
      * <p>GEO_BRAND</p>
@@ -59,7 +68,7 @@ public class ContentPlan extends TeaModel {
     public String diagnosisType;
 
     /**
-     * <p>The end date of the plan in the yyyy-MM-dd format.</p>
+     * <p>The end date of the plan in yyyy-MM-dd format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-18</p>
@@ -68,7 +77,7 @@ public class ContentPlan extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The ID of the generation task.</p>
+     * <p>The generation task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e</p>
@@ -77,7 +86,7 @@ public class ContentPlan extends TeaModel {
     public String generationTaskId;
 
     /**
-     * <p>The ID of the content plan.</p>
+     * <p>The content plan ID.</p>
      * 
      * <strong>example:</strong>
      * <p>plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</p>
@@ -86,7 +95,7 @@ public class ContentPlan extends TeaModel {
     public String planId;
 
     /**
-     * <p>The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.</p>
+     * <p>The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.</p>
      * 
      * <strong>example:</strong>
      * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
@@ -95,7 +104,7 @@ public class ContentPlan extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The number of scheduled articles, which equals the number of matched generation days.</p>
+     * <p>The number of scheduled articles, which corresponds to the number of matched generation days.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -104,7 +113,7 @@ public class ContentPlan extends TeaModel {
     public Integer publishFrequency;
 
     /**
-     * <p>The workspace configuration version used for the diagnostic report, which is strictly read during article generation.</p>
+     * <p>The business workspace configuration version used for the diagnostic report. Article generation always reads this version.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -113,7 +122,7 @@ public class ContentPlan extends TeaModel {
     public Long reportConfigRevision;
 
     /**
-     * <p>The start date of the plan in the yyyy-MM-dd format.</p>
+     * <p>The start date of the plan in yyyy-MM-dd format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-12</p>
@@ -131,10 +140,10 @@ public class ContentPlan extends TeaModel {
     public String status;
 
     /**
-     * <p>The summary of the overall strategy for the plan.</p>
+     * <p>The overall strategy summary of the plan.</p>
      * 
      * <strong>example:</strong>
-     * <p>This week focuses on two themes: brand awareness and product capabilities, with a total of three articles</p>
+     * <p>This week focuses on two themes: brand awareness and product capabilities, with a total of 3 articles</p>
      */
     @NameInMap("Summary")
     public String summary;
@@ -156,6 +165,15 @@ public class ContentPlan extends TeaModel {
      */
     @NameInMap("Timezone")
     public String timezone;
+
+    /**
+     * <p>The ID of the website where the entire plan is published.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS20261126000000000001</p>
+     */
+    @NameInMap("WebsiteId")
+    public String websiteId;
 
     /**
      * <p>The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.</p>
@@ -190,6 +208,14 @@ public class ContentPlan extends TeaModel {
     }
     public Long getConfigRevision() {
         return this.configRevision;
+    }
+
+    public ContentPlan setDeliveryMode(String deliveryMode) {
+        this.deliveryMode = deliveryMode;
+        return this;
+    }
+    public String getDeliveryMode() {
+        return this.deliveryMode;
     }
 
     public ContentPlan setDiagnosisCompletedAt(Long diagnosisCompletedAt) {
@@ -302,6 +328,14 @@ public class ContentPlan extends TeaModel {
     }
     public String getTimezone() {
         return this.timezone;
+    }
+
+    public ContentPlan setWebsiteId(String websiteId) {
+        this.websiteId = websiteId;
+        return this;
+    }
+    public String getWebsiteId() {
+        return this.websiteId;
     }
 
     public ContentPlan setWeekdays(java.util.List<Integer> weekdays) {

@@ -11,7 +11,7 @@ public class TreeNode extends TeaModel {
     public java.util.List<TreeNode> children;
 
     /**
-     * <p>The final step number.</p>
+     * <p>The final step ordinal number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -80,7 +80,7 @@ public class TreeNode extends TeaModel {
     public String parentNodeId;
 
     /**
-     * <p>The step number.</p>
+     * <p>The step ordinal number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

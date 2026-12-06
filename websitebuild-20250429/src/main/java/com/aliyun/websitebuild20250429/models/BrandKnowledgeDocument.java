@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeDocument extends TeaModel {
     /**
-     * <p>Specifies whether the content is sufficient to be considered for plan summary candidates.</p>
+     * <p>Specifies whether the content is sufficient to be included as a candidate for plan summaries.</p>
      */
     @NameInMap("ContentSufficient")
     public Boolean contentSufficient;
@@ -20,7 +20,7 @@ public class BrandKnowledgeDocument extends TeaModel {
     public String contentType;
 
     /**
-     * <p>The creation time in Unix milliseconds.</p>
+     * <p>The creation time in UNIX milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660800000</p>
@@ -38,7 +38,7 @@ public class BrandKnowledgeDocument extends TeaModel {
      * <p>The display title.</p>
      * 
      * <strong>example:</strong>
-     * <p>Wanxiaozhi product introduction</p>
+     * <p>Wanxiaozhi Product Introduction</p>
      */
     @NameInMap("DisplayTitle")
     public String displayTitle;
@@ -53,13 +53,19 @@ public class BrandKnowledgeDocument extends TeaModel {
     public String docCategory;
 
     /**
-     * <p>The ID of the brand knowledge document.</p>
+     * <p>The brand knowledge document ID.</p>
      * 
      * <strong>example:</strong>
      * <p>bkd_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</p>
      */
     @NameInMap("DocumentId")
     public String documentId;
+
+    /**
+     * <p>Specifies whether the brand material corresponding to the document is enabled for retrieval.</p>
+     */
+    @NameInMap("Enabled")
+    public Boolean enabled;
 
     /**
      * <p>The stable error code for main processing failures.</p>
@@ -95,10 +101,28 @@ public class BrandKnowledgeDocument extends TeaModel {
     public java.util.List<String> keyTopics;
 
     /**
-     * <p>The one-line summary, which is used only to construct search queries and cannot be used as factual evidence.</p>
+     * <p>The ID of the brand knowledge base to which the document belongs.</p>
      * 
      * <strong>example:</strong>
-     * <p>Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform. It can be used as a reference for content topic selection</p>
+     * <p>bkb_example001</p>
+     */
+    @NameInMap("KnowledgeBaseId")
+    public String knowledgeBaseId;
+
+    /**
+     * <p>The brand material ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>bkm_example001</p>
+     */
+    @NameInMap("MaterialId")
+    public String materialId;
+
+    /**
+     * <p>The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform, which can be used as a reference for content topic selection</p>
      */
     @NameInMap("OneLineSummary")
     public String oneLineSummary;
@@ -107,13 +131,13 @@ public class BrandKnowledgeDocument extends TeaModel {
      * <p>The original file name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Wanxiaozhi product introduction.pdf</p>
+     * <p>Wanxiaozhi Product Introduction.pdf</p>
      */
     @NameInMap("OriginalName")
     public String originalName;
 
     /**
-     * <p>The ID of the business workspace. For GEO business workspaces of the brand marketing type, this is the appWorkspaceId.</p>
+     * <p>The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.</p>
      * 
      * <strong>example:</strong>
      * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
@@ -122,7 +146,7 @@ public class BrandKnowledgeDocument extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The time when the document is ready for reference, in Unix milliseconds.</p>
+     * <p>The time when the document is ready for citation, in UNIX milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660900000</p>
@@ -140,7 +164,7 @@ public class BrandKnowledgeDocument extends TeaModel {
     public String status;
 
     /**
-     * <p>The message displayed on the status page.</p>
+     * <p>The text displayed on the status page.</p>
      * 
      * <strong>example:</strong>
      * <p>Parsing completed and available for content plans</p>
@@ -167,7 +191,7 @@ public class BrandKnowledgeDocument extends TeaModel {
     public String summaryStatus;
 
     /**
-     * <p>The last update time in Unix milliseconds.</p>
+     * <p>The last update time in UNIX milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735660900000</p>
@@ -236,6 +260,14 @@ public class BrandKnowledgeDocument extends TeaModel {
         return this.documentId;
     }
 
+    public BrandKnowledgeDocument setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
+    }
+    public Boolean getEnabled() {
+        return this.enabled;
+    }
+
     public BrandKnowledgeDocument setErrorCode(String errorCode) {
         this.errorCode = errorCode;
         return this;
@@ -266,6 +298,22 @@ public class BrandKnowledgeDocument extends TeaModel {
     }
     public java.util.List<String> getKeyTopics() {
         return this.keyTopics;
+    }
+
+    public BrandKnowledgeDocument setKnowledgeBaseId(String knowledgeBaseId) {
+        this.knowledgeBaseId = knowledgeBaseId;
+        return this;
+    }
+    public String getKnowledgeBaseId() {
+        return this.knowledgeBaseId;
+    }
+
+    public BrandKnowledgeDocument setMaterialId(String materialId) {
+        this.materialId = materialId;
+        return this;
+    }
+    public String getMaterialId() {
+        return this.materialId;
     }
 
     public BrandKnowledgeDocument setOneLineSummary(String oneLineSummary) {

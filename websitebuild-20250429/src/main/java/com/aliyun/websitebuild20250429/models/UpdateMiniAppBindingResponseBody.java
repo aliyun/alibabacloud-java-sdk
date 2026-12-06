@@ -41,18 +41,48 @@ public class UpdateMiniAppBindingResponseBody extends TeaModel {
     }
 
     public static class UpdateMiniAppBindingResponseBodyData extends TeaModel {
+        /**
+         * <p>The ID of the privacy statement draft associated with the current candidate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>draft-123e4567-e89b-42d3-a456-426614174000</p>
+         */
         @NameInMap("PrivacyDraftId")
         public String privacyDraftId;
 
+        /**
+         * <p>The version check value of the current privacy statement, which is used to check whether the corresponding privacy statement has changed upon confirmation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
+         */
         @NameInMap("PrivacyRevision")
         public String privacyRevision;
 
+        /**
+         * <p>The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
         @NameInMap("ReadbackStatus")
         public String readbackStatus;
 
+        /**
+         * <p>The incrementing revision number of the privacy statement draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("Revision")
         public Long revision;
 
+        /**
+         * <p>The processing status of the privacy statement draft. A value of CONFIRMED indicates that the draft is confirmed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONFIRMED</p>
+         */
         @NameInMap("Status")
         public String status;
 

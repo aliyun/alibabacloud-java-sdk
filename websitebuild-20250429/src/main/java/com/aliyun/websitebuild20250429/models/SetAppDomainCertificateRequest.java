@@ -44,7 +44,9 @@ public class SetAppDomainCertificateRequest extends TeaModel {
      * <p>The private key.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>-----BEGIN PRIVATE KEY-----
+     * MIIE...
+     * -----END PRIVATE KEY-----</p>
      */
     @NameInMap("PrivateKey")
     public String privateKey;

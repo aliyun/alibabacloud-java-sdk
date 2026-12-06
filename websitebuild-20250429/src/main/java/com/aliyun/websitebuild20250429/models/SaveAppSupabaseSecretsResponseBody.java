@@ -89,7 +89,7 @@ public class SaveAppSupabaseSecretsResponseBody extends TeaModel {
      * <p>The root error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>系统异常</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;

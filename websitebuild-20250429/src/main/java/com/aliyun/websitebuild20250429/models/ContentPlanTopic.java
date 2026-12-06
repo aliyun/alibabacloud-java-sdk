@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ContentPlanTopic extends TeaModel {
     /**
-     * <p>The article generation session ID.</p>
+     * <p>The session ID for article generation.</p>
      * 
      * <strong>example:</strong>
      * <p>conv_8a2b3c</p>
@@ -14,7 +14,7 @@ public class ContentPlanTopic extends TeaModel {
     public String articleConversationId;
 
     /**
-     * <p>The generated article ID.</p>
+     * <p>The ID of the generated article.</p>
      * 
      * <strong>example:</strong>
      * <p>art_9f2k3d</p>
@@ -23,7 +23,7 @@ public class ContentPlanTopic extends TeaModel {
     public String articleId;
 
     /**
-     * <p>The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This parameter is empty if the article is not generated.</p>
+     * <p>The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.</p>
      * 
      * <strong>example:</strong>
      * <p>PUBLISHED</p>
@@ -32,7 +32,16 @@ public class ContentPlanTopic extends TeaModel {
     public String articleStatus;
 
     /**
-     * <p>The GEO diagnostic item references.</p>
+     * <p>The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BOTH</p>
+     */
+    @NameInMap("DeliveryMode")
+    public String deliveryMode;
+
+    /**
+     * <p>The GEO diagnostic references.</p>
      */
     @NameInMap("DiagnosisReferences")
     public java.util.List<String> diagnosisReferences;
@@ -47,13 +56,28 @@ public class ContentPlanTopic extends TeaModel {
     public String direction;
 
     /**
-     * <p>The reason for the execution failure.</p>
+     * <p>The reason for execution failure.</p>
      * 
      * <strong>example:</strong>
      * <p>Article generation failed. Try again later</p>
      */
     @NameInMap("FailReason")
     public String failReason;
+
+    /**
+     * <p>Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.</p>
+     */
+    @NameInMap("NeedsAttention")
+    public Boolean needsAttention;
+
+    /**
+     * <p>The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PLAN</p>
+     */
+    @NameInMap("OriginType")
+    public String originType;
 
     /**
      * <p>The content plan ID.</p>
@@ -65,7 +89,7 @@ public class ContentPlanTopic extends TeaModel {
     public String planId;
 
     /**
-     * <p>The workspace ID. This refers to the GEO workspace for brand marketing, which is the appWorkspaceId.</p>
+     * <p>The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.</p>
      * 
      * <strong>example:</strong>
      * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
@@ -74,10 +98,10 @@ public class ContentPlanTopic extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The rationale for topic selection.</p>
+     * <p>The topic rationale.</p>
      * 
      * <strong>example:</strong>
-     * <p>Users show high interest in AI website builder capabilities, making it a suitable entry point for brand awareness</p>
+     * <p>Users show high interest in the capabilities of AI website building products, making it a suitable entry point for brand awareness</p>
      */
     @NameInMap("Rationale")
     public String rationale;
@@ -101,10 +125,19 @@ public class ContentPlanTopic extends TeaModel {
      * <p>The reason for skipping.</p>
      * 
      * <strong>example:</strong>
-     * <p>This topic duplicates a published article and has been skipped</p>
+     * <p>This topic is a duplicate of a published article and has been skipped</p>
      */
     @NameInMap("SkipReason")
     public String skipReason;
+
+    /**
+     * <p>The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PENDING</p>
+     */
+    @NameInMap("SocialStatus")
+    public String socialStatus;
 
     /**
      * <p>The topic status.</p>
@@ -119,7 +152,7 @@ public class ContentPlanTopic extends TeaModel {
      * <p>The content title.</p>
      * 
      * <strong>example:</strong>
-     * <p>Analysis of the core capabilities of Wanxiaozhi AI website builder</p>
+     * <p>Core capabilities of the Wanxiaozhi AI website builder</p>
      */
     @NameInMap("Title")
     public String title;
@@ -134,10 +167,37 @@ public class ContentPlanTopic extends TeaModel {
     public String topicId;
 
     /**
-     * <p>The writing direction, which only describes the structure and perspective.</p>
+     * <p>The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.</p>
      * 
      * <strong>example:</strong>
-     * <p>First summarize the product positioning, then introduce the core capabilities point by point, and finally provide the applicable scenarios</p>
+     * <p>draft_example001</p>
+     */
+    @NameInMap("WebsiteDraftId")
+    public String websiteDraftId;
+
+    /**
+     * <p>The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS20261126000000000001</p>
+     */
+    @NameInMap("WebsiteId")
+    public String websiteId;
+
+    /**
+     * <p>The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SUCCESS</p>
+     */
+    @NameInMap("WebsiteStatus")
+    public String websiteStatus;
+
+    /**
+     * <p>The writing direction, which describes only the structure and perspective.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Start with an overview of the product positioning, introduce the core capabilities in bullet points, and conclude with applicable scenarios</p>
      */
     @NameInMap("WritingDirection")
     public String writingDirection;
@@ -171,6 +231,14 @@ public class ContentPlanTopic extends TeaModel {
         return this.articleStatus;
     }
 
+    public ContentPlanTopic setDeliveryMode(String deliveryMode) {
+        this.deliveryMode = deliveryMode;
+        return this;
+    }
+    public String getDeliveryMode() {
+        return this.deliveryMode;
+    }
+
     public ContentPlanTopic setDiagnosisReferences(java.util.List<String> diagnosisReferences) {
         this.diagnosisReferences = diagnosisReferences;
         return this;
@@ -193,6 +261,22 @@ public class ContentPlanTopic extends TeaModel {
     }
     public String getFailReason() {
         return this.failReason;
+    }
+
+    public ContentPlanTopic setNeedsAttention(Boolean needsAttention) {
+        this.needsAttention = needsAttention;
+        return this;
+    }
+    public Boolean getNeedsAttention() {
+        return this.needsAttention;
+    }
+
+    public ContentPlanTopic setOriginType(String originType) {
+        this.originType = originType;
+        return this;
+    }
+    public String getOriginType() {
+        return this.originType;
     }
 
     public ContentPlanTopic setPlanId(String planId) {
@@ -243,6 +327,14 @@ public class ContentPlanTopic extends TeaModel {
         return this.skipReason;
     }
 
+    public ContentPlanTopic setSocialStatus(String socialStatus) {
+        this.socialStatus = socialStatus;
+        return this;
+    }
+    public String getSocialStatus() {
+        return this.socialStatus;
+    }
+
     public ContentPlanTopic setStatus(String status) {
         this.status = status;
         return this;
@@ -265,6 +357,30 @@ public class ContentPlanTopic extends TeaModel {
     }
     public String getTopicId() {
         return this.topicId;
+    }
+
+    public ContentPlanTopic setWebsiteDraftId(String websiteDraftId) {
+        this.websiteDraftId = websiteDraftId;
+        return this;
+    }
+    public String getWebsiteDraftId() {
+        return this.websiteDraftId;
+    }
+
+    public ContentPlanTopic setWebsiteId(String websiteId) {
+        this.websiteId = websiteId;
+        return this;
+    }
+    public String getWebsiteId() {
+        return this.websiteId;
+    }
+
+    public ContentPlanTopic setWebsiteStatus(String websiteStatus) {
+        this.websiteStatus = websiteStatus;
+        return this;
+    }
+    public String getWebsiteStatus() {
+        return this.websiteStatus;
     }
 
     public ContentPlanTopic setWritingDirection(String writingDirection) {

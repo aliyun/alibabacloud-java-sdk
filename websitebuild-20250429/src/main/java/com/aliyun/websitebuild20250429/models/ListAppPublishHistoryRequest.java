@@ -32,7 +32,7 @@ public class ListAppPublishHistoryRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.</p>
+     * <p>The number of results to return per query. Valid values: 10 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,7 +41,7 @@ public class ListAppPublishHistoryRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to start the next query. If no next query exists, this parameter is empty.</p>
+     * <p>The token used to start the next query. This parameter is empty if no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>0l45bkwM022Dt+rOvPi/oQ==</p>
@@ -68,7 +68,7 @@ public class ListAppPublishHistoryRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The release environment.</p>
+     * <p>The publish environment.</p>
      * 
      * <strong>example:</strong>
      * <p>PROD</p>
@@ -86,7 +86,7 @@ public class ListAppPublishHistoryRequest extends TeaModel {
     public String sort;
 
     /**
-     * <p>The release status.</p>
+     * <p>The publish status.</p>
      * 
      * <strong>example:</strong>
      * <p>NORMAL</p>
@@ -95,7 +95,7 @@ public class ListAppPublishHistoryRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The release sub-channel.</p>
+     * <p>The publish subchannel.</p>
      * 
      * <strong>example:</strong>
      * <p>current</p>

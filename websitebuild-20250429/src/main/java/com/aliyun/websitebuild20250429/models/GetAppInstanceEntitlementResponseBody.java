@@ -86,7 +86,7 @@ public class GetAppInstanceEntitlementResponseBody extends TeaModel {
      * <p>The root error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>系统异常</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
@@ -204,7 +204,7 @@ public class GetAppInstanceEntitlementResponseBody extends TeaModel {
          * <p>Indicates whether this entitlement item is currently available.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>on</p>
          */
         @NameInMap("Available")
         public Boolean available;
@@ -309,7 +309,7 @@ public class GetAppInstanceEntitlementResponseBody extends TeaModel {
          * <p>Indicates whether the instance is running.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>0</p>
          */
         @NameInMap("Running")
         public Boolean running;

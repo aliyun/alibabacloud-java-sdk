@@ -214,9 +214,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
 
         /**
          * <p>The extension fields.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("Extra")
         public java.util.Map<String, String> extra;
@@ -289,9 +286,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
     public static class ListAppAssistantAgentsResponseBodyModuleEmbedConfig extends TeaModel {
         /**
          * <p>The extension fields.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("Extra")
         public java.util.Map<String, String> extra;
@@ -367,9 +361,6 @@ public class ListAppAssistantAgentsResponseBody extends TeaModel {
 
         /**
          * <p>The extra parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("ExtraParams")
         public java.util.Map<String, String> extraParams;

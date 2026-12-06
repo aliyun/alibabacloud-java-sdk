@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetAppDomainCertificateResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denied error.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -54,7 +54,7 @@ public class SetAppDomainCertificateResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The error parameters.</p>
+     * <p>The returned error parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
@@ -66,7 +66,7 @@ public class SetAppDomainCertificateResponseBody extends TeaModel {
     public SetAppDomainCertificateResponseBodyModule module;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>

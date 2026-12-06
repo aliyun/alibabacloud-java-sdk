@@ -22,6 +22,12 @@ public class GetAppPublishStatusRequest extends TeaModel {
     @NameInMap("DeployOrderId")
     public Long deployOrderId;
 
+    /**
+     * <p>The publishing order ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10000001</p>
+     */
     @NameInMap("PublishOrderId")
     public Long publishOrderId;
 

@@ -196,9 +196,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
     public static class CreateAppAssistantAgentResponseBodyModuleCredential extends TeaModel {
         /**
          * <p>The extended field.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("Extra")
         public java.util.Map<String, String> extra;
@@ -238,9 +235,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
     public static class CreateAppAssistantAgentResponseBodyModuleEmbedConfig extends TeaModel {
         /**
          * <p>The extended field.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("Extra")
         public java.util.Map<String, String> extra;
@@ -316,9 +310,6 @@ public class CreateAppAssistantAgentResponseBody extends TeaModel {
 
         /**
          * <p>The extended parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("ExtraParams")
         public java.util.Map<String, String> extraParams;

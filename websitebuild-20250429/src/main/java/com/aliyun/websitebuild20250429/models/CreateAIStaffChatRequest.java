@@ -23,6 +23,15 @@ public class CreateAIStaffChatRequest extends TeaModel {
     public String chatId;
 
     /**
+     * <p>The optional business idempotency token. The same token under the same primary account must correspond to the same input.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>27d4520e-90ab-49a2-a164-7d48e8a82115</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
      * <p>The conversation ID.</p>
      * 
      * <strong>example:</strong>
@@ -65,6 +74,14 @@ public class CreateAIStaffChatRequest extends TeaModel {
     }
     public String getChatId() {
         return this.chatId;
+    }
+
+    public CreateAIStaffChatRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     public CreateAIStaffChatRequest setConversationId(String conversationId) {
@@ -111,7 +128,7 @@ public class CreateAIStaffChatRequest extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The business extension metadata in map format. The value must be a JSON string.</p>
+         * <p>The business extension metadata in map format. Must be a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>

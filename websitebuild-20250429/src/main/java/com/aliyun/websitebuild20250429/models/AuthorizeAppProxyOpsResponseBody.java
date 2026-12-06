@@ -44,7 +44,7 @@ public class AuthorizeAppProxyOpsResponseBody extends TeaModel {
      * <p>The dynamic error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>请求参数不合法。</p>
+     * <p>xxx</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
@@ -83,7 +83,7 @@ public class AuthorizeAppProxyOpsResponseBody extends TeaModel {
      * <p>The root error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>系统异常</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
@@ -195,7 +195,7 @@ public class AuthorizeAppProxyOpsResponseBody extends TeaModel {
          * <p>Indicates whether the service-linked role is authorized.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>Y</p>
          */
         @NameInMap("Authorized")
         public Boolean authorized;

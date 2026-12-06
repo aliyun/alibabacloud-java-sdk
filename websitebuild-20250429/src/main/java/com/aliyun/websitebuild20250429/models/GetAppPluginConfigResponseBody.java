@@ -129,7 +129,7 @@ public class GetAppPluginConfigResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The specific component configuration in JSON string format. Refer to the toJsonString method of the subclasses of the com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig utility class. Developers must inherit this component configuration class to implement the corresponding component configuration. Each component configuration has the same structure as the pipeline configuration created on the Dataphin page.</p>
+         * <p>The specific component configuration in JSON string format. For reference, see the toJsonString method of the relevant subclasses of the com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.OABasePluginConfig utility class. Developers must inherit this component configuration class to implement the corresponding component configurations. Each component configuration shares the same structure as the pipeline configuration created on the Dataphin page.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -147,7 +147,7 @@ public class GetAppPluginConfigResponseBody extends TeaModel {
         public String pluginDesc;
 
         /**
-         * <p>The ID of the associated API gateway plugin.</p>
+         * <p>The ID of the associated API gateway plug-in.</p>
          * 
          * <strong>example:</strong>
          * <p>1bae9ceaceea432d91c7069fab0dfc02</p>
@@ -156,7 +156,7 @@ public class GetAppPluginConfigResponseBody extends TeaModel {
         public String pluginId;
 
         /**
-         * <p>The plugin name. It must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.</p>
+         * <p>The plug-in name. The name must be 4 to 50 characters in length and can contain uppercase and lowercase letters, Chinese characters, digits, and underscores (_). It cannot start with an underscore.</p>
          * 
          * <strong>example:</strong>
          * <p>tf_testaccapigatewayplugin29311</p>

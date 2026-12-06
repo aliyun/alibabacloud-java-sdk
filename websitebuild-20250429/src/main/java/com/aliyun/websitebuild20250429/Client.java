@@ -35,6 +35,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</p>
+     * 
+     * @param tmpReq AddAppLoginMethodRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddAppLoginMethodResponse
+     */
+    public AddAppLoginMethodResponse addAppLoginMethodWithOptions(AddAppLoginMethodRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        AddAppLoginMethodShrinkRequest request = new AddAppLoginMethodShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.config)) {
+            request.configShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.config, "Config", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.configShrink)) {
+            query.put("Config", request.configShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddAppLoginMethod"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddAppLoginMethodResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</p>
+     * 
+     * @param request AddAppLoginMethodRequest
+     * @return AddAppLoginMethodResponse
+     */
+    public AddAppLoginMethodResponse addAppLoginMethod(AddAppLoginMethodRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addAppLoginMethodWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the information about the Supabase instance associated with a resource.</p>
      * 
      * <b>summary</b> : 
@@ -707,7 +775,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Initiates a Wanxiaozhi 2.0 AI conversation.</p>
+     * <p>The Wanxiaozhi 2.0 AI conversation.</p>
      * 
      * <b>summary</b> : 
      * <p>Asynchronously initiates a conversation with an AI agent.</p>
@@ -725,6 +793,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.chatId)) {
             body.put("ChatId", request.chatId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.conversationId)) {
@@ -763,7 +835,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Initiates a Wanxiaozhi 2.0 AI conversation.</p>
+     * <p>The Wanxiaozhi 2.0 AI conversation.</p>
      * 
      * <b>summary</b> : 
      * <p>Asynchronously initiates a conversation with an AI agent.</p>
@@ -2878,6 +2950,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+     * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</p>
+     * 
+     * @param request GetAklessTmpIdentityForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAklessTmpIdentityForPartnerResponse
+     */
+    public GetAklessTmpIdentityForPartnerResponse getAklessTmpIdentityForPartnerWithOptions(GetAklessTmpIdentityForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appCode)) {
+            query.put("AppCode", request.appCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleCode)) {
+            query.put("RoleCode", request.roleCode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAklessTmpIdentityForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAklessTmpIdentityForPartnerResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+     * After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</p>
+     * 
+     * @param request GetAklessTmpIdentityForPartnerRequest
+     * @return GetAklessTmpIdentityForPartnerResponse
+     */
+    public GetAklessTmpIdentityForPartnerResponse getAklessTmpIdentityForPartner(GetAklessTmpIdentityForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAklessTmpIdentityForPartnerWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries information about an application instance.</p>
      * 
      * <b>summary</b> : 
@@ -3156,6 +3284,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("BizId", request.bizId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.includeInstanceLoginUrl)) {
+            query.put("IncludeInstanceLoginUrl", request.includeInstanceLoginUrl);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -3294,7 +3426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an instance.</p>
@@ -3329,7 +3461,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an instance.</p>
@@ -3444,10 +3576,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the plugin configuration information.</p>
+     * <p>Retrieves the plug-in configuration information.</p>
      * 
      * @param request GetAppPluginConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3483,10 +3615,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the plugin configuration information.</p>
+     * <p>Retrieves the plug-in configuration information.</p>
      * 
      * @param request GetAppPluginConfigRequest
      * @return GetAppPluginConfigResponse
@@ -3570,10 +3702,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information for the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the publish status.</p>
+     * <p>Queries the publishing status.</p>
      * 
      * @param request GetAppPublishStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3617,10 +3749,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information for the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the publish status.</p>
+     * <p>Queries the publishing status.</p>
      * 
      * @param request GetAppPublishStatusRequest
      * @return GetAppPublishStatusResponse
@@ -4527,7 +4659,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the mini programs bound to a site.</p>
@@ -4576,7 +4708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the mini programs bound to a site.</p>
@@ -5772,6 +5904,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
+     * 
+     * @param request ListAppLoginMethodsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAppLoginMethodsResponse
+     */
+    public ListAppLoginMethodsResponse listAppLoginMethodsWithOptions(ListAppLoginMethodsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAppLoginMethods"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAppLoginMethodsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
+     * 
+     * @param request ListAppLoginMethodsRequest
+     * @return ListAppLoginMethodsResponse
+     */
+    public ListAppLoginMethodsResponse listAppLoginMethods(ListAppLoginMethodsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listAppLoginMethodsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the configuration information of code generation plug-ins.</p>
      * 
      * <b>summary</b> : 
@@ -6008,10 +6198,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information about application instances.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the release history.</p>
+     * <p>Queries the publish history.</p>
      * 
      * @param request ListAppPublishHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6087,10 +6277,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information about application instances.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the release history.</p>
+     * <p>Queries the publish history.</p>
      * 
      * @param request ListAppPublishHistoryRequest
      * @return ListAppPublishHistoryResponse
@@ -7694,7 +7884,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * <b>summary</b> : 
      * <p>Publishes an application instance.</p>
@@ -7789,7 +7979,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * <b>summary</b> : 
      * <p>Publishes an application instance.</p>
@@ -9143,6 +9333,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</p>
+     * 
+     * @param request RemoveAppLoginMethodRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveAppLoginMethodResponse
+     */
+    public RemoveAppLoginMethodResponse removeAppLoginMethodWithOptions(RemoveAppLoginMethodRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loginMethodId)) {
+            query.put("LoginMethodId", request.loginMethodId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveAppLoginMethod"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveAppLoginMethodResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</p>
+     * 
+     * @param request RemoveAppLoginMethodRequest
+     * @return RemoveAppLoginMethodResponse
+     */
+    public RemoveAppLoginMethodResponse removeAppLoginMethod(RemoveAppLoginMethodRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeAppLoginMethodWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
@@ -9381,6 +9629,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ReportChannelPublishResultResponse reportChannelPublishResult(ReportChannelPublishResultRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.reportChannelPublishResultWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</p>
+     * 
+     * @param request ReportGenerationTargetRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ReportGenerationTargetResponse
+     */
+    public ReportGenerationTargetResponse reportGenerationTargetWithOptions(ReportGenerationTargetRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.eventId)) {
+            query.put("EventId", request.eventId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.generationTarget)) {
+            query.put("GenerationTarget", request.generationTarget);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerAppId)) {
+            query.put("ProviderAppId", request.providerAppId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerTaskId)) {
+            query.put("ProviderTaskId", request.providerTaskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ReportGenerationTarget"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ReportGenerationTargetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</p>
+     * 
+     * @param request ReportGenerationTargetRequest
+     * @return ReportGenerationTargetResponse
+     */
+    public ReportGenerationTargetResponse reportGenerationTarget(ReportGenerationTargetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.reportGenerationTargetWithOptions(request, runtime);
     }
 
     /**
@@ -10127,6 +10441,90 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</p>
+     * 
+     * @param tmpReq StartAppInstanceLoginForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StartAppInstanceLoginForPartnerResponse
+     */
+    public StartAppInstanceLoginForPartnerResponse startAppInstanceLoginForPartnerWithOptions(StartAppInstanceLoginForPartnerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        StartAppInstanceLoginForPartnerShrinkRequest request = new StartAppInstanceLoginForPartnerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.identifier)) {
+            request.identifierShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.identifier, "Identifier", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
+            query.put("AppId", request.appId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.browserBinding)) {
+            query.put("BrowserBinding", request.browserBinding);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contractVersion)) {
+            query.put("ContractVersion", request.contractVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.identifierShrink)) {
+            query.put("Identifier", request.identifierShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loginAttemptId)) {
+            query.put("LoginAttemptId", request.loginAttemptId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StartAppInstanceLoginForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StartAppInstanceLoginForPartnerResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</p>
+     * 
+     * @param request StartAppInstanceLoginForPartnerRequest
+     * @return StartAppInstanceLoginForPartnerResponse
+     */
+    public StartAppInstanceLoginForPartnerResponse startAppInstanceLoginForPartner(StartAppInstanceLoginForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.startAppInstanceLoginForPartnerWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
@@ -10693,7 +11091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information of an application instance.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
      * <p>Changes the specifications of a website builder instance.</p>
@@ -10784,7 +11182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information of an application instance.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
      * <p>Changes the specifications of a website builder instance.</p>
@@ -11079,7 +11477,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the binding information for a mini program.</p>
+     * <p>Updates the binding information of a mini program.</p>
      * 
      * @param request UpdateMiniAppBindingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11123,7 +11521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the binding information for a mini program.</p>
+     * <p>Updates the binding information of a mini program.</p>
      * 
      * @param request UpdateMiniAppBindingRequest
      * @return UpdateMiniAppBindingResponse
@@ -11519,5 +11917,117 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UploadMaterialFileForAdminResponse uploadMaterialFileForAdmin(UploadMaterialFileForAdminRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.uploadMaterialFileForAdminWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</p>
+     * 
+     * @param tmpReq VerifyAppInstanceLoginForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return VerifyAppInstanceLoginForPartnerResponse
+     */
+    public VerifyAppInstanceLoginForPartnerResponse verifyAppInstanceLoginForPartnerWithOptions(VerifyAppInstanceLoginForPartnerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        VerifyAppInstanceLoginForPartnerShrinkRequest request = new VerifyAppInstanceLoginForPartnerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.input)) {
+            request.inputShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.input, "Input", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.proof)) {
+            request.proofShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.proof, "Proof", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
+            query.put("AppId", request.appId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.browserBinding)) {
+            query.put("BrowserBinding", request.browserBinding);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.challengeId)) {
+            query.put("ChallengeId", request.challengeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contractVersion)) {
+            query.put("ContractVersion", request.contractVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedGeneration)) {
+            query.put("ExpectedGeneration", request.expectedGeneration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.flowId)) {
+            query.put("FlowId", request.flowId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inputShrink)) {
+            query.put("Input", request.inputShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loginAttemptId)) {
+            query.put("LoginAttemptId", request.loginAttemptId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.method)) {
+            query.put("Method", request.method);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.proofShrink)) {
+            query.put("Proof", request.proofShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remember)) {
+            query.put("Remember", request.remember);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.step)) {
+            query.put("Step", request.step);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "VerifyAppInstanceLoginForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new VerifyAppInstanceLoginForPartnerResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</p>
+     * 
+     * @param request VerifyAppInstanceLoginForPartnerRequest
+     * @return VerifyAppInstanceLoginForPartnerResponse
+     */
+    public VerifyAppInstanceLoginForPartnerResponse verifyAppInstanceLoginForPartner(VerifyAppInstanceLoginForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.verifyAppInstanceLoginForPartnerWithOptions(request, runtime);
     }
 }
