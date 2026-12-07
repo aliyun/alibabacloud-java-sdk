@@ -11,11 +11,11 @@ public class TagResourcesRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The resource ID. Valid values: 1 to 50.</p>
+     * <p>The resource IDs. You can specify 1 to 50 resource IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>03e08484f0</p>
+     * <p>[&quot;03e08484f0&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -23,8 +23,8 @@ public class TagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>filesystem: File system.</li>
-     * <li>accesspoint: Access point.</li>
+     * <li>filesystem: file system</li>
+     * <li>accesspoint: access point</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -35,7 +35,7 @@ public class TagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.</p>
+     * <p>The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Tag")
@@ -83,10 +83,10 @@ public class TagResourcesRequest extends TeaModel {
          * <p>The tag key.</p>
          * <p>Limits:</p>
          * <ul>
-         * <li>Cannot be empty or an empty string. </li>
-         * <li>Maximum length: 128 characters.</li>
-         * <li>Cannot start with <code>aliyun</code> or <code>acs:</code>.</li>
-         * <li>Cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>It cannot be empty or an empty string. </li>
+         * <li>It can be up to 128 characters in length.</li>
+         * <li>It cannot start with <code>aliyun</code> or <code>acs:</code>.</li>
+         * <li>It cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -100,8 +100,8 @@ public class TagResourcesRequest extends TeaModel {
          * <p>The tag value.</p>
          * <p>Limits:</p>
          * <ul>
-         * <li>Maximum length: 128 characters.</li>
-         * <li>Cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>It can be up to 128 characters in length.</li>
+         * <li>It cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

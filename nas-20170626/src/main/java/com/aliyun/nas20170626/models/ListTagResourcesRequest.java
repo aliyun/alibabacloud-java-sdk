@@ -18,7 +18,7 @@ public class ListTagResourcesRequest extends TeaModel {
      * <p>The ID of the target resource. Valid values of N: 1 to 50.</p>
      * 
      * <strong>example:</strong>
-     * <p>03e08484f0</p>
+     * <p>[&quot;03e08484f0&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -26,8 +26,8 @@ public class ListTagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>filesystem: file system</li>
-     * <li>accesspoint: access point</li>
+     * <li>filesystem: file system.</li>
+     * <li>accesspoint: access point.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -38,7 +38,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The array of tags. Array length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.</p>
+     * <p>The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.</p>
      */
     @NameInMap("Tag")
     public java.util.List<ListTagResourcesRequestTag> tag;
@@ -85,10 +85,10 @@ public class ListTagResourcesRequest extends TeaModel {
          * <p>The tag key.</p>
          * <p>Limits:</p>
          * <ul>
-         * <li>It cannot be empty or an empty string. </li>
-         * <li>It can be up to 128 characters in length.</li>
-         * <li>It cannot start with <code>aliyun</code> or <code>acs:</code>.</li>
-         * <li>It cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The key cannot be empty or an empty string. </li>
+         * <li>The key can be up to 128 characters in length.</li>
+         * <li>The key cannot start with <code>aliyun</code> or <code>acs:</code>.</li>
+         * <li>The key cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -101,8 +101,8 @@ public class ListTagResourcesRequest extends TeaModel {
          * <p>The tag value.</p>
          * <p>Limits:</p>
          * <ul>
-         * <li>It can be up to 128 characters in length.</li>
-         * <li>It cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The value can be up to 128 characters in length.</li>
+         * <li>The value cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>

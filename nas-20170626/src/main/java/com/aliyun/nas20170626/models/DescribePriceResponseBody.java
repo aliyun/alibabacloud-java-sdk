@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePriceResponseBody extends TeaModel {
     /**
-     * <p>The price information, including the order price, commodity details, and discount rules.</p>
+     * <p>The pricing information, including the order price, commodity details, and discount rules.</p>
      */
     @NameInMap("Price")
     public DescribePriceResponseBodyPrice price;
@@ -361,7 +361,7 @@ public class DescribePriceResponseBody extends TeaModel {
 
     public static class DescribePriceResponseBodyPrice extends TeaModel {
         /**
-         * <p>The order price information.</p>
+         * <p>The order pricing information.</p>
          */
         @NameInMap("Order")
         public DescribePriceResponseBodyPriceOrder order;

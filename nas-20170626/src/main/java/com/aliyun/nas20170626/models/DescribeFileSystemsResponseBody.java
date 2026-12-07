@@ -17,7 +17,7 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of file systems on each page.</p>
+     * <p>The number of file systems per page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -562,6 +562,59 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>10240</p>
+         */
+        @NameInMap("ReadCacheCapacity")
+        public Long readCacheCapacity;
+
+        /**
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("Status")
+        public String status;
+
+        /**
+         * <strong>example:</strong>
+         * <p>2020-01-05T16:00:00Z</p>
+         */
+        @NameInMap("UpdateTime")
+        public String updateTime;
+
+        public static DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache build(java.util.Map<String, ?> map) throws Exception {
+            DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache self = new DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache setReadCacheCapacity(Long readCacheCapacity) {
+            this.readCacheCapacity = readCacheCapacity;
+            return this;
+        }
+        public Long getReadCacheCapacity() {
+            return this.readCacheCapacity;
+        }
+
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache setUpdateTime(String updateTime) {
+            this.updateTime = updateTime;
+            return this;
+        }
+        public String getUpdateTime() {
+            return this.updateTime;
+        }
+
+    }
+
     public static class DescribeFileSystemsResponseBodyFileSystemsFileSystemRedundancyVSwitchIds extends TeaModel {
         @NameInMap("RedundancyVSwitchId")
         public java.util.List<String> redundancyVSwitchId;
@@ -734,6 +787,9 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
 
         @NameInMap("QuorumVswId")
         public String quorumVswId;
+
+        @NameInMap("ReadCache")
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache readCache;
 
         /**
          * <strong>example:</strong>
@@ -957,6 +1013,14 @@ public class DescribeFileSystemsResponseBody extends TeaModel {
         }
         public String getQuorumVswId() {
             return this.quorumVswId;
+        }
+
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystem setReadCache(DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache readCache) {
+            this.readCache = readCache;
+            return this;
+        }
+        public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache getReadCache() {
+            return this.readCache;
         }
 
         public DescribeFileSystemsResponseBodyFileSystemsFileSystem setRedundancyType(String redundancyType) {

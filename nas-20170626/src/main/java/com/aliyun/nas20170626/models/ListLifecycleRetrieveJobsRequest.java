@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLifecycleRetrieveJobsRequest extends TeaModel {
     /**
-     * <p>The file system ID.</p>
+     * <p>The ID of the file system.</p>
      * 
      * <strong>example:</strong>
      * <p>31a8e4****</p>
@@ -14,8 +14,8 @@ public class ListLifecycleRetrieveJobsRequest extends TeaModel {
     public String fileSystemId;
 
     /**
-     * <p>The page number of the list.</p>
-     * <p>Start value (default value): 1.</p>
+     * <p>The page number.</p>
+     * <p>Starting value (default value): 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class ListLifecycleRetrieveJobsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of data retrieval tasks on each page.</p>
+     * <p>The number of data retrieval tasks per page.</p>
      * <p>Valid values: 1 to 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -50,14 +50,14 @@ public class ListLifecycleRetrieveJobsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The storage class. Valid values:</p>
+     * <p>The tiered storage type. Valid values:</p>
      * <ul>
      * <li>InfrequentAccess: IA storage class.</li>
-     * <li>Archive: Archive storage class.<blockquote>
-     * <p>If StorageType is not specified, data retrieval tasks of all storage classes are returned.</p>
-     * </blockquote>
-     * </li>
+     * <li>Archive: Archive storage class.</li>
      * </ul>
+     * <blockquote>
+     * <p>If StorageType is not specified, data retrieval tasks of all storage types are returned.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>InfrequentAccess</p>
