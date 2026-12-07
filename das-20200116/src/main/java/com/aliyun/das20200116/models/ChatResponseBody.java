@@ -41,7 +41,7 @@ public class ChatResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>Specifies whether the content is incremental.</p>
+     * <p>Indicates whether the content is incremental.</p>
      * 
      * <strong>example:</strong>
      * <p>hello</p>
@@ -59,7 +59,7 @@ public class ChatResponseBody extends TeaModel {
     public String kind;
 
     /**
-     * <p>The display name of the sub-agent for STEP_STARTED.</p>
+     * <p>The display name of the child agent for STEP_STARTED.</p>
      * 
      * <strong>example:</strong>
      * <p>SQL performance diagnostics</p>
@@ -95,7 +95,7 @@ public class ChatResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The original ID of the tool call.</p>
+     * <p>The originating ID of the tool call.</p>
      * 
      * <strong>example:</strong>
      * <p>ag-xxxx</p>
@@ -140,7 +140,7 @@ public class ChatResponseBody extends TeaModel {
     public String runId;
 
     /**
-     * <p>The name of the execution step.</p>
+     * <p>The execution step name.</p>
      * 
      * <strong>example:</strong>
      * <p>sub_agent_performance_diagnose_mysql</p>
@@ -185,7 +185,7 @@ public class ChatResponseBody extends TeaModel {
     public Long timestamp;
 
     /**
-     * <p>The fault that occurs when you invoke tool calling.</p>
+     * <p>The fault that occurred during the tool calling invoke.</p>
      * 
      * <strong>example:</strong>
      * <p>error</p>
@@ -194,7 +194,7 @@ public class ChatResponseBody extends TeaModel {
     public String toolCallError;
 
     /**
-     * <p>The ID of the tool calling to invoke.</p>
+     * <p>The tool calling invoke ID.</p>
      * 
      * <strong>example:</strong>
      * <p>call_edf9cdb69e0e4c9796a6a5a6</p>

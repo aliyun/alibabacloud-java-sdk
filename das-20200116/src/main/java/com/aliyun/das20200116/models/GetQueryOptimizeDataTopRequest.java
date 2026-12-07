@@ -7,12 +7,9 @@ public class GetQueryOptimizeDataTopRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><p><strong>MySQL</strong></p>
-     * </li>
-     * <li><p><strong>PolarDBMySQL</strong></p>
-     * </li>
-     * <li><p><strong>PostgreSQL</strong></p>
-     * </li>
+     * <li><strong>MySQL</strong></li>
+     * <li><strong>PolarDBMySQL</strong></li>
+     * <li><strong>PostgreSQL</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +20,7 @@ public class GetQueryOptimizeDataTopRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The instance IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The instance IDs. Separate multiple instance IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rm-2ze8g2am97624****</p>
@@ -32,18 +29,15 @@ public class GetQueryOptimizeDataTopRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The region in which the instance resides. Valid values:</p>
+     * <p>The region where the instance resides. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-china</strong>: Chinese mainland</p>
-     * </li>
-     * <li><p><strong>cn-hongkong</strong>: China (Hong Kong)</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: Singapore</p>
-     * </li>
+     * <li><strong>cn-china</strong>: the Chinese mainland.</li>
+     * <li><strong>cn-hongkong</strong>: Hong Kong (China).</li>
+     * <li><strong>ap-southeast-1</strong>: Singapore.</li>
      * </ul>
-     * <p>This parameter takes effect only if <strong>InstanceIds</strong> is left empty. If you leave <strong>InstanceIds</strong> empty, the system obtains data from the region set by <strong>Region</strong>. By default, Region is set to <strong>cn-china</strong>. If you specify <strong>InstanceIds</strong>, <strong>Region</strong> does not take effect and the system obtains data from the region in which the first specified instance resides.\<em>\</em>\<em>\</em></p>
+     * <p>This parameter takes effect only when the <strong>InstanceIds</strong> request parameter is left empty. If the <strong>InstanceIds</strong> request parameter is left empty, data is retrieved based on the region specified by the <strong>Region</strong> parameter. By default, the system sets the region to <strong>cn-china</strong>. If the <strong>InstanceIds</strong> request parameter is not empty, data is retrieved based on the region of the first instance specified by <strong>InstanceIds</strong>, regardless of whether the <strong>Region</strong> parameter is specified.</p>
      * <blockquote>
-     * <p>Set this parameter to <strong>cn-china</strong> for all your instances that reside in the regions in the Chinese mainland.</p>
+     * <p>For instances created in regions in the Chinese mainland, set this parameter to <strong>cn-china</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,7 +56,7 @@ public class GetQueryOptimizeDataTopRequest extends TeaModel {
     public String tagNames;
 
     /**
-     * <p>The time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The date when the data is queried. Specify the time in the UNIX timestamp format. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,12 +66,10 @@ public class GetQueryOptimizeDataTopRequest extends TeaModel {
     public String time;
 
     /**
-     * <p>The type of instances that you want to query. Valid values:</p>
+     * <p>The type of the list to query. Valid values:</p>
      * <ul>
-     * <li><p><strong>RED</strong>: the best-performing instances</p>
-     * </li>
-     * <li><p><strong>BLACK</strong>: the worst-performing instances</p>
-     * </li>
+     * <li><strong>RED</strong>: Best-performing Instances.</li>
+     * <li><strong>BLACK</strong>: Worst-performing Instances.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

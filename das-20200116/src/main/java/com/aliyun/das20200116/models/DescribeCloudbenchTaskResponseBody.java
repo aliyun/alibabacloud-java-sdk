@@ -103,7 +103,7 @@ public class DescribeCloudbenchTaskResponseBody extends TeaModel {
          * <p>The archiving task ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;202105211430070112231480820340758****</p>
+         * <p>&quot;202105211430070112231480820340758****</p>
          */
         @NameInMap("ArchiveJobId")
         public String archiveJobId;

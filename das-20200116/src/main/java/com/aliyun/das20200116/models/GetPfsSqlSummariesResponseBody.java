@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPfsSqlSummariesResponseBody extends TeaModel {
     /**
-     * <p>Response status code.</p>
+     * <p>The response status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,15 +14,15 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
     public Long code;
 
     /**
-     * <p>Response data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetPfsSqlSummariesResponseBodyData data;
 
     /**
-     * <p>Response message.</p>
+     * <p>The response message.</p>
      * <blockquote>
-     * <p>If the request succeeds, this parameter returns <strong>Successful</strong>. If it fails, it returns error details such as an error code.</p>
+     * <p>If the request is successful, this parameter returns <strong>Successful</strong>. If the request fails, this parameter returns the exception information, such as the error code.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>54F3DBAE-9420-511A-9C29-265E8C04****</p>
@@ -41,12 +41,10 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Succeeded.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
 
     public static class GetPfsSqlSummariesResponseBodyDataList extends TeaModel {
         /**
-         * <p>Average SQL execution duration, in milliseconds.</p>
+         * <p>The average SQL execution duration. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1717</p>
@@ -111,7 +109,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double avgLatency;
 
         /**
-         * <p>Total number of executions.</p>
+         * <p>The total number of executions.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>
@@ -120,7 +118,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>Percentage of total executions.</p>
+         * <p>The proportion of executions.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0586</p>
@@ -129,7 +127,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double countRate;
 
         /**
-         * <p>Ratio of CPU execution time to total SQL execution time.</p>
+         * <p>The ratio of the CPU execution time to the total SQL execution time.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -138,7 +136,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double cpuRate;
 
         /**
-         * <p>CPU runtime, in milliseconds.</p>
+         * <p>The CPU execution time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -147,7 +145,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double cpuTime;
 
         /**
-         * <p>Data read time, in milliseconds.</p>
+         * <p>The readable data timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -156,7 +154,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double dataReadTime;
 
         /**
-         * <p>Number of readable data nodes.</p>
+         * <p>The number of readable data nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -165,7 +163,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer dataReads;
 
         /**
-         * <p>Data write time, in milliseconds.</p>
+         * <p>The data write time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -174,7 +172,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double dataWriteTime;
 
         /**
-         * <p>Number of writable data nodes.</p>
+         * <p>The number of writable data nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -183,7 +181,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer dataWrites;
 
         /**
-         * <p>Database name.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>testDB</p>
@@ -192,7 +190,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String db;
 
         /**
-         * <p>Actual runtime, in milliseconds.</p>
+         * <p>The actual execution time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -201,7 +199,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double elapsedTime;
 
         /**
-         * <p>Number of errors.</p>
+         * <p>The number of errors.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -210,7 +208,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long errCount;
 
         /**
-         * <p>First execution time, in Unix time format, in milliseconds.</p>
+         * <p>The first execution time in the UNIX timestamp format. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1659308149000</p>
@@ -219,12 +217,10 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long firstTime;
 
         /**
-         * <p>Indicates whether a full table scan occurred. Valid values:</p>
+         * <p>Specifies whether a full table scan is performed. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Yes.</p>
-         * </li>
-         * <li><p><strong>false</strong>: No.</p>
-         * </li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +230,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Boolean fullScan;
 
         /**
-         * <p>Primary key ID.</p>
+         * <p>The primary key ID.</p>
          * 
          * <strong>example:</strong>
          * <p>26186357</p>
@@ -243,7 +239,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-2ze8g2am97624****</p>
@@ -252,7 +248,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Last update time, in Unix time format, in milliseconds.</p>
+         * <p>The last modification time in the UNIX timestamp format. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1661306520000</p>
@@ -261,7 +257,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long lastTime;
 
         /**
-         * <p>Average lock wait time, in milliseconds.</p>
+         * <p>The average lock wait time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -270,7 +266,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double lockLatencyAvg;
 
         /**
-         * <p>Logical database ID.</p>
+         * <p>The logical database ID.</p>
          * 
          * <strong>example:</strong>
          * <p>58275984</p>
@@ -279,7 +275,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long logicId;
 
         /**
-         * <p>Number of logical nodes.</p>
+         * <p>The number of logical nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -288,7 +284,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long logicReads;
 
         /**
-         * <p>Maximum execution duration, in milliseconds.</p>
+         * <p>The maximum execution duration. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>36.233</p>
@@ -297,7 +293,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double maxLatency;
 
         /**
-         * <p>Number of mutex spins.</p>
+         * <p>The number of mutex spins.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -306,7 +302,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer mutexSpins;
 
         /**
-         * <p>Number of mutex waits.</p>
+         * <p>The number of mutex waits.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -315,9 +311,9 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer mutexWaits;
 
         /**
-         * <p>Node ID.</p>
+         * <p>The node ID.</p>
          * <blockquote>
-         * <p>This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.</p>
+         * <p>This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -327,7 +323,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>Number of physical asynchronous nodes.</p>
+         * <p>The number of physical asynchronous nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -336,7 +332,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long physicalAsyncReads;
 
         /**
-         * <p>Number of physical nodes.</p>
+         * <p>The number of physical nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -345,7 +341,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long physicalReads;
 
         /**
-         * <p>SQL template.</p>
+         * <p>The SQL template.</p>
          * 
          * <strong>example:</strong>
          * <p>select ?</p>
@@ -354,7 +350,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String psql;
 
         /**
-         * <p>Number of redo nodes.</p>
+         * <p>The number of redo nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -363,7 +359,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long redoWrites;
 
         /**
-         * <p>Number of rows affected.</p>
+         * <p>The number of affected rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -372,7 +368,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long rowsAffected;
 
         /**
-         * <p>Average number of rows affected.</p>
+         * <p>The average number of affected rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -381,7 +377,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double rowsAffectedAvg;
 
         /**
-         * <p>Total number of rows scanned.</p>
+         * <p>The total number of scanned rows.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -390,7 +386,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long rowsExamined;
 
         /**
-         * <p>Average number of rows scanned.</p>
+         * <p>The average number of scanned rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -399,7 +395,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double rowsExaminedAvg;
 
         /**
-         * <p>Average number of rows sent.</p>
+         * <p>The average number of sent rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -408,7 +404,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double rowsSendAvg;
 
         /**
-         * <p>Number of rows returned.</p>
+         * <p>The number of returned rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -417,7 +413,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long rowsSent;
 
         /**
-         * <p>Average number of rows returned per SQL statement.</p>
+         * <p>The average number of rows returned per SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>0.52</p>
@@ -426,7 +422,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double rowsSentAvg;
 
         /**
-         * <p>Number of rows sorted.</p>
+         * <p>The number of sorted rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -435,7 +431,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long rowsSorted;
 
         /**
-         * <p>Percentage of total execution duration.</p>
+         * <p>The proportion of the execution duration.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1384</p>
@@ -444,12 +440,10 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double rtRate;
 
         /**
-         * <p>Indicates whether read/write splitting is enabled. Valid values:</p>
+         * <p>Specifies whether read/write splitting is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: Disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: Enabled.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -459,7 +453,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer rwlockOsWaits;
 
         /**
-         * <p>Read/write splitting parameter.</p>
+         * <p>The read/write splitting parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -468,12 +462,10 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer rwlockSpinRounds;
 
         /**
-         * <p>Indicates whether multiple index scans are enabled. Valid values:</p>
+         * <p>Specifies whether multiple index scanning is enabled. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: Disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: Enabled.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -483,9 +475,9 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Integer rwlockSpinWaits;
 
         /**
-         * <p>The average number of connections that perform table scans without using an index.</p>
+         * <p>The average number of joins that perform table scans without using indexes.</p>
          * <blockquote>
-         * <p>Notice: If this parameter value is not 0, carefully check the indexes of the table.</p>
+         * <p>Notice: If the value of this parameter is not 0, carefully check the indexes of the table.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -495,7 +487,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double selectFullJoinAvg;
 
         /**
-         * <p>Average number of range joins.</p>
+         * <p>The average number of range joins.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -504,7 +496,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double selectFullRangeJoinAvg;
 
         /**
-         * <p>Average range selection.</p>
+         * <p>The average selection range.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -513,7 +505,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double selectRangeAvg;
 
         /**
-         * <p>Average number of scans.</p>
+         * <p>The average number of scans.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -522,7 +514,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double selectScanAvg;
 
         /**
-         * <p>Semi-synchronous replication delay, in milliseconds.</p>
+         * <p>The semi-synchronous delay time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.12</p>
@@ -531,7 +523,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double semisyncDelayTime;
 
         /**
-         * <p>Server lock time, in milliseconds.</p>
+         * <p>The server lock time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -540,7 +532,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double serverLockTime;
 
         /**
-         * <p>Number of merge passes required by the sort algorithm.</p>
+         * <p>The number of merge passes that the sorting algorithm must perform.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -549,7 +541,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long sortMergePasses;
 
         /**
-         * <p>Average number of range-based sorts.</p>
+         * <p>The average number of range sorts.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -558,7 +550,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double sortRangeAvg;
 
         /**
-         * <p>Average number of sorted rows.</p>
+         * <p>The average number of sorted rows.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -567,7 +559,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double sortRowsAvg;
 
         /**
-         * <p>Average number of sorted scans.</p>
+         * <p>The average number of sort scans.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -576,7 +568,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double sortScanAvg;
 
         /**
-         * <p>SQL template ID.</p>
+         * <p>The SQL template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2e8147b5ca2dfc640dfd5e43d96a****</p>
@@ -585,14 +577,11 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String sqlId;
 
         /**
-         * <p>SQL type. Valid values:</p>
+         * <p>The SQL type. Valid values:</p>
          * <ul>
-         * <li><p><strong>SELECT</strong></p>
-         * </li>
-         * <li><p><strong>UPDATE</strong></p>
-         * </li>
-         * <li><p><strong>DELETE</strong></p>
-         * </li>
+         * <li><strong>SELECT</strong></li>
+         * <li><strong>UPDATE</strong></li>
+         * <li><strong>DELETE</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -602,22 +591,22 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String sqlType;
 
         /**
-         * <p>Database table names.</p>
+         * <p>The database table name.</p>
          */
         @NameInMap("Tables")
         public java.util.List<String> tables;
 
         /**
-         * <p>Reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>0</p>
          */
         @NameInMap("TimerWaitAvg")
         public Double timerWaitAvg;
 
         /**
-         * <p>Data timestamp in Unix time format, in milliseconds.</p>
+         * <p>The data date in the UNIX timestamp format. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1643040000000</p>
@@ -626,7 +615,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long timestamp;
 
         /**
-         * <p>Number of temporary disk tables.</p>
+         * <p>The number of temporary disk tables.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -635,7 +624,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long tmpDiskTables;
 
         /**
-         * <p>Average number of temporary disk tables.</p>
+         * <p>The average number of temporary disk tables.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -644,7 +633,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double tmpDiskTablesAvg;
 
         /**
-         * <p>Number of temporary tables.</p>
+         * <p>The number of temporary tables.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -653,7 +642,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long tmpTables;
 
         /**
-         * <p>Average number of temporary tables.</p>
+         * <p>The average number of temporary tables.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -662,7 +651,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double tmpTablesAvg;
 
         /**
-         * <p>Total execution duration, in milliseconds.</p>
+         * <p>The total execution duration. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>60913.256</p>
@@ -671,7 +660,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double totalLatency;
 
         /**
-         * <p>Transaction lock time, in milliseconds.</p>
+         * <p>The storage transaction lock time. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -680,7 +669,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Double transactionLockTime;
 
         /**
-         * <p>User ID.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>196278346919****</p>
@@ -689,7 +678,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public String userId;
 
         /**
-         * <p>Number of warnings.</p>
+         * <p>The number of warnings.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1210,7 +1199,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
 
     public static class GetPfsSqlSummariesResponseBodyData extends TeaModel {
         /**
-         * <p>Reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -1219,13 +1208,13 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Object extra;
 
         /**
-         * <p>Detailed information list.</p>
+         * <p>The list of details.</p>
          */
         @NameInMap("List")
         public java.util.List<GetPfsSqlSummariesResponseBodyDataList> list;
 
         /**
-         * <p>Page number.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1234,7 +1223,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long pageNo;
 
         /**
-         * <p>Maximum number of records per page.</p>
+         * <p>The maximum number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1243,7 +1232,7 @@ public class GetPfsSqlSummariesResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>Total number of records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>264</p>

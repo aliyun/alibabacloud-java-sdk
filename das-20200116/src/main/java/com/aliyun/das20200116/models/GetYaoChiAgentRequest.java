@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetYaoChiAgentRequest extends TeaModel {
     /**
-     * <p>Optional. The additional information, which is a JSON string.</p>
+     * <p>The additional information, which is a JSON string. This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -13,6 +13,12 @@ public class GetYaoChiAgentRequest extends TeaModel {
     @NameInMap("ExtraInfo")
     public String extraInfo;
 
+    /**
+     * <p>The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png&quot;]</p>
+     */
     @NameInMap("ImageKeys")
     public String imageKeys;
 
@@ -27,7 +33,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String query;
 
     /**
-     * <p>Optional. The session ID, which is a UUID string. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.</p>
+     * <p>The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</p>
@@ -36,7 +42,7 @@ public class GetYaoChiAgentRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>Optional. The source cloud service. Specifies the cloud service to which the Q&amp;A belongs. Default value: yaochi.</p>
+     * <p>The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&amp;A belongs. If this parameter is not specified, the default value is yaochi.</p>
      * 
      * <strong>example:</strong>
      * <p>yaochi</p>

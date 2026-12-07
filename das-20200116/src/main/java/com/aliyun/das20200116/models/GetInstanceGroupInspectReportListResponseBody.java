@@ -20,7 +20,7 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
     public java.util.List<GetInstanceGroupInspectReportListResponseBodyData> data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned for the request.</p>
      * <blockquote>
      * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an exception message such as an error code is returned.</p>
      * </blockquote>
@@ -100,7 +100,7 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
 
     public static class GetInstanceGroupInspectReportListResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-11 00:39:00</p>
@@ -109,7 +109,16 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The date of diagnosis, in the YYYY-MM-DD format.</p>
+         * <p>The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-30</p>
+         */
+        @NameInMap("EndDate")
+        public String endDate;
+
+        /**
+         * <p>The diagnosis date. The format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-12-10</p>
@@ -127,7 +136,25 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         public String reportId;
 
         /**
-         * <p>The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</p>
+         * <p>The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>monthly</p>
+         */
+        @NameInMap("ReportType")
+        public String reportType;
+
+        /**
+         * <p>The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-01</p>
+         */
+        @NameInMap("StartDate")
+        public String startDate;
+
+        /**
+         * <p>The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -148,6 +175,14 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        public GetInstanceGroupInspectReportListResponseBodyData setEndDate(String endDate) {
+            this.endDate = endDate;
+            return this;
+        }
+        public String getEndDate() {
+            return this.endDate;
+        }
+
         public GetInstanceGroupInspectReportListResponseBodyData setReportDate(String reportDate) {
             this.reportDate = reportDate;
             return this;
@@ -162,6 +197,22 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
         public String getReportId() {
             return this.reportId;
+        }
+
+        public GetInstanceGroupInspectReportListResponseBodyData setReportType(String reportType) {
+            this.reportType = reportType;
+            return this;
+        }
+        public String getReportType() {
+            return this.reportType;
+        }
+
+        public GetInstanceGroupInspectReportListResponseBodyData setStartDate(String startDate) {
+            this.startDate = startDate;
+            return this;
+        }
+        public String getStartDate() {
+            return this.startDate;
         }
 
         public GetInstanceGroupInspectReportListResponseBodyData setStatus(String status) {

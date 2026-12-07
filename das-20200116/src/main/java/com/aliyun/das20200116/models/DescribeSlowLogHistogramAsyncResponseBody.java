@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
     /**
-     * <p>The returned status code.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The AsyncResult<Histogram>.</p>
+     * <p>The returned histogram data for slow query log statistics.</p>
      */
     @NameInMap("Data")
     public DescribeSlowLogHistogramAsyncResponseBodyData data;
 
     /**
-     * <p>The message returned for the request.</p>
+     * <p>The message returned.</p>
      * <blockquote>
      * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
@@ -108,7 +108,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The instance role ID.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -120,7 +120,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The instance role.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -187,7 +187,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The trend metrics.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
          */
         @NameInMap("InsItems")
@@ -196,7 +196,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The instance role.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -272,10 +272,13 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
 
     public static class DescribeSlowLogHistogramAsyncResponseBodyDataData extends TeaModel {
         /**
-         * <p>The average CPU processing time. Unit: seconds.</p>
+         * <p>The average CPU time. Unit: seconds.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[2.306, 1.141, 0.0, 4.538, 1.247, 0.0]</p>
          */
         @NameInMap("AvgCPUTime")
         public java.util.List<Double> avgCPUTime;
@@ -283,14 +286,17 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of scanned documents.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]</p>
          */
         @NameInMap("AvgDocExamined")
         public java.util.List<Double> avgDocExamined;
 
         /**
-         * <p>The average number of fetched rows.</p>
+         * <p>The average number of pulled rows.</p>
          */
         @NameInMap("AvgFrows")
         public java.util.List<Double> avgFrows;
@@ -298,17 +304,23 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of I/O writes.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[384, 256, 0, 207030, 4, 256]</p>
          */
         @NameInMap("AvgIOWrites")
         public java.util.List<Double> avgIOWrites;
 
         /**
-         * <p>The average number of scanned index rows.</p>
+         * <p>The average number of scanned index keys.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]</p>
          */
         @NameInMap("AvgKeysExamined")
         public java.util.List<Double> avgKeysExamined;
@@ -316,14 +328,20 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of rows affected by the last statement.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]</p>
          */
         @NameInMap("AvgLastRowsCountAffected")
         public java.util.List<Double> avgLastRowsCountAffected;
 
         /**
          * <p>The average lock wait time, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.051, 0.0, 0.3357, 0.755, 0.324, 0.814]</p>
          */
         @NameInMap("AvgLockTime")
         public java.util.List<Double> avgLockTime;
@@ -331,8 +349,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of logical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]</p>
          */
         @NameInMap("AvgLogicalIOReads")
         public java.util.List<Double> avgLogicalIOReads;
@@ -340,8 +361,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of physical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]</p>
          */
         @NameInMap("AvgPhysicalIOReads")
         public java.util.List<Double> avgPhysicalIOReads;
@@ -349,8 +373,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of returned rows.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]</p>
          */
         @NameInMap("AvgReturnNum")
         public java.util.List<Double> avgReturnNum;
@@ -364,26 +391,38 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The average number of affected rows.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.593, 2.306, 1.141, 14.115, 0.0, 1.783, 0.0, 1.972]</p>
          */
         @NameInMap("AvgRowsCountAffected")
         public java.util.List<Double> avgRowsCountAffected;
 
         /**
          * <p>The average number of scanned rows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[256.0, 256.3333, 512.0, 370860.1111, 0.0, 1.0]</p>
          */
         @NameInMap("AvgRowsExamined")
         public java.util.List<Double> avgRowsExamined;
 
         /**
          * <p>The average number of returned rows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[128.0, 0.0, 256.0, 25878.75, 192.0, 72.7778]</p>
          */
         @NameInMap("AvgRowsSent")
         public java.util.List<Double> avgRowsSent;
 
         /**
          * <p>The average execution duration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.593, 2.306, 1.141, 0.0, 1.5127, 1.247]</p>
          */
         @NameInMap("AvgRt")
         public java.util.List<Double> avgRt;
@@ -395,10 +434,13 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         public java.util.List<Double> avgScnt;
 
         /**
-         * <p>The CPU processing time. Unit: seconds.</p>
+         * <p>The CPU time. Unit: seconds.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.051, 1.007, 0.755, 0.0, 0.05, 0.656]</p>
          */
         @NameInMap("CPUTime")
         public java.util.List<Double> CPUTime;
@@ -412,16 +454,19 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of scanned documents.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("DocExamined")
         public java.util.List<Long> docExamined;
 
         /**
-         * <p>The number of rows fetched by the compute nodes (CN) of a PolarDB-X 2.0 database instance.</p>
+         * <p>The number of rows pulled by the compute nodes (CN) of a PolarDB-X 2.0 database.</p>
          * <blockquote>
-         * <p>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</p>
+         * <p>Supported only for ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          */
         @NameInMap("Frows")
@@ -430,8 +475,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of I/O writes.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("IOWrites")
         public java.util.List<Long> IOWrites;
@@ -443,10 +491,13 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         public java.util.List<DescribeSlowLogHistogramAsyncResponseBodyDataDataItem> item;
 
         /**
-         * <p>The number of scanned index rows.</p>
+         * <p>The number of scanned index keys.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[384, 256, 0, 207030, 4, 256]</p>
          */
         @NameInMap("KeysExamined")
         public java.util.List<Long> keysExamined;
@@ -454,14 +505,20 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of rows affected by the last statement.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("LastRowsCountAffected")
         public java.util.List<Long> lastRowsCountAffected;
 
         /**
          * <p>The total lock wait time, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.051, 1.007, 0.0, 0.755, 0.096, 0.0]</p>
          */
         @NameInMap("LockTime")
         public java.util.List<Double> lockTime;
@@ -469,17 +526,23 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of logical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[384, 256, 0, 207030, 4, 256]</p>
          */
         @NameInMap("LogicalIOReads")
         public java.util.List<Long> logicalIOReads;
 
         /**
-         * <p>The maximum CPU processing time. Unit: seconds.</p>
+         * <p>The maximum CPU time. Unit: seconds.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[2.306, 1.141, 0.0, 4.538, 1.247, 0.0]</p>
          */
         @NameInMap("MaxCPUTime")
         public java.util.List<Double> maxCPUTime;
@@ -487,14 +550,17 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of scanned documents.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("MaxDocExamined")
         public java.util.List<Long> maxDocExamined;
 
         /**
-         * <p>The maximum number of fetched rows.</p>
+         * <p>The maximum number of pulled rows.</p>
          */
         @NameInMap("MaxFrows")
         public java.util.List<Long> maxFrows;
@@ -502,17 +568,23 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of I/O writes.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 1, 512, 0, 1476678, 24430]</p>
          */
         @NameInMap("MaxIOWrites")
         public java.util.List<Long> maxIOWrites;
 
         /**
-         * <p>The maximum number of scanned index rows.</p>
+         * <p>The maximum number of scanned index keys.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[384, 256, 0, 207030, 4, 256]</p>
          */
         @NameInMap("MaxKeysExamined")
         public java.util.List<Long> maxKeysExamined;
@@ -520,14 +592,20 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of rows affected by the last statement.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[1, 1, 3, 1, 2, 3]</p>
          */
         @NameInMap("MaxLastRowsCountAffected")
         public java.util.List<Long> maxLastRowsCountAffected;
 
         /**
          * <p>The maximum lock wait time, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.051, 1.007, 0.755, 0.0, 0.05, 0.656]</p>
          */
         @NameInMap("MaxLockTime")
         public java.util.List<Double> maxLockTime;
@@ -535,8 +613,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of logical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[124, 2, 24, 251, 191, 721]</p>
          */
         @NameInMap("MaxLogicalIOReads")
         public java.util.List<Long> maxLogicalIOReads;
@@ -544,8 +625,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of physical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[314, 242, 114, 351, 191, 721]</p>
          */
         @NameInMap("MaxPhysicalIOReads")
         public java.util.List<Long> maxPhysicalIOReads;
@@ -553,8 +637,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of returned rows.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("MaxReturnNum")
         public java.util.List<Long> maxReturnNum;
@@ -568,26 +655,38 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The maximum number of affected rows.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[714, 442, 314, 151, 291, 521]</p>
          */
         @NameInMap("MaxRowsCountAffected")
         public java.util.List<Long> maxRowsCountAffected;
 
         /**
          * <p>The maximum number of scanned rows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 1, 512, 0, 1476678, 24430]</p>
          */
         @NameInMap("MaxRowsExamined")
         public java.util.List<Long> maxRowsExamined;
 
         /**
          * <p>The maximum number of returned rows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("MaxRowsSent")
         public java.util.List<Long> maxRowsSent;
 
         /**
          * <p>The maximum execution duration, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1.593, 2.306, 1.141, 14.115, 0.0, 1.972]</p>
          */
         @NameInMap("MaxRt")
         public java.util.List<Double> maxRt;
@@ -601,8 +700,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of physical reads.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[324, 22, 254, 251, 191, 721]</p>
          */
         @NameInMap("PhysicalIOReads")
         public java.util.List<Long> physicalIOReads;
@@ -610,8 +712,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of returned rows.</p>
          * <blockquote>
-         * <p>This field is supported only by ApsaraDB for MongoDB instances.</p>
+         * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 207023, 0, 128, 0, 0]</p>
          */
         @NameInMap("ReturnNum")
         public java.util.List<Long> returnNum;
@@ -619,7 +724,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The total number of rows updated or returned by the compute nodes of a PolarDB-X 2.0 database instance.</p>
          * <blockquote>
-         * <p>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</p>
+         * <p>Supported only for ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          */
         @NameInMap("Rows")
@@ -628,8 +733,11 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The number of affected rows.</p>
          * <blockquote>
-         * <p>Only ApsaraDB RDS for SQL Server instances are supported.</p>
+         * <p>Supported only for ApsaraDB RDS for SQL Server instances.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[34, 42, 14, 51, 91, 71]</p>
          */
         @NameInMap("RowsCountAffected")
         public java.util.List<Long> rowsCountAffected;
@@ -637,35 +745,44 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The total number of scanned rows.</p>
          * <blockquote>
-         * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
+         * <p>This field is currently supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[256, 1, 512, 0, 1476678, 24430]</p>
          */
         @NameInMap("RowsExamined")
         public java.util.List<Long> rowsExamined;
 
         /**
          * <p>The number of returned rows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[384, 256, 0, 207030, 4, 256]</p>
          */
         @NameInMap("RowsSent")
         public java.util.List<Long> rowsSent;
 
         /**
          * <p>The total execution duration, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[2.306, 1.141, 0.0, 4.538, 1.247, 1.972]</p>
          */
         @NameInMap("Rt")
         public java.util.List<Double> rt;
 
         /**
-         * <p>The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database instance.</p>
+         * <p>The number of requests sent to data nodes (DN) by the compute nodes (CN) of a PolarDB-X 2.0 database.</p>
          * <blockquote>
-         * <p>Only ApsaraDB PolarDB-X 2.0 database instances are supported.</p>
+         * <p>Supported only for ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          */
         @NameInMap("Scnt")
         public java.util.List<Long> scnt;
 
         /**
-         * <p>The total number of records queried.</p>
+         * <p>The total number of queried records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -683,7 +800,10 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         public Long totalCount;
 
         /**
-         * <p>The timestamp. This field is used only for relational databases.</p>
+         * <p>This field is used only for relational databases.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1735098480000, 1735098540000, 1735098600000, 1735098660000, 1735098720000, 1735098780000]</p>
          */
         @NameInMap("Ts")
         public java.util.List<Long> ts;
@@ -1150,7 +1270,7 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         public Integer errorCode;
 
         /**
-         * <p>Indicates whether the task is completed.</p>
+         * <p>Indicates whether the operation is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1188,9 +1308,9 @@ public class DescribeSlowLogHistogramAsyncResponseBody extends TeaModel {
         /**
          * <p>The current state. Valid values:</p>
          * <ul>
-         * <li><strong>RUNNING</strong>: The task is running.</li>
-         * <li><strong>SUCCESS</strong>: The task was successful.</li>
-         * <li><strong>FAIL</strong>: The task failed.</li>
+         * <li><strong>RUNNING</strong>: Running.</li>
+         * <li><strong>SUCCESS</strong>: Successful.</li>
+         * <li><strong>FAIL</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

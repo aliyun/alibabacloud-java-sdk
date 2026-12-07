@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceGroupInspectReportListRequest extends TeaModel {
     /**
-     * <p>Optional. The default agent is used by default. Alternatively, you can specify an agent that was generated after DAS Agent was activated or manually created.</p>
+     * <p>Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.</p>
      * 
      * <strong>example:</strong>
      * <p>ag-472T0DxtmjIxxxxx</p>
@@ -14,7 +14,7 @@ public class GetInstanceGroupInspectReportListRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The end time of the query, which is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of the query. Specify a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class GetInstanceGroupInspectReportListRequest extends TeaModel {
     public String reportType;
 
     /**
-     * <p>The start time of the query, which is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of the query. Specify a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

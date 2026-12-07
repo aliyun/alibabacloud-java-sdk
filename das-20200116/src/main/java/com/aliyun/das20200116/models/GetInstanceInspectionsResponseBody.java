@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceInspectionsResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code returned.</p>
+     * <p>The returned status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -22,7 +22,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
     /**
      * <p>The returned message.</p>
      * <blockquote>
-     * <p>If the request was successful, Successful is returned. If the request failed, an error message such as an error code is returned.</p>
+     * <p>If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>B6D17591-B48B-4D31-9CD6-9B9796B2****</p>
@@ -41,12 +41,10 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Specifies whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,14 +100,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
 
     public static class GetInstanceInspectionsResponseBodyDataListAutoFunction extends TeaModel {
         /**
-         * <p>Indicates whether the feature of automatically creating and deleting indexes is enabled. Valid values:</p>
+         * <p>The auto index creation and deletion status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,14 +114,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer autoIndex;
 
         /**
-         * <p>Indicates whether the automatic throttling feature is enabled. Valid values:</p>
+         * <p>The automatic SQL throttling status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,14 +128,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer autoLimitedSql;
 
         /**
-         * <p>Indicates whether the automatic fragment recycling feature is enabled. Valid values:</p>
+         * <p>The automatic fragment reclamation status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,14 +142,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer autoResourceOptimize;
 
         /**
-         * <p>Indicates whether the auto scaling feature is enabled. Valid values:</p>
+         * <p>The automatic elastic scaling status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,14 +156,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer autoScale;
 
         /**
-         * <p>Indicates whether the event subscription feature is enabled. Valid values:</p>
+         * <p>The event subscription status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +218,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
 
     public static class GetInstanceInspectionsResponseBodyDataListInstance extends TeaModel {
         /**
-         * <p>The account ID. You can view the ID of the logon account by moving the pointer over the profile in the Alibaba Cloud management console.</p>
+         * <p>The account ID. You can obtain the logon account ID on the <strong>Security Settings</strong> page of <strong>Account Management</strong> in the Alibaba Cloud Management Console.</p>
          * 
          * <strong>example:</strong>
          * <p>108398049688****</p>
@@ -244,12 +227,10 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>The connection mode of the instance. Valid values:</p>
+         * <p>The access mode of the instance. Valid values:</p>
          * <ul>
-         * <li><p><strong>standard</strong>: standard mode.</p>
-         * </li>
-         * <li><p><strong>safe</strong>: database proxy mode.</p>
-         * </li>
+         * <li><strong>standard</strong>: standard access mode.</li>
+         * <li><strong>safe</strong>: database proxy mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +240,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The CPU specification of the instance. For example, if a value of 8 is returned, the instance has eight CPU cores.</p>
+         * <p>The CPU specifications. For example, a value of 8 indicates 8 CPU cores.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -270,12 +251,9 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         /**
          * <p>The database engine. Valid values:</p>
          * <ul>
-         * <li><p><strong>MySQL</strong></p>
-         * </li>
-         * <li><p><strong>Redis</strong></p>
-         * </li>
-         * <li><p><strong>PolarDBMySQL</strong></p>
-         * </li>
+         * <li><strong>MySQL</strong></li>
+         * <li><strong>Redis</strong></li>
+         * <li><strong>PolarDBMySQL</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -285,7 +263,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The version number of the database engine.</p>
+         * <p>The database engine version.</p>
          * 
          * <strong>example:</strong>
          * <p>8.0</p>
@@ -303,18 +281,15 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String instanceAlias;
 
         /**
-         * <p>The type of the instance on which the database is deployed. Valid values:</p>
+         * <p>The database service to which the instance belongs. Valid values:</p>
          * <ul>
-         * <li><p><strong>RDS</strong>: an Alibaba Cloud database instance.</p>
-         * </li>
-         * <li><p><strong>ECS</strong>: an Elastic Compute Service (ECS) instance on which a self-managed database is deployed.</p>
-         * </li>
-         * <li><p><strong>IDC</strong>: a self-managed database instance that is not deployed on Alibaba Cloud.</p>
+         * <li><strong>RDS</strong>: cloud instances.</li>
+         * <li><strong>ECS</strong>: self-managed instances on ECS instances.</li>
+         * <li><strong>IDC</strong>: self-managed instances in data centers.<blockquote>
+         * <p>IDC refers to a user data center.</p>
+         * </blockquote>
          * </li>
          * </ul>
-         * <blockquote>
-         * <p>The value IDC indicates that the instance is deployed in a data center.</p>
-         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -341,7 +316,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The memory capacity of the database that is deployed on the instance. Unit: MB.</p>
+         * <p>The memory size of the database. Unit: MB.</p>
          * 
          * <strong>example:</strong>
          * <p>32768</p>
@@ -359,7 +334,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The ID of the node on the instance.</p>
+         * <p>The node ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp10usoc1erj7****</p>
@@ -377,7 +352,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The storage space of the instance. Unit: GB.</p>
+         * <p>The storage capacity. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>150</p>
@@ -386,7 +361,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer storage;
 
         /**
-         * <p>The unique identifier of the instance.</p>
+         * <p>The UUID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>hdm_3063db6792965c080a4bcb6e6304****</p>
@@ -395,7 +370,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public String uuid;
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) in which the instance is deployed.</p>
+         * <p>The VPC ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1knt7m55z9exoo7****</p>
@@ -540,29 +515,26 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
 
     public static class GetInstanceInspectionsResponseBodyDataList extends TeaModel {
         /**
-         * <p>Indicates whether the autonomy service is enabled.</p>
+         * <p>The enabling status of autonomy features.</p>
          */
         @NameInMap("AutoFunction")
         public GetInstanceInspectionsResponseBodyDataListAutoFunction autoFunction;
 
         /**
-         * <p>The data returned.</p>
+         * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;data&quot;: { &quot;hasDeadLock&quot;: false, &quot;exceptionTableMap&quot;: {}, &quot;bigTransactionCount&quot;: 0, &quot;cpu&quot;: 4, &quot;isRds&quot;: true, &quot;rdsEnable&quot;: true, &quot;enable&quot;: false, &quot;activeSessions&quot;: [], &quot;bigTransactionList&quot;: [], &quot;bigSessionList&quot;: [ { &quot;blockDuration&quot;: 0, &quot;active&quot;: false, &quot;Time&quot;: 0, &quot;db&quot;: &quot;&quot; },</p>
+         * <p>{}</p>
          */
         @NameInMap("Data")
         public java.util.Map<String, ?> data;
 
         /**
-         * <p>Indicates whether DAS Enterprise Edition is enabled. Valid values:</p>
+         * <p>The DAS Enterprise Edition status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>2</strong>: not supported.</p>
-         * </li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Not supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -572,7 +544,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer enableDasPro;
 
         /**
-         * <p>The end time of the inspection and scoring task. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the task. The value is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
          * <p>The end time must be later than the start time.</p>
          * </blockquote>
@@ -584,7 +556,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The time when the task was created. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation time of the task. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1603247192000</p>
@@ -593,13 +565,13 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Long gmtCreate;
 
         /**
-         * <p>The information about the instance.</p>
+         * <p>The instance information.</p>
          */
         @NameInMap("Instance")
         public GetInstanceInspectionsResponseBodyDataListInstance instance;
 
         /**
-         * <p>The inspection score of the instance.</p>
+         * <p>The inspection score.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -608,13 +580,32 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer score;
 
         /**
-         * <p>The scores that are deducted for the instance.</p>
+         * <p>The details of score deductions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;BigTable&quot;: {
+         *         &quot;score&quot;: -8,
+         *         &quot;metric&quot;: &quot;BigTable&quot;,
+         *         &quot;module&quot;: &quot;InstanceStorage&quot;
+         *     },
+         *     &quot;SlowLogDanger&quot;: {
+         *         &quot;score&quot;: -30,
+         *         &quot;metric&quot;: &quot;SlowLogDanger&quot;,
+         *         &quot;module&quot;: &quot;InstanceSql&quot;
+         *     },
+         *     &quot;ThreadRunningWarning&quot;: {
+         *         &quot;score&quot;: -3,
+         *         &quot;metric&quot;: &quot;ThreadRunningWarning&quot;,
+         *         &quot;module&quot;: &quot;ThreadRunning&quot;
+         *     }
+         * }</p>
          */
         @NameInMap("ScoreMap")
         public java.util.Map<String, ?> scoreMap;
 
         /**
-         * <p>The start time of the inspection and scoring task. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the task. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1608888296000</p>
@@ -623,14 +614,11 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The state of the inspection and scoring task. Valid values:</p>
+         * <p>The inspection task status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: The task is waiting for execution.</p>
-         * </li>
-         * <li><p><strong>1</strong>: The task is in progress.</p>
-         * </li>
-         * <li><p><strong>2</strong>: The task is complete.</p>
-         * </li>
+         * <li><strong>0</strong>: Pending execution.</li>
+         * <li><strong>1</strong>: Executing.</li>
+         * <li><strong>2</strong>: Inspection completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -640,12 +628,10 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Integer state;
 
         /**
-         * <p>The mode in which the inspection and scoring task was initiated. Valid values:</p>
+         * <p>The initiation type of the inspection task. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: automatic mode.</p>
-         * </li>
-         * <li><p><strong>1</strong>: manual mode.</p>
-         * </li>
+         * <li><strong>0</strong>: Automatic.</li>
+         * <li><strong>1</strong>: Manual.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -751,13 +737,13 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
 
     public static class GetInstanceInspectionsResponseBodyData extends TeaModel {
         /**
-         * <p>The detailed information.</p>
+         * <p>The list of details.</p>
          */
         @NameInMap("List")
         public java.util.List<GetInstanceInspectionsResponseBodyDataList> list;
 
         /**
-         * <p>The page number. The value returned is a positive integer. Default value: 1.</p>
+         * <p>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -766,7 +752,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Long pageNo;
 
         /**
-         * <p>The number of entries per page. Default value: 10.</p>
+         * <p>The maximum number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -775,7 +761,7 @@ public class GetInstanceInspectionsResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

@@ -1403,7 +1403,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
          * <p>The details of the SQL statement.</p>
          * 
          * <strong>example:</strong>
-         * <p>SELECT \&quot;Hello, World!\&quot; FROM DUAL</p>
+         * <p>SELECT &quot;Hello, World!&quot; FROM DUAL</p>
          */
         @NameInMap("SQLText")
         public String SQLText;

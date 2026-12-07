@@ -55,7 +55,7 @@ public class EnableSqlConcurrencyControlRequest extends TeaModel {
     /**
      * <p>The keywords that are used to identify the SQL statements that need to be throttled.</p>
      * <blockquote>
-     * <p>If you specify multiple SQL keywords, separate them with tildes (\~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.</p>
+     * <p>If you specify multiple SQL keywords, separate them with tildes (~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

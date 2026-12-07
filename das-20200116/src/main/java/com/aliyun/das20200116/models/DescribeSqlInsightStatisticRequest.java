@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSqlInsightStatisticRequest extends TeaModel {
     /**
-     * <p>The sort order. Default value: <strong>false</strong> (descending order). Valid values:</p>
+     * <p>The sorting order. Default value: <strong>false</strong> (descending order). Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: ascending order.</li>
      * <li><strong>false</strong>: descending order.</li>
@@ -27,7 +27,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String consoleContext;
 
     /**
-     * <p>The name of the database used to filter the results.</p>
+     * <p>The database name used for filtering.</p>
      * <blockquote>
      * <p>In the aggregation storage links of some instances, you can specify multiple database names separated by commas. In other links, you can specify only a single database name.</p>
      * </blockquote>
@@ -39,10 +39,10 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>Specifies whether to populate time series trend data for each statistical result, which corresponds to the <strong>Trend</strong> field in the response. Default value: <strong>true</strong>. Valid values:</p>
+     * <p>Specifies whether to fill time series trend data for each statistical result, which corresponds to the <strong>Trend</strong> field in the response. Default value: <strong>true</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: populates trend data.</li>
-     * <li><strong>false</strong>: does not populate trend data.</li>
+     * <li><strong>true</strong>: fills trend data.</li>
+     * <li><strong>false</strong>: does not fill trend data.</li>
      * </ul>
      * <blockquote>
      * <p>If this parameter is set to true, the system additionally queries data for each time slice for each result, which significantly increases the query overhead. If the trend filling capability is not enabled for the instance, this parameter does not take effect.</p>
@@ -57,10 +57,10 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     /**
      * <p>The end time of the query. The value is a UNIX timestamp in milliseconds. The system rounds up the value to the nearest minute.</p>
      * <blockquote>
-     * <p>The time span between <strong>EndTime</strong> and <strong>StartTime</strong> cannot exceed 7 days. If <strong>EndTime</strong> is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.</p>
+     * <p>The interval between <strong>EndTime</strong> and <strong>StartTime</strong> cannot exceed 7 days. If <strong>EndTime</strong> is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.</p>
      * </blockquote>
      * <blockquote>
-     * <p>Due to delays in data aggregation, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent few minutes may not be queried.</p>
+     * <p>Due to data aggregation delays, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent minutes may not be queried.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -73,19 +73,19 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     /**
      * <p>The list of structured filter conditions. The conditions are passed as key-value pairs. The POP format is <strong>Filters.N.Key</strong> and <strong>Filters.N.Value</strong>. A maximum of 100 pairs can be specified. <strong>Key</strong> is not case-sensitive. Entries with an empty <strong>Value</strong> are ignored. Valid values of <strong>Key</strong> that take effect in this operation:</p>
      * <ul>
-     * <li><strong>keyWord</strong>: the keywords. The keywords are split into multiple words by whitespace characters and take effect together with the <strong>Keyword</strong> parameter.</li>
-     * <li><strong>hostAddress</strong>: the access source addresses. Separate multiple addresses with commas. This key takes effect together with <strong>TemplateId</strong> when <strong>Type</strong> is set to <strong>OriginHost</strong>.</li>
-     * <li><strong>accountName</strong>: the database usernames. Separate multiple usernames with commas.</li>
-     * <li><strong>dbName</strong>: the database names. Separate multiple names with commas. This key takes effect together with the <strong>DbName</strong> parameter.</li>
-     * <li><strong>sqlType</strong>: the SQL statement types. Separate multiple types with commas. This key takes effect together with the <strong>SqlType</strong> parameter.</li>
-     * <li><strong>sqlId</strong>: the SQL template IDs. Separate multiple IDs with commas. This key takes effect together with <strong>TemplateId</strong> when <strong>Type</strong> is set to <strong>SQL</strong>.</li>
+     * <li><strong>keyWord</strong>: the keyword. It is split into multiple words by whitespace characters and takes effect together with the <strong>Keyword</strong> parameter.</li>
+     * <li><strong>hostAddress</strong>: the access source address. Multiple addresses are separated by commas. It takes effect together with <strong>TemplateId</strong> when <strong>Type</strong> is set to <strong>OriginHost</strong>.</li>
+     * <li><strong>accountName</strong>: the database username. Multiple usernames are separated by commas.</li>
+     * <li><strong>dbName</strong>: the database name. Multiple names are separated by commas. It takes effect together with the <strong>DbName</strong> parameter.</li>
+     * <li><strong>sqlType</strong>: the SQL type. Multiple types are separated by commas. It takes effect together with the <strong>SqlType</strong> parameter.</li>
+     * <li><strong>sqlId</strong>: the SQL template ID. Multiple IDs are separated by commas. It takes effect together with <strong>TemplateId</strong> when <strong>Type</strong> is set to <strong>SQL</strong>.</li>
      * <li><strong>insRole</strong>: the primary/secondary role. Valid values are <strong>master</strong> and <strong>slave</strong>. This value is case-sensitive.</li>
      * </ul>
      * <blockquote>
-     * <p>If you specify a <strong>Key</strong> other than the preceding values, the key is ignored.</p>
+     * <p>If you specify a <strong>Key</strong> other than the preceding values, it is ignored.</p>
      * </blockquote>
      * <blockquote>
-     * <p>This parameter takes effect only in the aggregation storage links of some instances. In other links, this parameter is completely ignored.</p>
+     * <p>This parameter takes effect only in the aggregation storage links of some instances. It is completely ignored in other links.</p>
      * </blockquote>
      */
     @NameInMap("Filters")
@@ -94,7 +94,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     /**
      * <p>The database instance ID.</p>
      * <blockquote>
-     * <p>This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for unsupported instances, a fault indicating that the operation is not supported is returned.</p>
+     * <p>This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for them, an unsupported operation error is returned.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -114,7 +114,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The keywords used to retrieve SQL templates by fuzzy match based on the SQL template content. Separate multiple keywords with spaces. The system first performs keyword match to retrieve up to 1,000 corresponding SQL templates, and then performs aggregation statistics based on these templates. If no matching templates are found, an empty list is returned.</p>
+     * <p>The keyword used to retrieve SQL template content through fuzzy match. Separate multiple keywords with spaces. The system first performs a keyword match based on the keywords to obtain the corresponding SQL templates (up to 1,000 templates) and then performs aggregation statistics based on these templates. If no matching template is found, an empty list is returned.</p>
      * <blockquote>
      * <p>This parameter does not take effect when <strong>Type</strong> is set to <strong>SQL</strong> and <strong>TemplateId</strong> is specified.</p>
      * </blockquote>
@@ -126,9 +126,9 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The ID of the node in the instance. This parameter is used to narrow the statistics scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.</p>
+     * <p>The ID of the node in the instance. This parameter is used to narrow the statistical scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.</p>
      * <blockquote>
-     * <p>This parameter is required only for instances that consist of multiple nodes, such as PolarDB-X and Lindorm instances. You can ignore this parameter for single-node instances.</p>
+     * <p>This parameter is required only for multi-node instances such as PolarDB-X and Lindorm. You can ignore this parameter for single-node instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The field by which to sort the results. If this parameter is not specified or an unsupported value is specified, the results are sorted by <strong>rt</strong> (total response time). Valid values:</p>
+     * <p>The field used for sorting. If this parameter is not specified or an unsupported value is specified, the data is sorted by <strong>rt</strong> (total response time). Valid values:</p>
      * <ul>
      * <li>Response time: <strong>rt</strong>, <strong>avgRt</strong>, <strong>maxRt</strong>, <strong>minRt</strong>, and <strong>rtRate</strong>.</li>
      * <li>Executions: <strong>count</strong>, <strong>countRate</strong>, and <strong>timestamp</strong>.</li>
@@ -152,7 +152,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
      * <li>Affected rows (valid only for Lindorm instances): <strong>totalAffectRows</strong> and <strong>avgAffectRows</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p><strong>timestamp</strong> indicates that the results are sorted by data timestamp. The timestamp is a UNIX timestamp in milliseconds.</p>
+     * <p><strong>timestamp</strong> indicates that the data is sorted by data timestamp, which is a UNIX timestamp in milliseconds.</p>
      * </blockquote>
      * <blockquote>
      * <p>Only the first letter is case-insensitive. The remaining characters must exactly match the preceding values. For example, <strong>AvgRt</strong> is valid, but <strong>avgrt</strong> is invalid.</p>
@@ -165,7 +165,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The page number. Pages start from page 1. If this parameter is not specified, the default value 1 is used.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -174,12 +174,12 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of statistical entries to return on each page. If this parameter is not specified, the default value 10 is used. The maximum value is 2000.</p>
+     * <p>The number of statistical entries to return on each page. If this parameter is not specified, the default value is 10. The maximum value is 2000.</p>
      * <blockquote>
      * <p>If the value exceeds 2000, an InvalidParams error is returned instead of being truncated.</p>
      * </blockquote>
      * <blockquote>
-     * <p>When statistics are aggregated by access source or database user (when <strong>Type</strong> is set to <strong>FullRequestOrigin</strong> or <strong>FullRequestUser</strong>), a value greater than 100 is reset to 10 in some aggregation storage links.</p>
+     * <p>When data is aggregated by access source or database user (when <strong>Type</strong> is set to <strong>FullRequestOrigin</strong> or <strong>FullRequestUser</strong>), a value greater than 100 is reset to 10 in some aggregation storage links.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -189,13 +189,13 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the role is automatically parsed based on <strong>InstanceId</strong>. Valid values:</p>
+     * <p>The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the value is automatically parsed based on <strong>InstanceId</strong>. Valid values:</p>
      * <ul>
      * <li><strong>polarx_cn</strong>: PolarDB-X compute node.</li>
      * <li><strong>polarx_dn</strong>: PolarDB-X storage node.</li>
      * </ul>
      * <blockquote>
-     * <p>This value affects the scope of returned fields. For example, <strong>Scnt</strong>, <strong>Rows</strong>, and <strong>Frows</strong> are returned only when the value is <strong>polarx_cn</strong>.</p>
+     * <p>This value affects the filling scope of the returned fields. For example, <strong>Scnt</strong>, <strong>Rows</strong>, and <strong>Frows</strong> are returned only when the value is <strong>polarx_cn</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String role;
 
     /**
-     * <p>The SQL statement type used to filter the results. Valid values:</p>
+     * <p>The SQL type used for filtering. Valid values:</p>
      * <ul>
      * <li><strong>select</strong></li>
      * <li><strong>insert</strong></li>
@@ -213,7 +213,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
      * <li><strong>delete</strong></li>
      * </ul>
      * <blockquote>
-     * <p>The values must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.</p>
+     * <p>The value must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -225,7 +225,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     /**
      * <p>The start time of the query. The value is a UNIX timestamp in milliseconds. The system rounds down the value to the nearest minute.</p>
      * <blockquote>
-     * <p>The start time cannot be more than 30 days before the current time. If the specified start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically adjusted to the enabling time.</p>
+     * <p>The interval between the start time and the current time cannot exceed 30 days. If the start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically converged to the enabling time.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -236,7 +236,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The identifier of the statistics object. The meaning varies based on the value of <strong>Type</strong>. Valid values:</p>
+     * <p>The identifier of the statistical object. The meaning varies based on the value of <strong>Type</strong>. Valid values:</p>
      * <ul>
      * <li>When <strong>Type</strong> is set to <strong>SQL</strong>: specify the SQL template ID, which is the <strong>SqlId</strong> in the response.</li>
      * <li>When <strong>Type</strong> is set to <strong>OriginHost</strong>: specify the access source address.</li>
@@ -256,13 +256,13 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The aggregation or filter dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the statistics are aggregated by SQL template by default. Valid values:</p>
+     * <p>The aggregation or filtering dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the default aggregation dimension is the SQL template. Valid values:</p>
      * <ul>
-     * <li><strong>FullRequestOrigin</strong>: aggregates statistics by access source address.</li>
-     * <li><strong>FullRequestUser</strong>: aggregates statistics by database user.</li>
-     * <li><strong>SQL</strong>: filters statistics by SQL template. You must also specify <strong>TemplateId</strong> as the SQL template ID.</li>
-     * <li><strong>OriginHost</strong>: filters statistics by access source. You must also specify <strong>TemplateId</strong> as the source address.</li>
-     * <li><strong>User</strong>: filters statistics by database user. You must also specify <strong>TemplateId</strong> as the username.</li>
+     * <li><strong>FullRequestOrigin</strong>: aggregates data by access source address.</li>
+     * <li><strong>FullRequestUser</strong>: aggregates data by database user.</li>
+     * <li><strong>SQL</strong>: filters data by SQL template. You must also specify <strong>TemplateId</strong> as the SQL template ID.</li>
+     * <li><strong>OriginHost</strong>: filters data by access source. You must also specify <strong>TemplateId</strong> as the source address.</li>
+     * <li><strong>User</strong>: filters data by database user. You must also specify <strong>TemplateId</strong> as the username.</li>
      * </ul>
      * <blockquote>
      * <p>If you specify a value other than the preceding values, an InvalidParams error is returned.</p>
@@ -425,7 +425,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
 
     public static class DescribeSqlInsightStatisticRequestFilters extends TeaModel {
         /**
-         * <p>The key of the conditional filter. The key is not case-sensitive. For active values, see the metric description of the <strong>Filters</strong> parameter.</p>
+         * <p>The key of the conditional filter. The key is not case-sensitive. For valid values, see the description of the <strong>Filters</strong> parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>sqlType</p>
@@ -434,7 +434,7 @@ public class DescribeSqlInsightStatisticRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Separate multiple values with commas. The specific upper limit depends on the corresponding key.</p>
+         * <p>The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Multiple values are separated by commas. The specific upper limit depends on the corresponding key.</p>
          * 
          * <strong>example:</strong>
          * <p>select</p>

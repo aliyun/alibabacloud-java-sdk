@@ -16,7 +16,7 @@ public class CreateKillInstanceSessionTaskResponseBody extends TeaModel {
     /**
      * <p>The task ID for terminating sessions.</p>
      * <blockquote>
-     * <p>When you invoke this API operation for a PolarDB for MySQL instance with the <strong>NodeId</strong> request parameter left empty (no node ID specified) and the <strong>KillAllSessions</strong> request parameter set to <strong>true</strong> (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as [&quot;f77d535b45405bd462b21caa3ee8\<em>\</em>\<em>\</em>&quot;, &quot;e93ab549abb081eb5dcd5396a29b\<em>\</em>\<em>\</em>&quot;\].</p>
+     * <p>When you invoke this API operation for a PolarDB for MySQL instance with the <strong>NodeId</strong> request parameter left empty (no node ID specified) and the <strong>KillAllSessions</strong> request parameter set to <strong>true</strong> (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as [&quot;f77d535b45405bd462b21caa3ee8****&quot;, &quot;e93ab549abb081eb5dcd5396a29b****&quot;].</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

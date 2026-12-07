@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChatRequest extends TeaModel {
     /**
-     * <p>Optional. The agent ID used for the service. You can specify the agent generated after enabling the DAS agent or a manually created agent. If not specified, the default agent is used.</p>
+     * <p>Optional. The agent ID used for the service. You can specify the agent generated after enabling DAS Agent or a manually created agent. If not specified, the default agent is used.</p>
      * 
      * <strong>example:</strong>
      * <p>ag-472T0DxtmjIxxxxx</p>

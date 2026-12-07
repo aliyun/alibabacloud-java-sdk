@@ -28,7 +28,7 @@ public class GetSqlConcurrencyControlKeywordsFromSqlTextRequest extends TeaModel
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>SELECT * FROM test where name = \&quot;das\&quot;</p>
+     * <p>SELECT * FROM test where name = &quot;das&quot;</p>
      */
     @NameInMap("SqlText")
     public String sqlText;

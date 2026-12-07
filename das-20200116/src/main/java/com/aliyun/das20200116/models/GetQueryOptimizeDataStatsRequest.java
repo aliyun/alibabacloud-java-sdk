@@ -151,7 +151,7 @@ public class GetQueryOptimizeDataStatsRequest extends TeaModel {
      * <li><p><strong>ap-southeast-1</strong>: Singapore</p>
      * </li>
      * </ul>
-     * <p>This parameter takes effect only if <strong>InstanceIds</strong> is left empty. If you leave <strong>InstanceIds</strong> empty, the system obtains data from the region set by <strong>Region</strong>. By default, Region is set to <strong>cn-china</strong>. If you specify <strong>InstanceIds</strong>, <strong>Region</strong> does not take effect and the system obtains data from the region in which the first specified instance resides.\<em>\</em>\<em>\</em></p>
+     * <p>This parameter takes effect only if <strong>InstanceIds</strong> is left empty. If you leave <strong>InstanceIds</strong> empty, the system obtains data from the region set by <strong>Region</strong>. By default, Region is set to <strong>cn-china</strong>. If you specify <strong>InstanceIds</strong>, <strong>Region</strong> does not take effect and the system obtains data from the region in which the first specified instance resides.****</p>
      * <blockquote>
      * <p>Set this parameter to <strong>cn-china</strong> for the instances that are created in the regions in the Chinese mainland.</p>
      * </blockquote>

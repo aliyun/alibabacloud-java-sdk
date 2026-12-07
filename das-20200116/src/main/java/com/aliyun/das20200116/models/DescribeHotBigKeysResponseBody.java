@@ -483,7 +483,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
          * <p>The reason why the big keys sorted by the number of child elements failed to be retrieved.</p>
          * 
          * <strong>example:</strong>
-         * <p>current version doesn\&quot;t support</p>
+         * <p>current version doesn&quot;t support</p>
          */
         @NameInMap("BigKeyMsg")
         public String bigKeyMsg;
@@ -495,7 +495,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
          * <p>The reason why the hot keys sorted by traffic failed to be retrieved.</p>
          * 
          * <strong>example:</strong>
-         * <p>current version doesn\&quot;t support</p>
+         * <p>current version doesn&quot;t support</p>
          */
         @NameInMap("HighTrafficKeyMsg")
         public String highTrafficKeyMsg;
@@ -507,7 +507,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
          * <p>The reason why the hot keys sorted by QPS failed to be retrieved.</p>
          * 
          * <strong>example:</strong>
-         * <p>current version doesn\&quot;t support</p>
+         * <p>current version doesn&quot;t support</p>
          */
         @NameInMap("HotKeyMsg")
         public String hotKeyMsg;
@@ -519,7 +519,7 @@ public class DescribeHotBigKeysResponseBody extends TeaModel {
          * <p>The reason why the big keys sorted by memory usage failed to be retrieved.</p>
          * 
          * <strong>example:</strong>
-         * <p>current version doesn\&quot;t support</p>
+         * <p>current version doesn&quot;t support</p>
          */
         @NameInMap("LargeKeyMsg")
         public String largeKeyMsg;

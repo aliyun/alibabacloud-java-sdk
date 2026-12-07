@@ -124,6 +124,9 @@ public class GetMySQLAllSessionAsyncResponseBody extends TeaModel {
 
         /**
          * <p>The IDs of the sessions that belong to the client IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[14526018, 14525956]</p>
          */
         @NameInMap("ThreadIdList")
         public java.util.List<Long> threadIdList;
@@ -214,6 +217,9 @@ public class GetMySQLAllSessionAsyncResponseBody extends TeaModel {
 
         /**
          * <p>The IDs of the sessions of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[14525727, 14526269]</p>
          */
         @NameInMap("ThreadIdList")
         public java.util.List<Long> threadIdList;
@@ -519,6 +525,9 @@ public class GetMySQLAllSessionAsyncResponseBody extends TeaModel {
 
         /**
          * <p>The IDs of the sessions within the account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[14525727, 14526269]</p>
          */
         @NameInMap("ThreadIdList")
         public java.util.List<Long> threadIdList;

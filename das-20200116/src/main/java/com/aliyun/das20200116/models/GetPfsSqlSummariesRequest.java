@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetPfsSqlSummariesRequest extends TeaModel {
     /**
-     * <p>Sort in ascending order. Default is <strong>false</strong>.</p>
+     * <p>Specifies whether to sort the results in ascending order. Default value: <strong>false</strong>.</p>
      * <ul>
-     * <li><p><strong>true</strong>: Yes.</p>
-     * </li>
-     * <li><p><strong>false</strong>: No.</p>
-     * </li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,9 +18,9 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public Boolean asc;
 
     /**
-     * <p>End time of the query, in Unix timestamp format, in milliseconds.</p>
+     * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * <blockquote>
-     * <p>The end time must be later than the start time. You can query data for any seven-day period within the last 30 days.</p>
+     * <p>The end time must be later than the start time. You can query data for a maximum of seven days within the last month.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +30,7 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Database instance ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf61swc4cru0b****</p>
@@ -41,7 +39,7 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Keywords in the SQL text. Separate multiple keywords with spaces.</p>
+     * <p>The keywords in the SQL text. Separate multiple keywords with spaces.</p>
      * 
      * <strong>example:</strong>
      * <p>select update</p>
@@ -50,9 +48,9 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public String keywords;
 
     /**
-     * <p>Node ID.</p>
+     * <p>The node ID.</p>
      * <blockquote>
-     * <p>Provide a node ID for RDS MySQL Cluster Edition or PolarDB for MySQL database instances.</p>
+     * <p>For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,17 +60,17 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>Field to sort by. Default is <strong>count</strong>.</p>
+     * <p>The field by which to sort the results. Default value: <strong>count</strong>.</p>
      * <ul>
-     * <li><p><strong>count</strong>: Number of executions.</p>
+     * <li><p><strong>count</strong>: the number of executions.</p>
      * </li>
-     * <li><p><strong>avgLatency</strong>: Average execution time.</p>
+     * <li><p><strong>avgLatency</strong>: the average execution time.</p>
      * </li>
-     * <li><p><strong>rowsExamined</strong>: Total number of scanned rows.</p>
+     * <li><p><strong>rowsExamined</strong>: the total number of scanned rows.</p>
      * </li>
-     * <li><p><strong>rowsExaminedAvg</strong>: Average number of scanned rows.</p>
+     * <li><p><strong>rowsExaminedAvg</strong>: the average number of scanned rows.</p>
      * </li>
-     * <li><p><strong>rowsSentAvg</strong>: Average number of returned rows.</p>
+     * <li><p><strong>rowsSentAvg</strong>: the average number of returned rows.</p>
      * </li>
      * </ul>
      * 
@@ -83,7 +81,7 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>Page number for paged queries. Start from 1. Default is 1.</p>
+     * <p>The page number for the paging query. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,7 +90,7 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>Maximum number of records per page for paged queries. Default is 10. Maximum is 100.</p>
+     * <p>The maximum number of records per page for the paging query. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -101,9 +99,9 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>SQL ID.</p>
+     * <p>The SQL ID.</p>
      * <blockquote>
-     * <p>If you specify an SQL ID, the system returns statistics for that SQL ID only. If you leave this parameter empty, the system returns statistics for the entire database instance.</p>
+     * <p>If you specify an SQL ID, the operation queries the full request data for the specified SQL ID. If you leave this parameter empty, the operation queries the full request data for the entire database instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -113,7 +111,7 @@ public class GetPfsSqlSummariesRequest extends TeaModel {
     public String sqlId;
 
     /**
-     * <p>Start time of the query, in Unix timestamp format, in milliseconds.</p>
+     * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1675833788056</p>

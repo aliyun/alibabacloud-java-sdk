@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code returned.</p>
+     * <p>The returned status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The detailed information.</p>
+     * <p>The list of details.</p>
      */
     @NameInMap("Data")
     public GetQueryOptimizeRuleListResponseBodyData data;
@@ -40,10 +40,8 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +97,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
 
     public static class GetQueryOptimizeRuleListResponseBodyDataList extends TeaModel {
         /**
-         * <p>The name of the tag.</p>
+         * <p>The rule name. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>LARGE_ROWS_EXAMINED</p>
@@ -108,7 +106,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -117,7 +115,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         public String ruleId;
 
         /**
-         * <p>The type of the tag. <strong>Predefined</strong> is returned, which indicates that the tag is added by the system.</p>
+         * <p>The rule type. Currently, only <strong>Predefined</strong> (system-defined) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>Predefined</p>
@@ -158,7 +156,7 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
 
     public static class GetQueryOptimizeRuleListResponseBodyData extends TeaModel {
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -167,31 +165,31 @@ public class GetQueryOptimizeRuleListResponseBody extends TeaModel {
         public String extra;
 
         /**
-         * <p>The information about tags.</p>
+         * <p>The list of rules.</p>
          */
         @NameInMap("List")
         public java.util.List<GetQueryOptimizeRuleListResponseBodyDataList> list;
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>1</p>
          */
         @NameInMap("PageNo")
         public Integer pageNo;
 
         /**
-         * <p>A reserved parameter.</p>
+         * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>10</p>
          */
         @NameInMap("PageSize")
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

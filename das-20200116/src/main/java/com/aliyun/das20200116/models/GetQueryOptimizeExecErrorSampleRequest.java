@@ -7,12 +7,9 @@ public class GetQueryOptimizeExecErrorSampleRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><p><strong>MySQL</strong></p>
-     * </li>
-     * <li><p><strong>PolarDBMySQL</strong></p>
-     * </li>
-     * <li><p><strong>PostgreSQL</strong></p>
-     * </li>
+     * <li><strong>MySQL</strong></li>
+     * <li><strong>PolarDBMySQL</strong></li>
+     * <li><strong>PostgreSQL</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +30,7 @@ public class GetQueryOptimizeExecErrorSampleRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The SQL template ID. You can call the <a href="https://help.aliyun.com/document_detail/405235.html">GetQueryOptimizeExecErrorStats</a> operation to obtain the SQL template ID.</p>
+     * <p>The SQL template ID. You can call the <a href="https://help.aliyun.com/document_detail/405235.html">GetQueryOptimizeExecErrorStats</a> operation to query the SQL template ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +40,7 @@ public class GetQueryOptimizeExecErrorSampleRequest extends TeaModel {
     public String sqlId;
 
     /**
-     * <p>The date to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The date when the data is queried. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

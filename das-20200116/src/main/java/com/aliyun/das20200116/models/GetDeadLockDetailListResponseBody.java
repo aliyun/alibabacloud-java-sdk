@@ -159,7 +159,7 @@ public class GetDeadLockDetailListResponseBody extends TeaModel {
          * <p>The logon name of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>sd7402****\\Administrator</p>
+         * <p>sd7402****\Administrator</p>
          */
         @NameInMap("LoginName")
         public String loginName;
@@ -477,7 +477,7 @@ public class GetDeadLockDetailListResponseBody extends TeaModel {
          * <p>The logon name of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>sd7402****\\Administrator</p>
+         * <p>sd7402****\Administrator</p>
          */
         @NameInMap("LoginName")
         public String loginName;

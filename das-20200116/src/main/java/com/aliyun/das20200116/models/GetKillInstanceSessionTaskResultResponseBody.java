@@ -171,7 +171,7 @@ public class GetKillInstanceSessionTaskResultResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>SESSION_IGNORED_USER</strong>: The session of the account does not need to be terminated.</p>
          * </li>
-         * <li><p><strong>SESSION_INTERNAL_USER_OR_COMMAND</strong>: The session is a session initiated by or a command run by an Alibaba Cloud O\&amp;M account.</p>
+         * <li><p><strong>SESSION_INTERNAL_USER_OR_COMMAND</strong>: The session is a session initiated by or a command run by an Alibaba Cloud O&amp;M account.</p>
          * </li>
          * <li><p><strong>SESSION_KILL_TASK_TIMEOUT</strong>: Timeout occurs when the session is terminated.</p>
          * </li>
@@ -318,7 +318,7 @@ public class GetKillInstanceSessionTaskResultResponseBody extends TeaModel {
 
     public static class GetKillInstanceSessionTaskResultResponseBodyData extends TeaModel {
         /**
-         * <p>The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\&amp;M accounts of Alibaba Cloud, and <strong>Binlog Dump</strong> sessions.</p>
+         * <p>The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O&amp;M accounts of Alibaba Cloud, and <strong>Binlog Dump</strong> sessions.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -376,6 +376,9 @@ public class GetKillInstanceSessionTaskResultResponseBody extends TeaModel {
          * <blockquote>
          * <p>If all sessions are terminated, the IDs of all sessions on the instance or node are returned.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[152, 112, 106, 146, 8357323, 5697053, 8357518, 8357519, 14964383]</p>
          */
         @NameInMap("Sessions")
         public java.util.List<Long> sessions;

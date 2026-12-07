@@ -300,7 +300,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Double avgRowsUpdated;
 
         /**
-         * <p>The average execution time per execution, in milliseconds.</p>
+         * <p>The average execution time, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2.499</p>
@@ -311,7 +311,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The average number of scanned rows.</p>
          * <blockquote>
-         * <p>This operation does not return this field. To obtain the average number of scanned rows, use <strong>AvgRowsExamined</strong>.</p>
+         * <p>This operation does not return this field. Use <strong>AvgRowsExamined</strong> for the average number of scanned rows.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -345,7 +345,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Double avgWrites;
 
         /**
-         * <p>The total number of executions for the SQL template within the statistical period.</p>
+         * <p>The total number of executions for the SQL template within the statistical interval.</p>
          * 
          * <strong>example:</strong>
          * <p>127</p>
@@ -354,7 +354,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.</p>
+         * <p>The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0586</p>
@@ -386,7 +386,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The error code returned by the SQL execution.</p>
          * <blockquote>
-         * <p>Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use <strong>ErrorCount</strong>.</p>
+         * <p>Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use <strong>ErrorCount</strong> for error statistics.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -396,7 +396,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The number of execution errors for the SQL template within the statistical period.</p>
+         * <p>The number of execution errors for the SQL template within the statistical interval.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -443,7 +443,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The endpoint of the instance to which the statistical data belongs.</p>
          * <blockquote>
-         * <p>Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.</p>
+         * <p>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -477,7 +477,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Double logicalRead;
 
         /**
-         * <p>The maximum CPU time consumed in a single execution, in microseconds.</p>
+         * <p>The maximum CPU time in a single execution, in microseconds.</p>
          * <blockquote>
          * <p>This is an exclusive metric for SQL Server instances. For other engines, the value is null.</p>
          * </blockquote>
@@ -515,7 +515,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The maximum number of scanned rows in a single execution.</p>
          * <blockquote>
-         * <p>This operation does not return this field. To obtain the number of scanned rows, use <strong>RowsExamined</strong> and <strong>AvgRowsExamined</strong>.</p>
+         * <p>This operation does not return this field. Use <strong>RowsExamined</strong> and <strong>AvgRowsExamined</strong> for the number of scanned rows.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -555,7 +555,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long maxWrites;
 
         /**
-         * <p>The minimum CPU time consumed in a single execution, in microseconds.</p>
+         * <p>The minimum CPU time in a single execution, in microseconds.</p>
          * <blockquote>
          * <p>This is an exclusive metric for SQL Server instances. For other engines, the value is null.</p>
          * </blockquote>
@@ -623,7 +623,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The display alias configured for the source access address.</p>
          * <blockquote>
-         * <p>Returned only when aggregated by access source (when <strong>Type</strong> is <strong>FullRequestOrigin</strong>). In other scenarios, the value is null.</p>
+         * <p>Returned only when aggregated by access source (when <strong>Type</strong> is <strong>FullRequestOrigin</strong>). For other scenarios, the value is null.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -635,7 +635,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The source address of the client that initiated the SQL statement.</p>
          * <blockquote>
-         * <p>When <strong>Type</strong> is <strong>FullRequestOrigin</strong>, this field is the aggregation dimension for the statistics.</p>
+         * <p>When <strong>Type</strong> is <strong>FullRequestOrigin</strong>, this field is the aggregation dimension for the statistic.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -647,7 +647,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The parameter content of the SQL sample.</p>
          * <blockquote>
-         * <p>This operation returns aggregated statistics at the template level and does not return this field.</p>
+         * <p>This operation returns aggregated statistics at the template dimension and does not return this field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -695,7 +695,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The connection port of the instance to which the statistical data belongs.</p>
          * <blockquote>
-         * <p>Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.</p>
+         * <p>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -714,7 +714,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String psql;
 
         /**
-         * <p>The total number of updated and returned rows for PolarDB-X compute nodes.</p>
+         * <p>The total number of updated and returned rows on PolarDB-X compute nodes.</p>
          * <blockquote>
          * <p>This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.</p>
          * </blockquote>
@@ -744,7 +744,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long rowsReturned;
 
         /**
-         * <p>The total execution time of the SQL template within the statistical period, in milliseconds.</p>
+         * <p>The total execution duration for the SQL template within the statistical period, in milliseconds.</p>
          * <blockquote>
          * <p>For PolarDB-X compute nodes (where <strong>Role</strong> is <strong>polarx_cn</strong>) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.</p>
          * </blockquote>
@@ -756,9 +756,9 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Double rt;
 
         /**
-         * <p>The number of times the execution duration exceeded 1 second.</p>
+         * <p>The number of times the SQL statement takes more than 1 second to execute.</p>
          * <blockquote>
-         * <p>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</p>
+         * <p>Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -768,7 +768,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long rtGreaterThanOneSecondCount;
 
         /**
-         * <p>The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.</p>
+         * <p>The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1384</p>
@@ -791,7 +791,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The number of scanned rows for a single SQL statement.</p>
          * <blockquote>
-         * <p>This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics <strong>RowsExamined</strong> and <strong>AvgRowsExamined</strong> instead.</p>
+         * <p>This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics <strong>RowsExamined</strong> and <strong>AvgRowsExamined</strong> instead.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -825,7 +825,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String sql;
 
         /**
-         * <p>The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.</p>
+         * <p>The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.</p>
          * 
          * <strong>example:</strong>
          * <p>651b56fe9418d48edb8fdf0980ec****</p>
@@ -834,7 +834,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String sqlId;
 
         /**
-         * <p>The SQL text after unified processing of parameter values, used in sample data scenarios.</p>
+         * <p>The SQL text with unified processing applied to parameter values, used in sample data scenarios.</p>
          * <blockquote>
          * <p>This operation does not return this field.</p>
          * </blockquote>
@@ -891,7 +891,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The database thread ID that executed the SQL statement.</p>
          * <blockquote>
-         * <p>The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.</p>
+         * <p>The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -901,9 +901,9 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String threadId;
 
         /**
-         * <p>The execution time proportion.</p>
+         * <p>The execution duration proportion.</p>
          * <blockquote>
-         * <p>This operation returns the execution time proportion through <strong>RtRate</strong> and does not return this field.</p>
+         * <p>This operation returns the execution duration proportion through <strong>RtRate</strong> and does not return this field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -915,7 +915,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The data timestamp, which is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>The statistical results are aggregated at the SQL template dimension and do not return this field.</p>
+         * <p>The statistical results are aggregated at the SQL template level and do not return this field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -937,9 +937,9 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long totalAffectRows;
 
         /**
-         * <p>The total execution time of the SQL statement.</p>
+         * <p>The total execution duration of the SQL statement.</p>
          * <blockquote>
-         * <p>This operation does not return this field. Use <strong>Rt</strong> for the total execution time.</p>
+         * <p>This operation does not return this field. Use <strong>Rt</strong> for the total execution duration.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -961,7 +961,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Long totalScanRows;
 
         /**
-         * <p>The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.</p>
+         * <p>The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.</p>
          * <blockquote>
          * <p>This field is returned only when the request parameter <strong>DoFillTrend</strong> is set to <strong>true</strong> and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.</p>
          * </blockquote>
@@ -972,7 +972,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The number of updated rows for a single SQL statement.</p>
          * <blockquote>
-         * <p>This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics <strong>SumRowsUpdated</strong> and <strong>AvgRowsUpdated</strong> instead.</p>
+         * <p>This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics <strong>SumRowsUpdated</strong> and <strong>AvgRowsUpdated</strong> instead.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -984,7 +984,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The database username that executed the SQL statement.</p>
          * <blockquote>
-         * <p>When <strong>Type</strong> is <strong>FullRequestUser</strong>, this field is the aggregation dimension for this statistic.</p>
+         * <p>When <strong>Type</strong> is <strong>FullRequestUser</strong>, this field is the aggregation dimension for the statistical record.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -994,10 +994,10 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public String user;
 
         /**
-         * <p>The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is <strong>1</strong>. Otherwise, the value is <strong>0</strong>. Valid values:</p>
+         * <p>The version of the SQL Explorer data collection link. The value <strong>1</strong> is returned when the instance collects logical read or lock wait data. Otherwise, <strong>0</strong> is returned. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: V0 basic collection link.</li>
-         * <li><strong>1</strong>: V1 collection link, which collects four additional metrics based on V0: <strong>LockWaitTime</strong>, <strong>LogicalRead</strong>, <strong>PhysicalSyncRead</strong>, and <strong>PhysicalAsyncRead</strong>.</li>
+         * <li><strong>1</strong>: V1 collection link, which collects four additional metrics (<strong>LockWaitTime</strong>, <strong>LogicalRead</strong>, <strong>PhysicalSyncRead</strong>, and <strong>PhysicalAsyncRead</strong>) based on V0.</li>
          * </ul>
          * <blockquote>
          * <p>When <strong>0</strong> is returned, the preceding extended metrics have no data.</p>
@@ -1012,7 +1012,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The VPC ID of the instance to which the statistical data belongs.</p>
          * <blockquote>
-         * <p>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</p>
+         * <p>Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1776,7 +1776,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public DescribeSqlInsightStatisticResponseBodyDataData data;
 
         /**
-         * <p>The error code for the failed asynchronous query.</p>
+         * <p>The error code returned when the asynchronous query fails.</p>
          * <blockquote>
          * <p>This field is returned only when the query fails.</p>
          * </blockquote>
@@ -1798,7 +1798,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         public Boolean isFinish;
 
         /**
-         * <p>The error description for the failed asynchronous query.</p>
+         * <p>The error description returned when the asynchronous query fails.</p>
          * <blockquote>
          * <p>This field is returned only when the query fails.</p>
          * </blockquote>
@@ -1824,7 +1824,7 @@ public class DescribeSqlInsightStatisticResponseBody extends TeaModel {
         /**
          * <p>The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.</p>
          * <blockquote>
-         * <p>Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different <strong>ResultId</strong> and triggers a new query.</p>
+         * <p>Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different <strong>ResultId</strong> and triggers a new query.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -374,7 +374,7 @@ public class DescribeSqlLogRecordsResponseBody extends TeaModel {
          * <p>The SQL statement.</p>
          * 
          * <strong>example:</strong>
-         * <p>select resource_id as cluster_id, tpl_name \n\tfrom dbfree_alert_resource_tpl_ref\n\twhere user_id=? and type=\&quot;cluster\&quot; group by resource_id, tpl_name</p>
+         * <p>select resource_id as cluster_id, tpl_name \n\tfrom dbfree_alert_resource_tpl_ref\n\twhere user_id=? and type=&quot;cluster&quot; group by resource_id, tpl_name</p>
          */
         @NameInMap("SqlText")
         public String sqlText;

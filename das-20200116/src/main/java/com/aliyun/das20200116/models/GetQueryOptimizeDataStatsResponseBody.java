@@ -499,7 +499,7 @@ public class GetQueryOptimizeDataStatsResponseBody extends TeaModel {
          * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>1</p>
          */
         @NameInMap("PageNo")
         public Integer pageNo;
@@ -508,7 +508,7 @@ public class GetQueryOptimizeDataStatsResponseBody extends TeaModel {
          * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>10</p>
          */
         @NameInMap("PageSize")
         public Integer pageSize;

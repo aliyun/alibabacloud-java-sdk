@@ -114,7 +114,7 @@ public class DescribeCloudbenchTaskConfigResponseBody extends TeaModel {
          * <p>The stress testing command.</p>
          * 
          * <strong>example:</strong>
-         * <p>java -jar /tmp/das/cloudbench/CloudBenchClient.jar --bench --rocksdb /tmp/das/cloudbench/rocksdb --meta /tmp/das/cloudbench/cl-1621353601000-360****.meta --task_name 2777bba9-a836-49e6-9f70-1c3822fc9239 --result_file /tmp/das/cloudbench/null.result --user cloudb**** --pwd \&quot;cloudbench@<strong><strong>\&quot; --host rm-bp1j5f8s5x26kq79216</strong></strong>.mysql.rds.aliyuncs.com --port 3306 --charset utf8mb4 --interval 1 --bench_time 3600 --rate_factor 1.0 --start_time 1621353601 --rt &gt; /tmp/das/cloudbench/null.log</p>
+         * <p>java -jar /tmp/das/cloudbench/CloudBenchClient.jar --bench --rocksdb /tmp/das/cloudbench/rocksdb --meta /tmp/das/cloudbench/cl-1621353601000-360****.meta --task_name 2777bba9-a836-49e6-9f70-1c3822fc9239 --result_file /tmp/das/cloudbench/null.result --user cloudb**** --pwd &quot;cloudbench@<strong><strong>&quot; --host rm-bp1j5f8s5x26kq79216</strong></strong>.mysql.rds.aliyuncs.com --port 3306 --charset utf8mb4 --interval 1 --bench_time 3600 --rate_factor 1.0 --start_time 1621353601 --rt &gt; /tmp/das/cloudbench/null.log</p>
          */
         @NameInMap("BenchCmd")
         public String benchCmd;
@@ -132,7 +132,7 @@ public class DescribeCloudbenchTaskConfigResponseBody extends TeaModel {
          * <p>The path of the stress testing JAR package in OSS.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://cloudbench-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/CloudBenchClient.jar?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&Expires=1622441372&Signature=28p%2BCe4tNHpr9VPOcHc3Si9iOb">https://cloudbench-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/CloudBenchClient.jar?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&amp;Expires=1622441372&amp;Signature=28p%2BCe4tNHpr9VPOcHc3Si9iOb</a>****</p>
+         * <p><a href="https://cloudbench-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/CloudBenchClient.jar?OSSAccessKeyId=LTAI5tKj****ikkVtupK&Expires=1622441372&Signature=28p%2BCe4tNH****POcHc3Si9iOb">https://cloudbench-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/CloudBenchClient.jar?OSSAccessKeyId=LTAI5tKj****ikkVtupK&amp;Expires=1622441372&amp;Signature=28p%2BCe4tNH****POcHc3Si9iOb</a></p>
          */
         @NameInMap("JarOnOss")
         public String jarOnOss;
@@ -159,7 +159,7 @@ public class DescribeCloudbenchTaskConfigResponseBody extends TeaModel {
          * <p>The name of the metadata file in OSS.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;<a href="https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.meta?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&Expires=1622441372&Signature=Qsehg3tzeA57M%2BIixAbWPWAtvl">https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.meta?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&amp;Expires=1622441372&amp;Signature=Qsehg3tzeA57M%2BIixAbWPWAtvl</a>****</p>
+         * <p>&quot;<a href="https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.meta?OSSAccessKeyId=LTAI5tKj****ikkVtupK&Expires=1622441372&Signature=Qsehg3tzeA57****IixAbWPWAtvl">https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.meta?OSSAccessKeyId=LTAI5tKj****ikkVtupK&amp;Expires=1622441372&amp;Signature=Qsehg3tzeA57****IixAbWPWAtvl</a></p>
          */
         @NameInMap("MetaFileOnOss")
         public String metaFileOnOss;
@@ -177,7 +177,7 @@ public class DescribeCloudbenchTaskConfigResponseBody extends TeaModel {
          * <p>The command for parsing the SQL file.</p>
          * 
          * <strong>example:</strong>
-         * <p>cd /tmp/das/cloudbench &amp;&amp; java -jar CloudBenchClient.jar --parse --threads 32 --file /tmp/das/cloudbench/2777bba9-a836-49e6-9f70-1c3822fc9239.archiveSql --meta /tmp/das/cloudbench/cl-1621353601000-360****.meta --out /tmp/das/cloudbench/cl-1621353601000-360****.sc --parent_patmp/das/cloudbench --source RDS --h /thost rm-bp1j5f8s5x266****.mysql.rds.aliyuncs.com --port 3306 --user cloudb**** --pwd \&quot;cloudbench@****\&quot; --cutSqlLen 8192 --db_black_list=information_schema,test,unknow,null</p>
+         * <p>cd /tmp/das/cloudbench &amp;&amp; java -jar CloudBenchClient.jar --parse --threads 32 --file /tmp/das/cloudbench/2777bba9-a836-49e6-9f70-1c3822fc9239.archiveSql --meta /tmp/das/cloudbench/cl-1621353601000-360****.meta --out /tmp/das/cloudbench/cl-1621353601000-360****.sc --parent_patmp/das/cloudbench --source RDS --h /thost rm-bp1j5f8s5x266****.mysql.rds.aliyuncs.com --port 3306 --user cloudb**** --pwd &quot;cloudbench@****&quot; --cutSqlLen 8192 --db_black_list=information_schema,test,unknow,null</p>
          */
         @NameInMap("ParseCmd")
         public String parseCmd;
@@ -213,7 +213,7 @@ public class DescribeCloudbenchTaskConfigResponseBody extends TeaModel {
          * <p>The name of the full SQL file in OSS.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.sc?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&Expires=1622441372&Signature=LYMADwo%2BRrJeqR3e4d8OlIkVmw">https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.sc?OSSAccessKeyId=LTAI5tKj8B4wikkVtupK****&amp;Expires=1622441372&amp;Signature=LYMADwo%2BRrJeqR3e4d8OlIkVmw</a>****</p>
+         * <p><a href="https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.sc?OSSAccessKeyId=LTAI5tKj****ikkVtupK&Expires=1622441372&Signature=LYMADwo%2BRr****3e4d8OlIkVmw">https://cb-rm-bp1w9g06h560l****.oss-cn-hangzhou.aliyuncs.com/cl-1621353601000-360****.sc?OSSAccessKeyId=LTAI5tKj****ikkVtupK&amp;Expires=1622441372&amp;Signature=LYMADwo%2BRr****3e4d8OlIkVmw</a></p>
          */
         @NameInMap("SqlFileOnOss")
         public String sqlFileOnOss;

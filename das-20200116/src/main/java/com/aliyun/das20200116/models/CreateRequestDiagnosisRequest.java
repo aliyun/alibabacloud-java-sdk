@@ -41,7 +41,7 @@ public class CreateRequestDiagnosisRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>select * from test where name = \&quot;mockUser\&quot;</p>
+     * <p>select * from test where name = &quot;mockUser&quot;</p>
      */
     @NameInMap("Sql")
     public String sql;

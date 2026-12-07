@@ -27,11 +27,11 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     /**
      * <p>The list of accounts whose sessions will not be terminated.</p>
      * <blockquote>
-     * <p>The data is in JSONArray format, such as [\&quot;DatabaseAccount1\&quot;,\&quot;DatabaseAccount2\&quot;\]. Separate multiple database accounts with commas (,).</p>
+     * <p>The data is in JSONArray format, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;db_user1\&quot;,\&quot;db_user2\&quot;]</p>
+     * <p>[&quot;db_user1&quot;,&quot;db_user2&quot;]</p>
      */
     @NameInMap("IgnoredUsers")
     public String ignoredUsers;
@@ -80,7 +80,7 @@ public class CreateKillInstanceSessionTaskRequest extends TeaModel {
     /**
      * <p>The list of session IDs to be terminated.</p>
      * <blockquote>
-     * <p>The data is in JSONArray format, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (terminate all sessions), this list is ignored.</p>
+     * <p>The data is in JSONArray format, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <strong>KillAllSessions</strong> request parameter is set to <strong>true</strong> (terminate all sessions), this list is ignored.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

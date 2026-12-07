@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceInspectionsRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time of the task. The value is a UNIX timestamp in milliseconds.</p>
      * <blockquote>
      * <p>The end time must be later than the start time.</p>
      * </blockquote>
@@ -20,12 +20,9 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><p><strong>MySQL</strong></p>
-     * </li>
-     * <li><p><strong>Redis</strong></p>
-     * </li>
-     * <li><p><strong>PolarDBMySQL</strong></p>
-     * </li>
+     * <li><strong>MySQL</strong></li>
+     * <li><strong>Redis</strong></li>
+     * <li><strong>PolarDB MySQL</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -36,17 +33,14 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The type of the instance on which the database is deployed. Valid values:</p>
+     * <p>The database service to which the instance belongs. Valid values:</p>
      * <ul>
-     * <li><p><strong>RDS</strong>: an Alibaba Cloud database instance.</p>
-     * </li>
-     * <li><p><strong>ECS</strong>: an ECS instance on which a self-managed database is deployed.</p>
-     * </li>
-     * <li><p><strong>IDC</strong>: a self-managed database instance that is not deployed on Alibaba Cloud.</p>
-     * </li>
+     * <li><strong>RDS</strong>: cloud instances.</li>
+     * <li><strong>ECS</strong>: self-managed instances on ECS instances.</li>
+     * <li><strong>IDC</strong>: self-managed instances in data centers.</li>
      * </ul>
      * <blockquote>
-     * <p>The value IDC specifies that the instance is deployed in a data center.</p>
+     * <p>IDC refers to a user data center.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -57,7 +51,7 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String instanceArea;
 
     /**
-     * <p>The page number. The value must be a positive integer. Default value: 1.</p>
+     * <p>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,7 +61,7 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String pageNo;
 
     /**
-     * <p>The number of entries per page. Default value: 10.</p>
+     * <p>The maximum number of entries per page. Default value: 10.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -77,7 +71,7 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aek2eil6npi****</p>
@@ -86,14 +80,11 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The filter condition, which can be specified in one of the following formats:</p>
+     * <p>The filter conditions. You can filter data based on the following conditions:</p>
      * <ul>
-     * <li><p>Specify the ID of a single instance in the {&quot;InstanceId&quot;:&quot;Instance ID&quot;} format.</p>
-     * </li>
-     * <li><p>Specify the IDs of multiple instances in the {&quot;InstanceIds&quot;:[&quot;Instance ID1&quot;,&quot;Instance ID2&quot;]} format. Separate the instance IDs with commas (,).</p>
-     * </li>
-     * <li><p>Specify the region in which the instance resides in the {&quot;region&quot;:&quot;Region of the instance&quot;} format.</p>
-     * </li>
+     * <li>To filter by a single instance ID, use the following format: {&quot;InstanceId&quot;:&quot;Instance ID&quot;}.</li>
+     * <li>To filter by multiple instance IDs, use the following format: {&quot;InstanceIds&quot;:[&quot;Instance ID 1&quot;,&quot;Instance ID 2&quot;]}. Separate multiple instance IDs with commas (,).</li>
+     * <li>To filter by the region where the instance is located, use the following format: {&quot;region&quot;:&quot;Region ID&quot;}.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -103,7 +94,7 @@ public class GetInstanceInspectionsRequest extends TeaModel {
     public String searchMap;
 
     /**
-     * <p>The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time of the task. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

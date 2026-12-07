@@ -7,12 +7,9 @@ public class GetQueryOptimizeSolutionRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><p><strong>MySQL</strong></p>
-     * </li>
-     * <li><p><strong>PolarDBMySQL</strong></p>
-     * </li>
-     * <li><p><strong>PostgreSQL</strong></p>
-     * </li>
+     * <li><strong>MySQL</strong></li>
+     * <li><strong>PolarDBMySQL</strong></li>
+     * <li><strong>PostgreSQL</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +20,7 @@ public class GetQueryOptimizeSolutionRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the instance ID.</p>
+     * <p>Instance ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query instance ID of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-bp1o3z6beqpej****</p>
@@ -32,7 +29,7 @@ public class GetQueryOptimizeSolutionRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The tag ID. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query governance</a>.</p>
+     * <p>The IDs of the rules. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +39,7 @@ public class GetQueryOptimizeSolutionRequest extends TeaModel {
     public String ruleIds;
 
     /**
-     * <p>The SQL template ID. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the SQL template ID.</p>
+     * <p>The ID of the SQL template. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the ID of the SQL template.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

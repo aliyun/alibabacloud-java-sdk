@@ -7,12 +7,9 @@ public class GetQueryOptimizeRuleListRequest extends TeaModel {
     /**
      * <p>The database engine. Valid values:</p>
      * <ul>
-     * <li><p><strong>MySQL</strong></p>
-     * </li>
-     * <li><p><strong>PolarDBMySQL</strong></p>
-     * </li>
-     * <li><p><strong>PostgreSQL</strong></p>
-     * </li>
+     * <li><strong>MySQL</strong></li>
+     * <li><strong>PolarDBMySQL</strong></li>
+     * <li><strong>PostgreSQL</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +20,7 @@ public class GetQueryOptimizeRuleListRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The instance IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The instance IDs. Separate multiple instance IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rm-2ze8g2am97624****</p>
@@ -32,18 +29,15 @@ public class GetQueryOptimizeRuleListRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The region in which the instance resides. Valid values:</p>
+     * <p>The region where the instance resides. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-china</strong>: Chinese mainland</p>
-     * </li>
-     * <li><p><strong>cn-hongkong</strong>: China (Hong Kong)</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: Singapore</p>
-     * </li>
+     * <li><strong>cn-china</strong>: the Chinese mainland.</li>
+     * <li><strong>cn-hongkong</strong>: Hong Kong (China).</li>
+     * <li><strong>ap-southeast-1</strong>: Singapore.</li>
      * </ul>
-     * <p>This parameter takes effect only if <strong>InstanceIds</strong> is left empty. If you leave <strong>InstanceIds</strong> empty, the system obtains data from the region set by <strong>Region</strong>. By default, Region is set to <strong>cn-china</strong>. If you specify <strong>InstanceIds</strong>, <strong>Region</strong> does not take effect and the system obtains data from the region in which the first specified instance resides.\<em>\</em>\<em>\</em></p>
+     * <p>This parameter is valid only when the <strong>InstanceIds</strong> request parameter is empty. If the <strong>InstanceIds</strong> request parameter is empty, data is retrieved based on the region specified by the <strong>Region</strong> parameter, and the default region is <strong>cn-china</strong>. If the <strong>InstanceIds</strong> request parameter is not empty, data is retrieved based on the region of the first instance specified in <strong>InstanceIds</strong>, regardless of the <strong>Region</strong> parameter.</p>
      * <blockquote>
-     * <p>If your instances reside in the regions in the Chinese mainland, set this parameter to <strong>cn-china</strong>.</p>
+     * <p>For instances created in regions in the Chinese mainland, set this parameter to <strong>cn-china</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,7 +47,7 @@ public class GetQueryOptimizeRuleListRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>A reserved parameter.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>

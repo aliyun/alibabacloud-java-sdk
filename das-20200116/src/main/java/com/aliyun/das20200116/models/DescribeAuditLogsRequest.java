@@ -122,6 +122,10 @@ public class DescribeAuditLogsRequest extends TeaModel {
     @NameInMap("LoadWhiteList")
     public Boolean loadWhiteList;
 
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;test&quot;:&quot;test&quot;}</p>
+     */
     @NameInMap("LogQueryOpJson")
     public String logQueryOpJson;
 
@@ -228,7 +232,7 @@ public class DescribeAuditLogsRequest extends TeaModel {
      * <p>The content of the SQL statement.</p>
      * 
      * <strong>example:</strong>
-     * <p>SELECT * FROM test where name = \&quot;das\&quot;</p>
+     * <p>SELECT * FROM test where name = &quot;das&quot;</p>
      */
     @NameInMap("SqlText")
     public String sqlText;
