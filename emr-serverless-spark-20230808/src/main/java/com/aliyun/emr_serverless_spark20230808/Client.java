@@ -2002,7 +2002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a job run.</p>
+     * <p>Retrieves the details of a job run.</p>
      * 
      * @param request GetJobRunRequest
      * @param headers map
@@ -2036,7 +2036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a job run.</p>
+     * <p>Retrieves the details of a job run.</p>
      * 
      * @param request GetJobRunRequest
      * @return GetJobRunResponse
@@ -3827,7 +3827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists secrets.</p>
+     * <p>Lists ciphertexts.</p>
      * 
      * @param request ListSecretValueRequest
      * @param headers map
@@ -3855,7 +3855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists secrets.</p>
+     * <p>Lists ciphertexts.</p>
      * 
      * @param request ListSecretValueRequest
      * @return ListSecretValueResponse

@@ -124,6 +124,24 @@ public class GetJobRunResponseBody extends TeaModel {
         public String inputModality;
 
         /**
+         * <p>The metering item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>context_0-256k_input_token</p>
+         */
+        @NameInMap("itemCode")
+        public String itemCode;
+
+        /**
+         * <p>The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LANGUAGE</p>
+         */
+        @NameInMap("meterKind")
+        public String meterKind;
+
+        /**
          * <p>The name of the model.</p>
          * 
          * <strong>example:</strong>
@@ -131,6 +149,15 @@ public class GetJobRunResponseBody extends TeaModel {
          */
         @NameInMap("modelName")
         public String modelName;
+
+        /**
+         * <p>The quantity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
+        @NameInMap("quantity")
+        public Long quantity;
 
         /**
          * <p>The range of input tokens.</p>
@@ -180,12 +207,36 @@ public class GetJobRunResponseBody extends TeaModel {
             return this.inputModality;
         }
 
+        public GetJobRunResponseBodyJobRunTokenDetails setItemCode(String itemCode) {
+            this.itemCode = itemCode;
+            return this;
+        }
+        public String getItemCode() {
+            return this.itemCode;
+        }
+
+        public GetJobRunResponseBodyJobRunTokenDetails setMeterKind(String meterKind) {
+            this.meterKind = meterKind;
+            return this;
+        }
+        public String getMeterKind() {
+            return this.meterKind;
+        }
+
         public GetJobRunResponseBodyJobRunTokenDetails setModelName(String modelName) {
             this.modelName = modelName;
             return this;
         }
         public String getModelName() {
             return this.modelName;
+        }
+
+        public GetJobRunResponseBodyJobRunTokenDetails setQuantity(Long quantity) {
+            this.quantity = quantity;
+            return this;
+        }
+        public Long getQuantity() {
+            return this.quantity;
         }
 
         public GetJobRunResponseBodyJobRunTokenDetails setTokenRange(String tokenRange) {
@@ -233,13 +284,13 @@ public class GetJobRunResponseBody extends TeaModel {
         public String codeType;
 
         /**
-         * <p>The Spark job configurations.</p>
+         * <p>The configuration overrides for the Spark job.</p>
          */
         @NameInMap("configurationOverrides")
         public GetJobRunResponseBodyJobRunConfigurationOverrides configurationOverrides;
 
         /**
-         * <p>The version displayed in the console.</p>
+         * <p>The version actually displayed in the console.</p>
          * 
          * <strong>example:</strong>
          * <p>esr-4.0.0 (Spark 3.5.2, Scala 2.12)</p>
@@ -248,7 +299,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String displayReleaseVersion;
 
         /**
-         * <p>The time when the job run ended. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the job run. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1684122914000</p>
@@ -275,7 +326,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Integer executionTimeoutSeconds;
 
         /**
-         * <p>The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.</p>
+         * <p>The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1684119314000</p>
@@ -341,7 +392,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String priority;
 
         /**
-         * <p>The database engine version of the Spark DPI engine used to run the node.</p>
+         * <p>The Spark DPI engine version used to run the job.</p>
          * 
          * <strong>example:</strong>
          * <p>esr-3.3.1</p>
@@ -368,7 +419,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public String resourceQueueId;
 
         /**
-         * <p>The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
+         * <p>The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.</p>
          * 
          * <strong>example:</strong>
          * <p>60000</p>
@@ -377,7 +428,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Long resourceStartupDurationMs;
 
         /**
-         * <p>The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.</p>
+         * <p>The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.</p>
          * 
          * <strong>example:</strong>
          * <p>120000</p>
@@ -401,7 +452,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public GetJobRunResponseBodyJobRunStateChangeReason stateChangeReason;
 
         /**
-         * <p>The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The submission time of the job run. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1684119314000</p>
@@ -416,7 +467,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public java.util.List<Tag> tags;
 
         /**
-         * <p>The details of the number of tokens consumed.</p>
+         * <p>The details of the tokens consumed.</p>
          */
         @NameInMap("tokenDetails")
         public java.util.List<GetJobRunResponseBodyJobRunTokenDetails> tokenDetails;
@@ -431,7 +482,7 @@ public class GetJobRunResponseBody extends TeaModel {
         public Long totalTokens;
 
         /**
-         * <p>The web UI of the job run.</p>
+         * <p>The Web UI of the job run.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://spark-ui">http://spark-ui</a></p>
