@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckSasePermissionResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether SASE service authorization is obtained.</p>
+     * <p>Indicates whether SASE service authorization has been granted.</p>
      */
     @NameInMap("Authorize")
     public Boolean authorize;

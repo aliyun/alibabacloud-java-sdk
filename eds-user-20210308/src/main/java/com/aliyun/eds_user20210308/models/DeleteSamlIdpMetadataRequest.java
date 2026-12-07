@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteSamlIdpMetadataRequest extends TeaModel {
     /**
+     * <p>The business channel.</p>
+     * 
      * <strong>example:</strong>
      * <p>ENTERPRISE</p>
      */
@@ -12,6 +14,8 @@ public class DeleteSamlIdpMetadataRequest extends TeaModel {
     public String businessChannel;
 
     /**
+     * <p>The ID of the SAML identity source whose metadata you want to delete.</p>
+     * 
      * <strong>example:</strong>
      * <p>idp-hlyexfvwert9m8****</p>
      */

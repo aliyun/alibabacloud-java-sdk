@@ -14,7 +14,7 @@ public class VerifyResourceOwnershipUniqueResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of resources in the resource ownership check results.</p>
+     * <p>The list of resources in the resource ownership check result.</p>
      */
     @NameInMap("Resources")
     public java.util.List<VerifyResourceOwnershipUniqueResponseBodyResources> resources;
@@ -63,7 +63,7 @@ public class VerifyResourceOwnershipUniqueResponseBody extends TeaModel {
          * <p>The name of the resource.</p>
          * 
          * <strong>example:</strong>
-         * <p>R&amp;D Department Office Network</p>
+         * <p>R&amp;D department office network</p>
          */
         @NameInMap("ResourceName")
         public String resourceName;

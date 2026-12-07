@@ -14,7 +14,7 @@ public class DetachUserLoginPolicyUserGroupsRequest extends TeaModel {
     public String businessChannel;
 
     /**
-     * <p>The IDs of the user groups to dissociate.</p>
+     * <p>The list of user group IDs to dissociate.</p>
      */
     @NameInMap("UserGroupIds")
     public java.util.List<String> userGroupIds;

@@ -14,7 +14,7 @@ public class AttachUserLoginPolicyUserGroupsRequest extends TeaModel {
     public String businessChannel;
 
     /**
-     * <p>The ID of the logon policy to which the user groups are associated.</p>
+     * <p>The ID of the logon policy to which you want to associate the user groups.</p>
      * 
      * <strong>example:</strong>
      * <p>up-89unlabdl****</p>
@@ -23,7 +23,7 @@ public class AttachUserLoginPolicyUserGroupsRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>The IDs of the user groups to be associated.</p>
+     * <p>The list of user group IDs to associate.</p>
      */
     @NameInMap("UserGroupIds")
     public java.util.List<String> userGroupIds;

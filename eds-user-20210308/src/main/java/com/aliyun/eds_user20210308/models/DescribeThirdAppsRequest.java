@@ -11,7 +11,7 @@ public class DescribeThirdAppsRequest extends TeaModel {
     public java.util.List<String> appKeys;
 
     /**
-     * <p>The channel.</p>
+     * <p>The business channel.</p>
      * 
      * <strong>example:</strong>
      * <p>ENTERPRISE</p>
@@ -38,7 +38,7 @@ public class DescribeThirdAppsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of records to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

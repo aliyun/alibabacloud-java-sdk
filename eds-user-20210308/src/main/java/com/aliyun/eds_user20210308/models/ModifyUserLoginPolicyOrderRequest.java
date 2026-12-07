@@ -14,7 +14,7 @@ public class ModifyUserLoginPolicyOrderRequest extends TeaModel {
     public String businessChannel;
 
     /**
-     * <p>The list of logon policy IDs in the desired order.</p>
+     * <p>The list of logon policy IDs arranged in the target order.</p>
      */
     @NameInMap("PolicyIds")
     public java.util.List<String> policyIds;

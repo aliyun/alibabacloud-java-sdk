@@ -42,16 +42,16 @@ public class ModifyUserBasicInfoRequest extends TeaModel {
     public String phone;
 
     /**
-     * <p>The real nickname of the convenience account.</p>
+     * <p>The actual nickname of the convenience account.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang San</p>
+     * <p>John Doe</p>
      */
     @NameInMap("RealNickName")
     public String realNickName;
 
     /**
-     * <p>The remarks of the convenience account.</p>
+     * <p>The remarks for the convenience account.</p>
      * 
      * <strong>example:</strong>
      * <p>R&amp;D department account</p>
