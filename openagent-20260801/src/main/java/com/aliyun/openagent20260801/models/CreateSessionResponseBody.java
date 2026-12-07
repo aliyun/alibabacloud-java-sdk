@@ -59,7 +59,7 @@ public class CreateSessionResponseBody extends TeaModel {
 
     public static class CreateSessionResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the session was created, in ISO 8601 format.</p>
+         * <p>The session creation time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01T00:00:00Z</p>

@@ -11,7 +11,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
     public UpdateReadonlyModeResponseBodyData data;
 
     /**
-     * <p>The request ID used to locate and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -20,7 +20,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. A value of true indicates success.</p>
+     * <p>Indicates whether the request was successful. A value of true indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
 
     public static class UpdateReadonlyModeResponseBodyData extends TeaModel {
         /**
-         * <p>The configuration name. The value is fixed as readonly.</p>
+         * <p>The configuration name. The value is fixed to readonly.</p>
          * 
          * <strong>example:</strong>
          * <p>readonly</p>
@@ -68,7 +68,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
         public String configName;
 
         /**
-         * <p>Indicates whether a configuration record already exists.</p>
+         * <p>Indicates whether a configuration record exists.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -86,7 +86,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
         public String gmtUpdate;
 
         /**
-         * <p>The current effective configuration value. The value is returned as a string, either true or false.</p>
+         * <p>The current effective configuration value, returned as a string of true or false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -95,7 +95,7 @@ public class UpdateReadonlyModeResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The type of the configuration value. For this operation, the value is BOOL.</p>
+         * <p>The type of the configuration value. The value is BOOL for this operation.</p>
          * 
          * <strong>example:</strong>
          * <p>BOOL</p>

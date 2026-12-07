@@ -77,16 +77,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String lastRunId;
 
         /**
-         * <p>The status of the most recent run. Valid values:</p>
-         * <ul>
-         * <li><code>PENDING</code>: Pending.</li>
-         * <li><code>RUNNING</code>: Running.</li>
-         * <li><code>WAITING_USER</code>: Waiting for interrupt handling.</li>
-         * <li><code>COMPLETED</code>: Completed.</li>
-         * <li><code>FAILED</code>: Failed.</li>
-         * <li><code>CANCELLED</code>: Cancelled.</li>
-         * <li><code>REJECTED</code>: Rejected.</li>
-         * </ul>
+         * <p>The status of the most recent run. Valid values: <code>PENDING</code> (Pending), <code>RUNNING</code> (Running), <code>WAITING_USER</code> (Waiting for interrupt handling), <code>COMPLETED</code> (Completed), <code>FAILED</code> (Failed), <code>CANCELLED</code> (Cancelled), and <code>REJECTED</code> (Rejected).</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
@@ -95,7 +86,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String lastRunStatus;
 
         /**
-         * <p>The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.</p>
+         * <p>The ID of the model most recently selected for the session. This parameter is not returned if no model is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen4-max</p>
@@ -125,15 +116,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The session status. Valid values:</p>
-         * <ul>
-         * <li><code>IDLE</code>: Idle.</li>
-         * <li><code>ACTIVE</code>: Running.</li>
-         * <li><code>WAITING_USER_INPUT</code>: Waiting for user input.</li>
-         * <li><code>WAITING_APPROVAL</code>: Waiting for user confirmation.</li>
-         * <li><code>WAITING_OUT_OF_BAND_APPROVAL</code>: Waiting for out-of-band approval.</li>
-         * <li><code>CLOSED</code>: Closed.</li>
-         * </ul>
+         * <p>The session status. Valid values: <code>IDLE</code> (Idle), <code>ACTIVE</code> (Running), <code>WAITING_USER_INPUT</code> (Waiting for user input), <code>WAITING_APPROVAL</code> (Waiting for approval), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (Waiting for out-of-band approval), and <code>CLOSED</code> (Closed).</p>
          * 
          * <strong>example:</strong>
          * <p>IDLE</p>

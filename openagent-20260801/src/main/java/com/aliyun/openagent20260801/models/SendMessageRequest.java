@@ -11,7 +11,7 @@ public class SendMessageRequest extends TeaModel {
     public java.util.List<SendMessageRequestAttachments> attachments;
 
     /**
-     * <p>The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.</p>
+     * <p>The MESSAGE commands. A skill command must include <code>payload.skillId</code>. A compact command must be sent separately without a body or attachments.</p>
      */
     @NameInMap("commands")
     public java.util.List<SendMessageRequestCommands> commands;
@@ -26,7 +26,21 @@ public class SendMessageRequest extends TeaModel {
     public String content;
 
     /**
-     * <p>The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.</p>
+     * <p>The optional fixed model ID.</p>
+     * <p><strong>Model determination logic when sending a new message</strong></p>
+     * <p>When sending a new message (<code>MESSAGE</code>, the default method), SendMessage determines the model to use in the following order:</p>
+     * <ol>
+     * <li><strong><code>modelId</code> is specified</strong>. The specified fixed model is used. You can call <code>ListAvailableModels</code> to query available models. If you use your own API key, the key must have the selected model enabled.</li>
+     * <li><strong><code>modelId</code> is omitted, and the current session has a saved model</strong>. The model saved in the session is used. If the model is taken offline, the call fails. You can explicitly specify another available <code>modelId</code>.</li>
+     * <li><strong><code>modelId</code> is omitted, no model is selected for the session, and the default model of the account is a specific model</strong>. The fixed model is used. If the model is taken offline, the call fails. You can change the default model of the account or explicitly specify an available <code>modelId</code>.</li>
+     * <li><strong><code>modelId</code> is omitted, no model is selected for the session, and the default model of the account is Auto or not set</strong>. The model currently recommended by the system is used. If the recommended model is upgraded and your own API key used for this call does not have the new model enabled, the call fails.</li>
+     * </ol>
+     * <p><strong>Compatibility note</strong>. To maintain compatibility with existing integrations, <code>modelId</code> remains optional. To determine the model used for the current message, you can explicitly specify <code>modelId</code>. To specify a fixed default model for a session that does not have a selected model, you can set the default model of the account to a specific model.</p>
+     * <p><strong>Resume and reconnect</strong></p>
+     * <ul>
+     * <li><strong>Resume a run (<code>RESUME</code>)</strong>. If <code>modelId</code> is specified, the run is resumed by using the specified model. If <code>modelId</code> is omitted, the model of the original run is used first.</li>
+     * <li><strong>Reconnect to a run (<code>RECONNECT</code>)</strong>. After a successful reconnection, the specified model is saved to the session for subsequent messages. The original run continues to use the original model. If <code>modelId</code> is omitted, the event stream of the original run is resumed, and the current settings of the session are retained.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>qwen4-max</p>
@@ -38,7 +52,7 @@ public class SendMessageRequest extends TeaModel {
     public String modelId;
 
     /**
-     * <p>The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.</p>
+     * <p>The list of interrupt replies. This parameter is required when <code>type</code> is set to <code>RESUME</code>. You must reply to all pending interrupts at once. Each <code>interruptId</code> can appear only once.</p>
      */
     @NameInMap("resume")
     public java.util.List<SendMessageRequestResume> resume;
@@ -53,7 +67,7 @@ public class SendMessageRequest extends TeaModel {
     public String runId;
 
     /**
-     * <p>The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.</p>
+     * <p>The request type. Valid values: <code>MESSAGE</code> (sends a message), <code>RESUME</code> (resumes a run), and <code>RECONNECT</code> (reconnects to a run). Default value: <code>MESSAGE</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>MESSAGE</p>
@@ -242,7 +256,7 @@ public class SendMessageRequest extends TeaModel {
 
     public static class SendMessageRequestCommands extends TeaModel {
         /**
-         * <p>The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.</p>
+         * <p>The parameter object corresponding to the command type. A skill command must specify the skill to be executed by using <code>skillId</code>. The <code>name</code> parameter is optional and only saves a snapshot of the display name. It is not involved in execution or authorization judgment. A compact command omits this object.</p>
          */
         @NameInMap("payload")
         public SendMessageRequestCommandsPayload payload;
@@ -281,7 +295,7 @@ public class SendMessageRequest extends TeaModel {
 
     public static class SendMessageRequestResume extends TeaModel {
         /**
-         * <p>The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.</p>
+         * <p>The ID of the interrupt to be replied to. Obtain this value from <code>data.outcome.interrupts[].id</code> in the SSE <code>RUN_FINISHED</code> event or the <code>GetRun</code> response.</p>
          * 
          * <strong>example:</strong>
          * <p>interrupt_example_001</p>
@@ -290,7 +304,7 @@ public class SendMessageRequest extends TeaModel {
         public String interruptId;
 
         /**
-         * <p>The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.</p>
+         * <p>The interrupt handling result. This parameter is required when <code>status</code> is set to <code>resolved</code> and must conform to the <code>responseSchema</code> of the corresponding interrupt. This parameter is not passed when <code>status</code> is set to <code>cancelled</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -299,7 +313,7 @@ public class SendMessageRequest extends TeaModel {
         public Object payload;
 
         /**
-         * <p>The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).</p>
+         * <p>The reply method for the current interrupt. A value of <code>resolved</code> indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and the <code>payload</code> parameter must be specified. A value of <code>cancelled</code> indicates that the interrupt is canceled, and the <code>payload</code> parameter is not passed.</p>
          * 
          * <strong>example:</strong>
          * <p>resolved</p>
