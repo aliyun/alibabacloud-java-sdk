@@ -59,7 +59,7 @@ public class ConvertDirectConversationToWorkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether retries are supported.</p>
+     * <p>Specifies whether retries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -104,7 +104,7 @@ public class ConvertDirectConversationToWorkResponseBody extends TeaModel {
     public String targetSessionId;
 
     /**
-     * <p>The message sequence number up to which the conversion is performed.</p>
+     * <p>The sequence number of the last converted message.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

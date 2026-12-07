@@ -41,7 +41,7 @@ public class CheckAppResourcePermissionResponseBody extends TeaModel {
     public String permission;
 
     /**
-     * <p>The request tracking ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -50,7 +50,7 @@ public class CheckAppResourcePermissionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The dot-separated resource key, where the first segment is the APP application key.</p>
+     * <p>The dot-separated resource key starting with the APP application key.</p>
      * 
      * <strong>example:</strong>
      * <p>app.demo.resource_1</p>
@@ -59,7 +59,7 @@ public class CheckAppResourcePermissionResponseBody extends TeaModel {
     public String resourceKey;
 
     /**
-     * <p>The resource type. Set this parameter to APP_RESOURCE.</p>
+     * <p>The resource type. Set the value to APP_RESOURCE.</p>
      * 
      * <strong>example:</strong>
      * <p>APP_RESOURCE</p>

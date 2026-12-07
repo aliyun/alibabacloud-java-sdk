@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkflowTemplateRequest extends TeaModel {
     /**
-     * <p>The write action. Valid values: SAVE (saves the template as a draft without taking effect, and allows node names and executors to be left empty) and SUBMIT (requires complete nodes, and saves and submits the template as the only effective version). Default value: SUBMIT.</p>
+     * <p>The write action. Valid values:</p>
+     * <ul>
+     * <li>SAVE: Saves the template as a draft without taking effect. Node names and executors can be left empty.</li>
+     * <li>SUBMIT: Requires complete nodes. Saves and submits the template as the only effective version.
+     * Default value: SUBMIT.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>SUBMIT</p>
@@ -14,7 +19,7 @@ public class UpdateWorkflowTemplateRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -33,17 +38,17 @@ public class UpdateWorkflowTemplateRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The complete JSON definition of the template for full overwriting.</p>
+     * <p>The complete JSON definition of the template for a full overwrite.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;name&quot;:&quot;Customer Complaint Handling Process&quot;,&quot;schemaVersion&quot;:2,&quot;steps&quot;:[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect Customer Information&quot;,&quot;specification&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect Customer Information&quot;}],&quot;executorType&quot;:&quot;MEMBER&quot;,&quot;executorUserId&quot;:10086}],&quot;edges&quot;:[]}</p>
+     * <p>{&quot;name&quot;:&quot;Customer Complaint Handling Process&quot;,&quot;schemaVersion&quot;:2,&quot;steps&quot;:[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;,&quot;specification&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Collect customer information&quot;}],&quot;executorType&quot;:&quot;MEMBER&quot;,&quot;executorUserId&quot;:10086}],&quot;edges&quot;:[]}</p>
      */
     @NameInMap("definition")
     public java.util.Map<String, ?> definition;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -52,7 +57,7 @@ public class UpdateWorkflowTemplateRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -61,7 +66,7 @@ public class UpdateWorkflowTemplateRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The submitted version number on which the new version is based. This parameter is mutually exclusive with version. If not specified, the current effective version is used as the fallback.</p>
+     * <p>The submitted version number on which the new version is based. This parameter is mutually exclusive with version. If not specified, the system falls back to the current effective version.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -101,7 +106,7 @@ public class UpdateWorkflowTemplateRequest extends TeaModel {
      * <p>The change description for this version. An empty value indicates that no description is provided.</p>
      * 
      * <strong>example:</strong>
-     * <p>Added review step</p>
+     * <p>Added a review step</p>
      */
     @NameInMap("versionDescription")
     public String versionDescription;

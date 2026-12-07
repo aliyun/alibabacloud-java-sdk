@@ -14,7 +14,7 @@ public class CheckAppResourcePermissionRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -23,7 +23,7 @@ public class CheckAppResourcePermissionRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -42,7 +42,7 @@ public class CheckAppResourcePermissionRequest extends TeaModel {
     public String permission;
 
     /**
-     * <p>The dot-separated resource key, where the first segment is the APP application key.</p>
+     * <p>The dot-separated resource key starting with the APP application key.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class CheckAppResourcePermissionRequest extends TeaModel {
     public String resourceTenantId;
 
     /**
-     * <p>The resource type. Set this parameter to APP_RESOURCE.</p>
+     * <p>The resource type. Set the value to APP_RESOURCE.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

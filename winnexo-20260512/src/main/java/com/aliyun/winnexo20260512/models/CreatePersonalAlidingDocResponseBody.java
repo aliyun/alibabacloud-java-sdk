@@ -23,7 +23,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The publicly accessible URL of the AliDing online document.</p>
+     * <p>The publicly accessible URL of the DingTalk online document.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -89,7 +89,7 @@ public class CreatePersonalAlidingDocResponseBody extends TeaModel {
      * <p>The call status. Valid values:</p>
      * <ul>
      * <li><strong>PENDING</strong>: Waiting for receipt.</li>
-     * <li><strong>SUCCESS</strong>: Successful.</li>
+     * <li><strong>SUCCESS</strong>: Succeeded.</li>
      * <li><strong>FAILED</strong>: Failed.</li>
      * <li><strong>TIMEOUT</strong>: Timed out.</li>
      * </ul>

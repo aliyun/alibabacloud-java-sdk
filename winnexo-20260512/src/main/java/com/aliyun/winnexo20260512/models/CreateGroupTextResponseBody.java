@@ -50,7 +50,7 @@ public class CreateGroupTextResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The mirror name.</p>
+     * <p>The image name.</p>
      * 
      * <strong>example:</strong>
      * <p>Project materials</p>

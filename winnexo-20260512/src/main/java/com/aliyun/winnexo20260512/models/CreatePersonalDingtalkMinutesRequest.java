@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -42,7 +42,7 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.</p>
+     * <p>The meeting notes content. This parameter is optional and is used for auxiliary analysis.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -51,7 +51,7 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String notes;
 
     /**
-     * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+     * <p>The name of the digital employee (operating object name, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -60,7 +60,7 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -69,7 +69,7 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -78,7 +78,7 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The original Flash Notes link. This parameter is required.</p>
+     * <p>The original DingTalk Minutes link. This parameter is required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,10 +88,10 @@ public class CreatePersonalDingtalkMinutesRequest extends TeaModel {
     public String shanjiUrl;
 
     /**
-     * <p>The list of resource tags in JSON string format.</p>
+     * <p>The JSON string list of resource tags.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;Important&quot;,&quot;FlashNotes&quot;]</p>
+     * <p>[&quot;Important&quot;,&quot;Minutes&quot;]</p>
      */
     @NameInMap("sourceTags")
     public String sourceTags;

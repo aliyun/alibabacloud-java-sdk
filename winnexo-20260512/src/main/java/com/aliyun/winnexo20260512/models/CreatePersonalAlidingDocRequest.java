@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalAlidingDocRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -32,7 +32,7 @@ public class CreatePersonalAlidingDocRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The publicly accessible URL of the AliDing online document.</p>
+     * <p>The publicly accessible URL of the DingTalk online document.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class CreatePersonalAlidingDocRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+     * <p>The name of the digital employee. This is the name of the operating object and is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -61,7 +61,7 @@ public class CreatePersonalAlidingDocRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -70,7 +70,7 @@ public class CreatePersonalAlidingDocRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -79,7 +79,7 @@ public class CreatePersonalAlidingDocRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The list of resource tags in JSON string format.</p>
+     * <p>The list of resource tag JSON strings.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;Important&quot;,&quot;Document&quot;]</p>

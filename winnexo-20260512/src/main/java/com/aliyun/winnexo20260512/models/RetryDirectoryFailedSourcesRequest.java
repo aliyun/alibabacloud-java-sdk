@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetryDirectoryFailedSourcesRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by <code>opsUserId</code> or <code>opsUserCode</code>.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class RetryDirectoryFailedSourcesRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.</p>
+     * <p>The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class RetryDirectoryFailedSourcesRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as <code>source_uid</code>.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class RetryDirectoryFailedSourcesRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as <code>winnexo_uid</code>.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -42,7 +42,7 @@ public class RetryDirectoryFailedSourcesRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the <code>--tenant-id</code> option.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendChatMessageRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token (issued by the console). If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The AUTO preference. Valid values: none (default), performance (effect first), and credit (cost first). If this parameter is omitted or set to null, the session preference is inherited. If it is left blank, it is reset to none.</p>
+     * <p>The AUTO preference. Valid values: none (default), performance (effect first), and credit (cost first). If omitted or null, the session preference is inherited. An empty value resets the preference to none.</p>
      * 
      * <strong>example:</strong>
      * <p>performance</p>
@@ -51,7 +51,7 @@ public class SendChatMessageRequest extends TeaModel {
     public java.util.List<SendChatMessageRequestContextItems> contextItems;
 
     /**
-     * <p>The list of digital employee names. For compatibility with the old format, a single string can also be passed.</p>
+     * <p>The list of digital employee names. For compatibility with the legacy format, a single string can also be passed.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -60,7 +60,7 @@ public class SendChatMessageRequest extends TeaModel {
     public java.util.List<String> digitalEmployeeName;
 
     /**
-     * <p>Specifies whether to enable direct connection mode. If this parameter is set to true, regular scenario routing is skipped and the direct conversation scenario is entered directly.</p>
+     * <p>Specifies whether to enable direct connection mode. If set to true, regular scenario routing is skipped and the direct conversation scenario is entered directly.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -69,7 +69,7 @@ public class SendChatMessageRequest extends TeaModel {
     public Boolean directChat;
 
     /**
-     * <p>The number of recent complete direct Q&amp;A rounds carried in the current turn, excluding the input of the current turn. This parameter takes effect only when workMode is set to direct or directChat is set to true. Valid values: JSON integers from 0 to 100. If this parameter is omitted, the backend processes it as 0, carrying no history but still saving the current turn. Null, Boolean values, strings, decimals, and out-of-bounds values are processed through the original direct path, and the gateway retains the original values for backend determination. This field is ignored in work and ask modes. This parameter does not limit the history range when switching to the work mode.</p>
+     * <p>The number of recent complete direct Q&amp;A rounds carried in the current turn, excluding the input of the current turn. This parameter takes effect only when workMode is set to direct or directChat is set to true. Valid values: JSON integers from 0 to 100. If omitted, the backend processes it as 0, carrying no history but still saving the current turn. Null, Boolean values, strings, decimals, and out-of-bound values are processed through the original direct path, and the gateway retains the original values for backend determination. This field is ignored in work or ask mode. This parameter does not limit the history range when converted to work mode.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -78,7 +78,7 @@ public class SendChatMessageRequest extends TeaModel {
     public Object directMaxHistoryRounds;
 
     /**
-     * <p>Specifies whether to enable web search. Default value: false. In the task execution scenario where taskExecution is passed, the task configuration prevails.</p>
+     * <p>Specifies whether to enable web search. Default value: false. In the task execution scenario (when taskExecution is passed), the task configuration prevails.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -87,13 +87,13 @@ public class SendChatMessageRequest extends TeaModel {
     public Boolean enableWebSearch;
 
     /**
-     * <p>The list of file references. Each item is an object, and fileId is required, which is returned by uploadChatFile.</p>
+     * <p>The list of file references. Each item is an object, and fileId is required (returned by uploadChatFile).</p>
      */
     @NameInMap("files")
     public java.util.List<SendChatMessageRequestFiles> files;
 
     /**
-     * <p>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If this parameter is omitted, the current language behavior is retained and the user settings are not modified.</p>
+     * <p>The language for the current turn. Valid values: zh-CN and en-US. This parameter is used for API error messages and passed through to CodeAgent. If omitted, the current language behavior is retained and user settings are not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>en-US</p>
@@ -102,7 +102,16 @@ public class SendChatMessageRequest extends TeaModel {
     public String locale;
 
     /**
-     * <p>The abstract model tier. Valid values: quick, standard, and flagship. If this parameter is omitted, standard is used for new sessions, and the current tier is retained for existing sessions.</p>
+     * <p>The MCP credential parameters used for the current chat turn. The key is a case-sensitive placeholder name, and the value is a string. After the asynchronous receipt is returned, the backend continues to use the values of the current turn. You must pass them again for the next turn in the same session.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Finance-Auth&quot;:&quot;mcp-demo-value-20261207&quot;}</p>
+     */
+    @NameInMap("mcpCredentialParameters")
+    public java.util.Map<String, String> mcpCredentialParameters;
+
+    /**
+     * <p>The abstract model tier. Valid values: quick, standard, and flagship. If omitted, standard is used for new sessions, and the current tier is retained for existing sessions.</p>
      * 
      * <strong>example:</strong>
      * <p>quick</p>
@@ -111,7 +120,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String model;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -120,7 +129,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -129,7 +138,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>Specifies whether to reuse the most recent session under the digital employee when sessionId is not passed, which applies to CLI scenarios. Default value: false, which means a new session is created.</p>
+     * <p>Specifies whether to reuse the most recent session under the digital employee when sessionId is not passed (CLI scenario). Default value: false, which means a new session is created.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -138,7 +147,7 @@ public class SendChatMessageRequest extends TeaModel {
     public Boolean reuseLastSession;
 
     /**
-     * <p>The structured segments in the message, such as session or object mentions.</p>
+     * <p>The structured segments in the message, such as sessions or object mentions.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>
@@ -165,7 +174,7 @@ public class SendChatMessageRequest extends TeaModel {
     public Boolean stream;
 
     /**
-     * <p>The task execution metadata returned by executeScheduledTask. If this parameter is passed, the request is processed through the task execution pipeline.</p>
+     * <p>The task execution metadata returned by executeScheduledTask. If passed, the request is processed through the task execution pipeline.</p>
      */
     @NameInMap("taskExecution")
     public SendChatMessageRequestTaskExecution taskExecution;
@@ -180,7 +189,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>Specifies whether to explicitly override the thinking mode for the current turn. If this parameter is not passed in AUTO mode, the decision model determines the behavior. If it is not passed in fixed tier mode, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
+     * <p>Specifies whether to explicitly override the thinking mode for the current turn. If not passed in AUTO mode, the decision model determines it. If not passed in a fixed tier, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -189,7 +198,7 @@ public class SendChatMessageRequest extends TeaModel {
     public Boolean thinkingEnabled;
 
     /**
-     * <p>The explicit override for the thinking intensity in the current turn. If this parameter is not passed in AUTO mode, the decision model determines the behavior. If it is not passed in fixed tier mode, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
+     * <p>The explicit override for the thinking intensity for the current turn. If not passed in AUTO mode, the decision model determines it. If not passed in a fixed tier, the personal settings are retained. The final behavior complies with the model capabilities and tenant switches.</p>
      * 
      * <strong>example:</strong>
      * <p>medium</p>
@@ -198,7 +207,7 @@ public class SendChatMessageRequest extends TeaModel {
     public String thinkingLevel;
 
     /**
-     * <p>The session work mode. Valid values: ask (quick Q&amp;A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level. The mode is fixed when a new session is created. Subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the current one. If ask is passed in multi-digital employee or task execution scenarios, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
+     * <p>The session work mode. Valid values: ask (quick Q&amp;A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level: the mode is fixed when a new session is created, and subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the session. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>work</p>
@@ -297,6 +306,14 @@ public class SendChatMessageRequest extends TeaModel {
     }
     public String getLocale() {
         return this.locale;
+    }
+
+    public SendChatMessageRequest setMcpCredentialParameters(java.util.Map<String, String> mcpCredentialParameters) {
+        this.mcpCredentialParameters = mcpCredentialParameters;
+        return this;
+    }
+    public java.util.Map<String, String> getMcpCredentialParameters() {
+        return this.mcpCredentialParameters;
     }
 
     public SendChatMessageRequest setModel(String model) {

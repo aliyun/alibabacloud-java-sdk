@@ -14,7 +14,7 @@ public class CreateCustomOrgRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The corpId of the activated enterprise.</p>
+     * <p>The corpId of the enterprise.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class CreateCustomOrgRequest extends TeaModel {
     public String corpId;
 
     /**
-     * <p>The name of the organization.</p>
+     * <p>The organization name.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -33,7 +33,7 @@ public class CreateCustomOrgRequest extends TeaModel {
     public String corpName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You can specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -42,7 +42,7 @@ public class CreateCustomOrgRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You can specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

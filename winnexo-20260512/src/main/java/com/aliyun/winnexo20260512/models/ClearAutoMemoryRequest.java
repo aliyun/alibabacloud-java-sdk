@@ -14,7 +14,7 @@ public class ClearAutoMemoryRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the collaboration workspace. This parameter is required when ownerType is set to group.</p>
+     * <p>The collaboration workspace ID. This parameter is required when ownerType is set to group.</p>
      * 
      * <strong>example:</strong>
      * <p>cg_12345</p>
@@ -23,7 +23,7 @@ public class ClearAutoMemoryRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class ClearAutoMemoryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,7 +41,7 @@ public class ClearAutoMemoryRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The owner type. Set the value to user for the personal memory of the authenticated user, or group for the memory of a specified collaboration workspace.</p>
+     * <p>The owner type. A value of user indicates the personal memory of the authenticated user. A value of group indicates the memory of a specified collaboration workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>group</p>
@@ -59,7 +59,7 @@ public class ClearAutoMemoryRequest extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The type of memory to clear. Valid values: user, feedback, reference, project, and all. If you set this parameter to all, manual memory is not cleared.</p>
+     * <p>The type of memory to clear. Valid values: user, feedback, reference, project, and all. A value of all does not clear manual memory.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

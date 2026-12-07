@@ -14,14 +14,14 @@ public class ReplaceObjectBindingsShrinkRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The new list of object bindings for full replacement. Passing an empty list clears all bindings.</p>
+     * <p>The new list of object bindings for full replacement. Pass an empty list to clear all bindings.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("objectBindings")
     public String objectBindingsShrink;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -30,7 +30,7 @@ public class ReplaceObjectBindingsShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -39,7 +39,7 @@ public class ReplaceObjectBindingsShrinkRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The ID of the personal FILE data source to be replaced, which is unique within the tenant.</p>
+     * <p>The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class ReplaceObjectBindingsShrinkRequest extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

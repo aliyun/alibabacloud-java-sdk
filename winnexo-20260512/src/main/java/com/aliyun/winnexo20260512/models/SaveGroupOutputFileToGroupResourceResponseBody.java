@@ -103,7 +103,7 @@ public class SaveGroupOutputFileToGroupResourceResponseBody extends TeaModel {
         public String itemId;
 
         /**
-         * <p>The source ID of the newly created resource, returned when the operation is successful.</p>
+         * <p>The sourceId of the newly created resource, returned when the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleSourceId</p>

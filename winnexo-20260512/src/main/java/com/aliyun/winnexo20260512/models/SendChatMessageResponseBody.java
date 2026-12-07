@@ -24,7 +24,7 @@ public class SendChatMessageResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>The Server-Sent Events (SSE) event stream payload. Upon success, the response consists of raw text/event-stream frames, which must be consumed frame by frame in a streaming manner.</p>
+     * <p>The Server-Sent Events (SSE) event stream payload. If the request is successful, the response is a raw text/event-stream frame that must be consumed frame by frame in a streaming manner.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -62,7 +62,7 @@ public class SendChatMessageResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The session work mode. Valid values: ask (quick Q&amp;A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level. The mode is fixed when a new session is created. Subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the current one. If ask is passed in multi-digital employee or task execution scenarios, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
+     * <p>The session work mode. Valid values: ask (quick Q&amp;A, which trims tools, skills, and connectors for single-turn direct answers), work (deep work, which is the default), and direct (direct connection mode at the request level, which does not start the sandbox and prevents context pollution, equivalent to directChat=true). The ask and work modes are session-level: the mode is fixed when a new session is created, and subsequent chats inherit the session mode by default. If the explicitly passed value is inconsistent with the session mode, a parameter error is returned. To switch modes, create a new session or fork the session. In multi-digital-employee or task execution scenarios, if ask is passed, it takes effect as work. If directChat is set to true, this parameter is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>work</p>

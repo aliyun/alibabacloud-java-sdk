@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUserWithGroupsShrinkRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -24,7 +24,7 @@ public class CreateUserWithGroupsShrinkRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -33,7 +33,7 @@ public class CreateUserWithGroupsShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -52,7 +52,7 @@ public class CreateUserWithGroupsShrinkRequest extends TeaModel {
     public String passwordEncrypted;
 
     /**
-     * <p>The list of initial system role codes. If this parameter is not passed, the default value is APPLICATION_USER.</p>
+     * <p>The list of initial system role codes. If this parameter is not passed, <code>APPLICATION_USER</code> is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;SYSTEM_ADMIN&quot;]</p>
@@ -61,7 +61,7 @@ public class CreateUserWithGroupsShrinkRequest extends TeaModel {
     public String roleCodesShrink;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using <code>--tenant-id</code>.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using <code>--tenant-id</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

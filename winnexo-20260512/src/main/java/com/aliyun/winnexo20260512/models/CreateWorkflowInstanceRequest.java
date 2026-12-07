@@ -15,7 +15,7 @@ public class CreateWorkflowInstanceRequest extends TeaModel {
     public String acceptanceCriteria;
 
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -24,7 +24,7 @@ public class CreateWorkflowInstanceRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The unique requirement ID within the workspace. Repeated requests are idempotent.</p>
+     * <p>The unique requirement ID in the workspace. Repeated requests are idempotent.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class CreateWorkflowInstanceRequest extends TeaModel {
     public String initiator;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -62,7 +62,7 @@ public class CreateWorkflowInstanceRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -112,7 +112,7 @@ public class CreateWorkflowInstanceRequest extends TeaModel {
      * <p>The business variable object. The tags field can be a list of string tags.</p>
      * 
      * <strong>example:</strong>
-     * <p>tags=quarterly report</p>
+     * <p>{&quot;tags&quot;:[&quot;Quarterly report&quot;]}</p>
      */
     @NameInMap("variables")
     public java.util.Map<String, ?> variables;

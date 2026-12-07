@@ -14,7 +14,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.</p>
+     * <p>The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>
@@ -56,7 +56,7 @@ public class RetryDirectoryFailedSourcesResponseBody extends TeaModel {
     public java.util.List<RetryDirectoryFailedSourcesResponseBodyFailedSources> failedSources;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
