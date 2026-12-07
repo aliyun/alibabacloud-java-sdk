@@ -14,7 +14,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public String commandType;
 
     /**
-     * <p>The encoding method of the returned data.</p>
+     * <p>The encoding format of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>PlainText</p>
@@ -23,7 +23,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public String contentEncoding;
 
     /**
-     * <p>The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.</p>
+     * <p>The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>ecd-7w78ozhjcwa3u****</p>
@@ -34,7 +34,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     /**
      * <p>The list of cloud desktop IDs.</p>
      * <blockquote>
-     * <p>The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</p>
+     * <p>The <code>DesktopId</code> parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</p>
      * </blockquote>
      */
     @NameInMap("DesktopIds")
@@ -56,7 +56,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public Boolean includeInvokeDesktops;
 
     /**
-     * <p>Specifies whether to return the output of the script execution in the results.</p>
+     * <p>Specifies whether to return the output information of the script execution in the result.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -65,7 +65,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public Boolean includeOutput;
 
     /**
-     * <p>The execution ID of the script process. Obtained from the response of <a href="~~RunCommand~~">RunCommand</a>.</p>
+     * <p>The execution ID of the script process. This value is obtained from the response parameter of the <a href="~~RunCommand~~">RunCommand</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>t-hz0jdfwd9f****</p>
@@ -74,7 +74,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public String invokeId;
 
     /**
-     * <p>The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.</p>
+     * <p>The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.</p>
      * 
      * <strong>example:</strong>
      * <p>Finished</p>
@@ -83,7 +83,16 @@ public class DescribeInvocationsRequest extends TeaModel {
     public String invokeStatus;
 
     /**
-     * <p>The number of entries per page for a paged query.    </p>
+     * <p>The ID of the command task, which starts with ct-.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ct-0bf5d87fmqqmgxxxx</p>
+     */
+    @NameInMap("JobId")
+    public String jobId;
+
+    /**
+     * <p>The number of entries per page for a paging query.    </p>
      * <ul>
      * <li>Maximum value: 50.</li>
      * <li>Default value: 10.</li>
@@ -96,7 +105,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</p>
+     * <p>The pagination token. The value is the NextToken parameter value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -105,7 +114,7 @@ public class DescribeInvocationsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region ID. Call <a href="~~DescribeRegions~~">DescribeRegions</a> to query the regions supported by Elastic Desktop Service.</p>
+     * <p>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by cloud desktops.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -189,6 +198,14 @@ public class DescribeInvocationsRequest extends TeaModel {
     }
     public String getInvokeStatus() {
         return this.invokeStatus;
+    }
+
+    public DescribeInvocationsRequest setJobId(String jobId) {
+        this.jobId = jobId;
+        return this;
+    }
+    public String getJobId() {
+        return this.jobId;
     }
 
     public DescribeInvocationsRequest setMaxResults(Integer maxResults) {

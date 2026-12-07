@@ -1507,7 +1507,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether Wuying Workspace in a specified region supports component disks.</p>
+     * <p>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</p>
      * 
      * @param request CheckDcdSupportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1539,7 +1539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether Wuying Workspace in a specified region supports component disks.</p>
+     * <p>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</p>
      * 
      * @param request CheckDcdSupportRequest
      * @return CheckDcdSupportResponse
@@ -6322,6 +6322,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Creates an Object Storage Service (OSS) path for a user and returns the path.</p>
+     * 
+     * @param request CreateUserOssPathRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateUserOssPathResponse
+     */
+    public CreateUserOssPathResponse createUserOssPathWithOptions(CreateUserOssPathRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateUserOssPath"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateUserOssPathResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an Object Storage Service (OSS) path for a user and returns the path.</p>
+     * 
+     * @param request CreateUserOssPathRequest
+     * @return CreateUserOssPathResponse
+     */
+    public CreateUserOssPathResponse createUserOssPath(CreateUserOssPathRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createUserOssPathWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Creates user tags based on the region ID and a list of tags.</p>
      * 
      * @param request CreateUserTagsRequest
@@ -7151,6 +7195,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified Wuying Cloud Computer classroom.</p>
+     * 
      * @param request DeleteEduRoomRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteEduRoomResponse
@@ -7184,6 +7231,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified Wuying Cloud Computer classroom.</p>
+     * 
      * @param request DeleteEduRoomRequest
      * @return DeleteEduRoomResponse
      */
@@ -11657,8 +11707,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</li>
-     * <li>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</li>
+     * <li>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</li>
+     * <li>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11707,6 +11757,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("InvokeStatus", request.invokeStatus);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             query.put("MaxResults", request.maxResults);
         }
@@ -11739,8 +11793,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</li>
-     * <li>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</li>
+     * <li>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</li>
+     * <li>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12212,7 +12266,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the IPv6 information of a specified office network based on the region ID and office network ID.</p>
+     * <p>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</p>
      * 
      * @param request DescribeOfficeSiteIpv6InfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12248,7 +12302,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the IPv6 information of a specified office network based on the region ID and office network ID.</p>
+     * <p>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</p>
      * 
      * @param request DescribeOfficeSiteIpv6InfoRequest
      * @return DescribeOfficeSiteIpv6InfoResponse
@@ -14232,7 +14286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</p>
+     * <p>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</p>
      * 
      * @param request DescribeUnusualDesktopUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14276,7 +14330,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</p>
+     * <p>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</p>
      * 
      * @param request DescribeUnusualDesktopUserRequest
      * @return DescribeUnusualDesktopUserResponse
@@ -14448,6 +14502,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeUserConnectionRecordsResponse describeUserConnectionRecords(DescribeUserConnectionRecordsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeUserConnectionRecordsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
+     * 
+     * @param request DescribeUserOssPathRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeUserOssPathResponse
+     */
+    public DescribeUserOssPathResponse describeUserOssPathWithOptions(DescribeUserOssPathRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeUserOssPath"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeUserOssPathResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
+     * 
+     * @param request DescribeUserOssPathRequest
+     * @return DescribeUserOssPathResponse
+     */
+    public DescribeUserOssPathResponse describeUserOssPath(DescribeUserOssPathRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeUserOssPathWithOptions(request, runtime);
     }
 
     /**
@@ -16144,6 +16242,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the export status and result URL of file transfer records based on the export task ID.</p>
+     * 
+     * @param request GetExportTransferFileRecordsResultRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    public GetExportTransferFileRecordsResultResponse getExportTransferFileRecordsResultWithOptions(GetExportTransferFileRecordsResultRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetExportTransferFileRecordsResult"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetExportTransferFileRecordsResultResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the export status and result URL of file transfer records based on the export task ID.</p>
+     * 
+     * @param request GetExportTransferFileRecordsResultRequest
+     * @return GetExportTransferFileRecordsResultResponse
+     */
+    public GetExportTransferFileRecordsResultResponse getExportTransferFileRecordsResult(GetExportTransferFileRecordsResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getExportTransferFileRecordsResultWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries whether single sign-on (SSO) is enabled for an office network.</p>
      * 
      * @param request GetOfficeSiteSsoStatusRequest
@@ -16192,7 +16334,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peripheral driver switch status based on the driver owner type.</p>
+     * <p>Queries the enabling status of peripheral drivers based on the driver ownership type.</p>
      * 
      * @param request GetPeripheralDriverSwitchStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16224,7 +16366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the peripheral driver switch status based on the driver owner type.</p>
+     * <p>Queries the enabling status of peripheral drivers based on the driver ownership type.</p>
      * 
      * @param request GetPeripheralDriverSwitchStatusRequest
      * @return GetPeripheralDriverSwitchStatusResponse
@@ -16232,6 +16374,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetPeripheralDriverSwitchStatusResponse getPeripheralDriverSwitchStatus(GetPeripheralDriverSwitchStatusRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getPeripheralDriverSwitchStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the SAML IdP metadata in the configuration.</p>
+     * 
+     * @param request GetSamlIdpMetadataRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSamlIdpMetadataResponse
+     */
+    public GetSamlIdpMetadataResponse getSamlIdpMetadataWithOptions(GetSamlIdpMetadataRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.directoryId)) {
+            query.put("DirectoryId", request.directoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSamlIdpMetadata"),
+            new TeaPair("version", "2020-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSamlIdpMetadataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the SAML IdP metadata in the configuration.</p>
+     * 
+     * @param request GetSamlIdpMetadataRequest
+     * @return GetSamlIdpMetadataResponse
+     */
+    public GetSamlIdpMetadataResponse getSamlIdpMetadata(GetSamlIdpMetadataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getSamlIdpMetadataWithOptions(request, runtime);
     }
 
     /**
@@ -22651,7 +22841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.</p>
+     * <p>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</p>
      * 
      * @param request RemoveDesktopGroupConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22687,7 +22877,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.</p>
+     * <p>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</p>
      * 
      * @param request RemoveDesktopGroupConfigRequest
      * @return RemoveDesktopGroupConfigResponse
@@ -24445,7 +24635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).</p>
+     * <p>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</p>
      * 
      * @param request StopPostTransferLogToSlsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24470,7 +24660,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).</p>
+     * <p>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</p>
      * 
      * @param request StopPostTransferLogToSlsRequest
      * @return StopPostTransferLogToSlsResponse

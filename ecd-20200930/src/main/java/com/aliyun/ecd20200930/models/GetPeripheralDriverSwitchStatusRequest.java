@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPeripheralDriverSwitchStatusRequest extends TeaModel {
     /**
-     * <p>The owner type of the peripheral driver to query.</p>
+     * <p>The ownership type of the peripheral driver to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUnusualDesktopUserRequest extends TeaModel {
     /**
-     * <p>The number of entries to return per page for paging in a paged query.</p>
+     * <p>The number of entries to return per page during paging in a paged query.</p>
      * <ul>
      * <li>Maximum value: 10.</li>
      * <li>Default value: 10.</li>
@@ -18,7 +18,7 @@ public class DescribeUnusualDesktopUserRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
+     * <p>The token used to start the next query. If this parameter is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -39,8 +39,8 @@ public class DescribeUnusualDesktopUserRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>desktop: Cloud Desktop.</li>
-     * <li>desktopGroup: Cloud Desktop pool.</li>
+     * <li>desktop: cloud desktop.</li>
+     * <li>desktopGroup: cloud desktop pool.</li>
      * </ul>
      * <p>Default value: empty. If this parameter is left empty, only the total number of all resources is returned.</p>
      * 

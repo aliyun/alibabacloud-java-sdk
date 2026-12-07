@@ -5,13 +5,21 @@ import com.aliyun.tea.*;
 
 public class DeleteEduRoomRequest extends TeaModel {
     /**
+     * <p>The ID of the classroom to delete.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>er-0bzwt****</p>
      */
     @NameInMap("EduRoomId")
     public String eduRoomId;
 
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

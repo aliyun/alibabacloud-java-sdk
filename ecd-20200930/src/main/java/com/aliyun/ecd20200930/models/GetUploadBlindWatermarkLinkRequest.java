@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUploadBlindWatermarkLinkRequest extends TeaModel {
     /**
-     * <p>The name of the blind watermark file to upload.</p>
+     * <p>The name of the blind watermark file to be uploaded.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -4,6 +4,12 @@ package com.aliyun.ecd20200930.models;
 import com.aliyun.tea.*;
 
 public class DeleteEduRoomResponseBody extends TeaModel {
+    /**
+     * <p>The unique identifier of the API request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>A87DBB05-653A-5E4B-B72B-5F4A1E07****</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 

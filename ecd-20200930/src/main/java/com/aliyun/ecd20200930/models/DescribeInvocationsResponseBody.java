@@ -11,7 +11,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
     public java.util.List<DescribeInvocationsResponseBodyInvocations> invocations;
 
     /**
-     * <p>The pagination token returned in this call.</p>
+     * <p>The pagination token returned by the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -59,7 +59,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
 
     public static class DescribeInvocationsResponseBodyInvocationsInvokeDesktops extends TeaModel {
         /**
-         * <p>The time when the script process was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The time when the script process was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-20T06:15:54Z</p>
@@ -68,7 +68,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The cloud desktop ID.</p>
+         * <p>The ID of the cloud desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-7w78ozhjcwa3u****</p>
@@ -77,7 +77,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String desktopId;
 
         /**
-         * <p>The cloud desktop name.</p>
+         * <p>The name of the cloud desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>demo1234</p>
@@ -86,7 +86,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String desktopName;
 
         /**
-         * <p>The length of the truncated and discarded text after the text length in the Output field exceeds 24 KB.</p>
+         * <p>The length of the truncated and discarded text when the text length in the Output field exceeds 24 KB.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -95,22 +95,22 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public Integer dropped;
 
         /**
-         * <p>The error code that indicates the reason for a command delivery failure or execution failure. Valid values:</p>
+         * <p>The error code for the failure to deliver or execute the command. Valid values:</p>
          * <ul>
-         * <li>Empty: The command ran normally.</li>
+         * <li>Empty: The command runs normally.</li>
          * <li>InstanceNotExists: The specified cloud desktop does not exist or has been released.</li>
-         * <li>InstanceReleased: The cloud desktop was released during task execution.</li>
+         * <li>InstanceReleased: The cloud desktop was released during the task execution.</li>
          * <li>InstanceNotRunning: The cloud desktop was not running when the task was created.</li>
          * <li>CommandNotApplicable: The command is not applicable to the specified cloud desktop.</li>
          * <li>ClientNotRunning: The Cloud Assistant client is not running.</li>
          * <li>ClientNotResponse: The Cloud Assistant client is not responding.</li>
          * <li>ClientIsUpgrading: The Cloud Assistant client is being upgraded.</li>
          * <li>ClientNeedUpgrade: The Cloud Assistant client needs to be upgraded.</li>
-         * <li>DeliveryTimeout: Command delivery timed out.</li>
-         * <li>ExecutionTimeout: Command execution timed out.</li>
+         * <li>DeliveryTimeout: The command delivery timed out.</li>
+         * <li>ExecutionTimeout: The command execution timed out.</li>
          * <li>ExecutionException: An exception occurred during command execution.</li>
-         * <li>ExecutionInterrupted: Command execution was interrupted.</li>
-         * <li>ExitCodeNonzero: Command execution completed with a non-zero exit code.</li>
+         * <li>ExecutionInterrupted: The command execution task was interrupted.</li>
+         * <li>ExitCodeNonzero: The command execution completed, but the exit code is not 0.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,22 +120,22 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The detailed information about the reason for a command delivery failure or execution failure. Valid values:</p>
+         * <p>The details about the failure to deliver or execute the command. Valid values:</p>
          * <ul>
-         * <li>Empty: The command ran normally.</li>
+         * <li>Empty: The command runs normally.</li>
          * <li>the specified instance does not exists: The specified cloud desktop does not exist or has been released.</li>
-         * <li>the instance has released when create task: The cloud desktop was released during task execution.</li>
+         * <li>the instance has released when create task: The cloud desktop was released during the task execution.</li>
          * <li>the instance is not running when create task: The cloud desktop was not running when the task was created.</li>
          * <li>the command is not applicable: The command is not applicable to the specified cloud desktop.</li>
          * <li>the aliyun service is not running on the instance: The Cloud Assistant client is not running.</li>
          * <li>the aliyun service in the instance does not response: The Cloud Assistant client is not responding.</li>
          * <li>the aliyun service in the instance is upgrading now: The Cloud Assistant client is being upgraded.</li>
          * <li>the aliyun service in the instance need upgrade: The Cloud Assistant client needs to be upgraded.</li>
-         * <li>the command delivery has been timeout: Command delivery timed out.</li>
-         * <li>the command execution has been timeout: Command execution timed out.</li>
+         * <li>the command delivery has been timeout: The command delivery timed out.</li>
+         * <li>the command execution has been timeout: The command execution timed out.</li>
          * <li>the command execution got an exception: An exception occurred during command execution.</li>
-         * <li>the command execution has been interrupted: Command execution was interrupted.</li>
-         * <li>the command execution exit code is not zero: Command execution completed with a non-zero exit code.</li>
+         * <li>the command execution has been interrupted: The command execution task was interrupted.</li>
+         * <li>the command execution exit code is not zero: The command execution completed, but the exit code is not 0.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public Long exitCode;
 
         /**
-         * <p>The time when the script process ended. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The end time of the script process. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-20T06:15:56Z</p>
@@ -163,7 +163,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The script execution status on a single cloud desktop.</p>
+         * <p>The script execution status of a single cloud desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -172,7 +172,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String invocationStatus;
 
         /**
-         * <p>jvs agent id。</p>
+         * <p>The JVS agent ID.</p>
          * 
          * <strong>example:</strong>
          * <p>jvs-7xjos2l****</p>
@@ -181,10 +181,10 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String jvsAgentId;
 
         /**
-         * <p>The output of the script process.</p>
+         * <p>The output information of the script process.</p>
          * <ul>
-         * <li>If the request parameter IncludeOutput is set to false, Output is not returned.</li>
-         * <li>If the request parameter ContentEncoding is set to Base64, Output is the Base64-encoded output.</li>
+         * <li>If the <code>IncludeOutput</code> request parameter is set to false, Output is not returned.</li>
+         * <li>If the <code>ContentEncoding</code> request parameter is set to Base64, Output is the output information encoded in Base64.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public Integer repeats;
 
         /**
-         * <p>The time when the script process started running on the cloud desktop. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The time when the script process started to execute on the cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-20T06:15:55Z</p>
@@ -212,7 +212,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The time when the execution was stopped, if StopInvocation was called. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The time when the execution was stopped if the StopInvocation operation was called. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-25T09:15:47Z</p>
@@ -221,7 +221,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String stopTime;
 
         /**
-         * <p>The time when the task status was last updated. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The time when the task status was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-25T06:15:56Z</p>
@@ -358,7 +358,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
 
     public static class DescribeInvocationsResponseBodyInvocations extends TeaModel {
         /**
-         * <p>The script content, transmitted in Base64 encoding.</p>
+         * <p>The script content, which is encoded in Base64 before transmission.</p>
          * 
          * <strong>example:</strong>
          * <p>cnBtIC1xYSB8IGdyZXAgdnNm****</p>
@@ -376,7 +376,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String commandType;
 
         /**
-         * <p>The time when the task was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</p>
+         * <p>The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-19T09:15:46Z</p>
@@ -387,8 +387,8 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         /**
          * <p>The cloud desktop scenario. Valid values:</p>
          * <ul>
-         * <li>Classic: Classic cloud desktop scenario.</li>
-         * <li>JvsClaw: JVS Claw cloud desktop scenario.</li>
+         * <li>Classic: The classic cloud desktop scenario.</li>
+         * <li>JvsClaw: The JVS Claw cloud desktop scenario.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -398,7 +398,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String desktopScenario;
 
         /**
-         * <p>The end user ID.</p>
+         * <p>The ID of the end user.</p>
          * 
          * <strong>example:</strong>
          * <p>User1</p>
@@ -407,26 +407,26 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String endUserId;
 
         /**
-         * <p>The overall execution status of the script. The overall execution status is determined by the combined execution status of all cloud desktops in this invocation. Valid values:</p>
+         * <p>The overall execution status of the script. The overall execution status depends on the combined execution status of all cloud desktops in the current invocation. Valid values:</p>
          * <ul>
-         * <li>Pending: The system is validating or sending the command. The overall execution status is Pending if at least one cloud desktop has a script execution status of Pending.</li>
-         * <li>Running: The command is running on the cloud desktop. The overall execution status is Running if at least one cloud desktop has a script execution status of Running.</li>
-         * <li>Success: The overall execution status is Success if the script execution status on each cloud desktop is Stopped or Success, and at least one cloud desktop has a script execution status of Success.</li>
-         * <li>Failed: The overall execution status is Failed if the script execution status on each cloud desktop is Stopped or Failed. The return value is Failed if one or more of the following statuses occur on a cloud desktop:<ul>
-         * <li>Command validation failed (Invalid).</li>
-         * <li>Command delivery failed (Aborted).</li>
-         * <li>Command execution completed but the exit code is non-zero (Failed).</li>
-         * <li>Command execution timed out (Timeout).</li>
-         * <li>Command execution encountered an exception (Error).</li>
+         * <li>Pending: The system is verifying or sending the command. If the script execution status of at least one cloud desktop is Pending, the overall execution status is Pending.</li>
+         * <li>Running: The command is running on the cloud desktops. If the script execution status of at least one cloud desktop is Running, the overall execution status is Running.</li>
+         * <li>Success: The script execution status on all cloud desktops is Stopped or Success, and the script execution status on at least one cloud desktop is Success. In this case, the overall execution status is Success.</li>
+         * <li>Failed: The script execution status on all cloud desktops is Stopped or Failed. In this case, the overall execution status is Failed. If the script execution status on a cloud desktop is one of the following, the returned value is Failed:<ul>
+         * <li>Invalid: Command verification failed.</li>
+         * <li>Aborted: Command sending failed.</li>
+         * <li>Failed: Command execution completed but the exit code is not 0.</li>
+         * <li>Timeout: Command execution timed out.</li>
+         * <li>Error: An exception occurred during command execution.</li>
          * </ul>
          * </li>
-         * <li>Stopping: The task is being stopped. The overall execution status is Stopping if at least one instance has a script execution status of Stopping.</li>
-         * <li>Stopped: The task is stopped. The overall execution status is Stopped if the script execution status on all instances is Stopped. The return value is Stopped if the script execution status on an instance is one of the following:<ul>
-         * <li>Task cancelled (Cancelled).</li>
-         * <li>Task terminated (Terminated).</li>
+         * <li>Stopping: The task is being stopped. If the script execution status of at least one instance is Stopping, the overall execution status is Stopping.</li>
+         * <li>Stopped: The task is stopped. If the script execution status of all instances is Stopped, the overall execution status is Stopped. If the script execution status on an instance is one of the following, the returned value is Stopped:<ul>
+         * <li>Cancelled: The task is canceled.</li>
+         * <li>Terminated: The task is terminated.</li>
          * </ul>
          * </li>
-         * <li>PartialFailed: The overall execution status is PartialFailed if some instances succeeded and some instances failed. The script execution status on each instance is Success, Failed, or Stopped.</li>
+         * <li>PartialFailed: The execution succeeded on some instances and failed on others. If the script execution status of all instances is Success, Failed, or Stopped, the overall execution status is PartialFailed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -436,7 +436,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public String invocationStatus;
 
         /**
-         * <p>The total number of cloud desktops on which the script was executed.</p>
+         * <p>The total number of cloud desktops on which the script is executed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -445,7 +445,7 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         public Integer invokeDesktopCount;
 
         /**
-         * <p>The total number of cloud desktops on which the script was executed successfully.</p>
+         * <p>The total number of cloud desktops on which the script is successfully executed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -467,6 +467,16 @@ public class DescribeInvocationsResponseBody extends TeaModel {
          */
         @NameInMap("InvokeId")
         public String invokeId;
+
+        /**
+         * <p>The ID of the command task, which starts with ct-.
+         * The ID of the first task in the invocation record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ct-0bf5d87fmqqmgxxxx</p>
+         */
+        @NameInMap("JobId")
+        public String jobId;
 
         public static DescribeInvocationsResponseBodyInvocations build(java.util.Map<String, ?> map) throws Exception {
             DescribeInvocationsResponseBodyInvocations self = new DescribeInvocationsResponseBodyInvocations();
@@ -551,6 +561,14 @@ public class DescribeInvocationsResponseBody extends TeaModel {
         }
         public String getInvokeId() {
             return this.invokeId;
+        }
+
+        public DescribeInvocationsResponseBodyInvocations setJobId(String jobId) {
+            this.jobId = jobId;
+            return this;
+        }
+        public String getJobId() {
+            return this.jobId;
         }
 
     }
