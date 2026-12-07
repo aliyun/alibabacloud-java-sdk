@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeRtcRobotInstanceResponseBody extends TeaModel {
     /**
-     * <p>The authentication token for joining the RTC channel.</p>
+     * <p>The token for joining the RTC channel.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>abc***123</p>
      */
     @NameInMap("AuthToken")
     public String authToken;
@@ -23,7 +23,7 @@ public class DescribeRtcRobotInstanceResponseBody extends TeaModel {
     public String channelId;
 
     /**
-     * <p>The advanced configuration of the AI agent.</p>
+     * <p>The advanced configuration of the agent.</p>
      */
     @NameInMap("Config")
     public DescribeRtcRobotInstanceResponseBodyConfig config;
@@ -40,10 +40,8 @@ public class DescribeRtcRobotInstanceResponseBody extends TeaModel {
     /**
      * <p>The instance status. Valid values:</p>
      * <ul>
-     * <li><p>Executing: Running.</p>
-     * </li>
-     * <li><p>Finished: Finished.</p>
-     * </li>
+     * <li>Executing: Running.</li>
+     * <li>Finished: Finished.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,7 +51,7 @@ public class DescribeRtcRobotInstanceResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The custom user information.</p>
+     * <p>The custom user data.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -62,7 +60,7 @@ public class DescribeRtcRobotInstanceResponseBody extends TeaModel {
     public String userData;
 
     /**
-     * <p>The ID of the AI agent in the channel.</p>
+     * <p>The ID of the agent in the channel.</p>
      * 
      * <strong>example:</strong>
      * <p>my-robot</p>

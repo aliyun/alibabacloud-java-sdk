@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VodPackagingAsset extends TeaModel {
     /**
-     * <p>The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.</p>
+     * <p>The asset name. It must be unique per user, have a maximum length of 128 characters, and match the format [A-Za-z0-9_-]+.</p>
      * 
      * <strong>example:</strong>
      * <p>example-asset</p>
@@ -14,7 +14,7 @@ public class VodPackagingAsset extends TeaModel {
     public String assetName;
 
     /**
-     * <p>The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.</p>
+     * <p>The content ID in the digital rights management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>example-content</p>
@@ -32,13 +32,16 @@ public class VodPackagingAsset extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The name of the packaging group.</p>
+     * <p>The name of the packaging group to which the VOD packaging asset belongs, which is used to associate the packaging configurations and playback domain names of the group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example-group</p>
      */
     @NameInMap("GroupName")
     public String groupName;
 
     /**
-     * <p>The input configuration of the asset.</p>
+     * <p>The asset input configuration.</p>
      */
     @NameInMap("Input")
     public VodPackagingAssetInput input;
@@ -99,7 +102,7 @@ public class VodPackagingAsset extends TeaModel {
         public String media;
 
         /**
-         * <p>The input type. Currently, only OSS is supported.</p>
+         * <p>The input type. Currently, only Object Storage Service (OSS) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>

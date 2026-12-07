@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateAvatarTrainingJobRequest extends TeaModel {
     /**
-     * <p>The description of the digital human. The description can be up to 1000 characters in length.</p>
+     * <p>The description of the digital human. The description can be up to 1,000 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>This is a digital human used for a specific scenario.</p>
+     * <p>This is a digital human used for a specific scenario</p>
      */
     @NameInMap("AvatarDescription")
     public String avatarDescription;
@@ -18,7 +18,7 @@ public class CreateAvatarTrainingJobRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Decimal</p>
+     * <p>Xiaoshu</p>
      */
     @NameInMap("AvatarName")
     public String avatarName;
@@ -34,9 +34,9 @@ public class CreateAvatarTrainingJobRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li>The media asset ID of the avatar image. The ID is 32 characters in length.</li>
-     * <li>If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.</li>
-     * <li>The image must have equal width and height.</li>
+     * <li>The media asset ID of the profile picture, which is 32 characters in length.</li>
+     * <li>This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.</li>
+     * <li>The width and height of the image must be the same.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,11 +46,11 @@ public class CreateAvatarTrainingJobRequest extends TeaModel {
     public String portrait;
 
     /**
-     * <p>The thumbnail URL.</p>
+     * <p>The URL of the thumbnail.</p>
      * <ul>
-     * <li>After training succeeds, the thumbnail is uploaded to this address.</li>
-     * <li>The URL must be a valid public OSS URL under the current user.</li>
-     * <li>The URL can be up to 512 characters in length.</li>
+     * <li>After the training succeeds, the thumbnail is uploaded to this URL.</li>
+     * <li>The URL must be a valid public OSS URL under your account.</li>
+     * <li>The URL cannot exceed 512 characters in length.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,9 +60,9 @@ public class CreateAvatarTrainingJobRequest extends TeaModel {
     public String thumbnail;
 
     /**
-     * <p>Specifies whether the training video supports a transparent channel.</p>
+     * <p>Specifies whether the training video supports an alpha channel.</p>
      * <blockquote>
-     * <p>Notice: Make sure that this setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.</notice></p>
+     * <p>Notice: Make sure that the current setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,10 +75,10 @@ public class CreateAvatarTrainingJobRequest extends TeaModel {
      * <p>The media asset ID of the training video.</p>
      * <ul>
      * <li>The ID is 32 characters in length.</li>
-     * <li>Supported formats: mp4, mov, and webm.</li>
-     * <li>The duration of the material must be between 5 minutes and 15 minutes.</li>
+     * <li>The MP4, MOV, and WebM formats are supported.</li>
+     * <li>The duration of the material must be between 5 and 15 minutes.</li>
      * <li>The resolution of the material must be 1920 × 1080 or 1080 × 1920.</li>
-     * <li>If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.</li>
+     * <li>This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.</li>
      * </ul>
      * 
      * <strong>example:</strong>

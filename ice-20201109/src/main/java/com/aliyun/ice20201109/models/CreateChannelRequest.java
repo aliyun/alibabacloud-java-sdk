@@ -14,10 +14,10 @@ public class CreateChannelRequest extends TeaModel {
     public Boolean accessPolicy;
 
     /**
-     * <p>The token for accessing the channel.</p>
+     * <p>The access token for the channel.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p><strong><strong>12e8864746a0a398</strong></strong></p>
      */
     @NameInMap("AccessToken")
     public String accessToken;
@@ -33,7 +33,7 @@ public class CreateChannelRequest extends TeaModel {
     public String channelName;
 
     /**
-     * <p>The tier of the channel. Valid values: basic and standard.</p>
+     * <p>The tier of the channel.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class CreateChannelRequest extends TeaModel {
     public String channelTier;
 
     /**
-     * <p>The source location of the filler slate.</p>
+     * <p>The name of the filler source location.</p>
      * 
      * <strong>example:</strong>
      * <p>MySourceLocation</p>
@@ -52,7 +52,7 @@ public class CreateChannelRequest extends TeaModel {
     public String fillerSourceLocationName;
 
     /**
-     * <p>The name of the filler slate.</p>
+     * <p>The name of the filler source.</p>
      * 
      * <strong>example:</strong>
      * <p>FillerSource</p>
@@ -61,7 +61,7 @@ public class CreateChannelRequest extends TeaModel {
     public String fillerSourceName;
 
     /**
-     * <p>The channel output configurations.</p>
+     * <p>The output configurations of the channel.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,7 +79,7 @@ public class CreateChannelRequest extends TeaModel {
     public String outPutConfigList;
 
     /**
-     * <p>The playback mode. Valid values: loop and linear.</p>
+     * <p>The playback mode.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

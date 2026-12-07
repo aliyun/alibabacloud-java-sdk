@@ -29,7 +29,7 @@ public class ListCustomizedVoiceJobsRequest extends TeaModel {
      * <li>Standard: Standard Edition.</li>
      * </ul>
      * <blockquote>
-     * <p>Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</p>
+     * <p>Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

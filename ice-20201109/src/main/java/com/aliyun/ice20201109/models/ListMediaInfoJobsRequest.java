@@ -14,7 +14,7 @@ public class ListMediaInfoJobsRequest extends TeaModel {
     public String endOfCreateTime;
 
     /**
-     * <p>The job ID used to filter results.</p>
+     * <p>The job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7b38a5d86f1e47838927b6e7ccb1****</p>
@@ -23,7 +23,7 @@ public class ListMediaInfoJobsRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The mark for the next page during consecutive paging. This parameter is not required for the first paged query.</p>
+     * <p>The mark for the next page in a paged query. This parameter is not required for the first paging request.</p>
      * 
      * <strong>example:</strong>
      * <p>ab4802364a2e49208c99efab82df****</p>
@@ -45,7 +45,7 @@ public class ListMediaInfoJobsRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The number of entries per page. Default value: 10.</p>
+     * <p>The page size. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -66,7 +66,7 @@ public class ListMediaInfoJobsRequest extends TeaModel {
      * <p>The job status. Valid values:</p>
      * <ul>
      * <li>Init: Submitted.</li>
-     * <li>Success: Succeeded.</li>
+     * <li>Success: Successful.</li>
      * <li>Fail: Failed.</li>
      * </ul>
      * 

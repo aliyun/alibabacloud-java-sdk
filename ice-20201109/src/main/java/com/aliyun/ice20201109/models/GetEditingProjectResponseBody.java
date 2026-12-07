@@ -42,7 +42,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
 
     public static class GetEditingProjectResponseBodyProject extends TeaModel {
         /**
-         * <p>The business configuration of the project. This can be ignored for standard editing projects.</p>
+         * <p>The business configuration of the project. You can ignore this parameter for regular editing projects.</p>
          * 
          * <strong>example:</strong>
          * <p>{ &quot;OutputMediaConfig&quot; : { &quot;StorageLocation&quot;: &quot;test-bucket.oss-cn-shanghai.aliyuncs.com&quot;, &quot;Path&quot;: &quot;test-path&quot; }, &quot;OutputMediaTarget&quot;: &quot;oss-object&quot;, &quot;ReservationTime&quot;: &quot;2021-06-21T08:05:00Z&quot; }</p>
@@ -51,13 +51,13 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String businessConfig;
 
         /**
-         * <p>The business status of the project. This can be ignored for standard editing projects. Valid values:</p>
+         * <p>The business status of the project. You can ignore this parameter for regular editing projects. Valid values:</p>
          * <ul>
-         * <li>Reserving: Reserving.</li>
-         * <li>ReservationCanceled: Reservation canceled.</li>
-         * <li>BroadCasting: Broadcasting.</li>
+         * <li>Reserving: The reservation is in progress.</li>
+         * <li>ReservationCanceled: The reservation is canceled.</li>
+         * <li>BroadCasting: The live streaming is in progress.</li>
          * <li>LoadingFailed: Loading failed.</li>
-         * <li>LiveFinished: Live streaming finished.</li>
+         * <li>LiveFinished: The live streaming is finished.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String businessStatus;
 
         /**
-         * <p>The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use standard templates</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</p>
+         * <p>The media asset parameters corresponding to the template, in JSON format. If TemplateId is not empty, ClipsParam cannot be empty. For more information about the specific format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use basic templates</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>See the template usage documentation</p>
@@ -85,7 +85,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String coverURL;
 
         /**
-         * <p>The creation method of the cloud editing project. Valid values:</p>
+         * <p>The method used to create the cloud editing project. Valid values:</p>
          * <ul>
          * <li>OpenAPI</li>
          * <li>AliyunConsole</li>
@@ -101,7 +101,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String createSource;
 
         /**
-         * <p>The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
+         * <p>The time when the cloud editing project was created. The time follows the ISO 8601 standard in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-20T12:00:00Z</p>
@@ -122,13 +122,13 @@ public class GetEditingProjectResponseBody extends TeaModel {
          * <p>The total duration of the cloud editing project.</p>
          * 
          * <strong>example:</strong>
-         * <p>24.120000</p>
+         * <p>24</p>
          */
         @NameInMap("Duration")
         public Long duration;
 
         /**
-         * <p>The editing method of the cloud editing project. Valid values:</p>
+         * <p>The method used to edit the cloud editing project. Valid values:</p>
          * <ul>
          * <li>OpenAPI</li>
          * <li>AliyunConsole</li>
@@ -144,7 +144,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String modifiedSource;
 
         /**
-         * <p>The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</p>
+         * <p>The time when the cloud editing project was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-20T13:00:00Z</p>
@@ -164,8 +164,8 @@ public class GetEditingProjectResponseBody extends TeaModel {
         /**
          * <p>The type of the editing project. Default value: EditingProject. Valid values:</p>
          * <ul>
-         * <li>EditingProject: Standard editing project.</li>
-         * <li>LiveEditingProject: Live editing project.</li>
+         * <li>EditingProject: A regular editing project.</li>
+         * <li>LiveEditingProject: A live editing project.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -223,7 +223,7 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String timeline;
 
         /**
-         * <p>The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.</p>
+         * <p>The error message for project conversion failure. This parameter is returned only when TimelineConvertStatus is ConvertFailed. It contains the detailed failure information of the project conversion.</p>
          * 
          * <strong>example:</strong>
          * <p>The StorageLocation must be in the same division(apiRegion) as ICE service access point.</p>
@@ -232,11 +232,11 @@ public class GetEditingProjectResponseBody extends TeaModel {
         public String timelineConvertErrorMessage;
 
         /**
-         * <p>The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:</p>
+         * <p>The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process. This parameter takes effect only when RequestSource is set to WebSDK. Valid values:</p>
          * <ul>
          * <li>Unconverted: The timeline is not converted.</li>
          * <li>Converting: The project is being converted.</li>
-         * <li>Converted: The project conversion is completed.</li>
+         * <li>Converted: The project is converted.</li>
          * <li>ConvertFailed: The project conversion failed.</li>
          * </ul>
          * 

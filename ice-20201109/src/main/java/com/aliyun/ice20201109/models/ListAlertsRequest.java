@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListAlertsRequest extends TeaModel {
     /**
-     * <p>The alert type. Valid values:</p>
+     * <p>Filters alerts by category. Pass the category identifier numbers, separated by commas. Valid values:</p>
      * <ul>
-     * <li>Scheduling Error: An error occurred while building the schedule.</li>
-     * <li>PlayBack Warning: An exception occurred while pulling the address when adding a source.</li>
-     * <li>info: Information.</li>
+     * <li>0: Scheduling error (SchedulingError).</li>
+     * <li>1: Playback alert (PlayBackWarning).</li>
+     * <li>2: Information (Info).</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>Scheduling Error</p>
+     * <p>1</p>
      */
     @NameInMap("Category")
     public String category;
@@ -55,17 +55,17 @@ public class ListAlertsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The resource ARN of the source or program.</p>
+     * <p>The ARN of the resource to which the alert belongs. The server performs an exact match query based on the entire string. A source resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/<sourceLocationName>/<sourceName> (use liveSource for live sources). A program resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>. Image quality consistency alerts between a source and a program are recorded under the program resource. To query alerts by channel, use ListChannelAlerts.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</p>
+     * <p>acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName></p>
      */
     @NameInMap("ResourceArn")
     public String resourceArn;
 
     /**
-     * <p>The sorting parameter. By default, items are sorted in descending order of creation time.</p>
+     * <p>The sorting parameter. By default, alerts are sorted in descending order of creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -74,7 +74,7 @@ public class ListAlertsRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>Sorts items by modification time.</p>
+     * <p>Sorts the results by modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>asc</p>

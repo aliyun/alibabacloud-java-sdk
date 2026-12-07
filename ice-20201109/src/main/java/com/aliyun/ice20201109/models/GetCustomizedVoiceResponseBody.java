@@ -63,7 +63,7 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
 
     public static class GetCustomizedVoiceResponseBodyDataCustomizedVoice extends TeaModel {
         /**
-         * <p>The ID of the sample audio media asset.</p>
+         * <p>The ID of the demo audio media asset.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>42d3c312402982be65975f5b</strong></strong></p>
@@ -87,7 +87,16 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
         public String gender;
 
         /**
-         * <p>The demonstration scenario. Valid values:</p>
+         * <p>The ID of the voice cloning model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cosyvoice-v3.5-flash</p>
+         */
+        @NameInMap("ModelId")
+        public String modelId;
+
+        /**
+         * <p>The demo scenario. Valid values:</p>
          * <ul>
          * <li><strong>story</strong>: Story.</li>
          * <li><strong>interaction</strong>: Interaction.</li>
@@ -99,6 +108,15 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
          */
         @NameInMap("Scenario")
         public String scenario;
+
+        /**
+         * <p>The voice cloning timbre type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CosyVoice</p>
+         */
+        @NameInMap("Type")
+        public String type;
 
         /**
          * <p>The voice description.</p>
@@ -148,12 +166,28 @@ public class GetCustomizedVoiceResponseBody extends TeaModel {
             return this.gender;
         }
 
+        public GetCustomizedVoiceResponseBodyDataCustomizedVoice setModelId(String modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public String getModelId() {
+            return this.modelId;
+        }
+
         public GetCustomizedVoiceResponseBodyDataCustomizedVoice setScenario(String scenario) {
             this.scenario = scenario;
             return this;
         }
         public String getScenario() {
             return this.scenario;
+        }
+
+        public GetCustomizedVoiceResponseBodyDataCustomizedVoice setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
         }
 
         public GetCustomizedVoiceResponseBodyDataCustomizedVoice setVoiceDesc(String voiceDesc) {

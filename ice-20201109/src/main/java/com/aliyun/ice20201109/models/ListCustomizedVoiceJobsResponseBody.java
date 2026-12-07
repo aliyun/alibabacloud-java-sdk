@@ -20,11 +20,7 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
-     * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
-     * </ul>
+     * <p>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -63,7 +59,10 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
 
     public static class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList extends TeaModel {
         /**
-         * <p>The time when the task was created. The time is in UTC.</p>
+         * <p>The time when the task was created.</p>
+         * <ul>
+         * <li>The time is in UTC.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>2023-04-01T06:23:59Z</p>
@@ -126,7 +125,7 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
         public String scenario;
 
         /**
-         * <p>The status of the task. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
          * <li>Initialization: Initialized.</li>
          * <li>AudioDetecting: Audio detection in progress.</li>
@@ -145,8 +144,8 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
         /**
          * <p>The voice type. Valid values:</p>
          * <ul>
-         * <li>Basic: Basic edition.</li>
-         * <li>Standard: Standard edition.</li>
+         * <li>Basic: Basic Edition.</li>
+         * <li>Standard: Standard Edition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,7 +290,7 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
         public java.util.List<ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList> customizedVoiceJobList;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>271</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VodPackagingConfiguration extends TeaModel {
     /**
-     * <p>The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.</p>
+     * <p>The name of the packaging configuration. The name must be unique per user, can be up to 128 characters in length, and must be in the <code>[A-Za-z0-9_-]+</code> format.</p>
      * 
      * <strong>example:</strong>
      * <p>example-config</p>
@@ -14,19 +14,25 @@ public class VodPackagingConfiguration extends TeaModel {
     public String configurationName;
 
     /**
-     * <p>The creation time.</p>
+     * <p>The time when the configuration was created. This value is returned by the service.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2024-11-21T06:46:00Z</p>
      */
     @NameInMap("CreateTime")
     public String createTime;
 
     /**
-     * <p>The description of the packaging configuration.</p>
+     * <p>The description of the packaging configuration, which specifies the protocol, segment, or business purpose.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HLS 6-second segment course video configuration</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.</p>
+     * <p>The name of the packaging group to which the configuration belongs. It can be up to 128 characters in length and must be in the <code>[A-Za-z0-9_-]+</code> format.</p>
      * 
      * <strong>example:</strong>
      * <p>example-group</p>
@@ -34,6 +40,9 @@ public class VodPackagingConfiguration extends TeaModel {
     @NameInMap("GroupName")
     public String groupName;
 
+    /**
+     * <p>The specific packaging parameters of the <code>VodPackagingConfig</code> type.</p>
+     */
     @NameInMap("PackageConfig")
     public VodPackagingConfig packageConfig;
 

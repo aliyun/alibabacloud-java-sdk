@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class StartRtcRobotInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The RTC join token. You must generate this token by using the RTC AppKey.</p>
+     * <p>The RTC access token, which you must generate by using the RTC AppKey.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>abc***123</p>
      */
     @NameInMap("AuthToken")
     public String authToken;
@@ -25,7 +25,7 @@ public class StartRtcRobotInstanceShrinkRequest extends TeaModel {
     public String channelId;
 
     /**
-     * <p>The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.</p>
+     * <p>The advanced call configurations. If specified, these configurations override the default configurations set when the AI agent was created. Otherwise, the default configurations are used.</p>
      */
     @NameInMap("Config")
     public String configShrink;

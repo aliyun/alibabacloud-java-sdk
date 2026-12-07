@@ -11,7 +11,7 @@ public class VodPackagingConfig extends TeaModel {
     public VodPackagingConfigDrmProvider drmProvider;
 
     /**
-     * <p>The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.</p>
+     * <p>The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>index</p>
@@ -20,7 +20,7 @@ public class VodPackagingConfig extends TeaModel {
     public String manifestName;
 
     /**
-     * <p>The duration of each segment in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.</p>
+     * <p>The duration of each segment, in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -29,7 +29,7 @@ public class VodPackagingConfig extends TeaModel {
     public Long segmentDuration;
 
     /**
-     * <p>The stream selection configuration for packaging output.</p>
+     * <p>The packaging output stream selection configuration.</p>
      */
     @NameInMap("StreamSelection")
     public VodPackagingConfigStreamSelection streamSelection;
@@ -86,7 +86,7 @@ public class VodPackagingConfig extends TeaModel {
         public String encryptionMethod;
 
         /**
-         * <p>The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, which is used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.</p>
+         * <p>The optional 128-bit (16-byte) hexadecimal value, represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.</p>
          * 
          * <strong>example:</strong>
          * <p>0123456789abcdef0123456789abcdef</p>
@@ -95,12 +95,12 @@ public class VodPackagingConfig extends TeaModel {
         public String IV;
 
         /**
-         * <p>The DRM system IDs. The number of system IDs depends on the protocol type used:</p>
+         * <p>The DRM system IDs. The number of system IDs is determined by the protocol type used:</p>
          * <ul>
-         * <li>DASH: up to two</li>
-         * <li>HLS: one</li>
-         * <li>HLS_CMAF: up to two
-         * Only the following three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+         * <li>DASH: up to two.</li>
+         * <li>HLS: one.</li>
+         * <li>HLS_CMAF: up to two.
+         * Only Apple FairPlay, Google Widevine, and Microsoft PlayReady DRM systems are supported. The corresponding SystemIds are:
          * Apple FairPlay:
          * 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
          * Google Widevine:
@@ -113,7 +113,10 @@ public class VodPackagingConfig extends TeaModel {
         public java.util.List<String> systemIds;
 
         /**
-         * <p>The URL of the DRM key provider.</p>
+         * <p>The service URL of the DRM key provider. Specify this parameter based on the provider&quot;s integration plan when configuring DRM encryption.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://drm.example.com/getcontent">https://drm.example.com/getcontent</a></p>
          */
         @NameInMap("Url")
         public String url;
@@ -159,7 +162,7 @@ public class VodPackagingConfig extends TeaModel {
 
     public static class VodPackagingConfigStreamSelection extends TeaModel {
         /**
-         * <p>The maximum video stream bitrate in bps.</p>
+         * <p>The maximum video stream bitrate, in bps.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000</p>
@@ -168,7 +171,7 @@ public class VodPackagingConfig extends TeaModel {
         public Long maxVideoBitsPerSecond;
 
         /**
-         * <p>The minimum video stream bitrate in bps.</p>
+         * <p>The minimum video stream bitrate, in bps.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>
@@ -177,11 +180,11 @@ public class VodPackagingConfig extends TeaModel {
         public Long minVideoBitsPerSecond;
 
         /**
-         * <p>The stream sorting rule. Valid values:</p>
+         * <p>The stream sorting rules. Valid values:</p>
          * <ul>
-         * <li>ORIGINAL: Keeps the input sequence number.</li>
-         * <li>VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.</li>
-         * <li>VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.</li>
+         * <li>ORIGINAL: Keeps the input ordinal numbers.</li>
+         * <li>VIDEO_BITRATE_ASCENDING: Sorts by video stream bitrate in ascending order.</li>
+         * <li>VIDEO_BITRATE_DESCENDING: Sorts by video stream bitrate in descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>

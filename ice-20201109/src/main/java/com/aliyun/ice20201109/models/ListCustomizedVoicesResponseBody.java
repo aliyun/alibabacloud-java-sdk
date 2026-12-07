@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCustomizedVoicesResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Data")
     public ListCustomizedVoicesResponseBodyData data;
@@ -63,7 +63,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
 
     public static class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends TeaModel {
         /**
-         * <p>The media asset ID of the demo audio.</p>
+         * <p>The ID of the demo audio media asset.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>4d5e829d498aaf966b119348</strong></strong></p>
@@ -83,6 +83,15 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
          */
         @NameInMap("Gender")
         public String gender;
+
+        /**
+         * <p>The ID of the voice cloning model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cosyvoice-v3.5-flash</p>
+         */
+        @NameInMap("ModelId")
+        public String modelId;
 
         /**
          * <p>The scenario. Valid values:</p>
@@ -157,6 +166,14 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         }
         public String getGender() {
             return this.gender;
+        }
+
+        public ListCustomizedVoicesResponseBodyDataCustomizedVoiceList setModelId(String modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public String getModelId() {
+            return this.modelId;
         }
 
         public ListCustomizedVoicesResponseBodyDataCustomizedVoiceList setScenario(String scenario) {

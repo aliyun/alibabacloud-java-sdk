@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMediaInfoJobResponseBody extends TeaModel {
     /**
-     * <p>MediaInfoJobDTO</p>
+     * <p>The media information job details.</p>
      */
     @NameInMap("MediaInfoJob")
     public GetMediaInfoJobResponseBodyMediaInfoJob mediaInfoJob;
@@ -42,13 +42,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
 
     public static class GetMediaInfoJobResponseBodyMediaInfoJobInput extends TeaModel {
         /**
-         * <p>The media value:</p>
-         * <ul>
-         * <li><p>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</p>
-         * </li>
-         * <li><p>If the type is Media, the value is a media asset ID.</p>
-         * </li>
-         * </ul>
+         * <p>The media value. If Type is set to OSS, this parameter is a URL that supports the OSS and HTTP protocols. If Type is set to Media, this parameter is a media asset ID.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket/path/to/video.mp4</p>
@@ -166,7 +160,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String codecTimeBase;
 
         /**
-         * <p>The duration, in seconds.</p>
+         * <p>The duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>403.039989</p>
@@ -202,7 +196,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String sampleFmt;
 
         /**
-         * <p>The sample rate in Hz.</p>
+         * <p>The sample rate. Unit: Hz.</p>
          * 
          * <strong>example:</strong>
          * <p>44100</p>
@@ -211,7 +205,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String sampleRate;
 
         /**
-         * <p>The start time, in seconds.</p>
+         * <p>The start time. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1.473556</p>
@@ -220,7 +214,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The time base.</p>
+         * <p>The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.</p>
          * 
          * <strong>example:</strong>
          * <p>1/90000</p>
@@ -366,7 +360,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The video duration in seconds.</p>
+         * <p>The video duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>403.039999</p>
@@ -384,7 +378,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The file size.</p>
+         * <p>The file size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>31737</p>
@@ -659,7 +653,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String fps;
 
         /**
-         * <p>Indicates whether B-frames exist. Valid values:</p>
+         * <p>Specifies whether B-frames are present. Valid values:</p>
          * <ul>
          * <li>0: No B-frames.</li>
          * <li>1: One B-frame.</li>
@@ -736,7 +730,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String profile;
 
         /**
-         * <p>The video rotation angle.</p>
+         * <p>The rotation angle of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -754,7 +748,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public String sar;
 
         /**
-         * <p>The start time, in seconds.</p>
+         * <p>The start time. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1.473556</p>
@@ -1065,7 +1059,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
 
     public static class GetMediaInfoJobResponseBodyMediaInfoJob extends TeaModel {
         /**
-         * <p>Indicates whether the job is processed asynchronously.</p>
+         * <p>Specifies whether asynchronous processing is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1074,7 +1068,7 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
         public Boolean async;
 
         /**
-         * <p>The job completion time in ISO 8601 format, in UTC.</p>
+         * <p>The time when the job was completed. The time is in ISO 8601 format and displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-12T08:49:41Z</p>
@@ -1146,12 +1140,15 @@ public class GetMediaInfoJobResponseBody extends TeaModel {
 
         /**
          * <p>The job submission information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("SubmitResultJson")
         public java.util.Map<String, ?> submitResultJson;
 
         /**
-         * <p>The job submission time in ISO 8601 format, in UTC.</p>
+         * <p>The time when the job was submitted. The time is in ISO 8601 format and displayed in UTC (ending with Z).</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-12T08:49:41Z</p>

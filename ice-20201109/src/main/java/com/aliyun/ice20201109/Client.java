@@ -1523,10 +1523,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</p>
+     * <p>This operation initializes the training task information but does not submit the training job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a digital human training task and configures the basic information and training material information for the digital human.</p>
+     * <p>Creates a digital human training task and configures the basic information and training materials for the digital human.</p>
      * 
      * @param request CreateAvatarTrainingJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1582,10 +1582,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</p>
+     * <p>This operation initializes the training task information but does not submit the training job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a digital human training task and configures the basic information and training material information for the digital human.</p>
+     * <p>Creates a digital human training task and configures the basic information and training materials for the digital human.</p>
      * 
      * @param request CreateAvatarTrainingJobRequest
      * @return CreateAvatarTrainingJobResponse
@@ -1596,8 +1596,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the CreateChannel operation to create a channel.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a channel in MediaWeaver.</p>
+     * <p>Creates a channel.</p>
      * 
      * @param request CreateChannelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1656,8 +1659,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the CreateChannel operation to create a channel.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a channel in MediaWeaver.</p>
+     * <p>Creates a channel.</p>
      * 
      * @param request CreateChannelRequest
      * @return CreateChannelResponse
@@ -3915,7 +3921,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Yike user.</p>
+     * <p>Creates a Yike sub-user.</p>
      * 
      * @param request CreateYikeUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3963,7 +3969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Yike user.</p>
+     * <p>Creates a Yike sub-user.</p>
      * 
      * @param request CreateYikeUserRequest
      * @return CreateYikeUserResponse
@@ -6865,7 +6871,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</p>
+     * <p>Queries the details of a Real-time Conversational AI agent instance.</p>
      * 
      * @param request DescribeRtcRobotInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6897,7 +6903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</p>
+     * <p>Queries the details of a Real-time Conversational AI agent instance.</p>
      * 
      * @param request DescribeRtcRobotInstanceRequest
      * @return DescribeRtcRobotInstanceResponse
@@ -12066,7 +12072,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all personalized voices of the current user.</p>
+     * <p>Lists all personalized voices for the current user.</p>
      * 
      * @param request ListCustomizedVoicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12106,7 +12112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all personalized voices of the current user.</p>
+     * <p>Lists all personalized voices for the current user.</p>
      * 
      * @param request ListCustomizedVoicesRequest
      * @return ListCustomizedVoicesResponse
@@ -18396,7 +18402,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a Real-time Conversational AI agent instance and joins an RTC call.</p>
+     * <p>Starts an RTC interactive AI agent instance and joins an RTC call.</p>
      * 
      * @param tmpReq StartRtcRobotInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18454,7 +18460,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a Real-time Conversational AI agent instance and joins an RTC call.</p>
+     * <p>Starts an RTC interactive AI agent instance and joins an RTC call.</p>
      * 
      * @param request StartRtcRobotInstanceRequest
      * @return StartRtcRobotInstanceResponse
@@ -22807,8 +22813,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the UpdateChannel operation to update a channel.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a MediaWeaver channel.</p>
+     * <p>Updates a channel.</p>
      * 
      * @param request UpdateChannelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22859,8 +22868,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Calls the UpdateChannel operation to update a channel.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies a MediaWeaver channel.</p>
+     * <p>Updates a channel.</p>
      * 
      * @param request UpdateChannelRequest
      * @return UpdateChannelResponse
