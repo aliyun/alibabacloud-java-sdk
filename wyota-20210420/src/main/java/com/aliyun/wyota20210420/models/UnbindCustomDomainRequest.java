@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UnbindCustomDomainRequest extends TeaModel {
     /**
-     * <p>The custom domain name to be dissociated.</p>
+     * <p>The custom domain name to dissociate.</p>
      * 
      * <strong>example:</strong>
      * <p>desktop.example.com</p>
@@ -14,7 +14,7 @@ public class UnbindCustomDomainRequest extends TeaModel {
     public String customDomain;
 
     /**
-     * <p>The business type that corresponds to the custom domain name configuration.</p>
+     * <p>The business type associated with the custom domain name configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>enterprise</p>

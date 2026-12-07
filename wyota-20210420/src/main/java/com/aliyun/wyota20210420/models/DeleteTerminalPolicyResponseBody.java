@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteTerminalPolicyResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.</p>
+     * <p>The status code that indicates the processing result. If the call fails, you can use this code and the error message for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -32,7 +32,7 @@ public class DeleteTerminalPolicyResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used to identify the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeClientsRequest extends TeaModel {
     /**
-     * <p>aliuid</p>
+     * <p>The Alibaba Cloud account ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
@@ -33,7 +33,12 @@ public class DescribeClientsRequest extends TeaModel {
     public String customResourceId;
 
     /**
-     * <p>The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).</p>
+     * <p>The effective status of the custom task. Valid values:</p>
+     * <ul>
+     * <li>true: Effective.</li>
+     * <li>false: Invalid.</li>
+     * <li>null: All.</li>
+     * </ul>
      */
     @NameInMap("CustomResourceStatus")
     public Boolean customResourceStatus;
@@ -84,7 +89,7 @@ public class DescribeClientsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The status of the software client.</p>
+     * <p>The status of the soft client.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -93,7 +98,7 @@ public class DescribeClientsRequest extends TeaModel {
     public Boolean onlineStatus;
 
     /**
-     * <p>The platform of the software client.</p>
+     * <p>The platform of the soft client.</p>
      * 
      * <strong>example:</strong>
      * <p>linux</p>
@@ -102,7 +107,7 @@ public class DescribeClientsRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</p>
+     * <p>The keyword for fuzzy search. Fuzzy search is supported by SN, alias, and IP address. This parameter is incompatible with exact search parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>061</p>
@@ -126,7 +131,7 @@ public class DescribeClientsRequest extends TeaModel {
     public java.util.List<String> uuids;
 
     /**
-     * <p>Specifies whether to return the bound users.</p>
+     * <p>Specifies whether to return the bound user.</p>
      */
     @NameInMap("WithBindUser")
     public Boolean withBindUser;
