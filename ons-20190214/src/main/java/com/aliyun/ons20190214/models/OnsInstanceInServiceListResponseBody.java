@@ -8,7 +8,7 @@ public class OnsInstanceInServiceListResponseBody extends TeaModel {
     public OnsInstanceInServiceListResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0598E46F-DB06-40E2-AD7B-C45923EE****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsMessageDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the ApsaraMQ for RocketMQ Instance.</p>
+     * <p>The ID of the ApsaraMQ for RocketMQ instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsMessageDetailRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the message that you want to query.</p>
+     * <p>The ID of the message to query. This is the message ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class OnsMessageDetailRequest extends TeaModel {
     public String msgId;
 
     /**
-     * <p>The name of the topic in which the message you want to query is stored.</p>
+     * <p>The topic of the message to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

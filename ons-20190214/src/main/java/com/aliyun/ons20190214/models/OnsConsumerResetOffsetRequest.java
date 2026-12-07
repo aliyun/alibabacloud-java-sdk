@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerResetOffsetRequest extends TeaModel {
     /**
-     * <p>The ID of the consumer group whose dead-letter message you want to query.</p>
+     * <p>The ID of the consumer group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsConsumerResetOffsetRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance to which the consumer group belongs.</p>
+     * <p>The ID of the instance to which the group ID to be queried belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -24,7 +24,7 @@ public class OnsConsumerResetOffsetRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The timestamp to which you want to reset the consumer offset. This parameter takes effect only when the <strong>Type</strong> parameter is set to <strong>1</strong>. Unit: milliseconds.</p>
+     * <p>The timestamp to which the consumption offset is reset. This parameter takes effect only when <strong>Type</strong> is set to <strong>1</strong>. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1591153871000</p>
@@ -33,7 +33,7 @@ public class OnsConsumerResetOffsetRequest extends TeaModel {
     public Long resetTimestamp;
 
     /**
-     * <p>The name of the topic for which you want to reset the consumer offset.</p>
+     * <p>The topic for which the consumption offset is reset.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,15 +43,15 @@ public class OnsConsumerResetOffsetRequest extends TeaModel {
     public String topic;
 
     /**
-     * <p>The method that you want to use to clear accumulated messages. Valid values:</p>
+     * <p>The message clearing type. Valid values:</p>
      * <ul>
-     * <li><strong>0:</strong> All accumulated messages are cleared. Messages that are not consumed are ignored. Consumers in the specified consumer group consume only messages that are published to the topic after the specified point in time.</li>
+     * <li><strong>0</strong>: clears all messages. When the consumer group consumes messages under this topic, it skips all currently accumulated (unconsumed) messages and starts consuming from the latest message sent after this point.</li>
      * </ul>
-     * <p>If &quot;reconsumeLater&quot; is returned, the accumulated messages are not cleared because the system is retrying to resend the messages to consumers.</p>
+     * <p> This clearing method is invalid for messages for which the program returns &quot;reconsumeLater&quot;, that is, messages that go through the retry process.</p>
      * <ul>
-     * <li><strong>1:</strong> The messages that were published to the topic before the specified point in time are cleared. You must specify a point in time. Consumers in the specified consumer group consume only the messages that are published to the topic after the specified point in time.</li>
+     * <li><strong>1</strong>: clears messages to a specified time. Specify a point in time. Only messages sent after this point in time are consumed.</li>
      * </ul>
-     * <p>You can specify a point in time from the earliest point in time when a message was published to the topic to the most recent point in time when a message was published to the topic. Points in time that are not within the allowed time range are invalid.</p>
+     * <p> The start and end times in the optional time range are respectively the production time of the earliest and latest messages stored in the topic. You cannot select a point in time beyond the optional time range.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

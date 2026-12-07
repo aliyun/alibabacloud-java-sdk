@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerTimeSpanResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The query result.</p>
      */
     @NameInMap("Data")
     public OnsConsumerTimeSpanResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. This is a common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>A07E3902-B92E-44A6-B6C5-6AA111111****</p>
@@ -42,7 +42,7 @@ public class OnsConsumerTimeSpanResponseBody extends TeaModel {
 
     public static class OnsConsumerTimeSpanResponseBodyData extends TeaModel {
         /**
-         * <p>The most recent point in time when a message in the topic was consumed by the customer group.</p>
+         * <p>The latest time when the current consumer group consumed messages from the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>1570761026400</p>
@@ -51,7 +51,7 @@ public class OnsConsumerTimeSpanResponseBody extends TeaModel {
         public Long consumeTimeStamp;
 
         /**
-         * <p>The ID of the instance to which the consumer group belongs.</p>
+         * <p>The instance ID corresponding to the consumer group ID to query.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -60,7 +60,7 @@ public class OnsConsumerTimeSpanResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The point in time when the most recently stored message was published to the topic.</p>
+         * <p>The production time of the latest message currently stored in the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>1570761026804</p>
@@ -69,7 +69,7 @@ public class OnsConsumerTimeSpanResponseBody extends TeaModel {
         public Long maxTimeStamp;
 
         /**
-         * <p>The point in time when the earliest stored message was published to the topic.</p>
+         * <p>The production time of the earliest message currently stored in the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>1570701231122</p>
@@ -78,7 +78,7 @@ public class OnsConsumerTimeSpanResponseBody extends TeaModel {
         public Long minTimeStamp;
 
         /**
-         * <p>The name of the topic that you want to query.</p>
+         * <p>The topic to query.</p>
          * 
          * <strong>example:</strong>
          * <p>test-mq_topic</p>

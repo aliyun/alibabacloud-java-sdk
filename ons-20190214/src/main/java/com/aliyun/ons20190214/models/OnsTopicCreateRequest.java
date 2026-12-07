@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTopicCreateRequest extends TeaModel {
     /**
-     * <p>The ID of the instance in which you want to create the topic.</p>
+     * <p>The ID of the instance where the topic resides.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -14,15 +14,18 @@ public class OnsTopicCreateRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The type of messages that you want to publish to the topic. Valid values:</p>
+     * <p>The message type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: normal messages</li>
-     * <li><strong>1</strong>: partitionally ordered messages</li>
-     * <li><strong>2</strong>: globally ordered messages</li>
-     * <li><strong>4</strong>: transactional messages</li>
-     * <li><strong>5</strong>: scheduled or delayed messages</li>
+     * <li><p><strong>0</strong>: Normal message</p>
+     * </li>
+     * <li><p><strong>1</strong>: Partitionally ordered message</p>
+     * </li>
+     * <li><p><strong>4</strong>: Transactional message</p>
+     * </li>
+     * <li><p><strong>5</strong>: Scheduled and delayed message</p>
+     * </li>
      * </ul>
-     * <p>For more information about message types, see <a href="https://help.aliyun.com/document_detail/155952.html">Message types</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/155952.html">Message types</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,24 +35,28 @@ public class OnsTopicCreateRequest extends TeaModel {
     public Integer messageType;
 
     /**
-     * <p>The description of the topic that you want to create.</p>
+     * <p>The description of the topic.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test</p>
+     * <p>测试</p>
      */
     @NameInMap("Remark")
     public String remark;
 
     /**
-     * <p>The name of the topic that you want to create. The name must meet the following rules:</p>
+     * <p>The name of the topic to create. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</li>
-     * <li>The topic name cannot start with CID or GID because CID and GID are reserved prefixes for group IDs.</li>
-     * <li>If the ApsaraMQ for RocketMQ instance in which you want to create the topic uses a namespace, the topic name must be unique in the instance. The topic name cannot be the same as an existing topic name or a group ID in the instance. The topic name can be the same as a topic name or a group ID in another instance that uses a different namespace. For example, if Instance A and Instance B use different namespaces, a topic name in Instance A can be the same as a topic name or a group ID in Instance B.</li>
-     * <li>If the instance in which you want to create the topic does not use a namespace, the topic name must be globally unique across instances and regions. The topic name cannot be the same as an existing topic name or group ID in all ApsaraMQ for RocketMQ instances that belong to your Alibaba Cloud account.</li>
+     * <li><p>The name must be 3 to 64 characters long. It can contain only letters, digits, hyphens (-), and underscores (_).</p>
+     * </li>
+     * <li><p>The name cannot start with CID or GID. These prefixes are reserved for group IDs.</p>
+     * </li>
+     * <li><p>If the instance has a namespace, the topic name must be unique within the instance. The name cannot match an existing topic name or group ID in the same instance. However, topic names can be reused across different instances. For example, a topic in instance A can have the same name as a topic in instance B.</p>
+     * </li>
+     * <li><p>If the instance does not have a namespace, the topic name must be globally unique across all instances and regions. The name cannot match any existing topic name or group ID.</p>
+     * </li>
      * </ul>
      * <blockquote>
-     * <p>To check whether an instance uses a namespace, log on to the ApsaraMQ for RocketMQ console, go to the <strong>Instance Details</strong> page, and then view the value of the Namespace field in the <strong>Basic Information</strong> section.</p>
+     * <p>To check if an instance has a namespace, go to the <strong>Instance Details</strong> page in the ApsaraMQ for RocketMQ console. The information is in the <strong>Basic Information</strong> section.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

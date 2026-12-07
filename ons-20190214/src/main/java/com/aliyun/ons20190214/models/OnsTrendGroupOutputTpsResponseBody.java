@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsTrendGroupOutputTpsResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public OnsTrendGroupOutputTpsResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.</p>
+     * <p>The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>CE57AEDC-8FD2-43ED-8E3B-1F878077****</p>
@@ -97,22 +97,22 @@ public class OnsTrendGroupOutputTpsResponseBody extends TeaModel {
          * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
-         * <p>MQ_INST_111111111111_DOxxxxxx%test@MQ_INST_111111111111_DOxxxxxx%GID_test trend chart of delivered messages</p>
+         * <p>TopicXXX@GID_XXXReceive Trend Chart</p>
          */
         @NameInMap("Title")
         public String title;
 
         /**
-         * <p>The unit of the timestamp.</p>
+         * <p>The unit of the x-axis. The time is measured in ms.</p>
          * 
          * <strong>example:</strong>
-         * <p>time</p>
+         * <p>ms</p>
          */
         @NameInMap("XUnit")
         public String XUnit;
 
         /**
-         * <p>The total number of messages.</p>
+         * <p>The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).</p>
          * 
          * <strong>example:</strong>
          * <p>msg</p>

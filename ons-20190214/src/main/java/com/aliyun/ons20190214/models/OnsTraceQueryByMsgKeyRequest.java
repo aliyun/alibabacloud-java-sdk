@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTraceQueryByMsgKeyRequest extends TeaModel {
     /**
-     * <p>The start of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</p>
+     * <p>The beginning of the time range to query. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsTraceQueryByMsgKeyRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</p>
+     * <p>The end of the time range to query. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class OnsTraceQueryByMsgKeyRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.</p>
+     * <p>The ID of the instance to which the topic of the message belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -34,7 +34,7 @@ public class OnsTraceQueryByMsgKeyRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The key of the message that you want to query.</p>
+     * <p>The message key of the message to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class OnsTraceQueryByMsgKeyRequest extends TeaModel {
     public String msgKey;
 
     /**
-     * <p>The topic that contains the message you want to query.</p>
+     * <p>The topic of the message to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

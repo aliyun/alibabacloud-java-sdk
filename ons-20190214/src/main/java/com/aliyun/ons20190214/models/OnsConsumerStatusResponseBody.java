@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerStatusResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The query results.</p>
      */
     @NameInMap("Data")
     public OnsConsumerStatusResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. Each request ID is unique and active for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>10EDC518-10E7-4B34-92FB-171235FA****</p>
@@ -612,12 +612,14 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public OnsConsumerStatusResponseBodyDataConnectionSet connectionSet;
 
         /**
-         * <p>The consumption mode. Valid values:</p>
+         * <p>The consumption model. Valid values:</p>
          * <ul>
-         * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-         * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
+         * <li><p><strong>CLUSTERING</strong>: Clustering consumption mode.</p>
+         * </li>
+         * <li><p><strong>BROADCASTING</strong>: Broadcasting consumption mode.</p>
+         * </li>
          * </ul>
-         * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
+         * <p>For more information about the two subscription modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>CLUSTERING</p>
@@ -626,7 +628,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public String consumeModel;
 
         /**
-         * <p>The TPS for message consumption.</p>
+         * <p>The total consumption TPS.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -638,7 +640,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public OnsConsumerStatusResponseBodyDataConsumerConnectionInfoList consumerConnectionInfoList;
 
         /**
-         * <p>The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.</p>
+         * <p>The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>100857</p>
@@ -650,7 +652,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public OnsConsumerStatusResponseBodyDataDetailInTopicList detailInTopicList;
 
         /**
-         * <p>The ID of the instance</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -659,8 +661,8 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The most recent point in time when a message was consumed.</p>
-         * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
+         * <p>The last consumption time.</p>
+         * <p>The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1566883844954</p>
@@ -669,7 +671,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public Long lastTimestamp;
 
         /**
-         * <p>Indicates whether the consumer group is online.</p>
+         * <p>Indicates whether the client is online.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -678,10 +680,12 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public Boolean online;
 
         /**
-         * <p>Indicates whether load balancing is performed as expected. Valid values:</p>
+         * <p>Indicates whether client rebalancing is normal. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Load balancing is performed as expected.</li>
-         * <li><strong>false</strong>: Load balancing is not performed as expected.</li>
+         * <li><p><strong>true</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>false</strong>: Abnormal.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -691,7 +695,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public Boolean rebalanceOK;
 
         /**
-         * <p>Indicates whether all consumers in the consumer group subscribe to the same topics and tags.</p>
+         * <p>Indicates whether the subscription relationships are consistent.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -700,7 +704,7 @@ public class OnsConsumerStatusResponseBody extends TeaModel {
         public Boolean subscriptionSame;
 
         /**
-         * <p>The total number of accumulated messages.</p>
+         * <p>The total number of accumulated messages in the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>197</p>

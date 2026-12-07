@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesResponseBody extends TeaModel {
     /**
-     * <p>The token that determines the start point of the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0****be03f84eb48b699f0a4883</p>
@@ -14,7 +14,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>301D2CBE-66F8-403D-AEC0-82582478****</p>
@@ -23,7 +23,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Details of the resource and tags, including the resource ID, the resource type, tag keys, and tag values.</p>
+     * <p>The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.</p>
      */
     @NameInMap("TagResources")
     public java.util.List<ListTagResourcesResponseBodyTagResources> tagResources;
@@ -59,7 +59,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
 
     public static class ListTagResourcesResponseBodyTagResources extends TeaModel {
         /**
-         * <p>The ID of the instance</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -68,7 +68,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Indicates the ID of the resource.</p>
+         * <p>The resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>TopicA</p>
@@ -77,11 +77,11 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The type of the resource whose tags you want to query.</p>
+         * <p>The resource type.</p>
          * <ul>
-         * <li>ALIYUN::MQ::INSTANCE: indicates that the resource is a ApsaraMQ for RocketMQ instance.</li>
-         * <li>ALIYUN::MQ::TOPIC: indicates that the resource is a topic.</li>
-         * <li>ALIYUN::MQ::GROUP: indicates that the resource is a group.</li>
+         * <li>ALIYUN::MQ::INSTANCE: The resource is an instance.</li>
+         * <li>ALIYUN::MQ::TOPIC: The resource is a topic.</li>
+         * <li>ALIYUN::MQ::GROUP: The resource is a group.</li>
          * </ul>
          * 
          * <strong>example:</strong>

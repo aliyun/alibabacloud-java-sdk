@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerAccumulateRequest extends TeaModel {
     /**
-     * <p>Specifies whether to query the details of each topic to which the consumer group subscribes. Valid values:</p>
+     * <p>Specifies whether to query the details of each topic. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The details of each topic are queried. You can obtain the details from the <strong>DetailInTopicList</strong> response parameter.</li>
-     * <li><strong>false</strong>: The details of each topic are not queried. This is the default value. If you use this value, the value of the <strong>DetailInTopicList</strong> response parameter is empty.</li>
+     * <li><p><strong>true</strong>: queries the details and returns the details of the <strong>DetailInTopicList</strong> parameter.</p>
+     * </li>
+     * <li><p><strong>false</strong>: does not query the details. This is the default value. The <strong>DetailInTopicList</strong> parameter is empty.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class OnsConsumerAccumulateRequest extends TeaModel {
     public Boolean detail;
 
     /**
-     * <p>The ID of the consumer group.</p>
+     * <p>The ID of the consumer group to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +30,7 @@ public class OnsConsumerAccumulateRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTopicSubDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the instance that contains the topic you want to query.</p>
+     * <p>The ID of the instance to which the topic to query belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsTopicSubDetailRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the topic that you want to query.</p>
+     * <p>The topic to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

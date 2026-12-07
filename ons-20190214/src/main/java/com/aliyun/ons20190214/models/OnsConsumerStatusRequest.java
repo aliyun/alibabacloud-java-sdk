@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerStatusRequest extends TeaModel {
     /**
-     * <p>Specifies whether to query the details of the consumer group. Valid values:</p>
+     * <p>Specifies whether to query detailed information. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The details of the consumer group are queried. You can obtain details from the <strong>ConsumerConnectionInfoList</strong> and <strong>DetailInTopicList</strong> response parameters.</li>
-     * <li><strong>false</strong>: The details of the consumer group are not queried. The values of the <strong>ConsumerConnectionInfoList</strong> and <strong>DetailInTopicList</strong> response parameters are empty. This value is the default value of the Detail parameter.</li>
+     * <li><p><strong>true</strong>: Queries detailed information. You can obtain the <strong>ConsumerConnectionInfoList</strong> and <strong>DetailInTopicList</strong> response parameters.</p>
+     * </li>
+     * <li><p><strong>false</strong>: Does not query detailed information. The <strong>ConsumerConnectionInfoList</strong> and <strong>DetailInTopicList</strong> response parameters are empty. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class OnsConsumerStatusRequest extends TeaModel {
     public Boolean detail;
 
     /**
-     * <p>The ID of the consumer group whose details you want to query.</p>
+     * <p>The ID of the consumer group to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +30,7 @@ public class OnsConsumerStatusRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance to which the consumer group belongs.</p>
+     * <p>The instance ID corresponding to the group ID to query.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -37,15 +39,15 @@ public class OnsConsumerStatusRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to query the information about thread stack traces. Valid values:</p>
+     * <p>Specifies whether to print Jstack information. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The information about thread stack traces is queried. You can obtain the information from the <strong>Jstack</strong> response parameter.</li>
-     * </ul>
+     * <li><p><strong>true</strong>: Prints Jstack information. You can obtain the stack information from the <strong>Jstack</strong> response parameter.</p>
      * <blockquote>
-     * <p>If you want to obtain the information about thread stack traces, make sure that the <strong>Detail</strong> parameter in the request is set to <strong>true</strong>.</p>
+     * <p>To print Jstack information, make sure that the <strong>Detail</strong> request parameter is set to <strong>true</strong>.</p>
      * </blockquote>
-     * <ul>
-     * <li><strong>false</strong>: The information about thread stack traces is not queried. The value of the <strong>Jstack</strong> response parameter is empty. This value is the default value of the NeedJstack parameter.</li>
+     * </li>
+     * <li><p><strong>false</strong>: Does not print Jstack information. The <strong>Jstack</strong> response parameter is empty. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

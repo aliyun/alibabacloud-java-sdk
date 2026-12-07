@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsTopicStatusResponseBody extends TeaModel {
     /**
-     * <p>The data structure of the queried topic.</p>
+     * <p>The data structure that stores the queried topic information.</p>
      */
     @NameInMap("Data")
     public OnsTopicStatusResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. This is a common parameter. Each request ID is unique and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>427EE49D-D762-41FB-8F3D-9BAC96C3****</p>
@@ -42,9 +42,9 @@ public class OnsTopicStatusResponseBody extends TeaModel {
 
     public static class OnsTopicStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The point in time when the latest message is ready in the topic. If no message exists in the topic, the return value of this parameter is 0.</p>
+         * <p>The ready time of the latest message in the current topic. If no messages exist in the topic, the value of this parameter is 0.</p>
          * <p>The value of this parameter is a UNIX timestamp in milliseconds.</p>
-         * <p>For information about the definition of ready messages and ready time, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</p>
+         * <p>For more information about ready messages and ready time, see <a href="https://help.aliyun.com/document_detail/29533.html">Glossary</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>1570864984364</p>
@@ -53,11 +53,11 @@ public class OnsTopicStatusResponseBody extends TeaModel {
         public Long lastTimeStamp;
 
         /**
-         * <p>Indicates the operations that you can perform on the topic. Valid values:</p>
+         * <p>The permission code. Valid values:</p>
          * <ul>
-         * <li><strong>2</strong>: You can publish messages to the topic.</li>
-         * <li><strong>4</strong>: You can subscribe to the topic.</li>
-         * <li><strong>6</strong>: You can publish messages to and subscribe to the topic.</li>
+         * <li><strong>2</strong>: Publishing is allowed.</li>
+         * <li><strong>4</strong>: Subscribing is allowed.</li>
+         * <li><strong>6</strong>: Publishing and subscribing are allowed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class OnsTopicStatusResponseBody extends TeaModel {
         public Integer perm;
 
         /**
-         * <p>The total number of messages in all partitions of the topic.</p>
+         * <p>The total number of messages in all partitions of the current topic.</p>
          * 
          * <strong>example:</strong>
          * <p>2310</p>

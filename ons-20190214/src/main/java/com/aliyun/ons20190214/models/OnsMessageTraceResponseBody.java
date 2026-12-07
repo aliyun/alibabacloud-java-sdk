@@ -8,7 +8,7 @@ public class OnsMessageTraceResponseBody extends TeaModel {
     public OnsMessageTraceResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The ID of the request. This is a common parameter. Each request has a unique ID. Use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>EAE5BE23-37A1-4354-94D6-E44AE17E****</p>

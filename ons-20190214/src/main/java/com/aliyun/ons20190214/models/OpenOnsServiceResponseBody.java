@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OpenOnsServiceResponseBody extends TeaModel {
     /**
-     * <p>The ID of the order.</p>
+     * <p>The order ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2068689****0272</p>
@@ -14,7 +14,7 @@ public class OpenOnsServiceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. Each request has a unique ID, which is active for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>8C5B4603-8977-4513-AB60-9C3E2F88****</p>

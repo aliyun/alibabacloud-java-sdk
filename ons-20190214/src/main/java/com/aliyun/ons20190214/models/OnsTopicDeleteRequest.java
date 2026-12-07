@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTopicDeleteRequest extends TeaModel {
     /**
-     * <p>The ID of the instance to which the topic you want to delete belongs.</p>
+     * <p>The ID of the instance that contains the topic to delete.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_188077086902****_BXSuW61e</p>
@@ -14,7 +14,7 @@ public class OnsTopicDeleteRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the topic that you want to delete.</p>
+     * <p>The topic to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

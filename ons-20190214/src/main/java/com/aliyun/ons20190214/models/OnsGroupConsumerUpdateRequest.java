@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsGroupConsumerUpdateRequest extends TeaModel {
     /**
-     * <p>The ID of the consumer group for which you want to configure read permissions.</p>
+     * <p>The ID of the group to configure.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsGroupConsumerUpdateRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance to which the consumer group you want to configure belongs.</p>
+     * <p>The instance ID associated with the group ID to configure.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -24,10 +24,12 @@ public class OnsGroupConsumerUpdateRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to authorize the consumer group to read messages. Valid values:</p>
+     * <p>Specifies whether the consumer cluster associated with the group ID has the permission to read messages. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The consumer group can read messages.</li>
-     * <li><strong>false</strong>: The consumer group cannot read messages.</li>
+     * <li><p><strong>true</strong>: The consumer cluster associated with the specified group ID has the permission to read messages.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The consumer cluster associated with the specified group ID does not have the permission to read messages.</p>
+     * </li>
      * </ul>
      * <p>Default value: <strong>true</strong>.</p>
      * <p>This parameter is required.</p>

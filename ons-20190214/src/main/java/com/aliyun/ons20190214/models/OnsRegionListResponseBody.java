@@ -8,7 +8,7 @@ public class OnsRegionListResponseBody extends TeaModel {
     public OnsRegionListResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique ID of the request. This is a common parameter. Use this ID to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>72D14A84-45E5-4E01-A6DB-F63C4721****</p>

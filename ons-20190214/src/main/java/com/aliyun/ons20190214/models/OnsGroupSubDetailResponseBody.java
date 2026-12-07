@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsGroupSubDetailResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned Data object.</p>
      */
     @NameInMap("Data")
     public OnsGroupSubDetailResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>3364E875-013B-442A-BC3C-C1A84DC6****</p>
@@ -91,7 +91,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
 
     public static class OnsGroupSubDetailResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the consumer group that you want to query.</p>
+         * <p>The ID of the group to query.</p>
          * 
          * <strong>example:</strong>
          * <p>GID_test_group_id</p>
@@ -102,10 +102,12 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
         /**
          * <p>The consumption mode. Valid values:</p>
          * <ul>
-         * <li><strong>CLUSTERING</strong>: the clustering consumption mode</li>
-         * <li><strong>BROADCASTING</strong>: the broadcasting consumption mode</li>
+         * <li><p><strong>CLUSTERING</strong>: Cluster subscription.</p>
+         * </li>
+         * <li><p><strong>BROADCASTING</strong>: Broadcast subscription.</p>
+         * </li>
          * </ul>
-         * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</p>
+         * <p>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Cluster consumption and broadcast consumption</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>CLUSTERING</p>
@@ -114,7 +116,7 @@ public class OnsGroupSubDetailResponseBody extends TeaModel {
         public String messageModel;
 
         /**
-         * <p>Indicates whether consumers in the group are online.</p>
+         * <p>Indicates whether the consumer is online.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

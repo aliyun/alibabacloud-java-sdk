@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTraceGetResultResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>84EE24D2-851F-40D6-B99E-4D6AB909****</p>
@@ -14,7 +14,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The details of the message trace.</p>
+     * <p>The details of the query task results.</p>
      */
     @NameInMap("TraceData")
     public OnsTraceGetResultResponseBodyTraceData traceData;
@@ -343,7 +343,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
 
     public static class OnsTraceGetResultResponseBodyTraceData extends TeaModel {
         /**
-         * <p>The point in time when the task was created.</p>
+         * <p>The creation time of the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>1570966857000</p>
@@ -352,7 +352,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The ID of the instance</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -361,7 +361,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The ID of the message that is queried.</p>
+         * <p>The message ID that corresponds to the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>1E05791C117818B4AAC23B1BB0CE****</p>
@@ -370,7 +370,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public String msgId;
 
         /**
-         * <p>The key of the message that is queried.</p>
+         * <p>The message key that corresponds to the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>ORDERID_100</p>
@@ -379,7 +379,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public String msgKey;
 
         /**
-         * <p>The ID of the task.</p>
+         * <p>The ID of the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>272967562652883649157096685****</p>
@@ -388,11 +388,14 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public String queryId;
 
         /**
-         * <p>The status of the task. Valid values:</p>
+         * <p>The result of the query task. Valid values:</p>
          * <ul>
-         * <li><strong>finish</strong>: The task is complete.</li>
-         * <li><strong>working</strong>: The task is in progress.</li>
-         * <li><strong>removed</strong>: The task is deleted.</li>
+         * <li><p><strong>finish</strong>: The query is complete.</p>
+         * </li>
+         * <li><p><strong>working</strong>: The query is in progress.</p>
+         * </li>
+         * <li><p><strong>removed</strong>: The task is deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -402,7 +405,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The topic in which the message is stored.</p>
+         * <p>The topic of the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -414,7 +417,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public OnsTraceGetResultResponseBodyTraceDataTraceList traceList;
 
         /**
-         * <p>The most recent point in time when the task was updated.</p>
+         * <p>The last update time of the query task.</p>
          * 
          * <strong>example:</strong>
          * <p>1570966877000</p>
@@ -423,7 +426,7 @@ public class OnsTraceGetResultResponseBody extends TeaModel {
         public Long updateTime;
 
         /**
-         * <p>The ID of the user who created the task.</p>
+         * <p>The ID of the user who initiated the query.</p>
          * 
          * <strong>example:</strong>
          * <p>27296756265288****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsGroupDeleteResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. This is a common parameter. Each request has a unique ID that you can use to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>A07E3902-B92E-44A6-B6C5-6AA111111****</p>

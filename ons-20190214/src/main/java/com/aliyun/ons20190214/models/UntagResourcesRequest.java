@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags that are attached to the specified resource. This parameter takes effect only if the <strong>TagKey</strong> parameter is empty. Default value: <strong>false</strong>.</p>
+     * <p>Specifies whether to delete all tags that are attached to the resource. This parameter is valid only when the <strong>TagKey</strong> parameter is not set in the request. The default value is <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>This parameter is required when you detach tags from a topic or a group.</p>
+     * <p>This parameter is required to detach tags from topics and group IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_188077086902****_BX4jvZZG</p>
@@ -23,7 +23,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The resource IDs.</p>
+     * <p>A list of resource IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,14 @@ public class UntagResourcesRequest extends TeaModel {
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The type of the resource from which you want to detach tags. Valid values:</p>
+     * <p>The type of the resource. This is an enumeration. Supported resource types:</p>
      * <ul>
-     * <li><strong>INSTANCE</strong></li>
-     * <li><strong>TOPIC</strong></li>
-     * <li><strong>GROUP</strong></li>
+     * <li><p><strong>INSTANCE</strong></p>
+     * </li>
+     * <li><p><strong>TOPIC</strong></p>
+     * </li>
+     * <li><p><strong>GROUP</strong></p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +51,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys of the resource.</p>
+     * <p>A list of tag keys of the resource.</p>
      * 
      * <strong>example:</strong>
      * <p>CartService</p>

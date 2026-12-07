@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The query result.</p>
      */
     @NameInMap("Data")
     public OnsDLQMessageGetByIdResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID.</p>
+     * <p>The common parameter. The request ID is unique for each request.</p>
      * 
      * <strong>example:</strong>
      * <p>A07E3902-B92E-44A6-B6C5-6AA111111****</p>
@@ -91,7 +91,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
 
     public static class OnsDLQMessageGetByIdResponseBodyData extends TeaModel {
         /**
-         * <p>The cyclic redundancy check (CRC) value of the message body.</p>
+         * <p>The CRC checksum of the message body.</p>
          * 
          * <strong>example:</strong>
          * <p>914112295</p>
@@ -100,7 +100,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public Integer bodyCRC;
 
         /**
-         * <p>The producer instance that generated the message.</p>
+         * <p>The producer instance that generates the message.</p>
          * 
          * <strong>example:</strong>
          * <p><code>42.120.**.**</code>:64646</p>
@@ -109,7 +109,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public String bornHost;
 
         /**
-         * <p>The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.</p>
+         * <p>The timestamp when the message is generated. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1570761026630</p>
@@ -118,7 +118,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public Long bornTimestamp;
 
         /**
-         * <p>The ID of the instance</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -127,7 +127,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The ID of the dead-letter message.</p>
+         * <p>The message ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0BC16699165C03B925DB8A404E2D****</p>
@@ -139,7 +139,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public OnsDLQMessageGetByIdResponseBodyDataPropertyList propertyList;
 
         /**
-         * <p>The number of retries that were performed to send the message to consumers.</p>
+         * <p>The number of times the message is retried for consumption.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -148,7 +148,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public Integer reconsumeTimes;
 
         /**
-         * <p>The ApsaraMQ for RocketMQ broker that stores the message.</p>
+         * <p>The server instance that stores the message.</p>
          * 
          * <strong>example:</strong>
          * <p>11.220.<em><strong>.</strong></em>:10911</p>
@@ -166,7 +166,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public Integer storeSize;
 
         /**
-         * <p>The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.</p>
+         * <p>The timestamp when the message is stored on the server. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1570761026708</p>
@@ -175,7 +175,7 @@ public class OnsDLQMessageGetByIdResponseBody extends TeaModel {
         public Long storeTimestamp;
 
         /**
-         * <p>The topic to which the message belongs.</p>
+         * <p>The topic of the message.</p>
          * 
          * <strong>example:</strong>
          * <p>test-mq_topic</p>

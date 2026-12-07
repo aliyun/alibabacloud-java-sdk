@@ -5,15 +5,17 @@ import com.aliyun.tea.*;
 
 public class OnsInstanceCreateRequest extends TeaModel {
     /**
-     * <p>The name of the instance. The name must meet the following rules:</p>
+     * <p>The name of the instance. The name must meet the following requirements:</p>
      * <ul>
-     * <li>The name of the instance must be unique in the region where the instance is deployed.</li>
-     * <li>The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</li>
+     * <li><p>The instance name must be unique in the region where the instance is deployed.</p>
+     * </li>
+     * <li><p>The name must be 3 to 64 characters in length and can contain Chinese characters, letters, digits, hyphens (-), and underscores (_).</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test instance</p>
+     * <p>测试实例</p>
      */
     @NameInMap("InstanceName")
     public String instanceName;
@@ -22,7 +24,7 @@ public class OnsInstanceCreateRequest extends TeaModel {
      * <p>The description of the instance.</p>
      * 
      * <strong>example:</strong>
-     * <p>Description</p>
+     * <p>备注说明</p>
      */
     @NameInMap("Remark")
     public String remark;

@@ -8,7 +8,16 @@ public class OnsTopicListResponseBody extends TeaModel {
     public OnsTopicListResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The next token. If this parameter is empty, no next page exists. The client uses this value as the NextToken parameter for the next request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
+     */
+    @NameInMap("NextToken")
+    public String nextToken;
+
+    /**
+     * <p>The common parameter. Each request ID is a unique parameter that remains active for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4A978869-7681-4529-B470-107E1379****</p>
@@ -27,6 +36,14 @@ public class OnsTopicListResponseBody extends TeaModel {
     }
     public OnsTopicListResponseBodyData getData() {
         return this.data;
+    }
+
+    public OnsTopicListResponseBody setNextToken(String nextToken) {
+        this.nextToken = nextToken;
+        return this;
+    }
+    public String getNextToken() {
+        return this.nextToken;
     }
 
     public OnsTopicListResponseBody setRequestId(String requestId) {

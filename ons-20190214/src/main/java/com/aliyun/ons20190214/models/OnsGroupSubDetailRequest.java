@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsGroupSubDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the consumer group that you want to query.</p>
+     * <p>The ID of the group to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class OnsGroupSubDetailRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance to which the consumer group you want to query belongs.</p>
+     * <p>The instance ID to which the group ID to query belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

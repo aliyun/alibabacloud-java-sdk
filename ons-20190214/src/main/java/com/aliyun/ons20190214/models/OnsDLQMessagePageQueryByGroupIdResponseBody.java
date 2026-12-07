@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsDLQMessagePageQueryByGroupIdResponseBody extends TeaModel {
     /**
-     * <p>The information about dead-letter messages that are queried.</p>
+     * <p>The query result.</p>
      */
     @NameInMap("MsgFoundDo")
     public OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo msgFoundDo;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>B00CD3C8-D81E-4A41-85E2-38F19252****</p>
@@ -239,7 +239,7 @@ public class OnsDLQMessagePageQueryByGroupIdResponseBody extends TeaModel {
 
     public static class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo extends TeaModel {
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -248,7 +248,7 @@ public class OnsDLQMessagePageQueryByGroupIdResponseBody extends TeaModel {
         public Long currentPage;
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The maximum number of pages in the query result.</p>
          * 
          * <strong>example:</strong>
          * <p>400</p>
@@ -260,7 +260,7 @@ public class OnsDLQMessagePageQueryByGroupIdResponseBody extends TeaModel {
         public OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDoMsgFoundList msgFoundList;
 
         /**
-         * <p>The ID of the query task. The first time you call this operation to query the dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is returned. You can use the task ID to query the details of dead-letter messages on other returned pages.</p>
+         * <p>The ID of the query task returned when the query is created for the first time. This ID is used to retrieve subsequent messages.</p>
          * 
          * <strong>example:</strong>
          * <p>0BC1310300002A9F000021E4D7A48346</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerAccumulateResponseBody extends TeaModel {
     /**
-     * <p>The message accumulation information about topics to which the specified consumer subscribes.</p>
+     * <p>The message consumption backlog of the specified consumer.</p>
      */
     @NameInMap("Data")
     public OnsConsumerAccumulateResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>CE817BFF-B389-43CD-9419-95011AC9****</p>
@@ -113,7 +113,7 @@ public class OnsConsumerAccumulateResponseBody extends TeaModel {
 
     public static class OnsConsumerAccumulateResponseBodyData extends TeaModel {
         /**
-         * <p>The transactions per second (TPS) for message consumption performed by consumers in the group.</p>
+         * <p>The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -122,7 +122,8 @@ public class OnsConsumerAccumulateResponseBody extends TeaModel {
         public Float consumeTps;
 
         /**
-         * <p>The consumption latency.</p>
+         * <p>The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.</p>
+         * <p>Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -134,7 +135,8 @@ public class OnsConsumerAccumulateResponseBody extends TeaModel {
         public OnsConsumerAccumulateResponseBodyDataDetailInTopicList detailInTopicList;
 
         /**
-         * <p>The point in time when the latest message consumed by a consumer in the consumer group was produced.</p>
+         * <p>The production time of the most recently consumed message in the consumer instance group under the group ID.</p>
+         * <p>Unit: UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1566231000000</p>
@@ -143,10 +145,12 @@ public class OnsConsumerAccumulateResponseBody extends TeaModel {
         public Long lastTimestamp;
 
         /**
-         * <p>Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:</p>
+         * <p>Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The consumer group is online.</li>
-         * <li><strong>false</strong>: The consumer group is offline.</li>
+         * <li><p><strong>true</strong>: The group ID is online.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The group ID is offline.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -156,7 +160,7 @@ public class OnsConsumerAccumulateResponseBody extends TeaModel {
         public Boolean online;
 
         /**
-         * <p>The total number of accumulated messages in all topics to which the consumer group subscribes.</p>
+         * <p>The total number of backlogged messages for all topics to which the group ID subscribes.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

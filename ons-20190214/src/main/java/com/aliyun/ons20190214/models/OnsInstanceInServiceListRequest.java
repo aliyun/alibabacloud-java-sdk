@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsInstanceInServiceListRequest extends TeaModel {
     /**
-     * <p>Specifies whether you want the resource information to be returned.</p>
+     * <p>Specifies whether to return resource statistics information, including the number of topics and the number of consumer groups in the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class OnsInstanceInServiceListRequest extends TeaModel {
     public Boolean needResourceInfo;
 
     /**
-     * <p>The tags that you want to attach to the instance. You can attach up to 20 tags to the instance.</p>
+     * <p>The list of tags bound to the instances. The list can contain a maximum of 20 elements.</p>
      */
     @NameInMap("Tag")
     public java.util.List<OnsInstanceInServiceListRequestTag> tag;
@@ -42,10 +42,10 @@ public class OnsInstanceInServiceListRequest extends TeaModel {
 
     public static class OnsInstanceInServiceListRequestTag extends TeaModel {
         /**
-         * <p>The tag key. This parameter is not required. If you configure this parameter, you must also configure <strong>Value</strong>.**** If you configure Key and Value in a request, this operation queries only the instances that use the specified tags. If you do not configure these parameters in a request, this operation queries all instances that you can access.</p>
+         * <p>The tag key of the instance. <strong>Key</strong> and <strong>Value</strong> must be both specified or both left empty. If both are specified, instances are filtered based on the tag. If neither is specified, all instances are queried.</p>
          * <ul>
-         * <li>The value of this parameter cannot be an empty string.</li>
-         * <li>The tag key can be up to 128 characters in length and cannot start with <code>acs:</code> or <code>aliyun</code>. The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>If this value is specified, it cannot be an empty string.</li>
+         * <li>The value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -55,10 +55,10 @@ public class OnsInstanceInServiceListRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. This parameter is not required. If you configure this parameter, you must also configure <strong>Key</strong>.**** If you configure Key and Value in a request, this operation queries only the instances that use the specified tags. If you do not configure these parameters in a request, this operation queries all instances that you can access.</p>
+         * <p>The tag value of the resource. <strong>Key</strong> and <strong>Value</strong> must be both specified or both left empty. If both are specified, instances are filtered based on the tag. If neither is specified, all instances are queried.</p>
          * <ul>
-         * <li>The value of this parameter can be an empty string.</li>
-         * <li>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag value cannot start with <code>acs:</code> or <code>aliyun</code>.</li>
+         * <li>If this value is specified, it can be an empty string.</li>
+         * <li>The value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>

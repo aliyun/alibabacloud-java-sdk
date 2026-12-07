@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     /**
-     * <p>The beginning of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds. If you specify a valid value for the <strong>TaskId</strong> parameter in the request, this parameter does not take effect. The system uses the value of the BeginTime parameter that you specified in the request when you created the specified query task.</p>
+     * <p>The start timestamp of the query range. Unit: milliseconds.
+     * When you retrieve subsequent messages by using <strong>TaskId</strong>, the value of this parameter does not take effect. The start time specified in the first query is used by default.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +16,7 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The number of the page to return. Pages start from page 1. Valid values: 1 to 50.</p>
+     * <p>The current page number of messages to retrieve. The value starts from 1 and increments. The maximum value is 50. The page number cannot exceed the maximum number of pages when you retrieve messages.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +26,8 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds. If you specify a valid value for the <strong>TaskId</strong> parameter in the request, this parameter does not take effect. The system uses the value of the EndTime parameter that you specified in the request when you created the specified query task.</p>
+     * <p>The end timestamp of the query range. Unit: milliseconds.
+     * When you retrieve subsequent messages by using <strong>TaskId</strong>, the value of this parameter does not take effect. The end time specified in the first query is used by default.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +37,7 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The ID of the consumer group whose dead-letter messages you want to query.</p>
+     * <p>The ID of the consumer group to be queried.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +47,7 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The ID of the instance to which the dead-letter messages you want to query belong.</p>
+     * <p>The instance ID corresponding to the messages to be queried.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -54,7 +56,8 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The number of dead-letter messages to return on each page. Valid values: 5 to 50. Default value: 20. If you specify a valid value for the <strong>TaskId</strong> parameter in the request, this parameter does not take effect. The system uses the value of the PageSize parameter that you specified in the request when you created the specified query task.</p>
+     * <p>The maximum number of messages to display per page during paging. Default value: 20. Minimum value: 5. Maximum value: 50.
+     * When you retrieve subsequent messages by using <strong>TaskId</strong>, the settings of this parameter do not take effect. The number of messages per page specified in the first query is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -63,7 +66,7 @@ public class OnsDLQMessagePageQueryByGroupIdRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the query task. The first time you call this operation to query dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is not required. This parameter is required in subsequent queries for dead-letter messages on a specified page. You can obtain the task ID from the returned result of the first query.</p>
+     * <p>The ID of the query task. This parameter is not required for the first query but is required for retrieving subsequent messages. You can obtain this field from the result of the previous query.</p>
      * 
      * <strong>example:</strong>
      * <p>0BC1310300002A9F000021E4D7A48346</p>

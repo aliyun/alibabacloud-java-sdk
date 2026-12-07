@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsConsumerGetConnectionResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data structure.</p>
      */
     @NameInMap("Data")
     public OnsConsumerGetConnectionResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>DE4140C7-F42D-473D-A5FF-B1E31692****</p>
@@ -115,6 +115,16 @@ public class OnsConsumerGetConnectionResponseBody extends TeaModel {
         @NameInMap("ConnectionList")
         public OnsConsumerGetConnectionResponseBodyDataConnectionList connectionList;
 
+        /**
+         * <p>The consumption mode. Valid values:</p>
+         * <ul>
+         * <li>CLUSTERING: clustered consumption.</li>
+         * <li>BROADCASTING: broadcast consumption.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CLUSTERING</p>
+         */
         @NameInMap("MessageModel")
         public String messageModel;
 

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsTopicSubDetailResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The data object.</p>
      */
     @NameInMap("Data")
     public OnsTopicSubDetailResponseBodyData data;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>87B6207F-2908-42B5-A134-84956DCA****</p>
@@ -116,7 +116,7 @@ public class OnsTopicSubDetailResponseBody extends TeaModel {
         public OnsTopicSubDetailResponseBodyDataSubscriptionDataList subscriptionDataList;
 
         /**
-         * <p>The topic name.</p>
+         * <p>The name of the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

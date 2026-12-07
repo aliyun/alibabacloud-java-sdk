@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OnsInstanceBaseInfoResponseBody extends TeaModel {
     /**
-     * <p>The information about the instance.</p>
+     * <p>The instance information object.</p>
      */
     @NameInMap("InstanceBaseInfo")
     public OnsInstanceBaseInfoResponseBodyInstanceBaseInfo instanceBaseInfo;
 
     /**
-     * <p>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6CC46974-65E8-4C20-AB07-D20D102E****</p>
@@ -42,7 +42,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
 
     public static class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints extends TeaModel {
         /**
-         * <p>The private HTTP endpoint of the instance.</p>
+         * <p>The internal endpoint for the HTTP protocol.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com">http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com</a></p>
@@ -51,7 +51,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String httpInternalEndpoint;
 
         /**
-         * <p>The public HTTP endpoint of the instance.</p>
+         * <p>The public endpoint for the HTTP protocol.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://138015630679****.mqrest.cn-chengdu.aliyuncs.com">http://138015630679****.mqrest.cn-chengdu.aliyuncs.com</a></p>
@@ -60,7 +60,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String httpInternetEndpoint;
 
         /**
-         * <p>The public HTTPS endpoint of the instance.</p>
+         * <p>The public endpoint for the HTTPS protocol.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://138015630679****.mqrest.cn-chengdu.aliyuncs.com">https://138015630679****.mqrest.cn-chengdu.aliyuncs.com</a></p>
@@ -69,7 +69,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String httpInternetSecureEndpoint;
 
         /**
-         * <p>The private TCP endpoint of the instance.</p>
+         * <p>The internal endpoint for the TCP protocol.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080">http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080</a></p>
@@ -78,18 +78,15 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String tcpEndpoint;
 
         /**
-         * <p>The public TCP endpoint of the instance.</p>
+         * <p>The public endpoint for the TCP protocol.</p>
          * <ul>
-         * <li><p>Only instances that are deployed in the China (Chengdu), China (Qingdao), or China (Shenzhen) region can be accessed by using public TCP endpoints.</p>
-         * </li>
-         * <li><p>Before you use a public TCP endpoint, make sure that your client SDK meets the following requirements:</p>
-         * <ul>
-         * <li>TCP client SDK for Java: V2.0.0.Final or later For more information, see <a href="https://help.aliyun.com/document_detail/325569.html">Release notes for the SDK for Java</a>.</li>
-         * <li>TCP client SDK for C++: V3.0.0 or later For more information, see <a href="https://help.aliyun.com/document_detail/325570.html">Release notes for the SDK for C++</a>.</li>
+         * <li>Only instances in the China (Chengdu), China (Qingdao), or China (Shenzhen) region support public endpoints for the TCP protocol.</li>
+         * <li>To use a public endpoint for the TCP protocol, you must upgrade the client SDK to the corresponding version:<ul>
+         * <li>TCP SDK for Java: version 2.0.0.Final or later. For more information, see <a href="https://help.aliyun.com/document_detail/325569.html">Release notes for TCP SDK for Java</a>.</li>
+         * <li>TCP SDK for C++: version 3.0.0 or later. For more information, see <a href="https://help.aliyun.com/document_detail/325570.html">Release notes for TCP SDK for C++</a>.</li>
          * </ul>
          * </li>
-         * <li><p>You are charged for Internet traffic when you use a public TCP endpoint. For more information, see <a href="https://help.aliyun.com/document_detail/325571.html">Internet traffic fee</a>.</p>
-         * </li>
+         * <li>You are charged for Internet traffic when you use a public endpoint for the TCP protocol. For more information about billing, see <a href="https://help.aliyun.com/document_detail/325571.html">Internet traffic fees</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +144,8 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
 
     public static class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo extends TeaModel {
         /**
-         * <p>The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the instance was created.
+         * The value of this parameter is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1570701259403</p>
@@ -156,16 +154,18 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The endpoints used to access ApsaraMQ for RocketMQ over different protocols.</p>
+         * <p>The endpoints for different protocols.</p>
          */
         @NameInMap("Endpoints")
         public OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints endpoints;
 
         /**
-         * <p>Indicates whether the instance uses a namespace. Valid values:</p>
+         * <p>Specifies whether the instance has a namespace. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.</li>
-         * <li><strong>false</strong>: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.</li>
+         * <li><p><strong>true</strong>: The instance has an independent namespace. Resource names must be unique within the instance but can be duplicated across instances.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The instance does not have an independent namespace. Resource names must be globally unique within and across instances.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Boolean independentNaming;
 
         /**
-         * <p>The ID of the instance</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_138015630679****_BAAy1Hac</p>
@@ -194,12 +194,16 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>The status of the instance. Valid values:</p>
+         * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.</li>
-         * <li><strong>2</strong>: The instance has overdue payments. This value is valid only for Standard Edition instances.</li>
-         * <li><strong>5</strong>: The instance is running. This value is valid for Standard Edition instances and Enterprise Platinum Edition instances.</li>
-         * <li><strong>7</strong>: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.</li>
+         * <li><p><strong>0</strong>: The Enterprise Platinum Edition instance is in deployment.</p>
+         * </li>
+         * <li><p><strong>2</strong>: The standard instance has an overdue payment.</p>
+         * </li>
+         * <li><p><strong>5</strong>: The standard instance or Enterprise Platinum Edition instance is running.</p>
+         * </li>
+         * <li><p><strong>7</strong>: The Enterprise Platinum Edition instance is being upgraded and is active.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -209,12 +213,14 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Integer instanceStatus;
 
         /**
-         * <p>The instance type. Valid values:</p>
+         * <p>The type of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Standard Edition instances that use the pay-as-you-go billing method.</li>
-         * <li><strong>2</strong>: Enterprise Platinum Edition instances that use the subscription billing method.</li>
+         * <li><p><strong>1</strong>: standard (pay-as-you-go) instance</p>
+         * </li>
+         * <li><p><strong>2</strong>: Enterprise Platinum Edition (subscription) instance</p>
+         * </li>
          * </ul>
-         * <p>For information about the editions and specifications of ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/185261.html">Instance editions</a>.</p>
+         * <p>For more information about the instance types and specifications of ApsaraMQ for RocketMQ, see <a href="https://help.aliyun.com/document_detail/185261.html">Instance specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -223,10 +229,11 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Integer instanceType;
 
         /**
-         * <p>The maximum messaging transactions per second (TPS). Valid values: 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.</p>
-         * <p>You can view the details about messaging TPS on the buy page of ApsaraMQ for RocketMQ.</p>
+         * <p>The maximum transactions per second (TPS) for sending and receiving messages. Valid values:
+         * 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.</p>
+         * <p>For more information, see the buy page.</p>
          * <blockquote>
-         * <p>This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</p>
+         * <p>This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -236,7 +243,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Long maxTps;
 
         /**
-         * <p>The time when the Enterprise Platinum Edition instance expires.</p>
+         * <p>The expiration time of the Enterprise Platinum Edition instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1603555200000</p>
@@ -245,7 +252,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Long releaseTime;
 
         /**
-         * <p>The description of the instance.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>ons-cn-m7r1r5f****</p>
@@ -254,6 +261,11 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String remark;
 
         /**
+         * <p>Specifies whether the classic network is supported. Valid values:
+         * 0: Unknown
+         * 1: Supported
+         * 2: Not supported</p>
+         * 
          * <strong>example:</strong>
          * <p>2</p>
          */
@@ -261,9 +273,10 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public Integer supportClassic;
 
         /**
-         * <p>The maximum number of topics that can be created on the instance. Valid values: 25, 50, 100, 300, and 500.</p>
+         * <p>The maximum number of topics that can be created in the instance. Valid values:
+         * 25, 50, 100, 300, and 500.</p>
          * <blockquote>
-         * <p>This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</p>
+         * <p>This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -282,7 +295,7 @@ public class OnsInstanceBaseInfoResponseBody extends TeaModel {
         public String spInstanceId;
 
         /**
-         * <p>The commodity type of the instance.</p>
+         * <p>The sales type of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

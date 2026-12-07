@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OnsTraceGetResultRequest extends TeaModel {
     /**
-     * <p>The ID of the instance to which the message you want to query belongs.</p>
+     * <p>The ID of the instance that contains the message you want to query.</p>
      * 
      * <strong>example:</strong>
      * <p>MQ_INST_111111111111_DOxxxxxx</p>
@@ -14,7 +14,7 @@ public class OnsTraceGetResultRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the task that was created to query the trace of the message.</p>
+     * <p>The ID of the task for which to fetch the message trace query results.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class OnsTraceGetResultRequest extends TeaModel {
     public String queryId;
 
     /**
-     * <p>The topic to which the message belongs.</p>
+     * <p>The topic of the message you want to query.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
