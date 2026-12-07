@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetExperimentPlanResponseBody extends TeaModel {
     /**
+     * <p>The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+     */
+    @NameInMap("config")
+    public java.util.Map<String, ?> config;
+
+    /**
      * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
@@ -26,7 +35,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Compare the checkout agent baseline with the optimized version</p>
+     * <p>Compare the checkout Agent baseline with the optimized version</p>
      */
     @NameInMap("description")
     public String description;
@@ -142,6 +151,14 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     public static GetExperimentPlanResponseBody build(java.util.Map<String, ?> map) throws Exception {
         GetExperimentPlanResponseBody self = new GetExperimentPlanResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public GetExperimentPlanResponseBody setConfig(java.util.Map<String, ?> config) {
+        this.config = config;
+        return this;
+    }
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     public GetExperimentPlanResponseBody setCreatedAt(Long createdAt) {

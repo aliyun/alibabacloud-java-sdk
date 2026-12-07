@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class UpdateExperimentPlanRequest extends TeaModel {
     /**
+     * <p>The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+     */
+    @NameInMap("config")
+    public java.util.Map<String, ?> config;
+
+    /**
      * <p>The ID of the associated dataset.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +59,7 @@ public class UpdateExperimentPlanRequest extends TeaModel {
     public String experimentType;
 
     /**
-     * <p>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.</p>
+     * <p>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;label&quot;: &quot;A&quot;, &quot;name&quot;: &quot;baseline&quot;, &quot;modelName&quot;: &quot;qwen-max&quot;}]</p>
@@ -62,13 +71,13 @@ public class UpdateExperimentPlanRequest extends TeaModel {
      * <p>Optional.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;question&quot;: &quot;How do I request a refund?&quot;}</p>
+     * <p>{&quot;question&quot;: &quot;How do I get a refund?&quot;}</p>
      */
     @NameInMap("input")
     public java.util.Map<String, ?> input;
 
     /**
-     * <p>The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.</p>
+     * <p>The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>
@@ -106,6 +115,14 @@ public class UpdateExperimentPlanRequest extends TeaModel {
     public static UpdateExperimentPlanRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateExperimentPlanRequest self = new UpdateExperimentPlanRequest();
         return TeaModel.build(map, self);
+    }
+
+    public UpdateExperimentPlanRequest setConfig(java.util.Map<String, ?> config) {
+        this.config = config;
+        return this;
+    }
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     public UpdateExperimentPlanRequest setDatasetId(String datasetId) {

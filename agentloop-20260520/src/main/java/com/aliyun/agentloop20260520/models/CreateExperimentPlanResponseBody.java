@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateExperimentPlanResponseBody extends TeaModel {
     /**
-     * <p>The message.</p>
+     * <p>The prompt message.</p>
      * 
      * <strong>example:</strong>
      * <p>The experiment plan is created</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExperimentRecord extends TeaModel {
     /**
-     * <p>The completion timestamp in milliseconds.</p>
+     * <p>The completion time in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1767229200000</p>
@@ -21,6 +21,15 @@ public class ExperimentRecord extends TeaModel {
      */
     @NameInMap("completedTasks")
     public Integer completedTasks;
+
+    /**
+     * <p>The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
+     */
+    @NameInMap("config")
+    public java.util.Map<String, ?> config;
 
     /**
      * <p>The data source type. Valid values: simple, dataset-full, and dataset-partial.</p>
@@ -77,7 +86,7 @@ public class ExperimentRecord extends TeaModel {
     public java.util.List<Evaluator> evaluators;
 
     /**
-     * <p>The execution timestamp in milliseconds.</p>
+     * <p>The execution time in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1767225600000</p>
@@ -221,6 +230,14 @@ public class ExperimentRecord extends TeaModel {
     }
     public Integer getCompletedTasks() {
         return this.completedTasks;
+    }
+
+    public ExperimentRecord setConfig(java.util.Map<String, ?> config) {
+        this.config = config;
+        return this;
+    }
+    public java.util.Map<String, ?> getConfig() {
+        return this.config;
     }
 
     public ExperimentRecord setDataSourceType(String dataSourceType) {

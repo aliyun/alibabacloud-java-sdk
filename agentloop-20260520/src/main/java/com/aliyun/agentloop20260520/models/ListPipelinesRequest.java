@@ -14,7 +14,7 @@ public class ListPipelinesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Pass the nextToken value from the previous response to retrieve the next page of results. Do not specify this parameter for the first request.</p>
+     * <p>The pagination token. To retrieve the next page, pass the nextToken value from the previous response. Do not specify this parameter for the first request.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg5MA==</p>
@@ -23,7 +23,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Filters the results by pipeline kind. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.</p>
+     * <p>The pipeline kind used for filtering. Valid values: PROCESSING for data processing and ORCHESTRATION for orchestration tasks. Default value: PROCESSING.</p>
      * 
      * <strong>example:</strong>
      * <p>ORCHESTRATION</p>
@@ -32,7 +32,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String pipelineKind;
 
     /**
-     * <p>Filters the results by pipeline name. Supports exact match. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The name of the pipeline used for exact match filtering. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>
@@ -41,7 +41,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String pipelineName;
 
     /**
-     * <p>Filters the results by schedule status. Valid values: None (no schedule), Active (active), Paused (paused), and Terminated (terminated). If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The schedule status used for filtering. Valid values: None for no schedule, Active, Paused, and Terminated. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -50,7 +50,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String scheduleStatus;
 
     /**
-     * <p>Filters the results by schedule type. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The schedule type used for filtering. Valid values: RunOnce for single execution and Scheduled for periodic scheduling. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>RunOnce</p>
@@ -59,7 +59,7 @@ public class ListPipelinesRequest extends TeaModel {
     public String scheduleType;
 
     /**
-     * <p>Filters the results by the exact name of the output dataset. Matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The name of the output dataset used for exact match filtering. This matches standard sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>my-dataset</p>

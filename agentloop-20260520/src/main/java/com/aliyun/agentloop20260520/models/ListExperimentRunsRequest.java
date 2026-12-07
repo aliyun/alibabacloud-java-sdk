@@ -14,7 +14,7 @@ public class ListExperimentRunsRequest extends TeaModel {
     public String datasetId;
 
     /**
-     * <p>Filters the results by using a fuzzy match on the name in the experiment configuration.</p>
+     * <p>Filters the results by fuzzy match of the name in the experiment configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>experimentA</p>
@@ -23,7 +23,7 @@ public class ListExperimentRunsRequest extends TeaModel {
     public String experimentName;
 
     /**
-     * <p>Optional. For pagination, use page and pageSize.</p>
+     * <p>Optional. For pagination, use <code>page</code> and <code>pageSize</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListExperimentRunsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Optional. For pagination, use page and pageSize.</p>
+     * <p>Optional. For pagination, use <code>page</code> and <code>pageSize</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwYWdlIjoxfQ==</p>
@@ -41,7 +41,7 @@ public class ListExperimentRunsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number, starting from 0. Default value: 0.</p>
+     * <p>The page number. Pages start from 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -59,7 +59,7 @@ public class ListExperimentRunsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Filters the results by using a fuzzy match on the experiment plan name.</p>
+     * <p>Filters the results by fuzzy match of the experiment plan name.</p>
      * 
      * <strong>example:</strong>
      * <p>arms_agent_experiment</p>
