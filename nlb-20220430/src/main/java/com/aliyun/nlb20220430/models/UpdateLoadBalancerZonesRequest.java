@@ -8,7 +8,7 @@ public class UpdateLoadBalancerZonesRequest extends TeaModel {
      * <p>The client token used to ensure the idempotence of the request.</p>
      * <p>You can use the client to generate the token. Ensure that the token is unique among different requests. Only ASCII characters are allowed.</p>
      * <blockquote>
-     * <p>If you do not set this parameter, the value of <strong>RequestId</strong> is used.\<em>\</em>\<em>\</em> The value of <strong>RequestId</strong> is different for each request.</p>
+     * <p>If you do not set this parameter, the value of <strong>RequestId</strong> is used.**** The value of <strong>RequestId</strong> is different for each request.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

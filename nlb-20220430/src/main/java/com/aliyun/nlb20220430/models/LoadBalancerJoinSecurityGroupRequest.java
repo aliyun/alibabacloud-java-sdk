@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class LoadBalancerJoinSecurityGroupRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token. Ensure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can generate a parameter value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
-     * <p> If you do not specify this parameter, the system uses the <strong>request ID</strong> as the <strong>client token</strong>. The <strong>request ID</strong> is different for each request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class LoadBalancerJoinSecurityGroupRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run, without sending the actual request. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: prechecks the request without performing the operation. The system checks the required parameters, request syntax, and limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and sends the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</li>
+     * <li><strong>true</strong>: The system checks the request but does not associate the security group with the instance. The system checks items such as whether required parameters are specified, the request format, and service limits. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code DryRunOperation.</li>
+     * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class LoadBalancerJoinSecurityGroupRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the NLB instance which you want to add to a security group.</p>
+     * <p>The ID of the Network Load Balancing (NLB) instance to which you want to attach the security group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,8 +41,8 @@ public class LoadBalancerJoinSecurityGroupRequest extends TeaModel {
     public String loadBalancerId;
 
     /**
-     * <p>The region ID of the NLB instance.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/443657.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the Network Load Balancing (NLB) instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/443657.html">DescribeRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -51,7 +51,7 @@ public class LoadBalancerJoinSecurityGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The security group ID of the instance.</p>
+     * <p>The IDs of the security groups.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SecurityGroupIds")

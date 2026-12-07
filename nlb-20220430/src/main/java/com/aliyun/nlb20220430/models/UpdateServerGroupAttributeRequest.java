@@ -380,7 +380,7 @@ public class UpdateServerGroupAttributeRequest extends TeaModel {
 
         /**
          * <p>The health check path.</p>
-         * <p>The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters <code>-/.%?#&amp;=</code>, and extension characters <code>_;~!()*[]@$^:\\&quot;,+</code>. It must start with a forward slash (/).</p>
+         * <p>The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters <code>-/.%?#&amp;=</code>, and extension characters <code>_;~!()*[]@$^:\&quot;,+</code>. It must start with a forward slash (/).</p>
          * <blockquote>
          * <p>This parameter takes effect only when <strong>HealthCheckType</strong> is set to <strong>HTTP</strong>.</p>
          * </blockquote>

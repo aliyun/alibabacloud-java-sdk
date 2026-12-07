@@ -2211,19 +2211,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</p>
      * <ul>
-     * <li>An NLB instance can be associated with up to four security groups.</li>
-     * <li>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</li>
-     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<ul>
-     * <li>If the task is in the <strong>Succeeded</strong> state, the security group is associated.</li>
-     * <li>If the task is in the <strong>Processing</strong> state, the security group is being associated. In this case, you can perform only query operations.</li>
+     * <li>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</li>
+     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<ul>
+     * <li>If the task status is <strong>Succeeded</strong>, the security group is attached.</li>
+     * <li>If the task status is <strong>Processing</strong>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates a security group with a Network Load Balancer (NLB) instance.</p>
+     * <p>Attaches an existing security group to a Network Load Balancing (NLB) instance.</p>
      * 
      * @param request LoadBalancerJoinSecurityGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2271,19 +2270,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</p>
      * <ul>
-     * <li>An NLB instance can be associated with up to four security groups.</li>
-     * <li>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</li>
-     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<ul>
-     * <li>If the task is in the <strong>Succeeded</strong> state, the security group is associated.</li>
-     * <li>If the task is in the <strong>Processing</strong> state, the security group is being associated. In this case, you can perform only query operations.</li>
+     * <li>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</li>
+     * <li>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<ul>
+     * <li>If the task status is <strong>Succeeded</strong>, the security group is attached.</li>
+     * <li>If the task status is <strong>Processing</strong>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates a security group with a Network Load Balancer (NLB) instance.</p>
+     * <p>Attaches an existing security group to a Network Load Balancing (NLB) instance.</p>
      * 
      * @param request LoadBalancerJoinSecurityGroupRequest
      * @return LoadBalancerJoinSecurityGroupResponse
@@ -2867,6 +2865,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>UpdateAddressIpVersion</p>
+     * 
+     * @param request UpdateAddressIpVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAddressIpVersionResponse
+     */
+    public UpdateAddressIpVersionResponse updateAddressIpVersionWithOptions(UpdateAddressIpVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.addressIpVersion)) {
+            body.put("AddressIpVersion", request.addressIpVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            body.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loadBalancerId)) {
+            body.put("LoadBalancerId", request.loadBalancerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAddressIpVersion"),
+            new TeaPair("version", "2022-04-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAddressIpVersionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>UpdateAddressIpVersion</p>
+     * 
+     * @param request UpdateAddressIpVersionRequest
+     * @return UpdateAddressIpVersionResponse
+     */
+    public UpdateAddressIpVersionResponse updateAddressIpVersion(UpdateAddressIpVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateAddressIpVersionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Updates the configuration of a Network Load Balancer (NLB) listener.</p>
      * 
      * @param tmpReq UpdateListenerAttributeRequest
@@ -3138,8 +3196,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>create operation</p>
+     * <p>Enables or disables the deletion protection feature.</p>
      * 
      * @param request UpdateLoadBalancerProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3198,8 +3261,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>create operation</p>
+     * <p>Enables or disables the deletion protection feature.</p>
      * 
      * @param request UpdateLoadBalancerProtectionRequest
      * @return UpdateLoadBalancerProtectionResponse
