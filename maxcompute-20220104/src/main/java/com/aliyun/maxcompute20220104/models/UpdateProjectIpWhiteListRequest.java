@@ -8,8 +8,10 @@ public class UpdateProjectIpWhiteListRequest extends TeaModel {
      * <p>The request body parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string, separate multiple values with commas
-     *                 &quot;vpcIpList&quot;: &quot;&quot;}}</p>
+     * <p>json</p>
+     * <p>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string Separate multiple values with commas
+     *                 &quot;vpcIpList&quot;: &quot;&quot;, //}
+     *                }</p>
      */
     @NameInMap("body")
     public String body;

@@ -393,7 +393,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</p>
+     * <p>Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.</p>
      * 
      * <b>summary</b> : 
      * <p>Provides the public endpoint for the MaxAgent service.</p>
@@ -495,7 +495,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</p>
+     * <p>Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.</p>
      * 
      * <b>summary</b> : 
      * <p>Provides the public endpoint for the MaxAgent service.</p>
@@ -733,7 +733,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.</p>
+     * <p>Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.</p>
      * 
      * @param request CreateDisasterRecoveryRequest
      * @param headers map
@@ -777,7 +777,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.</p>
+     * <p>Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.</p>
      * 
      * @param request CreateDisasterRecoveryRequest
      * @return CreateDisasterRecoveryResponse
@@ -1843,7 +1843,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.</p>
+     * <p>Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.</p>
      * 
      * @param request DeleteCrossRegionReplicationRequest
      * @param headers map
@@ -1877,7 +1877,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.</p>
+     * <p>Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.</p>
      * 
      * @param request DeleteCrossRegionReplicationRequest
      * @return DeleteCrossRegionReplicationResponse
@@ -1890,7 +1890,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.</p>
+     * <p>Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.</p>
      * 
      * @param request DeleteDisasterRecoveryRequest
      * @param headers map
@@ -1924,7 +1924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.</p>
+     * <p>Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.</p>
      * 
      * @param request DeleteDisasterRecoveryRequest
      * @return DeleteDisasterRecoveryResponse
@@ -3160,7 +3160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</p>
+     * <p>Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
      * 
      * @param request GetConversationMessagesRequest
      * @param headers map
@@ -3202,7 +3202,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</p>
+     * <p>Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
      * 
      * @param request GetConversationMessagesRequest
      * @return GetConversationMessagesResponse
@@ -3215,7 +3215,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.</p>
+     * <p>Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.</p>
      * 
      * @param request GetCrossRegionReplicationTrendsRequest
      * @param headers map
@@ -3261,7 +3261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.</p>
+     * <p>Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.</p>
      * 
      * @param request GetCrossRegionReplicationTrendsRequest
      * @return GetCrossRegionReplicationTrendsResponse
@@ -3270,6 +3270,104 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getCrossRegionReplicationTrendsWithOptions(projectName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the number of diagnostic tasks.</p>
+     * 
+     * @param request GetDiagnosisCountRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDiagnosisCountResponse
+     */
+    public GetDiagnosisCountResponse getDiagnosisCountWithOptions(GetDiagnosisCountRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.from)) {
+            query.put("from", request.from);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.to)) {
+            query.put("to", request.to);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDiagnosisCount"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobinsight/count"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDiagnosisCountResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the number of diagnostic tasks.</p>
+     * 
+     * @param request GetDiagnosisCountRequest
+     * @return GetDiagnosisCountResponse
+     */
+    public GetDiagnosisCountResponse getDiagnosisCount(GetDiagnosisCountRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getDiagnosisCountWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.</p>
+     * 
+     * @param request GetDisasterRecoveryRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDisasterRecoveryResponse
+     */
+    public GetDisasterRecoveryResponse getDisasterRecoveryWithOptions(String projectName, GetDisasterRecoveryRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDisasterRecovery"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveries/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDisasterRecoveryResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.</p>
+     * 
+     * @param request GetDisasterRecoveryRequest
+     * @return GetDisasterRecoveryResponse
+     */
+    public GetDisasterRecoveryResponse getDisasterRecovery(String projectName, GetDisasterRecoveryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getDisasterRecoveryWithOptions(projectName, request, headers, runtime);
     }
 
     /**
@@ -3392,6 +3490,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the fault information of a job.</p>
+     * 
+     * @param tmpReq GetErrorMsgRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetErrorMsgResponse
+     */
+    public GetErrorMsgResponse getErrorMsgWithOptions(String project, String instance, GetErrorMsgRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetErrorMsgShrinkRequest request = new GetErrorMsgShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetErrorMsg"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/errorMsg"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetErrorMsgResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the fault information of a job.</p>
+     * 
+     * @param request GetErrorMsgRequest
+     * @return GetErrorMsgResponse
+     */
+    public GetErrorMsgResponse getErrorMsg(String project, String instance, GetErrorMsgRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getErrorMsgWithOptions(project, instance, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.</p>
      * 
      * @param request GetExistUserResourceRegionRequest
@@ -3486,6 +3677,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getFunctionInfoWithOptions(projectName, functionName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the Fuxi Sensor data of a specified job instance by log ID and time range.</p>
+     * 
+     * @param tmpReq GetFuxiSensorRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetFuxiSensorResponse
+     */
+    public GetFuxiSensorResponse getFuxiSensorWithOptions(String project, String instance, GetFuxiSensorRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetFuxiSensorShrinkRequest request = new GetFuxiSensorShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetFuxiSensor"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/fuxisensor"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetFuxiSensorResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the Fuxi Sensor data of a specified job instance by log ID and time range.</p>
+     * 
+     * @param request GetFuxiSensorRequest
+     * @return GetFuxiSensorResponse
+     */
+    public GetFuxiSensorResponse getFuxiSensor(String project, String instance, GetFuxiSensorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getFuxiSensorWithOptions(project, instance, request, headers, runtime);
     }
 
     /**
@@ -4082,6 +4366,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the download URL for the LogView table.</p>
+     * 
+     * @param request GetLogviewTableDownloadUrlRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLogviewTableDownloadUrlResponse
+     */
+    public GetLogviewTableDownloadUrlResponse getLogviewTableDownloadUrlWithOptions(String project, String instance, GetLogviewTableDownloadUrlRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParams)) {
+            query.put("extendParams", request.extendParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.useVpcEndpoint)) {
+            query.put("useVpcEndpoint", request.useVpcEndpoint);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLogviewTableDownloadUrl"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/logviewTable/downloadUrl"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLogviewTableDownloadUrlResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the download URL for the LogView table.</p>
+     * 
+     * @param request GetLogviewTableDownloadUrlRequest
+     * @return GetLogviewTableDownloadUrlResponse
+     */
+    public GetLogviewTableDownloadUrlResponse getLogviewTableDownloadUrl(String project, String instance, GetLogviewTableDownloadUrlRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getLogviewTableDownloadUrlWithOptions(project, instance, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.</p>
      * 
      * @param request GetMaterializedViewRequest
@@ -4219,6 +4554,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getMaterializedViewsUtilityByProjectWithOptions(projectName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.</p>
+     * 
+     * @param tmpReq GetMatrixByParserTypeAndIdRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMatrixByParserTypeAndIdResponse
+     */
+    public GetMatrixByParserTypeAndIdResponse getMatrixByParserTypeAndIdWithOptions(String project, String instance, String parserType, String matrixItem, GetMatrixByParserTypeAndIdRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetMatrixByParserTypeAndIdShrinkRequest request = new GetMatrixByParserTypeAndIdShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMatrixByParserTypeAndId"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/type/" + com.aliyun.openapiutil.Client.getEncodeParam(parserType) + "/matrix/" + com.aliyun.openapiutil.Client.getEncodeParam(matrixItem) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetMatrixByParserTypeAndIdResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.</p>
+     * 
+     * @param request GetMatrixByParserTypeAndIdRequest
+     * @return GetMatrixByParserTypeAndIdResponse
+     */
+    public GetMatrixByParserTypeAndIdResponse getMatrixByParserTypeAndId(String project, String instance, String parserType, String matrixItem, GetMatrixByParserTypeAndIdRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getMatrixByParserTypeAndIdWithOptions(project, instance, parserType, matrixItem, request, headers, runtime);
     }
 
     /**
@@ -4896,6 +5324,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getNetworkLinkWithOptions(networkLinkName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.</p>
+     * 
+     * @param tmpReq GetOperationHistoryRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetOperationHistoryResponse
+     */
+    public GetOperationHistoryResponse getOperationHistoryWithOptions(String project, String instance, GetOperationHistoryRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetOperationHistoryShrinkRequest request = new GetOperationHistoryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetOperationHistory"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/operationHistory"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetOperationHistoryResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.</p>
+     * 
+     * @param request GetOperationHistoryRequest
+     * @return GetOperationHistoryResponse
+     */
+    public GetOperationHistoryResponse getOperationHistory(String project, String instance, GetOperationHistoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getOperationHistoryWithOptions(project, instance, request, headers, runtime);
     }
 
     /**
@@ -5650,6 +6171,69 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getRunningJobsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
+     * 
+     * @param request GetSQLJobDiagnosisRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSQLJobDiagnosisResponse
+     */
+    public GetSQLJobDiagnosisResponse getSQLJobDiagnosisWithOptions(GetSQLJobDiagnosisRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobInsightId)) {
+            query.put("jobInsightId", request.jobInsightId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSQLJobDiagnosis"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobinsight/sql"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSQLJobDiagnosisResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
+     * 
+     * @param request GetSQLJobDiagnosisRequest
+     * @return GetSQLJobDiagnosisResponse
+     */
+    public GetSQLJobDiagnosisResponse getSQLJobDiagnosis(GetSQLJobDiagnosisRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSQLJobDiagnosisWithOptions(request, headers, runtime);
     }
 
     /**
@@ -6434,6 +7018,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.</p>
+     * 
+     * @param tmpReq GetSubStatusHistoryRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSubStatusHistoryResponse
+     */
+    public GetSubStatusHistoryResponse getSubStatusHistoryWithOptions(String project, String instance, GetSubStatusHistoryRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetSubStatusHistoryShrinkRequest request = new GetSubStatusHistoryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSubStatusHistory"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/subStatusHistory"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSubStatusHistoryResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.</p>
+     * 
+     * @param request GetSubStatusHistoryRequest
+     * @return GetSubStatusHistoryResponse
+     */
+    public GetSubStatusHistoryResponse getSubStatusHistory(String project, String instance, GetSubStatusHistoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSubStatusHistoryWithOptions(project, instance, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</p>
      * 
      * @param request GetTableInfoRequest
@@ -6481,6 +7158,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getTableInfoWithOptions(projectName, tableName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.</p>
+     * 
+     * @param tmpReq GetTaskTypeRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetTaskTypeResponse
+     */
+    public GetTaskTypeResponse getTaskTypeWithOptions(String project, String instance, GetTaskTypeRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetTaskTypeShrinkRequest request = new GetTaskTypeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetTaskType"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/taskType"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetTaskTypeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.</p>
+     * 
+     * @param request GetTaskTypeRequest
+     * @return GetTaskTypeResponse
+     */
+    public GetTaskTypeResponse getTaskType(String project, String instance, GetTaskTypeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getTaskTypeWithOptions(project, instance, request, headers, runtime);
     }
 
     /**
@@ -7845,7 +8615,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.</p>
+     * <p>Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
+     * 
+     * @param request ListCrossRegionRepTablesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCrossRegionRepTablesResponse
+     */
+    public ListCrossRegionRepTablesResponse listCrossRegionRepTablesWithOptions(String projectName, ListCrossRegionRepTablesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backupRegion)) {
+            query.put("backupRegion", request.backupRegion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaName)) {
+            query.put("schemaName", request.schemaName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableName)) {
+            query.put("tableName", request.tableName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCrossRegionRepTables"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/crossRegionReplications/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + "/tables"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCrossRegionRepTablesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
+     * 
+     * @param request ListCrossRegionRepTablesRequest
+     * @return ListCrossRegionRepTablesResponse
+     */
+    public ListCrossRegionRepTablesResponse listCrossRegionRepTables(String projectName, ListCrossRegionRepTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listCrossRegionRepTablesWithOptions(projectName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.</p>
      * 
      * @param request ListCrossRegionReplicationsRequest
      * @param headers map
@@ -7903,7 +8740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.</p>
+     * <p>Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.</p>
      * 
      * @param request ListCrossRegionReplicationsRequest
      * @return ListCrossRegionReplicationsResponse
@@ -7912,6 +8749,238 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listCrossRegionReplicationsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
+     * 
+     * @param request ListDisasterRecoveriesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDisasterRecoveriesResponse
+     */
+    public ListDisasterRecoveriesResponse listDisasterRecoveriesWithOptions(ListDisasterRecoveriesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDisasterRecoveries"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveries"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDisasterRecoveriesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
+     * 
+     * @param request ListDisasterRecoveriesRequest
+     * @return ListDisasterRecoveriesResponse
+     */
+    public ListDisasterRecoveriesResponse listDisasterRecoveries(ListDisasterRecoveriesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDisasterRecoveriesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
+     * 
+     * @param request ListDisasterRecoveryAzRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDisasterRecoveryAzResponse
+     */
+    public ListDisasterRecoveryAzResponse listDisasterRecoveryAzWithOptions(String projectName, ListDisasterRecoveryAzRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDisasterRecoveryAz"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveries/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + "/az"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDisasterRecoveryAzResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
+     * 
+     * @param request ListDisasterRecoveryAzRequest
+     * @return ListDisasterRecoveryAzResponse
+     */
+    public ListDisasterRecoveryAzResponse listDisasterRecoveryAz(String projectName, ListDisasterRecoveryAzRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDisasterRecoveryAzWithOptions(projectName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
+     * 
+     * @param request ListDisasterRecoveryPartitionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDisasterRecoveryPartitionsResponse
+     */
+    public ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitionsWithOptions(String projectName, String tableName, ListDisasterRecoveryPartitionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.partitionName)) {
+            query.put("partitionName", request.partitionName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaName)) {
+            query.put("schemaName", request.schemaName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDisasterRecoveryPartitions"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveries/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + "/tables/" + com.aliyun.openapiutil.Client.getEncodeParam(tableName) + "/partitions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDisasterRecoveryPartitionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
+     * 
+     * @param request ListDisasterRecoveryPartitionsRequest
+     * @return ListDisasterRecoveryPartitionsResponse
+     */
+    public ListDisasterRecoveryPartitionsResponse listDisasterRecoveryPartitions(String projectName, String tableName, ListDisasterRecoveryPartitionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDisasterRecoveryPartitionsWithOptions(projectName, tableName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.</p>
+     * 
+     * @param request ListDisasterRecoveryTablesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDisasterRecoveryTablesResponse
+     */
+    public ListDisasterRecoveryTablesResponse listDisasterRecoveryTablesWithOptions(String projectName, ListDisasterRecoveryTablesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaName)) {
+            query.put("schemaName", request.schemaName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableName)) {
+            query.put("tableName", request.tableName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDisasterRecoveryTables"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveries/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + "/tables"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDisasterRecoveryTablesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.</p>
+     * 
+     * @param request ListDisasterRecoveryTablesRequest
+     * @return ListDisasterRecoveryTablesResponse
+     */
+    public ListDisasterRecoveryTablesResponse listDisasterRecoveryTables(String projectName, ListDisasterRecoveryTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDisasterRecoveryTablesWithOptions(projectName, request, headers, runtime);
     }
 
     /**
@@ -9921,6 +10990,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Lists the disaster recovery switchover progress of disaster recovery projects.</p>
+     * 
+     * @param request ListProjectDrProgressRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListProjectDrProgressResponse
+     */
+    public ListProjectDrProgressResponse listProjectDrProgressWithOptions(ListProjectDrProgressRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListProjectDrProgress"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/disasterRecoveriesProgress"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListProjectDrProgressResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Lists the disaster recovery switchover progress of disaster recovery projects.</p>
+     * 
+     * @param request ListProjectDrProgressRequest
+     * @return ListProjectDrProgressResponse
+     */
+    public ListProjectDrProgressResponse listProjectDrProgress(ListProjectDrProgressRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listProjectDrProgressWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.</p>
      * 
      * @param request ListProjectMvRecommendationsRequest
@@ -11527,6 +12655,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.</p>
+     * 
+     * @param tmpReq MessageInfoRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return MessageInfoResponse
+     */
+    public MessageInfoResponse messageInfoWithOptions(String project, String instance, MessageInfoRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        MessageInfoShrinkRequest request = new MessageInfoShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "MessageInfo"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/message"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new MessageInfoResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.</p>
+     * 
+     * @param request MessageInfoRequest
+     * @return MessageInfoResponse
+     */
+    public MessageInfoResponse messageInfo(String project, String instance, MessageInfoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.messageInfoWithOptions(project, instance, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.</p>
      * 
      * @param request OperateOdpsCatalogRequest
@@ -12845,6 +14066,99 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.</p>
+     * 
+     * @param tmpReq SaveLogviewRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SaveLogviewResponse
+     */
+    public SaveLogviewResponse saveLogviewWithOptions(String project, String instance, SaveLogviewRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SaveLogviewShrinkRequest request = new SaveLogviewShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.extendParams)) {
+            request.extendParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extendParams, "extendParams", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.subkeys)) {
+            request.subkeysShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.subkeys, "subkeys", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accessId)) {
+            query.put("accessId", request.accessId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.accessKey)) {
+            query.put("accessKey", request.accessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authType)) {
+            query.put("authType", request.authType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extendParamsShrink)) {
+            query.put("extendParams", request.extendParamsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.h)) {
+            query.put("h", request.h);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subkeysShrink)) {
+            query.put("subkeys", request.subkeysShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.yunKp)) {
+            query.put("yunKp", request.yunKp);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SaveLogview"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/inner/logview/project/" + com.aliyun.openapiutil.Client.getEncodeParam(project) + "/instance/" + com.aliyun.openapiutil.Client.getEncodeParam(instance) + "/save"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SaveLogviewResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.</p>
+     * 
+     * @param request SaveLogviewRequest
+     * @return SaveLogviewResponse
+     */
+    public SaveLogviewResponse saveLogview(String project, String instance, SaveLogviewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.saveLogviewWithOptions(project, instance, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.</p>
      * 
      * @param request SetTableStorageTierRequest
@@ -13438,7 +14752,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.</p>
+     * <p>Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.</p>
      * 
      * @param request SwitchCrossRegionReplicationRequest
      * @param headers map
@@ -13472,7 +14786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.</p>
+     * <p>Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.</p>
      * 
      * @param request SwitchCrossRegionReplicationRequest
      * @return SwitchCrossRegionReplicationResponse
@@ -13593,6 +14907,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.triggerMmsTimerWithOptions(sourceId, timerId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.</p>
+     * 
+     * @param request TriggerSQLJobDiagnosisRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TriggerSQLJobDiagnosisResponse
+     */
+    public TriggerSQLJobDiagnosisResponse triggerSQLJobDiagnosisWithOptions(TriggerSQLJobDiagnosisRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("instanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TriggerSQLJobDiagnosis"),
+            new TeaPair("version", "2022-01-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/jobinsight/sql"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TriggerSQLJobDiagnosisResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.</p>
+     * 
+     * @param request TriggerSQLJobDiagnosisRequest
+     * @return TriggerSQLJobDiagnosisResponse
+     */
+    public TriggerSQLJobDiagnosisResponse triggerSQLJobDiagnosis(TriggerSQLJobDiagnosisRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.triggerSQLJobDiagnosisWithOptions(request, headers, runtime);
     }
 
     /**

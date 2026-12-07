@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDisasterRecoveryResponseBody extends TeaModel {
     /**
-     * <p>The data returned when the request is successful. The value is success. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.</p>
+     * <p>The returned data. The value is success if the request is processed successfully. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class DeleteDisasterRecoveryResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The error code returned when the request fails. For example, if you request to disable disaster recovery during initialization, ILLEGAL_REQUEST is returned.</p>
+     * <p>The error code returned when the request fails. For example, if you request to disable disaster recovery while it is being initialized, ILLEGAL_REQUEST is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>ILLEGAL_REQUEST</p>
@@ -32,7 +32,7 @@ public class DeleteDisasterRecoveryResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery initialization is in progress.</p>
+     * <p>The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery is being initialized.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

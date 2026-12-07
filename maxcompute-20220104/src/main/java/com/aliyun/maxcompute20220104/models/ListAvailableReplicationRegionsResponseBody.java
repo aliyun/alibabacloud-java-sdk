@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAvailableReplicationRegionsResponseBody extends TeaModel {
     /**
-     * <p>The list of region IDs that can serve as destinations for cross-region replication. The list does not include the region where the source project is located. If no destination regions are available, an empty list is returned.</p>
+     * <p>The list of region IDs that can serve as destinations for cross-region replication. The list does not include the region of the source project. An empty list is returned if no destination regions are available.</p>
      */
     @NameInMap("data")
     public java.util.List<String> data;

@@ -102,7 +102,7 @@ public class ListCrossRegionReplicationsResponseBody extends TeaModel {
         public String backupRegion;
 
         /**
-         * <p>The time when the replication task was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The creation time of the replication task. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01 09:30:00</p>
@@ -120,7 +120,7 @@ public class ListCrossRegionReplicationsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the last security snapshot was backed up. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The time of the most recent backup security snapshot. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-03 16:20:00</p>
@@ -147,7 +147,7 @@ public class ListCrossRegionReplicationsResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The cross-region replication traffic of the task on the current day.</p>
+         * <p>The cross-region replication transfer volume of the task on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>131072</p>

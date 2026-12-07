@@ -15,7 +15,7 @@ public class GetCrossRegionReplicationTrendsRequest extends TeaModel {
     public String backupRegion;
 
     /**
-     * <p>The end date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid. If the end date is the same as the start date, the trend records for that day are queried.</p>
+     * <p>The end date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date. If the end date is the same as the start date, the trend records for that day are queried.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetCrossRegionReplicationTrendsRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The start date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid and cannot be later than the end date.</p>
+     * <p>The start date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date and cannot be later than the end date.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

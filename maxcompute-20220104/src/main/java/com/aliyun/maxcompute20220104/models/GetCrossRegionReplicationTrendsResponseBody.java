@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
     /**
-     * <p>The query result, which contains a list of daily cross-region replication trends.</p>
+     * <p>The query result, which includes a list of daily cross-region replication trends.</p>
      */
     @NameInMap("data")
     public GetCrossRegionReplicationTrendsResponseBodyData data;
@@ -93,7 +93,7 @@ public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
 
     public static class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends extends TeaModel {
         /**
-         * <p>The statistical date to which the trend record belongs.</p>
+         * <p>The date to which the trend record belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-04T00:00:00.000+08:00</p>
@@ -111,7 +111,7 @@ public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The amount of replicated data in the backup region on the statistical date.</p>
+         * <p>The volume of replicated data in the backup region for the date.</p>
          * 
          * <strong>example:</strong>
          * <p>524288</p>
@@ -120,7 +120,7 @@ public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
         public Long replicatedDataSize;
 
         /**
-         * <p>The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.</p>
+         * <p>The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>131072</p>
@@ -129,7 +129,7 @@ public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
         public Long replicationFlowSize;
 
         /**
-         * <p>The total data volume of the source project on the statistical date.</p>
+         * <p>The total data volume of the source project for the date.</p>
          * 
          * <strong>example:</strong>
          * <p>1048576</p>
@@ -186,7 +186,7 @@ public class GetCrossRegionReplicationTrendsResponseBody extends TeaModel {
 
     public static class GetCrossRegionReplicationTrendsResponseBodyData extends TeaModel {
         /**
-         * <p>The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.</p>
+         * <p>The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.</p>
          */
         @NameInMap("crossRegionReplicationTrends")
         public java.util.List<GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends> crossRegionReplicationTrends;

@@ -14,7 +14,7 @@ public class CreateDisasterRecoveryResponseBody extends TeaModel {
     public Long data;
 
     /**
-     * <p>The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.</p>
+     * <p>The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.</p>
      * 
      * <strong>example:</strong>
      * <p>ILLEGAL_ARGUMENT</p>

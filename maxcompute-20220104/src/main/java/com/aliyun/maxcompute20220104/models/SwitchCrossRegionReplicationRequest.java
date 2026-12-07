@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SwitchCrossRegionReplicationRequest extends TeaModel {
     /**
-     * <p>This parameter is optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant that performs the operation.</p>
+     * <p>Optional. The server uses the tenant ID associated with the current request identity to verify project ownership. Specifying this parameter does not change the tenant to which the operation belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>1000000000000000</p>

@@ -8,7 +8,7 @@ public class ChatSseHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The credential used to verify the ownership of the AccessKey (AK) identity. This parameter is automatically injected by the POP gateway during request forwarding. Callers do not need to pass this parameter.</p>
+     * <p>The credential used to verify the AccessKey identity ownership. This parameter is automatically injected by the POP gateway when forwarding requests. Callers do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>auto-injected-by-pop</p>

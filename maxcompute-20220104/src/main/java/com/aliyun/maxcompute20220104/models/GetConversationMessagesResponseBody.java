@@ -11,7 +11,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public GetConversationMessagesResponseBodyData data;
 
     /**
-     * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</p>
+     * <p>The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.</p>
+     * <p>The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>The specified parameter is invalid.</p>
@@ -29,7 +29,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</p>
+     * <p>The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -102,7 +102,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, input and output, and execution duration, while an action block contains the details of the pending confirmation operation.</p>
+         * <p>The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, inputs and outputs, and execution duration, while an action block contains the details of the pending confirmation operation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;tool&quot;:{&quot;name&quot;:&quot;sql_execute&quot;,&quot;label&quot;:&quot;SQL Execute&quot;,&quot;callId&quot;:&quot;call_9f8e7d6c5b4a39281706f5e4d3c2b1a0&quot;},&quot;input&quot;:{&quot;sql&quot;:&quot;SELECT ds, SUM(amount) AS total FROM sales WHERE ds &gt;= &quot;20260801&quot; GROUP BY ds ORDER BY ds;&quot;},&quot;output&quot;:{&quot;kind&quot;:&quot;json&quot;,&quot;value&quot;:{&quot;rowCount&quot;:30},&quot;truncated&quot;:false},&quot;timing&quot;:{&quot;startedAt&quot;:1756284818000,&quot;finishedAt&quot;:1756284825000,&quot;durationMs&quot;:7000}}</p>
@@ -144,7 +144,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
          * <li>running: Running.</li>
          * <li>completed: Completed.</li>
          * <li>error: Error.</li>
-         * <li>cancelled: Cancelled.</li>
+         * <li>cancelled: Canceled.</li>
          * <li>required: Pending confirmation.</li>
          * <li>resolved: Resolved.</li>
          * <li>rejected: Rejected.</li>
@@ -327,7 +327,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String turnId;
 
         /**
-         * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.</p>
+         * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</p>
@@ -336,7 +336,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> workflowDraft;
 
         /**
-         * <p>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
+         * <p>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</p>
@@ -491,7 +491,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>The role of the message sender. Valid values:</p>
+         * <p>The role of the message. Valid values:</p>
          * <ul>
          * <li>user: User message.</li>
          * <li>assistant: Agent reply.</li>
@@ -509,7 +509,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
          * <li>running: Generating.</li>
          * <li>completed: Completed.</li>
          * <li>failed: Failed.</li>
-         * <li>cancelled: Cancelled.</li>
+         * <li>cancelled: Canceled.</li>
          * <li>partial: Partially completed.</li>
          * </ul>
          * 
@@ -520,7 +520,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.</p>
+         * <p>The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.</p>
          */
         @NameInMap("timeline")
         public java.util.List<java.util.Map<String, ?>> timeline;
@@ -535,7 +535,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String turnId;
 
         /**
-         * <p>The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</p>
+         * <p>The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</p>
@@ -544,7 +544,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> workflowResult;
 
         /**
-         * <p>The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.</p>
+         * <p>The data format version of the workflow results, which is used to parse workflowResult. The current version is 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -665,7 +665,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
 
     public static class GetConversationMessagesResponseBodyDataRunRefresh extends TeaModel {
         /**
-         * <p>The list of IDs for successfully refreshed runs. A maximum of five IDs are returned.</p>
+         * <p>The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.</p>
          */
         @NameInMap("refreshedRunIds")
         public java.util.List<String> refreshedRunIds;
@@ -686,7 +686,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The list of IDs for runs whose latest status could not be confirmed. A maximum of five IDs are returned.</p>
+         * <p>The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.</p>
          */
         @NameInMap("unconfirmedRunIds")
         public java.util.List<String> unconfirmedRunIds;
@@ -748,7 +748,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The refresh result of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution result of the analysis job itself.</p>
+         * <p>The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.</p>
          */
         @NameInMap("runRefresh")
         public GetConversationMessagesResponseBodyDataRunRefresh runRefresh;
@@ -758,10 +758,10 @@ public class GetConversationMessagesResponseBody extends TeaModel {
          * <ul>
          * <li>idle: Idle.</li>
          * <li>running: Running.</li>
-         * <li>waiting_approval: Waiting for approval.</li>
+         * <li>waiting_approval: Waiting for confirmation.</li>
          * <li>completed: Completed.</li>
          * <li>failed: Failed.</li>
-         * <li>cancelled: Cancelled.</li>
+         * <li>cancelled: Canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

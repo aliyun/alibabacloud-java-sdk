@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteCrossRegionReplicationResponseBody extends TeaModel {
     /**
-     * <p>Returns success when the request succeeds.</p>
+     * <p>The value returned when the request succeeds. The value is success.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +41,7 @@ public class DeleteCrossRegionReplicationResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. Provide this value for troubleshooting.</p>
+     * <p>The unique identifier of the request. You can provide this value for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
