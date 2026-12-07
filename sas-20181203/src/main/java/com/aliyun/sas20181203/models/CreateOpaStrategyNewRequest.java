@@ -20,6 +20,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
      * <p>cfa7e2fb8c221483ba59e098c34c6****</p>
      */
     @NameInMap("ClusterId")
+    @Deprecated
     public String clusterId;
 
     /**
@@ -32,6 +33,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
      * <p>sas-test-cnnf</p>
      */
     @NameInMap("ClusterName")
+    @Deprecated
     public String clusterName;
 
     /**
@@ -93,7 +95,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p><notice>This parameter does not take effect when you create a policy.</p>
+     * <p><notice>This parameter does not take effect when you create a policy.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>16</p>
@@ -154,6 +156,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         return this.alarmDetail;
     }
 
+    @Deprecated
     public CreateOpaStrategyNewRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
@@ -162,6 +165,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         return this.clusterId;
     }
 
+    @Deprecated
     public CreateOpaStrategyNewRequest setClusterName(String clusterName) {
         this.clusterName = clusterName;
         return this;
@@ -824,7 +828,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         /**
          * <p>The instance ID of the policy in the cluster.</p>
          * <blockquote>
-         * <p>Notice: This parameter is not required when you create a policy.</p>
+         * <p>Notice: This parameter is not required during creation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -861,7 +865,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         /**
          * <p>The list of namespaces.</p>
          * <blockquote>
-         * <p>Notice: This parameter takes effect only when AllNamespace is set to 0.</p>
+         * <p>Notice: This parameter takes effect only when AllNamespace is set to 0.</notice></p>
          * </blockquote>
          */
         @NameInMap("NamespaceList")

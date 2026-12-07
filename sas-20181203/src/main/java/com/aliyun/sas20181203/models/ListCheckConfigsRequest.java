@@ -14,7 +14,7 @@ public class ListCheckConfigsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging.</p>
+     * <p>The maximum number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,9 +23,9 @@ public class ListCheckConfigsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class ListCheckConfigsRequest extends TeaModel {
     public String strategyName;
 
     /**
-     * <p>Leave this parameter empty.</p>
+     * <p>Do not specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>

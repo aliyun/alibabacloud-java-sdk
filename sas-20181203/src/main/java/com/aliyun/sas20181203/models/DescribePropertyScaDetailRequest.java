@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribePropertyScaDetailRequest extends TeaModel {
     /**
-     * <p>The type of Asset Fingerprints to query. Default value: <strong>sca</strong>. Valid values:</p>
+     * <p>Specifies the type of asset fingerprint to query. Default value: <strong>sca</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>sca</strong>: middleware</li>
-     * <li><strong>sca_database</strong>: database</li>
-     * <li><strong>sca_web</strong>: web service</li>
+     * <li><strong>sca</strong>: Middleware.</li>
+     * <li><strong>sca_database</strong>: Database.</li>
+     * <li><strong>sca_web</strong>: Web service.</li>
      * </ul>
      * <blockquote>
-     * <p>If you do not set this parameter, the default value <strong>sca</strong> is used, which indicates that the Asset Fingerprints information of the middleware type is queried.</p>
+     * <p>If you do not specify this parameter, the default value <strong>sca</strong> is used, which indicates that middleware asset fingerprints are queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -22,15 +22,15 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String biz;
 
     /**
-     * <p>The type of the middleware, database, or web service to query. Valid values:  </p>
+     * <p>Specifies the type of the middleware, database, or web service to query. Valid values:  </p>
      * <ul>
-     * <li><strong>system_service</strong>: system service</li>
-     * <li><strong>software_library</strong>: software library</li>
-     * <li><strong>docker_component</strong>: container component</li>
-     * <li><strong>database</strong>: database</li>
-     * <li><strong>web_container</strong>: web container</li>
-     * <li><strong>jar</strong>: JAR package</li>
-     * <li><strong>web_framework</strong>: web framework</li>
+     * <li><strong>system_service</strong>: System service.</li>
+     * <li><strong>software_library</strong>: Software library.</li>
+     * <li><strong>docker_component</strong>: Docker component.</li>
+     * <li><strong>database</strong>: Database.</li>
+     * <li><strong>web_container</strong>: Web container.</li>
+     * <li><strong>jar</strong>: JAR package.</li>
+     * <li><strong>web_framework</strong>: Web framework.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The page number of the page to return in the query results. Default value: <strong>1</strong>, which indicates that the query results are displayed from page 1.</p>
+     * <p>Specifies the page number of the returned results to display. Default value: <strong>1</strong>, which indicates that the first page is displayed.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -49,10 +49,10 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,19 +64,20 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     /**
      * <p>The name of the middleware, database, or web service.</p>
      * <blockquote>
-     * <p>This parameter is deprecated and does not need to be specified.</p>
+     * <p>This parameter is deprecated. Ignore this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("Name")
+    @Deprecated
     public Long name;
 
     /**
-     * <p>The token that marks the current position from which to start reading. Leave this parameter empty to start reading from the beginning.</p>
+     * <p>The token that marks the position from which to start reading. If you leave this parameter empty, the reading starts from the beginning.</p>
      * <blockquote>
-     * <p>You do not need to set this parameter for the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.</p>
+     * <p>You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -86,9 +87,9 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The number of entries per page in a paged query. Default value: <strong>10</strong>, which indicates that 10 entries of Asset Fingerprints information are displayed per page.</p>
+     * <p>The number of asset fingerprint entries to return on each page in a paging query. Default value: <strong>10</strong>, which indicates that 10 asset fingerprint entries are returned on each page.</p>
      * <blockquote>
-     * <p>We recommend that you do not leave PageSize empty.</p>
+     * <p>Do not leave PageSize empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -107,7 +108,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String pid;
 
     /**
-     * <p>The port on which the process listens.</p>
+     * <p>The listening port of the process.</p>
      * 
      * <strong>example:</strong>
      * <p>68</p>
@@ -116,7 +117,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>The end of the time range to query the process start timestamp. Unit: seconds.</p>
+     * <p>The end time of the timestamp query for process startup, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1641110965</p>
@@ -125,7 +126,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public Long processStartedEnd;
 
     /**
-     * <p>The start of the time range to query the process start timestamp. Unit: seconds.</p>
+     * <p>The start time of the timestamp query for process startup, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1641024565</p>
@@ -134,7 +135,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public Long processStartedStart;
 
     /**
-     * <p>The search condition (server name or IP address).</p>
+     * <p>The search condition, which is the server name or IP address.</p>
      * <blockquote>
      * <p>Fuzzy search is supported.</p>
      * </blockquote>
@@ -146,9 +147,9 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The Alibaba Cloud account ID of the member account in the resource directory.</p>
+     * <p>The ID of the Alibaba Cloud account of the member accounts in the resource folder.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -158,7 +159,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The name of the Asset Fingerprints to query.</p>
+     * <p>The name of the asset fingerprint to query.</p>
      * 
      * <strong>example:</strong>
      * <p>openssl</p>
@@ -185,28 +186,28 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String scaVersion;
 
     /**
-     * <p>The list of search criteria.</p>
+     * <p>The search condition list.</p>
      */
     @NameInMap("SearchCriteriaList")
     public java.util.List<DescribePropertyScaDetailRequestSearchCriteriaList> searchCriteriaList;
 
     /**
-     * <p>The content to query. You must enter different content based on the value of <strong>SearchItem</strong>:</p>
+     * <p>Specifies the content to query. You must enter different query content based on the value of <strong>SearchItem</strong>:</p>
      * <ul>
-     * <li>If <strong>SearchItem</strong> is set to <strong>name</strong>, enter the name of the Asset Fingerprints.</li>
-     * <li>If <strong>SearchItem</strong> is set to <strong>type</strong>, select the type of the Asset Fingerprints to query. Valid values:   <ul>
-     * <li><strong>system_service</strong>: system service</li>
-     * <li><strong>software_library</strong>: software library</li>
-     * <li><strong>docker_component</strong>: container component</li>
-     * <li><strong>database</strong>: database</li>
-     * <li><strong>web_container</strong>: web container</li>
-     * <li><strong>jar</strong>: JAR package</li>
-     * <li><strong>web_framework</strong>: web framework</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>name</strong>, you must enter the name of the asset fingerprint.</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>type</strong>, you must select the type of the asset fingerprint to query. Valid values:   <ul>
+     * <li><strong>system_service</strong>: System service.</li>
+     * <li><strong>software_library</strong>: Software library.</li>
+     * <li><strong>docker_component</strong>: Docker component.</li>
+     * <li><strong>database</strong>: Database.</li>
+     * <li><strong>web_container</strong>: Web container.</li>
+     * <li><strong>jar</strong>: JAR package.</li>
+     * <li><strong>web_framework</strong>: Web framework.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.</p>
+     * <p>You must use <strong>SearchItem</strong> and <strong>SearchInfo</strong> together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -216,15 +217,15 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String searchInfo;
 
     /**
-     * <p>The content of the sub-query condition. You must enter different content based on the value of <strong>SearchItemSub</strong>:</p>
+     * <p>Specifies the content of the sub-search condition. You must enter different query content based on the value of <strong>SearchItemSub</strong>:</p>
      * <ul>
-     * <li>If <strong>SearchItemSub</strong> is set to <strong>port</strong>, enter the port as the sub-query condition.</li>
-     * <li>If <strong>SearchItemSub</strong> is set to <strong>pid</strong>, enter the process ID as the sub-query condition.</li>
-     * <li>If <strong>SearchItemSub</strong> is set to <strong>version</strong>, enter the version of the middleware, database, or web service as the sub-query condition.</li>
-     * <li>If <strong>SearchItemSub</strong> is set to <strong>user</strong>, enter the username as the sub-query condition.</li>
+     * <li>If <strong>SearchItemSub</strong> is set to <strong>port</strong>, you must enter the port.</li>
+     * <li>If <strong>SearchItemSub</strong> is set to <strong>pid</strong>, you must enter the process ID.</li>
+     * <li>If <strong>SearchItemSub</strong> is set to <strong>version</strong>, you must enter the version of the middleware, database, or web service.</li>
+     * <li>If <strong>SearchItemSub</strong> is set to <strong>user</strong>, you must enter the username.</li>
      * </ul>
      * <blockquote>
-     * <p>Sub-query conditions help you search for the data list of a specific middleware, database, or web service.</p>
+     * <p>Sub-search conditions help you search for specific data lists of middleware, databases, or web services.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -234,13 +235,13 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String searchInfoSub;
 
     /**
-     * <p>The type of the search condition. Valid values:</p>
+     * <p>Specifies the type of the search condition. Valid values:</p>
      * <ul>
-     * <li><strong>name</strong>: the name of the middleware, database, or web service.</li>
-     * <li><strong>type</strong>: the type of the middleware, database, or web service.</li>
+     * <li><strong>name</strong>: The name of the middleware, database, or web service.</li>
+     * <li><strong>type</strong>: The type of the middleware, database, or web service.</li>
      * </ul>
      * <blockquote>
-     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.</p>
+     * <p>You must use <strong>SearchItem</strong> and <strong>SearchInfo</strong> together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -250,12 +251,12 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String searchItem;
 
     /**
-     * <p>The type of the sub-query condition. Valid values:</p>
+     * <p>Specifies the type of the sub-search condition. Valid values:</p>
      * <ul>
-     * <li><strong>port</strong>: port</li>
-     * <li><strong>pid</strong>: process ID</li>
-     * <li><strong>version</strong>: version</li>
-     * <li><strong>user</strong>: user</li>
+     * <li><strong>port</strong>: Port.</li>
+     * <li><strong>pid</strong>: Process ID.</li>
+     * <li><strong>version</strong>: Version.</li>
+     * <li><strong>user</strong>: User.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -265,7 +266,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String searchItemSub;
 
     /**
-     * <p>Specifies whether to use the NextToken method to retrieve asset list data. If this parameter is used, TotalCount is no longer returned. Valid values:</p>
+     * <p>Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Use the NextToken method.</li>
      * <li><strong>false</strong>: Do not use the NextToken method.</li>
@@ -287,7 +288,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
     public String user;
 
     /**
-     * <p>The UUID of the server on which the middleware, database, or web service is deployed.</p>
+     * <p>The UUID of the server where the middleware, database, or web service resides.</p>
      * 
      * <strong>example:</strong>
      * <p>uuid-02ebabe7-1c19-ab****</p>
@@ -332,6 +333,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
         return this.lang;
     }
 
+    @Deprecated
     public DescribePropertyScaDetailRequest setName(Long name) {
         this.name = name;
         return this;
@@ -494,7 +496,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
 
     public static class DescribePropertyScaDetailRequestSearchCriteriaList extends TeaModel {
         /**
-         * <p>The name of the search criterion.</p>
+         * <p>The name of the search condition.</p>
          * 
          * <strong>example:</strong>
          * <p>Name</p>
@@ -503,7 +505,7 @@ public class DescribePropertyScaDetailRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The filter value of the search criterion.</p>
+         * <p>The filter value of the search condition.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The number of scanner application vulnerability records in the assets.</p>
+     * <p>The number of records for scanner application vulnerabilities in the assets.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -23,7 +23,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     public Integer appNum;
 
     /**
-     * <p>The number of handled Web-CMS vulnerabilities.</p>
+     * <p>The number of handled CMS vulnerabilities.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -32,7 +32,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     public Integer cmsDealedTotalNum;
 
     /**
-     * <p>The number of the Web-CMS vulnerability in the assets.</p>
+     * <p>The number of Web-CMS vulnerability records in the assets.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -41,7 +41,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     public Integer cmsNum;
 
     /**
-     * <p>The number of the Linux system vulnerability in the assets.</p>
+     * <p>The number of Linux system vulnerability records in the assets.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -77,7 +77,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     public Integer scaNum;
 
     /**
-     * <p>The number of the Windows system vulnerability in the assets.</p>
+     * <p>The number of Windows system vulnerability records in the assets.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -95,12 +95,13 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
     public Integer vulAsapSum;
 
     /**
-     * <p><strong>[Deprecated]</strong> This field is deprecated.</p>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
      */
     @NameInMap("VulDealedTotalNum")
+    @Deprecated
     public Integer vulDealedTotalNum;
 
     /**
@@ -206,6 +207,7 @@ public class DescribeVulNumStatisticsResponseBody extends TeaModel {
         return this.vulAsapSum;
     }
 
+    @Deprecated
     public DescribeVulNumStatisticsResponseBody setVulDealedTotalNum(Integer vulDealedTotalNum) {
         this.vulDealedTotalNum = vulDealedTotalNum;
         return this;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetServerlessAppAuthDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the Serverless App Engine (SAE) application. You can obtain the ID by calling the <a href="~~ListMachineApps~~">ListMachineApps</a> operation. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.</p>
+     * <p>The SAE application ID. You can call the <a href="~~ListMachineApps~~">ListMachineApps</a> operation to obtain the ID. This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.</p>
      * 
      * <strong>example:</strong>
      * <p>3de9f2ac-f***769226df</p>
@@ -14,7 +14,8 @@ public class GetServerlessAppAuthDetailRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The region ID of the application. This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code missingParams.</p>
+     * <p>The region ID of the application.</p>
+     * <p>This parameter is required. If this parameter is not provided, the API returns an HTTP 400 error with the error code missingParams.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

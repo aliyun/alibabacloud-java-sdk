@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableBruteForceRecordRequest extends TeaModel {
     /**
-     * <p>The IP address that is specified in the policy.</p>
+     * <p>The IP address blocked to prevent brute-force attacks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class EnableBruteForceRecordRequest extends TeaModel {
     public String blockIp;
 
     /**
-     * <p>The traffic direction that is specified in the policy. Valid values:</p>
+     * <p>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</p>
      * <ul>
-     * <li><strong>in</strong>: inbound</li>
-     * <li><strong>out</strong>: outbound</li>
+     * <li><strong>in</strong>: Inbound.</li>
+     * <li><strong>out</strong>: Outbound.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,9 +28,9 @@ public class EnableBruteForceRecordRequest extends TeaModel {
     public String bound;
 
     /**
-     * <p>The ID of the policy that you want to enable.</p>
+     * <p>The ID of the blocking record for brute-force attacks to be enabled.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to query the IDs of policies.</p>
+     * <p>This parameter must be the ID of a system-generated blocking record returned by <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> and does not apply to custom blocking records returned by <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a>. For custom blocking records, use the <a href="~~EnableCustomBlockRecord~~">EnableCustomBlockRecord</a> operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class EnableBruteForceRecordRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The UUID of the server.</p>
+     * <p>The UUID of the server to which the brute-force attacks prevention rule applies.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

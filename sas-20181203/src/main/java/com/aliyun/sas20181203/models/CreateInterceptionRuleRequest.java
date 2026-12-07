@@ -9,7 +9,7 @@ public class CreateInterceptionRuleRequest extends TeaModel {
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (ACK) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</p>
+     * <p>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,11 +29,12 @@ public class CreateInterceptionRuleRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The list of destination objects. The metric descriptions are as follows:</p>
+     * <p>The list of destination objects. The included metric descriptions are as follows:</p>
      * <ul>
-     * <li>targetId: The ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
-     * <li>ports: The list of destination port ranges.</li>
+     * <li>targetId: the ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
+     * <li>ports: the list of destination port ranges.</li>
      * </ul>
+     * <p>The value of this parameter is a JSON array character string.</p>
      * 
      * <strong>example:</strong>
      * <p>[
@@ -49,9 +50,9 @@ public class CreateInterceptionRuleRequest extends TeaModel {
     public java.util.Map<String, ?> dstTargetList;
 
     /**
-     * <p>The interception mode. Valid values:</p>
+     * <p>The block mode. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Block Mode.</li>
+     * <li><strong>1</strong>: Block mode.</li>
      * <li><strong>2</strong>: Alert mode.</li>
      * <li><strong>3</strong>: Allow mode.</li>
      * </ul>
@@ -84,7 +85,7 @@ public class CreateInterceptionRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Specifies whether to enable the rule. Valid values:</p>
+     * <p>Specifies whether the rule is enabled. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Disabled.</li>
      * <li><strong>1</strong>: Enabled.</li>
@@ -100,7 +101,7 @@ public class CreateInterceptionRuleRequest extends TeaModel {
     /**
      * <p>The type of the rule. Valid values:</p>
      * <ul>
-     * <li>customize: user-defined rule</li>
+     * <li>customize: custom rule.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,9 +111,9 @@ public class CreateInterceptionRuleRequest extends TeaModel {
     public String ruleType;
 
     /**
-     * <p>The source object. The metric description is as follows:</p>
+     * <p>The source object. The included metric descriptions are as follows:</p>
      * <ul>
-     * <li>targetId: The ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
+     * <li>targetId: the ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>

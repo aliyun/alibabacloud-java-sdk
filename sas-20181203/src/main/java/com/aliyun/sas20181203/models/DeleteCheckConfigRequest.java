@@ -15,10 +15,8 @@ public class DeleteCheckConfigRequest extends TeaModel {
     public String configId;
 
     /**
-     * <p>The Alibaba Cloud account ID of the member accounts in the resource folder.</p>
-     * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+     * You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>127608589417****</p>

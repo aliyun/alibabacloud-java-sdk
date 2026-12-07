@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateBinarySecurityPolicyResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>89AD16CC-97EE-50F3-9B12-9E28E5C8****</p>

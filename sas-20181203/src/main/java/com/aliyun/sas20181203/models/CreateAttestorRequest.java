@@ -14,7 +14,7 @@ public class CreateAttestorRequest extends TeaModel {
     public String keyId;
 
     /**
-     * <p>The region ID of the Key Management Service (KMS) key.</p>
+     * <p>The region ID of the KMS key.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -32,7 +32,10 @@ public class CreateAttestorRequest extends TeaModel {
     public String keyVersionId;
 
     /**
-     * <p>The name of the witness.</p>
+     * <p>The name of the attester.</p>
+     * <blockquote>
+     * <p>Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>attestor-auto-ad5316</p>
@@ -41,7 +44,8 @@ public class CreateAttestorRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The description.</p>
+     * <p>The remark.</p>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Remark should not be empty&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>attestor</p>

@@ -7,8 +7,8 @@ public class DeleteK8sAccessInfoResponseBody extends TeaModel {
     /**
      * <p>The processing result. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Success.</li>
-     * <li><strong>false</strong>: Failure.</li>
+     * <li><strong>true</strong>: Succeeded.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -7,7 +7,7 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
     /**
      * <p>The ID of the check item.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to obtain the check item ID.&gt;Notice: If this parameter is specified, the Uuid parameter is required.</p>
+     * <p>You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to obtain the check item ID.&gt;Notice: If this parameter is not empty, the Uuid parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
      * <p>The ID of the check item alert.</p>
      * <blockquote>
      * <p>To query the details of a specified check item, you must provide the check item alert ID. You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the ID.
-     * Notice: This parameter is required if both the Uuid and CheckId parameters are left empty.</p>
+     * Notice: If both the Uuid and CheckId parameters are left empty, this parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the Alibaba Cloud account for the member accounts in the resource folder.</p>
+     * <p>The primary account ID of the member accounts in the resource folder.</p>
      * <blockquote>
      * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -62,6 +62,21 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
      */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The business source. Valid values:</p>
+     * <ul>
+     * <li>default: Server baseline</li>
+     * <li>agentless: AI full-disk investigation - server security check</li>
+     * <li>ecs_image: AI full-disk investigation - custom image security check</li>
+     * <li>ecs_snapshot: AI full-disk investigation - snapshot security check</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>agentless</p>
+     */
+    @NameInMap("Source")
+    public String source;
 
     /**
      * <p>The source IP address.</p>
@@ -75,7 +90,7 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
     /**
      * <p>The UUID of the server to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.&gt;Notice: If this parameter is specified, the CheckId parameter is required.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.&gt;Notice: If this parameter is not empty, the CheckId parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -127,6 +142,14 @@ public class DescribeCheckWarningDetailRequest extends TeaModel {
     }
     public Long getResourceDirectoryAccountId() {
         return this.resourceDirectoryAccountId;
+    }
+
+    public DescribeCheckWarningDetailRequest setSource(String source) {
+        this.source = source;
+        return this;
+    }
+    public String getSource() {
+        return this.source;
     }
 
     public DescribeCheckWarningDetailRequest setSourceIp(String sourceIp) {

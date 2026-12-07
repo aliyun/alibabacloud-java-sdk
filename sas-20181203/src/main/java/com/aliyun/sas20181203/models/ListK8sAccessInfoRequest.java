@@ -11,6 +11,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
      * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     public String aliyunYundunGatewayApiName;
 
     /**
@@ -20,6 +21,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
      * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     public String aliyunYundunGatewayPopName;
 
     /**
@@ -29,10 +31,11 @@ public class ListK8sAccessInfoRequest extends TeaModel {
      * <p>deprecated</p>
      */
     @NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>Optional. If you specify this parameter, the system queries only the independent installation records for the current multi-cloud lifecycle under the trusted tenant.</p>
+     * <p>Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>cf3824769c85441b4bf3****</p>
@@ -41,7 +44,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The language type of the request and response messages. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -58,6 +61,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    @Deprecated
     public ListK8sAccessInfoRequest setAliyunYundunGatewayApiName(String aliyunYundunGatewayApiName) {
         this.aliyunYundunGatewayApiName = aliyunYundunGatewayApiName;
         return this;
@@ -66,6 +70,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayApiName;
     }
 
+    @Deprecated
     public ListK8sAccessInfoRequest setAliyunYundunGatewayPopName(String aliyunYundunGatewayPopName) {
         this.aliyunYundunGatewayPopName = aliyunYundunGatewayPopName;
         return this;
@@ -74,6 +79,7 @@ public class ListK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayPopName;
     }
 
+    @Deprecated
     public ListK8sAccessInfoRequest setAliyunYundunGatewayProjectName(String aliyunYundunGatewayProjectName) {
         this.aliyunYundunGatewayProjectName = aliyunYundunGatewayProjectName;
         return this;

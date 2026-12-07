@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableCustomBlockRecordRequest extends TeaModel {
     /**
-     * <p>The IP address that is specified in the policy.</p>
+     * <p>The IP address blocked to prevent brute-force attacks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class EnableCustomBlockRecordRequest extends TeaModel {
     public String blockIp;
 
     /**
-     * <p>The traffic direction that is specified in the policy. Valid values:</p>
+     * <p>The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:</p>
      * <ul>
-     * <li><strong>in</strong>: inbound</li>
-     * <li><strong>out</strong>: outbound</li>
+     * <li><strong>in</strong>: Inbound.</li>
+     * <li><strong>out</strong>: Outbound.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

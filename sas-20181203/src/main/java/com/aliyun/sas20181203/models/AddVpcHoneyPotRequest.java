@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddVpcHoneyPotRequest extends TeaModel {
     /**
-     * <p>The ID of the virtual private cloud (VPC) in which you want to create a honeypot.</p>
+     * <p>The ID of the VPC where the cloud honeypot is created.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID. The VPC ID is the value of the InstanceId parameter.</p>
+     * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID from the InstanceId response parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -20,7 +20,7 @@ public class DescribeEventOnStageRequest extends TeaModel {
     /**
      * <p>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

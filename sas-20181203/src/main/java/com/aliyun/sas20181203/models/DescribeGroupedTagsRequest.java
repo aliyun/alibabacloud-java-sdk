@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeGroupedTagsRequest extends TeaModel {
     /**
-     * <p>The type of asset to query. If you do not specify an asset type, tag information for all asset types is queried. Valid values:</p>
+     * <p>Specifies the asset type to query. If you do not specify an asset type, tag information for all asset types is queried by default. Valid values:</p>
      * <ul>
      * <li><strong>ecs</strong>: server</li>
-     * <li><strong>cloud_product</strong>: cloud product.</li>
+     * <li><strong>cloud_product</strong>: cloud product</li>
      * </ul>
      * 
      * <strong>example:</strong>

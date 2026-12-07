@@ -62,7 +62,7 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
         /**
          * <p>The ID of the backup client.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -98,9 +98,9 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the snapshot to be deleted.</p>
+         * <p>The ID of the snapshot to delete.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -113,10 +113,10 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
         /**
          * <p>The type of the data source. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_FILE</strong>: backup snapshots of ECS files</li>
-         * <li><strong>OSS</strong>: backup snapshots of Alibaba Cloud OSS</li>
-         * <li><strong>NAS</strong>: backup snapshots of Alibaba Cloud NAS</li>
-         * <li><strong>OTS_TABLE</strong>: backup snapshots of Alibaba Cloud Tablestore</li>
+         * <li><strong>ECS_FILE</strong>: backup snapshots of ECS files.</li>
+         * <li><strong>OSS</strong>: backup snapshots of Alibaba Cloud OSS.</li>
+         * <li><strong>NAS</strong>: backup snapshots of Alibaba Cloud NAS.</li>
+         * <li><strong>OTS_TABLE</strong>: backup snapshots of Alibaba Cloud Tablestore.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -129,7 +129,7 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
         /**
          * <p>The ID of the backup vault for the restoration task.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

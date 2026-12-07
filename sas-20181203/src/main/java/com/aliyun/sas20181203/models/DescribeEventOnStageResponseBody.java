@@ -42,15 +42,10 @@ public class DescribeEventOnStageResponseBody extends TeaModel {
 
     public static class DescribeEventOnStageResponseBodySecurityEventStageResponse extends TeaModel {
         /**
-         * <p>The platforms supported by threat detection. Valid values:</p>
-         * <ul>
-         * <li><strong>container</strong>: Container</li>
-         * <li><strong>linux</strong>: Linux</li>
-         * <li><strong>windows</strong>: Windows</li>
-         * </ul>
+         * <p>The threat detection events supported in each attack stage. The key is the stage sequence number (incrementing from 1), and the value is a JSON string that maps tactics to event lists. Each event includes displayEventType, displayEventName, and stageSupportType (the platforms supported by the event: container, linux, or windows).</p>
          * 
          * <strong>example:</strong>
-         * <p>container</p>
+         * <p>{&quot;1&quot;:&quot;{}&quot;}</p>
          */
         @NameInMap("SecurityEventOnStag")
         public java.util.Map<String, ?> securityEventOnStag;

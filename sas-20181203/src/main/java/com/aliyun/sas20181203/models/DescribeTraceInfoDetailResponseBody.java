@@ -189,6 +189,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
          * <p>[{&quot;name&quot;:&quot;${logtime}&quot;,&quot;value&quot;:&quot;$!{time}&quot;}]</p>
          */
         @NameInMap("DisplayTemplate")
+        @Deprecated
         public String displayTemplate;
 
         /**
@@ -283,6 +284,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
             return this.displayIcon;
         }
 
+        @Deprecated
         public DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList setDisplayTemplate(String displayTemplate) {
             this.displayTemplate = displayTemplate;
             return this;
@@ -353,8 +355,8 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the edge is directed. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Yes</li>
-         * <li><strong>0</strong>: No</li>
+         * <li><strong>1</strong>: Yes.</li>
+         * <li><strong>0</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -397,6 +399,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
          * <p>Deprecated</p>
          */
         @NameInMap("ShowType")
+        @Deprecated
         public String showType;
 
         public static DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList build(java.util.Map<String, ?> map) throws Exception {
@@ -436,6 +439,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
             return this.relationTypeId;
         }
 
+        @Deprecated
         public DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList setShowType(String showType) {
             this.showType = showType;
             return this;
@@ -457,7 +461,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>Indicates whether a next page exists.</p>
+         * <p>Indicates whether more pages exist.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -516,7 +520,7 @@ public class DescribeTraceInfoDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The vertex ID.</p>
+         * <p>The ID of the vertex.</p>
          * 
          * <strong>example:</strong>
          * <p>a1d1fa39e5345dcef3f9712172xxxxxx</p>

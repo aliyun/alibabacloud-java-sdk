@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeSoarPlaybookTaskDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the playbook.</p>
+     * <p>The playbook ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class DescribeSoarPlaybookTaskDetailRequest extends TeaModel {
     public Long playbookId;
 
     /**
-     * <p>The ID of the vulnerability passed when creating the policy task.</p>
+     * <p>The ID of the vulnerability that is passed when the policy task is created.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +33,7 @@ public class DescribeSoarPlaybookTaskDetailRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook task execution.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2627455.html">DescribeSoarRecords</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2627455.html">DescribeSoarRecords</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

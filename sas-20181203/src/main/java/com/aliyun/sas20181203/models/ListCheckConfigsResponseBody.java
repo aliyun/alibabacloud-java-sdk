@@ -86,7 +86,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public String configId;
 
         /**
-         * <p>The specific days of the month for reminders. Valid values: 1 to 31.</p>
+         * <p>The specific days of the month for monthly reminders. Valid values: 1 to 31.</p>
          * 
          * <strong>example:</strong>
          * <p>[1,2]</p>
@@ -185,7 +185,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public String gmtModifiedTime;
 
         /**
-         * <p>Indicates whether the policy is the default policy.</p>
+         * <p>Specifies whether the policy is the default policy.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -227,7 +227,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public String strategyName;
 
         /**
-         * <p>Leave this parameter empty.</p>
+         * <p>Do not specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>

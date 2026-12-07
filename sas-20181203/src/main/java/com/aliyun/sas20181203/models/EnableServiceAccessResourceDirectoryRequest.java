@@ -5,8 +5,10 @@ import com.aliyun.tea.*;
 
 public class EnableServiceAccessResourceDirectoryRequest extends TeaModel {
     /**
-     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
-     * You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>127608589417****</p>

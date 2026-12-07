@@ -7,8 +7,8 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The operation type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: whitelist</li>
-     * <li><strong>1</strong>: blacklist</li>
+     * <li><strong>0</strong>: Add to the allowlist.</li>
+     * <li><strong>1</strong>: Add to the blocklist.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String cmdline;
 
     /**
-     * <p>The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.</p>
+     * <p>The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.</p>
      * 
      * <strong>example:</strong>
      * <p>out</p>
@@ -66,7 +66,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The ID of the custom rule.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -127,9 +127,9 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The operating system type. Valid values:</p>
      * <ul>
-     * <li><strong>windows</strong>: Windows</li>
-     * <li><strong>linux</strong>: Linux</li>
-     * <li><strong>all</strong>: all</li>
+     * <li><strong>windows</strong>: Windows.</li>
+     * <li><strong>linux</strong>: Linux.</li>
+     * <li><strong>all</strong>: All.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -145,6 +145,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
      * <p>22</p>
      */
     @NameInMap("Port")
+    @Deprecated
     public Integer port;
 
     /**
@@ -189,15 +190,15 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: process hash</li>
-     * <li><strong>2</strong>: command line</li>
-     * <li><strong>3</strong>: process network</li>
-     * <li><strong>4</strong>: file read and write</li>
-     * <li><strong>5</strong>: registry operation</li>
-     * <li><strong>6</strong>: dynamic-link library loading</li>
-     * <li><strong>7</strong>: file renaming</li>
+     * <li><strong>1</strong>: Process hash.</li>
+     * <li><strong>2</strong>: Command line.</li>
+     * <li><strong>3</strong>: Process network.</li>
+     * <li><strong>4</strong>: File read and write.</li>
+     * <li><strong>5</strong>: Registry operation.</li>
+     * <li><strong>6</strong>: Dynamic-link library loading.</li>
+     * <li><strong>7</strong>: File rename.</li>
      * </ul>
-     * <p>This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value&quot;.</p>
+     * <p>This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value.&quot;</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -314,6 +315,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
         return this.platform;
     }
 
+    @Deprecated
     public ModifyClientUserDefineRuleRequest setPort(Integer port) {
         this.port = port;
         return this;

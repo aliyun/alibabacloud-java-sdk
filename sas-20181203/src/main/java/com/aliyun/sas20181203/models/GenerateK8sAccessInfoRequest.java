@@ -11,6 +11,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     public String aliyunYundunGatewayApiName;
 
     /**
@@ -20,6 +21,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     public String aliyunYundunGatewayPopName;
 
     /**
@@ -29,6 +31,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     public String aliyunYundunGatewayProjectName;
 
     /**
@@ -59,7 +62,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public String auditRegionId;
 
     /**
-     * <p>The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</p>
+     * <p>The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</p>
      * 
      * <strong>example:</strong>
      * <p>cf3824769c85441b4bf3****</p>
@@ -111,7 +114,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.</p>
+     * <p>The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud-k8s-install-v2</p>
@@ -140,6 +143,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    @Deprecated
     public GenerateK8sAccessInfoRequest setAliyunYundunGatewayApiName(String aliyunYundunGatewayApiName) {
         this.aliyunYundunGatewayApiName = aliyunYundunGatewayApiName;
         return this;
@@ -148,6 +152,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayApiName;
     }
 
+    @Deprecated
     public GenerateK8sAccessInfoRequest setAliyunYundunGatewayPopName(String aliyunYundunGatewayPopName) {
         this.aliyunYundunGatewayPopName = aliyunYundunGatewayPopName;
         return this;
@@ -156,6 +161,7 @@ public class GenerateK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayPopName;
     }
 
+    @Deprecated
     public GenerateK8sAccessInfoRequest setAliyunYundunGatewayProjectName(String aliyunYundunGatewayProjectName) {
         this.aliyunYundunGatewayProjectName = aliyunYundunGatewayProjectName;
         return this;

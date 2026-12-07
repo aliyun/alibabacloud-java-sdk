@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupFilesRequest extends TeaModel {
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeBackupFilesRequest extends TeaModel {
     public String currentPage;
 
     /**
-     * <p>The number of backup files to return on each page during paging. Default value: <strong>10</strong>, which indicates that 10 backup files are returned on each page.</p>
+     * <p>The settings for the number of backup files to return on each page during paging in a paged query. Default value: <strong>10</strong>, which indicates that 10 backup files are returned on each page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DescribeBackupFilesRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The path of the backup file.</p>
+     * <p>The path of the backup policy file.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>

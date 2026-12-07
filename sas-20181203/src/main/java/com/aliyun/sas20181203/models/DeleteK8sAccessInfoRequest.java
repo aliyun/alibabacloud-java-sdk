@@ -11,6 +11,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayApiName")
+    @Deprecated
     public String aliyunYundunGatewayApiName;
 
     /**
@@ -20,6 +21,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayPopName")
+    @Deprecated
     public String aliyunYundunGatewayPopName;
 
     /**
@@ -29,10 +31,11 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
      * <p>None</p>
      */
     @NameInMap("AliyunYundunGatewayProjectName")
+    @Deprecated
     public String aliyunYundunGatewayProjectName;
 
     /**
-     * <p>The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.</p>
+     * <p>The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>cf3824769c85441b4bf3****</p>
@@ -55,6 +58,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    @Deprecated
     public DeleteK8sAccessInfoRequest setAliyunYundunGatewayApiName(String aliyunYundunGatewayApiName) {
         this.aliyunYundunGatewayApiName = aliyunYundunGatewayApiName;
         return this;
@@ -63,6 +67,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayApiName;
     }
 
+    @Deprecated
     public DeleteK8sAccessInfoRequest setAliyunYundunGatewayPopName(String aliyunYundunGatewayPopName) {
         this.aliyunYundunGatewayPopName = aliyunYundunGatewayPopName;
         return this;
@@ -71,6 +76,7 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
         return this.aliyunYundunGatewayPopName;
     }
 
+    @Deprecated
     public DeleteK8sAccessInfoRequest setAliyunYundunGatewayProjectName(String aliyunYundunGatewayProjectName) {
         this.aliyunYundunGatewayProjectName = aliyunYundunGatewayProjectName;
         return this;

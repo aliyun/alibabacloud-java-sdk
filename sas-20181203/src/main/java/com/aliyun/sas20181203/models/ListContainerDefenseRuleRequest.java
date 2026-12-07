@@ -11,7 +11,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public java.util.List<ListContainerDefenseRuleRequestConditions> conditions;
 
     /**
-     * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,12 +20,13 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether the rule is a system default rule. <notice><strong>[Deprecated]</strong></notice></p>
+     * <p>Specifies whether the rule is a default system rule. &gt;Notice: This parameter is deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("IsDefaultRule")
+    @Deprecated
     public Integer isDefaultRule;
 
     /**
@@ -42,10 +43,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
-     * <blockquote>
-     * <p>Specify a value for PageSize.</p>
-     * </blockquote>
+     * <p>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -87,6 +85,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
         return this.currentPage;
     }
 
+    @Deprecated
     public ListContainerDefenseRuleRequest setIsDefaultRule(Integer isDefaultRule) {
         this.isDefaultRule = isDefaultRule;
         return this;
@@ -123,7 +122,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
         /**
          * <p>The condition type. The following types are supported:</p>
          * <ul>
-         * <li><strong>ruleName</strong>: the rule name.</li>
+         * <li><strong>ruleName</strong>: rule name</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,7 +132,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The condition content.</p>
+         * <p>The condition value.</p>
          * 
          * <strong>example:</strong>
          * <p>auto-test-rule-**</p>

@@ -14,7 +14,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public java.util.List<CreateCheckConfigRequestAddedCheck> addedCheck;
 
     /**
-     * <p>Configures the check policy by passing the regulation IDs.</p>
+     * <p>Configures the check policy by using the specified regulation IDs.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.</p>
      * </blockquote>
@@ -23,7 +23,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public CreateCheckConfigRequestConfigRequirementIds configRequirementIds;
 
     /**
-     * <p>Configures the check policy by passing the standard IDs.</p>
+     * <p>Configures the check policy by using the specified standard IDs.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the standard IDs.</p>
      * </blockquote>
@@ -44,7 +44,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public java.util.List<Integer> cycleDays;
 
     /**
-     * <p>The specific day of the month for reminders. Valid values: 1 to 31.</p>
+     * <p>The specific days of the month for reminders. Valid values: 1 to 31.</p>
      * 
      * <strong>example:</strong>
      * <p>[1,2]</p>
@@ -66,7 +66,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public Boolean enableAddCheck;
 
     /**
-     * <p>Specifies whether to enable automatic periodic checks. Valid values:</p>
+     * <p>Specifies whether to enable automatic periodic detection. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled.</li>
      * <li><strong>false</strong>: Disabled.</li>
@@ -91,7 +91,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public Integer endTime;
 
     /**
-     * <p>The end time of policy execution.</p>
+     * <p>The end time of the policy execution.</p>
      * 
      * <strong>example:</strong>
      * <p>32399</p>
@@ -148,7 +148,7 @@ public class CreateCheckConfigRequest extends TeaModel {
     public Integer startTime;
 
     /**
-     * <p>The start time of policy execution.</p>
+     * <p>The start time of the policy execution.</p>
      * 
      * <strong>example:</strong>
      * <p>25200</p>

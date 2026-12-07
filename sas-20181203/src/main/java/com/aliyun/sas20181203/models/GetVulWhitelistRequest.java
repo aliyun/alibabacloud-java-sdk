@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetVulWhitelistRequest extends TeaModel {
     /**
-     * <p>The ID of the whitelist.</p>
+     * <p>The ID of the vulnerability whitelist.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeVulWhitelist~~">DescribeVulWhitelist</a> operation to obtain this parameter. If DescribeVulWhitelist returns an empty list, you must first call <a href="~~ModifyCreateVulWhitelist~~">ModifyCreateVulWhitelist</a> to create a whitelist entry and then obtain its ID. The ID must belong to an existing whitelist record under the current account. Otherwise, the error VulWhitelistNotExist (The vulnerability whitelist does not exist.) is returned.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>1275</p>

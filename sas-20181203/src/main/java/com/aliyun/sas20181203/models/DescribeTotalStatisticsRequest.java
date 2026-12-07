@@ -7,8 +7,8 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     /**
      * <p>The source of the data request. Default value: <strong>aqs</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>sas</strong>: The data request comes from Security Center.</li>
-     * <li><strong>aqs</strong>: The data request comes from Server Guard.</li>
+     * <li><strong>sas</strong>: The data request source is Security Center.</li>
+     * <li><strong>aqs</strong>: The data request source is Server Guard.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     /**
      * <p>The ID of the asset group to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/130972.html">DescribeAllGroups</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>The asset name or public IP address.</p>
+     * <p>The name or public IP address of the asset.</p>
      * 
      * <strong>example:</strong>
      * <p>222.185.XX.XX</p>

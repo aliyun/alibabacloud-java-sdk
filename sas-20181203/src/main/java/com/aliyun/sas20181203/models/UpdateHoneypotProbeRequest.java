@@ -14,7 +14,7 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
     public Boolean arp;
 
     /**
-     * <p>The name of the probe.</p>
+     * <p>The probe name.</p>
      * 
      * <strong>example:</strong>
      * <p>svwsx-vpc-4430</p>
@@ -45,9 +45,9 @@ public class UpdateHoneypotProbeRequest extends TeaModel {
     public Boolean ping;
 
     /**
-     * <p>The ID of the probe.</p>
+     * <p>The probe ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain the value.</p>
+     * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
